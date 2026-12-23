@@ -39,8 +39,8 @@ The full verbatim requirements are in `odd/brief.md`; a section number below (fo
 - [x] T1 (S8-S11) Gentle Shell feasibility proof in `spikes/gentle-shell/` and its report. Route: worker. Evidence: 15 of 15 live checks (writer), 13 of 13 offline tests, clean typecheck and 3 of 3 no-quota checks (parent rerun). Commit: the one that adds `spikes/gentle-shell/`.
 - [x] T2 (S1-S7) Content format package, schemas, two example units and authoring guide. Route: worker. Evidence: 177 of 177 tests and clean typecheck (parent rerun); independent verification from the guide alone, then one correction round; the JSON Schemas checked with an independent validator (Ajv). Commit: the one that adds `packages/academic-content/`.
 - [x] T3 (S12, S14, S16) Curriculum research, six read-only investigations by area. Route: explorers. Evidence: six reports received; T4 stores them with the map.
-- [ ] T4 (S12-S18) Curriculum map written from the research. Route: worker. Depends on T3.
-- [ ] T5 (S17) Independent critical review and corrections. Route: verifier, then the same worker. Depends on T4.
+- [x] T4 (S12-S18) Curriculum map written from the research. Route: worker. Depends on T3. Evidence: consistency check OK (133 of 133 brief items, 94 local links, 140 URLs traced to the research); read by the parent. Commit: the one that adds `docs/curriculum/`.
+- [x] T5 (S17) Independent critical review and corrections. Route: verifier, then the same worker. Depends on T4. Evidence: two independent AI reviews with web access, both "ready after corrections"; every finding and its outcome in `docs/curriculum/physics-mathematics/decisions.md` section 14. No human expert has reviewed it.
 - [ ] T6 Architecture decisions recorded and documentation published. Route: parent. Depends on T1, T2.
 
 ## Log
@@ -51,3 +51,4 @@ The full verbatim requirements are in `odd/brief.md`; a section number below (fo
 - 2026-12-23: T2 built, 122 of 122 tests. An independent verifier, writing content from the guide alone, found that the ledger of changes accepted contradictory histories and that a planned stage could not name its works. One correction round is running.
 - 2026-12-23: T2 accepted after one correction round. The format decision is recorded as proposed (`docs/architecture/adr/0002-*`) and waits for the developer; final content is not loaded before that.
 - 2026-12-23: slice boundaries so far: brief and plan (4464cb7); tutor spike (7b9b4c6); content format; curriculum map. Each is one reviewable unit. Nothing is pushed.
+- 2026-12-23: curriculum map corrected after two independent reviews: 20 trunk stages, 7 destinations, 7 branches, 57 trunk books. Still open: chapter numbers of Feynman I and Apostol I, the developer's own editions, and every choice of chapter that rests on a table of contents. Units are checked with the book open in stories 33 and 35.
