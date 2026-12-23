@@ -1,0 +1,70 @@
+{
+  "title": "Atril: identidad de la aplicación",
+  "brief": "La dirección elegida (nombre Atril, aspecto de Margen, control de página en el teléfono) convertida en una sola identidad. Los textos de física, el ejercicio y las respuestas del tutor son de demostración y no tienen revisión académica. La página 44, la nota, los estados de lectura, las preguntas y el programa Filosofía también son datos de demostración.",
+  "feature": "odd/tasks/study-base.md",
+  "artboards": [
+    {
+      "file": "01-estudio-escritorio.html",
+      "title": "Espacio de estudio",
+      "tradeoff": "El tutor queda siempre al pie del margen y empieza cerrado: la lectura manda, a cambio de un clic para conversar.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-estudio-telefono.html",
+      "title": "Espacio de estudio, teléfono",
+      "tradeoff": "Página, guardar y tutor en una sola línea al alcance del pulgar. Notas y ejercicio quedan dentro de la lectura.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "03-inicio-escritorio.html",
+      "title": "Inicio",
+      "tradeoff": "Una frase y el libro sobre la repisa. Muestra poco del recorrido a propósito.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-inicio-telefono.html",
+      "title": "Inicio, teléfono",
+      "tradeoff": "Seguir leyendo está donde después está guardar. La tapa se reduce para que entre la nota.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "05-biblioteca.html",
+      "title": "Biblioteca",
+      "tradeoff": "Ordena por uso, no por autor: responde qué necesito ahora, y con muchos libros va a necesitar búsqueda.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "06-aplicacion-instalada.html",
+      "title": "Aplicación instalada",
+      "tradeoff": "Un solo azul de arranque para los dos modos: es más simple, pero de noche el arranque es más claro que la aplicación.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "07-sin-conexion-telefono.html",
+      "title": "Sin conexión al abrir",
+      "tradeoff": "Dice la verdad y manda al libro. No muestra la última página, porque la aplicación no la tiene.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "08-corte-leyendo-telefono.html",
+      "title": "Se cortó la conexión mientras leías",
+      "tradeoff": "Deja leer y avisa que nada se guarda; el aviso ocupa lugar hasta que vuelve la conexión.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "09-tutor-no-disponible.html",
+      "title": "El tutor no está disponible",
+      "tradeoff": "El resto sigue igual y la pregunta se puede guardar. El estado se ve recién al abrir el panel o leer su línea.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

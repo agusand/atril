@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es-AR" data-red="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atril en el teléfono: se cortó la conexión mientras leías</title>
+<style>
+:root{
+  --paper:light-dark(#f8f9fb,#15171c);
+  --surface:light-dark(#ffffff,#1c1f26);
+  --ink:light-dark(#191c22,#e6e8ec);
+  --ink-soft:light-dark(#575d69,#a4abb8);
+  --line:light-dark(#d5d9e0,#343943);
+  --control:light-dark(#7d8491,#747c8b);
+  --hover:light-dark(#edf0f5,#262a33);
+  --voice-mine:light-dark(#1d3fa6,#a5b9ff);
+  --voice-warning:light-dark(#a8231c,#ff9f92);
+  --voice-tutor:light-dark(#575d69,#a4abb8);
+  --action:light-dark(#1d3fa6,#a5b9ff);
+  --action-hover:light-dark(#142e7e,#c3d0ff);
+  --on-action:light-dark(#ffffff,#10131a);
+  --ribbon:light-dark(#1d3fa6,#2b468f);
+  --ribbon-button:light-dark(#1d3fa6,#1d3fa6);
+  --on-ribbon:light-dark(#ffffff,#ffffff);
+  --font-text:"TeX Gyre Pagella","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,serif;
+  --font-math:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;
+  --text-xs:0.875rem;
+  --text-cover-min:0.75rem;
+  --text-sm:1rem;
+  --text-base:1.125rem;
+  --text-lg:1.25rem;
+  --text-xl:1.5rem;
+  --text-2xl:2.15rem;
+  --text-3xl:3.35rem;
+  --text-display:clamp(2.6rem, 6vw, 5rem);
+  --text-page:4.6rem;
+  --leading-text:1.55;
+  --leading-tight:1.12;
+  --measure:37rem;
+  --margin-col:21rem;
+  --space-1:0.25rem;
+  --space-2:0.5rem;
+  --space-3:0.75rem;
+  --space-4:1rem;
+  --space-5:1.5rem;
+  --space-6:2rem;
+  --space-7:3rem;
+  --space-8:4.5rem;
+  --target:44px;
+  --radius:2px;
+  --radius-cover:2px 5px 5px 2px;
+  --border-control:1px solid var(--control);
+  --border-line:1px solid var(--line);
+  --border-warning:4px double var(--voice-warning);
+  --border-mine:2px solid var(--voice-mine);
+  --border-tutor:1px dashed var(--control);
+  --border-pending:2px dashed var(--control);
+  --border-ledge:3px solid var(--ink);
+  --focus-ring:3px solid var(--action);
+  --focus-offset:3px;
+  --shadow-none:none;
+  --motion-duration:160ms;
+  --motion-ease:ease-out;
+  --motion-duration-reduced:0ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;scroll-padding:24px 0 96px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:var(--text-base);line-height:var(--leading-text);overflow-wrap:break-word;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure{margin:0;padding:0}
+h1,h2,h3{line-height:var(--leading-tight);text-wrap:balance;font-weight:400}
+h1{letter-spacing:-.015em}
+h2{font-style:italic;font-size:var(--text-xl)}
+ul,ol{list-style:none}
+p,li{text-wrap:pretty}
+.junto{white-space:nowrap}
+.coma{margin-left:.12em}
+fieldset{border:0;min-width:0}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button,.boton{display:inline-flex;align-items:center;justify-content:center;min-height:var(--target);padding:.45em 1em;background:transparent;border:var(--border-control);border-radius:var(--radius);color:var(--ink);text-decoration:none;cursor:pointer;text-align:center;line-height:1.25}
+button:hover,.boton:hover{border-color:var(--ink);background:var(--hover)}
+.pri,.boton.pri{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.pri:hover,.boton.pri:hover{background:var(--action-hover);border-color:var(--action-hover)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+textarea,input[inputmode],input[type=text]{background:var(--surface);border:var(--border-control);border-radius:var(--radius);padding:.5em .7em;width:100%}
+textarea{resize:vertical;min-height:var(--target)}
+math{font-family:var(--font-math);font-size:1.06em}
+math[display=block]{font-size:1.16em;margin:0}
+.punto{font-size:1.35em}
+.formula{overflow-x:auto;overflow-y:hidden;padding:.7em .1em;margin:.35em 0}
+.fuente{font-size:var(--text-xs);line-height:1.5;color:var(--ink-soft)}
+.saltar{position:absolute;left:-999px;top:0;background:var(--surface);padding:.8em 1em;z-index:20}
+.saltar:focus{left:8px;top:8px}
+.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.cab{display:flex;align-items:center;gap:.2rem 1.6rem;flex-wrap:wrap;padding:14px clamp(20px,4vw,56px);font-size:var(--text-sm)}
+.marca{font-size:var(--text-xl);font-style:italic;text-decoration:none;min-height:var(--target);display:inline-flex;align-items:center;gap:.35em;margin-right:auto}
+.marca-svg{width:1.25em;height:1.25em}
+.cab nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.cab nav a{display:inline-flex;align-items:center;min-height:var(--target);text-decoration:none}
+.cab nav a:hover,.cab nav a[aria-current]{text-decoration:underline}
+.preguntas{list-style:decimal;padding-left:1.3em}
+.preguntas li{margin-bottom:.3em;padding-left:.2em}
+.compr legend{padding:0;margin-bottom:.4em}
+.compr legend span{display:block;font-size:var(--text-xs);color:var(--ink-soft)}
+.compr label{display:inline-flex;align-items:center;gap:.5em;min-height:var(--target);margin-right:1.3em;cursor:pointer}
+input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--action);flex:none}
+.mia{color:var(--voice-mine);border-left:var(--border-mine);padding-left:var(--space-4)}
+.mia [data-note]{font-style:italic}
+.mia button{color:var(--voice-mine);border-color:var(--voice-mine)}
+.aviso{border-left:var(--border-warning);padding-left:var(--space-4)}
+.aviso-tit{color:var(--voice-warning);font-weight:700;font-style:normal}
+dialog{width:min(36rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:var(--border-control);border-radius:var(--radius);background:var(--surface);color:var(--ink);padding:1.6rem}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog h2{margin-bottom:.6rem}
+dialog p{margin-bottom:.7rem}
+.error:not(:empty){margin:.7rem 0 0;padding-left:var(--space-4);border-left:var(--border-warning);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pistas{list-style:decimal;padding-left:1.4em}
+.pistas li{margin-bottom:.6em}
+.fila-btn{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem}
+.fila-btn p{margin:0;color:var(--ink-soft)}
+.preguntar{display:grid;gap:.5rem;margin:1rem 0 .8rem}
+.preguntar>button{justify-self:start}
+.preguntar .fila-btn{margin-top:.2rem}
+.charla .yo{color:var(--voice-mine);font-style:italic;margin:.8rem 0 .5rem}
+.charla .el,.charla .el p{margin-bottom:.6rem}
+.charla .quien{font-weight:700;font-style:normal}
+#estado{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:min(34rem,calc(100vw - 32px));background:var(--ink);color:var(--paper);padding:.7em 1.1em;border-radius:var(--radius);opacity:0;visibility:hidden;transition:opacity var(--motion-duration) var(--motion-ease);z-index:30;font-size:var(--text-sm)}
+#estado.on{opacity:1;visibility:visible}
+.tutor{position:fixed;z-index:8;bottom:0;right:max(clamp(20px,4vw,56px),calc((100vw - 1360px)/2 + 56px));width:var(--margin-col);display:flex;flex-direction:column-reverse;font-size:var(--text-sm);line-height:1.5;pointer-events:none}
+.tutor>*{pointer-events:auto;background:var(--surface);border:var(--border-tutor)}
+.asa,.asa:hover{border-bottom:0;background:var(--surface)}
+.asa{width:100%;min-height:52px;justify-content:space-between;gap:1rem;padding:.4em 1rem;font-size:var(--text-sm);border-radius:0}
+.asa .nom{font-weight:700}
+.asa .sub{color:var(--voice-tutor);text-align:right}
+.asa:hover .sub{text-decoration:underline;text-underline-offset:.2em}
+.asa:focus-visible{outline-offset:-4px}
+.cuerpo-tutor{max-height:min(calc(100dvh - 130px),560px);overflow:auto;padding:1rem;border-bottom:0}
+.cuerpo-tutor p+p{margin-top:.5rem}
+.cuerpo-tutor .el{color:var(--voice-tutor)}
+.tutor.barra{left:0;right:0;width:auto}
+.barra .asa{border-inline:0;justify-content:flex-end;padding-inline:max(clamp(20px,4vw,56px),calc((100vw - 1240px)/2 + 56px))}
+.barra .cuerpo-tutor{width:min(100%,30rem);margin-left:auto;margin-right:max(0px,calc((100vw - 1240px)/2 + 56px))}
+dialog.hoja-tutor{width:100%;max-width:560px;max-height:86dvh;margin:auto auto 0;padding:1.1rem 1.25rem 1.5rem;border:var(--border-tutor)}
+.dt-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.dt-cab h2{margin:0}
+@media (max-width:1179px){.tutor{left:0;right:0;width:auto}.asa{border-inline:0;justify-content:flex-end;padding-inline:clamp(20px,4vw,56px)}.cuerpo-tutor{width:min(100%,30rem);margin-left:auto}.barra .cuerpo-tutor{margin-right:0}}
+.tapa{container-type:inline-size;position:relative;overflow:clip;aspect-ratio:2/3;width:100%;background:var(--t);color:var(--l);border-radius:var(--radius-cover);display:grid;line-height:1.18}
+.tapa::before{content:"";position:absolute;inset:0 auto 0 10%;width:1px;background:currentColor;opacity:.55}
+.tapa .in{display:grid;grid-template-rows:auto 1fr auto;row-gap:7cqi;padding:7cqi 7cqi 7cqi 17cqi;position:relative;z-index:1;min-width:0}
+.tapa .au{font-size:max(var(--text-cover-min),7cqi)}
+.tapa .ti{font-size:max(.875rem,var(--c,11.5cqi));line-height:1.1;text-wrap:balance}
+.tapa .corto{--c:16cqi}
+.tapa .largo{--c:10cqi}
+.tapa .vo{display:block;font-size:1.7em;line-height:1.05}
+.tapa .ed{font-size:max(var(--text-cover-min),6.2cqi)}
+.tapa .gl{position:absolute;font-style:italic;line-height:1;opacity:.15;user-select:none;font-size:118cqi}
+.f1 .gl{right:-9cqi;bottom:-2cqi}
+.f2 .gl{right:-6cqi;top:2cqi}
+.f3 .gl{left:36cqi;bottom:-4cqi}
+.tapa.f2 .in{grid-template-rows:1fr auto auto}
+.gl.vuelta{transform:rotate(180deg);font-style:normal}
+.tapa.pend{background:var(--surface);color:var(--ink);border:var(--border-pending)}
+.pend .ed{font-weight:700}
+@media (prefers-reduced-motion:reduce){:root{--motion-duration:var(--motion-duration-reduced)}*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+@media (pointer:coarse){:root{--target:48px}}
+@media (forced-colors:active){.senal,.pie{border:1px solid}}
+
+body{padding-bottom:84px}
+.marco{max-width:480px;margin:0 auto}
+.cab{padding:6px 20px}
+.marca{font-size:var(--text-xl)}
+.cab button{font-size:var(--text-xs)}
+main{padding:0 20px 24px}
+.camino{font-size:var(--text-sm);color:var(--ink-soft)}
+h1{font-size:var(--text-2xl);margin:.1em 0 .15em;hyphens:auto}
+section{padding-top:1.4rem}
+section>h2{margin-bottom:.45rem;font-size:var(--text-xl)}
+section p+p{margin-top:.6em}
+details{margin:.7rem 0;border-left:3px solid var(--line);padding-left:14px;font-size:var(--text-base)}
+summary .aviso-tit{font-size:var(--text-sm)}
+details.aviso{border-left:var(--border-warning)}
+details.mia{border-left:var(--border-mine)}
+summary{min-height:var(--target);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;line-height:1.3;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Ver";font-size:var(--text-sm);text-decoration:underline;text-underline-offset:.2em;color:var(--ink);font-weight:400}
+details[open]>summary::after{content:"Plegar"}
+details>div{padding-bottom:.6rem}
+details li+li,details p+p,details ul+p{margin-top:.5em}
+.mia button{margin-top:.6rem}
+.cierre{display:grid;gap:.9rem}
+.compr label{display:flex;margin:0;min-height:48px}
+.pie{position:fixed;inset:auto 0 0;background:var(--ribbon);color:var(--on-ribbon);z-index:7;padding-bottom:env(safe-area-inset-bottom)}
+.pie>div{max-width:480px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px}
+.pie button,.pie .boton{border-color:var(--on-ribbon);color:var(--on-ribbon);font-size:var(--text-sm);line-height:1.15;min-height:48px;padding:.3em .5em}
+.pie button:hover{background:transparent}
+.pie .num{display:grid;grid-template-columns:44px max(58px,3.4rem) 44px;align-items:center}
+.pie .num button{padding:0;font-size:var(--text-xl)}
+.pie .num input{background:transparent;border:0;border-radius:0;text-align:center;font-size:var(--text-2xl);line-height:1;height:48px;padding:0}
+.pie .guardar{flex:1 1 104px;background:var(--on-ribbon);color:var(--ribbon-button)}
+.pie .guardar:hover{background:var(--on-ribbon)}
+.pie .guardar span{max-width:7.5em}
+.pie .tut{border-style:dashed;margin-left:auto}
+.pie :focus-visible{outline-color:var(--on-ribbon);outline-offset:-5px}
+.pie .guardar:focus-visible{outline-color:var(--ribbon-button)}
+.corte{border:var(--border-control);border-left:var(--border-warning);padding:10px 14px;margin:0 20px 14px;font-size:var(--text-sm)}
+.corte b{color:var(--voice-warning)}
+.corte button{margin-top:.5rem}
+@media (max-height:360px){.pie{position:static}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Ir al contenido</a>
+<div class="marco">
+<header class="cab"><a class="marca" href="04-inicio-telefono.html"><svg class="marca-svg" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="M22.300 7.500h4.900L40.200 40.500h-7.400Z"/><path d="M22.300 7.500 24.300 12.600 13.300 40.500H9.700Z"/><path d="M4 28.200h31.500v3.400H4Z"/><path d="M4 22.600h3.400v9H4Z"/></svg><span>Atril</span></a><button type="button" data-theme-toggle>Modo oscuro</button></header><div class="corte" role="status"><b><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 18.500 17.500H1.500Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M10 7.500v5M10 14.300v1.600" stroke="currentColor" stroke-width="2"/></svg> Sin conexión con tu computadora.</b> Podés seguir leyendo esta página. Lo que marques ahora no se guarda.<br><button type="button" data-retry="Todavía no hay conexión.">Probar de nuevo</button></div>
+<main id="principal">
+<p class="camino">Goldstein, 3.ª edición, capítulo 2</p>
+<h1>Principios variacionales</h1>
+<p class="camino">E02, Mecánica analítica, bloque 4 de 8</p>
+<details class="aviso"><summary><span class="aviso-tit"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 18.500 17.500H1.500Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M10 7.500v5M10 14.300v1.600" stroke="currentColor" stroke-width="2"/></svg> Aviso. Sección 2.4, páginas 46 a 48</span></summary><div><p><strong>Mirá primero tu ejemplar.</strong> El pasaje se reescribió entre impresiones. Buscá si varía la integral con los multiplicadores ya adentro:</p><div class="formula" role="group" aria-label="Principio variacional con multiplicadores" tabindex="0"><math display="block"><mrow><mi mathvariant="normal">δ</mi><mo>∫</mo><mo stretchy="false">(</mo><mi>L</mi><mo>+</mo><munder><mo>∑</mo><mi>α</mi></munder><msub><mi>μ</mi><mi>α</mi></msub><msub><mi>f</mi><mi>α</mi></msub><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math></div><p>Con vínculos holónomos, vale. Con vínculos no holónomos, no la tomes como válida: de ahí no salen las ecuaciones correctas. El resto del capítulo no está en duda.</p><p class="fuente">Surge de la fe de erratas archivada y de un cálculo propio. Páginas de la edición de Estados Unidos; Pearson 2014 numera distinto. <b>Sin verificar:</b> qué impresión tenés y el artículo completo de Flannery (2005).</p></div></details>
+<section><h2>Leé con estas preguntas</h2><ol class="preguntas"><li>Cuando variás el camino, ¿qué dejás fijo y qué no?</li><li>¿En qué renglón se usa que las variaciones son independientes?</li><li>Si el lagrangiano no depende de una coordenada, ¿qué se conserva?</li></ol>
+<details><summary>Por qué ahora</summary><div><p>Venís de Gelfand–Fomin 1–2, donde viste demostrada la ecuación de Euler. Acá esa misma ecuación se vuelve ley de movimiento, y de ella salen las simetrías y las leyes de conservación.</p></div></details>
+<details><summary>Antes de leer</summary><div><ul class="prer"><li><b>Necesario.</b> Mecánica newtoniana y ecuaciones diferenciales (E01). Cálculo diferencial de varias variables (bloque 1).</li><li><b>Conviene.</b> Recordar por qué el rotor se anula en una fuerza conservativa. Alcanza con la idea.</li></ul><p class="fuente">Es criterio del mapa: no se encontró una lista declarada en Goldstein.</p></div></details></section>
+<section><h2>El paso de la página 44</h2><p>La <em>acción</em> le asigna un número a cada camino posible entre dos configuraciones fijas:</p><div class="formula" role="group" aria-label="Definición de la acción" tabindex="0"><math display="block"><mrow><mi>S</mi><mo stretchy="false">[</mo><mi>q</mi><mo stretchy="false">]</mo><mo>=</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>t</mi><mn>2</mn></msub></msubsup><mi>L</mi><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>t</mi></mrow></math></div><p>El principio de Hamilton dice que el movimiento real la deja <em>estacionaria</em>: si deformás apenas el camino, <math><mi>S</mi></math> no cambia a primer orden. Estacionaria no quiere decir mínima.</p><p>Deformá el camino, <span class="junto"><math><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>→</mo><msub><mi>q</mi><mi>i</mi></msub><mo>+</mo><mi mathvariant="normal">δ</mi><msub><mi>q</mi><mi>i</mi></msub></mrow></math><span class="coma">,</span></span> e integrá por partes el término con <span class="junto"><math><mrow><mi mathvariant="normal">δ</mi><msub><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mi>i</mi></msub></mrow></math>:</span></p><div class="formula" role="group" aria-label="Variación de la acción" tabindex="0"><math display="block"><mtable columnalign="left" displaystyle="true"><mtr><mtd style="text-align:left"><mrow><mi mathvariant="normal">δ</mi><mi>S</mi><mo>=</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>t</mi><mn>2</mn></msub></msubsup><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo>(</mo><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mspace width="0.22em"/><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mspace width="0" height="1.02em"/><mi>∂</mi><msub><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mi>i</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow><mspace width="0.22em"/><mi mathvariant="normal">δ</mi><msub><mi>q</mi><mi>i</mi></msub><mspace width="0.17em"/><mi>d</mi><mi>t</mi></mrow></mtd></mtr><mtr><mtd style="text-align:left;padding-top:.6em"><mrow><mspace width="2.2em"/><mo form="infix">+</mo><msubsup><mrow><mo>[</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mspace width="0" height="1.02em"/><mi>∂</mi><msub><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mi>i</mi></msub></mrow></mfrac><mspace width="0.22em"/><mi mathvariant="normal">δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo>]</mo></mrow><msub><mi>t</mi><mn>1</mn></msub><msub><mi>t</mi><mn>2</mn></msub></msubsup><mo>=</mo><mn>0</mn></mrow></mtd></mtr></mtable></math></div><p>El corchete se anula porque los extremos están fijos: <span class="junto"><math><mrow><mi mathvariant="normal">δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math>.</span></p>
+<details class="mia" open><summary>Mi nota, página 44</summary><div><p data-note>El término de borde se va porque los extremos están fijos, no porque la variación sea chica. Volver a esto en Hamilton: ¿qué queda fijo ahí, q o también p?</p><button type="button" data-open="dlg-nota">Editar la nota</button></div></details>
+<p>Queda la integral. Si cada <math><mrow><mi mathvariant="normal">δ</mi><msub><mi>q</mi><mi>i</mi></msub></mrow></math> puede variar por su cuenta, cada paréntesis tiene que ser cero:</p><div class="formula" role="group" aria-label="Ecuaciones de Lagrange, una por coordenada" tabindex="0"><math display="block"><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mspace width="0.22em"/><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mspace width="0" height="1.02em"/><mi>∂</mi><msub><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math></div><p>Ese «si» sostiene todo el paso. Con vínculos holónomos lo conseguís eligiendo bien las coordenadas. Con vínculos no holónomos, no.</p><p>Y si <math><mi>L</mi></math> no depende de una coordenada, su momento conjugado se conserva:</p><div class="formula" role="group" aria-label="Conservación del momento conjugado" tabindex="0"><math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msub><mi>q</mi><mi>k</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="0.7em"/><mo>⇒</mo><mspace width="0.7em"/><msub><mi>p</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mspace width="0" height="1.02em"/><mi>∂</mi><msub><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mi>k</mi></msub></mrow></mfrac><mo>=</mo><mtext>constante</mtext></mrow></math></div><p class="fuente">Explicación de Atril, no una cita del libro.</p></section>
+<section class="cierre"><h2>Al cerrar el libro</h2><button type="button" data-open="dlg-nota">Escribir una nota</button><button type="button" data-open="dlg-ej">Abrir un ejercicio</button><button type="button" data-read aria-pressed="false">Marcar como leído</button><fieldset class="compr"><legend>¿Lo comprendiste? <span>Es optativo, va aparte de haberlo leído y no cambia lo que sigue.</span></legend><label><input type="radio" name="compr" value="0"><span>Todavía no</span></label><label><input type="radio" name="compr" value="1"><span>En parte</span></label><label><input type="radio" name="compr" value="2"><span>Lo puedo explicar</span></label></fieldset><a class="boton pri" href="#principal">Seguir con el capítulo 3, fuerza central</a></section>
+</main></div>
+<div class="pie" role="group" aria-label="Tu página y el tutor"><div><div class="num"><button type="button" data-step="-1" aria-label="Página anterior">−</button><input id="pagina" inputmode="numeric" autocomplete="off" value="44" aria-label="Página del libro en la que estás"><button type="button" data-step="1" aria-label="Página siguiente">+</button></div><button type="button" class="guardar" data-save><span>Guardar dónde quedé</span></button><button type="button" class="tut" data-open="dlg-tutor">Tutor</button></div></div>
+<dialog id="dlg-tutor" class="hoja-tutor" aria-labelledby="dt"><div class="dt-cab"><h2 id="dt">Tutor</h2><button type="button" data-close>Cerrar</button></div><p><strong>El tutor necesita tu computadora.</strong></p><p>Ahora no hay conexión con ella. Podés seguir con el libro y preguntarle después.</p><button type="button" data-retry="Todavía no hay conexión.">Probar de nuevo</button></dialog><dialog id="dlg-nota" aria-labelledby="dn"><form data-note-form><h2 id="dn">Tu nota en la página <span data-page>44</span></h2><label for="nota-txt">Texto de la nota</label><textarea id="nota-txt" rows="6">El término de borde se va porque los extremos están fijos, no porque la variación sea chica. Volver a esto en Hamilton: ¿qué queda fijo ahí, q o también p?</textarea><p class="error" role="alert"></p><div class="fila-btn"><button class="pri" type="submit">Guardar nota</button><button type="button" data-close>Cancelar</button></div></form></dialog>
+<dialog id="dlg-ej" aria-labelledby="de"><h2 id="de">Dos lagrangianos, un mismo movimiento</h2><p class="fuente">Ejercicio propuesto, sin revisar.</p><p>Sumale a <math><mi>L</mi></math> la derivada total de una función de las coordenadas y del tiempo:</p><div class="formula" role="group" aria-label="Lagrangiano con una derivada total agregada" tabindex="0"><math display="block"><mrow><msup><mi>L</mi><mo>′</mo></msup><mo>=</mo><mi>L</mi><mo>+</mo><mfrac><mrow><mi>d</mi><mi>F</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math></div><p>Mostrá que los dos describen el mismo movimiento, sin escribir de nuevo las ecuaciones de Lagrange.</p><ol class="pistas"><li hidden>Integrá el término nuevo entre el instante inicial y el final. ¿De qué depende el resultado?</li><li hidden>Los extremos están fijos. ¿Cuánto cambia esa diferencia cuando deformás el camino?</li></ol><div class="fila-btn"><button type="button" class="pri" data-hint>Pedir una pista</button><button type="button" data-close>Volver a la lectura</button></div></dialog><p id="estado" role="status"></p>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const root = document.documentElement, offline = root.dataset.red === 'no';
+  const NO_RED = 'No se guardó: no hay conexión con tu computadora. ';
+  let timer;
+  const say = (text) => {
+    const box = $('#estado');
+    if (!box) return;
+    ($('dialog[open]') ?? document.body).append(box); // un diálogo abierto tapa todo lo que está afuera
+    box.textContent = text; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => box.classList.remove('on'), 6000);
+  };
+  // Claro y oscuro. "#oscuro" o "#claro" en la dirección fuerzan el modo.
+  const paint = (dark) => {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    $$('[data-theme-toggle]').forEach((b) => { b.textContent = dark ? 'Modo claro' : 'Modo oscuro'; });
+  };
+  paint(location.hash === '#oscuro' || (location.hash !== '#claro' && matchMedia('(prefers-color-scheme: dark)').matches));
+  $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => paint(root.dataset.theme !== 'dark')));
+  $$('[data-open]').forEach((b) => b.addEventListener('click', () => $('#' + b.dataset.open).showModal()));
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+
+  // Página del libro físico.
+  const page = $('#pagina');
+  const setPage = (num) => { page.value = num; $$('[data-page]').forEach((e) => { e.textContent = num; }); };
+  const validPage = () => { const num = Number(page.value); return Number.isInteger(num) && num > 0 ? num : null; };
+  if (page) page.addEventListener('change', () => { const num = validPage(); if (num) setPage(num); });
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => { setPage(Math.max(1, (validPage() ?? 44) + Number(b.dataset.step))); say('Página ' + page.value + ', sin guardar todavía.'); }));
+  $$('[data-save]').forEach((b) => b.addEventListener('click', () => {
+    const num = validPage();
+    if (!num) { say('No se guardó: escribí un número de página.'); page.focus(); return; }
+    say(offline ? NO_RED + 'Anotá la ' + num + ' en un papel.' : 'Guardado. La próxima vez seguís en la página ' + num + '.');
+  }));
+  $$('[data-read]').forEach((b) => b.addEventListener('click', () => {
+    if (offline) { say(NO_RED); return; }
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); b.textContent = on ? 'Leído. Deshacer' : 'Marcar como leído';
+    say(on ? 'Capítulo 2 marcado como leído. Si lo comprendiste lo decís vos, aparte.' : 'El capítulo 2 ya no figura como leído.');
+  }));
+  $$('[data-note-form]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (offline) { form.querySelector('.error').textContent = NO_RED + 'Tu texto sigue acá: copialo si vas a cerrar.'; return; }
+    const text = form.querySelector('textarea').value.trim();
+    $$('[data-note]').forEach((p) => { p.textContent = text || 'Todavía no escribiste nada en esta página.'; });
+    form.closest('dialog').close(); say('Nota guardada.');
+  }));
+  $$('[data-hint]').forEach((b) => b.addEventListener('click', () => {
+    const next = $('.pistas li[hidden]');
+    if (next) next.hidden = false;
+    if (!$('.pistas li[hidden]')) { const done = document.createElement('p'); done.textContent = 'No hay más pistas.'; b.nextElementSibling.focus(); b.replaceWith(done); } else b.textContent = 'Pedir otra pista';
+  }));
+
+  // Tutor: el mismo lugar siempre, al pie y a la derecha.
+  $$('button[data-tutor]').forEach((b) => b.addEventListener('click', () => {
+    const body = $('#tutor-cuerpo'), sub = b.querySelector('.sub'), open = body.hidden;
+    body.hidden = !open; b.setAttribute('aria-expanded', open); sub.textContent = open ? 'Cerrar' : sub.dataset.sub;
+  }));
+  // Si el foco del teclado queda debajo del panel, el panel se pliega. Lo escrito no se pierde.
+  document.addEventListener('focusin', (ev) => {
+    const body = $('#tutor-cuerpo');
+    if (!body || body.hidden || ev.target.closest('.tutor, dialog') || !ev.target.matches(':focus-visible')) return;
+    requestAnimationFrame(() => {
+      const a = ev.target.getBoundingClientRect(), z = body.getBoundingClientRect();
+      if (a.right > z.left && a.left < z.right && a.bottom > z.top && a.top < z.bottom) $('button[data-tutor]').click();
+    });
+  });
+  $$('[data-keep]').forEach((b) => b.addEventListener('click', () => say('La explicación quedó en tu cuaderno, junto a la página ' + ((page && page.value) || 44) + '.')));
+  $$('[data-retry]').forEach((b) => b.addEventListener('click', () => say(b.dataset.retry)));
+  $$('[data-later]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const field = form.querySelector('textarea');
+    if (!field.value.trim()) { say('Escribí la pregunta antes de guardarla.'); field.focus(); return; }
+    field.value = ''; say('Quedó entre tus preguntas abiertas.');
+  }));
+  $$('[data-conf]').forEach((form) => form.addEventListener('submit', () => { form.closest('dialog').close(); say('Esto es un boceto: acá la tapa pasaría a mostrar lo que confirmaste.'); }));
+  $$('[data-ask]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const box = form.parentElement.querySelector('.charla'), field = form.querySelector('textarea');
+    if (!field.value.trim()) { field.focus(); return; }
+    const q = document.createElement('p'), a = document.createElement('p');
+    q.className = 'yo'; q.textContent = 'Vos: ' + field.value;
+    a.className = 'el'; a.textContent = 'Esto es un boceto: el tutor todavía no está conectado.';
+    box.append(q, a); field.value = '';
+  }));
+})();
+</script>
+</body>
+</html>

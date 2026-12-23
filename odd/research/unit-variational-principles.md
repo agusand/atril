@@ -1,3 +1,5 @@
+> **Correction, 2026-12-23.** Finding 3 below is wrong. It checked arXiv:0810.3611, another paper by the same authors. The one the map cites, arXiv:0711.3997, does say on its first page that the use of the principle for non-holonomic systems "was later retracted", citing the errata site and Flannery. Checked by the writer of the unit and by the parent. The archived errata contain a correction and do not use that word.
+
 ## Report T1: unit E02, blocks 3–4
 
 Tags: **[V]** verified in text I opened; **[I]** my inference or calculation; **[J]** judgement; **[U]** unverified.

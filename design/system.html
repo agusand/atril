@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atril: sistema de diseño</title>
+<style>
+:root{
+  --paper:light-dark(#f8f9fb,#15171c);
+  --surface:light-dark(#ffffff,#1c1f26);
+  --ink:light-dark(#191c22,#e6e8ec);
+  --ink-soft:light-dark(#575d69,#a4abb8);
+  --line:light-dark(#d5d9e0,#343943);
+  --control:light-dark(#7d8491,#747c8b);
+  --hover:light-dark(#edf0f5,#262a33);
+  --voice-mine:light-dark(#1d3fa6,#a5b9ff);
+  --voice-warning:light-dark(#a8231c,#ff9f92);
+  --voice-tutor:light-dark(#575d69,#a4abb8);
+  --action:light-dark(#1d3fa6,#a5b9ff);
+  --action-hover:light-dark(#142e7e,#c3d0ff);
+  --on-action:light-dark(#ffffff,#10131a);
+  --ribbon:light-dark(#1d3fa6,#2b468f);
+  --ribbon-button:light-dark(#1d3fa6,#1d3fa6);
+  --on-ribbon:light-dark(#ffffff,#ffffff);
+  --font-text:"TeX Gyre Pagella","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,serif;
+  --font-math:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;
+  --text-xs:0.875rem;
+  --text-cover-min:0.75rem;
+  --text-sm:1rem;
+  --text-base:1.125rem;
+  --text-lg:1.25rem;
+  --text-xl:1.5rem;
+  --text-2xl:2.15rem;
+  --text-3xl:3.35rem;
+  --text-display:clamp(2.6rem, 6vw, 5rem);
+  --text-page:4.6rem;
+  --leading-text:1.55;
+  --leading-tight:1.12;
+  --measure:37rem;
+  --margin-col:21rem;
+  --space-1:0.25rem;
+  --space-2:0.5rem;
+  --space-3:0.75rem;
+  --space-4:1rem;
+  --space-5:1.5rem;
+  --space-6:2rem;
+  --space-7:3rem;
+  --space-8:4.5rem;
+  --target:44px;
+  --radius:2px;
+  --radius-cover:2px 5px 5px 2px;
+  --border-control:1px solid var(--control);
+  --border-line:1px solid var(--line);
+  --border-warning:4px double var(--voice-warning);
+  --border-mine:2px solid var(--voice-mine);
+  --border-tutor:1px dashed var(--control);
+  --border-pending:2px dashed var(--control);
+  --border-ledge:3px solid var(--ink);
+  --focus-ring:3px solid var(--action);
+  --focus-offset:3px;
+  --shadow-none:none;
+  --motion-duration:160ms;
+  --motion-ease:ease-out;
+  --motion-duration-reduced:0ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;scroll-padding:24px 0 96px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:var(--text-base);line-height:var(--leading-text);overflow-wrap:break-word;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure{margin:0;padding:0}
+h1,h2,h3{line-height:var(--leading-tight);text-wrap:balance;font-weight:400}
+h1{letter-spacing:-.015em}
+h2{font-style:italic;font-size:var(--text-xl)}
+ul,ol{list-style:none}
+p,li{text-wrap:pretty}
+.junto{white-space:nowrap}
+.coma{margin-left:.12em}
+fieldset{border:0;min-width:0}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button,.boton{display:inline-flex;align-items:center;justify-content:center;min-height:var(--target);padding:.45em 1em;background:transparent;border:var(--border-control);border-radius:var(--radius);color:var(--ink);text-decoration:none;cursor:pointer;text-align:center;line-height:1.25}
+button:hover,.boton:hover{border-color:var(--ink);background:var(--hover)}
+.pri,.boton.pri{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.pri:hover,.boton.pri:hover{background:var(--action-hover);border-color:var(--action-hover)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+textarea,input[inputmode],input[type=text]{background:var(--surface);border:var(--border-control);border-radius:var(--radius);padding:.5em .7em;width:100%}
+textarea{resize:vertical;min-height:var(--target)}
+math{font-family:var(--font-math);font-size:1.06em}
+math[display=block]{font-size:1.16em;margin:0}
+.punto{font-size:1.35em}
+.formula{overflow-x:auto;overflow-y:hidden;padding:.7em .1em;margin:.35em 0}
+.fuente{font-size:var(--text-xs);line-height:1.5;color:var(--ink-soft)}
+.saltar{position:absolute;left:-999px;top:0;background:var(--surface);padding:.8em 1em;z-index:20}
+.saltar:focus{left:8px;top:8px}
+.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.cab{display:flex;align-items:center;gap:.2rem 1.6rem;flex-wrap:wrap;padding:14px clamp(20px,4vw,56px);font-size:var(--text-sm)}
+.marca{font-size:var(--text-xl);font-style:italic;text-decoration:none;min-height:var(--target);display:inline-flex;align-items:center;gap:.35em;margin-right:auto}
+.marca-svg{width:1.25em;height:1.25em}
+.cab nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.cab nav a{display:inline-flex;align-items:center;min-height:var(--target);text-decoration:none}
+.cab nav a:hover,.cab nav a[aria-current]{text-decoration:underline}
+.preguntas{list-style:decimal;padding-left:1.3em}
+.preguntas li{margin-bottom:.3em;padding-left:.2em}
+.compr legend{padding:0;margin-bottom:.4em}
+.compr legend span{display:block;font-size:var(--text-xs);color:var(--ink-soft)}
+.compr label{display:inline-flex;align-items:center;gap:.5em;min-height:var(--target);margin-right:1.3em;cursor:pointer}
+input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--action);flex:none}
+.mia{color:var(--voice-mine);border-left:var(--border-mine);padding-left:var(--space-4)}
+.mia [data-note]{font-style:italic}
+.mia button{color:var(--voice-mine);border-color:var(--voice-mine)}
+.aviso{border-left:var(--border-warning);padding-left:var(--space-4)}
+.aviso-tit{color:var(--voice-warning);font-weight:700;font-style:normal}
+dialog{width:min(36rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:var(--border-control);border-radius:var(--radius);background:var(--surface);color:var(--ink);padding:1.6rem}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog h2{margin-bottom:.6rem}
+dialog p{margin-bottom:.7rem}
+.error:not(:empty){margin:.7rem 0 0;padding-left:var(--space-4);border-left:var(--border-warning);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pistas{list-style:decimal;padding-left:1.4em}
+.pistas li{margin-bottom:.6em}
+.fila-btn{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem}
+.fila-btn p{margin:0;color:var(--ink-soft)}
+.preguntar{display:grid;gap:.5rem;margin:1rem 0 .8rem}
+.preguntar>button{justify-self:start}
+.preguntar .fila-btn{margin-top:.2rem}
+.charla .yo{color:var(--voice-mine);font-style:italic;margin:.8rem 0 .5rem}
+.charla .el,.charla .el p{margin-bottom:.6rem}
+.charla .quien{font-weight:700;font-style:normal}
+#estado{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:min(34rem,calc(100vw - 32px));background:var(--ink);color:var(--paper);padding:.7em 1.1em;border-radius:var(--radius);opacity:0;visibility:hidden;transition:opacity var(--motion-duration) var(--motion-ease);z-index:30;font-size:var(--text-sm)}
+#estado.on{opacity:1;visibility:visible}
+.tutor{position:fixed;z-index:8;bottom:0;right:max(clamp(20px,4vw,56px),calc((100vw - 1360px)/2 + 56px));width:var(--margin-col);display:flex;flex-direction:column-reverse;font-size:var(--text-sm);line-height:1.5;pointer-events:none}
+.tutor>*{pointer-events:auto;background:var(--surface);border:var(--border-tutor)}
+.asa,.asa:hover{border-bottom:0;background:var(--surface)}
+.asa{width:100%;min-height:52px;justify-content:space-between;gap:1rem;padding:.4em 1rem;font-size:var(--text-sm);border-radius:0}
+.asa .nom{font-weight:700}
+.asa .sub{color:var(--voice-tutor);text-align:right}
+.asa:hover .sub{text-decoration:underline;text-underline-offset:.2em}
+.asa:focus-visible{outline-offset:-4px}
+.cuerpo-tutor{max-height:min(calc(100dvh - 130px),560px);overflow:auto;padding:1rem;border-bottom:0}
+.cuerpo-tutor p+p{margin-top:.5rem}
+.cuerpo-tutor .el{color:var(--voice-tutor)}
+.tutor.barra{left:0;right:0;width:auto}
+.barra .asa{border-inline:0;justify-content:flex-end;padding-inline:max(clamp(20px,4vw,56px),calc((100vw - 1240px)/2 + 56px))}
+.barra .cuerpo-tutor{width:min(100%,30rem);margin-left:auto;margin-right:max(0px,calc((100vw - 1240px)/2 + 56px))}
+dialog.hoja-tutor{width:100%;max-width:560px;max-height:86dvh;margin:auto auto 0;padding:1.1rem 1.25rem 1.5rem;border:var(--border-tutor)}
+.dt-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.dt-cab h2{margin:0}
+@media (max-width:1179px){.tutor{left:0;right:0;width:auto}.asa{border-inline:0;justify-content:flex-end;padding-inline:clamp(20px,4vw,56px)}.cuerpo-tutor{width:min(100%,30rem);margin-left:auto}.barra .cuerpo-tutor{margin-right:0}}
+.tapa{container-type:inline-size;position:relative;overflow:clip;aspect-ratio:2/3;width:100%;background:var(--t);color:var(--l);border-radius:var(--radius-cover);display:grid;line-height:1.18}
+.tapa::before{content:"";position:absolute;inset:0 auto 0 10%;width:1px;background:currentColor;opacity:.55}
+.tapa .in{display:grid;grid-template-rows:auto 1fr auto;row-gap:7cqi;padding:7cqi 7cqi 7cqi 17cqi;position:relative;z-index:1;min-width:0}
+.tapa .au{font-size:max(var(--text-cover-min),7cqi)}
+.tapa .ti{font-size:max(.875rem,var(--c,11.5cqi));line-height:1.1;text-wrap:balance}
+.tapa .corto{--c:16cqi}
+.tapa .largo{--c:10cqi}
+.tapa .vo{display:block;font-size:1.7em;line-height:1.05}
+.tapa .ed{font-size:max(var(--text-cover-min),6.2cqi)}
+.tapa .gl{position:absolute;font-style:italic;line-height:1;opacity:.15;user-select:none;font-size:118cqi}
+.f1 .gl{right:-9cqi;bottom:-2cqi}
+.f2 .gl{right:-6cqi;top:2cqi}
+.f3 .gl{left:36cqi;bottom:-4cqi}
+.tapa.f2 .in{grid-template-rows:1fr auto auto}
+.gl.vuelta{transform:rotate(180deg);font-style:normal}
+.tapa.pend{background:var(--surface);color:var(--ink);border:var(--border-pending)}
+.pend .ed{font-weight:700}
+@media (prefers-reduced-motion:reduce){:root{--motion-duration:var(--motion-duration-reduced)}*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+@media (pointer:coarse){:root{--target:48px}}
+@media (forced-colors:active){.senal,.pie{border:1px solid}}
+
+main{max-width:1440px;margin:0 auto;padding:8px clamp(20px,4vw,56px) 72px}
+h1{font-size:var(--text-3xl)}
+.intro{max-width:46rem;margin:.5rem 0 2rem}
+.modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.modo{background:var(--paper);color:var(--ink);border:var(--border-line);padding:24px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:14px 18px;margin:1rem 0 1.6rem}
+.sw li{display:grid;grid-template-columns:44px 1fr;column-gap:10px;line-height:1.3}
+.chip{width:44px;height:44px;border:var(--border-control);grid-row:span 2}
+code{font-family:ui-monospace,Consolas,monospace;font-size:var(--text-xs);overflow-wrap:anywhere}
+small{font-size:var(--text-xs);color:var(--ink-soft)}
+.comp{display:grid;gap:22px}
+.comp .cinta{background:var(--ribbon);color:var(--on-ribbon);padding:16px 16px 34px;width:212px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 20px),0 100%);font-size:var(--text-sm)}
+.cinta input{background:transparent;border:0;border-bottom:1px solid var(--on-ribbon);font-size:var(--text-page);line-height:1;height:84px;padding:0}
+.cinta button{background:var(--on-ribbon);color:var(--ribbon-button);border-color:var(--on-ribbon);width:100%;padding:.4em .2em;margin-top:12px}
+.cinta :focus-visible{outline-color:var(--on-ribbon);outline-offset:-3px}.cinta button:focus-visible{outline-color:var(--ribbon-button);outline-offset:-6px}
+.tut{border:var(--border-tutor);background:var(--surface);color:var(--voice-tutor);padding:var(--space-4)}
+.foco{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.bloque{padding-top:2.6rem}
+.bloque>h2{margin-bottom:.8rem}
+.esc p{line-height:1.15;margin-bottom:.5rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:var(--text-sm)}
+th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:var(--border-line);font-weight:400;overflow-wrap:anywhere}
+th{white-space:nowrap;overflow-wrap:normal}
+.esp{display:flex;flex-wrap:wrap;gap:20px;align-items:end}
+.esp i{display:block;background:var(--action);height:28px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.tapas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:22px 22px}
+.tapas li{border-bottom:var(--border-ledge)}
+.ic{display:flex;gap:20px;align-items:end}
+.ic svg{border-radius:24%}
+@media (max-width:959px){.modos,.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Ir al contenido</a>
+<header class="cab"><span class="marca"><svg class="marca-svg" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="M22.300 7.500h4.900L40.200 40.500h-7.400Z"/><path d="M22.300 7.500 24.300 12.600 13.300 40.500H9.700Z"/><path d="M4 28.200h31.500v3.400H4Z"/><path d="M4 22.600h3.400v9H4Z"/></svg><span>Atril</span></span><button type="button" data-theme-toggle>Modo oscuro</button></header>
+<main id="principal"><h1>Sistema de diseño</h1><p class="intro">Tokens iniciales aprobados. Todavía no existe código de la aplicación. Las reglas completas están en <code>design/system.md</code>.</p>
+<div class="modos"><section class="modo" style="color-scheme:light" aria-label="Modo claro"><h2>Modo claro</h2><ul class="sw"><li><span class="chip" style="background:var(--paper)"></span><code>--paper</code><small>Fondo de toda la aplicación</small></li><li><span class="chip" style="background:var(--surface)"></span><code>--surface</code><small>Campos, diálogos, panel del tutor</small></li><li><span class="chip" style="background:var(--ink)"></span><code>--ink</code><small>Voz del programa: títulos, texto y fórmulas</small></li><li><span class="chip" style="background:var(--ink-soft)"></span><code>--ink-soft</code><small>Texto secundario y procedencia</small></li><li><span class="chip" style="background:var(--line)"></span><code>--line</code><small>Separadores decorativos; nunca el borde de un control</small></li><li><span class="chip" style="background:var(--control)"></span><code>--control</code><small>Borde de botones y campos</small></li><li><span class="chip" style="background:var(--hover)"></span><code>--hover</code><small>Fondo de un botón secundario al pasar el puntero</small></li><li><span class="chip" style="background:var(--voice-mine)"></span><code>--voice-mine</code><small>Mi voz: notas y preguntas propias</small></li><li><span class="chip" style="background:var(--voice-warning)"></span><code>--voice-warning</code><small>Avisos, siempre con ícono y una palabra que lo nombra</small></li><li><span class="chip" style="background:var(--voice-tutor)"></span><code>--voice-tutor</code><small>Voz del tutor, siempre con su nombre y borde punteado</small></li><li><span class="chip" style="background:var(--action)"></span><code>--action</code><small>Acción principal y anillo de foco</small></li><li><span class="chip" style="background:var(--action-hover)"></span><code>--action-hover</code><small>Acción principal al pasar el puntero</small></li><li><span class="chip" style="background:var(--on-action)"></span><code>--on-action</code><small>Texto sobre la acción principal</small></li><li><span class="chip" style="background:var(--ribbon)"></span><code>--ribbon</code><small>Señalador, barra del teléfono e ícono</small></li><li><span class="chip" style="background:var(--ribbon-button)"></span><code>--ribbon-button</code><small>Texto del botón blanco sobre el señalador</small></li><li><span class="chip" style="background:var(--on-ribbon)"></span><code>--on-ribbon</code><small>Texto y foco sobre el señalador</small></li></ul><div class="comp"><div class="cinta"><label for="pga">Estás en la página</label><input id="pga" inputmode="numeric" value="44"><button type="button">Guardar dónde quedé</button></div>
+<div class="mia"><b>Mi nota, página 44</b><p data-note>El término de borde se va porque los extremos están fijos, no porque la variación sea chica. Volver a esto en Hamilton: ¿qué queda fijo ahí, q o también p?</p></div>
+<div class="aviso"><p class="aviso-tit"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 18.500 17.500H1.500Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M10 7.500v5M10 14.300v1.600" stroke="currentColor" stroke-width="2"/></svg> Aviso. Sección 2.4, páginas 46 a 48</p><p><strong>Mirá primero tu ejemplar.</strong> El pasaje se reescribió entre impresiones.</p></div>
+<div class="tut"><b>Tutor</b><p>¿Cuántas coordenadas quedan libres?</p></div>
+<div><ol class="preguntas"><li>Cuando variás el camino, ¿qué dejás fijo y qué no?</li><li>¿En qué renglón se usa que las variaciones son independientes?</li><li>Si el lagrangiano no depende de una coordenada, ¿qué se conserva?</li></ol></div><div><div class="formula" role="group" aria-label="Definición de la acción" tabindex="0"><math display="block"><mrow><mi>S</mi><mo stretchy="false">[</mo><mi>q</mi><mo stretchy="false">]</mo><mo>=</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>t</mi><mn>2</mn></msub></msubsup><mi>L</mi><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>t</mi></mrow></math></div></div>
+<div class="fila-btn"><button type="button" class="pri">Seguir leyendo</button><button type="button">Escribir una nota</button><button type="button" class="foco">Con foco</button></div></div></section><section class="modo" style="color-scheme:dark" aria-label="Modo oscuro"><h2>Modo oscuro</h2><ul class="sw"><li><span class="chip" style="background:var(--paper)"></span><code>--paper</code><small>Fondo de toda la aplicación</small></li><li><span class="chip" style="background:var(--surface)"></span><code>--surface</code><small>Campos, diálogos, panel del tutor</small></li><li><span class="chip" style="background:var(--ink)"></span><code>--ink</code><small>Voz del programa: títulos, texto y fórmulas</small></li><li><span class="chip" style="background:var(--ink-soft)"></span><code>--ink-soft</code><small>Texto secundario y procedencia</small></li><li><span class="chip" style="background:var(--line)"></span><code>--line</code><small>Separadores decorativos; nunca el borde de un control</small></li><li><span class="chip" style="background:var(--control)"></span><code>--control</code><small>Borde de botones y campos</small></li><li><span class="chip" style="background:var(--hover)"></span><code>--hover</code><small>Fondo de un botón secundario al pasar el puntero</small></li><li><span class="chip" style="background:var(--voice-mine)"></span><code>--voice-mine</code><small>Mi voz: notas y preguntas propias</small></li><li><span class="chip" style="background:var(--voice-warning)"></span><code>--voice-warning</code><small>Avisos, siempre con ícono y una palabra que lo nombra</small></li><li><span class="chip" style="background:var(--voice-tutor)"></span><code>--voice-tutor</code><small>Voz del tutor, siempre con su nombre y borde punteado</small></li><li><span class="chip" style="background:var(--action)"></span><code>--action</code><small>Acción principal y anillo de foco</small></li><li><span class="chip" style="background:var(--action-hover)"></span><code>--action-hover</code><small>Acción principal al pasar el puntero</small></li><li><span class="chip" style="background:var(--on-action)"></span><code>--on-action</code><small>Texto sobre la acción principal</small></li><li><span class="chip" style="background:var(--ribbon)"></span><code>--ribbon</code><small>Señalador, barra del teléfono e ícono</small></li><li><span class="chip" style="background:var(--ribbon-button)"></span><code>--ribbon-button</code><small>Texto del botón blanco sobre el señalador</small></li><li><span class="chip" style="background:var(--on-ribbon)"></span><code>--on-ribbon</code><small>Texto y foco sobre el señalador</small></li></ul><div class="comp"><div class="cinta"><label for="pgb">Estás en la página</label><input id="pgb" inputmode="numeric" value="44"><button type="button">Guardar dónde quedé</button></div>
+<div class="mia"><b>Mi nota, página 44</b><p data-note>El término de borde se va porque los extremos están fijos, no porque la variación sea chica. Volver a esto en Hamilton: ¿qué queda fijo ahí, q o también p?</p></div>
+<div class="aviso"><p class="aviso-tit"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 18.500 17.500H1.500Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M10 7.500v5M10 14.300v1.600" stroke="currentColor" stroke-width="2"/></svg> Aviso. Sección 2.4, páginas 46 a 48</p><p><strong>Mirá primero tu ejemplar.</strong> El pasaje se reescribió entre impresiones.</p></div>
+<div class="tut"><b>Tutor</b><p>¿Cuántas coordenadas quedan libres?</p></div>
+<div><ol class="preguntas"><li>Cuando variás el camino, ¿qué dejás fijo y qué no?</li><li>¿En qué renglón se usa que las variaciones son independientes?</li><li>Si el lagrangiano no depende de una coordenada, ¿qué se conserva?</li></ol></div><div><div class="formula" role="group" aria-label="Definición de la acción" tabindex="0"><math display="block"><mrow><mi>S</mi><mo stretchy="false">[</mo><mi>q</mi><mo stretchy="false">]</mo><mo>=</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>t</mi><mn>2</mn></msub></msubsup><mi>L</mi><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mover><mi>q</mi><mo class="punto" stretchy="false">˙</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>t</mi></mrow></math></div></div>
+<div class="fila-btn"><button type="button" class="pri">Seguir leyendo</button><button type="button">Escribir una nota</button><button type="button" class="foco">Con foco</button></div></div></section></div>
+<section class="bloque"><h2>Escala tipográfica</h2><div class="esc"><p style="font-size:var(--text-page)">44 <code>--text-page</code></p><p style="font-size:var(--text-display)">Principios variacionales <code>--text-display</code></p><p style="font-size:var(--text-3xl)">Principios variacionales <code>--text-3xl</code></p><p style="font-size:var(--text-2xl)">Principios variacionales <code>--text-2xl</code></p><p style="font-size:var(--text-xl)">Principios variacionales <code>--text-xl</code></p><p style="font-size:var(--text-lg)">Principios variacionales <code>--text-lg</code></p><p style="font-size:var(--text-base)">Principios variacionales <code>--text-base</code></p><p style="font-size:var(--text-sm)">Principios variacionales <code>--text-sm</code></p><p style="font-size:var(--text-cover-min)">Principios variacionales <code>--text-cover-min</code></p><p style="font-size:var(--text-xs)">Principios variacionales <code>--text-xs</code></p></div></section>
+<section class="bloque"><h2>Espacio</h2><div class="esp"><div><i style="width:var(--space-1)"></i><code>--space-1</code></div><div><i style="width:var(--space-2)"></i><code>--space-2</code></div><div><i style="width:var(--space-3)"></i><code>--space-3</code></div><div><i style="width:var(--space-4)"></i><code>--space-4</code></div><div><i style="width:var(--space-5)"></i><code>--space-5</code></div><div><i style="width:var(--space-6)"></i><code>--space-6</code></div><div><i style="width:var(--space-7)"></i><code>--space-7</code></div><div><i style="width:var(--space-8)"></i><code>--space-8</code></div></div></section>
+<div class="dos"><section class="bloque"><h2>Tipografía</h2><table><tbody><tr><th scope="row"><code>--font-text</code></th><td><code>"TeX Gyre Pagella","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,serif</code></td><td>Todo el texto</td></tr><tr><th scope="row"><code>--font-math</code></th><td><code>"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math</code></td><td>Fórmulas de los artboards (MathML). En la aplicación mandan las fuentes de KaTeX</td></tr><tr><th scope="row"><code>--text-xs</code></th><td><code>0.875rem</code></td><td>Procedencia y ayudas. Es el mínimo fuera de las tapas</td></tr><tr><th scope="row"><code>--text-cover-min</code></th><td><code>0.75rem</code></td><td>Mínimo dentro de una tapa: autor y edición</td></tr><tr><th scope="row"><code>--text-sm</code></th><td><code>1rem</code></td><td>Notas al margen, navegación, botones del señalador</td></tr><tr><th scope="row"><code>--text-base</code></th><td><code>1.125rem</code></td><td>Lectura</td></tr><tr><th scope="row"><code>--text-lg</code></th><td><code>1.25rem</code></td><td>Libro y edición</td></tr><tr><th scope="row"><code>--text-xl</code></th><td><code>1.5rem</code></td><td>Títulos de sección, en cursiva</td></tr><tr><th scope="row"><code>--text-2xl</code></th><td><code>2.15rem</code></td><td>Título de página en el teléfono</td></tr><tr><th scope="row"><code>--text-3xl</code></th><td><code>3.35rem</code></td><td>Título de página en escritorio</td></tr><tr><th scope="row"><code>--text-display</code></th><td><code>clamp(2.6rem, 6vw, 5rem)</code></td><td>La frase del inicio</td></tr><tr><th scope="row"><code>--text-page</code></th><td><code>4.6rem</code></td><td>Número de página del señalador</td></tr><tr><th scope="row"><code>--leading-text</code></th><td><code>1.55</code></td><td>Lectura</td></tr><tr><th scope="row"><code>--leading-tight</code></th><td><code>1.12</code></td><td>Títulos</td></tr><tr><th scope="row"><code>--measure</code></th><td><code>37rem</code></td><td>Ancho máximo de lectura</td></tr><tr><th scope="row"><code>--margin-col</code></th><td><code>21rem</code></td><td>Ancho del margen</td></tr></tbody></table></section><section class="bloque"><h2>Espacio y tamaños</h2><table><tbody><tr><th scope="row"><code>--space-1</code></th><td><code>0.25rem</code></td><td>Entre ícono y palabra</td></tr><tr><th scope="row"><code>--space-2</code></th><td><code>0.5rem</code></td><td>Entre botones</td></tr><tr><th scope="row"><code>--space-3</code></th><td><code>0.75rem</code></td><td>Entre párrafos</td></tr><tr><th scope="row"><code>--space-4</code></th><td><code>1rem</code></td><td>Interior de una nota</td></tr><tr><th scope="row"><code>--space-5</code></th><td><code>1.5rem</code></td><td>Entre bloques</td></tr><tr><th scope="row"><code>--space-6</code></th><td><code>2rem</code></td><td>Entre secciones</td></tr><tr><th scope="row"><code>--space-7</code></th><td><code>3rem</code></td><td>Entre zonas</td></tr><tr><th scope="row"><code>--space-8</code></th><td><code>4.5rem</code></td><td>Cierre de página</td></tr><tr><th scope="row"><code>--target</code></th><td><code>44px</code></td><td>Alto mínimo de un control; 48px con puntero grueso</td></tr></tbody></table></section><section class="bloque"><h2>Radio</h2><table><tbody><tr><th scope="row"><code>--radius</code></th><td><code>2px</code></td><td>Botones, campos, diálogos</td></tr><tr><th scope="row"><code>--radius-cover</code></th><td><code>2px 5px 5px 2px</code></td><td>Tapas: el lomo queda recto</td></tr></tbody></table></section><section class="bloque"><h2>Bordes</h2><table><tbody><tr><th scope="row"><code>--border-control</code></th><td><code>1px solid var(--control)</code></td><td>Botones y campos</td></tr><tr><th scope="row"><code>--border-line</code></th><td><code>1px solid var(--line)</code></td><td>Separadores</td></tr><tr><th scope="row"><code>--border-warning</code></th><td><code>4px double var(--voice-warning)</code></td><td>Aviso: doble, a la izquierda</td></tr><tr><th scope="row"><code>--border-mine</code></th><td><code>2px solid var(--voice-mine)</code></td><td>Mi nota: simple, a la izquierda</td></tr><tr><th scope="row"><code>--border-tutor</code></th><td><code>1px dashed var(--control)</code></td><td>Tutor: punteado</td></tr><tr><th scope="row"><code>--border-pending</code></th><td><code>2px dashed var(--control)</code></td><td>Tapa de un libro sin confirmar</td></tr><tr><th scope="row"><code>--border-ledge</code></th><td><code>3px solid var(--ink)</code></td><td>La repisa donde se apoyan las tapas</td></tr></tbody></table></section><section class="bloque"><h2>Foco</h2><table><tbody><tr><th scope="row"><code>--focus-ring</code></th><td><code>3px solid var(--action)</code></td><td>outline de todo control</td></tr><tr><th scope="row"><code>--focus-offset</code></th><td><code>3px</code></td><td>outline-offset</td></tr></tbody></table></section><section class="bloque"><h2>Sombras</h2><table><tbody><tr><th scope="row"><code>--shadow-none</code></th><td><code>none</code></td><td>Único valor permitido</td></tr></tbody></table></section><section class="bloque"><h2>Movimiento</h2><table><tbody><tr><th scope="row"><code>--motion-duration</code></th><td><code>160ms</code></td><td>Aparición de mensajes</td></tr><tr><th scope="row"><code>--motion-ease</code></th><td><code>ease-out</code></td><td>Curva única</td></tr><tr><th scope="row"><code>--motion-duration-reduced</code></th><td><code>0ms</code></td><td>Con prefers-reduced-motion: reduce</td></tr></tbody></table></section></div>
+<section class="bloque"><h2>Tapas</h2><ul class="tapas"><li><div lang="en" class="tapa f1" style="--t:#20304f;--l:#f7f7f5"><span class="gl " aria-hidden="true">L</span><span class="in"><span class="au">Goldstein, Poole, Safko</span><span class="ti ">Classical Mechanics</span><span class="ed">3.ª edición</span></span></div></li><li><div class="tapa f2" style="--t:#6b3a2a;--l:#f7f7f5"><span class="gl " aria-hidden="true">F</span><span class="in"><span class="au">Feynman, Leighton, Sands</span><span class="ti ">Lecciones de Física <span class="vo">I</span></span><span class="ed">Edición sin registrar</span></span></div></li><li><div class="tapa f3" style="--t:#1f4d46;--l:#f7f7f5"><span class="gl " aria-hidden="true">∫</span><span class="in"><span class="au">Tom M. Apostol</span><span class="ti corto">Calculus <span class="vo">I</span></span><span class="ed">2.ª edición, a confirmar</span></span></div></li><li><div class="tapa f3" style="--t:#b9d3c8;--l:#12302a"><span class="gl " aria-hidden="true">∂</span><span class="in"><span class="au">Tom M. Apostol</span><span class="ti corto">Calculus <span class="vo">II</span></span><span class="ed">2.ª edición, a confirmar</span></span></div></li><li><div class="tapa f1" style="--t:#3b3f6b;--l:#f7f7f5"><span class="gl vuelta" aria-hidden="true">Δ</span><span class="in"><span class="au">Marsden, Tromba</span><span class="ti ">Cálculo Vectorial</span><span class="ed">Edición sin registrar</span></span></div></li><li><div class="tapa f1" style="--t:#5a3560;--l:#f7f7f5"><span class="gl " aria-hidden="true">z</span><span class="in"><span class="au">Zill, Shanahan</span><span class="ti largo">Introducción al Análisis Complejo con Aplicaciones</span><span class="ed">Edición sin registrar</span></span></div></li><li><div lang="en" class="tapa f2" style="--t:#bcd3dc;--l:#15323d"><span class="gl " aria-hidden="true">ω</span><span class="in"><span class="au">George C. King</span><span class="ti ">Vibrations and Waves</span><span class="ed">2009, a confirmar</span></span></div></li><li><div class="tapa f1" style="--t:#dccf9f;--l:#352c0a"><span class="gl " aria-hidden="true">y′</span><span class="in"><span class="au">George F. Simmons</span><span class="ti largo">Ecuaciones Diferenciales con Aplicaciones y Notas Históricas</span><span class="ed">Edición sin registrar</span></span></div></li><li><div class="tapa f3" style="--t:#3f4a53;--l:#f7f7f5"><span class="gl " aria-hidden="true">E</span><span class="in"><span class="au">Halliday, Resnick, Krane</span><span class="ti corto">Física <span class="vo">II</span></span><span class="ed">Versión ampliada</span></span></div></li><li><div class="tapa f2" style="--t:#83450f;--l:#f7f7f5"><span class="gl " aria-hidden="true">T</span><span class="in"><span class="au">Mark W. Zemansky</span><span class="ti ">Calor y Termodinámica</span><span class="ed">Edición sin registrar</span></span></div></li><li><div class="tapa f2" style="--t:#4a5a2a;--l:#f7f7f5"><span class="gl " aria-hidden="true">λ</span><span class="in"><span class="au">Alonso, Finn</span><span class="ti ">Física. Campos y Ondas <span class="vo">II</span></span><span class="ed">Edición sin registrar</span></span></div></li><li><div class="tapa f1 pend"><span class="gl " aria-hidden="true">S</span><span class="in"><span class="au">¿C. J. Adkins?</span><span class="ti ">Termodinámica del Equilibrio</span><span class="ed">Por confirmar</span></span></div></li><li><div class="tapa f1 pend"><span class="gl " aria-hidden="true">k</span><span class="in"><span class="au">¿Sears y Salinger?</span><span class="ti largo">Termodinámica, Teoría Cinética y Termodinámica Estadística</span><span class="ed">Por confirmar</span></span></div></li></ul></section>
+<section class="bloque"><h2>Ícono</h2><div class="ic"><svg width="128" height="128" viewBox="0 0 48 48" role="img" aria-label="Ícono a 128 píxeles"><rect width="48" height="48" fill="#1d3fa6"/><g fill="#ffffff" transform="translate(24 24) scale(0.74) translate(-22.300 -24)"><path d="M22.300 7.500h4.900L40.200 40.500h-7.400Z"/><path d="M22.300 7.500 24.300 12.600 13.300 40.500H9.700Z"/><path d="M4 28.200h31.500v3.400H4Z"/><path d="M4 22.600h3.400v9H4Z"/></g></svg><svg width="72" height="72" viewBox="0 0 48 48" role="img" aria-label="Ícono a 72 píxeles"><rect width="48" height="48" fill="#1d3fa6"/><g fill="#ffffff" transform="translate(24 24) scale(0.74) translate(-22.300 -24)"><path d="M22.300 7.500h4.900L40.200 40.500h-7.400Z"/><path d="M22.300 7.500 24.300 12.600 13.300 40.500H9.700Z"/><path d="M4 28.200h31.500v3.400H4Z"/><path d="M4 22.600h3.400v9H4Z"/></g></svg><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Ícono a 48 píxeles"><rect width="48" height="48" fill="#1d3fa6"/><g fill="#ffffff" transform="translate(24 24) scale(0.74) translate(-22.300 -24)"><path d="M22.300 7.500h4.900L40.200 40.500h-7.400Z"/><path d="M22.300 7.500 24.300 12.600 13.300 40.500H9.700Z"/><path d="M4 28.200h31.500v3.400H4Z"/><path d="M4 22.600h3.400v9H4Z"/></g></svg></div></section></main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const root = document.documentElement, offline = root.dataset.red === 'no';
+  const NO_RED = 'No se guardó: no hay conexión con tu computadora. ';
+  let timer;
+  const say = (text) => {
+    const box = $('#estado');
+    if (!box) return;
+    ($('dialog[open]') ?? document.body).append(box); // un diálogo abierto tapa todo lo que está afuera
+    box.textContent = text; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => box.classList.remove('on'), 6000);
+  };
+  // Claro y oscuro. "#oscuro" o "#claro" en la dirección fuerzan el modo.
+  const paint = (dark) => {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    $$('[data-theme-toggle]').forEach((b) => { b.textContent = dark ? 'Modo claro' : 'Modo oscuro'; });
+  };
+  paint(location.hash === '#oscuro' || (location.hash !== '#claro' && matchMedia('(prefers-color-scheme: dark)').matches));
+  $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => paint(root.dataset.theme !== 'dark')));
+  $$('[data-open]').forEach((b) => b.addEventListener('click', () => $('#' + b.dataset.open).showModal()));
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+
+  // Página del libro físico.
+  const page = $('#pagina');
+  const setPage = (num) => { page.value = num; $$('[data-page]').forEach((e) => { e.textContent = num; }); };
+  const validPage = () => { const num = Number(page.value); return Number.isInteger(num) && num > 0 ? num : null; };
+  if (page) page.addEventListener('change', () => { const num = validPage(); if (num) setPage(num); });
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => { setPage(Math.max(1, (validPage() ?? 44) + Number(b.dataset.step))); say('Página ' + page.value + ', sin guardar todavía.'); }));
+  $$('[data-save]').forEach((b) => b.addEventListener('click', () => {
+    const num = validPage();
+    if (!num) { say('No se guardó: escribí un número de página.'); page.focus(); return; }
+    say(offline ? NO_RED + 'Anotá la ' + num + ' en un papel.' : 'Guardado. La próxima vez seguís en la página ' + num + '.');
+  }));
+  $$('[data-read]').forEach((b) => b.addEventListener('click', () => {
+    if (offline) { say(NO_RED); return; }
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); b.textContent = on ? 'Leído. Deshacer' : 'Marcar como leído';
+    say(on ? 'Capítulo 2 marcado como leído. Si lo comprendiste lo decís vos, aparte.' : 'El capítulo 2 ya no figura como leído.');
+  }));
+  $$('[data-note-form]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (offline) { form.querySelector('.error').textContent = NO_RED + 'Tu texto sigue acá: copialo si vas a cerrar.'; return; }
+    const text = form.querySelector('textarea').value.trim();
+    $$('[data-note]').forEach((p) => { p.textContent = text || 'Todavía no escribiste nada en esta página.'; });
+    form.closest('dialog').close(); say('Nota guardada.');
+  }));
+  $$('[data-hint]').forEach((b) => b.addEventListener('click', () => {
+    const next = $('.pistas li[hidden]');
+    if (next) next.hidden = false;
+    if (!$('.pistas li[hidden]')) { const done = document.createElement('p'); done.textContent = 'No hay más pistas.'; b.nextElementSibling.focus(); b.replaceWith(done); } else b.textContent = 'Pedir otra pista';
+  }));
+
+  // Tutor: el mismo lugar siempre, al pie y a la derecha.
+  $$('button[data-tutor]').forEach((b) => b.addEventListener('click', () => {
+    const body = $('#tutor-cuerpo'), sub = b.querySelector('.sub'), open = body.hidden;
+    body.hidden = !open; b.setAttribute('aria-expanded', open); sub.textContent = open ? 'Cerrar' : sub.dataset.sub;
+  }));
+  // Si el foco del teclado queda debajo del panel, el panel se pliega. Lo escrito no se pierde.
+  document.addEventListener('focusin', (ev) => {
+    const body = $('#tutor-cuerpo');
+    if (!body || body.hidden || ev.target.closest('.tutor, dialog') || !ev.target.matches(':focus-visible')) return;
+    requestAnimationFrame(() => {
+      const a = ev.target.getBoundingClientRect(), z = body.getBoundingClientRect();
+      if (a.right > z.left && a.left < z.right && a.bottom > z.top && a.top < z.bottom) $('button[data-tutor]').click();
+    });
+  });
+  $$('[data-keep]').forEach((b) => b.addEventListener('click', () => say('La explicación quedó en tu cuaderno, junto a la página ' + ((page && page.value) || 44) + '.')));
+  $$('[data-retry]').forEach((b) => b.addEventListener('click', () => say(b.dataset.retry)));
+  $$('[data-later]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const field = form.querySelector('textarea');
+    if (!field.value.trim()) { say('Escribí la pregunta antes de guardarla.'); field.focus(); return; }
+    field.value = ''; say('Quedó entre tus preguntas abiertas.');
+  }));
+  $$('[data-conf]').forEach((form) => form.addEventListener('submit', () => { form.closest('dialog').close(); say('Esto es un boceto: acá la tapa pasaría a mostrar lo que confirmaste.'); }));
+  $$('[data-ask]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const box = form.parentElement.querySelector('.charla'), field = form.querySelector('textarea');
+    if (!field.value.trim()) { field.focus(); return; }
+    const q = document.createElement('p'), a = document.createElement('p');
+    q.className = 'yo'; q.textContent = 'Vos: ' + field.value;
+    a.className = 'el'; a.textContent = 'Esto es un boceto: el tutor todavía no está conectado.';
+    box.append(q, a); field.value = '';
+  }));
+})();
+</script>
+</body>
+</html>
