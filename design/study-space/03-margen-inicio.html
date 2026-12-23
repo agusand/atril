@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margen: inicio</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--texto);font-size:1.125rem;line-height:1.55;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure{margin:0;padding:0}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+ul,ol{list-style:none}
+p,li{text-wrap:pretty}
+.junto{white-space:nowrap}
+.coma{margin-left:.12em}
+.punto{font-size:1.35em}
+.prer+.fuente{margin-top:.6em}
+fieldset{border:0;min-width:0}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button,.boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45em 1em;background:transparent;border:1px solid var(--borde);border-radius:var(--radio);color:var(--tinta);text-decoration:none;cursor:pointer;text-align:center;line-height:1.25}
+button:hover,.boton:hover{border-color:var(--tinta);background:var(--roce)}
+.pri,.boton.pri{background:var(--accion);border-color:var(--accion);color:var(--sobre)}
+.pri:hover,.boton.pri:hover{background:var(--accion-h);border-color:var(--accion-h)}
+button:disabled,button:disabled:hover{cursor:default;background:transparent;border-color:var(--borde);color:var(--suave)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+textarea,input[inputmode]{background:var(--hoja);border:1px solid var(--borde);border-radius:var(--radio);padding:.5em .7em;width:100%}
+textarea{resize:vertical;min-height:44px}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;font-size:1.06em}
+math[display=block]{font-size:1.16em;margin:0}
+.formula{overflow-x:auto;overflow-y:hidden;padding:.7em .1em;margin:.35em 0}
+.fuente{font-size:.875rem;line-height:1.5;color:var(--suave)}
+.saltar{position:absolute;left:-999px;top:0;background:var(--hoja);padding:.8em 1em;z-index:20}
+.saltar:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.compr legend{padding:0;margin-bottom:.4em}
+.compr legend span{display:block;font-size:.875rem;color:var(--suave)}
+.compr label{display:inline-flex;align-items:center;gap:.5em;min-height:44px;margin-right:1.3em;cursor:pointer}
+input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--accion)}
+dialog{width:min(36rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--borde);border-radius:var(--radio);background:var(--hoja);color:var(--tinta);padding:1.6rem}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog h2{font-size:1.45rem;margin-bottom:.6rem}
+dialog p{margin-bottom:.7rem}
+.pistas{list-style:decimal;padding-left:1.4em}
+.pistas li{margin-bottom:.6em}
+.fila-btn{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.preguntar{display:grid;gap:.5rem;margin-top:1rem}
+.preguntar label{font-size:.9375rem}
+.preguntar button{justify-self:start}
+.ojo{margin-top:.8rem}
+#estado{position:fixed;left:50%;bottom:var(--estado-b,20px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--tinta);color:var(--fondo);padding:.7em 1.1em;border-radius:var(--radio);opacity:0;visibility:hidden;transition:opacity .16s;z-index:30;font-size:1rem}
+#estado.on{opacity:1;visibility:visible}
+dialog.hoja-tutor{width:100%;max-width:560px;max-height:88dvh;margin:auto auto 0;padding:1.2rem 1.25rem 1.5rem}
+.dt-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.dt-cab h2{margin:0}
+.charla .yo{font-weight:600;margin:.8rem 0 .5rem}
+.charla .el p{margin-bottom:.6rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (pointer:coarse){button,.boton{min-height:48px}}
+
+:root{
+--texto:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;
+--fondo:light-dark(#f8f9fb,#15171c);--hoja:light-dark(#ffffff,#1c1f26);--tinta:light-dark(#191c22,#e6e8ec);
+--suave:light-dark(#575d69,#a4abb8);--borde:light-dark(#7d8491,#747c8b);--linea:light-dark(#d5d9e0,#343943);--roce:light-dark(#edf0f5,#262a33);
+--cinta:light-dark(#1d3fa6,#2b468f);--azul:light-dark(#1d3fa6,#a5b9ff);--rojo:light-dark(#a8231c,#ff9f92);
+--accion:light-dark(#1d3fa6,#a5b9ff);--accion-h:light-dark(#142e7e,#c3d0ff);--sobre:light-dark(#ffffff,#10131a);--foco:light-dark(#1d3fa6,#a5b9ff);
+--radio:2px}
+.cab{display:flex;align-items:center;gap:.4rem 1.8rem;flex-wrap:wrap;padding:14px clamp(20px,4vw,56px);font-size:1rem}
+.marca{font-size:1.5rem;text-decoration:none;font-style:italic;min-height:44px;display:inline-flex;align-items:center}
+.marca::before{content:"";width:2px;height:1.15em;background:var(--rojo);margin-right:.45em}
+.cab nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-left:auto}
+.cab nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.cab nav a:hover{text-decoration:underline}
+h1{font-weight:400;letter-spacing:-.015em}
+h2{font-weight:400;font-style:italic;font-size:1.5rem}
+em{font-style:italic}
+
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,6vh,72px) clamp(20px,4vw,56px) 80px}
+.seguir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:32px clamp(32px,6vw,96px);align-items:end}
+.camino{color:var(--suave)}
+h1{font-size:clamp(2.5rem,6.4vw,5.4rem);line-height:1.02;margin:.18em 0 .4em}
+.seguir .boton{font-size:1.25rem;padding:.7em 1.3em}
+.nota{color:var(--azul)}
+.nota h2{font-size:1rem;font-weight:700;font-style:normal;margin-bottom:.3rem}
+.nota p{font-style:italic}
+.programas{border-top:1px solid var(--linea);margin-top:clamp(40px,8vh,84px);padding-top:1.6rem}
+.prog{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:6px 32px;align-items:baseline;padding:1.1rem 0}
+.prog+.prog{border-top:1px solid var(--linea)}
+.prog h3{font-size:1.5rem;font-weight:400}
+.prog .boton{align-self:center}
+.margenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,64px);border-top:1px solid var(--linea);margin-top:1rem;padding-top:1.8rem}
+.margenes h2{margin-bottom:.5rem;font-size:1.35rem}
+.margenes li+li{margin-top:.55em}
+.margenes li{line-height:1.45}
+.margenes button{margin-top:.8rem}
+@media (max-width:959px){.seguir{grid-template-columns:minmax(0,1fr)}.margenes{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog h3{grid-column:1/-1}}
+@media (max-width:559px){.cab nav{order:3;width:100%;margin:0}.cab{justify-content:space-between}.prog{grid-template-columns:minmax(0,1fr)}.seguir .boton{width:100%}.prog .boton{justify-self:start}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Ir al contenido</a>
+<header class="cab"><a class="marca" href="03-margen-inicio.html">Margen</a><nav aria-label="Principal"><a href="#programas">Programas</a><a href="#lecturas">Lecturas</a><a href="#cuaderno">Cuaderno</a></nav><button type="button" data-theme-toggle>Modo oscuro</button></header>
+<main id="principal">
+<section class="seguir" aria-labelledby="h"><div><p class="camino">Goldstein, capítulo 2, principios variacionales</p><h1 id="h">Quedaste en la página 44.</h1><a class="boton pri" href="01-margen-escritorio.html">Seguir leyendo</a></div>
+<aside class="nota"><h2>Lo último que anotaste</h2><p>El término de borde se va porque los extremos están fijos, no porque la variación sea chica. Volver a esto en Hamilton: ¿qué queda fijo ahí, q o también p?</p></aside></section>
+<section class="programas" id="programas" aria-label="Programas">
+<div class="prog"><h3>Física y Matemática</h3><p>E02, Mecánica analítica. Después de Goldstein 3 viene Apostol II, para llegar con las matrices listas al cuerpo rígido.</p><a class="boton" href="#programas">Ver el recorrido</a></div>
+<div class="prog"><h3>Filosofía</h3><p class="camino">En pausa. Está todo como lo dejaste.</p><a class="boton" href="#programas">Retomar</a></div>
+</section>
+<div class="margenes">
+<section id="cuaderno"><h2>Preguntas abiertas</h2><ul><li>¿Qué queda fijo en Hamilton, q o también p?</li><li>¿Qué cambia si un extremo del camino queda libre?</li></ul><button type="button" data-tutor>Conversar con el tutor</button></section>
+<section id="lecturas"><h2>Últimas lecturas</h2><ul><li>Gelfand–Fomin, capítulos 1 y 2</li><li>Goldstein, capítulo 1</li><li>Marsden–Tromba, bloque diferencial</li></ul></section>
+<section><h2>Para repasar, si querés</h2><ul><li>¿Por qué las fuerzas internas no mueven el centro de masa?</li><li>¿Cuándo no son paralelos el momento angular y la velocidad angular?</li></ul></section>
+</div>
+</main>
+<dialog id="dlg-tutor" class="hoja-tutor" aria-labelledby="dt"><div class="dt-cab"><h2 id="dt">Tutor</h2><button type="button" data-close>Cerrar</button></div><p class="fuente">Sin una lectura elegida. Contale de qué querés hablar.</p><div class="charla"></div><form class="preguntar" data-ask><label for="tq-m">Tu pregunta</label><textarea id="tq-m" rows="3"></textarea><button type="submit">Preguntar</button></form></dialog>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const root = document.documentElement;
+  let timer;
+  const say = (text) => {
+    const box = $('#estado');
+    if (!box) return;
+    box.textContent = text; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => box.classList.remove('on'), 5000);
+  };
+  // Claro y oscuro. "#oscuro" o "#claro" en la dirección fuerzan el modo.
+  const paint = (dark) => {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    $$('[data-theme-toggle]').forEach((b) => { b.textContent = dark ? 'Modo claro' : 'Modo oscuro'; });
+  };
+  paint(location.hash === '#oscuro' || (location.hash !== '#claro' && matchMedia('(prefers-color-scheme: dark)').matches));
+  $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => paint(root.dataset.theme !== 'dark')));
+
+  $$('[data-open]').forEach((b) => b.addEventListener('click', () => $('#' + b.dataset.open).showModal()));
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+
+  // Página del libro físico.
+  const page = $('#pagina');
+  const setPage = (num) => {
+    page.value = num;
+    $$('[data-page]').forEach((e) => { e.textContent = num; });
+    document.dispatchEvent(new CustomEvent('pagina', { detail: num }));
+  };
+  const validPage = () => { const num = Number(page.value); return Number.isInteger(num) && num > 0 ? num : null; };
+  if (page) page.addEventListener('change', () => { const num = validPage(); if (num) setPage(num); });
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => setPage(Math.max(1, (validPage() ?? 44) + Number(b.dataset.step)))));
+  $$('[data-save]').forEach((b) => b.addEventListener('click', () => {
+    const num = validPage();
+    if (!num) { say('No se guardó: escribí un número de página.'); page.focus(); return; }
+    say('Guardado. La próxima vez seguís en la página ' + num + '.');
+  }));
+
+  $$('[data-read]').forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    b.textContent = on ? 'Leído. Deshacer' : 'Marcar como leído';
+    say(on ? 'Capítulo 2 marcado como leído. Si lo comprendiste lo decís vos, aparte.' : 'El capítulo 2 ya no figura como leído.');
+  }));
+  $$('[data-note-form]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const text = form.querySelector('textarea').value.trim();
+    $$('[data-note]').forEach((p) => { p.textContent = text || 'Todavía no escribiste nada en esta página.'; });
+    form.closest('dialog').close(); say('Nota guardada.');
+  }));
+  $$('[data-hint]').forEach((b) => b.addEventListener('click', () => {
+    const next = $('.pistas li[hidden]');
+    if (next) next.hidden = false;
+    const more = $('.pistas li[hidden]');
+    b.disabled = !more; b.textContent = more ? 'Pedir otra pista' : 'No hay más pistas';
+  }));
+
+  // Tutor: panel al costado si hay lugar; hoja modal si no.
+  $$('[data-keep]').forEach((b) => b.addEventListener('click', () => say('La explicación quedó en tu cuaderno, junto a la página ' + ((page && page.value) || 44) + '.')));
+  $$('[data-ask]').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const box = form.parentElement.querySelector('.charla'), field = form.querySelector('textarea');
+    if (!field.value.trim()) { field.focus(); return; }
+    const q = document.createElement('p'), a = document.createElement('p');
+    q.className = 'yo'; q.textContent = field.value;
+    a.className = 'el'; a.textContent = 'Esto es un boceto: el tutor todavía no está conectado.';
+    box.append(q, a); field.value = '';
+  }));
+  const panel = $('#tutor'), wide = matchMedia('(min-width: 1180px)');
+  const show = (on) => {
+    if (!panel) return;
+    panel.hidden = !on; root.classList.toggle('con-tutor', on);
+    $$('[data-tutor]').forEach((b) => b.setAttribute('aria-expanded', on));
+  };
+  show(wide.matches); wide.addEventListener('change', () => show(wide.matches));
+  $$('[data-tutor]').forEach((b) => b.addEventListener('click', () => {
+    if (!panel || !wide.matches) { $('#dlg-tutor').showModal(); return; }
+    show(panel.hidden);
+    if (!panel.hidden) panel.querySelector('button').focus();
+  }));
+  $$('[data-tutor-close]').forEach((b) => b.addEventListener('click', () => { show(false); const opener = $('[data-tutor]'); if (opener) opener.focus(); }));
+})();
+</script>
+</body>
+</html>

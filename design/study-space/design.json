@@ -1,0 +1,70 @@
+{
+  "title": "Espacio de estudio: tres nombres y tres identidades",
+  "brief": "Tres direcciones para la plataforma personal de estudio, mostradas en el espacio de estudio con un libro físico al lado, en el teléfono y en el inicio. Contenido de la etapa E02, Goldstein capítulo 2. La posición de lectura, la nota, los estados y el programa Filosofía son datos de demostración.",
+  "feature": "odd/tasks/study-base.md",
+  "artboards": [
+    {
+      "file": "01-margen-escritorio.html",
+      "title": "Margen: espacio de estudio",
+      "tradeoff": "Una página anotada donde cada voz tiene su tinta. La mejor para leer y pensar largo; pide desplazarse y el tutor aparece recién junto a su paso.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-margen-telefono.html",
+      "title": "Margen: teléfono",
+      "tradeoff": "Las notas del margen se pliegan dentro del texto. Conserva el hilo; pierde la vista simultánea de texto y margen.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "03-margen-inicio.html",
+      "title": "Margen: inicio",
+      "tradeoff": "Una sola frase dice dónde quedaste. Muy calmo; muestra poco del recorrido.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-atril-escritorio.html",
+      "title": "Atril: espacio de estudio",
+      "tradeoff": "La pantalla sigue al libro página por página. La más unida al libro físico; exige cargar indicaciones por página y por edición, y sirve menos para actividades sin libro.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "05-atril-telefono.html",
+      "title": "Atril: teléfono",
+      "tradeoff": "El teléfono como señalador, con la página al alcance del pulgar. Se maneja con una mano; el pie fijo le quita lugar a la lectura.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "06-atril-inicio.html",
+      "title": "Atril: inicio",
+      "tradeoff": "El libro abierto invita a sentarse. Es la más cálida; el dibujo ocupa lugar y otros programas quedan en segundo plano.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "07-signatura-escritorio.html",
+      "title": "Signatura: espacio de estudio",
+      "tradeoff": "El índice de la etapa se despliega donde estás. La que mejor ubica y escala; es la menos cálida y la lectura compite con los renglones.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "08-signatura-telefono.html",
+      "title": "Signatura: teléfono",
+      "tradeoff": "Todo se pliega bajo un renglón fijo. Muy rápida para buscar; se siente más herramienta que biblioteca.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "09-signatura-inicio.html",
+      "title": "Signatura: inicio",
+      "tradeoff": "Programas, recorrido e índice de conceptos en una página. La más informativa; pide aprender los códigos.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

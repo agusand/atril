@@ -40,7 +40,8 @@ The full verbatim requirements are in `odd/brief.md`; a section number below mak
 - [ ] T4 (S6, S7) Proposed split of the rest of the program. Route: explorer. Depends on nothing. Draft: `odd/content-split-draft.md`; waits for the model unit and the developer's approval.
 - [x] T5 (S8-S10) Stack and personal state options. Route: explorer. Evidence: `docs/research/stack-and-personal-state.md`; decision 3 adopted by the developer.
 - [ ] T6 (S8-S10) Independent programs and separate personal state built. Route: worker. Depends on T5 and the developer's decision.
-- [ ] T7 (S11-S13) Name and identity directions in `design/`. Route: worker.
+- [x] T7 (S11-S13) Name and identity directions in `design/`. Route: worker. Delivered: `design/study-space/`, nine artboards; the developer chose: name Atril, visual direction Margen with the page control of Atril on the phone.
+- [ ] T8 (S11-S13) The chosen identity unified in `design/atril/`, with a design system, book covers, library and the installed application. Route: worker. Depends on T7.
 
 ## Log
 
@@ -49,3 +50,5 @@ The full verbatim requirements are in `odd/brief.md`; a section number below mak
 - 2026-12-23, developer's answers (verbatim options): stack, "Sí, la apruebo (recomendada)"; notes outside the application, "Sí, como archivos Markdown (recomendada)"; second backup copy, "Lo decido más adelante". Decision 3 adopted.
 - 2026-12-23, checked on the developer's computer: `node:sqlite` with SQLite 3.54.1, search without accents, rollback, `backup()` and `VACUUM INTO` work. Tailscale HTTPS is on, and its root address already serves another application of the developer: this one must use its own port and never replace that one. The computer has a single disk.
 - 2026-12-23: the research for the model unit found that Noether's theorem is outside the chosen readings (Goldstein 13.7, Gelfand-Fomin 20), that section 2.4 changed between printings, and that the map attributes to Cronström and Raita a retraction that their paper does not state. The unit supplies Noether and the map is corrected in T2.
+- 2026-12-23: identity directions delivered in `design/study-space/`: Margen (01 desktop, 02 phone, 03 home), Atril (04, 05, 06), Signatura (07, 08, 09). The parent looked at the desktop artboards in both modes, the phones in light mode, and the Margen, Atril and Signatura homes in dark mode. Seen: in 08 at 390 px the title touches the page box. Not designed yet: book covers and the installed PWA. Name availability was not checked. The page, note, states and paused program are demonstration data, and the physics text has had no academic review.
+- 2026-12-23, developer's choice (verbatim options): visual direction, "Margen, con el control de página de Atril (recomendada)"; name, "Atril". `design/study-space/` stays as the record of the alternatives; T8 unifies the choice.
