@@ -1,0 +1,736 @@
+{
+  "title": "exercise",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "number",
+          "const": 1,
+          "description": "Version of the file format."
+        },
+        "kind": {
+          "type": "string",
+          "const": "exercise",
+          "description": "What this file defines."
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "$ref": "#/$defs/Prose"
+        },
+        "motivation": {
+          "$ref": "#/$defs/Prose"
+        },
+        "objective": {
+          "description": "What the exercise teaches or reveals.",
+          "$ref": "#/$defs/Prose"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConceptUse"
+          }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prerequisite"
+          }
+        },
+        "difficulty": {
+          "$ref": "#/$defs/Difficulty"
+        },
+        "hints": {
+          "description": "From the lightest to the most revealing. They are shown one at a time.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "solution": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "description": "The result, in short.",
+              "$ref": "#/$defs/Prose"
+            },
+            "reasoning": {
+              "description": "How to reach it, step by step.",
+              "$ref": "#/$defs/Prose"
+            },
+            "verification": {
+              "description": "Whether the solution was checked.",
+              "$ref": "#/$defs/Verification"
+            }
+          },
+          "required": [
+            "answer"
+          ],
+          "additionalProperties": false
+        },
+        "frequentMistakes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "elaboration": {
+          "$ref": "#/$defs/Elaboration"
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Review"
+          }
+        },
+        "verification": {
+          "description": "Covers the statement and the source, not the solution.",
+          "$ref": "#/$defs/Verification"
+        },
+        "origin": {
+          "type": "string",
+          "const": "original"
+        },
+        "statement": {
+          "$ref": "#/$defs/Prose"
+        },
+        "source": {
+          "description": "What inspired it, if anything.",
+          "$ref": "#/$defs/ExerciseSource"
+        },
+        "licence": {
+          "$ref": "#/$defs/Licence"
+        }
+      },
+      "required": [
+        "format",
+        "kind",
+        "id",
+        "title",
+        "origin",
+        "statement"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "number",
+          "const": 1,
+          "description": "Version of the file format."
+        },
+        "kind": {
+          "type": "string",
+          "const": "exercise",
+          "description": "What this file defines."
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "$ref": "#/$defs/Prose"
+        },
+        "motivation": {
+          "$ref": "#/$defs/Prose"
+        },
+        "objective": {
+          "description": "What the exercise teaches or reveals.",
+          "$ref": "#/$defs/Prose"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConceptUse"
+          }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prerequisite"
+          }
+        },
+        "difficulty": {
+          "$ref": "#/$defs/Difficulty"
+        },
+        "hints": {
+          "description": "From the lightest to the most revealing. They are shown one at a time.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "solution": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "description": "The result, in short.",
+              "$ref": "#/$defs/Prose"
+            },
+            "reasoning": {
+              "description": "How to reach it, step by step.",
+              "$ref": "#/$defs/Prose"
+            },
+            "verification": {
+              "description": "Whether the solution was checked.",
+              "$ref": "#/$defs/Verification"
+            }
+          },
+          "required": [
+            "answer"
+          ],
+          "additionalProperties": false
+        },
+        "frequentMistakes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "elaboration": {
+          "$ref": "#/$defs/Elaboration"
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Review"
+          }
+        },
+        "verification": {
+          "description": "Covers the statement and the source, not the solution.",
+          "$ref": "#/$defs/Verification"
+        },
+        "origin": {
+          "type": "string",
+          "const": "reproduced",
+          "description": "Copied, translated or adapted from a source whose terms allow it."
+        },
+        "statement": {
+          "$ref": "#/$defs/Prose"
+        },
+        "source": {
+          "$ref": "#/$defs/ExerciseSource"
+        },
+        "licence": {
+          "$ref": "#/$defs/Licence"
+        }
+      },
+      "required": [
+        "format",
+        "kind",
+        "id",
+        "title",
+        "origin",
+        "statement",
+        "source",
+        "licence"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "number",
+          "const": 1,
+          "description": "Version of the file format."
+        },
+        "kind": {
+          "type": "string",
+          "const": "exercise",
+          "description": "What this file defines."
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "$ref": "#/$defs/Prose"
+        },
+        "motivation": {
+          "$ref": "#/$defs/Prose"
+        },
+        "objective": {
+          "description": "What the exercise teaches or reveals.",
+          "$ref": "#/$defs/Prose"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConceptUse"
+          }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prerequisite"
+          }
+        },
+        "difficulty": {
+          "$ref": "#/$defs/Difficulty"
+        },
+        "hints": {
+          "description": "From the lightest to the most revealing. They are shown one at a time.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "solution": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "description": "The result, in short.",
+              "$ref": "#/$defs/Prose"
+            },
+            "reasoning": {
+              "description": "How to reach it, step by step.",
+              "$ref": "#/$defs/Prose"
+            },
+            "verification": {
+              "description": "Whether the solution was checked.",
+              "$ref": "#/$defs/Verification"
+            }
+          },
+          "required": [
+            "answer"
+          ],
+          "additionalProperties": false
+        },
+        "frequentMistakes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "elaboration": {
+          "$ref": "#/$defs/Elaboration"
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Review"
+          }
+        },
+        "verification": {
+          "description": "Covers the statement and the source, not the solution.",
+          "$ref": "#/$defs/Verification"
+        },
+        "origin": {
+          "type": "string",
+          "const": "referenced",
+          "description": "Protected text: only its precise location is recorded, never the statement."
+        },
+        "statement": {
+          "description": "Not allowed: the text is protected.",
+          "not": {}
+        },
+        "source": {
+          "$ref": "#/$defs/PreciseExerciseSource"
+        },
+        "licence": {
+          "$ref": "#/$defs/Licence"
+        }
+      },
+      "required": [
+        "format",
+        "kind",
+        "id",
+        "title",
+        "origin",
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "description": "An exercise. Hints and solution are content; attempts and answers are personal state.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "description": "Permanent identifier of at most 64 characters. It never changes when the title or the position does, and is never reused."
+    },
+    "Prose": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Text for the learner. Markdown is allowed, with formulas between $ or $$."
+    },
+    "ConceptUse": {
+      "type": "object",
+      "properties": {
+        "concept": {
+          "$ref": "#/$defs/Id"
+        },
+        "treatments": {
+          "$ref": "#/$defs/Treatments"
+        },
+        "note": {
+          "$ref": "#/$defs/Prose"
+        }
+      },
+      "required": [
+        "concept"
+      ],
+      "additionalProperties": false,
+      "description": "A concept of the catalogue and how it is treated here."
+    },
+    "Treatments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "overview",
+          "intuitive",
+          "formal",
+          "proof",
+          "applied"
+        ]
+      },
+      "description": "How a concept is treated: read about it, understand it intuitively, study it formally, prove its results, apply it. They are not a scale; list every one that applies."
+    },
+    "Prerequisite": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/KnowledgeReference"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "strict",
+            "recommended",
+            "acquired-during",
+            "deepened-later",
+            "review"
+          ],
+          "description": "strict: needed before starting. recommended: helps, not needed. acquired-during: learned in this same activity. deepened-later: comes back later in more depth. review: already known, worth refreshing."
+        },
+        "treatments": {
+          "description": "The treatment that is needed, when it matters.",
+          "$ref": "#/$defs/Treatments"
+        },
+        "neededFor": {
+          "description": "The chapters or sections that need it, when not all do.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PartReference"
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/Prose"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        }
+      },
+      "required": [
+        "target",
+        "relation"
+      ],
+      "additionalProperties": false,
+      "description": "Knowledge related to starting an activity, an exercise or a stage."
+    },
+    "KnowledgeReference": {
+      "type": "string",
+      "pattern": "^(?:concept:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|activity:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|stage:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|edition:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|part:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*)$",
+      "description": "Where some knowledge lives: a concept, an activity, a stage of a program, an edition or one of its parts."
+    },
+    "PartReference": {
+      "type": "string",
+      "pattern": "^(?:part:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*)$",
+      "description": "Part of an edition, written part:<work>/<edition>/<id>."
+    },
+    "Verification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "verified"
+            },
+            "sources": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Source"
+              }
+            },
+            "checkedOn": {
+              "$ref": "#/$defs/Date"
+            },
+            "note": {
+              "description": "What exactly was checked, and what was not.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "status",
+            "sources",
+            "checkedOn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "unverified"
+            },
+            "sources": {
+              "description": "Sources to check, or consulted without settling the claim.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Source"
+              }
+            },
+            "note": {
+              "description": "Where the claim comes from and what is still to be checked.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Whether the claims of the object that carries it were checked against a source. A claim without this block is unverified."
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "citation": {
+          "description": "What was consulted, precise enough for someone else to find it.",
+          "$ref": "#/$defs/Prose"
+        },
+        "url": {
+          "$ref": "#/$defs/WebUrl"
+        },
+        "locator": {
+          "description": "Where in the source: page, section, problem number, file, line.",
+          "$ref": "#/$defs/Prose"
+        }
+      },
+      "required": [
+        "citation"
+      ],
+      "additionalProperties": false,
+      "description": "Where a claim or a text comes from."
+    },
+    "WebUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Complete http or https address.",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://"
+    },
+    "Date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "Date as YYYY-MM-DD."
+    },
+    "Difficulty": {
+      "type": "string",
+      "enum": [
+        "introductory",
+        "moderate",
+        "challenging",
+        "advanced"
+      ],
+      "description": "Estimated difficulty for the intended learner."
+    },
+    "Elaboration": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "designed",
+          "researched",
+          "bibliography-selected",
+          "bibliography-verified",
+          "chapters-verified",
+          "prerequisites-reviewed",
+          "exercises-included",
+          "solutions-verified",
+          "evaluations-included"
+        ]
+      },
+      "description": "Milestones of content work already reached. List only what was really done."
+    },
+    "Review": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "description": "Who reviewed it. Someone, or some agent, other than the author.",
+          "$ref": "#/$defs/Prose"
+        },
+        "reviewedOn": {
+          "$ref": "#/$defs/Date"
+        },
+        "note": {
+          "description": "What the review covered, when it was not everything.",
+          "$ref": "#/$defs/Prose"
+        }
+      },
+      "required": [
+        "reviewer",
+        "reviewedOn"
+      ],
+      "additionalProperties": false,
+      "description": "An academic review that was completed."
+    },
+    "ExerciseSource": {
+      "type": "object",
+      "properties": {
+        "citation": {
+          "description": "What it is, precise enough to find it. Needed only when the catalogue does not have it.",
+          "$ref": "#/$defs/Prose"
+        },
+        "edition": {
+          "$ref": "#/$defs/EditionPath"
+        },
+        "part": {
+          "description": "Chapter or section of that edition.",
+          "$ref": "#/$defs/Id"
+        },
+        "locator": {
+          "description": "Where exactly: problem number, page.",
+          "$ref": "#/$defs/Prose"
+        },
+        "url": {
+          "$ref": "#/$defs/WebUrl"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "citation"
+              ]
+            },
+            {
+              "required": [
+                "edition"
+              ]
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "edition"
+              ]
+            },
+            {
+              "not": {
+                "required": [
+                  "part"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Where the exercise comes from: an edition of the catalogue, or a citation."
+    },
+    "EditionPath": {
+      "type": "string",
+      "pattern": "^(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "description": "Edition of a work in the catalogue, written <work>/<edition>."
+    },
+    "Licence": {
+      "type": "object",
+      "properties": {
+        "terms": {
+          "$ref": "#/$defs/Prose"
+        },
+        "url": {
+          "$ref": "#/$defs/WebUrl"
+        }
+      },
+      "required": [
+        "terms"
+      ],
+      "additionalProperties": false,
+      "description": "Licence or conditions under which the text may be used."
+    },
+    "PreciseExerciseSource": {
+      "type": "object",
+      "properties": {
+        "citation": {
+          "description": "What it is, precise enough to find it. Needed only when the catalogue does not have it.",
+          "$ref": "#/$defs/Prose"
+        },
+        "edition": {
+          "$ref": "#/$defs/EditionPath"
+        },
+        "part": {
+          "description": "Chapter or section of that edition.",
+          "$ref": "#/$defs/Id"
+        },
+        "locator": {
+          "description": "Where exactly: problem number, page.",
+          "$ref": "#/$defs/Prose"
+        },
+        "url": {
+          "$ref": "#/$defs/WebUrl"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "citation"
+              ]
+            },
+            {
+              "required": [
+                "edition"
+              ]
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "edition"
+              ]
+            },
+            {
+              "not": {
+                "required": [
+                  "part"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "part"
+              ]
+            },
+            {
+              "required": [
+                "locator"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "Where to find the exercise, with its exact place: a part or a locator."
+    }
+  }
+}

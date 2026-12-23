@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../../schemas/activity.schema.json
+format: 1
+kind: activity
+id: software.yaml-pipeline-analysis
+type: code-analysis
+title: "De texto a documento: la tubería de la biblioteca yaml"
+summary: Seguir un texto YAML por las tres etapas que lo convierten en datos y juzgar por qué están separadas.
+objectives:
+  - Dibujar el recorrido de un texto desde la función pública hasta el resultado.
+  - Explicar qué sabe cada etapa y qué ignora a propósito.
+  - Evaluar la decisión de acumular errores en vez de detenerse en el primero.
+motivation: |
+  "Separar responsabilidades" es fácil de decir y difícil de ver. Esta biblioteca lo muestra a una escala que se puede
+  leer en una tarde, y cada etapa se puede usar por separado para comprobar lo que se cree haber entendido.
+instructions: |
+  Instalá la versión exacta en una carpeta vacía con `npm install yaml@2.9.1` y abrí `node_modules/yaml/dist`.
+
+  1. Empezá por `parseDocument` en `public-api.js` y anotá qué objetos crea y en qué orden los conecta.
+  2. Leé el comentario inicial de `lexer.js` y después `lex` y `parseNext`. No intentes entender cada caso.
+  3. En `parser.js` mirá `parse`, `next` y `pop`. Buscá qué se guarda en `stack`.
+  4. En `composer.js` leé `next`. Seguí el caso `document` hasta `compose-doc.js`.
+  5. Escribí un programa corto que imprima la salida de cada etapa para un texto de una línea con un comentario.
+deliverables:
+  - Un diagrama con las etapas y el tipo de dato que pasa entre ellas.
+  - Una página que defienda o critique una de las decisiones, con referencias a funciones concretas.
+resources:
+  - edition: yaml-library/v2.9.1
+    role: core
+    parts: [public-api, lexer, parser, composer, compose-doc]
+    attention:
+      - parts: [public-api]
+        note: "`parseDocument` conecta las etapas en pocas líneas. Es el mejor mapa de la arquitectura."
+      - parts: [composer]
+        note: El constructor define `onError`, que agrega errores a una lista. No hay ninguna excepción en ese camino.
+    skippable:
+      - parts: [lexer]
+        note: El detalle de los escalares de bloque y de texto plano. Alcanza con entender la máquina de estados.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Paquete npm yaml 2.9.1
+          locator: dist/public-api.js, dist/parse/lexer.js, dist/parse/parser.js, dist/compose/composer.js, dist/compose/compose-doc.js
+      note: Se comprobó en el código que existen las funciones citadas y que hacen lo que se dice.
+  - edition: yaml-library/v2.9.1
+    role: supplementary
+    parts: [errors, line-counter, resolve-block-map, cst-stringify]
+    note: Para seguir un error desde que se detecta hasta que tiene línea y columna.
+prerequisites:
+  - target: concept:generator
+    relation: strict
+    treatments: [applied]
+    note: Las tres etapas usan `function*` y `yield*`.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Paquete npm yaml 2.9.1
+          locator: "métodos lex, parse y compose"
+  - target: concept:abstract-syntax-tree
+    relation: acquired-during
+  - target: concept:concrete-syntax-tree
+    relation: acquired-during
+concepts:
+  - { concept: pipeline-architecture, treatments: [intuitive, applied] }
+  - { concept: concrete-syntax-tree, treatments: [intuitive] }
+  - { concept: abstract-syntax-tree, treatments: [intuitive] }
+  - { concept: error-accumulation, treatments: [applied] }
+understandingCriteria:
+  - Puede decir qué etapa habría que tocar para un cambio dado, y cuáles no se enterarían.
+  - Puede explicar para qué sirve conservar espacios y comentarios en un árbol.
+  - Puede nombrar un costo real de esta separación.
+difficulty: challenging
+exercises: [software.trace-one-line]
+evaluations: [software.pipeline-defence]
+elaboration: [designed, researched, exercises-included, solutions-verified, evaluations-included]
+verification:
+  status: unverified
+  note: Los datos sobre el código se comprobaron. La propuesta pedagógica no tiene revisión externa.

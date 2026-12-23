@@ -1,0 +1,59 @@
+{
+  "title": "dimensions",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "number",
+      "const": 1,
+      "description": "Version of the file format."
+    },
+    "kind": {
+      "type": "string",
+      "const": "dimensions",
+      "description": "What this file defines."
+    },
+    "dimensions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/Id"
+          },
+          "name": {
+            "$ref": "#/$defs/Prose"
+          },
+          "description": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "kind",
+    "dimensions"
+  ],
+  "additionalProperties": false,
+  "description": "Dimensions of evidence of learning, such as reasoning or application, shared by programs.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "description": "Permanent identifier of at most 64 characters. It never changes when the title or the position does, and is never reused."
+    },
+    "Prose": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Text for the learner. Markdown is allowed, with formulas between $ or $$."
+    }
+  }
+}

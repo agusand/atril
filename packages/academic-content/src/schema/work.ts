@@ -1,0 +1,65 @@
+import { z } from "zod";
+import { envelope, id, prose, proseList, verification, webUrl } from "./common.ts";
+
+const part = z
+  .strictObject({
+    id: id.describe("Unique in the whole edition, not only among its siblings."),
+    type: z.enum(["part", "chapter", "section", "appendix", "lecture", "module", "directory", "file", "other"]),
+    number: prose.optional().describe('Number as printed, quoted: "7", "7.10", "A".'),
+    title: prose.optional().describe("Title as printed, in the language of the edition."),
+    url: webUrl.optional(),
+    verification: verification.optional().describe("Covers this part and the parts inside it that do not carry their own."),
+    get parts() {
+      return z.array(part).optional();
+    },
+  })
+  .meta({ id: "Part", description: "Chapter, section or any other division of an edition." });
+
+export type Part = z.infer<typeof part>;
+
+const edition = z
+  .strictObject({
+    id: id.describe("Unique in the work."),
+    title: prose.optional().describe("Title of this edition when it differs from the work, for example a translation."),
+    designation: prose.optional().describe('Edition statement or version: "3rd edition", "v2.9.1".'),
+    language: z
+      .string()
+      .regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/, 'Use a language tag such as "en", "es" or "pt-BR".')
+      .optional(),
+    publisher: prose.optional(),
+    year: z.int().optional(),
+    isbn: z
+      .array(z.string().regex(/^(?:\d{9}[\dX]|\d{13})$/, "Write the 10 or 13 characters without hyphens, between quotes."))
+      .optional(),
+    translators: proseList.optional(),
+    editors: proseList.optional(),
+    url: webUrl.optional(),
+    access: z
+      .strictObject({
+        cost: z.enum(["free", "paid"]),
+        terms: prose.optional().describe("Licence or conditions of use."),
+      })
+      .optional()
+      .describe("How anyone can obtain it. Whether the learner owns it is personal state and does not belong here."),
+    note: prose.optional(),
+    verification: verification.optional().describe("Covers the bibliographic data of the edition, not its contents."),
+    contents: z.array(part).optional().describe("Only the parts that some program needs to name."),
+    contentsVerification: verification.optional().describe("Covers every part that does not carry or inherit its own."),
+  })
+  .meta({ id: "Edition", description: "Edition, translation or version of a work." });
+
+export const work = z.strictObject({
+  ...envelope("work"),
+  id,
+  type: z.enum([
+    "book", "paper", "article", "course", "video", "documentation", "code-repository", "website", "other",
+  ]),
+  title: prose,
+  authors: proseList.optional(),
+  year: z.int().optional().describe("Year of first publication."),
+  description: prose.optional(),
+  editions: z.array(edition).min(1),
+  verification: verification.optional().describe("Covers the title, authors and year of the work."),
+}).meta({ description: "A work of the shared catalogue: book, paper, course, code repository or any other resource." });
+
+export type Work = z.infer<typeof work>;

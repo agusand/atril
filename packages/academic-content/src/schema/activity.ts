@@ -1,0 +1,56 @@
+import { z } from "zod";
+import {
+  conceptUse, difficulty, envelope, id, knowledgeReference, prerequisite, prose, proseList, verification, workRecord,
+} from "./common.ts";
+import { resource } from "./resource.ts";
+
+const connections = z.array(z.strictObject({ target: knowledgeReference, note: prose }));
+
+const fields = {
+  ...envelope("activity"),
+  id,
+  title: prose,
+  summary: prose.optional(),
+  objectives: proseList.optional(),
+  motivation: prose.optional().describe("Why this is worth doing, and why now."),
+  instructions: prose.optional().describe("How to carry it out."),
+  deliverables: proseList.optional().describe("What the learner produces."),
+  prerequisites: z.array(prerequisite).optional(),
+  concepts: z.array(conceptUse).optional().describe("Central concepts."),
+  connections: z
+    .strictObject({
+      earlier: connections.optional().describe("Links with previous knowledge."),
+      later: connections.optional().describe("Links with what comes afterwards."),
+    })
+    .optional(),
+  understandingCriteria: proseList.optional().describe("What the learner can do after understanding it."),
+  difficulty: difficulty.optional(),
+  exercises: z.array(id).optional(),
+  evaluations: z.array(id).optional(),
+  ...workRecord,
+  verification: verification.optional().describe("Covers the claims of this file that do not carry their own state."),
+};
+
+const resources = z.array(resource);
+
+export const activity = z.discriminatedUnion("type", [
+  z.strictObject({ ...fields, type: z.literal("reading"), resources: resources.min(1).describe("What is read.") }),
+  z.strictObject({
+    ...fields,
+    type: z.enum([
+      "lecture", "course", "proof", "conceptual-problem", "problem-solving", "experiment", "simulation", "project", "code-analysis",
+      "case-study", "essay", "debate", "assessment", "review",
+    ]),
+    resources: resources.optional(),
+  }),
+  z.strictObject({
+    ...fields,
+    type: z.literal("custom"),
+    customType: z
+      .strictObject({ name: prose, description: prose })
+      .describe("A kind of activity that the other types do not describe."),
+    resources: resources.optional(),
+  }),
+]).meta({ description: "A learning activity of any kind. Every kind has the same fields." });
+
+export type Activity = z.infer<typeof activity>;

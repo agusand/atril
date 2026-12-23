@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/concepts.schema.json
+format: 1
+kind: concepts
+concepts:
+  - id: pipeline-architecture
+    name: Arquitectura de tuberías y filtros
+    aliases: [Pipes and filters]
+    description: Un proceso dividido en etapas independientes, donde la salida de cada una es la entrada de la siguiente.
+  - id: generator
+    name: Generador
+    aliases: [Generator function]
+    description: Función que entrega sus resultados de a uno y queda en pausa hasta que se le pide el siguiente.
+  - id: concrete-syntax-tree
+    name: Árbol de sintaxis concreta
+    aliases: [CST]
+    description: Representación de un texto que conserva todo lo escrito, incluidos espacios y comentarios.
+  - id: abstract-syntax-tree
+    name: Árbol de sintaxis abstracta
+    aliases: [AST]
+    description: Representación del significado de un texto, sin los detalles de cómo se escribió.
+  - id: error-accumulation
+    name: Acumulación de errores
+    description: Estrategia de registrar los errores y seguir procesando, en lugar de detenerse en el primero.

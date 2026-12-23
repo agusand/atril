@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../../schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: software.trace-one-line
+title: Seguir una línea por toda la tubería
+origin: original
+objective: Predecir el resultado de cada etapa antes de verlo.
+statement: |
+  Tomá el texto `a: 1 # uno` seguido de un salto de línea.
+
+  1. Antes de ejecutar nada, escribí qué lista de fragmentos creés que entrega `new Lexer().lex(texto)`.
+  2. ¿Cuántos elementos entrega `new Parser().parse(texto)`? ¿Dónde quedó el comentario?
+  3. ¿Se puede reconstruir el texto original a partir de esa salida? ¿Y a partir de `toJS()`?
+  4. Repetí con un texto que tenga una clave repetida y una lista sin cerrar. ¿Cuántos errores informa `parseDocument`?
+concepts:
+  - { concept: pipeline-architecture, treatments: [applied] }
+  - { concept: concrete-syntax-tree, treatments: [applied] }
+  - { concept: error-accumulation, treatments: [applied] }
+prerequisites:
+  - { target: concept:generator, relation: strict }
+difficulty: moderate
+hints:
+  - Los generadores se pueden convertir en listas con `[...generador]`.
+  - El lexer también entrega caracteres de control que no están en el texto. El comentario de la clase `Lexer` los explica.
+  - La biblioteca exporta `CST.stringify`, que vuelve a unir los fragmentos de un token.
+solution:
+  answer: |
+    El lexer entrega diez fragmentos, el parser un solo token `document`, y el texto se reconstruye exacto desde el árbol
+    concreto pero no desde `toJS()`. El texto con dos fallas informa los dos errores.
+  reasoning: |
+    1. La salida es `\x02`, `\x1f`, `a`, `:`, un espacio, `\x1f`, `1`, un espacio, `# uno` y el salto de línea. `\x02` marca
+       el inicio de un documento y `\x1f` avisa que lo que sigue es un valor.
+    2. Hay un solo elemento, de tipo `document`. Contiene un `block-map` y el comentario queda en la lista `end` del valor `1`.
+    3. `CST.stringify` devuelve el texto original, porque ningún fragmento se descartó. `toJS()` devuelve `{ a: 1 }`: el
+       comentario y los espacios ya no están.
+    4. Con `a: 1`, `a: 2` y `b: [1` en líneas separadas aparecen dos errores, `DUPLICATE_KEY` y `BAD_INDENT`. La función
+       `parse`, en cambio, lanza solo el primero.
+  verification:
+    status: verified
+    checkedOn: "2026-12-23"
+    sources:
+      - citation: Ejecución de las cuatro preguntas con yaml 2.9.1 en Node.js 24
+frequentMistakes:
+  - Esperar que el parser entregue un elemento por cada clave. Entrega uno por documento.
+  - Pensar que el comentario se pierde en el lexer.

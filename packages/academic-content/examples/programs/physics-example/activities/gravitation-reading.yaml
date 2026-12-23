@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../../schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.gravitation-reading
+type: reading
+title: De las leyes de Kepler a la gravitación universal
+summary: Cómo tres regularidades del cielo se convierten en una ley que también explica la caída de una piedra.
+objectives:
+  - Explicar qué aporta la ley de Newton que las leyes de Kepler no dicen.
+  - Deducir la dependencia $1/r^2$ para órbitas circulares.
+  - Justificar por qué la Luna y una manzana obedecen la misma ley.
+motivation: |
+  Es uno de los primeros casos en que una sola ley une el cielo y la Tierra. También muestra un modo de razonar que
+  vuelve en toda la física: buscar la ley dinámica que está detrás de una regularidad observada.
+instructions: |
+  Leé el capítulo de corrido. Después volvé a la ley de Newton con lápiz y papel, y separá en cada paso qué se observa,
+  qué se define y qué se deduce.
+resources:
+  - edition: feynman-lectures-1/online
+    role: core
+    parts: [ch07]
+    attention:
+      - parts: [ch07-s4]
+        note: El paso de las leyes de Kepler a una fuerza que apunta al Sol y decrece como el cuadrado de la distancia.
+      - parts: [ch07-s7]
+        note: Qué explica la ley y qué deja sin explicar. Describir cómo actúa la gravedad no es dar su mecanismo.
+    skippable:
+      - parts: [ch07-s8]
+        note: Se puede dejar para cuando se estudie relatividad.
+    verification:
+      status: unverified
+      note: La selección se hizo de memoria. Falta releer el capítulo para confirmar qué trata cada sección.
+prerequisites:
+  - target: concept:newtons-second-law
+    relation: strict
+    treatments: [intuitive, applied]
+    neededFor: [part:feynman-lectures-1/online/ch07-s4]
+    verification: &unreviewed
+      status: unverified
+      note: Criterio de diseño a partir del tema. Falta contrastarlo con el texto del capítulo.
+  - target: concept:circular-motion
+    relation: strict
+    treatments: [applied]
+    note: Hace falta la aceleración centrípeta para seguir el argumento de la Luna y los ejercicios.
+    verification: *unreviewed
+  - target: concept:angular-momentum
+    relation: recommended
+    note: Aclara por qué las áreas iguales indican una fuerza central.
+    verification: *unreviewed
+  - target: concept:keplers-laws
+    relation: acquired-during
+    verification: *unreviewed
+  - target: concept:equivalence-principle
+    relation: deepened-later
+    note: Aquí alcanza con notar que la masa del cuerpo que cae se cancela.
+    verification: *unreviewed
+concepts:
+  - concept: newtonian-gravitation
+    treatments: [intuitive, applied]
+  - concept: keplers-laws
+    treatments: [intuitive]
+connections:
+  earlier:
+    - target: concept:circular-motion
+      note: La aceleración centrípeta, que era pura cinemática, pasa a tener una causa.
+  later:
+    - target: concept:equivalence-principle
+      note: Que la masa se cancele parece un detalle; en relatividad general se vuelve el punto de partida.
+understandingCriteria:
+  - Puede deducir $1/r^2$ para órbitas circulares y decir qué falta para el caso elíptico.
+  - Puede decir qué parte del argumento es observación y cuál es deducción.
+  - Puede explicar por qué la Luna cae sin llegar nunca a la Tierra.
+difficulty: moderate
+exercises: [physics.inverse-square-from-kepler, physics.moon-test]
+evaluations: [physics.gravitation-oral]
+elaboration: [designed, exercises-included, evaluations-included]
+verification:
+  status: unverified
+  note: Unidad de ejemplo escrita sin consultar el libro. No tiene revisión académica.

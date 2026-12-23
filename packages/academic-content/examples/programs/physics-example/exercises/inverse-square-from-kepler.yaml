@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../../../schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.inverse-square-from-kepler
+title: La ley inversa del cuadrado a partir de la tercera ley de Kepler
+origin: original
+objective: Ver que la forma de la fuerza está contenida en una regularidad observada.
+statement: |
+  Varios planetas giran alrededor del Sol en órbitas que tomamos como circulares, de radio $r$ y período $T$. Se observa
+  que $T^2 = k r^3$, con la misma constante $k$ para todos.
+
+  1. Deducí cómo depende de $r$ la aceleración de un planeta.
+  2. ¿Qué dice sobre la fuerza el hecho de que $k$ no dependa del planeta?
+  3. ¿Qué parte de la ley de gravitación universal **no** se puede obtener de este argumento?
+concepts:
+  - { concept: keplers-laws, treatments: [applied] }
+  - { concept: newtonian-gravitation, treatments: [proof] }
+prerequisites:
+  - { target: concept:circular-motion, relation: strict }
+  - { target: concept:newtons-second-law, relation: strict }
+difficulty: moderate
+hints:
+  - Escribí la aceleración centrípeta usando solo $r$ y $T$.
+  - La rapidez es $v = 2\pi r / T$. Reemplazala en $v^2/r$ y después usá la tercera ley para eliminar $T$.
+  - Para la segunda pregunta, compará dos planetas de distinta masa puestos a la misma distancia.
+solution:
+  answer: La aceleración es $a = 4\pi^2 / (k r^2)$, igual para cualquier planeta situado a esa distancia.
+  reasoning: |
+    1. Como $v = 2\pi r/T$, la aceleración centrípeta es $a = v^2/r = 4\pi^2 r/T^2$. Al reemplazar $T^2 = k r^3$ queda
+       $a = 4\pi^2/(k r^2)$.
+    2. Como $k$ es la misma para todos, la aceleración depende de la distancia y no del planeta. Por la segunda ley, la
+       fuerza es $F = m a$: tiene que ser proporcional a la masa $m$ del planeta.
+    3. El argumento no muestra que la fuerza sea proporcional también a la masa del Sol, ni que actúe entre todos los
+       cuerpos, ni cuánto vale $G$. Tampoco cubre las órbitas elípticas.
+  verification:
+    status: unverified
+    note: Deducción hecha por quien escribió el ejercicio. Falta una revisión independiente.
+frequentMistakes:
+  - Suponer la ley $1/r^2$ desde el principio y llegar a la tercera ley. Ese es el camino inverso.
+  - Creer que la rapidez es la misma para todos los planetas.
+  - Afirmar que el argumento demuestra que la gravitación es universal.

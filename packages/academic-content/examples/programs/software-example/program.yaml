@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../schemas/program.schema.json
+format: 1
+kind: program
+id: software-example
+version: 0.1.0
+title: Arquitectura de software, programa de ejemplo
+description: Muestra el formato con una unidad basada en código real. No es un plan de estudios aprobado.
+disciplines: [Ingeniería de software]
+pedagogy:
+  generalObjectives:
+    - Reconocer decisiones de arquitectura en código que funciona y discutir su costo.
+  modality: Análisis de código y escritura de decisiones.
+  emphasis: { theory: supporting, practice: central }
+evidence:
+  evaluationStrategy: Defender conclusiones señalando el código que las respalda.
+  dimensions:
+    - dimension: application
+      expectations: Usa lo aprendido para decidir en otro sistema.
+    - { dimension: reasoning }
+route:
+  stages:
+    - id: reading-real-systems
+      title: Leer sistemas reales
+      steps:
+        - activity: software.yaml-pipeline-analysis
+      elaboration: [designed]
+    - id: errors-for-people
+      title: Errores que ayudan a corregir
+      purpose: Seguir cómo un error interno se vuelve un mensaje útil. Rama planificada, todavía sin actividades.
+      optional: true
+      resources:
+        - edition: yaml-library/v2.9.1
+          parts: [errors, line-counter]
+      prerequisites:
+        - target: stage:software-example/reading-real-systems
+          relation: strict
+elaboration: [designed]

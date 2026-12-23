@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../../../schemas/work.schema.json
+format: 1
+kind: work
+id: yaml-library
+type: code-repository
+title: yaml
+authors: [Eemeli Aro]
+description: Biblioteca de JavaScript que lee y escribe YAML conservando comentarios y posiciones.
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Paquete npm yaml 2.9.1
+      locator: package.json y LICENSE
+editions:
+  - id: v2.9.1
+    designation: Paquete npm yaml@2.9.1
+    language: en
+    url: https://eemeli.org/yaml/
+    access:
+      cost: free
+      terms: Licencia ISC
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Paquete npm yaml 2.9.1
+          locator: package.json (version, homepage, repository, license)
+      note: Datos leídos en el paquete instalado. No se abrió el sitio web.
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Paquete npm yaml 2.9.1
+          locator: carpeta dist
+      note: Los archivos existen con esas rutas en el paquete publicado, que contiene el JavaScript compilado.
+    contents:
+      - { id: public-api, type: file, title: dist/public-api.js }
+      - { id: errors, type: file, title: dist/errors.js }
+      - id: parse
+        type: directory
+        title: dist/parse
+        parts:
+          - { id: lexer, type: file, title: dist/parse/lexer.js }
+          - { id: parser, type: file, title: dist/parse/parser.js }
+          - { id: line-counter, type: file, title: dist/parse/line-counter.js }
+          - { id: cst-stringify, type: file, title: dist/parse/cst-stringify.js }
+      - id: compose
+        type: directory
+        title: dist/compose
+        parts:
+          - { id: composer, type: file, title: dist/compose/composer.js }
+          - { id: compose-doc, type: file, title: dist/compose/compose-doc.js }
+          - { id: resolve-block-map, type: file, title: dist/compose/resolve-block-map.js }

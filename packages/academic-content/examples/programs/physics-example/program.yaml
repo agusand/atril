@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../schemas/program.schema.json
+format: 1
+kind: program
+id: physics-example
+version: 0.1.0
+title: Física, programa de ejemplo
+description: Muestra el formato con una sola unidad. No es un plan de estudios aprobado.
+disciplines: [Física]
+pedagogy:
+  generalObjectives:
+    - Comprender de dónde salen las leyes físicas, no solo cómo se usan.
+  modality: Lectura rigurosa de libros, con ejercicios opcionales.
+  studyLanguages: [es, en]
+  emphasis: { theory: central, practice: optional }
+  constraints:
+    - Un solo libro activo por vez.
+  tutorInstructions: |
+    No supongas formalismos que la ruta todavía no presentó. Cuando una respuesta sea superficial, pedí el paso que falta
+    antes de corregirla.
+evidence:
+  evaluationStrategy: Conversación parecida a un examen oral, una pregunta por vez.
+  progressionRules: El estudiante decide cuándo avanzar. Las evaluaciones informan, no bloquean.
+  dimensions:
+    - { dimension: conceptual-understanding }
+    - dimension: reasoning
+      expectations: Distingue lo que se deduce de lo que se supone o se mide.
+areas:
+  - id: classical-mechanics
+    level: Materia
+    title: Mecánica clásica
+    areas:
+      - id: gravitation
+        level: Unidad
+        title: Gravitación
+        activities: [physics.gravitation-reading]
+route:
+  stages:
+    - id: gravitation-first-pass
+      title: Primera mirada a la gravitación
+      purpose: Ver cómo una ley dinámica explica un conjunto de regularidades observadas.
+      steps:
+        - activity: physics.gravitation-reading
+      elaboration: [designed]
+    - id: analytical-mechanics
+      title: Mecánica analítica
+      purpose: Volver a la mecánica con principios variacionales y simetrías. Etapa planificada, todavía sin actividades.
+      resources:
+        - edition: goldstein-classical-mechanics/third
+          role: core
+          note: Los capítulos se eligen cuando se elabore la etapa, con el índice a la vista.
+      prerequisites:
+        - target: stage:physics-example/gravitation-first-pass
+          relation: recommended
+        - target: concept:newtons-second-law
+          relation: strict
+          treatments: [formal]
+      elaboration: [bibliography-selected]
+      verification:
+        status: unverified
+        note: Los prerrequisitos son un criterio de diseño. Falta contrastarlos con el libro.
+elaboration: [designed]
+verification:
+  status: unverified
+  note: Contenido de demostración del formato.

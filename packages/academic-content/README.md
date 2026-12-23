@@ -1,0 +1,504 @@
+# Academic content format
+
+This package defines how an academic program is written as files. A program can be about anything: physics through books, software through real code, philosophy through essays. **Adding a program never needs application code.**
+
+This guide is enough to write valid content without reading the source. It starts with a minimal example, then explains each concept.
+
+- [Minimal example](#minimal-example)
+- [Validate](#validate)
+- [File layout](#file-layout)
+- [Kinds of file](#kinds-of-file)
+- [Identifiers and references](#identifiers-and-references)
+- [Catalogue: works and concepts](#catalogue-works-and-concepts)
+- [Activities](#activities)
+- [Exercises](#exercises)
+- [Evaluations](#evaluations)
+- [Programs](#programs)
+- [Planned stages](#planned-stages)
+- [Verification](#verification)
+- [How identifiers evolve](#how-identifiers-evolve)
+- [Rules for honest content](#rules-for-honest-content)
+- [Maintaining this package](#maintaining-this-package)
+
+## Minimal example
+
+Three files make a complete program with one reading.
+
+```yaml
+# catalogue/works/feynman-lectures-1.yaml
+format: 1
+kind: work
+id: feynman-lectures-1
+type: book
+title: "The Feynman Lectures on Physics, Volume I"
+editions:
+  - id: online
+    contents:
+      - { id: ch07, type: chapter, number: "7" }
+```
+
+```yaml
+# programs/my-physics/activities/gravitation.yaml
+format: 1
+kind: activity
+id: my-physics.gravitation
+type: reading
+title: De Kepler a Newton
+resources:
+  - edition: feynman-lectures-1/online
+    parts: [ch07]
+```
+
+```yaml
+# programs/my-physics/program.yaml
+format: 1
+kind: program
+id: my-physics
+version: 0.1.0
+title: Mi programa de física
+route:
+  stages:
+    - id: start
+      title: Comienzo
+      steps:
+        - activity: my-physics.gravitation
+```
+
+Everything else is optional. Leave out a field that adds nothing: a missing optional field is never an error, and filler is worse than a gap.
+
+Two complete units are in [`examples/`](examples): a physics reading and an analysis of real code.
+
+## Validate
+
+Use Node 24 or later. From the root of the repository, after `npm ci`:
+
+```sh
+node --input-type=module -e "
+import { loadContentDirectory } from 'academic-content';
+const result = await loadContentDirectory(process.argv[1]);
+console.log(result.ok ? 'valid' : result.problems);
+process.exitCode = result.ok ? 0 : 1;
+" packages/academic-content/examples
+```
+
+Replace the last argument with your directory. Each problem says what to do:
+
+| Field | Meaning |
+| --- | --- |
+| `file` | File, relative to the directory you passed |
+| `path` | Place in the file, such as `questions[0].prompt` |
+| `message` | What is wrong |
+| `remedy` | How to fix it |
+| `code` | Kind of problem, for programs that read the result |
+
+The result is either valid content or a list of problems, never both. If the directory does not exist or cannot be listed, there is no result: `loadContentDirectory` rejects with the error of the system (`ENOENT` when it does not exist), and the command above prints it and exits with 1.
+
+References are checked only once every file is valid by itself, so fixing the first list may reveal a second one.
+
+[`schemas/`](schemas) has a JSON Schema (draft 2020-12) for each kind of file. To get completion and errors in an editor that uses the YAML language server, start the file with a comment that points to it:
+
+```yaml
+# yaml-language-server: $schema=<relative path>/schemas/activity.schema.json
+```
+
+The JSON Schemas cover one file at a time. Only the loader checks references, repeated identifiers, the ledger of changes and `solutions-verified`.
+
+Some checks are still to come. Look for these yourself:
+
+- cycles between prerequisites, repeated chapters and gaps in coverage;
+- **an identifier that was deleted without an entry in the ledger.** One version of the files cannot show it: it takes comparing two.
+
+## File layout
+
+The loader reads every `.yaml` and `.yml` file under a directory, saved as UTF-8, with one document in each. It does not follow links. It uses the `kind` inside each file, never its name or folder. This layout is a recommendation:
+
+```text
+catalogue/                      shared by every program
+  works/<work>.yaml
+  concepts-<field>.yaml
+  dimensions.yaml
+programs/<program>/
+  program.yaml
+  activities/<activity>.yaml
+  exercises/<exercise>.yaml
+  evaluations/<evaluation>.yaml
+  changes.yaml                  only once an identifier changes
+```
+
+A program and the catalogue it uses must be in the same directory tree, because they are loaded together.
+
+Long text goes in the same file, as Markdown in a YAML block. Formulas go between `$` or `$$`:
+
+```yaml
+motivation: |
+  First paragraph, with **emphasis** and a formula: $F = ma$.
+
+  Second paragraph.
+```
+
+YAML pitfalls:
+
+- Quote numbers that are text, exactly as printed: `number: "7.10"`, `isbn: ["0201021161"]`. Without quotes YAML reads a number and loses digits.
+- Quote text that contains `: ` or starts with a special character such as `` ` ``, `@`, `[` or `*`.
+- Inside double quotes a backslash is an escape. Write formulas in a block, or between single quotes.
+- Tags such as `!!binary` are rejected.
+
+## Kinds of file
+
+Every file starts with `format: 1` and its `kind`. Unknown fields are rejected.
+
+| Kind | Defines | Required besides `format` and `kind` |
+| --- | --- | --- |
+| `work` | A book, paper, course, repository..., with its editions and chapters | `id`, `type`, `title`, `editions` (each with `id`) |
+| `concepts` | A list of concepts | `concepts` (each with `id`, `name`) |
+| `dimensions` | A list of dimensions of evidence | `dimensions` (each with `id`, `name`) |
+| `program` | Pedagogy, organization, route and evidence criteria | `id`, `version`, `title` |
+| `activity` | Something to do: a reading, a project... | `id`, `type`, `title`; a reading also needs `resources` |
+| `exercise` | An exercise with hints and solution | `id`, `title`, `origin`, and more depending on `origin` |
+| `evaluation` | Questions with criteria and an oral exam guide | `id`, `title`, `questions` (each with `id`, `type`, `prompt`) |
+| `changes` | What happened to old identifiers | `changes` |
+
+The JSON Schemas describe every field and list every allowed value.
+
+**Personal state never belongs here.** Progress, notes, attempts, answers, conversations, books owned, and whether a program is active or paused are stored by the application. That is why content can be shared.
+
+## Identifiers and references
+
+An identifier uses lowercase letters, digits, `-` and `.`, with at most 64 characters. In a full identifier the limit applies to each segment. It is permanent: do not change it when the title, the order or the file changes.
+
+Works, concepts, dimensions, programs, activities, exercises and evaluations have identifiers that are unique among everything of the same kind. Start those of activities, exercises and evaluations with a prefix for the program or field (`physics.moon-test`), so that programs written separately do not collide.
+
+Things inside a file are unique only within their owner, and their full identifier includes it:
+
+| Thing | Full identifier |
+| --- | --- |
+| Edition | `<work>/<edition>` |
+| Part (chapter, section, file...) | `<work>/<edition>/<part>` |
+| Area, route or stage | `<program>/<id>` |
+| Question | `<evaluation>/<question>` |
+
+A field that can only refer to one kind takes the identifier alone: `exercises: [physics.moon-test]`. A field that can refer to several takes the kind as well: `target: concept:circular-motion`, `target: part:feynman-lectures-1/online/ch07`.
+
+Typed references need no quotes, not even in the short form: `{ target: concept:circular-motion, relation: strict }`.
+
+## Catalogue: works and concepts
+
+The catalogue is shared. Before you add a work or a concept, look for it: two programs that use the same book refer to the same file.
+
+**Work.** The type can be a book, paper, course, video, documentation, code repository and others. A translation or a new version is another **edition** of the same work, with its own `contents`, because chapters can differ. List only the parts that a program needs to name. Parts can contain parts.
+
+**Concept.** The `description` decides whether two programs mean the same thing. If they do not, use two concepts, even when the name matches. `dependsOn` lists concepts without which this one cannot be stated in any program. What a particular reading needs goes in the prerequisites of its activity.
+
+`epistemicStatus` says how well supported the idea is in its field. It is optional:
+
+| Status | Meaning |
+| --- | --- |
+| `established` | Supported by the evidence or the arguments that its field accepts |
+| `effective-model` | Works within known limits |
+| `mathematical-framework` | A formal structure, not a claim about the world |
+| `hypothesis` | Can be tested and is not settled |
+| `speculative` | Without decisive support so far |
+
+```yaml
+epistemicStatus:
+  status: hypothesis
+  asOf: "2026-01-31"
+  note: Several experiments are looking for it.
+```
+
+**"Verified" does not mean "established".** `verification` says that this text was checked against a source. `epistemicStatus` speaks of the idea itself. A description of a speculative theory can be verified, and one of an established law can still be unverified. Use `asOf` near the frontier, where the status changes.
+
+**Dimension.** A kind of evidence of learning, such as reasoning or application. Programs choose which ones they use and can add their own.
+
+## Activities
+
+Every type of activity has the same fields. A reading is only one type:
+
+`reading`, `lecture`, `course`, `proof`, `conceptual-problem`, `problem-solving`, `experiment`, `simulation`, `project`, `code-analysis`, `case-study`, `essay`, `debate`, `assessment`, `review`, `custom`.
+
+If none fits, use `custom` and describe it. The format does not need to change:
+
+```yaml
+type: custom
+customType:
+  name: Trabajo de campo
+  description: Observar un fenómeno en el lugar y registrarlo.
+```
+
+These are the fields for a reading unit. The other types use the same ones:
+
+| To express | Field |
+| --- | --- |
+| Book and edition | `resources[].edition` |
+| Chapters and sections | `resources[].parts` |
+| Objectives | `objectives` |
+| Pedagogical motivation | `motivation` |
+| Prerequisites | `prerequisites` |
+| Central concepts | `concepts` |
+| Parts that need special attention | `resources[].attention` |
+| Parts that can be skipped | `resources[].skippable` |
+| Links with previous knowledge | `connections.earlier` |
+| Links with later theories | `connections.later` |
+| Criteria of understanding | `understandingCriteria` |
+| Exercises | `exercises` |
+| Evaluations | `evaluations` |
+| Sources and verification state | `verification` |
+
+The `role` of a resource says how it is used:
+
+| Role | Meaning |
+| --- | --- |
+| `core` | What is studied. It is assumed when `role` is absent |
+| `supplementary` | Adds to the core |
+| `alternative` | Can take the place of the core |
+| `reference` | To consult when needed |
+
+`instructions` says how to do it and `deliverables` what to produce. They matter most in projects, essays and case studies.
+
+**Prerequisites** have a `relation`:
+
+| Relation | Meaning |
+| --- | --- |
+| `strict` | Needed before starting |
+| `recommended` | Helps, but is not needed |
+| `acquired-during` | Learned in this same activity |
+| `deepened-later` | Comes back later in more depth |
+| `review` | Already known, worth refreshing |
+
+The `target` can be a concept, an activity, an edition, a part or a stage (`stage:<program>/<stage>`). Use `neededFor` when only some chapters or sections need it.
+
+**Treatments** say how a concept is dealt with: `overview`, `intuitive`, `formal`, `proof`, `applied`. They are not a scale, so list all that apply. They let the application see that linear algebra "applied" in one program is not linear algebra "proof" in another.
+
+To return to a subject at another depth, write another activity. It has different objectives, and progress on each one is separate.
+
+## Exercises
+
+`origin` says where the text comes from and decides what is required:
+
+| Origin | Use it when | Also required |
+| --- | --- | --- |
+| `original` | You wrote it | `statement` |
+| `reproduced` | You copied, translated or adapted it, and its terms allow that | `statement`, `source`, `licence` |
+| `referenced` | It is protected | `source`, with its exact place. `statement` is not allowed |
+
+`source` says where it comes from. If the work is in the catalogue, point to it with `edition` and, when it helps, `part`; otherwise write a `citation`. The exact place that `referenced` needs is a `part` or a `locator`:
+
+```yaml
+origin: referenced
+source:
+  edition: feynman-lectures-1/online
+  part: ch07
+  locator: <problem number as printed>
+```
+
+`hints` go from the lightest to the most revealing. `solution` has a short `answer` and the `reasoning`. The application must hide both until the learner asks. An activity lists the exercises that belong to it.
+
+## Evaluations
+
+`purpose` says when an evaluation makes sense:
+
+| Purpose | When |
+| --- | --- |
+| `diagnostic` | Before starting, to find gaps |
+| `comprehension` | Just after studying something |
+| `integration` | To connect several topics, for example at the end of a stage |
+| `retention` | Some time later. Use it for delayed review questions, asked weeks or months after |
+
+Each question has a `prompt` and a guide for whoever assesses it, under `answer`: `expected`, `criteria`, `frequentMistakes` and `followUps`. A criterion can name the `dimension` of evidence that it speaks to.
+
+A `multiple-choice` question also needs `correctOptions` and `distractors`. Explain what choosing each distractor reveals.
+
+`oralGuide` turns the questions into an oral exam: how to conduct it, what to ask when a certain answer appears (`probes`) and how to close it. Say there what the learner has not studied yet.
+
+## Programs
+
+A program keeps five things apart:
+
+| Thing | Where |
+| --- | --- |
+| Its way of teaching | `pedagogy` |
+| Curriculum organization | `areas`, nested as deep as needed; `level` names each level |
+| Recommended order | `route`, and optional `alternativeRoutes` |
+| Conceptual dependencies | `prerequisites` of each activity, and `dependsOn` of concepts |
+| Evidence of understanding | `evidence` |
+
+**`pedagogy` is shared with the program.** Write in `motivation` and `constraints` only what anyone may read. Private motives and restrictions are personal state and do not go in these files.
+
+The library of a program is not written as a list: it is the set of works used by its activities and its stages.
+
+`areas` and `route` both point to activities and do not depend on each other. The route can alternate books and subjects, and an area can appear in several stages. There is one main route.
+
+`version` is the version of the program's content. `format` is the version of this format, and changes only when existing files would stop being valid.
+
+## Planned stages
+
+A stage without `steps` is planned but not written yet. It can already say what matters for the whole plan:
+
+| Field | Says |
+| --- | --- |
+| `purpose` | What it is for |
+| `resources` | Its main works, with the same fields as in an activity |
+| `prerequisites` | What the whole stage needs, which can be another stage |
+| `optional` | `true` for a branch that is not part of the trunk |
+| `elaboration`, `reviews`, `verification` | What was done, reviewed and checked |
+
+```yaml
+format: 1
+kind: program
+id: my-physics
+version: 0.2.0
+title: Mi programa de física
+route:
+  stages:
+    - id: start
+      title: Comienzo
+    - id: gravitation-in-depth
+      title: Gravitación en profundidad
+      purpose: Volver a la gravitación con más matemática.
+      optional: true
+      resources:
+        - edition: feynman-lectures-1/online
+          role: supplementary
+      prerequisites:
+        - { target: stage:my-physics/start, relation: strict }
+      elaboration: [bibliography-selected]
+      verification:
+        status: unverified
+        note: Order proposed by the author. Not contrasted with the book.
+```
+
+When you write the activities, add `steps` and keep the `id`. What each activity uses goes in the activity; leave in the stage only its main works.
+
+## Verification
+
+There are three separate records.
+
+**`verification` says whether a claim was checked.** Put it on the object that makes the claim: an edition, a single chapter, a prerequisite, a solution. **A claim without it is unverified.**
+
+```yaml
+verification:
+  status: verified
+  checkedOn: "2026-01-31"
+  sources:
+    - citation: Table of contents of the printed edition
+      locator: p. ix
+```
+
+```yaml
+verification:
+  status: unverified
+  note: Chapter number recalled from memory. Check it against the table of contents.
+```
+
+`verified` needs the date and at least one source that you really consulted. What each block covers:
+
+| Placed on | Covers |
+| --- | --- |
+| Work | Title, authors and year |
+| Edition | Bibliographic data, not the contents |
+| `contentsVerification` of an edition | Every part without its own or an inherited state |
+| Part | That part and the parts inside it without their own |
+| Resource | The choice of parts and the remarks |
+| Prerequisite, solution, question | That item only |
+| Stage | The claims in the stage without their own state |
+| Whole file | The claims in the file without their own state |
+
+**`elaboration` lists the work already done** on a program, stage, activity, exercise or evaluation. The states can be reached in any order:
+
+| State | Reached when |
+| --- | --- |
+| `designed` | Purpose and place are decided |
+| `researched` | Sources about the topic were consulted |
+| `bibliography-selected` | The works are chosen |
+| `bibliography-verified` | Works and editions were checked |
+| `chapters-verified` | Chapters and sections were checked |
+| `prerequisites-reviewed` | Prerequisites were contrasted with the text |
+| `exercises-included` | Exercises are written or referenced |
+| `solutions-verified` | Every solution was checked. It is rejected on an exercise whose solution is not `verified`, and on an activity that lists one |
+| `evaluations-included` | Evaluations are written |
+
+**`reviews` records each academic review that was completed.** It goes in the same places as `elaboration`. The reviewer is someone other than the author:
+
+```yaml
+reviews:
+  - reviewer: Name of the person or agent
+    reviewedOn: "2026-01-31"
+    note: Only the derivations.
+```
+
+## How identifiers evolve
+
+Learners keep progress for years, linked to identifiers. You can rename, move and reorder without doing anything, as long as the identifier stays the same.
+
+When something stops existing, delete its definition and record what happened in a `changes` file. Each entry says what one identifier became:
+
+```yaml
+format: 1
+kind: changes
+changes:
+  - from: activity:my-physics.mechanics
+    to:
+      - { target: activity:my-physics.kinematics, equivalence: full }
+      - { target: activity:my-physics.dynamics, equivalence: partial }
+    date: "2026-01-31"
+    reason: It was too long for one unit, and dynamics now includes proofs.
+```
+
+| What happened | How to write it |
+| --- | --- |
+| Replaced | One item in `to` |
+| Split | Several items in `to`, each with its own `equivalence` |
+| Merged | One entry for each old identifier, all with the same `target` |
+| Retired | `to: []` |
+
+`equivalence` says how much of what was learned with the old counts for that successor: `full`, `partial` or `none`. It only informs; the learner decides.
+
+- Identifiers are written `<kind>:<full identifier>`, and a successor is of the same kind.
+- `from` must no longer be defined, must never be used again, and has only one entry in all the files.
+- Never delete an entry. If a successor is replaced later, add another entry and the chain is followed. A chain can never come back to where it started.
+- If the meaning changes so much that old progress would mislead, use a new identifier and record the replacement.
+
+### Identifiers inside something that was replaced
+
+The full identifier of a chapter, question, area or stage includes its owner, so it changes when the owner does. Often you do not need to write anything: **when the owner has exactly one successor, and that successor has a child with the same local identifier, the child follows it**, with the `equivalence` of the owner. **When the owner was retired, its children are retired with it.** Retiring a book takes one entry, not one for each chapter. Both rules hold through several levels and changes: from work to edition to chapter, or when an owner was replaced by another that was retired later.
+
+In any other case, give the child its own entry: the owner was split, or the child disappeared, changed its identifier or moved elsewhere. Without it, nothing says what happened to the child, which is not the same as retired. An entry of its own always comes first, so a question can survive an evaluation that was retired.
+
+Here `my-physics.oral` was replaced by `my-physics.exam`, but one of its questions went to another evaluation:
+
+```yaml
+format: 1
+kind: changes
+changes:
+  - from: evaluation:my-physics.oral
+    to: [{ target: evaluation:my-physics.exam, equivalence: full }]
+    date: "2026-01-31"
+    reason: Rewritten as a longer exam.
+  - from: question:my-physics.oral/falling-moon
+    to: [{ target: question:my-physics.review/falling-moon, equivalence: full }]
+    date: "2026-01-31"
+    reason: It works better as a delayed review question.
+```
+
+`question:my-physics.oral/why` needs no entry if `my-physics.exam` also has a question `why`.
+
+## Rules for honest content
+
+1. Never invent a chapter, section, title, edition or prerequisite. Leave out what you do not know.
+2. Mark as `verified` only what you checked, and say where. Memory is not a source.
+3. Do not copy protected text. Use `origin: referenced`.
+4. Write in the language of the learner. Identifiers are in English or neutral.
+
+## Maintaining this package
+
+| Command, from this directory | Does |
+| --- | --- |
+| `npm test` | Runs the tests |
+| `npm run typecheck` | Checks the types |
+| `npm run schemas` | Regenerates `schemas/` after a change in `src/schema/` |
+
+The schemas in `src/schema/` are the only source of the static types and the JSON Schemas. A test fails if `schemas/` is out of date.
+
+The loader keeps all the content in memory. It assumes programs of decades, with thousands of activities, and its cost grows in proportion to the size of the files.
+
+Dependencies: `zod` defines the schemas and `yaml` reads the files; Node has neither. `typescript` and `@types/node` only check types, because Node 24 runs the TypeScript sources directly.

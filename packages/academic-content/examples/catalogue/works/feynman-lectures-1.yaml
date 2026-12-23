@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../schemas/work.schema.json
+format: 1
+kind: work
+id: feynman-lectures-1
+type: book
+title: "The Feynman Lectures on Physics, Volume I"
+authors: [Richard P. Feynman, Robert B. Leighton, Matthew Sands]
+year: 1963
+verification:
+  status: unverified
+  note: Título, autores y año citados de memoria. Falta cotejarlos con la portada.
+editions:
+  - id: online
+    designation: Edición en línea del California Institute of Technology
+    language: en
+    url: https://www.feynmanlectures.caltech.edu/
+    access:
+      cost: free
+      terms: Lectura gratuita en línea. Falta confirmar las condiciones exactas de uso en el propio sitio.
+    verification:
+      status: unverified
+      note: Dirección y acceso citados de memoria. No se abrió el sitio.
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Índice de la edición en línea
+          url: https://www.feynmanlectures.caltech.edu/
+      note: Números y títulos citados de memoria. Falta cotejarlos con el índice.
+    contents:
+      - id: ch07
+        type: chapter
+        number: "7"
+        title: The Theory of Gravitation
+        parts:
+          - { id: ch07-s1, type: section, number: "7-1", title: Planetary motions }
+          - { id: ch07-s2, type: section, number: "7-2", title: "Kepler's laws" }
+          - { id: ch07-s3, type: section, number: "7-3", title: Development of dynamics }
+          - { id: ch07-s4, type: section, number: "7-4", title: "Newton's law of gravitation" }
+          - { id: ch07-s5, type: section, number: "7-5", title: Universal gravitation }
+          - { id: ch07-s6, type: section, number: "7-6", title: "Cavendish's experiment" }
+          - { id: ch07-s7, type: section, number: "7-7", title: What is gravity? }
+          - { id: ch07-s8, type: section, number: "7-8", title: Gravity and relativity }

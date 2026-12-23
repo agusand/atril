@@ -1,0 +1,321 @@
+{
+  "title": "work",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "number",
+      "const": 1,
+      "description": "Version of the file format."
+    },
+    "kind": {
+      "type": "string",
+      "const": "work",
+      "description": "What this file defines."
+    },
+    "id": {
+      "$ref": "#/$defs/Id"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "book",
+        "paper",
+        "article",
+        "course",
+        "video",
+        "documentation",
+        "code-repository",
+        "website",
+        "other"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/Prose"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Prose"
+      }
+    },
+    "year": {
+      "description": "Year of first publication.",
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "description": {
+      "$ref": "#/$defs/Prose"
+    },
+    "editions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Edition"
+      }
+    },
+    "verification": {
+      "description": "Covers the title, authors and year of the work.",
+      "$ref": "#/$defs/Verification"
+    }
+  },
+  "required": [
+    "format",
+    "kind",
+    "id",
+    "type",
+    "title",
+    "editions"
+  ],
+  "additionalProperties": false,
+  "description": "A work of the shared catalogue: book, paper, course, code repository or any other resource.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "description": "Permanent identifier of at most 64 characters. It never changes when the title or the position does, and is never reused."
+    },
+    "Prose": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Text for the learner. Markdown is allowed, with formulas between $ or $$."
+    },
+    "Edition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique in the work.",
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "description": "Title of this edition when it differs from the work, for example a translation.",
+          "$ref": "#/$defs/Prose"
+        },
+        "designation": {
+          "description": "Edition statement or version: \"3rd edition\", \"v2.9.1\".",
+          "$ref": "#/$defs/Prose"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$"
+        },
+        "publisher": {
+          "$ref": "#/$defs/Prose"
+        },
+        "year": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "isbn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:\\d{9}[\\dX]|\\d{13})$"
+          }
+        },
+        "translators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "editors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "url": {
+          "$ref": "#/$defs/WebUrl"
+        },
+        "access": {
+          "description": "How anyone can obtain it. Whether the learner owns it is personal state and does not belong here.",
+          "type": "object",
+          "properties": {
+            "cost": {
+              "type": "string",
+              "enum": [
+                "free",
+                "paid"
+              ]
+            },
+            "terms": {
+              "description": "Licence or conditions of use.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "cost"
+          ],
+          "additionalProperties": false
+        },
+        "note": {
+          "$ref": "#/$defs/Prose"
+        },
+        "verification": {
+          "description": "Covers the bibliographic data of the edition, not its contents.",
+          "$ref": "#/$defs/Verification"
+        },
+        "contents": {
+          "description": "Only the parts that some program needs to name.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Part"
+          }
+        },
+        "contentsVerification": {
+          "description": "Covers every part that does not carry or inherit its own.",
+          "$ref": "#/$defs/Verification"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "Edition, translation or version of a work."
+    },
+    "WebUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Complete http or https address.",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://"
+    },
+    "Verification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "verified"
+            },
+            "sources": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Source"
+              }
+            },
+            "checkedOn": {
+              "$ref": "#/$defs/Date"
+            },
+            "note": {
+              "description": "What exactly was checked, and what was not.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "status",
+            "sources",
+            "checkedOn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "unverified"
+            },
+            "sources": {
+              "description": "Sources to check, or consulted without settling the claim.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Source"
+              }
+            },
+            "note": {
+              "description": "Where the claim comes from and what is still to be checked.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Whether the claims of the object that carries it were checked against a source. A claim without this block is unverified."
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "citation": {
+          "description": "What was consulted, precise enough for someone else to find it.",
+          "$ref": "#/$defs/Prose"
+        },
+        "url": {
+          "$ref": "#/$defs/WebUrl"
+        },
+        "locator": {
+          "description": "Where in the source: page, section, problem number, file, line.",
+          "$ref": "#/$defs/Prose"
+        }
+      },
+      "required": [
+        "citation"
+      ],
+      "additionalProperties": false,
+      "description": "Where a claim or a text comes from."
+    },
+    "Date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "Date as YYYY-MM-DD."
+    },
+    "Part": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique in the whole edition, not only among its siblings.",
+          "$ref": "#/$defs/Id"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "part",
+            "chapter",
+            "section",
+            "appendix",
+            "lecture",
+            "module",
+            "directory",
+            "file",
+            "other"
+          ]
+        },
+        "number": {
+          "description": "Number as printed, quoted: \"7\", \"7.10\", \"A\".",
+          "$ref": "#/$defs/Prose"
+        },
+        "title": {
+          "description": "Title as printed, in the language of the edition.",
+          "$ref": "#/$defs/Prose"
+        },
+        "url": {
+          "$ref": "#/$defs/WebUrl"
+        },
+        "verification": {
+          "description": "Covers this part and the parts inside it that do not carry their own.",
+          "$ref": "#/$defs/Verification"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Part"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Chapter, section or any other division of an edition."
+    }
+  }
+}

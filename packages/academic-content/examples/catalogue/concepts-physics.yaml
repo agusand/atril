@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schemas/concepts.schema.json
+format: 1
+kind: concepts
+concepts:
+  - id: newtons-second-law
+    name: Segunda ley de Newton
+    description: La fuerza neta sobre un cuerpo es igual a la variación de su momento por unidad de tiempo; con masa constante, $F = ma$.
+  - id: circular-motion
+    name: Movimiento circular uniforme
+    description: Movimiento con rapidez constante sobre una circunferencia, cuya aceleración apunta al centro y vale $v^2/r$.
+  - id: angular-momentum
+    name: Momento angular
+    description: Magnitud $L = r \times p$, constante cuando la fuerza apunta siempre al mismo centro.
+  - id: keplers-laws
+    name: Leyes de Kepler
+    description: |
+      Tres regularidades del movimiento planetario: órbitas elípticas con el Sol en un foco, áreas iguales en tiempos
+      iguales, y $T^2$ proporcional a $a^3$.
+  - id: newtonian-gravitation
+    name: Ley de gravitación universal
+    aliases: [Newton's law of gravitation]
+    description: Dos masas puntuales se atraen con una fuerza $F = G m M / r^2$ en la dirección que las une.
+    dependsOn: [newtons-second-law]
+    epistemicStatus:
+      status: effective-model
+      note: Muy precisa con gravedad débil y velocidades bajas. La relatividad general la contiene como límite.
+  - id: equivalence-principle
+    name: Principio de equivalencia
+    description: La masa que mide la inercia y la que mide la atracción gravitatoria son proporcionales, igual para todos los cuerpos.
+    dependsOn: [newtonian-gravitation]

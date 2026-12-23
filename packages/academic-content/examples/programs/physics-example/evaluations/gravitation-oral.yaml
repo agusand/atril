@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../schemas/evaluation.schema.json
+format: 1
+kind: evaluation
+id: physics.gravitation-oral
+title: Examen oral breve sobre gravitación
+purpose: comprehension
+concepts: [newtonian-gravitation, keplers-laws]
+questions:
+  - id: law-versus-regularity
+    type: own-words
+    prompt: Kepler ya describía bien las órbitas. ¿Qué agregó Newton?
+    answer:
+      expected: |
+        Una causa común. Las leyes de Kepler describen el movimiento de los planetas; la de Newton da la fuerza, y con ella
+        se explican también la Luna, la caída de los cuerpos y las perturbaciones entre planetas.
+      criteria:
+        - { description: Distingue describir un movimiento de explicarlo con una fuerza., dimension: conceptual-understanding }
+        - { description: Da al menos un fenómeno que Kepler no cubría., dimension: connection }
+      frequentMistakes:
+        - Decir que Newton solo escribió las leyes de Kepler en forma matemática.
+      followUps:
+        - Si los planetas se atraen entre sí, ¿las leyes de Kepler se cumplen exactamente?
+  - id: falling-moon
+    type: error-identification
+    prompt: Alguien dice que la Luna no cae porque la fuerza centrífuga equilibra la gravedad. ¿Qué le responderías?
+    answer:
+      expected: |
+        Visto desde un sistema inercial, la única fuerza relevante es la gravedad y la Luna sí cae: se desvía todo el tiempo
+        de la línea recta. Si las fuerzas se equilibraran, seguiría derecho. La fuerza centrífuga solo aparece al describir
+        el movimiento desde un sistema que gira.
+      criteria:
+        - { description: Reconoce que sin fuerza neta la trayectoria sería recta., dimension: reasoning }
+        - { description: Aclara desde qué sistema de referencia habla., dimension: formal-understanding }
+  - id: cancelled-mass
+    type: transfer
+    prompt: En la caída libre la masa del cuerpo se cancela. ¿Era obligatorio que eso pasara?
+    answer:
+      expected: |
+        No por lógica. Se cancela porque la masa que mide la inercia y la que mide la atracción son proporcionales, y eso es
+        un hecho experimental.
+      criteria:
+        - { description: Separa los dos papeles de la masa., dimension: conceptual-understanding }
+oralGuide:
+  conduct: |
+    Una pregunta por vez. No confirmes ni corrijas hasta que la respuesta esté completa. No uses formalismo lagrangiano ni
+    relatividad general: todavía no aparecieron en la ruta.
+  probes:
+    - listenFor: Repite la fórmula sin decir qué significa.
+      ask: ¿Qué cambiaría en el cielo si la fuerza decreciera como $1/r$?
+    - listenFor: Afirma que la deducción para círculos prueba el caso general.
+      ask: ¿En qué paso usaste que la órbita era circular?
+  closing: |
+    Resumí qué quedó claro, qué quedó a medias y qué conviene repasar. Decí cuánta confianza tenés en esa evaluación.
+verification:
+  status: unverified
+  note: Respuestas escritas sin revisión independiente.

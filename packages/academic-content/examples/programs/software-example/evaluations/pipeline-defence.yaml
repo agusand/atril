@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../../../schemas/evaluation.schema.json
+format: 1
+kind: evaluation
+id: software.pipeline-defence
+title: Defender el análisis de la tubería
+purpose: comprehension
+concepts: [pipeline-architecture, error-accumulation]
+questions:
+  - id: knowledge-of-each-stage
+    type: code-review
+    prompt: ¿En qué etapa se detecta que una clave está repetida? ¿Por qué no antes?
+    answer:
+      expected: |
+        En la composición, en `resolve-block-map.js`. El lexer solo ve fragmentos y el parser solo estructura: ninguno sabe
+        que dos claves significan lo mismo.
+      criteria:
+        - { description: Señala el archivo o la función que lo hace., dimension: application }
+        - { description: Lo explica por lo que cada etapa sabe y no por costumbre., dimension: reasoning }
+      followUps:
+        - ¿Qué se rompería si el parser rechazara las claves repetidas?
+  - id: raw-errors
+    type: multiple-choice
+    prompt: Si usás `Composer` directamente, los errores traen posición pero no línea ni columna. ¿Quién las agrega?
+    correctOptions:
+      - "`parseDocument`, al final, con un `LineCounter` y `prettifyError`."
+    distractors:
+      - text: El lexer, porque es quien ve los saltos de línea.
+        explanation: Confunde ver los saltos con llevar la cuenta. El lexer no conoce los errores de las etapas siguientes.
+      - text: La clase `YAMLParseError`, en su constructor.
+        explanation: El constructor solo guarda la posición, el código y el mensaje.
+  - id: another-system
+    type: transfer
+    prompt: Tenés que validar archivos de configuración que escribe otra persona. ¿Acumularías errores o cortarías en el primero?
+    answer:
+      expected: |
+        Conviene acumular, porque quien corrige quiere ver todo junto. El límite es cuando un error hace que los siguientes
+        sean ruido: ahí conviene cortar por etapa.
+      criteria:
+        - { description: Piensa en quién va a leer los errores., dimension: application }
+        - { description: Reconoce el riesgo de errores en cascada., dimension: reasoning }
+oralGuide:
+  conduct: Pedí siempre la función concreta que respalda cada afirmación. Aceptá críticas a la biblioteca si están fundadas.
+  probes:
+    - listenFor: Dice que separar en etapas siempre es mejor.
+      ask: ¿Qué costo ves en `parser.js` por tener que conservar los espacios?
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Paquete npm yaml 2.9.1
+      locator: dist/compose/resolve-block-map.js, dist/public-api.js, dist/errors.js, dist/parse/line-counter.js
+  note: Se comprobaron los hechos sobre el código. Los criterios de respuesta son una propuesta.

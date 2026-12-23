@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../schemas/dimensions.schema.json
+format: 1
+kind: dimensions
+dimensions:
+  - { id: conceptual-understanding, name: Comprensión conceptual }
+  - { id: formal-understanding, name: Comprensión formal }
+  - { id: explanation, name: Capacidad de explicación }
+  - { id: application, name: Capacidad de aplicación }
+  - { id: connection, name: Capacidad de relacionar conocimientos }
+  - { id: reasoning, name: Capacidad de razonamiento }
+  - { id: long-term-retention, name: Retención a largo plazo }

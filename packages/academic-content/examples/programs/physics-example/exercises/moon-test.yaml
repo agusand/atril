@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../../schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.moon-test
+title: La Luna y la manzana
+origin: original
+motivation: Es la comparación que permite decir "universal" con un número y no solo con una idea.
+statement: |
+  La Luna está a unos 60 radios terrestres del centro de la Tierra y tarda unos 27,3 días en dar una vuelta.
+
+  Con esos datos, el radio de la Tierra ($6{,}37 \times 10^6$ m) y $g = 9{,}8$ m/s², decidí si la aceleración de la Luna
+  es compatible con una fuerza que decrece como $1/r^2$. ¿Qué suposición sobre la Tierra estás usando sin decirlo?
+source:
+  citation: Comparación clásica atribuida a Newton. Enunciado propio.
+concepts:
+  - { concept: newtonian-gravitation, treatments: [applied] }
+difficulty: moderate
+hints:
+  - Calculá la aceleración de la Luna de dos maneras que no dependan una de la otra.
+  - Una sale del movimiento, $4\pi^2 r/T^2$. La otra sale de reducir $g$ según la distancia.
+solution:
+  answer: Las dos dan cerca de $2{,}7 \times 10^{-3}$ m/s², así que son compatibles.
+  reasoning: |
+    Por el movimiento: $r \approx 60 \times 6{,}37 \times 10^6 \approx 3{,}82 \times 10^8$ m y
+    $T \approx 2{,}36 \times 10^6$ s. Entonces $a = 4\pi^2 r/T^2 \approx 2{,}7 \times 10^{-3}$ m/s².
+
+    Por la ley: $a = g/60^2 = 9{,}8/3600 \approx 2{,}7 \times 10^{-3}$ m/s².
+
+    La suposición escondida es que la Tierra atrae como si toda su masa estuviera en el centro. Vale para una esfera con
+    simetría esférica, pero hay que demostrarlo.
+  verification:
+    status: unverified
+    note: Cuenta hecha por quien escribió el ejercicio. Falta una revisión independiente.
+frequentMistakes:
+  - Medir la distancia desde la superficie de la Tierra y no desde su centro.
+  - Olvidar pasar los días a segundos.
