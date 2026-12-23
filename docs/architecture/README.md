@@ -1,0 +1,41 @@
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:docs:README.md -->
+<!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
+
+# Architecture documentation
+
+## Store
+
+Store: `14d5f8cf-d900-4c45-9702-eb586e6e668d`
+
+## Purpose
+
+<!-- oa:manual:begin purpose -->
+_Write this section by hand; it is preserved when the documentation is regenerated._
+<!-- oa:manual:end purpose -->
+
+## Documents
+
+| Document | Contents | Status | Entries |
+| --- | --- | --- | --- |
+| [adr/](adr/) | Architecture decision records, one per decision | empty | 0 |
+| [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
+| [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
+| [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
+| [contracts.md](contracts.md) | Interfaces and contracts | empty | 0 |
+| [quality.md](quality.md) | Quality attributes, constraints, non-functional requirements and fitness rules | empty | 0 |
+| [risks.md](risks.md) | The risk register | empty | 0 |
+| [requirements.md](requirements.md) | Requirements with their traceability links | empty | 0 |
+| [deployment.md](deployment.md) | Deployment nodes and environments | empty | 0 |
+| [runbooks.md](runbooks.md) | Operational runbooks | empty | 0 |
+| [glossary.md](glossary.md) | Glossary of terms | empty | 0 |
+| [exceptions.md](exceptions.md) | Exceptions the developer accepted of the architect, with why and when to reconsider | empty | 0 |
+
+## Decisions
+
+- proposed: 0
+- adopted: 0
+- superseded: 0
+- revoked: 0
+- rejected: 0
+
+No decisions recorded. Add them with `organic-architecture decision create ...`.
