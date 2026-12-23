@@ -34,14 +34,18 @@ The full verbatim requirements are in `odd/brief.md`; a section number below mak
 
 ## Tasks
 
-- [ ] T1 (S1-S3) Section-level facts and exercise sources for the model unit. Route: explorer.
+- [x] T1 (S1-S3) Section-level facts and exercise sources for the model unit. Route: explorer. Evidence: `odd/research/unit-variational-principles.md`.
 - [ ] T2 (S1-S5) Model unit written in the content format. Route: worker. Depends on T1.
 - [ ] T3 (S1-S3) Independent academic review of the model unit and corrections. Route: explorer with web access, then the same worker. Depends on T2.
-- [ ] T4 (S6, S7) Proposed split of the rest of the program. Route: explorer. Depends on nothing.
-- [ ] T5 (S8-S10) Stack and personal state options. Route: explorer.
+- [ ] T4 (S6, S7) Proposed split of the rest of the program. Route: explorer. Depends on nothing. Draft: `odd/content-split-draft.md`; waits for the model unit and the developer's approval.
+- [x] T5 (S8-S10) Stack and personal state options. Route: explorer. Evidence: `docs/research/stack-and-personal-state.md`; decision 3 adopted by the developer.
 - [ ] T6 (S8-S10) Independent programs and separate personal state built. Route: worker. Depends on T5 and the developer's decision.
 - [ ] T7 (S11-S13) Name and identity directions in `design/`. Route: worker.
 
 ## Log
 
 - L1: the developer's messages, verbatim, in `odd/brief.md`. This feature starts from the plan the developer accepted with "Si si" on 2026-12-23.
+- 2026-12-23: split proposed by the explorer: 55 outcomes in 8 phases that follow the route, one outcome per stage or natural half, each with readings, exercises, evaluations and review. Presented together with the model unit, because no outcome can start before the unit is approved and the unit shows whether the size is right.
+- 2026-12-23, developer's answers (verbatim options): stack, "Sí, la apruebo (recomendada)"; notes outside the application, "Sí, como archivos Markdown (recomendada)"; second backup copy, "Lo decido más adelante". Decision 3 adopted.
+- 2026-12-23, checked on the developer's computer: `node:sqlite` with SQLite 3.54.1, search without accents, rollback, `backup()` and `VACUUM INTO` work. Tailscale HTTPS is on, and its root address already serves another application of the developer: this one must use its own port and never replace that one. The computer has a single disk.
+- 2026-12-23: the research for the model unit found that Noether's theorem is outside the chosen readings (Goldstein 13.7, Gelfand-Fomin 20), that section 2.4 changed between printings, and that the map attributes to Cronström and Raita a retraction that their paper does not state. The unit supplies Noether and the map is corrected in T2.
