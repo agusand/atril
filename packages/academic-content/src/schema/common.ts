@@ -207,7 +207,9 @@ export const prerequisite = z
     treatments: treatments.optional().describe("The treatment that is needed, when it matters."),
     neededFor: z.array(partReference).optional().describe("The chapters or sections that need it, when not all do."),
     note: prose.optional(),
-    verification: verification.optional(),
+    verification: verification
+      .optional()
+      .describe("Covers what the sources say, such as that a section uses the concept. That something is recommended or comes back later is a judgement: leave this out."),
   })
   .meta({ id: "Prerequisite", description: "Knowledge related to starting an activity, an exercise or a stage." });
 

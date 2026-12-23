@@ -35,7 +35,11 @@
           "$ref": "#/$defs/Prose"
         },
         "instructions": {
-          "description": "How to carry it out.",
+          "description": "How to carry it out. Always visible, so a question asked before reading goes here without its answer.",
+          "$ref": "#/$defs/Prose"
+        },
+        "debrief": {
+          "description": "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
           "$ref": "#/$defs/Prose"
         },
         "deliverables": {
@@ -195,7 +199,11 @@
           "$ref": "#/$defs/Prose"
         },
         "instructions": {
-          "description": "How to carry it out.",
+          "description": "How to carry it out. Always visible, so a question asked before reading goes here without its answer.",
+          "$ref": "#/$defs/Prose"
+        },
+        "debrief": {
+          "description": "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
           "$ref": "#/$defs/Prose"
         },
         "deliverables": {
@@ -367,7 +375,11 @@
           "$ref": "#/$defs/Prose"
         },
         "instructions": {
-          "description": "How to carry it out.",
+          "description": "How to carry it out. Always visible, so a question asked before reading goes here without its answer.",
+          "$ref": "#/$defs/Prose"
+        },
+        "debrief": {
+          "description": "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
           "$ref": "#/$defs/Prose"
         },
         "deliverables": {
@@ -554,6 +566,7 @@
           "$ref": "#/$defs/Prose"
         },
         "verification": {
+          "description": "Covers what the sources say, such as that a section uses the concept. That something is recommended or comes back later is a judgement: leave this out.",
           "$ref": "#/$defs/Verification"
         }
       },

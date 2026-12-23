@@ -71,6 +71,22 @@ describe("full reading unit (S1)", () => {
   });
 });
 
+describe("text for after the attempt", () => {
+  const custom = { ...minimal.activity, id: "own", type: "custom", customType: { name: "N", description: "D" } };
+
+  it("is kept apart from the instructions in every type of activity", () => {
+    const text = { instructions: "Before reading: why does it fail?", debrief: "It fails because of $n$." };
+    const content = accept(library, ...[reading, minimal.activity, custom].map((activity) => ({ ...activity, ...text })));
+    for (const { instructions, debrief } of content.activities.values()) assert.deepEqual({ instructions, debrief }, text);
+  });
+
+  it("is prose, not an empty text", () => {
+    assertProblem(reject({ ...minimal.activity, debrief: " " }), {
+      code: "invalid-shape", path: "debrief", says: /not valid/, remedy: /leave the optional field out/,
+    });
+  });
+});
+
 describe("activities other than readings (S3)", () => {
   it("accepts a kind nobody foresaw when it is described", () => {
     accept({ ...minimal.activity, type: "custom", customType: { name: "Fieldwork", description: "Observe on site." } });

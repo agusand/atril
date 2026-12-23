@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { stringify } from "yaml";
-import { buildJsonSchemas, loadContent, loadContentDirectory } from "../src/index.ts";
+import { buildJsonSchemas, Ledger, loadContent, loadContentDirectory, type Change, type Resolution } from "../src/index.ts";
 import { minimal } from "./fixtures.ts";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -85,6 +85,59 @@ describe("loading a directory", () => {
     assert.ok(!result.ok);
     assert.equal(result.problems[0]?.code, "no-content");
   });
+});
+
+describe("resolving an old identifier with the ledger", () => {
+  /** Each entry is `from: [successor, equivalence]...`. */
+  function resolve(entries: Record<string, [string, "full" | "partial" | "none"][]>, defined: readonly string[], reference: string) {
+    const changes = Object.entries(entries).map(([from, to]): Change => ({
+      from, to: to.map(([target, equivalence]) => ({ target, equivalence })), date: "2026-01-31", reason: "Test.",
+    }));
+    const ledger = new Ledger([{ file: "changes.yaml", document: { format: 1, kind: "changes", changes } }], (id) => defined.includes(id));
+    return ledger.resolve(reference);
+  }
+  const cases: { name: string; result: Resolution | undefined; expected: Resolution | undefined }[] = [
+    {
+      name: "an identifier in use is itself",
+      result: resolve({}, ["activity:a"], "activity:a"),
+      expected: { split: false, successors: [{ reference: "activity:a", equivalence: "full" }] },
+    },
+    {
+      name: "a chain is worth as much as its weakest step",
+      result: resolve({ "activity:a": [["activity:b", "partial"]], "activity:b": [["activity:c", "full"]] }, ["activity:c"], "activity:a"),
+      expected: { split: false, successors: [{ reference: "activity:c", equivalence: "partial" }] },
+    },
+    {
+      name: "a split is remembered even if one branch was retired later",
+      result: resolve(
+        { "activity:a": [["activity:b", "full"], ["activity:c", "none"]], "activity:c": [] }, ["activity:b"], "activity:a",
+      ),
+      expected: { split: true, successors: [{ reference: "activity:b", equivalence: "full" }] },
+    },
+    {
+      name: "the best of several paths to the same successor counts, whatever their order",
+      result: resolve({
+        "activity:a": [["activity:b", "partial"], ["activity:c", "full"]],
+        "activity:b": [["activity:d", "full"]], "activity:c": [["activity:e", "full"]], "activity:e": [["activity:d", "full"]],
+        "activity:d": [["activity:f", "full"]],
+      }, ["activity:f"], "activity:a"),
+      expected: { split: true, successors: [{ reference: "activity:f", equivalence: "full" }] },
+    },
+    {
+      name: "a retired identifier has no successors",
+      result: resolve({ "work:book": [] }, [], "part:book/first/ch1"),
+      expected: { split: false, successors: [] },
+    },
+    {
+      name: "a chapter keeps the weakest equivalence of the owners it followed, even through one that lacks it",
+      result: resolve(
+        { "work:a": [["work:b", "partial"]], "work:b": [["work:c", "full"]] }, ["edition:c/first", "part:c/first/ch1"], "part:a/first/ch1",
+      ),
+      expected: { split: false, successors: [{ reference: "part:c/first/ch1", equivalence: "partial" }] },
+    },
+    { name: "nothing is said about an identifier that the ledger does not know", result: resolve({}, [], "activity:a"), expected: undefined },
+  ];
+  for (const { name, result, expected } of cases) it(name, () => assert.deepEqual(result, expected));
 });
 
 describe("JSON Schemas", () => {

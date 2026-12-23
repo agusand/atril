@@ -14,11 +14,38 @@ export interface LedgerEntry {
   change: Change;
 }
 
+/** How much of what was learned with an old identifier counts for a new one. */
+export type Equivalence = Change["to"][number]["equivalence"];
+
+export interface Successor {
+  /** Typed: `activity:read`. */
+  reference: string;
+  equivalence: Equivalence;
+}
+
 /** What became of an identifier: no successors means that it was retired. */
 export interface Outcome {
-  successors: readonly string[];
+  successors: readonly Successor[];
   /** The entry that says so, which may be about an owner. */
   decidedBy: LedgerEntry;
+}
+
+/** Where an identifier leads today, through any number of changes. No successors means that nothing remains of it. */
+export interface Resolution {
+  /** Identifiers in use. Each is worth what the weakest change on the way says, by the best way there. */
+  successors: readonly Successor[];
+  /** Whether some change on the way had several successors, even if only one remains. */
+  split: boolean;
+}
+
+const WEAKEST_FIRST: readonly Equivalence[] = ["none", "partial", "full"];
+
+function isWeaker(one: Equivalence, other: Equivalence): boolean {
+  return WEAKEST_FIRST.indexOf(one) < WEAKEST_FIRST.indexOf(other);
+}
+
+function weakest(one: Equivalence, other: Equivalence): Equivalence {
+  return isWeaker(one, other) ? one : other;
 }
 
 /** Answers what happened to identifiers that are no longer defined. References are typed: `activity:read`. */
@@ -58,10 +85,13 @@ export class Ledger {
    */
   outcomeOf(reference: string): Outcome | undefined {
     const entry = this.#byFrom.get(reference);
-    if (entry !== undefined) return { successors: entry.change.to.map(({ target }) => target), decidedBy: entry };
+    if (entry !== undefined) return {
+      successors: entry.change.to.map(({ target, equivalence }) => ({ reference: target, equivalence })), decidedBy: entry,
+    };
 
     const seen = new Set<string>();
     let current = reference;
+    let equivalence: Equivalence = "full";
     while (!seen.has(current)) {
       seen.add(current);
       const nested = ownerOf(current);
@@ -69,22 +99,47 @@ export class Ledger {
       if (nested === undefined || outcome === undefined || outcome.successors.length > 1) return undefined;
       const [owner] = outcome.successors;
       if (owner === undefined) return outcome;
-      current = `${nested.kind}:${owner.slice(owner.indexOf(":") + 1)}/${nested.localId}`;
-      if (this.#isDefined(current) || this.#byFrom.has(current)) return { ...outcome, successors: [current] };
+      current = `${nested.kind}:${owner.reference.slice(owner.reference.indexOf(":") + 1)}/${nested.localId}`;
+      equivalence = weakest(equivalence, owner.equivalence);
+      if (this.#isDefined(current) || this.#byFrom.has(current)) {
+        return { ...outcome, successors: [{ reference: current, equivalence }] };
+      }
     }
     return undefined;
   }
 
   successorsOf(reference: string): readonly string[] | undefined {
-    return this.outcomeOf(reference)?.successors;
+    return this.outcomeOf(reference)?.successors.map((successor) => successor.reference);
+  }
+
+  /** Where an identifier leads today, or undefined when nothing says so. One in use leads to itself. */
+  resolve(reference: string): Resolution | undefined {
+    const reached = new Map<string, Equivalence>([[reference, "full"]]);
+    const pending = [reference];
+    let split = false;
+    let retired = false;
+    // The list grows while it is read. It ends because an identifier is only visited again with a better equivalence.
+    for (const current of pending) {
+      const outcome = this.#isDefined(current) ? undefined : this.outcomeOf(current);
+      if (outcome === undefined) continue;
+      if (outcome.successors.length === 0) retired = true;
+      if (outcome.successors.length > 1) split = true;
+      for (const next of outcome.successors) {
+        const equivalence = weakest(reached.get(current) ?? "none", next.equivalence);
+        const known = reached.get(next.reference);
+        if (known !== undefined && !isWeaker(known, equivalence)) continue;
+        reached.set(next.reference, equivalence);
+        pending.push(next.reference);
+      }
+    }
+    const successors = [...reached]
+      .filter(([id]) => this.#isDefined(id))
+      .map(([id, equivalence]): Successor => ({ reference: id, equivalence }));
+    return successors.length > 0 || retired ? { successors, split } : undefined;
   }
 
   /** The identifiers in use today that an old one leads to, through any number of changes. */
   currentSuccessorsOf(reference: string): string[] {
-    const reached = new Set([reference]);
-    for (const current of reached) {
-      for (const next of this.successorsOf(current) ?? []) reached.add(next);
-    }
-    return [...reached].filter(this.#isDefined);
+    return this.resolve(reference)?.successors.map((successor) => successor.reference) ?? [];
   }
 }

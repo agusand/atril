@@ -1,9 +1,13 @@
 export { loadContent, loadContentDirectory, type Content, type LoadResult } from "./load-content.ts";
 export { buildJsonSchemas } from "./json-schemas.ts";
+export { definitionsOf } from "./definitions.ts";
+export { Ledger, type Equivalence, type Resolution, type Successor } from "./ledger.ts";
 export type { ContentFile } from "./parse-document.ts";
 export type { Problem, ProblemCode } from "./problem.ts";
 export type { Activity } from "./schema/activity.ts";
 export type { Change } from "./schema/changes.ts";
+export { describeReference, entityReference } from "./schema/common.ts";
+export { documentSchemas, type ContentDocument } from "./schema/document.ts";
 export type { Evaluation } from "./schema/evaluation.ts";
 export type { Exercise } from "./schema/exercise.ts";
 export type { Area, Program, Stage } from "./schema/program.ts";

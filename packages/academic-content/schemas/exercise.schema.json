@@ -422,6 +422,7 @@
           "$ref": "#/$defs/Prose"
         },
         "verification": {
+          "description": "Covers what the sources say, such as that a section uses the concept. That something is recommended or comes back later is a judgement: leave this out.",
           "$ref": "#/$defs/Verification"
         }
       },

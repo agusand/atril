@@ -255,6 +255,22 @@ The `role` of a resource says how it is used:
 
 `instructions` says how to do it and `deliverables` what to produce. They matter most in projects, essays and case studies.
 
+`debrief` holds what the learner should see only after trying or reading. The application must keep it hidden until the learner asks, as with hints and solutions:
+
+| Field | Shown | What goes in it |
+| --- | --- | --- |
+| `instructions` | Always | The steps, and any question to think about before reading, **without its answer** |
+| `debrief` | When the learner asks | The answer to that question, a worked explanation, what was easy to miss |
+
+```yaml
+instructions: |
+  Antes de leer: ¿por qué la Luna no se cae? Escribí tu respuesta en dos líneas. Después leé el capítulo.
+debrief: |
+  Sí se cae: se desvía todo el tiempo de la línea recta, y por eso da vueltas.
+```
+
+If `instructions` needs the explanation to continue, the learner has to read it first: then it is not a debrief. For a problem with hints and a full solution, write an exercise.
+
 **Prerequisites** have a `relation`:
 
 | Relation | Meaning |
@@ -390,7 +406,46 @@ verification:
   note: Chapter number recalled from memory. Check it against the table of contents.
 ```
 
-`verified` needs the date and at least one source that you really consulted. What each block covers:
+`verified` needs the date and at least one source that you really consulted. 
+**A verification supports only what its sources say.** Before you write it, ask whether someone who opens the source at that place would find the claim there. That a section uses a concept can be checked in the text. That something is recommended, or comes back later in more depth, is your judgement as author: leave it without `verification`, and give your reason in `note`.
+
+Right: the first claim is in the text, and the second is marked as nothing more than a judgement.
+
+```yaml
+prerequisites:
+  - target: concept:circular-motion
+    relation: strict
+    note: The section uses the centripetal acceleration without deriving it.
+    verification:
+      status: verified
+      checkedOn: "2026-01-31"
+      sources:
+        - citation: The chapter, read in full
+          locator: the section where it is used
+  - target: concept:angular-momentum
+    relation: recommended
+    note: Author's judgement. It makes the law of areas easier to follow.
+```
+
+Wrong: having read the chapter does not verify an opinion about it. A YAML alias makes this mistake easy to repeat.
+
+```yaml
+prerequisites:
+  - target: concept:circular-motion
+    relation: strict
+    verification: &read
+      status: verified
+      checkedOn: "2026-01-31"
+      sources:
+        - citation: The chapter, read in full
+  - target: concept:angular-momentum
+    relation: recommended
+    verification: *read
+```
+
+A judgement is not covered by the block of its file or stage either, even when that block is `verified`.
+
+What each block covers:
 
 | Placed on | Covers |
 | --- | --- |
@@ -399,7 +454,8 @@ verification:
 | `contentsVerification` of an edition | Every part without its own or an inherited state |
 | Part | That part and the parts inside it without their own |
 | Resource | The choice of parts and the remarks |
-| Prerequisite, solution, question | That item only |
+| Prerequisite | What the sources say about it, such as that the text uses the concept. Not a relation that is a judgement |
+| Solution, question | That item only |
 | Stage | The claims in the stage without their own state |
 | Whole file | The claims in the file without their own state |
 
@@ -485,7 +541,7 @@ changes:
 ## Rules for honest content
 
 1. Never invent a chapter, section, title, edition or prerequisite. Leave out what you do not know.
-2. Mark as `verified` only what you checked, and say where. Memory is not a source.
+2. Mark as `verified` only what you checked and the source says, and say where. Memory is not a source, and a judgement is not verified by one.
 3. Do not copy protected text. Use `origin: referenced`.
 4. Write in the language of the learner. Identifiers are in English or neutral.
 
@@ -498,6 +554,15 @@ changes:
 | `npm run schemas` | Regenerates `schemas/` after a change in `src/schema/` |
 
 The schemas in `src/schema/` are the only source of the static types and the JSON Schemas. A test fails if `schemas/` is out of date.
+
+Code that stores or reads validated content imports, besides the loader:
+
+| Export | Use |
+| --- | --- |
+| `documentSchemas` | The Zod schema of each kind of file, to read back what was stored |
+| `definitionsOf` | Every identifier that a document defines, nested ones included |
+| `Ledger` | What became of old identifiers. `resolve` follows every change and says where one leads today, how much of it counts and whether it was split |
+| `entityReference`, `describeReference` | The schema of a typed reference, and its name in a message |
 
 The loader keeps all the content in memory. It assumes programs of decades, with thousands of activities, and its cost grows in proportion to the size of the files.
 

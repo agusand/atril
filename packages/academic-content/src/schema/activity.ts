@@ -13,7 +13,12 @@ const fields = {
   summary: prose.optional(),
   objectives: proseList.optional(),
   motivation: prose.optional().describe("Why this is worth doing, and why now."),
-  instructions: prose.optional().describe("How to carry it out."),
+  instructions: prose.optional().describe("How to carry it out. Always visible, so a question asked before reading goes here without its answer."),
+  debrief: prose
+    .optional()
+    .describe(
+      "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
+    ),
   deliverables: proseList.optional().describe("What the learner produces."),
   prerequisites: z.array(prerequisite).optional(),
   concepts: z.array(conceptUse).optional().describe("Central concepts."),
