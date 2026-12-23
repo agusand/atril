@@ -32,11 +32,11 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 ## Decisions
 
-- proposed: 1
-- adopted: 1
+- proposed: 0
+- adopted: 2
 - superseded: 0
 - revoked: 0
 - rejected: 0
 
 - [ADR 0001: Run Gentle Shell as the tutor engine, over RPC, behind a local service](adr/0001-run-gentle-shell-as-the-tutor-engine-over-rpc-behind-a-local.md) - adopted
-- [ADR 0002: Write academic programs as versioned YAML files with a shared catalogue](adr/0002-write-academic-programs-as-versioned-yaml-files-with-a-share.md) - proposed
+- [ADR 0002: Write academic programs as versioned YAML files with a shared catalogue](adr/0002-write-academic-programs-as-versioned-yaml-files-with-a-share.md) - adopted

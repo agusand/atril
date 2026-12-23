@@ -1,0 +1,47 @@
+# Study base: model unit, program split, independent programs and identity
+
+Objective: deliver backlog stories 33 (C2), 34 (C3), 2 (P2) and 11 (P11). Branch: `feature/foundations`. Delivery strategy: `ask-on-risk` (nothing is pushed without the developer).
+Test runner: `node --test` on Node 24 with strict TypeScript. No CI exists yet, so the focused tests of the touched package run locally.
+
+## Specs
+
+The full verbatim requirements are in `odd/brief.md`; a section number below makes that whole section binding. The curriculum map is `docs/curriculum/physics-mathematics/`. The content format is `packages/academic-content/README.md`. Quotes are verbatim.
+
+### Model unit (story 33)
+
+- S1. "elijas una unidad suficientemente representativa y con cierta riqueza conceptual y matemática, para que podamos evaluar realmente la calidad del formato, las lecturas, los prerrequisitos, los ejercicios, las soluciones y las evaluaciones propuestas. Podría ser, por ejemplo, una unidad de mecánica analítica, aunque queda a tu criterio."
+- S2. Brief 28, 29, 33 and 34 apply: few integrative exercises with progressive hints and verified reasoned solutions, oral evaluation guides, optional activities, one active book at a time.
+- S3. "No inventes capítulos, secciones, títulos ni prerrequisitos." Every bibliographic claim carries its verification state. Protected exercises are referenced, never copied.
+- S4. The unit loads as valid with the content format, lives outside the application code, and learner-facing text is in Spanish.
+- S5. The developer approves the unit as the standard before the rest is produced.
+
+### Split of the rest of the program (story 34)
+
+- S6. "Toda área del alcance pedido está asignada a un resultado o excluida con motivo." The split may redefine phases Contenido 3 to 6 and interleave physics and mathematics: "quiero que puedas intercalar distintas ramas de física y matemática cuando tenga sentido pedagógico."
+- S7. Content work never waits for the developer's reading pace. The split is presented as a backlog revision and nothing is written to the backlog before explicit approval.
+
+### Independent programs over a shared base (story 2)
+
+- S8. "Dos programas con pedagogías distintas comparten un libro y un concepto sin duplicarlos. Renombrar o reordenar contenido conserva su identidad. Mi estado personal está separado, y agregar un programa no requiere tocar código."
+- S9. Brief 10, 18, 24, 35, 36 and 37 apply: local-first, one user, data under the developer's control, backups, migrations, several devices, "No sobreingenierices la solución."
+- S10. The application stack and the storage of personal state are an architecture decision with alternatives, consistent with decisions 1 and 2, presented to the developer before it is built.
+
+### Name and identity (story 11)
+
+- S11. Brief 21 and 22 apply. "Diseñá una identidad propia y proponé un nombre apropiado para el producto." "Quiero sentir que estoy entrando en mi propia biblioteca académica y espacio de estudio."
+- S12. "contemplar explícitamente la experiencia PWA instalable, el diseño responsive y la calidad visual desde las primeras fases [...] Quiero una aplicación que realmente me genere ganas de sentarme a estudiar."
+- S13. Several clearly different proposals, each with a name, shown on the study space with real content, formulas, light and dark mode, and desktop, tablet and phone sizes. The developer chooses.
+
+## Tasks
+
+- [ ] T1 (S1-S3) Section-level facts and exercise sources for the model unit. Route: explorer.
+- [ ] T2 (S1-S5) Model unit written in the content format. Route: worker. Depends on T1.
+- [ ] T3 (S1-S3) Independent academic review of the model unit and corrections. Route: explorer with web access, then the same worker. Depends on T2.
+- [ ] T4 (S6, S7) Proposed split of the rest of the program. Route: explorer. Depends on nothing.
+- [ ] T5 (S8-S10) Stack and personal state options. Route: explorer.
+- [ ] T6 (S8-S10) Independent programs and separate personal state built. Route: worker. Depends on T5 and the developer's decision.
+- [ ] T7 (S11-S13) Name and identity directions in `design/`. Route: worker.
+
+## Log
+
+- L1: the developer's messages, verbatim, in `odd/brief.md`. This feature starts from the plan the developer accepted with "Si si" on 2026-12-23.

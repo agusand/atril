@@ -1,12 +1,12 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:2@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:2@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0002: Write academic programs as versioned YAML files with a shared catalogue
 
 ## Status
 
-- Status: proposed
-- Revision: 1
+- Status: adopted
+- Revision: 2
 
 ## Context
 
@@ -48,10 +48,11 @@ Everything that refers to each other is loaded together, and loading grows with 
 - Derived level: 3
 - Factors: impact high, reversibility medium, uncertainty medium, scope medium
 - Retroactive: no
-- Decided by: not recorded
+- Decided by: developer Agustín Andreacchi
 - Owned by role: developer
 - Validation: not-required
-- Approvals: none
+- Approvals:
+  - developer Agustín Andreacchi approved adoption, evidence: Asked '¿Aprobás el formato académico como decisión de arquitectura?' and '¿Marco como terminados P1, P12 y C1 en el backlog?', the developer answered: 'Si si' (2026-12-23)
 
 ## Supersession chain
 
@@ -61,7 +62,7 @@ Everything that refers to each other is loaded together, and loading grows with 
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent claude
+- Recorded by: developer Agustín Andreacchi
 - Source: manual
 
 ## Reconsideration

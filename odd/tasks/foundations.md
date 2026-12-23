@@ -41,7 +41,7 @@ The full verbatim requirements are in `odd/brief.md`; a section number below (fo
 - [x] T3 (S12, S14, S16) Curriculum research, six read-only investigations by area. Route: explorers. Evidence: six reports received; T4 stores them with the map.
 - [x] T4 (S12-S18) Curriculum map written from the research. Route: worker. Depends on T3. Evidence: consistency check OK (133 of 133 brief items, 94 local links, 140 URLs traced to the research); read by the parent. Commit: the one that adds `docs/curriculum/`.
 - [x] T5 (S17) Independent critical review and corrections. Route: verifier, then the same worker. Depends on T4. Evidence: two independent AI reviews with web access, both "ready after corrections"; every finding and its outcome in `docs/curriculum/physics-mathematics/decisions.md` section 14. No human expert has reviewed it.
-- [ ] T6 Architecture decisions recorded and documentation published. Route: parent. Depends on T1, T2.
+- [x] T6 Architecture decisions recorded and documentation published. Route: parent. Evidence: decisions 1 and 2 adopted, `docs check` clean.
 
 ## Log
 
@@ -52,3 +52,7 @@ The full verbatim requirements are in `odd/brief.md`; a section number below (fo
 - 2026-12-23: T2 accepted after one correction round. The format decision is recorded as proposed (`docs/architecture/adr/0002-*`) and waits for the developer; final content is not loaded before that.
 - 2026-12-23: slice boundaries so far: brief and plan (4464cb7); tutor spike (7b9b4c6); content format; curriculum map. Each is one reviewable unit. Nothing is pushed.
 - 2026-12-23: curriculum map corrected after two independent reviews: 20 trunk stages, 7 destinations, 7 branches, 57 trunk books. Still open: chapter numbers of Feynman I and Apostol I, the developer's own editions, and every choice of chapter that rests on a table of contents. Units are checked with the book open in stories 33 and 35.
+- 2026-12-23: curriculum map committed (de1bc9b). Native review of the tutor spike (range 4464cb7..7b9b4c6, lenses risk and resilience): approved, lineage review-21019ab91ea87703. Its non-blocking findings are input for the real client in stories 13 and 14, not for the spike: mark the client unusable after a deadline, so that late text never reaches the next run; confirm that the engine behind the launcher ended before reporting "closed"; keep a kill path that works when the process listing fails; isolate errors of the `onEvent` callback; always close the engine in the proof even if the listing fails; handle the abort promise when the engine exits; commit a lockfile for whatever is kept.
+- Assessed tiers: 7b9b4c6 high, reviewed and approved; 6c27754 medium, review not due (under_budget); de1bc9b passive, review not due.
+- Next: the developer decides on the format decision (T6) and on closing stories 1, 12 and 32 in the backlog. Then stories 33 (model unit), 34 (split the rest of the program), 2 (independent programs) and 11 (identity).
+- 2026-12-23: asked whether to approve the format decision and to close stories 1, 12 and 32, the developer answered "Si si". Decision 2 adopted; the three stories are `done` in the backlog, everything else unchanged. This feature is closed; work continues in `odd/tasks/study-base.md`.
