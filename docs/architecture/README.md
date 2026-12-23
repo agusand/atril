@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | empty | 0 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 1 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,9 +33,9 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 0
+- adopted: 1
 - superseded: 0
 - revoked: 0
 - rejected: 0
 
-No decisions recorded. Add them with `organic-architecture decision create ...`.
+- [ADR 0001: Run Gentle Shell as the tutor engine, over RPC, behind a local service](adr/0001-run-gentle-shell-as-the-tutor-engine-over-rpc-behind-a-local.md) - adopted
