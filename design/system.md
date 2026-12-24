@@ -206,6 +206,16 @@ Origen de las tapas: `design/atril/05-biblioteca.html`.
 
 ### Installed application
 - Ícono: `design/atril/icono.svg`, apto para recorte. Nombre: «Atril».
-- Fondo de arranque: el azul claro de `--ribbon` (`#1d3fa6`) en los dos modos, porque el manifiesto lleva un solo color de fondo.
+- Arranque: oscuro en los dos modos, por decisión del desarrollador («Oscura siempre»). Fondo: el valor oscuro de `--paper`; nombre y frase: el valor oscuro de `--ink` (contraste 14.62). El ícono sigue azul.
+- Valores para el manifiesto web, que no puede leer los tokens y lleva una copia literal:
+
+  | Campo | Valor | Por qué |
+  |---|---|---|
+  | `background_color` | `#15171c` | Es el fondo que dibuja el sistema antes que Atril. Hay un solo valor para los dos modos, y el oscuro no encandila de noche |
+  | `theme_color` | `#15171c` | La barra del sistema queda igual que el arranque |
+
+  Si cambia el valor oscuro de `--paper`, cambiá también estos dos. Una vez abierta, la aplicación ajusta la barra al `--paper` del modo en uso con `<meta name="theme-color">`.
+- Paso a la aplicación: en modo claro se salta de oscuro a claro. Suavizalo desvaneciendo el arranque, sólo con opacidad, en `--motion-duration` y `--motion-ease`. Empieza cuando la primera pantalla ya está lista y nunca la demora. Con `prefers-reduced-motion: reduce` el cambio es inmediato.
+- Sin verificar: cómo dibuja el arranque cada sistema. No se probó en un teléfono, y en iPhone puede necesitar imágenes propias.
 - La frase «Sostiene el libro abierto mientras anotás al margen.» aparece sólo en la primera pantalla que dibuja Atril.
 - Sin conexión: decí que falta la computadora, que Atril todavía no funciona sin ella y que el libro sí. Nunca muestres como guardado algo que no se guardó.

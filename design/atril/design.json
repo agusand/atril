@@ -41,7 +41,7 @@
     {
       "file": "06-aplicacion-instalada.html",
       "title": "Aplicación instalada",
-      "tradeoff": "Un solo azul de arranque para los dos modos: es más simple, pero de noche el arranque es más claro que la aplicación.",
+      "tradeoff": "El arranque es oscuro en los dos modos: de noche no encandila, pero al abrir en modo claro se salta de oscuro a claro.",
       "width": 1440,
       "height": 900
     },
