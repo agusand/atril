@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 50 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 51 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 47
+- adopted: 48
 - superseded: 1
 - revoked: 2
 - rejected: 0
@@ -88,3 +88,4 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0048: Keep the GitHub commands of the person inside deploy/src/cli.ts](adr/0048-keep-the-github-commands-of-the-person-inside-deploy-src-cli.md) - adopted
 - [ADR 0049: Let recuperar --github look in GitHub and the main folder of copies, and not in the configured second folder](adr/0049-let-recuperar-github-look-in-github-and-the-main-folder-of-c.md) - adopted
 - [ADR 0050: Retire the session plan written in the application code](adr/0050-retire-the-session-plan-written-in-the-application-code.md) - adopted
+- [ADR 0051: Keep the signs of an earlier study in deploy/src/cli.ts as well as in the service](adr/0051-keep-the-signs-of-an-earlier-study-in-deploy-src-cli-ts-as-w.md) - adopted
