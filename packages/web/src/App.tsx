@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore, ViewTransition, type JSX } from "react";
+import { useEffect, useState, useSyncExternalStore, type JSX } from "react";
 import type { ActProps } from "./acts/act-props.ts";
 import { Attempt } from "./acts/Attempt.tsx";
 import { Begin } from "./acts/Begin.tsx";
@@ -9,12 +9,8 @@ import { ReadBook } from "./acts/ReadBook.tsx";
 import { ReadText } from "./acts/ReadText.tsx";
 import { Rebuild } from "./acts/Rebuild.tsx";
 import { Recall } from "./acts/Recall.tsx";
-import { Home, HomeLedge } from "./home/Home.tsx";
-import { Programs } from "./home/Programs.tsx";
 import { useNavigation, type Link } from "./navigation.ts";
-import { Route, RouteLedge } from "./route/Route.tsx";
-import { CopiesNote } from "./saving/Copies.tsx";
-import { isOnOneDisk } from "./saving/copies-state.ts";
+import { Outside } from "./Outside.tsx";
 import { Elsewhere } from "./saving/Elsewhere.tsx";
 import type { Keeper } from "./saving/keeper.ts";
 import { LeftBehind } from "./saving/LeftBehind.tsx";
@@ -25,12 +21,13 @@ import { Unplaced } from "./saving/Unplaced.tsx";
 import { Header } from "./shell/Header.tsx";
 import { Ledge } from "./shell/Ledge.tsx";
 import { useMood } from "./shell/mood.ts";
+import { Screen } from "./shell/Screen.tsx";
 import { actsOf, type Act } from "./study/acts.ts";
-import { addressOf, HOME, placeOf, ROUTE, stepsOf } from "./study/address.ts";
+import { addressOf, addressOfBook, addressOfStage, HOME, LIBRARY, placeOf, ROUTE, stepsOf } from "./study/address.ts";
 import { actToResume } from "./study/home.ts";
 import type { SessionEvent } from "./study/session-state.ts";
 import { nextStep, sessionOf } from "./study/studies.ts";
-import type { Program, StudySession } from "./study/study-session.ts";
+import type { LibraryBook, Program, StudySession } from "./study/study-session.ts";
 import { texts } from "./texts.ts";
 
 const screens: Record<Act, (props: ActProps) => JSX.Element> = {
@@ -47,27 +44,32 @@ function Read(props: ActProps): JSX.Element {
   return reading.kind === "text" ? <ReadText {...props} reading={reading} /> : <ReadBook {...props} reading={reading} />;
 }
 
-export function App({ programs, keeper }: { programs: readonly Program[]; keeper: Keeper }): JSX.Element {
+export function App({ programs, library, keeper }: { programs: readonly Program[]; library: readonly LibraryBook[]; keeper: Keeper }): JSX.Element {
   const view = useSyncExternalStore(keeper.subscribe, () => keeper.view);
-  const { studies, lasts, phase, copies } = view;
+  const { studies, phase } = view;
   /** The program that was chosen or used last. */
   const [chosen, choose] = useState<string | null>(null);
-  const { path, linkTo, replace, title } = useNavigation();
+  const { path, linkTo, goTo, replace, title } = useNavigation();
   const [mood, switchMood] = useMood();
-  const place = placeOf(programs, path);
-  const here = typeof place === "string" ? null : place;
+  const place = placeOf(programs, library, path);
+  const here = place.screen === "step" ? place : null;
   const session = here?.session;
   const act = here === null ? null : here.act ?? resume(here.session);
   const owner = programs.find(({ stages }) => stages.some(({ steps }) => steps.some((step) => step === session)))?.id ?? null;
-  const program = programs.find(({ id }) => id === (owner ?? chosen)) ?? programs[0];
+  const program = (place.screen === "route" ? place.program : null) ?? programs.find(({ id }) => id === (owner ?? chosen)) ?? programs[0];
+  /** What the address of a route opens is also the last one used: the address can lose it, if its stage is not there any more. */
+  const routed = place.screen === "route" ? place.program?.id ?? null : null;
 
   function resume(step: StudySession): Act {
     return actToResume(step, studies);
   }
 
-  const address = here === null || act === null ? (place === "steps" ? ROUTE : HOME) : addressOf(here.session, act);
+  const address = here !== null && act !== null ? addressOf(here.session, act)
+    : place.screen === "route" ? (place.program === null || place.stage === null ? ROUTE : addressOfStage(place.program.id, place.stage))
+    : place.screen === "library" ? (place.book === null ? LIBRARY : addressOfBook(place.book)) : HOME;
   // Until the study arrives nobody knows in which act a step was left, so an address that does not say it stays as it is.
   useEffect(() => { if (phase === "ready" && path !== address) replace(address); });
+  useEffect(() => { if (routed !== null) choose(routed); }, [routed]);
   useEffect(() => {
     if (session === undefined || act === null || phase !== "ready") return;
     keeper.record(session, { type: "enter", act });
@@ -83,7 +85,7 @@ export function App({ programs, keeper }: { programs: readonly Program[]; keeper
     return { ...link, onClick: (event) => { keeper.record(step, { type: "go-to", place: at }); link.onClick(event); } };
   };
   const toHome = linkTo(HOME, "back");
-  const toRoute = linkTo(ROUTE, place === "home" ? "forward" : "back");
+  const toRoute = linkTo(ROUTE, here === null ? "forward" : "back");
 
   const outdated = view.isOutdated && <Outdated keeper={keeper} />;
   const left = <LeftBehind keeper={keeper} left={view.left} steps={stepsOf(programs)} />;
@@ -98,26 +100,9 @@ export function App({ programs, keeper }: { programs: readonly Program[]; keeper
     );
   }
   if (session === undefined || act === null) {
-    if (program === undefined) return <></>;
-    const last = lasts[program.id] ?? null;
-    const next = nextStep(stepsOf([program]), studies, last);
-    const home = { program, studies, last, linkToStep, toSteps: toRoute, isOnOneDisk: copies !== null && isOnOneDisk(copies) };
-    return (
-      <div className="app" data-act={place === "steps" ? "ruta" : "inicio"} data-mood={mood}>
-        <title>{place === "steps" ? `${texts.toRoute} · ${texts.brand}` : texts.brand}</title>
-        <Header key="out" session={null} title={programs.length > 1 ? "" : program.title} toHome={toHome} toRoute={toRoute} mood={mood} onSwitchMood={switchMood}>{saved}</Header>
-        <Screen id={place === "steps" ? ROUTE : HOME}>
-          <>
-            {outdated}
-            {left}
-            {place === "home" && copies !== null && <CopiesNote copies={copies} keeper={keeper} />}
-            <Programs programs={programs} active={program} onChoose={({ id }) => choose(id)} />
-            {place === "steps" ? <Route program={program} current={next?.step.activity ?? null} studies={studies} linkToStep={linkToStep} title={title} /> : <Home {...home} title={title} />}
-          </>
-        </Screen>
-        {place === "steps" ? <RouteLedge next={next} linkToStep={linkToStep} /> : <HomeLedge {...home} />}
-      </div>
-    );
+    return program === undefined || place.screen === "step" ? <></>
+      : <Outside programs={programs} library={library} program={program} place={place} view={view} keeper={keeper} navigation={{ linkTo, goTo, title }} links={{ toHome, toRoute, linkToStep }}
+          mood={mood} onSwitchMood={switchMood} onChoose={choose} notices={{ outdated, left, saved }} />;
   }
   const Shown = screens[act];
   const state = sessionOf(session, studies);
@@ -137,14 +122,5 @@ export function App({ programs, keeper }: { programs: readonly Program[]; keeper
       </Screen>
       <Ledge session={session} state={state} act={act} dispatch={dispatch} linkTo={linkToAct} linkToStep={linkToStep} next={following} toHome={toHome} />
     </div>
-  );
-}
-
-/** Sheets pass along the ledge in the direction of the session. */
-function Screen({ id, children }: { id: string; children: JSX.Element }): JSX.Element {
-  return (
-    <ViewTransition key={id} default="none" enter={{ forward: "from-right", back: "from-left", default: "none" }} exit={{ forward: "to-left", back: "to-right", default: "none" }}>
-      <main className="stage">{children}</main>
-    </ViewTransition>
   );
 }

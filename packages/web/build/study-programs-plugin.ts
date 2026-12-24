@@ -1,17 +1,16 @@
-import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadContentDirectory } from "academic-content";
 import { fingerprintOf } from "server/content-fingerprint";
 import type { Plugin } from "vite";
 import { buildPrograms, type Plans } from "./build-program.ts";
-import { stagesOfPlan } from "./career.ts";
+import { buildLibrary } from "./library.ts";
 import { readContent } from "./read-content.ts";
+import { readPlan } from "./read-plan.ts";
 
 const name = "virtual:study-programs";
 const resolved = `\0${name}`;
 const contentDirectory = fileURLToPath(new URL("../../../content", import.meta.url));
-const mapOf = (program: string): string => fileURLToPath(new URL(`../../../docs/curriculum/${program}/README.md`, import.meta.url));
 
 /** Gives the browser every session as data, validated and rendered. A change in `content/` reloads it. */
 export function studyPrograms(): Plugin {
@@ -26,7 +25,10 @@ export function studyPrograms(): Plugin {
         if (!result.ok) {
           return this.error(result.problems.map(({ file, path, message, remedy }) => `${file} ${path}: ${message} ${remedy}`).join("\n"));
         }
-        return `export default ${JSON.stringify(buildPrograms(result.content, (message) => this.warn(message), await plansOf(result.content.programs.keys())))};\nexport const contentFingerprint = ${JSON.stringify(contentFingerprint)};`;
+        const plans: Plans = new Map(await Promise.all([...result.content.programs.keys()].map(async (program) => [program, await readPlan(program)] as const)));
+        const programs = buildPrograms(result.content, (message) => this.warn(message), plans);
+        const given = { contentFingerprint, library: buildLibrary(result.content, programs, plans) };
+        return [`export default ${JSON.stringify(programs)};`, ...Object.entries(given).map(([each, value]) => `export const ${each} = ${JSON.stringify(value)};`)].join("\n");
       },
     },
     configureServer(server) {
@@ -40,17 +42,4 @@ export function studyPrograms(): Plugin {
       });
     },
   };
-}
-
-/** The maps that there are. A program without one is as long as its content. */
-async function plansOf(programs: Iterable<string>): Promise<Plans> {
-  const read = async (id: string): Promise<[string, string[]]> => {
-    try {
-      return [id, stagesOfPlan(await readFile(mapOf(id), "utf8"))];
-    } catch (error) {
-      if (error instanceof Error && "code" in error && error.code === "ENOENT") return [id, []];
-      throw error;
-    }
-  };
-  return new Map(await Promise.all([...programs].map(read)));
 }

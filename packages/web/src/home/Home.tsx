@@ -22,13 +22,13 @@ export interface HomeProps {
   last: string | null;
   /** Opens a step where it was left, or at a place of its reading. */
   linkToStep: (activity: string, place?: string) => Link;
-  toSteps: Link;
+  toRoute: Link;
   /** Whether one failure of the disk would take the study and its copies. */
   isOnOneDisk: boolean;
 }
 
 /** The door of Atril: the book on the ledge, where one was, and what comes after. */
-export function Home({ program, studies, last, linkToStep, toSteps, isOnOneDisk, title }: HomeProps & { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
+export function Home({ program, studies, last, linkToStep, toRoute, isOnOneDisk, title }: HomeProps & { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
   const steps = stepsOf([program]);
   const standing = standingOf(steps, studies, last);
   const { step, closed } = standing;
@@ -52,8 +52,7 @@ export function Home({ program, studies, last, linkToStep, toSteps, isOnOneDisk,
             <li key={next.activity}><a {...linkToStep(next.activity)}><strong>{next.title}</strong><span>{materialOf(next)}</span></a></li>
           ))}</ol>
         </section>}
-        <a className="tool" {...toSteps}><Icon name="steps" /><span>{texts.toRoute}</span></a>
-        <Career program={program} described={standing.kind === "first"} />
+        <Career program={program} described={standing.kind === "first"} toRoute={toRoute} />
         {isOnOneDisk && last !== null && <p className="one-disk">{texts.copies.oneDisk}</p>}
       </aside>
     </div>
@@ -114,7 +113,7 @@ function Finished({ step, studies, link }: { step: StudySession; studies: Studie
 }
 
 /** The steps as knots of the same thread that a session has, and the way in. */
-export function HomeLedge({ program, studies, last, linkToStep, toSteps }: HomeProps): JSX.Element {
+export function HomeLedge({ program, studies, last, linkToStep, toRoute }: HomeProps): JSX.Element {
   const { kind, step, closed } = standingOf(stepsOf([program]), studies, last);
   const stage = program.stages.find(({ steps }) => steps.some((each) => each === (step ?? closed)));
   const isTheirs = step !== null && progressOf(step, studies) !== "untouched";
@@ -130,7 +129,7 @@ export function HomeLedge({ program, studies, last, linkToStep, toSteps }: HomeP
           </li>
         ))}</ol>
       </nav>
-      {step === null ? <a className="go" data-lead {...toSteps}>{texts.toRoute}</a>
+      {step === null ? <a className="go" data-lead {...toRoute}>{texts.toRoute}</a>
         : <a className="go" data-ready={isTheirs || undefined} data-lead={!isTheirs || undefined} {...linkToStep(step.activity)}>{wayIn(kind, step, studies)}</a>}
     </footer>
   );

@@ -1,6 +1,6 @@
 import type { Activity, Content, Part, Prompt, Resource } from "academic-content";
 import type { Book, BookReading, Leaf, Remark, RemarkKind, Section, Span } from "../src/study/study-session.ts";
-import { editionOf, partOf, promptReference, titleOf, wayTo, type Edition } from "./catalogue.ts";
+import { bookIdOf, editionOf, partOf, printingsOf, promptReference, titleOf, wayTo, type Edition } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 
 interface Pages { from: number; to: number }
@@ -20,7 +20,7 @@ export function bookReading(content: Content, activity: Activity, resources: rea
   const laid = resources.map((resource): Laid => {
     const { work, edition } = editionOf(content, resource.edition);
     const title = edition.title ?? work.title;
-    books.push({ title, authors: work.authors ?? [], edition: edition.designation ?? "", note: renderBlock(edition.note ?? ""), cover: coverOf(title) });
+    books.push({ id: bookIdOf(resource.edition), title, authors: work.authors ?? [], edition: edition.designation ?? "", note: renderBlock(edition.note ?? ""), cover: coverOf(title) });
     const from = leaves.length;
     const parts = resource.parts?.map((id) => partOf(edition, id)) ?? [{ id: edition.id, type: "other", title } satisfies Part];
     const own = parts.map((part) => {
@@ -61,11 +61,6 @@ function pagesOf({ pages }: Part): (number | null)[] {
 
 function remark(kind: RemarkKind, span: Span, html: string, more: Partial<Remark> = {}): Remark {
   return { kind, ...span, html, section: null, says: null, printings: null, ...more };
-}
-
-/** In which printings something holds. Null when it holds in all of them. */
-function printingsOf({ printings }: { printings?: { from?: number | undefined; to?: number | undefined } | undefined }): Remark["printings"] {
-  return printings === undefined ? null : { from: printings.from ?? null, to: printings.to ?? null };
 }
 
 function remarksOf(laid: Laid, leaves: readonly Leaf[]): Remark[] {

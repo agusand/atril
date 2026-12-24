@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { stagesOfPlan } from "../build/career.ts";
-import { locate, placeOf, stepsOf } from "../src/study/address.ts";
+import type { Plans } from "../build/build-program.ts";
+import type { CareerStage } from "../src/study/study-session.ts";
+import { addressOfBook, addressOfStage, locate, placeOf, stepsOf } from "../src/study/address.ts";
 import type { Act } from "../src/study/acts.ts";
 import { actToResume, comingAfter, isReadingLeft, pendingOf, standingOf, threadToPickUp } from "../src/study/home.ts";
 import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
@@ -9,12 +10,15 @@ import { advanceStudies, sessionOf, type Studies } from "../src/study/studies.ts
 import type { Program, StudySession } from "../src/study/study-session.ts";
 import { contentOf, get, sessionsOf } from "./repository.ts";
 
+const planOf = (...titles: readonly string[]): Plans => new Map([["physics-mathematics", {
+  books: [], career: titles.map((title, i): CareerStage => ({ id: `e${i + 1}`, kind: "trunk", number: i + 1, title, about: "", purpose: "Del plan", why: "Es el lenguaje de casi todo lo que sigue: cuántica, mecánica estadística, campos y relatividad general. Otra razón.", leadsTo: [], reading: [] })),
+}]]);
 let programs: Program[];
 let steps: StudySession[];
 let hamilton: StudySession;
 let noether: StudySession;
 before(async () => {
-  const built = sessionsOf(await contentOf("content"), new Map([["physics-mathematics", ["Antes", "Mecánica analítica", "Después"]]]));
+  const built = sessionsOf(await contentOf("content"), planOf("Antes", "Mecánica analítica", "Después"));
   programs = built.programs;
   steps = stepsOf(programs);
   hamilton = get(built.sessions, "variational.hamilton-principle");
@@ -147,8 +151,11 @@ describe("the home", () => {
 
 describe("the career of a program", () => {
   it("is as long as its plan says, with the stages that can be studied in their place", () => {
-    assert.deepEqual(programs[0]?.career, ["Antes", "Mecánica analítica", "Después"]);
-    assert.deepEqual(programs[0]?.stages.map(({ number }) => number), [2]);
+    assert.deepEqual(programs[0]?.career.map(({ title }) => title), ["Antes", "Mecánica analítica", "Después"]);
+    assert.deepEqual(programs[0]?.stages.map(({ id, number }) => [id, number]), [["e2", 2]]);
+    assert.equal(programs[0]?.career[1]?.why, "Otra razón.");
+    // What the content says of a stage is said instead of what the plan says.
+    assert.deepEqual(programs[0]?.career.map(({ purpose }) => purpose === "Del plan"), [true, false, true]);
   });
 
   it("is that of the content when it has more stages than those with steps, or no plan", async () => {
@@ -158,21 +165,28 @@ describe("the career of a program", () => {
   });
 
   it("leaves the plan aside, and says so, when it does not name a stage of the content", async () => {
-    const { programs: built, warnings } = sessionsOf(await contentOf("content"), new Map([["physics-mathematics", ["Otra"]]]));
+    const { programs: built, warnings } = sessionsOf(await contentOf("content"), planOf("Otra"));
     assert.equal(built[0]?.career.length, 1);
     assert.equal(warnings.filter((warning) => warning.includes("Mecánica analítica")).length, 1);
-  });
-
-  it("is read from the table of the map, only the numbered stages", () => {
-    const map = "| Etapa | Física |\n|---|---|\n| [E01](stages/01.md#e01) Volver a leer | a |\n| [E02](stages/01.md#e02) Mecánica analítica | b |\n\nDespués: [D1](x.md) cuerdas";
-    assert.deepEqual(stagesOfPlan(map), ["Volver a leer", "Mecánica analítica"]);
   });
 });
 
 describe("the address of Atril", () => {
   it("opens the home, and so does anything that is nowhere", () => {
-    for (const path of ["/", "/otra", "/estudio/nobody/leer"]) assert.equal(placeOf(programs, path), "home");
-    for (const path of ["/pasos", "/pasos/"]) assert.equal(placeOf(programs, path), "steps");
-    assert.deepEqual(placeOf(programs, `/estudio/${hamilton.activity}/leer`), locate(programs, `/estudio/${hamilton.activity}/leer`));
+    for (const path of ["/", "/otra", "/estudio/nobody/leer"]) assert.deepEqual(placeOf(programs, [], path), { screen: "home" });
+    assert.deepEqual(placeOf(programs, [], `/estudio/${hamilton.activity}/leer`), { screen: "step", ...locate(programs, `/estudio/${hamilton.activity}/leer`) });
+  });
+
+  it("opens the route, also from where the list of steps was, and a stage of a program", () => {
+    const [program] = programs;
+    for (const path of ["/recorrido", "/recorrido/", "/pasos", "/recorrido/nobody/e1"]) assert.deepEqual(placeOf(programs, [], path), { screen: "route", program: null, stage: null });
+    assert.deepEqual(placeOf(programs, [], addressOfStage("physics-mathematics", "e3")), { screen: "route", program, stage: "e3" });
+    assert.deepEqual(placeOf(programs, [], addressOfStage("physics-mathematics", "e9")), { screen: "route", program, stage: null });
+  });
+
+  it("opens the library, and a book of it", () => {
+    const library = [{ id: "a.b" }];
+    for (const path of ["/biblioteca", "/biblioteca/", "/biblioteca/nada"]) assert.deepEqual(placeOf(programs, library, path), { screen: "library", book: null });
+    assert.deepEqual(placeOf(programs, library, addressOfBook("a.b")), { screen: "library", book: "a.b" });
   });
 });

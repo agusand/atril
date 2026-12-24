@@ -1,5 +1,5 @@
 import type { Activity, Content, Part, Work } from "academic-content";
-import type { Check, Help } from "../src/study/study-session.ts";
+import type { Check, Help, Remark } from "../src/study/study-session.ts";
 import { renderInline } from "./markdown.ts";
 
 export type Edition = Work["editions"][number];
@@ -11,6 +11,15 @@ export function editionOf(content: Content, path: string): { work: Work; edition
   if (work === undefined || edition === undefined) throw new Error(`There is no edition "${path}".`);
   return { work, edition };
 }
+
+/** In which printings something holds. Null when it holds in all of them. */
+export function printingsOf({ printings }: { printings?: { from?: number | undefined; to?: number | undefined } | undefined }): Remark["printings"] {
+  return printings === undefined ? null : { from: printings.from ?? null, to: printings.to ?? null };
+}
+
+/** A book of the library is an edition, in one piece to go in an address. No identifier has that sign, so it is always found again. */
+export const bookIdOf = (edition: string): string => edition.replace("/", "_");
+export const editionOfBook = (id: string): string => id.replace("_", "/");
 
 /** The way down to a part: its ancestors and itself, or nothing when the edition does not have it. */
 export function wayTo(parts: readonly Part[] | undefined, id: string): Part[] {

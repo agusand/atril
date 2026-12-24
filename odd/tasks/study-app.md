@@ -20,6 +20,10 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - S12. L7: "no sé por qué me manda el principio de Hamilton, no es la main page, digamos." The address of Atril opens a home, not a step.
 - S13. L8: "metele una review con criterio de designer ux/ui. No venimos mal para nada, pero mejor si pulimos." It polishes; the direction stays.
 - S14. L9: "Github, que se yo", about the second place for the copies of the personal data. L10: there is no disk that can stay plugged in ("1. No"), and GitHub may hold the texts without a key of their own ("2. Si").
+- S15. L16: "ciertos capítulos en orden y después cambiar otro libro y leer ciertos capítulos y después volver [...] quiero que el programa de estudios esté más discriminado en ese sentido." The programme is the main thing on the screen: which chapters of which book, in which order, going from one book to another and back, and where one is. They sit down and read, no more.
+- S16. L16: "un ejercicio integrador [...] cuando se cierra una fase [...] en papel [...] una especie de parcial". No lists of basic exercises ("no integrar x cuadrado"). Later it may be talked over with the agent.
+- S17. L16: "una especie de sidekick donde yo pueda ir hablando y conversando y preguntando y que tenga el contexto de la pantalla."
+- S18. L16: "le falta un poquito de complejidad, de esta aburrida, la plataforma". The questions and the concepts are liked, but not as the way through. They are starting chapter 12 of Feynman I.
 
 ## Critique of the parent (what must not come back)
 
@@ -42,8 +46,12 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - [ ] T8 (S2, S6, S11, S12) Home first, then program route and library, on this look, with the header and controls redesigned. Route: worker. Depends on T6. Goes before T7, because of L7. The home is built and published; the complete route and the library remain (T12).
 - [x] T9 (S10) The local deployment runs on its own: the study service instead of a static copy, started with Windows, and one command to update it. Route: worker. Depends on T4. Installed for real on 2026-12-24 at 13:52 from 40e60f2, by hand start; checked on this computer and through Tailscale; the study is empty and Atril was left off.
 - [x] T10 (S2, S3, S7, S11, S13) Review with the criteria of a UX/UI designer, by someone who did not make the screens, and polish. Route: verifier for the review, then the worker of the application together with T8. Evidence: 70d201e, screens looked at and used by the parent on the published copy.
-- [ ] T11 (S14) The second copy goes to a private GitHub repository. Route: worker. Depends on T4 and T9. Before the first upload, the developer sees what is sent, where and how it is protected.
+- [x] T11 (S14) The second copy goes to a private GitHub repository. Route: worker. Depends on T4 and T9. Before the first upload, the developer sees what is sent, where and how it is protected. Connected and proved on 2026-12-24 with the first real session: the copy from GitHub has the same bytes as the local one, and restores with the same export.
 - [ ] T12 (S2, S6) Complete route of the program and library. Route: worker. Depends on T7.
+- [ ] T13 (S15, S18) Stage 1 as they really read it: the order of chapters from Feynman I 12 on, with Apostol, Simmons and King, checked against the tables of contents. Route: worker.
+- [ ] T14 (S16) One integrating problem to close each phase, solved on paper, as a small exam. Route: worker, with an independent reviewer.
+- [ ] T15 (S15, S18) The reading plan as the centre of the application, for any stage. Route: worker. Depends on T12, T13.
+- [ ] T16 (S17) The tutor at the side, with the context of the screen, on Gentle Shell (decision 1). Route: worker. Depends on T15.
 
 ## Log
 
@@ -86,3 +94,7 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - L12: in odd/brief.md. The developer agrees to install when the verification passes, by hand as recommended, and to connect the copy on GitHub, whose own question they answer themselves. Study time is not recorded. Decision 7 is retired.
 - 2026-12-24: second verification of the installation (odd/research/verify-installation-2.md): install today, connect the copy after N1 to N4. Atril is installed. Its first content is 8edcf011... at commit 40e60f2, written in installed-contents.jsonl next to the study.
 - 2026-12-24: the corrections of the GitHub copy are committed (cc4738c) and the installation was updated for the first time, in 47 s, with Atril off. Connecting waits for the final yes of the developer, who was shown the whole text. T12 starts.
+- L13: in odd/brief.md. 2026-12-24 at 14:23: connected to agusand/atril-copias, private, with a key of its own named "Atril en Agustin". The study is empty, so nothing has been sent yet: the first sending and a recovery from the real GitHub are still to be proved. Small fault seen: with nothing sent, `estado` says "al día el ...".
+- 2026-12-24 at 14:28: first real session of the developer, 15 changes. Turning Atril off made the copy and sent it to the private repository. Downloaded from GitHub and restored in a temporary folder, it gives the same export as the local copy. The command `recuperar --github` itself has not been run against the real GitHub.
+- L14 and L15: in odd/brief.md. After the first real session the look does not convince, the home has no visible way out to the whole program, and what is shown seems made up: "no entiendo como es un flujo de trabajo o aprendizaje real". Their answer to the first question was "No entiendo de que habla". Cause found by the parent: the model unit (stage 2, Gelfand and Fomin, a book not listed as owned) was presented as the place to start, while the map says that they are reading Feynman I, stage 1, which is not written. Building stops until the real way of studying is agreed with the developer. The route and the library (T12) stay staged, corrected and not committed. Also false now: the home says that everything is on one disk.
+- L16: in odd/brief.md. The way of studying is agreed: read in the order of the programme, note where one is, ask the one at the side, and close each phase with one integrating problem on paper. The session in six acts stays as an optional help.

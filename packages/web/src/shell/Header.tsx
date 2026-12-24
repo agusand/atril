@@ -14,6 +14,9 @@ interface Props {
   title: string;
   toHome: Link;
   toRoute: Link;
+  /** The way to the library, and which of the two is open. Only outside a session. */
+  toLibrary?: Link;
+  current?: "route" | "library" | null;
   mood: Mood;
   onSwitchMood: () => void;
   children?: ReactNode;
@@ -22,7 +25,7 @@ interface Props {
 }
 
 /** Where one is, on the left, and what one can do from anywhere, on the right. Outside a session `session` is null. `children` says whether it is saved. */
-export function Header({ session, title, toHome, toRoute, mood, onSwitchMood, earlier = [], children }: Props): JSX.Element {
+export function Header({ session, title, toHome, toRoute, toLibrary, current = null, mood, onSwitchMood, earlier = [], children }: Props): JSX.Element {
   const hand = useRef<HTMLDialogElement>(null);
   const [isOpen, setOpen] = useState(false);
   const handTitle = texts.hand.title(session?.reading?.kind === "text");
@@ -39,6 +42,10 @@ export function Header({ session, title, toHome, toRoute, mood, onSwitchMood, ea
       )}
       {children}
       <div className="tools">
+        {toLibrary !== undefined && <>
+          <a className="tool" {...toRoute} aria-current={current === "route" ? "page" : undefined} data-tip={texts.ruta.title}><Icon name="route" /><span>{texts.ruta.title}</span></a>
+          <a className="tool" {...toLibrary} aria-current={current === "library" ? "page" : undefined} data-tip={texts.biblioteca.title}><Icon name="books" /><span>{texts.biblioteca.title}</span></a>
+        </>}
         {session !== null && <Tool icon="notes" className="surface" aria-haspopup="dialog" aria-expanded={isOpen} onClick={consult}>{handTitle}</Tool>}
         <button type="button" className="tool icon-only mood" aria-label={texts.mood[mood === "day" ? "night" : "day"]} data-tip={texts.mood[mood === "day" ? "night" : "day"]} onClick={onSwitchMood}>
           <Icon name="sun" /><Icon name="moon" />

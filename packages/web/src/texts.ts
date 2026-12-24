@@ -1,7 +1,7 @@
 import type { Notice, Saving } from "./saving/view.ts";
 import type { Act } from "./study/acts.ts";
 import type { Standing } from "./study/home.ts";
-import type { Prompt, Relation, Remark } from "./study/study-session.ts";
+import type { LibraryBook, Prompt, Relation, Remark, StageKind } from "./study/study-session.ts";
 
 /** Everything the interface says. What belongs to an activity comes from the content, never from here. */
 const decimal = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -105,7 +105,7 @@ export const texts = {
   go: (act: Act, reading: Reading): string => (reading === "book" ? goes[act] : withoutBook[reading ?? "nothing"][act] ?? goes[act]),
   goOn: "Seguir",
   toHome: "Ir al inicio",
-  toRoute: "Ver todos los pasos",
+  toRoute: "Ver el recorrido",
   nextStep: (n: number) => `Ir al paso ${n}`,
   session: "La sesión",
   mood: { day: "Pasar a modo claro", night: "Pasar a modo oscuro" },
@@ -147,13 +147,51 @@ export const texts = {
     allDoneWhat: "Es todo lo que está escrito por ahora. Podés volver a cualquiera.",
   },
   ruta: {
-    open: "Se leen en este orden, pero podés entrar a cualquiera.",
-    stage: (n: number, total: number) => `Etapa ${n} de ${total}`,
-    current: "Estás acá.",
+    title: "Recorrido",
+    open: "Están en este orden por lo que cada una le da a la siguiente. Podés entrar a cualquiera.",
+    written: (stages: number, ready: readonly StageName[]) => (stages === ready.length ? howMany(stages)
+      : `Son ${number(stages)} etapas. ${ready.length === 0 ? "Todavía no hay ninguna para estudiar acá" : `Por ahora podés estudiar acá la ${list.format(ready.map((stage) => String(stage.number)))}`}. ${stages - ready.length === 1 ? "La otra todavía no está escrita" : "Las demás todavía no están escritas"}: tocá cualquiera para ver para qué es.`),
+    kinds: { destination: "Después del tronco", branch: "Ramas" },
+    kindsWhat: { destination: "Hacia las fronteras, una detrás de otra.", branch: "Para cuando te den ganas. Ninguna hace falta para seguir." },
+    place: (kind: StageKind, n: number, total: number) => ({ trunk: `Etapa ${n} de ${total}`, destination: `Después del tronco, ${n} de ${total}`, branch: "Una rama" })[kind],
+    here: (isBegun: boolean) => (isBegun ? "Estás acá" : "Empezá por acá"),
+    isWritten: "Para estudiar",
+    isPlanned: "Todavía no está escrita",
+    why: "Por qué va acá",
+    leadsTo: "Te prepara para",
+    reading: "Qué se lee, en orden",
+    unsure: "La numeración de los capítulos está sin confirmar.",
+    books: "Sus libros",
     goOn: (n: number, started: boolean) => `${started ? "Seguir con" : "Empezar"} el paso ${n}`,
     text: "Un texto nuestro, para leer acá.",
     optional: "Optativo.",
     progress: { started: "Empezado.", closed: "Terminado." },
+  },
+  biblioteca: {
+    title: "Biblioteca",
+    open: "Cada libro está en las etapas que lo leen. Los que vuelven, están más de una vez.",
+    what: (books: number) => `Son los ${books} libros y apuntes de tu recorrido, en el orden en que se leen.`,
+    reading: "Estás leyendo",
+    byPage: (page: number | null) => (page === null ? "" : `, por la página ${page}`),
+    isWritten: "Se estudian acá",
+    isPlanned: "Los nombra el plan",
+    spine: (title: string, authors: string, page: number | null | undefined) => `${title}${authors === title ? "" : `, ${authors}`}${page === null || page === undefined ? "" : `. Vas por la página ${page}`}`,
+    toConsult: "Tuyos, para consultar",
+    goOn: (page: number | null) => (page === null ? "Seguir leyendo" : `Seguir en la página ${page}`),
+    noTitle: "Falta anotar el título completo.",
+    own: "Lo tenés",
+    maybeOwn: "Creemos que lo tenés",
+    look: "Fijate en tu ejemplar:",
+    copy: "Qué ejemplar se supone",
+    uses: "Dónde lo usás",
+    stages: "En qué etapas se lee",
+    chapters: {
+      checked: "Los capítulos se eligieron con el índice a la vista.", partly: "Una parte de los capítulos está sin confirmar.",
+      "second-hand": "Los capítulos salen de un listado de otros: conviene confirmarlos.", unchecked: "Los capítulos están sin confirmar.",
+    } as const satisfies Record<NonNullable<LibraryBook["chapters"]>, string>,
+    errata: "Erratas conocidas",
+    printings: (range: Remark["printings"]) => (range === null ? "En cualquier ejemplar" : `Sólo${printings(range).replace(/^, /, " ")}`),
+    beforeBuying: "Lo nombra el plan de la carrera, sin haberlo revisado entero. Confirmá título y edición antes de comprarlo.",
   },
   empezar: {
     needed: "Conviene haber hecho",

@@ -10,12 +10,57 @@ export interface Program {
   description: Html;
   /** The stages that have something to study. */
   stages: readonly Stage[];
-  /** The titles of every stage of the career, also of those without anything written yet. */
-  career: readonly string[];
+  /** Every stage of the career, in order, also those without anything written yet. */
+  career: readonly CareerStage[];
 }
 
-/** `number` is its place in the career, from 1. */
-export interface Stage { number: number; title: string; purpose: Html; steps: readonly StudySession[] }
+/** One with something to study. `id` and `number` are those of the career. */
+export interface Stage { id: string; number: number; title: string; purpose: Html; steps: readonly StudySession[] }
+
+/** The trunk is read in order, the destinations go on from it, and the branches are for whoever wants them. */
+export const stageKinds = ["trunk", "destination", "branch"] as const;
+export type StageKind = (typeof stageKinds)[number];
+
+/** What the plan says of a stage. What it does not say is empty. */
+export interface CareerStage {
+  id: string;
+  kind: StageKind;
+  /** Its place among those of its kind, from 1. */
+  number: number;
+  title: string;
+  /** Its subjects, in a few words. */
+  about: string;
+  purpose: Html;
+  /** Why it comes at this point. */
+  why: Html;
+  /** The stages that it prepares. */
+  leadsTo: readonly string[];
+  /** What is read, in order. `isChecked` is whether somebody opened the index of the book. */
+  reading: readonly { book: string; what: Html; why: Html; isChecked: boolean }[];
+}
+
+/** A book of the library, which all the programs share. */
+export interface LibraryBook {
+  id: string;
+  /** Null when the plan does not say it. */
+  title: string | null;
+  authors: readonly string[];
+  /** The edition and printing that the programs assume. */
+  edition: Html;
+  note: Html;
+  cover: number;
+  /** Whether some step reads it. If not, only a plan names it. */
+  isWritten: boolean;
+  /** How sure are the chapters that a plan gives. Null when the catalogue has them. */
+  chapters: "checked" | "partly" | "second-hand" | "unchecked" | null;
+  /** That the person has it, what is known of their copy, and what to look at in it. */
+  own: { isSure: boolean; known: Html; check: Html } | null;
+  errata: readonly Erratum[];
+  /** The stages that read it. None if it is only to consult. */
+  shelves: readonly { program: string; stage: string }[];
+}
+
+export interface Erratum { page: number | null; section: string; says: Html | null; correction: Html; printings: Remark["printings"] }
 
 /** One activity, as what there is to do in it. */
 export interface StudySession {
@@ -105,7 +150,8 @@ export interface Span { from: number; to: number }
 export interface Leaf { id: string; section: number; page: number | null; ends: string | null }
 /** `reference` is what it is in the catalogue, to record how far one read. */
 export interface Section extends Span { reference: string; book: number; number: string; title: string }
-export interface Book { title: string; authors: readonly string[]; edition: string; note: Html; cover: number }
+/** `id` is the one that it has in the library. */
+export interface Book { id: string; title: string; authors: readonly string[]; edition: string; note: Html; cover: number }
 
 export interface Remark extends Span {
   kind: RemarkKind;

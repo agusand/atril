@@ -2310,3 +2310,19 @@ REtoma el trabajo
 Si dale a todo
 
 (About recording study time, asked apart:) No registrarlo (recomendado)
+
+<!-- L13 Final yes to the copy on GitHub, after reading the whole text | 2026-12-24 -->
+
+"sí, conectá GitHub"
+
+<!-- L14 After the first real session, with a screenshot of the home at 1889 px, dark, where their own answer reads "No entiendo de que habla" | 2026-12-24 -->
+
+El look and feel no me termina de gustar la verdad, no se por que, pero no me encanta. En cuanto al flujo, [Image #1] no puedo salir de esta vista. No veo todo el programa por ejemplo, o todavia no esta cargado?
+
+<!-- L15 | 2026-12-24 -->
+
+Los datos que aparecen ahi parecen todos mockups ademas, no entiendo como es un flujo de trabajo o aprendizaje real
+
+<!-- L16 How they really study and what they expected. Answer to three questions | 2026-12-24 -->
+
+Mmm, y yo me siento y leo, no más, en realidad, pero no sé, lo que yo pensaba era que me darme el programa de estudios, que, nada, que, que, si hay que leer el libro entero que lo ponga, pero de muchos casos, por ejemplo, había que leer, no sé, ciertos capítulos en orden y después cambiar otro libro y leer ciertos capítulos y después volver y demás. Entonces, quiero que el programa de estudios esté más discriminado en ese sentido. Mi idea, bueno, está bueno lo de tomar notas, hay un montón de cosas que vi que están interesantes, pero mi idea era que me tire un problema, un ejercicio que tenga que resolver yo en papel o, bueno, no sé, si hay alguna forma de hacerlo, no sé, estoy pensando ahora. O sea, mi idea era resolverlo en papel, tipo, cuando se cierra una fase, pero un ejercicio integrador, viste algo así, no, 10.000 ejercicios de base, por ejemplo, no integrar x cuadrado, por decirlo de alguna forma, ¿no? Y que tenga, bueno, unos buenos, como una especie de parcial, si se quiere. Después, mi idea también era que haya una especie de sidekick donde yo pueda ir hablando y conversando y preguntando y que tenga el contexto de la pantalla. Me imagino que eso quedó muy lejos porque no veo nada parecido, pero bueno, esa era la idea. Y ahora que pienso, no sé, si hay una forma de hacer el ejercicio de manera virtual o ir conversándolo con el agente, pero bueno, la idea no, la idea era hacerlo en papel, en un inicio. Está bueno lo de los conceptos, lo de las preguntas, viste, pero está raro, está como, no sé, me le falta un poquito de complejidad, de esta aburrida, la plataforma, no sé. Voy por el capitulo de 12 del Feynman, empezando

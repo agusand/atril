@@ -25,7 +25,15 @@ A lectern in a room. The sheet with what to do now stands on a ledge, and the le
 
 ## Acts
 
-`/` is the home (`src/home/`): where one was, what to do now and what comes after. It says only what is in the content or was done. The stages of the career that are not written yet come from the table in `docs/curriculum/<program>/README.md` (`build/career.ts`), until the program itself lists them. `/pasos` lists the steps, and all of them are open. A session has only the acts for which its activity has something (`src/study/acts.ts`):
+`/` is the home (`src/home/`): where one was, what to do now and what comes after. It says only what is in the content or was done.
+
+`/recorrido` is the whole career as one thread (`src/route/`): the trunk in order, the destinations after it and the branches, for whoever wants them. The open stage says what it is for, why it comes there, what it prepares and, if it is written, its steps. It took the place of the list of steps: `/pasos` goes to it.
+
+`/biblioteca` is the library, shared by all the programs (`src/library/`): the books standing in the stages that read them. A book is in colour, and has its ribbon, only in the stages with steps that read it. Taken out, it says which copy is assumed, its errata by printing and where it is read. The errata are by printing because the study has no place yet for which one the person has.
+
+What is not in `content/` yet comes from `docs/curriculum/<program>/`: the stages (`build/career.ts`) and the books with where they are read, how sure their chapters are and which ones the person has (`build/bibliography.ts`). `build/library.ts` puts them together with the catalogue, which is right when both speak of the same thing. Nothing is completed: a title that nobody wrote down is said to be missing. All this goes when `program.yaml` lists its planned stages with their `purpose` and `resources`.
+
+A session has only the acts for which its activity has something (`src/study/acts.ts`):
 
 | Address, after `/estudio/<activity>/` | When it exists | One thing to do |
 | --- | --- | --- |

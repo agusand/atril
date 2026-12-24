@@ -14,6 +14,7 @@
 .step-tool { min-block-size: 2.75rem; white-space: nowrap; }
 .step-tool::after { inset-inline: 0 auto; }
 .tools { display: flex; margin-inline-start: auto; gap: var(--space-2); }
+.tools a[aria-current] { background: color-mix(in srgb, currentColor 13%, transparent); }
 .app[data-act="leer"] .lintel { color: var(--ink-soft); }
 
 /* The sun sets as the moon comes up: both are there, and only one is in the sky. */
@@ -83,9 +84,9 @@
 .book-place { position: relative; perspective: 1100px; display: grid; justify-items: center; }
 .book-place figcaption { order: -1; margin-block-end: var(--space-4); color: var(--room-ink); font: 500 var(--text-small) / 1.3 var(--font-ui); text-align: center; text-wrap: balance; }
 .book { --w: 13.5rem; --h: 19.5rem; --d: 2.6rem; position: relative; inline-size: var(--w); block-size: var(--h); transform-style: preserve-3d; transform: rotateY(24deg); transform-origin: 50% 100%; }
-.book[data-cover="1"] { --cover: var(--cover-1); --cover-dark: var(--cover-1-dark); }
-.book[data-cover="2"] { --cover: var(--cover-2); --cover-dark: var(--cover-2-dark); }
-.book[data-cover="3"] { --cover: var(--cover-3); --cover-dark: var(--cover-3-dark); }
+:is(.book, .spine)[data-cover="1"] { --cover: var(--cover-1); --cover-dark: var(--cover-1-dark); }
+:is(.book, .spine)[data-cover="2"] { --cover: var(--cover-2); --cover-dark: var(--cover-2-dark); }
+:is(.book, .spine)[data-cover="3"] { --cover: var(--cover-3); --cover-dark: var(--cover-3-dark); }
 .book-cover, .book-spine, .book-pages { position: absolute; inset-block: 0; }
 .book-cover {
   inset-inline: 0; transform: translateZ(calc(var(--d) / 2)); display: flex; flex-direction: column; padding: 1.4rem 1.2rem 1.2rem 1.6rem;
@@ -142,7 +143,7 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
 }
 /* The word gives way to the place where one is. */
 @media (max-width: 900px) {
-  .app:not([data-act="ruta"], [data-act="inicio"]) .brand span { display: none; }
+  .app:not([data-act="ruta"], [data-act="inicio"], [data-act="biblioteca"]) .brand span { display: none; }
   /* The icons alone. The words stay for whoever listens to them. */
   .tools .tool { inline-size: var(--target); padding: 0; }
   .tools .tool > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -150,10 +151,10 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
 }
 @media (max-width: 720px) {
   :root { --ledge-height: 8.4rem; }
-  :root:has(.app[data-act="ruta"]) { --ledge-height: 7.4rem; }
+  :root:has(.app:is([data-act="ruta"], [data-act="biblioteca"])) { --ledge-height: 5.1rem; }
   /* The mark, the step and the tools in one row. */
   .lintel { flex-wrap: wrap; gap: 0 var(--space-2); padding: 0.4rem 0.75rem 0.2rem; }
-  .app:not([data-act="ruta"], [data-act="inicio"]) .where-title { display: none; }
+  .where-title { display: none; }
   .brand { margin: 0; }
   .ledge { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-block-start: 0.5rem; }
   .ledge nav { flex: none; }
