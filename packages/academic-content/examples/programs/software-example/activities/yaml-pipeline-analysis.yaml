@@ -17,9 +17,30 @@ instructions: |
 
   1. Empezá por `parseDocument` en `public-api.js` y anotá qué objetos crea y en qué orden los conecta.
   2. Leé el comentario inicial de `lexer.js` y después `lex` y `parseNext`. No intentes entender cada caso.
-  3. En `parser.js` mirá `parse`, `next` y `pop`. Buscá qué se guarda en `stack`.
+  3. En `parser.js` mirá `parse`, `next` y `pop`.
   4. En `composer.js` leé `next`. Seguí el caso `document` hasta `compose-doc.js`.
   5. Escribí un programa corto que imprima la salida de cada etapa para un texto de una línea con un comentario.
+prompts:
+  - id: generators
+    role: recall
+    text: ¿Qué hace `yield*` dentro de un generador?
+    revisit: [concept:generator]
+    answer: Entrega, uno por uno, los resultados de otro generador antes de seguir.
+  - id: your-own-stages
+    role: try
+    text: Antes de abrir el código, dividí en etapas el trabajo de convertir un texto YAML en datos. ¿Qué recibe y qué entrega cada una?
+    answer: |
+      La biblioteca usa tres. El lexer recibe texto y entrega fragmentos, el parser arma con ellos un árbol que conserva todo lo escrito, y
+      la composición le da significado. Otra división puede ser buena: lo que importa es qué ignora cada etapa.
+  - id: parser-stack
+    role: guide
+    text: ¿Qué se guarda en `stack` y qué hace `pop` cuando queda vacía?
+    where: part:yaml-library/v2.9.1/parser
+    answer: Los nodos que todavía no terminaron. Al cerrarse, cada uno se agrega al que lo contiene; si no queda ninguno, se entrega.
+  - id: tell-the-path
+    role: close
+    text: Con el código cerrado, contá el recorrido de un texto desde `parseDocument` hasta el resultado.
+    length: { amount: 3, unit: minutes }
 deliverables:
   - Un diagrama con las etapas y el tipo de dato que pasa entre ellas.
   - Una página que defienda o critique una de las decisiones, con referencias a funciones concretas.

@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   conceptUse, difficulty, envelope, id, knowledgeReference, prerequisite, prose, proseList, verification, workRecord,
 } from "./common.ts";
+import { prompt } from "./prompt.ts";
 import { resource } from "./resource.ts";
 
 const connections = z.array(z.strictObject({ target: knowledgeReference, note: prose }));
@@ -13,11 +14,12 @@ const fields = {
   summary: prose.optional(),
   objectives: proseList.optional(),
   motivation: prose.optional().describe("Why this is worth doing, and why now."),
-  instructions: prose.optional().describe("How to carry it out. Always visible, so a question asked before reading goes here without its answer."),
+  instructions: prose.optional().describe("How to carry it out, and whatever should stay at hand. Always visible, so never put here the answer to something that is asked."),
+  prompts: z.array(prompt).optional().describe("What is asked of the learner, each thing at its moment. Those with the same role go in order."),
   debrief: prose
     .optional()
     .describe(
-      "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
+      "What the learner should see only after trying or reading, and is not the answer to a single prompt. Hidden until the learner asks, like hints and solutions.",
     ),
   deliverables: proseList.optional().describe("What the learner produces."),
   prerequisites: z.array(prerequisite).optional(),

@@ -11,6 +11,7 @@ export { documentSchemas, type ContentDocument } from "./schema/document.ts";
 export type { Evaluation } from "./schema/evaluation.ts";
 export type { Exercise } from "./schema/exercise.ts";
 export type { Area, Program, Stage } from "./schema/program.ts";
+export type { Prompt } from "./schema/prompt.ts";
 export type { Resource } from "./schema/resource.ts";
 export type { Concept, Dimension } from "./schema/vocabularies.ts";
 export type { Part, Work } from "./schema/work.ts";

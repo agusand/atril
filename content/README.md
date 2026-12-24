@@ -2,6 +2,8 @@
 
 For agents that write study units in `content/`. The file format is in [`packages/academic-content/README.md`](../packages/academic-content/README.md). This page says what a good unit contains and how much of it.
 
+**The learner never sees a unit as a page.** The application opens each activity as a session: one thing on the screen at a time, with the book on the desk. Judge a unit by going through its sessions, moment by moment, and not by reading its files.
+
 The model is the variational principles unit, in [`programs/physics-mathematics/`](programs/physics-mathematics). It is a **key unit**: most units need less.
 
 ## Every unit has
@@ -10,12 +12,30 @@ The model is the variational principles unit, in [`programs/physics-mathematics/
 2. **One open book at a time.** Split where a reader naturally stops, never inside an argument. Say where to stop.
 3. **Real prerequisites.** Each one is covered earlier in the route or named at the start as assumed.
 4. **Essential and skippable parts.** For each part that can be skipped, say what is lost.
-5. **For each reading:** one thing to predict or try first, guiding questions, and one task with the book closed. Their answers go in `debrief`, never in what is always visible: instructions, titles, summaries, objectives, motivations, criteria or notes.
-6. **A re-entry** when a book is reopened: three questions and the change of notation.
-7. **Known errata that affect understanding,** in one list, by printing.
+5. **Prompts for each reading:** something to recall, something to try, questions to keep in mind on exact pages, and one task with the book closed. See [Prompts](#prompts).
+6. **A re-entry** when a book is reopened: `recall` prompts about it, and the change of notation in `instructions`.
+7. **Known errata that change what is understood,** once, in the catalogue, by printing and with their own verification.
 8. **A short oral guide** that uses only required material, has at least one case solved nowhere in the unit, and says what the learner has not studied yet.
 9. **Delayed questions** with reference answers.
 10. **An independent academic review** before it is called ready. Record it in `reviews`.
+
+## Prompts
+
+Each one stands alone on a screen, in large type, with nothing around it.
+
+- **One question.** If there is an "and", there are two prompts, or one too many. A final task may add a second short question about its own result.
+- **It is understood alone.** No "that proof" or "the previous curve". Name the thing, or describe it again.
+- **It has something to grab.** Prefer a case that can be pictured or worked out (a skate, two rings, $f = x$ on a cusp) to a question about the theory.
+- **`try` must surprise or cost something.** If the learner would guess it without thinking, drop it.
+- **`guide` goes where the book raises it,** with exact pages, and at most one for each page. Do not ask what the book answers in the next line.
+- **Answer the question first,** then explain. The answer is read next to what the learner wrote.
+- **`recall` needs `revisit`, not an answer.** Check that what it points to does answer it: the application shows the description of the concept.
+- **No answer before its moment.** Look for it in every visible text: titles, summaries, objectives, motivations, criteria, notes, errata, the other prompts, and the summary of the next activity.
+- **Recognising is not answering.** If the definition on the same screen, or the prompt before it, already names what is asked, ask for the work instead.
+
+Do not translate a page into prompts. What does not work as a question on a screen goes in `instructions` if it must stay at hand, in `debrief` if it explains, or out.
+
+**Figures.** Ask for one only where moving something teaches what text cannot. Write down what the person moves, what responds, what they may discover, and the closed formula that will test it. The prompt must make sense without the figure.
 
 ## Only when it adds something
 
@@ -31,20 +51,24 @@ They are ceilings, not targets. Going over one needs a reason.
 | What | Limit |
 | --- | --- |
 | Reading | 10 to 20 pages of the book; fewer if they are hard |
-| `motivation` + `instructions` | 230 words. 300 when a book is reopened or corrected, 400 when we supply the text |
-| Notes on resources (`attention`, `skippable`, `note`) | 150 words |
-| `debrief` | 220 words. 700 when it corrects a book or holds a proof |
-| Those two together, against the book | About 20 words for each page read. A short section may use 350; 450 if the book is reopened or corrected, or the text is ours |
-| Objectives, criteria, prerequisites and connections | 220 words together |
-| Guiding questions | 3 for each reading |
+| Prompts in a session | 8: 2 or 3 to `recall`, 1 or 2 to `try`, 2 or 3 to `guide`, 1 to `close` |
+| `text` of a prompt | 35 words |
+| `answer` | 60 words. 130 if it is a proof or closes the session |
+| `summary` + `motivation` + `instructions` | 70 words. 100 when the book needs a warning or notation, 250 when the text is ours |
+| Each note (`attention`, `skippable`, `stops`, `note`) | 25 words, and 7 notes in all |
+| `debrief` | 130 words, or none. 400 when it corrects a book or completes a text of ours |
+| Objectives, criteria, prerequisites and connections | 160 words together |
+| Everything visible in a session, errata apart | 400 words. 500 when the text is ours |
 | Exercises | 0 or 1. Up to 3 in a key unit. All optional |
 | Hints | 6, from lightest to most revealing. One idea each |
 | Oral guide | 4 or 5 questions. Up to 8 to choose from in a key unit |
 | Delayed questions | 2 to 4 |
 
+Words are counted between spaces, so a formula counts as a few. When a text is over its limit, cut before splitting.
+
 The model unit has four exercises because it is the model. Do not take that as the norm.
 
-If an explanation does not fit, the learner probably has to do something first: put the task in `instructions` and the explanation in `debrief`.
+If an explanation does not fit, the learner probably has to do something first: make it a prompt, and the explanation its `answer`.
 
 ## Exercises
 
@@ -71,7 +95,16 @@ For everything else:
 - A judgement carries no `verification`: "recommended", "worth skipping", "comes back later". Give the reason in `note`.
 - When the claims of one block have different states, split the block or say which is which. If the main claim lacks support, the block is `unverified`.
 - A plausible sentence that limits a result ("only if", "never", "for all") is where errors hide. Look for a counterexample before writing it.
+- "Minimum" says among which competitors. A minimum among neighbours can lose to something of another shape.
+- **A verification note is visible at any time.** Say what was checked and how, by point or by prompt, and never the result. "The distances were computed here", not the distances.
 - A scan of doubtful origin may be used to check a fact. Never link it as reading.
+
+### Errata
+
+- Compare each entry with the line of the list, not with an earlier summary of it.
+- A list for "the sixth printing and later" says that the error is there, not that earlier printings lack it. Use `printings` only for what the source says. If the text differs in a way that the reader can see, describe that instead of guessing a number.
+- What the list says and what was derived here are told apart in the `note`. If a line of the list does not fit the book, say so and do not repeat it.
+- An error that a prompt asks the learner to find does not go in the errata: it would give the answer away.
 
 ## Scripts
 
@@ -91,6 +124,9 @@ npm run check:solutions
 npm run typecheck
 ```
 
-Then read the unit twice, without editing: once as the learner, from the first step, asking whether anything is used before it is taught or answered before it is asked; once as the examiner, asking whether each question assumes only required material.
+Then go through the unit twice, without editing:
+
+- **As the learner,** session by session, with the book open: recall, try, read with each question on its page, close, and only then the answers. Ask whether anything is used before it is taught or answered before it is asked, and whether some moment would make you leave.
+- **As the examiner,** asking whether each question assumes only required material.
 
 Text for the learner is in Rioplatense Spanish with voseo: precise, warm, without flattery.

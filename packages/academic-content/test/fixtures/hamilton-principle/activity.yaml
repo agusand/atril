@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=../../../schemas/activity.schema.json
+format: 1
+kind: activity
+id: variational.hamilton-principle
+type: reading
+title: El principio de Hamilton
+summary: La mecánica dicha de otra manera. Qué afirma el principio, qué supone y qué relación tiene con Newton.
+objectives:
+  - Enunciar el principio con sus hipótesis y con palabras exactas.
+  - Deducir las ecuaciones de Lagrange y señalar dónde se usa que los vínculos son holónomos.
+  - Explicar qué relación hay entre este principio y las leyes de Newton.
+motivation: |
+  En Goldstein 1.4 las ecuaciones de Lagrange salen de d'Alembert, mirando un instante por vez. Ahora aparecen comparando historias
+  completas. Las ecuaciones son las mismas; el punto de partida es otro, y es el que sobrevive en teoría de campos y en cuántica.
+instructions: |
+  **Volvés a Goldstein.** La notación cambia, la matemática no:
+
+  | Gelfand–Fomin | $x$ | $y_i(x)$ | $F(x, y, y')$ | $J$ | $h$ |
+  | --- | --- | --- | --- | --- | --- |
+  | Goldstein, en mecánica | $t$ | $q_i(t)$ | $L(q, \dot q, t)$ | $I$ | $\delta q$ |
+prompts:
+  - id: holonomic
+    role: recall
+    text: ¿Qué es un vínculo holónomo?
+    revisit: [concept:holonomic-constraint, part:goldstein-classical-mechanics/third/ch01-s3]
+  - id: dalembert
+    role: recall
+    text: ¿Qué trabajo suponés nulo en el principio de d'Alembert?
+    revisit: [concept:dalembert-principle, part:goldstein-classical-mechanics/third/ch01-s4]
+  - id: lagrange-equation
+    role: recall
+    text: ¿Cómo se escribe la ecuación de Lagrange para $q_j$?
+    revisit: [concept:euler-lagrange-equation, part:goldstein-classical-mechanics/third/ch01-s4]
+  - id: free-particle
+    role: try
+    text: |
+      Una partícula libre va de un punto a otro en un tiempo fijo. Compará la acción $\int \tfrac12 m\dot x^2\,dt$ del movimiento
+      uniforme con la de uno que va más rápido al principio y más lento al final. ¿Cuál es menor?
+    figure: { name: action, values: { system: free, duration: 1.6 } }
+    answer: Para la partícula libre gana siempre el movimiento uniforme.
+  - id: any-force
+    role: try
+    text: ¿Pasará lo mismo con cualquier fuerza y con cualquier duración?
+    where: part:goldstein-classical-mechanics/third/ch02-s2
+    pages: { from: 36, to: 43 }
+    answer: |
+      **Estacionario no es mínimo.** Con otras fuerzas, no. En el oscilador, $L = \tfrac12 m(\dot x^2 - \omega^2x^2)$, sumale al
+      movimiento real una variación $\eta$ que se anule en los extremos. El término lineal desaparece y queda
+
+      $$S[x + \eta] - S[x] = \tfrac12 m\int_0^\tau\left(\dot\eta^2 - \omega^2\eta^2\right)dt.$$
+
+      Con $\eta = \epsilon\,\mathrm{sen}(k\pi t/\tau)$ eso vale $\tfrac14 m\epsilon^2\tau\,(k^2\pi^2/\tau^2 - \omega^2)$. Si
+      $\tau > \pi/\omega$, más de medio período, con $k = 1$ la acción **baja** y con $k$ grande **sube**: no es un mínimo ni un máximo.
+      En intervalos cortos sí es un mínimo.
+  - id: independent-variations
+    role: guide
+    text: ¿En qué renglón de 2.3 se usa que las variaciones $\delta q_i$ son independientes?
+    where: part:goldstein-classical-mechanics/third/ch02-s3
+    pages: { from: 44, to: 44 }
+    answer: Donde se pide que se anule por separado cada coeficiente de $\delta y_i$, justo antes de (2.18).
+  - id: knows-the-end
+    role: guide
+    text: El principio pide conocer la llegada para determinar el camino. ¿Significa que la partícula «sabe» adónde va?
+    where: part:goldstein-classical-mechanics/third/ch02-s1
+    pages: { from: 34, to: 35 }
+    answer: |
+      No. Es la misma ecuación diferencial con otros datos: dos posiciones en lugar de posición y velocidad iniciales.
+  - id: same-equations
+    role: guide
+    text: $L$ y $5L$ dan las mismas ecuaciones. ¿Y $\dot x\dot y$ y $\tfrac12(\dot x^2 + \dot y^2)$?
+    where: part:goldstein-classical-mechanics/third/ch02-s3
+    pages: { from: 45, to: 45 }
+    answer: |
+      También: en los dos casos $\ddot x = \ddot y = 0$. Lagrangianos con las mismas ecuaciones pueden diferir en más que una derivada
+      total.
+  - id: say-it
+    role: close
+    text: Explicá en voz alta y en dos minutos qué afirma el principio. Prohibido decir «la naturaleza ahorra».
+    length: { amount: 2, unit: minutes }
+debrief: |
+  **Qué experimento lo sostiene.** Ninguno propio. Para estos sistemas el principio equivale a las ecuaciones de Lagrange, que
+  reformulan las de Newton: las pruebas y los límites son los de la mecánica clásica. Lo que agrega es una forma que no depende de las
+  coordenadas, exhibe las simetrías y se deja generalizar.
+resources:
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch02-s1, ch02-s2, ch02-s3]
+    attention:
+      - parts: [ch02-s1]
+        pages: { from: 34, to: 35 }
+        note: La palabra *stationary* y sus condiciones. Sistema monogénico es aquel cuyas fuerzas, salvo las de vínculo, derivan de un potencial.
+      - parts: [ch02-s2]
+        pages: { from: 41, to: 42 }
+        note: La discusión que sigue a la catenaria. Es lo único de esta sección que conviene leer despacio.
+      - parts: [ch02-s3]
+        pages: { from: 45, to: 45 }
+        note: La exigencia de vínculos holónomos aparece casi al pasar. Subrayala.
+    skippable:
+      - parts: [ch02-s2]
+        pages: { from: 36, to: 38 }
+        note: |
+          Ya hiciste esa deducción con más rigor. Mirá sólo cómo define $\delta y$ con el parámetro $\alpha$, porque el resto del libro usa
+          esa notación.
+    stops:
+      - { parts: [ch02-s1], note: Si querés dos sesiones. }
+      - { parts: [ch02-s3], note: Antes de «Extending Hamilton's Principle». }
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
+          locator: §§ 2.1 a 2.3, págs. 34–45
+        - citation: Listas de erratas de J. Safko, copia archivada
+          url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/4-5To6.html
+          locator: capítulo 2, págs. 36 a 43; y lista 6-on.html para la sexta y posteriores
+      note: Se cotejaron el contenido y las erratas. La selección es un juicio.
+  - edition: gray-taylor-when-action-is-not-least/ajp
+    role: supplementary
+    note: |
+      Optativo, para después de abrir la explicación. La sección II desarrolla con dibujos la pregunta de antes de leer.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: C. G. Gray y E. F. Taylor, When action is not least, 2007
+          url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
+          locator: resumen y sección II
+prerequisites:
+  - target: part:goldstein-classical-mechanics/third/ch01-s4
+    relation: strict
+    note: El capítulo 2 empieza comparándose con la deducción de 1.4 y no vuelve a hacerla.
+    verification: &g2
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
+          locator: §§ 2.1 y 2.3, págs. 34–36 y 44–45
+  - target: part:goldstein-classical-mechanics/third/ch01-s3
+    relation: strict
+    note: La sección 2.3 exige vínculos holónomos y no los define.
+    verification: *g2
+  - target: activity:variational.several-functions-and-constraints
+    relation: strict
+    note: |
+      Juicio de quien escribe. Goldstein deduce lo que necesita, pero deja el lema fundamental sin demostrar. En rigor alcanza con la
+      sección 9.
+  - target: concept:second-variation
+    relation: deepened-later
+    note: Lleva más lejos la pregunta de antes de leer.
+concepts:
+  - { concept: hamiltons-principle, treatments: [formal, proof] }
+  - { concept: lagrangian, treatments: [formal] }
+connections:
+  earlier:
+    - target: concept:dalembert-principle
+      note: Uno mira desplazamientos virtuales en un instante y el otro compara historias enteras. Con vínculos holónomos dan lo mismo.
+understandingCriteria:
+  - Podés enunciar el principio con sus tres condiciones (sistema monogénico, extremos y tiempos fijos, coordenadas independientes).
+  - Podés justificar con un ejemplo cada palabra que elegiste para enunciarlo.
+difficulty: moderate
+elaboration: [designed, researched, bibliography-selected, chapters-verified, prerequisites-reviewed]
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Comprobación propia
+      locator: content/programs/physics-mathematics/checks/texts.check.ts
+    - citation: C. G. Gray y E. F. Taylor, When action is not least, 2007
+      url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
+      locator: resumen y sección V
+  note: Cubre la cuenta del oscilador. El comentario sobre qué experimento sostiene el principio es una posición razonada.

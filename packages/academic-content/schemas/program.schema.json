@@ -423,6 +423,14 @@
                   "$ref": "#/$defs/Id"
                 }
               },
+              "pages": {
+                "description": "The exact pages, when the parts are not precise enough.",
+                "$ref": "#/$defs/Pages"
+              },
+              "printings": {
+                "description": "Only when it does not hold for every printing.",
+                "$ref": "#/$defs/Printings"
+              },
               "note": {
                 "$ref": "#/$defs/Prose"
               }
@@ -445,6 +453,45 @@
                 "items": {
                   "$ref": "#/$defs/Id"
                 }
+              },
+              "pages": {
+                "description": "The exact pages, when the parts are not precise enough.",
+                "$ref": "#/$defs/Pages"
+              },
+              "printings": {
+                "description": "Only when it does not hold for every printing.",
+                "$ref": "#/$defs/Printings"
+              },
+              "note": {
+                "$ref": "#/$defs/Prose"
+              }
+            },
+            "required": [
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stops": {
+          "description": "Good places to stop: at the end of the parts or pages given. The note says when or why.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parts": {
+                "description": "Parts of the same edition. Leave out to speak of something the catalogue does not name.",
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "pages": {
+                "description": "The exact pages, when the parts are not precise enough.",
+                "$ref": "#/$defs/Pages"
+              },
+              "printings": {
+                "description": "Only when it does not hold for every printing.",
+                "$ref": "#/$defs/Printings"
               },
               "note": {
                 "$ref": "#/$defs/Prose"
@@ -474,6 +521,60 @@
       "type": "string",
       "pattern": "^(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*$",
       "description": "Edition of a work in the catalogue, written <work>/<edition>."
+    },
+    "Pages": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "description": "Pages as numbered in the edition, both included. For a single page, repeat it."
+    },
+    "Printings": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "from"
+              ]
+            },
+            {
+              "required": [
+                "to"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "Printings of the edition, both included. Without \"to\", that one and every later one; without \"from\", every one up to that."
     },
     "Verification": {
       "oneOf": [

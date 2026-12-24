@@ -54,6 +54,7 @@ export const entityForms = {
   route: ["program", "route"],
   stage: ["program", "stage"],
   activity: ["activity"],
+  prompt: ["activity", "prompt"],
   exercise: ["exercise"],
   evaluation: ["evaluation"],
   question: ["evaluation", "question"],
@@ -106,6 +107,11 @@ export function ownerOf(reference: string): { kind: EntityKind; owner: string; l
 export const partReference = referenceTo(["part"]).meta({
   id: "PartReference",
   description: "Part of an edition, written part:<work>/<edition>/<id>.",
+});
+
+export const placeReference = referenceTo(["edition", "part"]).meta({
+  id: "PlaceReference",
+  description: "An edition of the catalogue or one of its parts.",
 });
 
 export const knowledgeReference = referenceTo(["concept", "activity", "stage", "edition", "part"]).meta({

@@ -6,6 +6,7 @@ import type { Evaluation } from "./schema/evaluation.ts";
 import type { Exercise } from "./schema/exercise.ts";
 import type { Area, Program, Stage } from "./schema/program.ts";
 import type { Resource } from "./schema/resource.ts";
+import type { Work } from "./schema/work.ts";
 
 /** A mention, inside a document, of something defined elsewhere. */
 export interface Reference {
@@ -30,9 +31,18 @@ export function referencesOf(document: ContentDocument): Reference[] {
     case "changes":
       return document.changes.flatMap(({ to }, index) => targets(to, ["changes", index, "to"]));
     case "work":
+      return workReferences(document);
     case "dimensions":
       return [];
   }
+}
+
+function workReferences({ id: work, editions }: Work): Reference[] {
+  return editions.flatMap(({ id: edition, errata = [] }, index) =>
+    errata.flatMap(({ parts }, at) =>
+      plain("part", parts?.map((part) => `${work}/${edition}/${part}`), ["editions", index, "errata", at, "parts"]),
+    ),
+  );
 }
 
 function programReferences(program: Program): Reference[] {
@@ -49,6 +59,10 @@ function programReferences(program: Program): Reference[] {
 function activityReferences(activity: Activity): Reference[] {
   return [
     ...resources(activity.resources, ["resources"]),
+    ...(activity.prompts ?? []).flatMap(({ where, revisit }, index) => [
+      ...typed(where === undefined ? [] : [where], () => ["prompts", index, "where"]),
+      ...typed(revisit, (at) => ["prompts", index, "revisit", at]),
+    ]),
     ...prerequisites(activity.prerequisites, ["prerequisites"]),
     ...conceptUses(activity.concepts),
     ...targets(activity.connections?.earlier, ["connections", "earlier"]),
@@ -91,12 +105,16 @@ function plain(kind: EntityKind, ids: readonly string[] = [], path: Path): Refer
   return ids.map((id, index) => ({ kind, id, path: [...path, index] }));
 }
 
+function typed(references: readonly string[] = [], pathOf: (index: number) => Path): Reference[] {
+  return references.map((reference, index) => ({ ...parseReference(reference), path: pathOf(index) }));
+}
+
 function targets(list: readonly { target: string }[] = [], path: Path): Reference[] {
-  return list.map(({ target }, index) => ({ ...parseReference(target), path: [...path, index, "target"] }));
+  return typed(list.map(({ target }) => target), (index) => [...path, index, "target"]);
 }
 
 function resources(list: readonly Resource[] = [], path: Path): Reference[] {
-  return list.flatMap(({ edition, parts, attention = [], skippable = [] }, index) => {
+  return list.flatMap(({ edition, parts, attention = [], skippable = [], stops = [] }, index) => {
     const inEdition = (ids: readonly string[] | undefined, at: Path) =>
       plain("part", ids?.map((id) => `${edition}/${id}`), [...path, index, ...at]);
     return [
@@ -104,6 +122,7 @@ function resources(list: readonly Resource[] = [], path: Path): Reference[] {
       ...inEdition(parts, ["parts"]),
       ...attention.flatMap((remark, at) => inEdition(remark.parts, ["attention", at, "parts"])),
       ...skippable.flatMap((remark, at) => inEdition(remark.parts, ["skippable", at, "parts"])),
+      ...stops.flatMap((remark, at) => inEdition(remark.parts, ["stops", at, "parts"])),
     ];
   });
 }
@@ -111,9 +130,7 @@ function resources(list: readonly Resource[] = [], path: Path): Reference[] {
 function prerequisites(list: Activity["prerequisites"] = [], path: Path): Reference[] {
   return [
     ...targets(list, path),
-    ...list.flatMap(({ neededFor = [] }, index) =>
-      neededFor.map((part, at) => ({ ...parseReference(part), path: [...path, index, "neededFor", at] })),
-    ),
+    ...list.flatMap(({ neededFor }, index) => typed(neededFor, (at) => [...path, index, "neededFor", at])),
   ];
 }
 

@@ -35,11 +35,18 @@
           "$ref": "#/$defs/Prose"
         },
         "instructions": {
-          "description": "How to carry it out. Always visible, so a question asked before reading goes here without its answer.",
+          "description": "How to carry it out, and whatever should stay at hand. Always visible, so never put here the answer to something that is asked.",
           "$ref": "#/$defs/Prose"
         },
+        "prompts": {
+          "description": "What is asked of the learner, each thing at its moment. Those with the same role go in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prompt"
+          }
+        },
         "debrief": {
-          "description": "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
+          "description": "What the learner should see only after trying or reading, and is not the answer to a single prompt. Hidden until the learner asks, like hints and solutions.",
           "$ref": "#/$defs/Prose"
         },
         "deliverables": {
@@ -199,11 +206,18 @@
           "$ref": "#/$defs/Prose"
         },
         "instructions": {
-          "description": "How to carry it out. Always visible, so a question asked before reading goes here without its answer.",
+          "description": "How to carry it out, and whatever should stay at hand. Always visible, so never put here the answer to something that is asked.",
           "$ref": "#/$defs/Prose"
         },
+        "prompts": {
+          "description": "What is asked of the learner, each thing at its moment. Those with the same role go in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prompt"
+          }
+        },
         "debrief": {
-          "description": "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
+          "description": "What the learner should see only after trying or reading, and is not the answer to a single prompt. Hidden until the learner asks, like hints and solutions.",
           "$ref": "#/$defs/Prose"
         },
         "deliverables": {
@@ -375,11 +389,18 @@
           "$ref": "#/$defs/Prose"
         },
         "instructions": {
-          "description": "How to carry it out. Always visible, so a question asked before reading goes here without its answer.",
+          "description": "How to carry it out, and whatever should stay at hand. Always visible, so never put here the answer to something that is asked.",
           "$ref": "#/$defs/Prose"
         },
+        "prompts": {
+          "description": "What is asked of the learner, each thing at its moment. Those with the same role go in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prompt"
+          }
+        },
         "debrief": {
-          "description": "What the learner should see only after trying or reading: the answer to a question asked before, a worked explanation. Hidden until the learner asks, like hints and solutions.",
+          "description": "What the learner should see only after trying or reading, and is not the answer to a single prompt. Hidden until the learner asks, like hints and solutions.",
           "$ref": "#/$defs/Prose"
         },
         "deliverables": {
@@ -534,6 +555,160 @@
       "pattern": "\\S",
       "description": "Text for the learner. Markdown is allowed, with formulas between $ or $$."
     },
+    "Prompt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique in the activity. What the learner writes is kept with it.",
+          "$ref": "#/$defs/Id"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "recall",
+            "try",
+            "guide",
+            "close"
+          ],
+          "description": "recall: before starting, from memory, to pick up the thread. try: to predict or attempt before the material explains it. guide: to keep in mind while working. close: at the end, with the material put away."
+        },
+        "text": {
+          "description": "What is asked, without its answer.",
+          "$ref": "#/$defs/Prose"
+        },
+        "where": {
+          "description": "The part, or the whole edition, where to keep it in mind.",
+          "$ref": "#/$defs/PlaceReference"
+        },
+        "pages": {
+          "description": "The exact pages of that place.",
+          "$ref": "#/$defs/Pages"
+        },
+        "revisit": {
+          "description": "What to go back to if it does not come out. Like the answer, it is offered only after trying.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KnowledgeReference"
+          }
+        },
+        "figure": {
+          "$ref": "#/$defs/Figure"
+        },
+        "length": {
+          "description": "Expected length of what the learner says (minutes) or writes (lines, words, pages).",
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "minutes",
+                "lines",
+                "words",
+                "pages"
+              ]
+            }
+          },
+          "required": [
+            "amount",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "answer": {
+          "description": "Hidden until the learner asks, like hints and solutions.",
+          "$ref": "#/$defs/Prose"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "text"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "where"
+              ]
+            },
+            {
+              "not": {
+                "required": [
+                  "pages"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "One thing to ask the learner at one moment of the activity."
+    },
+    "PlaceReference": {
+      "type": "string",
+      "pattern": "^(?:edition:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|part:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*)$",
+      "description": "An edition of the catalogue or one of its parts."
+    },
+    "Pages": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "description": "Pages as numbered in the edition, both included. For a single page, repeat it."
+    },
+    "KnowledgeReference": {
+      "type": "string",
+      "pattern": "^(?:concept:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|activity:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|stage:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|edition:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|part:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*)$",
+      "description": "Where some knowledge lives: a concept, an activity, a stage of a program, an edition or one of its parts."
+    },
+    "Figure": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Name of the figure, after what it shows and not after how it is built.",
+          "$ref": "#/$defs/Id"
+        },
+        "values": {
+          "description": "Where it starts. Each figure defines its own values and their units.",
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "An interactive figure of the application. Without it, the prompt must still make sense."
+    },
     "Prerequisite": {
       "type": "object",
       "properties": {
@@ -576,11 +751,6 @@
       ],
       "additionalProperties": false,
       "description": "Knowledge related to starting an activity, an exercise or a stage."
-    },
-    "KnowledgeReference": {
-      "type": "string",
-      "pattern": "^(?:concept:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|activity:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|stage:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|edition:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*|part:(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*)$",
-      "description": "Where some knowledge lives: a concept, an activity, a stage of a program, an edition or one of its parts."
     },
     "Treatments": {
       "type": "array",
@@ -797,6 +967,14 @@
                   "$ref": "#/$defs/Id"
                 }
               },
+              "pages": {
+                "description": "The exact pages, when the parts are not precise enough.",
+                "$ref": "#/$defs/Pages"
+              },
+              "printings": {
+                "description": "Only when it does not hold for every printing.",
+                "$ref": "#/$defs/Printings"
+              },
               "note": {
                 "$ref": "#/$defs/Prose"
               }
@@ -819,6 +997,45 @@
                 "items": {
                   "$ref": "#/$defs/Id"
                 }
+              },
+              "pages": {
+                "description": "The exact pages, when the parts are not precise enough.",
+                "$ref": "#/$defs/Pages"
+              },
+              "printings": {
+                "description": "Only when it does not hold for every printing.",
+                "$ref": "#/$defs/Printings"
+              },
+              "note": {
+                "$ref": "#/$defs/Prose"
+              }
+            },
+            "required": [
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stops": {
+          "description": "Good places to stop: at the end of the parts or pages given. The note says when or why.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parts": {
+                "description": "Parts of the same edition. Leave out to speak of something the catalogue does not name.",
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "pages": {
+                "description": "The exact pages, when the parts are not precise enough.",
+                "$ref": "#/$defs/Pages"
+              },
+              "printings": {
+                "description": "Only when it does not hold for every printing.",
+                "$ref": "#/$defs/Printings"
               },
               "note": {
                 "$ref": "#/$defs/Prose"
@@ -848,6 +1065,39 @@
       "type": "string",
       "pattern": "^(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*\\/(?![a-z0-9.-]{65})[a-z0-9]+(?:[.-][a-z0-9]+)*$",
       "description": "Edition of a work in the catalogue, written <work>/<edition>."
+    },
+    "Printings": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "from"
+              ]
+            },
+            {
+              "required": [
+                "to"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "Printings of the edition, both included. Without \"to\", that one and every later one; without \"from\", every one up to that."
     }
   }
 }

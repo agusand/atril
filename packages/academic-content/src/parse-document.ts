@@ -125,7 +125,7 @@ function describeIssue(issue: z.core.$ZodIssue): Fault[] {
     case "too_small":
       return [shape(`${issue.message}.`, `Provide at least ${issue.minimum}.`)];
     case "custom":
-      return [shape("The fields are incomplete.", issue.message)];
+      return [shape("The fields do not fit together.", issue.message)];
     default:
       // Every other constraint of the schemas states its own remedy as the message.
       return [shape(`Value ${show(value)} is not valid.`, issue.message)];

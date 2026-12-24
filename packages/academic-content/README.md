@@ -101,7 +101,7 @@ References are checked only once every file is valid by itself, so fixing the fi
 # yaml-language-server: $schema=<relative path>/schemas/activity.schema.json
 ```
 
-The JSON Schemas cover one file at a time. Only the loader checks references, repeated identifiers, the ledger of changes and `solutions-verified`.
+The JSON Schemas cover one file at a time. Only the loader checks references, repeated identifiers, the ledger of changes, `solutions-verified` and that ranges of pages and printings run forwards.
 
 Some checks are still to come. Look for these yourself:
 
@@ -176,6 +176,7 @@ Things inside a file are unique only within their owner, and their full identifi
 | Part (chapter, section, file...) | `<work>/<edition>/<part>` |
 | Area, route or stage | `<program>/<id>` |
 | Question | `<evaluation>/<question>` |
+| Prompt | `<activity>/<prompt>` |
 
 A field that can only refer to one kind takes the identifier alone: `exercises: [physics.moon-test]`. A field that can refer to several takes the kind as well: `target: concept:circular-motion`, `target: part:feynman-lectures-1/online/ch07`.
 
@@ -186,6 +187,27 @@ Typed references need no quotes, not even in the short form: `{ target: concept:
 The catalogue is shared. Before you add a work or a concept, look for it: two programs that use the same book refer to the same file.
 
 **Work.** The type can be a book, paper, course, video, documentation, code repository and others. A translation or a new version is another **edition** of the same work, with its own `contents`, because chapters can differ. List only the parts that a program needs to name. Parts can contain parts.
+
+Two things about a book belong here and not in each activity, because they are the same for every program:
+
+```yaml
+editions:
+  - id: third
+    note: Page numbers are those of the 2011 reprint.
+    contents:
+      - { id: ch02-s2, type: section, number: "2.2", pages: { from: 36, to: 44 } }
+    errata:
+      - parts: [ch02-s2]
+        pages: { from: 40, to: 40 }
+        printings: { from: 1, to: 5 }
+        says: <what is printed, if you can quote it>
+        correction: En la superficie mínima hay que intercambiar $x$ e $y$.
+```
+
+- `pages` has both ends included. For a single page, repeat it. Two sections can share a page.
+- `errata` lists only errors that change what is understood. An activity shows those of the parts it uses, so do not repeat them in `attention`. Each one needs `parts` or `pages`, and its own `verification`: `contentsVerification` does not cover errata.
+- `printings` is needed only when something does not hold for all. `{ from: 6 }` is the sixth and every later one, and `{ to: 5 }` every one up to the fifth.
+- A table of contents that gives no pages does not verify `pages`. Give the part its own `verification`.
 
 **Concept.** The `description` decides whether two programs mean the same thing. If they do not, use two concepts, even when the name matches. `dependsOn` lists concepts without which this one cannot be stated in any program. What a particular reading needs goes in the prerequisites of its activity.
 
@@ -237,6 +259,8 @@ These are the fields for a reading unit. The other types use the same ones:
 | Central concepts | `concepts` |
 | Parts that need special attention | `resources[].attention` |
 | Parts that can be skipped | `resources[].skippable` |
+| Good places to stop | `resources[].stops` |
+| Questions and tasks, each at its moment | `prompts` |
 | Links with previous knowledge | `connections.earlier` |
 | Links with later theories | `connections.later` |
 | Criteria of understanding | `understandingCriteria` |
@@ -253,23 +277,94 @@ The `role` of a resource says how it is used:
 | `alternative` | Can take the place of the core |
 | `reference` | To consult when needed |
 
-`instructions` says how to do it and `deliverables` what to produce. They matter most in projects, essays and case studies.
+`attention`, `skippable` and `stops` are lists of remarks. Each has a `note` and, when it helps, its place: `parts`, `pages` and `printings`. A stop is at the end of its place.
 
-`debrief` holds what the learner should see only after trying or reading. The application must keep it hidden until the learner asks, as with hints and solutions:
+### What is asked, and when
 
-| Field | Shown | What goes in it |
-| --- | --- | --- |
-| `instructions` | Always | The steps, and any question to think about before reading, **without its answer** |
-| `debrief` | When the learner asks | The answer to that question, a worked explanation, what was easy to miss |
+The application opens an activity as a session: one thing at a time. `prompts` lists what it asks. The `role` says at which moment:
+
+| Role | Moment |
+| --- | --- |
+| `recall` | Before starting, from memory, to pick up the thread |
+| `try` | Before the material explains it: something to predict or attempt |
+| `guide` | While working: a question to keep in mind |
+| `close` | At the end, with the material put away |
+
+Besides `id`, `role` and `text`, everything is optional:
+
+| Field | Says |
+| --- | --- |
+| `where`, `pages` | The part, and its exact pages, where to keep it in mind. A `try` question can have them too, if the reading should answer it |
+| `answer` | The answer. The application must keep it hidden until the learner asks |
+| `revisit` | What to go back to if it does not come out: a concept, a chapter, another activity. Offered after trying |
+| `length` | Expected length: `minutes` if it is said, `lines`, `words` or `pages` if it is written |
+| `figure` | An interactive figure, by `name`, with the `values` it starts from |
+
+This is a complete reading:
 
 ```yaml
-instructions: |
-  Antes de leer: ¿por qué la Luna no se cae? Escribí tu respuesta en dos líneas. Después leé el capítulo.
+format: 1
+kind: activity
+id: my-physics.gravitation
+type: reading
+title: De Kepler a Newton
+instructions: Tené a mano papel y lápiz. En este capítulo, $G$ es siempre la constante de gravitación.
+resources:
+  - edition: feynman-lectures-1/online
+    parts: [ch07]
+    stops:
+      - { parts: [ch07-s4], note: Si querés dos sesiones. }
+prompts:
+  - id: acceleration
+    role: recall
+    text: ¿Hacia dónde apunta la aceleración en un movimiento circular uniforme?
+    revisit: [concept:circular-motion]
+  - id: falling-moon
+    role: try
+    text: ¿Por qué la Luna no se cae?
+    answer: Sí se cae. Se desvía todo el tiempo de la línea recta, y por eso da vueltas.
+  - id: observed-or-deduced
+    role: guide
+    text: ¿Qué parte del argumento se observa y cuál se deduce?
+    where: part:feynman-lectures-1/online/ch07-s4
+    answer: Se observan las regularidades de Kepler. La fuerza se deduce de ellas y de las leyes del movimiento.
+  - id: without-the-book
+    role: close
+    text: Contá qué agregó Newton a lo que ya decía Kepler.
+    length: { amount: 2, unit: minutes }
 debrief: |
-  Sí se cae: se desvía todo el tiempo de la línea recta, y por eso da vueltas.
+  **Lo que queda abierto.** La ley dice cuánto vale la fuerza, no cómo actúa a distancia.
 ```
 
-If `instructions` needs the explanation to continue, the learner has to read it first: then it is not a debrief. For a problem with hints and a full solution, write an exercise.
+**The roles do not depend on books.** Use only those that help:
+
+| | `recall` | `try` | `guide` | `close` |
+| --- | --- | --- | --- | --- |
+| Essay | What you already hold | Your thesis in two lines | A question for each source | Defend the opposite view |
+| Project | What the last one taught | Sketch the design before the tutorial | A question for each milestone | Explain a decision to a colleague |
+| Code analysis | The language feature it needs | How would you divide it? | A question for each file, with `where` | Tell the path without the code |
+
+What is produced (the essay, the program) goes in `deliverables`, with its length.
+
+**An activity without `prompts` is still a session.** It opens with its strict prerequisites, goes on with `instructions` and the resources, and ends with `deliverables` or `understandingCriteria` and the `debrief`. Prose is enough when there is one thing to do, for a text of our own, or for an oral evaluation. Do not invent prompts to fill the four moments.
+
+### One home for each thing
+
+| What | Goes in | Not in |
+| --- | --- | --- |
+| How to work, notation, what to have at hand, a text of our own | `instructions` | |
+| A question or a task | `prompts[].text` | `instructions` |
+| Its answer | `prompts[].answer` | `debrief`, or anything visible |
+| An explanation that belongs to no single prompt | `debrief` | |
+| What deserves care or can be skipped | `attention`, `skippable` | `instructions` |
+| Where to stop | `stops`, or `instructions` if there is no material to point to | |
+| An error in a book | `errata` of the edition | `attention` |
+| What the learner can do at the end | `understandingCriteria` | `prompts` |
+| What the learner produces | `deliverables` | `prompts` |
+
+`instructions` is always visible, so never answer there something that is asked. `debrief`, like every `answer`, stays hidden until the learner asks. If the learner needs an explanation to go on, it is not a debrief: put it in `instructions`. For a problem with hints and a full solution, write an exercise. An activity that has `prompts` keeps no questions in `instructions`: they would appear twice.
+
+A figure is part of the application, and its name says what it shows. The loader cannot know which ones exist or what values they take. An application without that figure shows the prompt alone, so its `text` must make sense without it.
 
 **Prerequisites** have a `relation`:
 
@@ -450,7 +545,7 @@ What each block covers:
 | Placed on | Covers |
 | --- | --- |
 | Work | Title, authors and year |
-| Edition | Bibliographic data, not the contents |
+| Edition | Bibliographic data, not the contents or the errata |
 | `contentsVerification` of an edition | Every part without its own or an inherited state |
 | Part | That part and the parts inside it without their own |
 | Resource | The choice of parts and the remarks |
@@ -538,7 +633,7 @@ With `full`, a learner who only read about pendulums would be shown as having fi
 
 ### Identifiers inside something that was replaced
 
-The full identifier of a chapter, question, area or stage includes its owner, so it changes when the owner does. Often you do not need to write anything: **when the owner has exactly one successor, and that successor has a child with the same local identifier, the child follows it**, with the `equivalence` of the owner. **When the owner was retired, its children are retired with it.** Retiring a book takes one entry, not one for each chapter. Both rules hold through several levels and changes: from work to edition to chapter, or when an owner was replaced by another that was retired later.
+The full identifier of a chapter, question, prompt, area or stage includes its owner, so it changes when the owner does. Often you do not need to write anything: **when the owner has exactly one successor, and that successor has a child with the same local identifier, the child follows it**, with the `equivalence` of the owner. **When the owner was retired, its children are retired with it.** Retiring a book takes one entry, not one for each chapter. Both rules hold through several levels and changes: from work to edition to chapter, or when an owner was replaced by another that was retired later.
 
 In any other case, give the child its own entry: the owner was split, or the child disappeared, changed its identifier or moved elsewhere. Without it, nothing says what happened to the child, which is not the same as retired. An entry of its own always comes first, so a question can survive an evaluation that was retired.
 

@@ -1,12 +1,6 @@
 import { z } from "zod";
 import { editionPath, id, prose, verification } from "./common.ts";
-
-const remarks = z.array(
-  z.strictObject({
-    parts: z.array(id).optional().describe("Parts of the same edition. Leave out to speak of something the catalogue does not name."),
-    note: prose,
-  }),
-);
+import { remarks } from "./place.ts";
 
 export const resource = z
   .strictObject({
@@ -20,6 +14,7 @@ export const resource = z
       ),
     attention: remarks.optional().describe("What deserves special attention, and why."),
     skippable: remarks.optional().describe("What can be left out, and why."),
+    stops: remarks.optional().describe("Good places to stop: at the end of the parts or pages given. The note says when or why."),
     note: prose.optional(),
     verification: verification.optional().describe("Covers the choice of parts and the remarks, not the catalogue data."),
   })

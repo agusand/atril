@@ -40,8 +40,14 @@ export function definitionsOf(document: ContentDocument): Definition[] {
         ]),
       ];
     case "activity":
+      return [
+        { kind: "activity", id: document.id, path: ["id"] },
+        ...(document.prompts ?? []).map(({ id }, index): Definition => ({
+          kind: "prompt", id: `${document.id}/${id}`, path: ["prompts", index, "id"],
+        })),
+      ];
     case "exercise":
-      return [{ kind: document.kind, id: document.id, path: ["id"] }];
+      return [{ kind: "exercise", id: document.id, path: ["id"] }];
     case "evaluation":
       return [
         { kind: "evaluation", id: document.id, path: ["id"] },

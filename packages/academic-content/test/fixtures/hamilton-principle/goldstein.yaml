@@ -1,0 +1,58 @@
+# What the activity needs from the catalogue: only the parts, pages and errata that it uses.
+format: 1
+kind: work
+id: goldstein-classical-mechanics
+type: book
+title: Classical Mechanics
+authors: [Herbert Goldstein, Charles P. Poole, John L. Safko]
+editions:
+  - id: third
+    designation: 3.ª edición
+    note: Las páginas son las de una reimpresión india de 2011.
+    contents:
+      - { id: ch01-s3, type: section, number: "1.3", title: Constraints }
+      - { id: ch01-s4, type: section, number: "1.4", title: "D'Alembert's Principle and Lagrange's Equations" }
+      - id: ch02-s1
+        type: section
+        number: "2.1"
+        title: "Hamilton's Principle"
+        pages: { from: 34, to: 36 }
+        verification: &book
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
+              locator: §§ 2.1 a 2.3, págs. 34–45
+      - id: ch02-s2
+        type: section
+        number: "2.2"
+        title: Some Techniques of the Calculus of Variations
+        pages: { from: 36, to: 44 }
+        verification: *book
+      - id: ch02-s3
+        type: section
+        number: "2.3"
+        title: "Derivation of Lagrange's Equations from Hamilton's Principle"
+        pages: { from: 44, to: 45 }
+        verification: *book
+    errata:
+      - parts: [ch02-s2]
+        pages: { from: 36, to: 36 }
+        correction: La ecuación (2.3) supone que $x$ avanza siempre en el mismo sentido.
+        verification: &lists
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - citation: Listas de erratas de J. Safko, copia archivada
+              url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/4-5To6.html
+              locator: capítulo 2, págs. 36 a 43; y lista 6-on.html para la sexta y posteriores
+      - parts: [ch02-s2]
+        pages: { from: 40, to: 40 }
+        printings: { from: 1, to: 5 }
+        correction: En la superficie mínima hay que intercambiar $x$ e $y$.
+        verification: *lists
+      - parts: [ch02-s2]
+        pages: { from: 43, to: 43 }
+        printings: { from: 1, to: 5 }
+        correction: La cicloide cerca del origen es $(y/a)^3 = \tfrac92\,(x/a)^2$.
+        verification: *lists

@@ -1,0 +1,9 @@
+format: 1
+kind: concepts
+concepts:
+  - { id: holonomic-constraint, name: "Vínculo holónomo" }
+  - { id: dalembert-principle, name: "Principio de d'Alembert" }
+  - { id: euler-lagrange-equation, name: "Ecuación de Euler–Lagrange" }
+  - { id: second-variation, name: "Segunda variación" }
+  - { id: hamiltons-principle, name: "Principio de Hamilton" }
+  - { id: lagrangian, name: "Lagrangiano" }

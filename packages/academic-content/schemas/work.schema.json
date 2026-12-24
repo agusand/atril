@@ -165,8 +165,15 @@
             "$ref": "#/$defs/Part"
           }
         },
+        "errata": {
+          "description": "Known errors that change what is understood. An activity shows those of the parts it uses, so they are written only here.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Erratum"
+          }
+        },
         "contentsVerification": {
-          "description": "Covers every part that does not carry or inherit its own.",
+          "description": "Covers every part that does not carry or inherit its own. It does not cover the errata.",
           "$ref": "#/$defs/Verification"
         }
       },
@@ -296,6 +303,10 @@
           "description": "Title as printed, in the language of the edition.",
           "$ref": "#/$defs/Prose"
         },
+        "pages": {
+          "description": "Where it is printed. If printings differ, say in the note of the edition which one was used.",
+          "$ref": "#/$defs/Pages"
+        },
         "url": {
           "$ref": "#/$defs/WebUrl"
         },
@@ -316,6 +327,113 @@
       ],
       "additionalProperties": false,
       "description": "Chapter, section or any other division of an edition."
+    },
+    "Pages": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "description": "Pages as numbered in the edition, both included. For a single page, repeat it."
+    },
+    "Erratum": {
+      "type": "object",
+      "properties": {
+        "parts": {
+          "description": "Parts of the same edition. Leave out to speak of something the catalogue does not name.",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "pages": {
+          "description": "The exact pages, when the parts are not precise enough.",
+          "$ref": "#/$defs/Pages"
+        },
+        "printings": {
+          "description": "Only when it does not hold for every printing.",
+          "$ref": "#/$defs/Printings"
+        },
+        "says": {
+          "description": "What is printed, when it can be quoted.",
+          "$ref": "#/$defs/Prose"
+        },
+        "correction": {
+          "description": "What it should say, or how to read it.",
+          "$ref": "#/$defs/Prose"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        }
+      },
+      "required": [
+        "correction"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "parts"
+              ]
+            },
+            {
+              "required": [
+                "pages"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "An error in the text of an edition, and its place."
+    },
+    "Printings": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "from"
+              ]
+            },
+            {
+              "required": [
+                "to"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "Printings of the edition, both included. Without \"to\", that one and every later one; without \"from\", every one up to that."
     }
   }
 }

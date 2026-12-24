@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { envelope, id, prose, proseList, verification, webUrl } from "./common.ts";
+import { envelope, id, objectWithRules, prose, proseList, verification, webUrl } from "./common.ts";
+import { pages, place } from "./place.ts";
 
 const part = z
   .strictObject({
@@ -7,6 +8,7 @@ const part = z
     type: z.enum(["part", "chapter", "section", "appendix", "lecture", "module", "directory", "file", "other"]),
     number: prose.optional().describe('Number as printed, quoted: "7", "7.10", "A".'),
     title: prose.optional().describe("Title as printed, in the language of the edition."),
+    pages: pages.optional().describe("Where it is printed. If printings differ, say in the note of the edition which one was used."),
     url: webUrl.optional(),
     verification: verification.optional().describe("Covers this part and the parts inside it that do not carry their own."),
     get parts() {
@@ -16,6 +18,18 @@ const part = z
   .meta({ id: "Part", description: "Chapter, section or any other division of an edition." });
 
 export type Part = z.infer<typeof part>;
+
+const erratum = objectWithRules(
+  {
+    ...place,
+    parts: place.parts.unwrap().min(1).optional()
+      .describe("Parts of the same edition. Leave out to speak of something the catalogue does not name."),
+    says: prose.optional().describe("What is printed, when it can be quoted."),
+    correction: prose.describe("What it should say, or how to read it."),
+    verification: verification.optional(),
+  },
+  [{ oneOf: ["parts", "pages"] }],
+).meta({ id: "Erratum", description: "An error in the text of an edition, and its place." });
 
 const edition = z
   .strictObject({
@@ -44,7 +58,11 @@ const edition = z
     note: prose.optional(),
     verification: verification.optional().describe("Covers the bibliographic data of the edition, not its contents."),
     contents: z.array(part).optional().describe("Only the parts that some program needs to name."),
-    contentsVerification: verification.optional().describe("Covers every part that does not carry or inherit its own."),
+    errata: z
+      .array(erratum)
+      .optional()
+      .describe("Known errors that change what is understood. An activity shows those of the parts it uses, so they are written only here."),
+    contentsVerification: verification.optional().describe("Covers every part that does not carry or inherit its own. It does not cover the errata."),
   })
   .meta({ id: "Edition", description: "Edition, translation or version of a work." });
 

@@ -41,17 +41,17 @@ describe("exercises and evaluations as content (S6)", () => {
     it(`asks a referenced exercise for a precise place: ${Object.keys(source).join()}`, () => {
       const { statement: _, ...exercise } = minimal.exercise;
       assertProblem(reject(library, { ...exercise, origin: "referenced", source }), {
-        code: "invalid-shape", file: "1.yaml", path: "source", says: /incomplete/i, remedy: /part, locator/,
+        code: "invalid-shape", file: "1.yaml", path: "source", says: /do not fit together/, remedy: /part, locator/,
       });
     });
   }
 
   it("asks a source for what it is and a part for its edition", () => {
     assertProblem(reject({ ...minimal.exercise, source: { locator: "p. 3" } }), {
-      code: "invalid-shape", path: "source", says: /incomplete/i, remedy: /citation, edition/,
+      code: "invalid-shape", path: "source", says: /do not fit together/, remedy: /citation, edition/,
     });
     assertProblem(reject({ ...minimal.exercise, source: { citation: "Book", part: "ch1" } }), {
-      code: "invalid-shape", path: "source", says: /incomplete/i, remedy: /edition.*part/,
+      code: "invalid-shape", path: "source", says: /do not fit together/, remedy: /edition.*part/,
     });
   });
 
