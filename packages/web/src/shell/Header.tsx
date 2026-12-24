@@ -1,5 +1,6 @@
-import { useRef, useState, type JSX } from "react";
+import { useRef, useState, type JSX, type ReactNode } from "react";
 import type { Link } from "../navigation.ts";
+import type { Written } from "../study/session-state.ts";
 import type { StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { Hand } from "./Hand.tsx";
@@ -8,10 +9,20 @@ import { Mark } from "./Mark.tsx";
 import type { Mood } from "./mood.ts";
 import { Tool } from "./Tool.tsx";
 
-interface Props { session: StudySession | null; title: string; toHome: Link; toRoute: Link; mood: Mood; onSwitchMood: () => void }
+interface Props {
+  session: StudySession | null;
+  title: string;
+  toHome: Link;
+  toRoute: Link;
+  mood: Mood;
+  onSwitchMood: () => void;
+  children?: ReactNode;
+  /** What was written before starting again. */
+  earlier?: readonly Written[];
+}
 
-/** Where one is, on the left, and what one can do from anywhere, on the right. Outside a session `session` is null. */
-export function Header({ session, title, toHome, toRoute, mood, onSwitchMood }: Props): JSX.Element {
+/** Where one is, on the left, and what one can do from anywhere, on the right. Outside a session `session` is null. `children` says whether it is saved. */
+export function Header({ session, title, toHome, toRoute, mood, onSwitchMood, earlier = [], children }: Props): JSX.Element {
   const hand = useRef<HTMLDialogElement>(null);
   const [isOpen, setOpen] = useState(false);
   const handTitle = texts.hand.title(session?.reading?.kind === "text");
@@ -26,14 +37,14 @@ export function Header({ session, title, toHome, toRoute, mood, onSwitchMood }: 
       {session !== null && (
         <a className="tool step-tool" {...toRoute} data-tip={texts.toRoute}><Icon name="steps" /><span>{texts.step(session.place.position, session.place.steps)}</span></a>
       )}
-      <p className="unsaved"><Icon name="unsaved" />{texts.unsaved}</p>
+      {children}
       <div className="tools">
         {session !== null && <Tool icon="notes" className="surface" aria-haspopup="dialog" aria-expanded={isOpen} onClick={consult}>{handTitle}</Tool>}
         <button type="button" className="tool icon-only mood" aria-label={texts.mood[mood === "day" ? "night" : "day"]} data-tip={texts.mood[mood === "day" ? "night" : "day"]} onClick={onSwitchMood}>
           <Icon name="sun" /><Icon name="moon" />
         </button>
       </div>
-      {session !== null && <Hand session={session} ref={hand} onClose={() => setOpen(false)} />}
+      {session !== null && <Hand session={session} earlier={earlier} ref={hand} onClose={() => setOpen(false)} />}
     </header>
   );
 }

@@ -1,3 +1,4 @@
+import type { Notice, Saving } from "./saving/view.ts";
 import type { Act } from "./study/acts.ts";
 import type { Standing } from "./study/home.ts";
 import type { Prompt, Relation, Remark } from "./study/study-session.ts";
@@ -44,6 +45,22 @@ const resumes = {
   comparar: "Seguir comparando", conversar: "Seguir conversando", despues: "Seguir con las preguntas", terminar: "Ir a terminarlo",
 } as const satisfies Record<Act, string>;
 
+const moments = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+/** "3 de enero de 2027 a las 10:30". */
+const moment = (time: string): string => moments.format(new Date(time));
+const changes = (count: number): string => (count === 1 ? "un cambio" : `${count} cambios`);
+
+/** Why something was not accepted, after "Un texto que". */
+const problems: Readonly<Record<string, string>> = {
+  "invalid-request": "no se puede guardar así. Quizá pasa de 20.000 letras: acortalo donde lo escribiste, o partilo en dos.",
+  "implausible-time": "tiene una fecha imposible. Fijate si el reloj de este dispositivo está bien y probá de nuevo.",
+  "unknown-reference": "es de un paso que el programa que guarda todavía no conoce. Espera acá hasta que se actualice.",
+  "content-unavailable": "espera, porque el programa que guarda no tiene los contenidos. Hay que revisarlo en la computadora.",
+  "disk-full": "no entra: el disco de la computadora está lleno. Hacé lugar y se guarda solo.",
+  "read-only": "espera, porque la carpeta del estudio no se puede escribir.",
+  "newer-database": "espera, porque el estudio es de una versión más nueva de Atril. Hay que actualizar el programa que guarda.",
+};
+
 interface StageName { number: number; title: string }
 const howMany = (stages: number): string => (stages === 1 ? "Es una sola etapa." : `Son ${number(stages)} etapas.`);
 
@@ -86,7 +103,6 @@ export const texts = {
   toRoute: "Ver todos los pasos",
   nextStep: (n: number) => `Ir al paso ${n}`,
   session: "La sesión",
-  unsaved: "Todavía no se guarda nada",
   mood: { day: "Pasar a modo claro", night: "Pasar a modo oscuro" },
   page: (n: number) => `pág. ${n}`,
   pages: (from: number, to: number) => `págs. ${from} a ${to}`,
@@ -253,9 +269,100 @@ export const texts = {
     exercise: (name: string) => `Hay un ejercicio, «${name}». Todavía no se puede abrir acá.`,
     reopen: "Volver a este paso",
     startAgain: "Empezarlo de nuevo",
-    willErase: "Se borra todo lo que escribiste en este paso.",
-    erase: "Borrar y empezar",
+    willErase: "Empieza en blanco. Lo que escribiste no se borra: queda en «Lo que escribiste antes», junto a la notación y las fuentes.",
+    erase: "Empezar de nuevo",
     keep: "No, dejarlo como está",
+  },
+  saving: {
+    title: "Dónde se guarda",
+    about: (state: string) => `${state}. Saber más`,
+    state: { none: "Acá no se guarda nada", saved: "Guardado", saving: "Guardando…", offline: "Sin conexión, falta guardar", attention: "Hay algo sin guardar" } as const satisfies Record<Saving, string>,
+    explained: {
+      none: "Esta copia de Atril no tiene dónde guardar. Podés usarla igual, pero al cerrar o recargar la página se pierde lo que hagas.",
+      saved: "Todo lo que hiciste está guardado.",
+      saving: "Se está guardando. Si cerrás ahora, sigue la próxima vez que abras Atril en este navegador.",
+      offline: "No hay conexión con el estudio. Podés seguir: lo que hacés queda en este navegador y se guarda solo cuando vuelva.",
+      attention: "Algo de lo que hiciste todavía no se pudo guardar.",
+    } as const satisfies Record<Saving, string>,
+    shelfFull: "Este navegador no puede guardar lo que falta: no tiene lugar, o no lo deja. No cierres la página hasta que diga «Guardado».",
+    shelfSilent: "El navegador no me deja leer lo que quedó sin guardar la última vez. Suele pasar si se cerró mal. Cerrá todas sus ventanas y abrilo de nuevo: no se perdió.",
+    broken: "El programa que guarda responde, pero falla. Lo que hacés queda en este navegador. Si sigue así, cerralo y volvé a abrirlo.",
+    unknownStep: "Un paso que ya no está",
+    unreadableTitle: "Algo que quedó sin guardar",
+    unreadable: "No lo puedo leer: se dañó, o es de otra versión de Atril. Está tal cual quedó, por si querés copiar algo.",
+    unplaced: {
+      what: (count: number) => (count === 1 ? "Escribiste algo sobre una pregunta que ya no está" : `Escribiste ${count} cosas sobre preguntas que ya no están`),
+      noTitle: "Una pregunta que ya no está",
+      move: "Pasarlo a la pregunta nueva",
+      putAside: "Sacarlo de acá",
+      kept: "Aunque lo saques, sigue en tu historial.",
+    },
+    outdated: {
+      what: "Hay una versión más nueva de Atril. Podés cargarla cuando quieras: lo que escribiste no se pierde.",
+      load: "Cargarla",
+      later: "Ahora no",
+    },
+    left: {
+      what: (count: number) => (count === 1 ? "Un texto que tenías acá no está en el estudio que se abrió." : `${count} textos que tenías acá no están en el estudio que se abrió.`),
+      why: "Parece uno más viejo. Si fue sin querer, fijate en el inicio: si hay una copia del último, dice cómo volver.",
+      bringBack: (count: number) => (count === 1 ? "Guardarlo de nuevo" : "Guardarlos de nuevo"),
+      see: "Ver qué falta",
+      letGo: "Dejarlo como está",
+    },
+    aText: "Un texto que",
+    aMark: "Una marca de por dónde vas, que",
+    because: (code: string): string => problems[code] ?? `no se aceptó (${code}). Copialo si te hace falta.`,
+    retry: "Probar de nuevo",
+    discard: "Ya no lo quiero",
+    willDiscard: "Se tira sólo esto, y no se puede recuperar.",
+    discardIt: "Tirarlo",
+    keepIt: "No, dejarlo",
+    hereTitle: "Qué queda sólo en este navegador",
+    here: "Cómo dejaste las figuras y qué respuestas abriste. Es de esta pantalla, así que en otro dispositivo no aparece.",
+    opening: "Buscando lo tuyo…",
+    lost: "No puedo traer lo tuyo",
+    lostWhat: "Lo que tenías guardado sigue en la computadora, pero ahora no hay conexión con ella. Sigo probando solo.",
+    lostButHere: "Lo último que hiciste acá está en este navegador y se guarda cuando vuelva.",
+    otherVersion: "Escrito en otro lugar",
+    leaveOut: "Sacarlo de acá",
+    notices: {
+      "kept-both": "Este texto también cambió en otra pestaña o dispositivo. Guardé los dos: el otro está al lado del tuyo.",
+      "came-back": "Borraste un texto que había cambiado en otro lugar. Lo dejé, por si lo querés.",
+      "begun-again": "En otro dispositivo empezaste un paso de nuevo. Lo que habías escrito en él está, dentro de ese paso, en «Lo que escribiste antes», junto a la notación y las fuentes.",
+      "went-on-elsewhere": "En otro dispositivo seguiste más adelante. Te dejé ahí.",
+    } as const satisfies Record<Notice, string>,
+  },
+  copies: {
+    title: "Las copias",
+    none: "Todavía no hay ninguna.",
+    last: (time: string) => `La última es del ${moment(time)}.`,
+    failed: (code: string, where: "main" | "second") => (code === "damaged"
+      ? "El estudio está dañado y no se copia más. Conviene volver a la última copia buena: más abajo dice cómo."
+      : `No se pudo hacer la última copia${where === "second" ? " en el otro disco" : ""}${code === "disk-full" ? ", porque no hay lugar" : ""}. Lo que hacés se sigue guardando, y se vuelve a probar solo.`),
+    oneDisk: "Tu estudio y sus copias están en un solo disco: si se rompe, se pierde todo.",
+    oneDiskHow: "Para tener una copia aparte, hay que abrir Atril con otra carpeta, en otro disco o en un pendrive (la opción --second).",
+    newer: (copies: readonly { time: string; changes: number | null }[]) => {
+      const [last] = copies;
+      if (last === undefined) return "";
+      const of = `del ${moment(last.time)}${last.changes === null ? "" : `, con ${changes(last.changes)}`}`;
+      const [what, how] = copies.length === 1 ? [`Hay una copia de una versión más nueva de Atril, ${of}`, "No está dañada: para usarla, actualizá Atril. No la borres: puede"] : [`Hay ${copies.length} copias de una versión más nueva de Atril. La última es ${of}`, "No están dañadas: para usarlas, actualizá Atril. No las borres: pueden"];
+      return `${what}. ${how} tener algo que no está en otro lado.`;
+    },
+    ahead: (time: string, missing: number) => `Una copia del ${moment(time)} tiene ${changes(missing)} que acá no ${missing === 1 ? "está" : "están"}.`,
+    later: (count: number) => `Acá hay ${changes(count)} que ella no tiene.`,
+    whatNow: "Puede que se haya abierto un estudio viejo o vacío.",
+    bringBack: "Cómo traerlo de vuelta",
+    iKnow: "Ya lo sé, dejarlo así",
+    notSaid: "No se pudo anotar. Probá en un rato.",
+    recover: "Volver a una copia",
+    steps: [
+      "Hacelo en la computadora donde está Atril.",
+      "Abrí la carpeta de Atril, tocá un lugar vacío con el botón derecho y elegí «Abrir en Terminal».",
+      "Pegá esta línea y apretá Enter. Si te dice que Atril está andando, cerralo primero:",
+    ],
+    copy: "Copiar la línea",
+    copied: "Copiada",
+    nothingIsDeleted: "Antes de cambiar algo te dice de cuándo es la copia, qué vuelve y qué faltaría, y espera que escribas «sí». Lo que hay ahora no se borra: queda al lado, con otro nombre. Después abrí Atril como siempre.",
   },
   hand: {
     title: (ownText: boolean) => (ownText ? "El texto y sus fuentes" : "Notación y fuentes"),
@@ -263,6 +370,8 @@ export const texts = {
     text: "El texto",
     notation: "Antes de empezar",
     questions: "Preguntas de lectura",
+    earlier: "Lo que escribiste antes",
+    doubtOf: (place: string | null) => (place === null ? "Una duda" : `Una duda de ${place}`),
     prerequisites: "Qué hace falta antes",
     relations,
     objectives: "Para qué es este paso",

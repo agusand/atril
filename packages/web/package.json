@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:study": "node scripts/dev-study.ts",
     "build": "vite build",
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.node.json"

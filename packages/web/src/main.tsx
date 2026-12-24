@@ -16,11 +16,13 @@ import "./styles/compare.css";
 import "./styles/finish.css";
 import "./styles/route.css";
 import "./styles/home.css";
+import "./styles/saving.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import programs from "virtual:study-programs";
+import programs, { contentFingerprint } from "virtual:study-programs";
 import { App } from "./App.tsx";
+import { keepInBrowser } from "./saving/in-browser.ts";
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("index.html has no #root.");
-createRoot(root).render(<StrictMode><App programs={programs} /></StrictMode>);
+createRoot(root).render(<StrictMode><App programs={programs} keeper={keepInBrowser(programs, contentFingerprint)} /></StrictMode>);

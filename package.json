@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace web",
+    "dev:study": "npm run dev:study --workspace web --",
     "build": "npm run build --workspace web",
     "deploy": "node deploy/src/cli.ts actualizar",
     "atril": "node deploy/src/cli.ts",

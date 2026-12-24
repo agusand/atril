@@ -4,11 +4,12 @@ The React application of [decision 3](../../docs/architecture/adr/0003-local-fir
 
 | Command, from the root | Does |
 | --- | --- |
-| `npm run dev` | Serves it at <http://127.0.0.1:5187>, on this computer only |
+| `npm run dev` | Serves it at <http://127.0.0.1:5187>, on this computer only and without saving anything |
+| `npm run dev:study` | The same, with a study service of its own: see [What is saved](#what-is-saved) |
 | `npm run build` | Writes it to `packages/web/dist/` |
-| `npm test --workspace web` | Tests the action, the sessions made from the content, and their state |
+| `npm test --workspace web` | Tests the action, the sessions made from the content, their state, and saving them with the real service |
 
-**Nothing is saved yet.** What the person does in each activity lives in the memory of the page, in `src/study/studies.ts`, and is lost when the page closes. Everything written is kept with the reference of what asked for it (`prompt:<activity>/<id>` or `question:<evaluation>/<id>`), never with its position, so that the study service can take it as it is.
+**What the person does is saved** by the study service, and waits in the browser until it is. Everything written is kept with the reference of what asked for it (`prompt:<activity>/<id>` or `question:<evaluation>/<id>`), never with its position
 
 ## Point of view
 
@@ -24,7 +25,7 @@ A lectern in a room. The sheet with what to do now stands on a ledge, and the le
 
 ## Acts
 
-`/` is the home (`src/home/`): where one was, what to do now and what comes after. It says only what is in the content or was done while the page is open. The stages of the career that are not written yet come from the table in `docs/curriculum/<program>/README.md` (`build/career.ts`), until the program itself lists them. `/pasos` lists the steps, and all of them are open. A session has only the acts for which its activity has something (`src/study/acts.ts`):
+`/` is the home (`src/home/`): where one was, what to do now and what comes after. It says only what is in the content or was done. The stages of the career that are not written yet come from the table in `docs/curriculum/<program>/README.md` (`build/career.ts`), until the program itself lists them. `/pasos` lists the steps, and all of them are open. A session has only the acts for which its activity has something (`src/study/acts.ts`):
 
 | Address, after `/estudio/<activity>/` | When it exists | One thing to do |
 | --- | --- | --- |
@@ -38,6 +39,51 @@ A lectern in a room. The sheet with what to do now stands on a ledge, and the le
 | `terminar` | Always | Say where one stops; then see what stayed, and go to the next step |
 
 An act that already gave what it is for fills its knot and lights the way on. Nothing waits for it: every act is always open.
+
+## What is saved
+
+`src/saving/keeper.ts` keeps what the person does: at once in the browser, and in the study service as soon as it can. Its requests and answers are those of `server/protocol`. What is shown is always what the service has, with what still waits on top.
+
+| What | Where | When |
+| --- | --- | --- |
+| Attempts, answers, explanations and doubts, each with its place | Service, `writing` | When one pauses for 1.2 s, or after 10 s of writing without stopping |
+| How far each section was read | Service, `reading` | 0.8 s after the last page. Turning the last page of a section says that it is read, never that it is understood |
+| State of the step: begun, finished, left before the end, begun again | Service, `activity` | At once |
+| Moment of the session and place in the reading | Service, `session`: `act` and `place` | 0.8 s after the last change, and only once something was done in the step |
+| How it went, what was remembered, what was said aloud or done on paper | Service, `session`: `outcome`, `recall` and `practice` | At once |
+| What to do with a text whose question changed | Service, `succession` | At once |
+| Figures, opened answers, which attempts are not confirmed, and which of two versions one was writing | Only this browser: they belong to the screen | At once |
+
+| File | Does |
+| --- | --- |
+| `records.ts` | What is recorded, and what each change does to it |
+| `translate.ts` | From that to a session, and from what the person does to changes. The study does not know the names of the screens |
+| `load.ts`, `service.ts` | Everything of a program in one request, and the rest of the API |
+| `outbox.ts`, `shelf.ts`, `browser-vault.ts` | What waits, and where the browser keeps it |
+| `desk-memory.ts` | What this browser remembers of the screen and of the device, which is not sent |
+| `bring-over.ts` | Reads what older applications kept in the browser. It can go when none has it any more |
+| `turns.ts` | When each change can be sent, and what to do when the service refuses or fails |
+| `view.ts` | What the screens are given, and which state of the saving is told |
+| `keeper.ts` | Puts it all together: sends, waits, asks for news and says how it is going |
+
+### In the browser
+
+- **Two places** (`shelf.ts`). `localStorage` has everything at once, so closing the page right after a letter loses nothing, and the other tabs see it. But a crash can lose its last minute, so IndexedDB has it too, written with `durability: "strict"`. Each value goes with its time, also what was taken away, and when opening the newest one is right. If IndexedDB takes long to answer, nothing is called saved until it does.
+- **The queue** (`outbox.ts`) has each change with its own key, so two tabs never write over each other, and only one tab sends at a time. A change that was never sent, or was refused, takes the next version of the same thing. One that was sent is not touched until its answer. Raise `FORMAT` when an older application could not understand an entry.
+- **A change that disappears** from the browser without this application having taken it away is put back and sent again. Only the service says that something is saved. One that cannot be read is shown as it is.
+
+### With other devices
+
+- **The same text changed in two places.** Each change of a text says on which one it is based. If the text had changed, the service keeps both and says where this one is, and both are shown. Each browser goes on with its own, so nothing changes under the hands of the person, and only the person takes one away.
+- **A mark** (the page, how it went) has one value, and the service keeps the last one that arrives. So after a time without connection the keeper first asks what there is, and does not send a mark that is older. Between asking and sending, another device could still change it.
+- **An older study in the place of the last one.** The keeper remembers the last change that it saw of the journal. If the study does not have it, the texts that were in view are offered to be saved again.
+- **A question that changed or went away.** Its texts are shown in the step, with the question as it was, until the person moves them to the new one or puts them aside.
+- **Beginning a step again** records `pending` for its activity and deletes nothing. What was done before that moment belongs to another time, and the texts are in the drawer.
+- **An older application.** The build takes the fingerprint of the content, and each change says it. When the service has another one, the person is offered to load the page again.
+
+**Without a service** (the first answer is not its JSON) everything stays in the memory of the page, and the application says so. If the service does not answer when opening, it waits and never shows an empty study.
+
+`npm run dev:study`, from the root, starts the application and a service with a new study in the temporary folder. With `-- --data <folder>` it keeps it there. `npm run dev` has no service. Neither opens the study of the person.
 
 ## From content to screen
 
@@ -65,4 +111,5 @@ The content asks for it as `action`, with `system` (`free` or `oscillator`), `du
 | `katex` | Formulas, when building. The browser gets only its styles and fonts | MIT |
 | `marked` | Markdown, when building | MIT |
 | `academic-content` | Loads and validates the content | This repository |
+| `server` | The shapes of its API in the browser, the fingerprint of the content when building, and the service itself in the tests | This repository |
 | `@types/*` | Types | MIT |

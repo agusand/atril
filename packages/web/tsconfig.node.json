@@ -3,5 +3,5 @@
   "compilerOptions": {
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "build", "test"]
+  "include": ["vite.config.ts", "build", "scripts", "test"]
 }

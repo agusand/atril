@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadContentDirectory } from "academic-content";
+import { fingerprintOf } from "server/content-fingerprint";
 import type { Plugin } from "vite";
 import { buildPrograms, type Plans } from "./build-program.ts";
 import { stagesOfPlan } from "./career.ts";
@@ -20,11 +21,13 @@ export function studyPrograms(): Plugin {
       filter: { id: /study-programs$/ },
       async handler(id) {
         if (id !== resolved) return null;
+        // Before reading them: if one changes in between, it does not match, and the application says that it is old.
+        const contentFingerprint = await fingerprintOf(contentDirectory);
         const result = await loadContentDirectory(contentDirectory);
         if (!result.ok) {
           return this.error(result.problems.map(({ file, path, message, remedy }) => `${file} ${path}: ${message} ${remedy}`).join("\n"));
         }
-        return `export default ${JSON.stringify(buildPrograms(result.content, (message) => this.warn(message), await plansOf(result.content.programs.keys())))};`;
+        return `export default ${JSON.stringify(buildPrograms(result.content, (message) => this.warn(message), await plansOf(result.content.programs.keys())))};\nexport const contentFingerprint = ${JSON.stringify(contentFingerprint)};`;
       },
     },
     configureServer(server) {

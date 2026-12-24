@@ -7,6 +7,7 @@ import type { BookReading, Remark, Span } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
 import { Asked, Pager } from "./Asked.tsx";
+import { OtherTexts } from "../saving/OtherTexts.tsx";
 import { Jotting } from "./Jotting.tsx";
 import { PageStepper, Turn } from "./PageStepper.tsx";
 import { Tool } from "../shell/Tool.tsx";
@@ -100,6 +101,8 @@ function Carried({ session, state, dispatch, reading, at, place }: ActProps & { 
         )}
         <Jotting icon="doubt" open={words.doubt} change={words.changeDoubt} label={words.doubtLabel} placeholder={words.doubtPlaceholder}
           text={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""} onWrite={(text) => dispatch({ type: "doubt", place, text })} />
+        {here !== undefined && isGuide && <OtherTexts about={here.reference} state={state} dispatch={dispatch} />}
+        <OtherTexts about={place} state={state} dispatch={dispatch} />
       </div>
     </div>
   );

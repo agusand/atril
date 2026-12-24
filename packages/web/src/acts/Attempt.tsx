@@ -5,6 +5,7 @@ import { pagesOf } from "../shell/places.ts";
 import type { Prompt } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
+import { OtherTexts } from "../saving/OtherTexts.tsx";
 import { Answer, Asked, Pager } from "./Asked.tsx";
 import { Tool } from "../shell/Tool.tsx";
 
@@ -89,6 +90,7 @@ function Wager({ session, state, dispatch, prompt, onNext }: WagerProps): JSX.El
           <button type="submit" className="solid commit">{words.confirm}</button>
           <Tool icon="paper" onClick={() => dispatch({ type: "confirm", about, onPaper: true })}>{texts.escribir.didOnPaper}</Tool>
         </div>
+        <OtherTexts about={about} state={state} dispatch={dispatch} />
       </form>
     );
   }
@@ -99,6 +101,7 @@ function Wager({ session, state, dispatch, prompt, onNext }: WagerProps): JSX.El
       <h2>{words.confirmed}</h2>
       <p className="my-words">{text ?? texts.escribir.onPaper}</p>
       <Tool icon="pencil" onClick={() => dispatch({ type: "revise", about })}>{words.revise}</Tool>
+      <OtherTexts about={about} state={state} dispatch={dispatch} />
       {answeredAt !== undefined && reading?.kind === "book" && <p className="fate">{words.answeredAt(pagesOf(reading, answeredAt))}</p>}
       {answeredAt === undefined && prompt.answer !== null && (state.opened.includes(about) ? <Answer prompt={prompt} />
         : <button type="button" className="outlined" onClick={() => dispatch({ type: "open", about })}>{texts.comparar.openAnswer}</button>)}

@@ -5,6 +5,7 @@ import { questionsOf } from "../study/acts.ts";
 import type { Prompt } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
+import { OtherTexts } from "../saving/OtherTexts.tsx";
 import { Answer, Asked, Pager } from "./Asked.tsx";
 
 const words = texts.conversar;
@@ -40,6 +41,7 @@ export function Converse({ session, state, dispatch, later, title }: ActProps & 
       <div className="pad" key={about}>
         <label htmlFor="conversation">{words.label}</label>
         <textarea id="conversation" value={state.written[about] ?? ""} placeholder={words.placeholder} onChange={(event) => dispatch({ type: "write", about, text: event.target.value })} />
+        <OtherTexts about={about} state={state} dispatch={dispatch} />
         {isOpen && <Answer prompt={question} />}
         <div className="row">
           {hasAnswer && !isOpen && <button type="button" className="solid" onClick={() => dispatch({ type: "open", about })}>{words.open}</button>}

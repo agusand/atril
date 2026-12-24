@@ -1,6 +1,7 @@
 import { useId, type JSX } from "react";
 import type { Prompt } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { OtherTexts } from "../saving/OtherTexts.tsx";
 import type { ActProps } from "./act-props.ts";
 import { Tool } from "../shell/Tool.tsx";
 
@@ -29,6 +30,7 @@ export function Writing({ prompt, label, placeholder, state, dispatch }: Props):
     <>
       <label htmlFor={id}>{label}</label>
       <textarea id={id} value={state.written[reference] ?? ""} placeholder={placeholder} onChange={(event) => dispatch({ type: "write", about: reference, text: event.target.value })} />
+      <OtherTexts about={reference} state={state} dispatch={dispatch} />
     </>
   );
 }

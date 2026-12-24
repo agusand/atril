@@ -13,10 +13,7 @@
 .where-title { margin: 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
 .step-tool { min-block-size: 2.75rem; white-space: nowrap; }
 .step-tool::after { inset-inline: 0 auto; }
-/* A state, not something to press: smaller, softer and away from the tools. */
-.unsaved { display: flex; align-items: center; gap: 0.4rem; margin: 0 auto 0 var(--space-3); font-size: var(--text-small); font-style: italic; color: color-mix(in srgb, var(--room-ink) 82%, var(--room)); }
-.unsaved .icon { inline-size: 1.1rem; block-size: 1.1rem; }
-.tools { display: flex; gap: var(--space-2); }
+.tools { display: flex; margin-inline-start: auto; gap: var(--space-2); }
 .app[data-act="leer"] .lintel { color: var(--ink-soft); }
 
 /* The sun sets as the moon comes up: both are there, and only one is in the sky. */
@@ -146,7 +143,6 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
 /* The word gives way to the place where one is. */
 @media (max-width: 900px) {
   .app:not([data-act="ruta"], [data-act="inicio"]) .brand span { display: none; }
-  .unsaved { white-space: nowrap; }
   /* The icons alone. The words stay for whoever listens to them. */
   .tools .tool { inline-size: var(--target); padding: 0; }
   .tools .tool > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -155,12 +151,10 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
 @media (max-width: 720px) {
   :root { --ledge-height: 8.4rem; }
   :root:has(.app[data-act="ruta"]) { --ledge-height: 7.4rem; }
-  /* The mark, the step and the tools in one row, with the notice under them. */
+  /* The mark, the step and the tools in one row. */
   .lintel { flex-wrap: wrap; gap: 0 var(--space-2); padding: 0.4rem 0.75rem 0.2rem; }
   .app:not([data-act="ruta"], [data-act="inicio"]) .where-title { display: none; }
   .brand { margin: 0; }
-  .tools { margin-inline-start: auto; }
-  .unsaved { order: 5; inline-size: 100%; margin: 0; justify-content: center; padding-block: 0.1rem 0.3rem; }
   .ledge { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-block-start: 0.5rem; }
   .ledge nav { flex: none; }
   .stop-name { display: none; }
@@ -171,12 +165,12 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
   .thread li:last-child:not(:first-child) a[aria-current] .stop-name { inset-inline-end: 0; }
   .thread a { inline-size: 100%; min-inline-size: 0; min-block-size: 2.9rem; }
   .stage { padding-inline: 0.5rem; }
+  .sheet { min-block-size: calc(100dvh - var(--ledge-height) - 4.1rem); }
 }
 /* A window with little height: the ledge stays in one row, with the knots, the name of where one is and the way on. */
 @media (max-height: 520px) {
   :root { --ledge-height: 3.75rem; }
   .lintel { flex-wrap: nowrap; padding-block: 0; }
-  .unsaved { order: 0; inline-size: auto; padding: 0; }
   .stage { padding-block-start: 0.25rem; }
   .ledge { flex-direction: row; align-items: center; gap: var(--space-2); border-block-start-width: 5px; padding: 0.2rem 0.5rem calc(0.2rem + env(safe-area-inset-bottom)); }
   .ledge nav { flex: 1; }

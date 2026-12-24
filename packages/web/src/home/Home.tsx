@@ -23,10 +23,12 @@ export interface HomeProps {
   /** Opens a step where it was left, or at a place of its reading. */
   linkToStep: (activity: string, place?: string) => Link;
   toSteps: Link;
+  /** Whether one failure of the disk would take the study and its copies. */
+  isOnOneDisk: boolean;
 }
 
 /** The door of Atril: the book on the ledge, where one was, and what comes after. */
-export function Home({ program, studies, last, linkToStep, toSteps, title }: HomeProps & { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
+export function Home({ program, studies, last, linkToStep, toSteps, isOnOneDisk, title }: HomeProps & { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
   const steps = stepsOf([program]);
   const standing = standingOf(steps, studies, last);
   const { step, closed } = standing;
@@ -52,6 +54,7 @@ export function Home({ program, studies, last, linkToStep, toSteps, title }: Hom
         </section>}
         <a className="tool" {...toSteps}><Icon name="steps" /><span>{texts.toRoute}</span></a>
         <Career program={program} described={standing.kind === "first"} />
+        {isOnOneDisk && last !== null && <p className="one-disk">{texts.copies.oneDisk}</p>}
       </aside>
     </div>
   );

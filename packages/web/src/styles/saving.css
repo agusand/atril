@@ -1,0 +1,68 @@
+/* Whether it is saved. While all goes well it is as quiet as the title next to it; it never moves what is on the screen. */
+.keeping { font-weight: 500; font-style: italic; white-space: nowrap; color: color-mix(in srgb, currentColor 82%, var(--room)); }
+/* The two words that take turns have the same room, so nothing moves. */
+.keeping:is([data-state="saved"], [data-state="saving"]) > span { min-inline-size: 5.6rem; }
+.keeping .icon { inline-size: 1.15rem; block-size: 1.15rem; }
+.keeping[data-state="attention"] { font-weight: 700; font-style: normal; color: inherit; }
+
+.hand .lead { margin-block: var(--space-2) var(--space-5); font-size: var(--text-body); }
+.hand .my-words { font-family: var(--font-text); }
+.hand section > * + * { margin-block-start: var(--space-3); }
+.problems, .copies, .kept-here { padding-block: var(--space-4) var(--space-5); border-block-start: 1px solid var(--line); }
+.problems ul { list-style: none; display: grid; gap: var(--space-5); }
+.problems li > * + * { margin-block-start: var(--space-2); }
+.problems .my-words { max-block-size: 14rem; overflow-y: auto; }
+.problems .raw { max-block-size: 14rem; overflow-y: auto; font: 400 var(--text-small) / 1.4 monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hand .recovering, .hand details .ahead { padding-block-start: var(--space-2); }
+/* The drawers of the notes open with a sign; here a tool says what it does. */
+.copies details { border: 0; }
+.copies summary.tool { min-block-size: var(--target); }
+.copies summary.tool::after { content: none; }
+
+/* A warning is a slip of paper, also outside the book. */
+/* In the book, an open slip takes a width of its own; here that would be its height. */
+.slip.note, .slip.note:has(details[open]) { flex: none; }
+.slip.note { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); inline-size: 100%; max-inline-size: var(--frame); margin: 0 auto var(--space-3); padding: 0.8rem 1.1rem; line-height: 1.35; }
+.note .icon-only { margin-block: -0.4rem; }
+.ahead { flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) var(--space-3); min-inline-size: 0; }
+.ahead > p { flex-basis: 100%; }
+.ahead > details { min-inline-size: 0; max-inline-size: 100%; }
+.ahead > details[open] { flex-basis: 100%; }
+.note summary, .note details[open] summary { padding: 0.35rem 0.95rem 0.35rem 0.75rem; }
+.recovering ol { padding-inline-start: 1.4rem; }
+.recovering > * + * { margin-block-start: var(--space-2); }
+.recovering pre { margin-inline: 0; padding: 0.7rem 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; background: color-mix(in srgb, currentColor 9%, transparent); border-radius: var(--round-sheet); font-size: var(--text-small); }
+.ahead ul { list-style: none; display: grid; gap: var(--space-3); max-block-size: 40vh; padding-block-start: var(--space-2); overflow-y: auto; }
+.ahead li p { white-space: pre-wrap; overflow-wrap: anywhere; font-style: italic; }
+.elsewhere { display: grid; gap: var(--space-2); }
+.elsewhere .note { inline-size: auto; margin: 0 clamp(1rem, 3vw, 2.5rem); max-inline-size: none; }
+/* The same slip, closed until one wants it. */
+.unplaced.note { display: block; padding-block: 0.3rem; }
+.unplaced summary { gap: 0.5rem; padding: 0.4rem 0; }
+.unplaced ul { list-style: none; display: grid; gap: var(--space-4); max-block-size: 50vh; padding-block: var(--space-2); overflow-y: auto; }
+.asked-then { font-weight: 700; }
+.said-then { font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
+.one-disk { font: 500 var(--text-small) / 1.35 var(--font-ui); }
+
+/* What was written at the same time somewhere else: next to one's own, and smaller. */
+.other-texts { inline-size: 100%; margin-block-start: var(--space-3); padding-inline-start: 1rem; border-inline-start: 3px dotted var(--mine); }
+.other-texts h2 { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
+
+/* What needs the person stays in view while one writes. */
+.lintel:has(.keeping:is([data-state="offline"], [data-state="attention"])) { position: sticky; inset-block-start: 0; z-index: 3; background: var(--room); }
+
+@media (max-width: 900px) {
+  /* The icon alone, unless there is something to know. */
+  .keeping:is([data-state="saved"], [data-state="saving"]) { margin-inline-start: auto; inline-size: var(--target); padding: 0; }
+  .keeping:is([data-state="saved"], [data-state="saving"]) > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .keeping:is([data-state="saved"], [data-state="saving"]) ~ .tools { margin-inline-start: 0; }
+}
+@media (max-width: 720px) {
+  .keeping:not([data-state="saved"], [data-state="saving"]) { order: 5; inline-size: 100%; margin-block-start: -0.35rem; }
+  /* Only the row that says it: the rest of the header goes, because the keyboard leaves little room. */
+  .lintel:has(.keeping:is([data-state="offline"], [data-state="attention"])) { inset-block-start: -2.75rem; }
+}
+@media (max-height: 520px) {
+  .lintel:has(.keeping:is([data-state="offline"], [data-state="attention"])) { inset-block-start: 0; }
+  .keeping:not([data-state="saved"], [data-state="saving"]) { order: 0; inline-size: auto; margin: 0; }
+}
