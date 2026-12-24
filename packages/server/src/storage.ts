@@ -14,6 +14,9 @@ export type StorageErrorCode =
   | "wrong-database"
   | "newer-database"
   | "migration-failed"
+  | "copy-failed"
+  | "same-folder"
+  | "in-use"
   | "failed";
 
 /** The database could not do what was asked. Nothing of the operation was stored. */
@@ -53,15 +56,15 @@ export class Database {
   /** One for each text of SQL in the code, so that it is prepared only once. */
   readonly #statements = new Map<string, StatementSync>();
 
-  private constructor(file: string, ifDamaged: string) {
+  private constructor(file: string, ifDamaged: string, readOnly: boolean) {
     this.file = file;
     this.#ifDamaged = ifDamaged;
-    this.#database = this.#attempt(() => new DatabaseSync(file, { timeout: LOCK_TIMEOUT_MS }));
+    this.#database = this.#attempt(() => new DatabaseSync(file, { timeout: LOCK_TIMEOUT_MS, readOnly }));
   }
 
-  /** Creates the file if it does not exist, but not its folder. */
-  static open(file: string, ifDamaged = "Keep a copy of it and restore a backup."): Database {
-    return new Database(file, ifDamaged);
+  /** Creates the file if it does not exist and it is not only to read, but not its folder. */
+  static open(file: string, ifDamaged = "Keep a copy of it and restore a backup.", { readOnly = false } = {}): Database {
+    return new Database(file, ifDamaged, readOnly);
   }
 
   all<T>(decode: Decode<T>, sql: string, ...values: readonly Value[]): T[] {
@@ -69,8 +72,8 @@ export class Database {
     try {
       return rows.map(decode);
     } catch (cause) {
-      const detail = cause instanceof Error ? cause.message : String(cause);
-      throw new StorageError("damaged", `${this.file} has data that this version cannot read. ${this.#ifDamaged} ${detail}`, { cause });
+      // The original error can quote what the learner wrote, so it goes only as the cause and never to a log.
+      throw new StorageError("damaged", `${this.file} has data that this version cannot read. ${this.#ifDamaged}`, { cause });
     }
   }
 
@@ -80,6 +83,12 @@ export class Database {
 
   run(sql: string, ...values: readonly Value[]): void {
     this.#attempt(() => this.#prepare(sql).run(...values));
+  }
+
+  /** Adds a row. The names of the columns come from the code. */
+  insert(table: string, row: Readonly<Record<string, Value>>): void {
+    const columns = Object.keys(row);
+    this.run(`INSERT INTO ${table} (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`, ...Object.values(row));
   }
 
   /** Runs `work` as one unit: if it throws, or the result cannot be stored, everything is as it was. */
@@ -139,6 +148,34 @@ export class Database {
     );
   }
 
+  /** Reads the whole file. Opening does not notice every damaged page. */
+  checkIntegrity(): void {
+    const [found] = this.all((row) => String(row["integrity_check"]), "PRAGMA integrity_check(1)");
+    if (found !== "ok") this.failAsDamaged(found ?? "");
+  }
+
+  failAsDamaged(what: string): never {
+    throw new StorageError("damaged", `${this.file} is damaged. ${what} ${this.#ifDamaged}`);
+  }
+
+  /** Writes a whole and compact copy in a new file, also while others use this one. */
+  copyTo(file: string): void {
+    try {
+      this.run("VACUUM INTO ?", file);
+    } catch (cause) {
+      // SQLite says the same whether the original or the copy failed. Damage and locks are of the original.
+      if (!(cause instanceof StorageError) || cause.code === "damaged" || cause.code === "locked") throw cause;
+      const isFull = cause.code === "disk-full";
+      const why = isFull ? "the disk is full" : cause.cause instanceof Error ? cause.cause.message : cause.code;
+      throw new StorageError(isFull ? "disk-full" : "copy-failed", `${file} could not be written: ${why}.`, { cause });
+    }
+  }
+
+  /** Takes the file for this connection until it is closed. */
+  hold(): void {
+    this.#attempt(() => this.#database.exec("BEGIN EXCLUSIVE"));
+  }
+
   /** Runs a transaction in which tables that others refer to can be replaced. It fails if a reference is broken at the end. */
   rebuild(work: () => void): void {
     // SQLite ignores this setting inside a transaction.
@@ -186,10 +223,14 @@ export class Database {
   }
 }
 
-/** Brings a database up to date. Migration number n takes it from version n - 1 to n, in a transaction of its own. */
-export function migrate(database: Database, migrations: readonly string[], applicationId: number): void {
+/**
+ * Brings a database up to date. Migration number n takes it from version n - 1 to n, in a transaction of its own. If it has
+ * something, `copy` runs before the first one, and nothing changes if it fails.
+ */
+export function migrate(database: Database, migrations: readonly string[], applicationId: number, copy: () => void): void {
   database.checkVersion(migrations.length);
   const found = database.version();
+  if (found > 0 && found < migrations.length) copy();
   for (const [index, script] of migrations.entries()) {
     const version = index + 1;
     if (version > found) applyMigration(database, script, version, applicationId);

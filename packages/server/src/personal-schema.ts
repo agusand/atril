@@ -21,7 +21,8 @@ export const MIGRATIONS: readonly string[] = [`
     old_source INTEGER REFERENCES change (seq),
     new_source INTEGER REFERENCES change (seq),
     -- JSON list: the old identifiers with something recorded that led to this one in the content that the learner had in view.
-    settles TEXT NOT NULL
+    settles TEXT NOT NULL,
+    digest TEXT NOT NULL -- of this change and of the digest before it, in hexadecimal: see journal-digest.ts
   ) STRICT;
   CREATE INDEX change_by_reference ON change (reference, seq);
   CREATE INDEX change_by_writing ON change (item) WHERE field = 'writing';
@@ -35,5 +36,5 @@ export const MIGRATIONS: readonly string[] = [`
     PRIMARY KEY (field, reference, item)
   ) STRICT, WITHOUT ROWID;
   -- What each identifier was called when something was last recorded about it, to read all this without the content.
-  CREATE TABLE title (reference TEXT PRIMARY KEY, title TEXT NOT NULL) STRICT, WITHOUT ROWID;
+  CREATE TABLE title (reference TEXT PRIMARY KEY, title TEXT NOT NULL, digest TEXT NOT NULL) STRICT, WITHOUT ROWID;
 `];

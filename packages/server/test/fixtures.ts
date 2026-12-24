@@ -67,6 +67,8 @@ export interface Workspace {
   /** Writes content files. One that is undefined is deleted. */
   write(files: Files): void;
   clock: { now: number };
+  /** What to do before the folders are deleted. The last one goes first. */
+  beforeDeleting(close: () => unknown): void;
   /** The first run. */
   create(more?: { startOver: boolean }): Study;
   open(): Study;
@@ -75,9 +77,9 @@ export interface Workspace {
 /** Folders of its own in the temporary directory. Databases are closed and folders deleted when the test ends. */
 export function workspace(t: TestContext, files: Files = base): Workspace {
   const root = mkdtempSync(join(tmpdir(), "study-server-"));
-  const opened: Study[] = [];
-  t.after(() => {
-    for (const study of opened) study.close();
+  const closing: (() => unknown)[] = [];
+  t.after(async () => {
+    for (const close of closing.reverse()) await close();
     rmSync(root, { recursive: true });
   });
   const dataDirectory = join(root, "data");
@@ -99,11 +101,11 @@ export function workspace(t: TestContext, files: Files = base): Workspace {
   const clock = { now: RECEIVED };
   const options = { dataDirectory, contentDirectory, now: () => clock.now };
   const track = (study: Study) => {
-    opened.push(study);
+    closing.push(() => study.close());
     return study;
   };
   return {
-    dataDirectory, contentDirectory, write, clock,
+    dataDirectory, contentDirectory, write, clock, beforeDeleting: (close) => { closing.push(close); },
     create: (more = { startOver: false }) => track(createStudy({ ...options, ...more })), open: () => track(openStudy(options)),
   };
 }

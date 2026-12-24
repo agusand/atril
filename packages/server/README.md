@@ -28,12 +28,13 @@ study.close();
 
 `createStudy` creates `personal.db` and fails if there is one. `openStudy` never creates it: if the file is missing or empty it fails with `missing-database`, because starting again in silence would hide a loss.
 
-`createStudy` also refuses, with `lost-database`, when there is no `personal.db` but there are signs that there was one: `content.db`, or the journal that SQLite leaves when it is interrupted (`personal.db-journal`). Restore a backup. If there is nothing to restore, or the interrupted one was the first run, `createStudy({ ..., startOver: true })` begins again. That journal is never deleted: it is renamed to `personal.db-journal.kept-<time>`, in case it helps to recover something. `startOver` never replaces a database that has something.
+`createStudy` also refuses, with `lost-database`, when there is no `personal.db` but there are signs that there was one: `content.db`, `backups/`, or the journal that SQLite leaves when it is interrupted (`personal.db-journal`). Restore a backup. If there is nothing to restore, or the interrupted one was the first run, `createStudy({ ..., startOver: true })` begins again. That journal is never deleted: it is renamed to `personal.db-journal.kept-<time>`, in case it helps to recover something. `startOver` never replaces a database that has something.
 
 `dataDirectory` has no default and must exist. Keep it outside the repository and outside folders that another program synchronizes.
 
 | File | Holds | If it is lost |
 | --- | --- | --- |
+| `backups/` | Copies of `personal.db` | See [Copies](#copies) |
 | `personal.db` | Current state, texts, journal, and what each thing was called when something was last recorded about it | Only a backup brings it back |
 | `content.db` | A copy of the last valid content | Delete it at will: it is built again from the files |
 
@@ -165,11 +166,12 @@ What a prompt or a question became follows from its activity or evaluation, as a
 | `personal.db` is missing in a first run, with signs that there was one | `lost-database`. Nothing is created or deleted |
 | Another database is in its place | `wrong-database`, and the file is not touched. Each database carries its own `application_id` |
 | `personal.db` is newer than the code | `newer-database`, and the file is not touched. It is also checked in each write, in case a newer process changed it meanwhile |
+| A copy cannot be written | `copy-failed`, and no file with the name of a copy is left |
 | A migration fails | `migration-failed`. That migration is undone |
 | A file or folder is read-only | `read-only` |
-| A file is damaged | `damaged`. Nothing is repaired or deleted automatically |
+| A file is damaged | `damaged`. Nothing is repaired or deleted automatically. Everything is checked before each copy |
 
-Migrations of `personal.db` are the list in `src/personal-schema.ts`, numbered by position and tracked with `user_version`. Add new ones at the end and never edit one that was released. A migration can rebuild a table that others refer to: references are checked when it ends.
+Migrations of `personal.db` are the list in `src/personal-schema.ts`, numbered by position and tracked with `user_version`. Add new ones at the end and never edit one that was released. A migration can rebuild a table that others refer to: references are checked when it ends. One that changes what the journal says has to compute the digests again, from `src/journal-digest.ts`.
 
 ## Size
 
@@ -189,13 +191,31 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 
 `src/storage.ts` is the only module that uses `node:sqlite`.
 
+## Copies
+
+| Function | Does |
+| --- | --- |
+| `makeBackups({ dataDirectory, second, now })` | Copies `personal.db` to `backups/`, inside the data folder, and to a second folder if there is one |
+| `backupState({ dataDirectory, second })` | When the last copy of each folder was made, how many there are, and whether they are on the same volume as the data. `second` is null when there is no second folder |
+
+**A backup** is one file, `personal-<UTC time>.db`, with everything in `personal.db`. It is written aside, read whole, forced to the disk and renamed. A copy is not repeated while nothing changes. There is always one before a migration, and the migration does not start without it. Something can be recorded while it is made.
+
+**A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged` and nothing is deleted. Restoring a copy is not available yet. The last copy is read in the same way, and a new one is made if it is damaged.
+
+These are kept: the last 10; the last one of each of 14 days, of 12 months and of every year that have any; and all those made before a migration. "Last" is the one with more changes, whatever its date, because a clock can be wrong. A copy with some change that the present study does not have, for example after restoring an old one, is never deleted and is counted in `apart`. One that cannot be deleted, because another program has it open, is noted in `notDeleted` and tried again the next time.
+
+What an interrupted copy leaves is deleted by the next one. `copying.lock` tells it that no other process is writing there.
+
+**With only one folder, one failure of the disk loses everything.** A second folder inside the data folder is refused. One on the same volume is accepted with a warning (`sameVolume`). Two volumes can still be on the same disk, which is not noticed.
+
 ## Before real use
 
-`personal.db` has no second copy. These must exist first:
+These must exist first:
 
-- **Backup**, with an integrity check of the database before each one, so that a damaged file never replaces a good copy. Opening does not notice every damaged page. Also before each migration.
 - **Restore**, tested on another folder.
 - **Export** that can be read without this application.
+
+## Not here yet
 
 Still without a place to be recorded:
 
@@ -204,7 +224,7 @@ Still without a place to be recorded:
 - "needs review" for readings and activities;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: HTTP, interface, tutor, notes and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: restoring a copy, export, HTTP, interface, tutor, notes and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;

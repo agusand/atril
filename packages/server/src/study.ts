@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { describeReference } from "academic-content";
 import type { z } from "zod";
 import { arrivesAt, carryOver, Decisions, type CarryOver, type Suggestion } from "./carry-over.ts";
+import { mainFolder } from "./backup.ts";
 import { ContentStore } from "./content-store.ts";
 import type { Lineage } from "./lineage.ts";
 import { PersonalStore, type Admission, type HistoryQuery, type RecordResult, type Refusal } from "./personal-store.ts";
@@ -238,7 +239,7 @@ export interface CreateOptions extends StudyOptions {
 
 /** Creates the personal database and opens it. Only for the first run: it fails if there is one, or signs that there was. */
 export function createStudy({ startOver = false, ...options }: CreateOptions): Study {
-  return Study.start(options, (file, now, contentFile) => PersonalStore.create(file, now, [contentFile], startOver));
+  return Study.start(options, (file, now, contentFile) => PersonalStore.create(file, now, [contentFile, mainFolder(file)], startOver));
 }
 
 /** Fails if the personal database is missing or empty, instead of starting again without what was recorded. */

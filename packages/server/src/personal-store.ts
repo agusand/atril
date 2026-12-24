@@ -1,6 +1,8 @@
 import { existsSync, renameSync, statSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
+import { copyBefore, howToRestore } from "./backup.ts";
+import { digestOfChange, digestOfTitle } from "./journal-digest.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
@@ -82,6 +84,7 @@ const stateRow = z.object({
 });
 const writingRow = stateRow.extend({ first_source: z.int() });
 const settlesSchema = z.array(z.string());
+const lastRow = z.object({ seq: z.int(), digest: z.string() });
 const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
 const changeRow = z.object({
   seq: z.int(), change_id: z.string(), device_id: z.string(), occurred_at: z.int(), received_at: z.int(), content_fingerprint: z.string().nullable(), undone_id: z.string().nullable(),
@@ -149,11 +152,11 @@ export class PersonalStore {
   }
 
   static #start(file: string, now: () => number, check: (database: Database) => void): PersonalStore {
-    const database = Database.open(file);
+    const database = Database.open(file, howToRestore(file));
     try {
       database.checkApplication(APPLICATION_ID);
       check(database);
-      migrate(database, MIGRATIONS, APPLICATION_ID);
+      migrate(database, MIGRATIONS, APPLICATION_ID, () => copyBefore(database, MIGRATIONS.length, now()));
       return new PersonalStore(database, now);
     } catch (error) {
       database.close();
@@ -294,17 +297,15 @@ export class PersonalStore {
     { key: { field, reference, item }, undoes, next, settles, titles = new Map() }: Preparation,
   ): void {
     const previous = this.#current({ field, reference, item });
-    const seq = 1 + (this.#database.first((row) => z.int().parse(row["last"]), "SELECT coalesce(max(seq), 0) AS last FROM change") ?? 0);
+    const last = this.#database.first((row) => lastRow.parse(row), "SELECT seq, digest FROM change ORDER BY seq DESC LIMIT 1") ?? { seq: 0, digest: "" };
+    const seq = last.seq + 1;
     const source = next.source === "itself" ? seq : next.source;
-    this.#database.run(
-      `INSERT INTO change (
-         seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, item,
-         old_value, new_value, old_source, new_source, settles
-       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      seq, changeId, deviceId, occurredAt, receivedAt, contentFingerprint ?? null, undoes, field, reference, item,
-      previous.value, next.value, previous.source, source,
-      JSON.stringify(settles),
-    );
+    const change = {
+      seq, change_id: changeId, device_id: deviceId, occurred_at: occurredAt, received_at: receivedAt, content_fingerprint: contentFingerprint ?? null,
+      undoes, field, reference, item, old_value: previous.value, new_value: next.value, old_source: previous.source, new_source: source,
+      settles: JSON.stringify(settles),
+    };
+    this.#database.insert("change", { ...change, digest: digestOfChange(last.digest, change) });
     if (source === null) {
       this.#database.run("DELETE FROM current_state WHERE field = ? AND reference = ? AND item = ?", field, reference, item);
     } else {
@@ -313,7 +314,9 @@ export class PersonalStore {
         field, reference, item, next.value, source,
       );
     }
-    for (const [subject, title] of titles) this.#database.run("INSERT OR REPLACE INTO title (reference, title) VALUES (?, ?)", subject, title);
+    for (const [subject, title] of titles) {
+      this.#database.run("INSERT OR REPLACE INTO title (reference, title, digest) VALUES (?, ?, ?)", subject, title, digestOfTitle(subject, title));
+    }
   }
 
   #current({ field, reference, item }: Key): Sourced {

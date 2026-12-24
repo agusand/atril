@@ -131,7 +131,7 @@ describe("versions of the personal database", () => {
       seq INTEGER PRIMARY KEY, change_id TEXT NOT NULL UNIQUE, device_id TEXT NOT NULL, occurred_at INTEGER NOT NULL, received_at INTEGER NOT NULL,
       content_fingerprint TEXT,
       undoes INTEGER REFERENCES change (seq), field TEXT NOT NULL, reference TEXT NOT NULL, item TEXT NOT NULL, old_value TEXT, new_value TEXT,
-      old_source INTEGER REFERENCES change (seq), new_source INTEGER REFERENCES change (seq), settles TEXT NOT NULL, extra TEXT NOT NULL DEFAULT 'new'
+      old_source INTEGER REFERENCES change (seq), new_source INTEGER REFERENCES change (seq), settles TEXT NOT NULL, digest TEXT NOT NULL, extra TEXT NOT NULL DEFAULT 'new'
     ) STRICT;
     INSERT INTO new_change SELECT *, 'new' FROM change;
     DROP TABLE change;
@@ -151,7 +151,7 @@ describe("versions of the personal database", () => {
       study.close();
       const database = Database.open(join(dataDirectory, "personal.db"));
       try {
-        const run = () => migrate(database, ["", script], database.applicationId());
+        const run = () => migrate(database, ["", script], database.applicationId(), () => undefined);
         if (version === 2) run();
         else assert.throws(run, { name: "StorageError", code: "migration-failed", message: /personal\.db.*as it was/ });
         assert.equal(database.version(), version);
@@ -175,13 +175,13 @@ describe("storage module", () => {
     const database = Database.open(join(workspace(t).dataDirectory, "test.db"));
     try {
       const first = "CREATE TABLE note (body TEXT) STRICT; INSERT INTO note VALUES ('one')";
-      migrate(database, [first], 7);
-      migrate(database, [first, "INSERT INTO note VALUES ('two')"], 7);
-      migrate(database, [first, "INSERT INTO note VALUES ('two')"], 7);
+      migrate(database, [first], 7, () => undefined);
+      migrate(database, [first, "INSERT INTO note VALUES ('two')"], 7, () => undefined);
+      migrate(database, [first, "INSERT INTO note VALUES ('two')"], 7, () => undefined);
       assert.equal(database.applicationId(), 7);
       assert.deepEqual(texts(database), ["one", "two"]);
       const failing = [first, "", "INSERT INTO note VALUES ('three')", "INSERT INTO note VALUES ('four'); INSERT INTO missing VALUES (1)"];
-      assert.throws(() => migrate(database, failing, 7), { code: "migration-failed", message: /4/ });
+      assert.throws(() => migrate(database, failing, 7, () => undefined), { code: "migration-failed", message: /4/ });
       assert.deepEqual(texts(database), ["one", "two", "three"]);
       assert.equal(database.version(), 3);
     } finally {
@@ -192,7 +192,7 @@ describe("storage module", () => {
   it("reports a full disk and undoes the whole transaction", (t) => {
     const database = Database.open(join(workspace(t).dataDirectory, "test.db"));
     try {
-      migrate(database, ["CREATE TABLE note (body TEXT) STRICT; INSERT INTO note VALUES ('one')"], 7);
+      migrate(database, ["CREATE TABLE note (body TEXT) STRICT; INSERT INTO note VALUES ('one')"], 7, () => undefined);
       database.all(() => null, "PRAGMA max_page_count = 10");
       assert.throws(
         () => database.transaction(() => {
@@ -212,7 +212,7 @@ describe("storage module", () => {
     const database = Database.open(join(workspace(t).dataDirectory, "test.db"));
     try {
       const decode = () => { throw new TypeError("Expected a number"); };
-      assert.throws(() => database.all(decode, "SELECT 1"), { name: "StorageError", code: "damaged", message: /Expected a number/ });
+      assert.throws(() => database.all(decode, "SELECT 1"), { name: "StorageError", code: "damaged", message: /cannot read(?!.*Expected)/ });
     } finally {
       database.close();
     }
