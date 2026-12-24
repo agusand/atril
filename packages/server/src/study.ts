@@ -6,6 +6,7 @@ import { mainFolder } from "./copies.ts";
 import { ContentStore } from "./content-store.ts";
 import type { Lineage } from "./lineage.ts";
 import { PersonalStore, type Admission, type HistoryQuery, type RecordResult, type Refusal } from "./personal-store.ts";
+import { leftByRestore, orExplainRestore } from "./restore.ts";
 import { StorageError } from "./storage.ts";
 import { followText } from "./text-carry.ts";
 import {
@@ -237,12 +238,14 @@ export interface CreateOptions extends StudyOptions {
 
 /** Creates the personal database and opens it. Only for the first run: it fails if there is one, or signs that there was. */
 export function createStudy({ startOver = false, ...options }: CreateOptions): Study {
-  return Study.start(options, (file, now, contentFile) => PersonalStore.create(file, now, [contentFile, mainFolder(file)], startOver));
+  const signs = leftByRestore(options.dataDirectory);
+  return orExplainRestore(options.dataDirectory, () =>
+    Study.start(options, (file, now, contentFile) => PersonalStore.create(file, now, [contentFile, mainFolder(file), ...signs], startOver)));
 }
 
 /** Fails if the personal database is missing or empty, instead of starting again without what was recorded. */
 export function openStudy(options: StudyOptions): Study {
-  return Study.start(options, PersonalStore.open);
+  return orExplainRestore(options.dataDirectory, () => Study.start(options, PersonalStore.open));
 }
 
 /** An edition stands for its parts only when there are none to show. */

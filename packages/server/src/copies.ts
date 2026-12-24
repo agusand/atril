@@ -26,9 +26,9 @@ export interface Copy {
   end: Point;
   version: number;
   isBeforeMigration: boolean;
-  /** Up to which change it is the same as the study. 0 when they share nothing. */
+  /** Up to which change it is the same as the study. 0 when they share nothing, or there is no study to compare with. */
   common: number;
-  /** Its first change that the study does not have. Null when the study has all of it. */
+  /** Its first change that the study does not have. Null when the study has all of it, or there is none to compare with. */
   branch: Point | null;
   /** Whether the person already said that what this copy has and the study does not is not missed. */
   isKnown: boolean;
@@ -106,8 +106,13 @@ export function endOf(database: Database): Point | undefined {
   return database.first((row) => pointRow.parse(row), "SELECT seq, digest FROM change ORDER BY seq DESC LIMIT 1");
 }
 
-function pointAt(database: Database, seq: number): Point | undefined {
+export function pointAt(database: Database, seq: number): Point | undefined {
   return database.first((row) => pointRow.parse(row), "SELECT seq, digest FROM change WHERE seq = ?", seq);
+}
+
+/** Fails if some place of a history cannot be read, so that it cannot be compared. */
+export function checkPoints(database: Database): void {
+  database.all((row) => pointRow.parse(row), "SELECT seq, digest FROM change ORDER BY seq");
 }
 
 /** Whether the history until there is the beginning of the one in this database. */
@@ -116,7 +121,7 @@ export function contains(database: Database, { seq, digest }: Point): boolean {
 }
 
 /** The last change until which two histories are the same. If one is the same at some point, it is the same before it too. */
-function lastInCommon(one: Database, other: Database): number {
+export function lastInCommon(one: Database, other: Database): number {
   const isSame = (seq: number) => {
     const point = pointAt(one, seq);
     return point !== undefined && contains(other, point);
@@ -134,12 +139,13 @@ function lastInCommon(one: Database, other: Database): number {
 }
 
 /** The copies of a folder that can be read, by the date of their name, the last one first. `known` has the branches that the person knows about. */
-export function copiesIn(folder: string, study: Database, known: readonly Point[]): Copy[] {
+export function copiesIn(folder: string, study: Database | undefined, known: readonly Point[]): Copy[] {
   return namesIn(folder).flatMap(({ name, ...rest }): Copy[] => {
     const read = orUndefined(() => openPersonal(join(folder, name), {}, (copy) => {
       const end = endOf(copy);
       if (end === undefined) return undefined;
       const version = copy.version();
+      if (study === undefined) return { end, version, common: 0, branch: null, isKnown: known.some((branch) => contains(copy, branch)) };
       const common = lastInCommon(copy, study);
       const branch = pointAt(copy, common + 1) ?? null;
       return { end, version, common, branch, isKnown: known.some(({ digest }) => digest === branch?.digest) };
@@ -168,7 +174,7 @@ export function compare(study: Database, copies: readonly Copy[]): Comparison {
  * Which copy to put back first: the one that has more of the study. Then those that the person did not leave behind on purpose,
  * and the one with more changes. Dates do not count.
  */
-function byWhatIsSaved(one: Copy, other: Copy): number {
+export function byWhatIsSaved(one: Copy, other: Copy): number {
   return (other.common - one.common) || (Number(one.isKnown) - Number(other.isKnown)) || (other.end.seq - one.end.seq);
 }
 

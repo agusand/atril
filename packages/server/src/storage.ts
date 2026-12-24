@@ -15,6 +15,7 @@ export type StorageErrorCode =
   | "newer-database"
   | "migration-failed"
   | "copy-failed"
+  | "restore-interrupted"
   | "same-folder"
   | "in-use"
   | "failed";

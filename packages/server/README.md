@@ -28,7 +28,7 @@ study.close();
 
 `createStudy` creates `personal.db` and fails if there is one. `openStudy` never creates it: if the file is missing or empty it fails with `missing-database`, because starting again in silence would hide a loss.
 
-`createStudy` also refuses, with `lost-database`, when there is no `personal.db` but there are signs that there was one: `content.db`, `backups/`, or the journal that SQLite leaves when it is interrupted (`personal.db-journal`). Restore a backup. If there is nothing to restore, or the interrupted one was the first run, `createStudy({ ..., startOver: true })` begins again. That journal is never deleted: it is renamed to `personal.db-journal.kept-<time>`, in case it helps to recover something. `startOver` never replaces a database that has something.
+`createStudy` also refuses, with `lost-database`, when there is no `personal.db` but there are signs that there was one: `content.db`, `backups/`, what a restore left (`replaced-…`, `restoring.partial`), or the journal that SQLite leaves when it is interrupted (`personal.db-journal`). Restore a backup. If there is nothing to restore, or the interrupted one was the first run, `createStudy({ ..., startOver: true })` begins again. That journal is never deleted: it is renamed to `personal.db-journal.kept-<time>`, in case it helps to recover something. `startOver` never replaces a database that has something.
 
 `dataDirectory` has no default and must exist. Keep it outside the repository and outside folders that another program synchronizes.
 
@@ -165,6 +165,7 @@ What a prompt or a question became follows from its activity or evaluation, as a
 | Disk full | `disk-full`, and the change is not stored |
 | `personal.db` is missing or empty | `missing-database`. Nothing is created |
 | `personal.db` is missing in a first run, with signs that there was one | `lost-database`. Nothing is created or deleted |
+| A restore was interrupted | `restore-interrupted`. It names what was put aside. Restore again |
 | Another database is in its place | `wrong-database`, and the file is not touched. Each database carries its own `application_id` |
 | `personal.db` is newer than the code | `newer-database`, and the file is not touched. It is also checked in each write, in case a newer process changed it meanwhile |
 | A copy cannot be written | `copy-failed`, and no file with the name of a copy is left |
@@ -199,6 +200,8 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 | `makeBackups({ dataDirectory, second, now })` | Copies `personal.db` to `backups/`, inside the data folder, and to a second folder if there is one |
 | `backupState({ dataDirectory, second })` | When the last copy of each folder was made, how many there are, whether they are on the same volume as the data, and how they compare with the study. `second` is null when there is no second folder |
 | `keepStudy({ dataDirectory, second }, isThatOne)` | Keeps the answer that the person knows what that copy has and the study does not |
+| `planRecovery({ dataDirectory, second })` | Finds the copy to put back, and says what each side would lose |
+| `restoreBackup({ file, dataDirectory, replace, isLossKnown, now })` | Puts a copy in the place of `personal.db` |
 
 **A backup** is one file, `personal-<UTC time>.db`, with everything in `personal.db`. It is written aside, read whole, forced to the disk and renamed. A copy is not repeated while nothing changes. There is always one before a migration, and the migration does not start without it. Something can be recorded while it is made.
 
@@ -212,13 +215,16 @@ What an interrupted copy leaves is deleted by the next one. `copying.lock` tells
 
 **An older or empty study may have taken the place of the last one.** So each copy is compared with the study from the last change that both have, and not only from the end. `ahead` is the copy with something that the study does not have: `missing` says how many changes, and `later` how many the study has and the copy does not. Recording something does not end it. It ends when the changes are back, or when the person says to know about them.
 
-That answer is kept in `known-branches.json`, in the data folder, and not in the study, because it would go away with it. It names the first change that is missing (`branch`). So it is for that copy, for those before it on the same way, and for those that go on from it. If the study gets those changes back, the answer is forgotten: losing them again is something new.
+That answer is kept in `known-branches.json`, in the data folder, and not in the study, because it would go away with it. It names the first change that is missing (`branch`). So it is for that copy, for those before it on the same way, and for those that go on from it. If the study gets those changes back, the answer is forgotten: losing them again is something new. `restoreBackup` keeps the answer too, about what the study had, if it gets `isLossKnown`.
+
+**Recovering** takes, from both folders, the copy that has more of the study and, among those, the one with more changes. If the study cannot be read, only the changes count, and those that the person left behind on purpose go last. Dates never count. Copies that are damaged are left out and named. A sound study is changed only for a copy that has something that it does not.
+
+**Restoring** needs only the copy: titles are in it, and the content comes from its own files. It creates the folder if there is none, refuses while another process holds that folder (`in-use`), and refuses to replace a database without `replace`. What was there stays in the folder as `replaced-<time>-personal.db`, and `later` says how many of its changes the copy does not have. If it is interrupted between moving the old one and placing the new one, opening the study fails with `restore-interrupted`: restore again.
 
 ## Before real use
 
 These must exist first:
 
-- **Restore**, tested on another folder.
 - **Export** that can be read without this application.
 
 ## Not here yet
@@ -230,7 +236,7 @@ Still without a place to be recorded:
 - "needs review" for readings and activities;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: restoring a copy, export, HTTP, interface, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: export, HTTP, interface, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;
