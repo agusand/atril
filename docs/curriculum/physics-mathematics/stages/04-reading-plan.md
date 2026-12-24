@@ -351,7 +351,7 @@ Junta las resonancias, los denominadores chicos, los toros que sobreviven y los 
 
 ## Qué viene después
 
-La etapa 5 empieza volviendo a Feynman I, con el calor y los gases, y sigue con Callen. Goldstein todavía no se terminó: los capítulos 7 y 13 van en la etapa 8. Lebl vuelve en la etapa 15, con el capítulo 8. Lo de las fases 3 y 4 se usa entero en la etapa 11.
+La etapa 5 empieza volviendo a Feynman I, con el calor y los gases, y sigue con Adkins. Goldstein todavía no se terminó: los capítulos 7 y 13 van en la etapa 8. Lebl vuelve en la etapa 15, con el capítulo 8. Lo de las fases 3 y 4 se usa entero en la etapa 11.
 
 ---
 

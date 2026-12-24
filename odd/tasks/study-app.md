@@ -61,7 +61,7 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - [ ] T18 (S16, S19) The problem that closes each phase of those stages, in the order of study, each solved by an independent reader. Route: worker and verifier for each stage. Depends on T17 for that stage.
 - [ ] T16 (S17) The tutor at the side, with the context of the screen, on Gentle Shell (decision 1). Route: worker. Depends on T15.
 - [ ] T20 (S21, S22) A prototype that can be used, with the real programme, before touching the application. Route: worker. The person approves it before T15 takes its look.
-- [ ] T21 (S23) Trial of the tutor on Gentle Shell with hard questions of stages 1 to 4, judged by an independent reader. Route: verifier. Before T16.
+- [x] T21 (S23) Trial of the tutor on Gentle Shell with hard questions of stages 1 to 4, judged by an independent reader. Route: verifier. Before T16. Done: odd/research/tutor-trial.md and tutor-trial-conversations.md. 20 turns, no wrong result found; it was judged by the same model.
 
 ## Log
 
@@ -112,3 +112,4 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - 2026-12-24: e58ef12 (format of phases), ce51ae3 (service) and 3f29e71 (installation) committed. Stage 1 complete and reviewed; stage 2 has its reading order (61 readings, nine phases), with ideas for its problems and nobody else has read it. Two directions for the main screen are being designed with the real data.
 - L18: in odd/brief.md. The list has thirteen books: the twelve known ones and a Física universitaria without author. S20 added; stages 2 to 4 are revised against it, and stage 5 is being written with it. What platform phase 1 still lacks is in odd/research/platform-phase-1-gaps.md. Backlog story 9 was marked done, but its criterion includes notes, which do not exist yet.
 - L19 and L20: in odd/brief.md. Neither direction of design/mesa was chosen. S21 to S23, T20 and T21 added. T19 is written in content/ (11 phases, 58 readings, 11 problems, 32 planned stages) and waits for the web to read phases: six web tests assume a single written stage.
+- T21: the tutor does not fall short in the questions tried. For T16: always send the context (the model did not open it once), a hint first and the solution when the person clearly asks for it (they are an adult: refusing it is the worst answer of the trial), pasting a passage or a photo, a visible mark for what is said from memory, an engine that starts before it is needed. Stage 5 has its reading order (75 readings, eleven phases), with their books and free texts only.

@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 56 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 57 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 52
+- adopted: 53
 - superseded: 1
 - revoked: 3
 - rejected: 0
@@ -94,3 +94,4 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0054: Keep the search of each title through the whole list in GET /programs/:program](adr/0054-keep-the-search-of-each-title-through-the-whole-list-in-get.md) - adopted
 - [ADR 0055: Keep the E01 and E02 tables of 01-05.md as they are while the reading plans carry the finer order](adr/0055-keep-the-e01-and-e02-tables-of-01-05-md-as-they-are-while-th.md) - adopted
 - [ADR 0056: Keep the E03 and E04 tables of 01-05.md as they are while their reading plans carry the finer order](adr/0056-keep-the-e03-and-e04-tables-of-01-05-md-as-they-are-while-th.md) - adopted
+- [ADR 0057: Keep the E05 table of 01-05.md and the related map documents as they are while the stage 5 reading plan carries the choice and order of readings](adr/0057-keep-the-e05-table-of-01-05-md-and-the-related-map-documents.md) - adopted
