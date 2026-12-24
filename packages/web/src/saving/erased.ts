@@ -26,7 +26,7 @@ export class Erased {
     }
     this.#whole.delete(writing);
     this.#texts = [...this.#texts.filter(({ id }) => id !== writing), {
-      id: writing, about: before.about, text: whole.text, at: before.at, isDoubt: whole.kind === "doubt", activity: session.activity, fact: { field: "writing", reference, writing, value: whole },
+      id: writing, about: before.about, text: whole.text, at: before.at, utcOffset: before.utcOffset, askedAs: before.askedAs, isDoubt: whole.kind === "doubt", activity: session.activity, fact: { field: "writing", reference, writing, value: whole },
     }];
   }
 
@@ -37,7 +37,7 @@ export class Erased {
 
   /** Those of a step that are not there again, here or because of another device. */
   of({ activity }: StudySession, records: Records): OtherText[] {
-    return this.#texts.filter((text) => text.activity === activity && textOf(records, text.id) === undefined).map(({ id, about, text, at, isDoubt }) => ({ id, about, text, at, isDoubt }));
+    return this.#texts.filter((text) => text.activity === activity && textOf(records, text.id) === undefined).map(({ activity: _activity, fact: _fact, ...text }) => text);
   }
 
   /** The step began again: it is not where they were any more. */

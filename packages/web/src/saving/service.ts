@@ -41,8 +41,8 @@ export function serviceAt(ask: Ask): StudyService {
     history: (query) => get(`/history?${new URLSearchParams(Object.fromEntries(Object.entries(query).map(([name, value]) => [name, String(value)])))}`, (body) => historyAnswer.parse(body)),
     backups: () => get("/backups", (body) => backupsAnswer.parse(body)),
     know: (branch) => post("/backups/known", { branch }, (body) => backupsAnswer.parse(body)),
-    send: ({ changeId, occurredAt, contentFingerprint, fact, basedOn }, deviceId) => {
-      const stamp = { changeId, deviceId, occurredAt, ...(contentFingerprint === null ? {} : { contentFingerprint }) };
+    send: ({ changeId, occurredAt, utcOffset = null, contentFingerprint, fact, basedOn }, deviceId) => {
+      const stamp = { changeId, deviceId, occurredAt, ...(utcOffset === null ? {} : { utcOffset }), ...(contentFingerprint === null ? {} : { contentFingerprint }) };
       const checked = changeRequest.safeParse({ ...stamp, ...fact, ...(fact.field === "writing" ? { basedOn } : {}) });
       // The service would say the same.
       if (!checked.success) return Promise.resolve({ kind: "refused", status: 400, code: "invalid-request" });

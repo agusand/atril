@@ -72,13 +72,14 @@ export function sessionFrom(session: StudySession, records: Records, desk: OnThi
     closed: status === "completed" ? "whole" : status === "partially-completed" ? "halfway" : null,
     place: (place === undefined ? undefined : placeIn(session, place)) ?? fresh.place,
     written, writtenAt: Object.fromEntries(answers.map(({ about, at }) => [about, at])),
+    askedBefore: Object.fromEntries(answers.filter(({ askedAs }) => askedAs.length > 0).map(({ about, askedAs }) => [about, askedAs])),
     confirmed: [...tried, ...practised("on-paper").filter((prompt) => written[prompt] === undefined)],
     recalled: Object.fromEntries(recalled), spoken: practised("aloud"),
     judgement: outcome === undefined ? null : outcome === "understood" ? "understood" : "review",
     opened: mine?.opened ?? [], figures: { ...fresh.figures, ...mine?.figures },
     doubts: doubts.sort((a, b) => places.indexOf(a.place) - places.indexOf(b.place)),
-    earlier: texts.filter(({ at }) => at <= round).map(({ about, value, at }) => ({ about, text: value.text, at })),
-    others: now.filter((text) => !main.includes(text)).map(({ about, value, at, writing }): OtherText => ({ about, text: value.text, at, id: writing, isDoubt: value.kind === "doubt" })),
+    earlier: texts.filter(({ at }) => at <= round).map(({ about, value, at, utcOffset, askedAs }) => ({ about, text: value.text, at, utcOffset, askedAs })),
+    others: now.filter((text) => !main.includes(text)).map(({ about, value, at, utcOffset, askedAs, writing }): OtherText => ({ about, text: value.text, at, utcOffset, askedAs, id: writing, isDoubt: value.kind === "doubt" })),
     erased: [],
     unplaced: unplacedIn(session, records),
   };
@@ -149,7 +150,13 @@ export function factsOf(session: StudySession, event: SessionEvent, before: Sess
       break;
     }
     case "settle": facts.push(...decisionsAbout(session, records, event)); break;
-    case "enter": case "unveil": case "move-figure": case "open": case "reopen": case "restore": break;
+    case "open":
+      // That it is open belongs to this screen. That it was seen is a fact, and only the first time counts since the step was begun.
+      if (isAskedIn(session, event.about) && (detailOf(records, "answer", event.about)?.at ?? -1) <= round) {
+        facts.push({ field: "session", reference: event.about, detail: "answer", value: { seen: true } });
+      }
+      break;
+    case "enter": case "unveil": case "move-figure": case "reopen": case "restore": break;
   }
   return facts;
 }
@@ -214,11 +221,11 @@ function aboutOf(session: StudySession, { shownAt, value }: Text): string | null
  */
 function unplacedIn(session: StudySession, records: Records): UnplacedText[] {
   const owners = [referenceOf(session), ...session.evaluations.map(({ reference }) => reference)];
-  const waiting = records.unplaced.filter((text) => text.owners.some((owner) => owners.includes(owner))).map(({ writing, title, value, at, successors, canDecide }) => ({
-    id: writing, title, text: value.text, at, canDecide, canMove: canDecide && successors.some((successor) => isAskedIn(session, successor)),
+  const waiting = records.unplaced.filter((text) => text.owners.some((owner) => owners.includes(owner))).map(({ writing, title, value, at, utcOffset, askedAs, successors, canDecide }) => ({
+    id: writing, title, text: value.text, at, utcOffset, askedAs, canDecide, canMove: canDecide && successors.some((successor) => isAskedIn(session, successor)),
   }));
   const lost = records.texts.filter((text) => isAbout(session, text.shownAt) && aboutOf(session, text) === null)
-    .map(({ writing, value, at }) => ({ id: writing, title: null, text: value.text, at, canDecide: false, canMove: false }));
+    .map(({ writing, value, at, utcOffset, askedAs }) => ({ id: writing, title: null, text: value.text, at, utcOffset, askedAs, canDecide: false, canMove: false }));
   return [...waiting, ...lost].sort((a, b) => a.at - b.at);
 }
 

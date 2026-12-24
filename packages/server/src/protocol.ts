@@ -5,7 +5,7 @@ import {
 
 // What the service and its clients say to each other. A browser can import this module: it uses nothing of Node.
 
-export { changeRequest, undoRequest, type ChangeRequest, type UndoRequest } from "./study-state.ts";
+export { changeRequest, undoRequest, utcOffset, type ChangeRequest, type UndoRequest } from "./study-state.ts";
 
 /** Raise the number only for a change that an old client could not understand. */
 export const API = "/api/1";

@@ -1,5 +1,6 @@
 import type { Entry } from "./outbox.ts";
 import { subjectOf } from "./records.ts";
+import { isForNow } from "./refusals.ts";
 
 /**
  * In milliseconds: how long a text and a page wait for the next letter or page, how long between tries that fail, and how
@@ -12,8 +13,6 @@ export const PAUSES: Pauses = { writing: 1200, turning: 800, between: [2000, 500
 const LONGEST_WAIT = 10_000;
 /** From how many failures in a row it is not a bad moment, but something to tell. */
 const TOO_MANY = 5;
-/** Refusals that can be accepted later without changing anything. The rest are never sent again by themselves. */
-const FOR_NOW: ReadonlySet<string> = new Set(["read-only", "newer-database", "content-unavailable", "disk-full", "implausible-time", "unknown-reference", "unknown-successor", "unknown-change"]);
 /** Those that speak of the service and not of the change: the next one would get the same. */
 const OF_THE_SERVICE: ReadonlySet<string> = new Set(["read-only", "newer-database", "content-unavailable", "disk-full"]);
 
@@ -104,11 +103,11 @@ export class Turns {
 
 /** Whether a refusal is only a bad moment of the service, and says nothing of the change. */
 export function isBadMoment(status: number, code: string): boolean {
-  return code === "locked" || (status >= 500 && !FOR_NOW.has(code));
+  return code === "locked" || (status >= 500 && !isForNow(code));
 }
 
 /** What can be sent when its time comes: the oldest of each subject, without those refused for good, which do not make the others wait. */
 function sendable(queue: readonly Entry[]): Entry[] {
-  const open = queue.filter(({ problem }) => problem === null || FOR_NOW.has(problem));
+  const open = queue.filter(({ problem }) => problem === null || isForNow(problem));
   return open.filter((entry, i) => !open.slice(0, i).some((earlier) => subjectOf(earlier.fact) === subjectOf(entry.fact)));
 }

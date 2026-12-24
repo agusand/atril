@@ -4,6 +4,7 @@ import { Icon } from "../shell/Icon.tsx";
 import { nameOfPlace } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { piecesOf, wasOpened, type Piece } from "../study/acts.ts";
+import { Reworded } from "../saving/Reworded.tsx";
 import type { Prompt } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
@@ -82,6 +83,7 @@ function Pair({ prompt, act, pager, figure = false, cases = false, criteria = fa
         {pager}
         <Rich as="p" className="reminder" html={prompt.text} />
         {text !== undefined ? <p className="my-words">{text}</p> : <p>{without ?? <>{words.nothing} <a {...linkTo(act)}>{words.write}</a></>}</p>}
+        <Reworded askedAs={state.askedBefore[about]} />
       </div>
       <Sealed open={isOpen} onOpen={() => dispatch({ type: "open", about })}><Answer prompt={prompt}><>{cases}{criteria}</></Answer></Sealed>
       {isOpen && figure !== false && <div className="trying">{figure}</div>}
@@ -96,6 +98,7 @@ function Guides({ session, state, dispatch }: ActProps): JSX.Element {
         <div>
           <Rich as="p" className={long ? "asked long" : "asked"} html={text} />
           {state.written[reference] !== undefined && <p className="my-words">{state.written[reference]}</p>}
+          <Reworded askedAs={state.askedBefore[reference]} />
         </div>
         {answer !== null && (state.opened.includes(reference)
           ? <Rich className="unfolded" html={answer} />

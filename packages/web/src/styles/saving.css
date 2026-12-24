@@ -48,6 +48,11 @@
 .other-texts { inline-size: 100%; margin-block-start: var(--space-3); padding-inline-start: 1rem; border-inline-start: 3px dotted var(--mine); }
 .other-texts h2 { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
 
+/* What a question said before: a note at the margin of what one wrote about it. */
+.reworded { inline-size: 100%; font: 500 var(--text-small) / 1.35 var(--font-ui); color: var(--ink-soft); }
+.reworded > div { margin-block-start: var(--space-2); }
+.said-before { margin-block-start: 0.2rem; padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--line); font-family: var(--font-text); white-space: pre-line; overflow-wrap: anywhere; }
+
 /* What was just deleted: small, below, and without moving what one was writing. */
 .erased { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); inline-size: 100%; font: 500 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
 

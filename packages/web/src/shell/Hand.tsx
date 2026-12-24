@@ -1,6 +1,7 @@
 import type { JSX, ReactNode, RefObject } from "react";
 import type { Book, Check, StudySession } from "../study/study-session.ts";
 import type { Written } from "../study/session-state.ts";
+import { Reworded } from "../saving/Reworded.tsx";
 import { texts } from "../texts.ts";
 import { nameOfPlace } from "./places.ts";
 import { Rich } from "./Rich.tsx";
@@ -27,8 +28,8 @@ export function Hand({ session, earlier, ref, onClose }: { session: StudySession
           <ol>{guides.map(({ reference: id, text }) => <Rich key={id} as="li" html={text} />)}</ol>
         </Drawer>}
         {reading?.kind === "book" && reading.books.map((book) => <Copy key={book.title} book={book} />)}
-        {earlier.length > 0 && <Drawer title={words.earlier}>{earlier.map(({ about, text, at }) => (
-          <section key={about + at}><Asked session={session} about={about} /><p className="my-words">{text}</p><p className="aside">{words.writtenOn(at)}</p></section>
+        {earlier.length > 0 && <Drawer title={words.earlier}>{earlier.map(({ about, text, at, utcOffset, askedAs }) => (
+          <section key={about + at}><Asked session={session} about={about} /><p className="my-words">{text}</p><p className="aside">{words.writtenOn(at, utcOffset)}</p><Reworded askedAs={askedAs} open /></section>
         ))}</Drawer>}
         {reference.objectives.length > 0 && <Drawer title={words.objectives}>
           <ul>{reference.objectives.map((html) => <Rich key={html} as="li" html={html} />)}</ul>

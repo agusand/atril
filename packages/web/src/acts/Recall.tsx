@@ -51,7 +51,7 @@ function Deck({ prompts, state: { recalled }, dispatch, linkToStep }: DeckProps)
             <div className="recollection">
               <strong>{recalled[reference] === "yes" ? words.yes : words.no}</strong>
               <Tool icon="pencil" onClick={() => dispatch({ type: "recall", about: reference, answer: null })}>{words.change}</Tool>
-              <Reminder prompt={each} toCheck={recalled[reference] === "yes"} linkToStep={linkToStep} />
+              <Reminder prompt={each} toCheck={recalled[reference] === "yes"} linkToStep={linkToStep} onSeen={() => dispatch({ type: "open", about: reference })} />
             </div>
           </li>;
         })}</ul>
@@ -72,12 +72,12 @@ function Deck({ prompts, state: { recalled }, dispatch, linkToStep }: DeckProps)
 }
 
 /** The answer of a question, and what the content says about it, folded so that one can still try. */
-function Reminder({ prompt, toCheck, linkToStep }: { prompt: Prompt; toCheck: boolean } & Pick<ActProps, "linkToStep">): JSX.Element | null {
+function Reminder({ prompt, toCheck, linkToStep, onSeen }: { prompt: Prompt; toCheck: boolean; onSeen: () => void } & Pick<ActProps, "linkToStep">): JSX.Element | null {
   const reminder = reminderOf(prompt);
   if (reminder === null) return null;
   const { answer, concepts, places } = reminder;
   return (
-    <details className="reminder-note">
+    <details className="reminder-note" onToggle={({ currentTarget }) => { if (currentTarget.open && answer !== null) onSeen(); }}>
       <summary className="tool"><Icon name="hint" /><span>{answer === null && concepts.length === 0 ? words.where : toCheck ? words.check : words.remind}</span></summary>
       <div className="reminder-text">
       {answer !== null && <Rich html={answer} />}

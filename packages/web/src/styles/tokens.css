@@ -128,6 +128,8 @@
 }
 :root[data-mood="day"] .app[data-act="leer"] {
   --room: #1b382e;
+  /* The drawer opens over this desk with its letters, so it takes its dark too. */
+  --sheet: #234438;
   --well: #142c24;
   --line: #3a5a4d;
   --ledge: #122820;

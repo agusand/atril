@@ -94,12 +94,12 @@ describe("a study session", () => {
     const { earlier, ...rest } = state;
     const { earlier: _none, ...fresh } = startSession(session);
     assert.deepEqual(rest, fresh);
-    assert.deepEqual(earlier, [{ about: free, text: "a", at: 1 }, { about: page(36), text: "b", at: 2 }]);
+    assert.deepEqual(earlier, [{ about: free, text: "a", at: 1 }, { about: page(36), text: "b", at: 2 }].map((text) => ({ ...text, utcOffset: null, askedAs: [] })));
     const again = [{ type: "write", about: free, text: "c" }, { type: "start-again" }] as const;
     assert.deepEqual(again.reduce((now, event) => advance(session, now, event, 9), state).earlier.map(({ text }) => text), ["a", "b", "c"]);
     // The text of another device can be later than the one that this browser goes on with.
     const written = after({ type: "write", about: free, text: "mine" });
-    const both = { ...written, writtenAt: { [free]: 3 }, others: [{ id: "x", about: free, text: "later", at: 5, isDoubt: false }] };
+    const both = { ...written, writtenAt: { [free]: 3 }, others: [{ id: "x", about: free, text: "later", at: 5, utcOffset: null, askedAs: [], isDoubt: false }] };
     assert.deepEqual(advance(session, both, { type: "start-again" }, 9).earlier.map(({ at }) => at), [3, 5]);
   });
 

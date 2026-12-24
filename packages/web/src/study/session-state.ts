@@ -18,6 +18,8 @@ export interface SessionState {
   written: Readonly<Record<string, string>>;
   /** When each of those texts was last changed: UTC, in milliseconds. */
   writtenAt: Readonly<Record<string, number>>;
+  /** What their questions said while they were written, if today they say something else. */
+  askedBefore: Readonly<Record<string, readonly Wording[]>>;
   /** Attempts already made, on the screen or on paper. */
   confirmed: readonly string[];
   /** What was said aloud until the end. */
@@ -40,12 +42,17 @@ export interface SessionState {
   unplaced: readonly UnplacedText[];
 }
 
-/** `about` is what asked for it, or the place of a doubt. */
-export interface Written { about: string; text: string; at: number }
+/**
+ * `about` is what asked for it, or the place of a doubt. `utcOffset` is how many minutes the clock of the person was ahead of UTC then,
+ * or null if it is not known, and `askedAs` what the question said while it was written, if today it says something else.
+ */
+export interface Written { about: string; text: string; at: number; utcOffset: number | null; askedAs: readonly Wording[] }
+/** What a question said since `occurredAt`, for a text: Markdown. `isSure` says whether the person had those words in view. */
+export interface Wording { title: string; isSure: boolean; occurredAt: number; utcOffset: number | null }
 /** `isDoubt` tells a doubt from an answer, which can be about the same question. */
 export interface OtherText extends Written { id: string; isDoubt: boolean }
 /** `title` is what it was about, as it was called. `canMove` says whether something took its place, and `canDecide` whether it is known what became of it. */
-export interface UnplacedText { id: string; title: string | null; text: string; at: number; canMove: boolean; canDecide: boolean }
+export interface UnplacedText { id: string; title: string | null; text: string; at: number; utcOffset: number | null; askedAs: readonly Wording[]; canMove: boolean; canDecide: boolean }
 
 export type Recollection = "yes" | "no";
 export type Judgement = "understood" | "review";
@@ -80,7 +87,7 @@ export function startSession(session: StudySession): SessionState {
   const withFigure = session.prompts.try.flatMap(({ reference, figure }) =>
     figure === null ? [] : [[reference, { experiment: figure.start, tried: nothingTried, measuring: false }] as const]);
   return {
-    act: null, begun: false, place: placesOf(session)[0] ?? null, recalled: {}, written: {}, writtenAt: {}, confirmed: [], spoken: [],
+    act: null, begun: false, place: placesOf(session)[0] ?? null, recalled: {}, written: {}, writtenAt: {}, askedBefore: {}, confirmed: [], spoken: [],
     figures: Object.fromEntries(withFigure), doubts: [], opened: [], judgement: null, closed: null, earlier: [], others: [], erased: [], unplaced: [],
   };
 }
@@ -138,7 +145,7 @@ function step(session: StudySession, state: SessionState, event: SessionEvent, a
     case "judge": return { ...state, judgement: state.judgement === event.judgement ? null : event.judgement };
     case "close": return { ...state, closed: state.place === (placesOf(session).at(-1) ?? null) ? "whole" : "halfway" };
     case "reopen": return { ...state, closed: null };
-    case "start-again": return { ...startSession(session), unplaced: state.unplaced, earlier: [...state.earlier, ...state.others, ...everyText(state)].map(({ about, text, at: when }) => ({ about, text, at: when })).sort((a, b) => a.at - b.at) };
+    case "start-again": return { ...startSession(session), unplaced: state.unplaced, earlier: [...state.earlier, ...state.others, ...everyText(state)].map(({ about, text, at: when, utcOffset, askedAs }) => ({ about, text, at: when, utcOffset, askedAs })).sort((a, b) => a.at - b.at) };
     case "settle": return { ...state, unplaced: state.unplaced.filter(({ id }) => id !== event.id) };
     case "leave-out": return { ...state, others: state.others.filter(({ id }) => id !== event.id) };
     case "restore": {
@@ -154,9 +161,9 @@ function step(session: StudySession, state: SessionState, event: SessionEvent, a
 }
 
 /** Everything written now, the oldest first. */
-function everyText({ written, writtenAt, doubts }: SessionState): Written[] {
-  const texts = Object.entries(written).map(([about, text]) => ({ about, text, at: writtenAt[about] ?? 0 }));
-  return [...texts, ...doubts.map(({ place, text, at }) => ({ about: place, text, at }))].sort((a, b) => a.at - b.at);
+function everyText({ written, writtenAt, askedBefore, doubts }: SessionState): Written[] {
+  const texts = Object.entries(written).map(([about, text]) => ({ about, text, at: writtenAt[about] ?? 0, utcOffset: null, askedAs: askedBefore[about] ?? [] }));
+  return [...texts, ...doubts.map(({ place, text, at }) => ({ about: place, text, at, utcOffset: null, askedAs: [] }))].sort((a, b) => a.at - b.at);
 }
 
 function measure(state: SessionState, about: string): SessionState {

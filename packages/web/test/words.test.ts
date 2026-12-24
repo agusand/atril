@@ -22,7 +22,11 @@ it("the day when something was written is the one of the person, and the day of 
   t.after(() => { if (TZ === undefined) delete process.env["TZ"]; else process.env["TZ"] = TZ; });
   process.env["TZ"] = "America/Argentina/Buenos_Aires";
   const night = Date.parse("2026-12-25T01:30:00.000Z");
-  assert.deepEqual([texts.hand.writtenOn(night), texts.hand.verified("2026-12-24")], ["24 de diciembre de 2026", "Comprobado el 24 de diciembre de 2026"]);
+  assert.deepEqual([texts.hand.writtenOn(night, null), texts.hand.verified("2026-12-24")], ["24 de diciembre de 2026", "Comprobado el 24 de diciembre de 2026"]);
+  // Written in Buenos Aires and in Kathmandu, and read in another place.
+  process.env["TZ"] = "Asia/Tokyo";
+  assert.deepEqual([-180, 345].map((utcOffset) => texts.hand.writtenOn(night, utcOffset)), ["24 de diciembre de 2026", "25 de diciembre de 2026"]);
+  assert.equal(texts.saving.reworded.on(night, -180, false), "Cuando lo escribiste, el 24 de diciembre de 2026, la pregunta quizá decía:");
 });
 
 it("a length agrees with its unit", () => {

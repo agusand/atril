@@ -50,9 +50,9 @@ function withStudy(records: Records, { activities, parts, sessions, writings, un
     restarts: { ...records.restarts, ...Object.fromEntries(activities.flatMap(({ reference, restartedAt }) => (restartedAt === null ? [] : [[reference, restartedAt]]))) },
     details: [...records.details, ...sessions.filter(({ detail, reference }) => !known.has(`${detail} ${reference}`)).map(({ occurredAt, carriedFrom: _from, ...fact }) => ({ ...fact, at: occurredAt }))],
     texts: [...records.texts, ...writings.filter(({ writing, shownAt }) => !texts.has(`${writing} ${shownAt}`))
-      .map(({ writing, reference, shownAt, value, occurredAt, changeId }) => ({ writing, reference, shownAt, value, at: occurredAt, changeId }))],
-    unplaced: onePerText([...records.unplaced, ...unplaced.map(({ writing, reference, value, occurredAt, changeId, owners, title, reason, successors }) => ({
-      writing, reference, value, at: occurredAt, changeId, owners, title, successors: successors.map((successor) => successor.reference), canDecide: reason !== "unknown",
+      .map(({ writing, reference, shownAt, value, occurredAt, utcOffset, changeId, askedAs }) => ({ writing, reference, shownAt, value, at: occurredAt, utcOffset, changeId, askedAs }))],
+    unplaced: onePerText([...records.unplaced, ...unplaced.map(({ writing, reference, value, occurredAt, utcOffset, changeId, askedAs, owners, title, reason, successors }) => ({
+      writing, reference, value, at: occurredAt, utcOffset, changeId, askedAs, owners, title, successors: successors.map((successor) => successor.reference), canDecide: reason !== "unknown",
     }))]),
   };
 }

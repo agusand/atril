@@ -6,6 +6,7 @@ import { Rich } from "../shell/Rich.tsx";
 import { actsOf } from "../study/acts.ts";
 import { placesOf, type Judgement } from "../study/session-state.ts";
 import type { Prompt, StudySession } from "../study/study-session.ts";
+import { Reworded } from "../saving/Reworded.tsx";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
 import { PageStepper } from "./PageStepper.tsx";
@@ -94,7 +95,7 @@ function Stayed({ session, state }: Pick<ActProps, "session" | "state">): JSX.El
   if (written.length === 0 && state.doubts.length === 0) return <p className="quiet">{state.place === (placesOf(session)[0] ?? null) ? words.nothing : words.onlyRead}</p>;
   return (
     <div className="stayed">
-      {written.map(({ reference, text }) => <section key={reference}><Rich as="p" className="reminder" html={text} /><p className="my-words">{state.written[reference]}</p></section>)}
+      {written.map(({ reference, text }) => <section key={reference}><Rich as="p" className="reminder" html={text} /><p className="my-words">{state.written[reference]}</p><Reworded askedAs={state.askedBefore[reference]} /></section>)}
       {state.doubts.length > 0 && <section><h2>{words.doubted}</h2><ul>{state.doubts.map(({ place, text }) => (
         <li key={place}><b>{nameOfPlace(session, place)}</b> <span className="my-words">{text}</span></li>
       ))}</ul></section>}

@@ -6,8 +6,9 @@ import { bringOver } from "./bring-over.ts";
 import { DeskMemory, type Lasts } from "./desk-memory.ts";
 import { isAnotherStudy, lastChange, loadStudy, NO_MARK, type Mark } from "./load.ts";
 import { Erased } from "./erased.ts";
+import { utcOffsetAt } from "./local-time.ts";
 import { isFact, Outbox, type Entry } from "./outbox.ts";
-import { apply, detailOf, isSame, missingFrom, nothingRecorded, subjectOf, textOf, valueOf, type Fact, type Records, type Seen } from "./records.ts";
+import { apply, detailOf, isSame, missingFrom, nothingRecorded, subjectOf, textOf, valueOf, type Fact, type Moment, type Records, type Seen } from "./records.ts";
 import type { RecordAnswer, Reply, StudyService } from "./service.ts";
 import { isRecord, PREFIX, readFrom, type Shelf } from "./shelf.ts";
 import { deskOf, factsOf, referenceOf, sessionFrom, sessionOfReference, textsOf } from "./translate.ts";
@@ -144,12 +145,14 @@ export class Keeper {
     const facts = event.type === "restore" ? this.#erased.back(event.id) : factsOf(session, event, before, after, known, desk, () => crypto.randomUUID());
     for (const fact of facts) {
       this.#erased.follow(session, fact, known);
-      this.#add(fact, at);
+      this.#add(fact, { at, utcOffset: utcOffsetAt(at) }, this.#options.contentFingerprint);
     }
+    // What was written before goes before it, without waiting for the next letter.
+    if (event.type === "open") this.#turns.hurry();
     if (event.type === "start-again") this.#erased.forget(session);
     this.#desk.keep(session, deskOf(session, after, this.#overlay()));
-    // What a text becomes when it changes its place, is deleted or comes back is only in the records.
-    if (event.type === "settle" || event.type === "restore" || facts.some(({ field, value }) => field === "writing" && value === null)) this.#rebuild();
+    // What a text becomes when it changes its place or its time, is deleted or comes back is only in the records.
+    if (event.type === "settle" || event.type === "restore" || event.type === "start-again" || facts.some(({ field, value }) => field === "writing" && value === null)) this.#rebuild();
     else this.#show({ studies: next, lasts, ...this.#situation() });
     this.#schedule();
   }
@@ -182,13 +185,21 @@ export class Keeper {
       void this.#sending.then(() => this.retry());
       return;
     }
-    const refused = this.#queue().filter(({ problem }) => problem !== null);
+    const queue = this.#queue();
+    // What was never sent and waits behind one that was refused for its time has the time of the same clock.
+    const isMistimed = (entry: Entry): boolean => entry.problem === "implausible-time" || (entry.problem === null && !entry.wasSent &&
+      queue.some((earlier) => earlier.id < entry.id && earlier.problem === "implausible-time" && subjectOf(earlier.fact) === subjectOf(entry.fact)));
+    const mistimed = new Set(queue.filter(isMistimed).map(({ id }) => id));
     // The clock was wrong, so what this tab took from it does not count.
-    if (refused.some(({ problem }) => problem === "implausible-time")) this.#lastAt = 0;
-    for (const entry of refused) {
+    if (mistimed.size > 0) this.#lastAt = 0;
+    for (const { id, problem } of queue) {
+      // As it is now: the one before it can have got another name in this same loop.
+      const entry = problem !== null || mistimed.has(id) ? this.#outbox.find(id) : null;
+      if (entry === null) continue;
       // It was never stored, so it can say the right time now that the clock is right.
-      const changeId = entry.problem === "implausible-time" ? crypto.randomUUID() : entry.changeId;
-      this.#outbox.save({ ...entry, changeId, occurredAt: changeId === entry.changeId ? entry.occurredAt : this.#tick(), problem: null });
+      const changeId = mistimed.has(id) ? crypto.randomUUID() : entry.changeId;
+      const { at, utcOffset } = this.#tick();
+      this.#outbox.save({ ...entry, ...(changeId === entry.changeId ? {} : { changeId, occurredAt: at, utcOffset }), problem: null });
       for (const later of this.#queue()) if (later.basedOn === entry.changeId) this.#outbox.save({ ...later, basedOn: changeId });
     }
     // The person asks for it now, whatever it was waiting for.
@@ -203,7 +214,8 @@ export class Keeper {
    * there now, which can be newer: it is added as another one, with the time when it was written, and both are seen.
    * Of a mark there is only one, so it comes back only when it surely does not go over a later one, nor over beginning again. One that is
    * not there can have been taken away later, which only the history knows. How a step is and how
-   * far one read do not say when it was: they come back only where the study has nothing.
+   * far one read do not say when it was: they come back only where the study has nothing. That an answer was seen is only a
+   * fact: it comes back with its own time. With which content it was all done, nobody knows here.
    */
   async bringBack(): Promise<void> {
     const unsure: Seen[] = [];
@@ -211,14 +223,18 @@ export class Keeper {
       const { fact, at } = seen;
       const known = this.#overlay();
       if (this.#isFromBefore(seen, known)) continue;
+      if (fact.field === "session" && fact.detail === "answer") {
+        this.#add(fact, momentOf(seen), null);
+        continue;
+      }
       if (fact.field === "session") {
         const there = detailOf(known, fact.detail, fact.reference);
         if (there === undefined) unsure.push(seen);
         if (there === undefined || there.at > at) continue;
       }
       if ((fact.field === "activity" || fact.field === "reading") && valueOf(known, fact) !== null) continue;
-      if (fact.field !== "writing") this.#add(fact, this.#tick());
-      else this.#add(textOf(known, fact.writing) === undefined ? fact : { ...fact, writing: crypto.randomUUID() }, at);
+      if (fact.field !== "writing") this.#add(fact, this.#tick(), null);
+      else this.#add(textOf(known, fact.writing) === undefined ? fact : { ...fact, writing: crypto.randomUUID() }, momentOf(seen), null);
     }
     this.letGo();
     this.#schedule();
@@ -231,7 +247,7 @@ export class Keeper {
       const known = this.#overlay();
       if (this.#isFromBefore(seen, known) || (fact.field === "session" && detailOf(known, fact.detail, fact.reference) !== undefined)) continue;
       if (this.#queue().some((entry) => subjectOf(entry.fact) === subjectOf(fact))) continue;
-      this.#add(fact, this.#tick());
+      this.#add(fact, this.#tick(), null);
       hasAdded = true;
     }
     if (!hasAdded) return;
@@ -247,6 +263,11 @@ export class Keeper {
 
   /** The person does not want a change that was not accepted. */
   discard(id: string): void {
+    // The service never had it, so what waits behind it goes after what it was based on.
+    const gone = this.#outbox.find(id);
+    if (gone !== null) {
+      for (const later of this.#queue()) if (later.id !== id && later.basedOn === gone.changeId) this.#outbox.save({ ...later, base: gone.base, basedOn: gone.basedOn });
+    }
     this.#take(id);
     this.#rebuild();
   }
@@ -275,10 +296,11 @@ export class Keeper {
     if (answer.kind === "ok") this.#show({ copies: answer.value });
   }
 
-  #add(fact: Fact, at: number): Entry {
+  /** `contentFingerprint` is that of what was on the screen when it was done, or null if nobody knows: the study keeps for ever what it asked. */
+  #add(fact: Fact, { at, utcOffset }: Moment, contentFingerprint: string | null): Entry {
     const known = this.#overlay();
     const entry = this.#outbox.add({
-      changeId: crypto.randomUUID(), occurredAt: at, contentFingerprint: this.#options.contentFingerprint, fact, base: valueOf(known, fact),
+      changeId: crypto.randomUUID(), occurredAt: at, utcOffset, contentFingerprint, fact, base: valueOf(known, fact),
       basedOn: fact.field === "writing" ? textOf(known, fact.writing)?.changeId ?? null : null,
     });
     this.#turns.made(entry, at);
@@ -377,7 +399,7 @@ export class Keeper {
   #bringOver(): void {
     bringOver({
       sessions: this.#sessions, shelf: this.#options.shelf, outbox: this.#outbox, desk: this.#desk,
-      recorded: () => this.#records, overlaid: () => this.#overlay(), add: (fact) => { this.#add(fact, this.#tick()); },
+      recorded: () => this.#records, overlaid: () => this.#overlay(), add: (fact) => { this.#add(fact, this.#tick(), null); },
     });
   }
 
@@ -542,7 +564,7 @@ export class Keeper {
     }
     this.#turns.attended();
     const later = this.#queue().find((other) => other.id !== entry.id && subjectOf(other.fact) === subjectOf(entry.fact));
-    if (later !== undefined && entry.fact.field !== "activity") {
+    if (later !== undefined && entry.fact.field !== "activity" && !this.#outbox.isApart({ ...entry, problem: answer.code }, later)) {
       // The next version of the same thing takes its place. This one was not stored, so what there was before is still there.
       this.#outbox.save({ ...later, base: entry.base, basedOn: entry.basedOn });
       this.#take(entry.id);
@@ -570,6 +592,8 @@ export class Keeper {
     else this.#isStale = true;
     // Only the service knows where a text still waits, if several things took the place of its question.
     if (fact.field === "succession") this.#isStale = true;
+    // Only the service knows what a question said in another content than its own.
+    if (fact.field === "writing" && entry.contentFingerprint !== null && entry.contentFingerprint !== this.#serviceContent) this.#isStale = true;
     const waiting = this.#outbox.find(entry.id);
     if (waiting !== null && waiting.changeId !== entry.changeId) {
       // While it travelled, the person changed it again in the same place of the queue: that one still has to go, on top of this one.
@@ -593,17 +617,17 @@ export class Keeper {
       this.#desk.keep(session, { ...desk, chosen: Object.fromEntries(Object.entries(desk.chosen).map(([about, name]) => [about, name === fact.writing ? writing : name])) });
     }
     // What the other one says now comes with the news.
-    const { shownAt = fact.reference } = this.#records.texts.find((text) => text.writing === fact.writing) ?? {};
+    const { shownAt = fact.reference, askedAs = [] } = this.#records.texts.find((text) => text.writing === fact.writing) ?? {};
     const others = this.#records.texts.filter((text) => text.writing !== fact.writing);
-    const mine = fact.value === null ? [] : [{ writing, reference: fact.reference, shownAt, value: fact.value, at: entry.occurredAt, changeId: entry.changeId }];
+    const mine = fact.value === null ? [] : [{ writing, reference: fact.reference, shownAt, value: fact.value, at: entry.occurredAt, utcOffset: entry.utcOffset ?? null, changeId: entry.changeId, askedAs }];
     this.#records = { ...this.#records, texts: [...others, ...mine] };
     this.#isStale = true;
     this.#show({ notice: "kept-both" });
   }
 
-  #tick(): number {
+  #tick(): Moment {
     this.#lastAt = Math.max((this.#options.now ?? Date.now)(), this.#lastAt + 1);
-    return this.#lastAt;
+    return { at: this.#lastAt, utcOffset: utcOffsetAt(this.#lastAt) };
   }
 }
 
@@ -611,6 +635,11 @@ export class Keeper {
 function has(records: Records, fact: Fact): boolean {
   if (isSame(valueOf(records, fact), fact.value)) return true;
   return fact.field === "writing" && [...records.texts, ...records.unplaced].some(({ reference, value }) => reference === fact.reference && isSame(value, fact.value));
+}
+
+/** What was kept before the local time was said does not have it. */
+function momentOf({ at, utcOffset }: Partial<Moment> & Pick<Moment, "at">): Moment {
+  return { at, utcOffset: utcOffset ?? null };
 }
 
 function isSeenList(value: unknown): value is Seen[] {

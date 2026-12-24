@@ -1,5 +1,6 @@
 import type { Fact } from "./records.ts";
 import { subjectOf } from "./records.ts";
+import { isForNow } from "./refusals.ts";
 import { isRecord, PREFIX, readFrom, type Shelf } from "./shelf.ts";
 
 /** A change that the service did not confirm yet. */
@@ -9,7 +10,9 @@ export interface Entry {
   changeId: string;
   /** When the person did it. */
   occurredAt: number;
-  /** Which content was on the screen. */
+  /** The local time of the person then: minutes ahead of UTC. What waited since before it was said does not have it. */
+  utcOffset?: number | null;
+  /** Which content was on the screen, or null if nobody knows. */
   contentFingerprint: string | null;
   /** What it leaves recorded. */
   fact: Fact;
@@ -24,7 +27,7 @@ export interface Entry {
 }
 
 /** One of an older application. `undoes` said that it only put back what another device had. */
-type FirstEntry = Omit<Entry, "basedOn" | "contentFingerprint"> & { undoes?: string | null };
+type FirstEntry = Omit<Entry, "basedOn" | "contentFingerprint" | "utcOffset"> & { undoes?: string | null };
 
 const KEY = `${PREFIX}change/`;
 /** Raise it when an entry changes so that an older application could not understand it. The first ones did not say it. */
@@ -60,19 +63,33 @@ export class Outbox {
 
   /**
    * Adds a change, or puts it in the place of the last one about the same thing if the service surely does not have that
-   * one: then it never knew what there was in between.
+   * one: then it never knew what there was in between. A text that has to be known as it was stays, and this one goes after it.
    */
   add(change: Omit<Entry, "id" | "wasSent" | "problem">): Entry {
     const { fact, changeId, occurredAt } = change;
     const last = this.list().findLast((entry) => subjectOf(entry.fact) === subjectOf(fact));
     // The changes of an activity are few, and each one is a fact: beginning again must not disappear under the next one.
-    const replaced = last !== undefined && fact.field !== "activity" && (!last.wasSent || last.problem !== null) ? last : undefined;
+    const isFree = last !== undefined && fact.field !== "activity" && (!last.wasSent || last.problem !== null) && !this.isApart(last, change);
+    const replaced = isFree ? last : undefined;
     const entry: Entry = {
       ...change, ...(replaced === undefined ? {} : { base: replaced.base, basedOn: replaced.basedOn }),
       id: replaced?.id ?? `${String(occurredAt).padStart(15, "0")}-${changeId}`, wasSent: false, problem: null,
     };
     this.save(entry);
     return entry;
+  }
+
+  /**
+   * Whether a change and the next one about the same thing have to be known apart. A text, if the answer was opened in between or
+   * the question can have other words since then. Each time that an answer was seen is a fact of its own, because beginning the
+   * step again lets it be recorded once more. Not if the first one was refused for good, because it will never be known.
+   */
+  isApart({ id, fact, problem, contentFingerprint }: Entry, next: Pick<Entry, "contentFingerprint">): boolean {
+    if (problem !== null && !isForNow(problem)) return false;
+    if (fact.field === "session" && fact.detail === "answer") return true;
+    if (fact.field !== "writing") return false;
+    return contentFingerprint !== next.contentFingerprint ||
+      this.list().some((entry) => entry.id > id && entry.fact.field === "session" && entry.fact.detail === "answer" && entry.fact.reference === fact.reference);
   }
 
   save(entry: Entry): void {
@@ -102,7 +119,8 @@ export class Outbox {
 }
 
 function isEntry(value: unknown): value is Entry {
-  return isRecord(value) && value["format"] === FORMAT && isTextOrNull(value["basedOn"]) && isTextOrNull(value["contentFingerprint"]) && hasCommon(value);
+  return isRecord(value) && value["format"] === FORMAT && isTextOrNull(value["basedOn"]) && isTextOrNull(value["contentFingerprint"]) &&
+    (value["utcOffset"] == null || typeof value["utcOffset"] === "number") && hasCommon(value);
 }
 
 function isFirstEntry(value: unknown): value is FirstEntry {

@@ -13,6 +13,7 @@ interface Places {
   /** What the service has, and the same with what waits on top. */
   recorded: () => Records;
   overlaid: () => Records;
+  /** Records something that was done with nobody knows which content. */
   add: (fact: Fact) => void;
 }
 

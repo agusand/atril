@@ -8,8 +8,8 @@ import type { Program } from "../src/study/study-session.ts";
 const [writing, first, second] = ["00000000-0000-4000-8000-000000000001", "00000000-0000-4000-8000-000000000002", "00000000-0000-4000-8000-000000000003"];
 const [reference, a, b] = ["prompt:some.activity/old", "prompt:some.activity/a", "prompt:some.activity/b"];
 const value = (text: string) => ({ kind: "answer", text }) as const;
-const placed = (shownAt: string): Text => ({ writing, reference, shownAt, value: value("antes"), at: 1, changeId: first });
-const waiting: Unplaced = { writing, reference, value: value("antes"), at: 1, changeId: first, owners: ["activity:some.activity"], title: "La pregunta", successors: [b], canDecide: true };
+const placed = (shownAt: string): Text => ({ writing, reference, shownAt, value: value("antes"), at: 1, utcOffset: null, changeId: first, askedAs: [] });
+const waiting: Unplaced = { writing, reference, value: value("antes"), at: 1, utcOffset: null, changeId: first, askedAs: [], owners: ["activity:some.activity"], title: "La pregunta", successors: [b], canDecide: true };
 const edit = (text: string | null) => ({ fact: { field: "writing", reference, writing, value: text === null ? null : value(text) }, occurredAt: 2, changeId: second }) as const;
 
 describe("a text that is in several places at once", () => {

@@ -50,9 +50,9 @@ An act that already gave what it is for fills its knot and lights the way on. No
 | How far each section was read | Service, `reading` | 0.8 s after the last page. Turning the last page of a section says that it is read, never that it is understood |
 | State of the step: begun, finished, left before the end, begun again | Service, `activity` | At once |
 | Moment of the session and place in the reading | Service, `session`: `act` and `place` | 0.8 s after the last change, and only once something was done in the step |
-| How it went, what was remembered, what was said aloud or done on paper | Service, `session`: `outcome`, `recall` and `practice` | At once |
+| How it went, what was remembered, what was said aloud or done on paper, and that an answer was seen | Service, `session`: `outcome`, `recall`, `practice` and `answer` | At once |
 | What to do with a text whose question changed | Service, `succession` | At once |
-| Figures, opened answers, which attempts are not confirmed, and which of two versions one was writing | Only this browser: they belong to the screen | At once |
+| Figures, which answers are open, which attempts are not confirmed, and which of two versions one was writing | Only this browser: they belong to the screen | At once |
 
 | File | Does |
 | --- | --- |
@@ -60,6 +60,7 @@ An act that already gave what it is for fills its knot and lights the way on. No
 | `translate.ts` | From that to a session, and from what the person does to changes. The study does not know the names of the screens |
 | `load.ts`, `service.ts` | Everything of a program in one request, and the rest of the API |
 | `outbox.ts`, `shelf.ts`, `browser-vault.ts` | What waits, and where the browser keeps it |
+| `refusals.ts`, `local-time.ts`, `plain-words.ts` | Which refusals can pass, the local time of the person, and Markdown and TeX as plain words |
 | `erased.ts` | The texts that the person deleted while the page is open, to bring them back |
 | `desk-memory.ts` | What this browser remembers of the screen and of the device, which is not sent |
 | `bring-over.ts` | Reads what older applications kept in the browser. It can go when none has it any more |
@@ -77,6 +78,10 @@ An act that already gave what it is for fills its knot and lights the way on. No
 
 - **The same text changed in two places.** Each change of a text says on which one it is based. If the text had changed, the service keeps both and says where this one is, and both are shown. Each browser goes on with its own, so nothing changes under the hands of the person, and only the person takes one away.
 - **A mark** (the page, how it went) has one value, and the service keeps the last one that arrives. So after a time without connection the keeper first asks what there is, and does not send a mark that is older. Between asking and sending, another device could still change it.
+- **What was in view.** Each change keeps, from when it is made, the local time of the person and the fingerprint of the content of its page, and is sent with them however late. The study keeps for ever what each question said under that fingerprint, so it is only said when it is sure: the build asks for it before and after reading the files (`build/read-content.ts`), and nothing is said of what an older application kept nor of what is brought back to an older study.
+- **A text is closed when its question can have changed.** While a text waits, its next version takes its place. Not if the page has another content, nor if the answer was opened in between: then both are sent, so that the study knows what was written before.
+- **That an answer was seen** is recorded the first time since the step was begun. Which ones are open belongs to the screen, so another device does not show them open.
+- **A question that said another thing** is shown next to the text in plain words (`plain-words.ts`): the browser has no reader of Markdown nor of TeX, and drawing formulas for a small note would weigh about 75 kB compressed.
 - **A text deleted by mistake** can be brought back below its place until the page is loaded again. It is recorded once more with the same name, like any other change, so it also works without connection and never goes over what another device wrote since.
 - **Stopping halfway** is recorded as `partially-completed`, and the step stays open: only ending at the last page counts as finished.
 - **An older study in the place of the last one.** The keeper remembers the last change that it saw of the journal. If the study does not have it, the texts that were in view are offered to be saved again. They never go over what is there by then: each one is added next to it.

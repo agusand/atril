@@ -50,6 +50,9 @@ const moments = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long"
 const moment = (time: string): string => moments.format(new Date(time));
 /** Of a day that the content says, whatever the hour is here. */
 const days = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeZone: "UTC" });
+/** The day of the person when they did it, wherever it is read. Without their local time, the one of this device. */
+const dayOf = (at: number, utcOffset: number | null): string =>
+  (utcOffset === null ? new Date(at).toLocaleDateString("es-AR", { dateStyle: "long" }) : days.format(new Date(at + utcOffset * 60_000)));
 const changes = (count: number): string => (count === 1 ? "un cambio" : `${count} cambios`);
 
 /** Why something was not accepted, after "Un texto que". */
@@ -331,6 +334,10 @@ export const texts = {
     erasedAnswer: "Borraste lo que habías escrito.",
     erasedDoubt: "Borraste una duda.",
     undo: "Deshacer",
+    reworded: {
+      what: "La pregunta decía otra cosa",
+      on: (at: number, utcOffset: number | null, isSure: boolean) => `Cuando lo escribiste, el ${dayOf(at, utcOffset)}, la pregunta ${isSure ? "decía" : "quizá decía"}:`,
+    },
     leaveOut: "Sacarlo de acá",
     notices: {
       "kept-both": "Un texto tenía además otros cambios, hechos en otra pestaña, en otro dispositivo o antes de un cierre inesperado. Guardé las dos versiones: la otra está debajo de lo que escribiste.",
@@ -378,8 +385,7 @@ export const texts = {
     notation: "Antes de empezar",
     questions: "Preguntas de lectura",
     earlier: "Lo que escribiste antes",
-    /** The day of the person: at night, in UTC it is already the next one. */
-    writtenOn: (at: number) => new Date(at).toLocaleDateString("es-AR", { dateStyle: "long" }),
+    writtenOn: dayOf,
     doubtOf: (place: string | null) => (place === null ? "Una duda" : `Una duda de ${place}`),
     prerequisites: "Qué hace falta antes",
     relations,

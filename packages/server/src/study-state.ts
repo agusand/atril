@@ -195,7 +195,7 @@ const fingerprint = z.string().regex(/^[0-9a-f]{64}$/, "Write the fingerprint th
  * How many minutes the clock of the learner was ahead of UTC: -180 in Buenos Aires and 345 in Kathmandu. In a browser,
  * `-new Date(occurredAt).getTimezoneOffset()`.
  */
-const utcOffset = z.int().min(-12 * 60).max(14 * 60).multipleOf(15, "Write whole quarters of an hour, in minutes.")
+export const utcOffset = z.int().min(-12 * 60).max(14 * 60).multipleOf(15, "Write whole quarters of an hour, in minutes.")
   // JSON can say -0.
   .overwrite((minutes) => minutes + 0);
 /** What the client was showing when the learner made the change, and its clock. */

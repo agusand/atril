@@ -1,4 +1,5 @@
 import type { ChangeRequest } from "server/protocol";
+import type { Wording } from "../study/session-state.ts";
 
 type Of<Field extends ChangeRequest["field"]> = Extract<ChangeRequest, { field: Field }>;
 type Only<Each, Name extends PropertyKey> = Each extends unknown ? Pick<Each, Name & keyof Each> : never;
@@ -17,14 +18,20 @@ export type Fact =
   | { field: "writing"; reference: string; writing: string; value: TextValue | null }
   | { field: "succession"; reference: string; successor: string | null; value: Of<"succession">["value"] };
 
-/** A text. `reference` is what it was written about, `shownAt` what that is today, and `changeId` the change that left it as it is. */
-export interface Text { writing: string; reference: string; shownAt: string; value: TextValue; at: number; changeId: string }
+/** When something was done, in milliseconds, and the local time of the person then: minutes ahead of UTC, or null if it is not known. */
+export interface Moment { at: number; utcOffset: number | null }
 
-/** A text about something that its step does not ask any more. `title` is what it was, and `successors` what took its place. */
+/**
+ * A text. `reference` is what it was written about, `shownAt` what that is today, `changeId` the change that left it as it is, and
+ * `askedAs` what its question said while it was written, if today it says something else.
+ */
+export interface Text extends Moment { writing: string; reference: string; shownAt: string; value: TextValue; changeId: string; askedAs: readonly Wording[] }
+
+/** A text about something that its step does not ask any more. `title` is what its question said the last time that it changed, and `successors` what took its place. */
 export interface Unplaced extends Omit<Text, "shownAt"> { owners: readonly string[]; title: string | null; successors: readonly string[]; canDecide: boolean }
 
 /** A detail of a session, with its time. */
-export type Shown = Extract<Fact, { field: "session" }> & { at: number };
+export type Shown = Extract<Fact, { field: "session" }> & Moment;
 
 /** What the service knows, with what waits to reach it on top. */
 export interface Records {
@@ -69,7 +76,7 @@ export function valueOf(records: Records, fact: Fact): Fact["value"] {
 }
 
 /** `occurredAt` is when the person did it, and `changeId` which change it is. */
-export function apply(records: Records, { fact, occurredAt: at, changeId }: { fact: Fact; occurredAt: number; changeId: string }): Records {
+export function apply(records: Records, { fact, occurredAt: at, utcOffset = null, changeId }: { fact: Fact; occurredAt: number; utcOffset?: number | null; changeId: string }): Records {
   switch (fact.field) {
     case "activity": {
       const activities = withValue(records.activities, fact.reference, fact.value);
@@ -78,22 +85,22 @@ export function apply(records: Records, { fact, occurredAt: at, changeId }: { fa
     case "reading": return { ...records, readings: withValue(records.readings, fact.reference, fact.value) };
     case "session": {
       const others = records.details.filter((each) => each !== detailOf(records, fact.detail, fact.reference));
-      return { ...records, details: fact.value === null ? others : [...others, { ...fact, at }] };
+      return { ...records, details: fact.value === null ? others : [...others, { ...fact, at, utcOffset }] };
     }
     case "writing": {
       const { writing, reference, value } = fact;
       if (textOf(records, writing) === undefined) {
-        return value === null ? records : { ...records, texts: [...records.texts, { writing, reference, shownAt: reference, value, at, changeId }] };
+        return value === null ? records : { ...records, texts: [...records.texts, { writing, reference, shownAt: reference, value, at, utcOffset, changeId, askedAs: [] }] };
       }
       // It can be in several places: moved to one of the questions that took the place of its own, and still waiting for the other.
       const updated = <Each extends Text | Unplaced>(all: readonly Each[]): Each[] =>
-        all.flatMap((text) => (text.writing !== writing ? [text] : value === null ? [] : [{ ...text, value, at, changeId }]));
+        all.flatMap((text) => (text.writing !== writing ? [text] : value === null ? [] : [{ ...text, value, at, utcOffset, changeId }]));
       return { ...records, texts: updated(records.texts), unplaced: updated(records.unplaced) };
     }
     case "succession": {
       const { reference, successor, value } = fact;
       const about = records.unplaced.filter((text) => text.reference === reference);
-      const moved = value.decision === "accepted" && successor !== null ? about.map(({ writing, value: text, at: when, changeId: last }): Text => ({ writing, reference, shownAt: successor, value: text, at: when, changeId: last })) : [];
+      const moved = value.decision === "accepted" && successor !== null ? about.map(({ owners: _owners, title: _title, successors: _successors, canDecide: _canDecide, ...text }): Text => ({ ...text, shownAt: successor })) : [];
       return { ...records, unplaced: records.unplaced.filter((text) => !about.includes(text)), texts: [...records.texts, ...moved] };
     }
   }
@@ -102,16 +109,16 @@ export function apply(records: Records, { fact, occurredAt: at, changeId }: { fa
 /** What one had in view and is not in a study that took its place, or is there with another value. */
 export function missingFrom(study: Records, before: Records): Seen[] {
   const facts: Seen[] = [
-    ...Object.entries(before.activities).map(([reference, value]): Seen => ({ fact: { field: "activity", reference, value }, at: 0 })),
-    ...Object.entries(before.readings).map(([reference, value]): Seen => ({ fact: { field: "reading", reference, value }, at: 0 })),
-    ...before.details.map(({ at, ...fact }): Seen => ({ fact, at })),
-    ...[...before.texts, ...before.unplaced].map(({ reference, writing, value, at }): Seen => ({ fact: { field: "writing", reference, writing, value }, at })),
+    ...Object.entries(before.activities).map(([reference, value]): Seen => ({ fact: { field: "activity", reference, value }, at: 0, utcOffset: null })),
+    ...Object.entries(before.readings).map(([reference, value]): Seen => ({ fact: { field: "reading", reference, value }, at: 0, utcOffset: null })),
+    ...before.details.map(({ at, utcOffset, ...fact }): Seen => ({ fact, at, utcOffset })),
+    ...[...before.texts, ...before.unplaced].map(({ reference, writing, value, at, utcOffset }): Seen => ({ fact: { field: "writing", reference, writing, value }, at, utcOffset })),
   ];
   return facts.filter(({ fact }) => !isSame(valueOf(study, fact), fact.value));
 }
 
 /** Something that was in view, and when it was done. */
-export interface Seen { fact: Fact; at: number }
+export interface Seen extends Moment { fact: Fact }
 
 /** Whether two values say the same, whatever the order of their fields. */
 export function isSame(one: unknown, other: unknown): boolean {
