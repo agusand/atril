@@ -4,10 +4,13 @@ import { once } from "node:events";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { text } from "node:stream/consumers";
 import { describe, it, type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { ask } from "../src/control.ts";
+import { readConfig } from "../src/config.ts";
+import { alone, ask } from "../src/control.ts";
 import { homeFrom, writeJson, type Releases } from "../src/home.ts";
+import { menuOf, removeMenu, writeMenu } from "../src/menu.ts";
 import { inSpanish } from "../src/spanish.ts";
 import { describeCopies } from "../src/state.ts";
 import { supervise } from "../src/supervisor.ts";
@@ -255,18 +258,91 @@ it("speaks of the same copy that recovering would choose, when both folders have
   assert.match(said, /1 copia de una versión más nueva.*No est[^]*dañad/);
 });
 
+it("copies what was written when it is stopped, and says how to start it again", async (t) => {
+  const { home, url, start } = await place(t);
+  writeJson(home.config, { ...readConfig(home), startsWithWindows: false });
+  pretend(home, "one");
+  activate(home, "one");
+  start();
+  await until(async () => await served(url) === "one");
+  const calls = () => readFileSync(join(home.folder, "calls.txt"), "utf8").split("\n").filter((call) => call.startsWith("one backup")).length;
+  const stopIt = () => spawnSync(process.execPath, [home.launcher, "parar"], { encoding: "utf8" });
+  assert.match(stopIt().stdout, /quedó parado.*Abrir Atril[^]*copia/);
+  assert.equal(calls(), 1);
+  assert.match(stopIt().stdout, /ya estaba parado/);
+  assert.equal(calls(), 1);
+  assert.match(spawnSync(process.execPath, [home.launcher, "estado"], { encoding: "utf8" }).stdout, /Se prende a mano.*Abrir Atril.*--inicio con-windows/);
+  // If it cannot be copied, it is stopped anyway, and it says so.
+  pretend(home, "one", { backupFails: true });
+  start();
+  await until(async () => await served(url) === "one");
+  const { status, stdout, stderr } = stopIt();
+  assert.equal(status, 1);
+  assert.match(stdout, /quedó parado/);
+  assert.match(stderr, /No pude hacer una copia/);
+});
+
+describe("how it starts", () => {
+  it("is asked before anything else in the first installation, and nothing is done without an answer", async (t) => {
+    const { home } = await place(t);
+    const config = readConfig(home);
+    writeJson(home.config, { ...config, startsWithWindows: null });
+    const { status, stdout, stderr } = spawnSync(process.execPath, [cli, "actualizar", "--primera-vez"], { encoding: "utf8", input: "no sé\n", env: { ...process.env, ATRIL_HOME: home.folder } });
+    assert.equal(status, 1);
+    assert.match(stdout, /1\. Solo, cuando entrás a Windows[^]*2\. A mano, cuando vas a estudiar[^]*Escribí 1 o 2/);
+    assert.match(stderr, /No cambié nada[^]*--inicio con-windows[^]*--inicio a-mano/);
+    assert.ok(!existsSync(home.releases));
+  });
+
+  it("is not changed while an update or another change is in progress, which would register the task with the former choice", async (t) => {
+    const { home } = await place(t);
+    const { status, stderr } = await alone(home, async () => {
+      const child = spawn(process.execPath, [cli, "configurar", "--inicio", "a-mano"], { env: { ...process.env, ATRIL_HOME: home.folder }, stdio: ["ignore", "ignore", "pipe"] });
+      const [said] = await Promise.all([text(child.stderr), once(child, "exit")]);
+      return { status: child.exitCode, stderr: said };
+    });
+    assert.equal(status, 1);
+    assert.match(stderr, /Hay otra actualización u otro cambio/);
+    assert.equal(readConfig(home)?.startsWithWindows, true);
+  });
+
+  it("is a double click in the Start menu, that has the commands of this installation and goes away", (t) => {
+    const root = mkdtempSync(join(tmpdir(), "atril menú-"));
+    t.after(() => { rmSync(root, { recursive: true, force: true }); });
+    const home = homeFrom({ ATRIL_HOME: join(root, "José & co") });
+    const menu = join(root, "Menú Inicio", "Atril");
+    writeMenu(home, menu);
+    writeMenu(home, menu);
+    assert.deepEqual(readdirSync(menu).sort(), ["Abrir Atril.lnk", "Apagar Atril.lnk"]);
+    const read = (name: string) => spawnSync("powershell.exe", ["-NoProfile", "-Command",
+      "$s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:LINK); [Console]::OutputEncoding = [Text.Encoding]::UTF8; $s.TargetPath + '|' + $s.Arguments"], { encoding: "utf8", env: { ...process.env, LINK: join(menu, name) } }).stdout.trim();
+    assert.equal(read("Abrir Atril.lnk"), `${process.execPath}|"${home.launcher}" open-from-menu`);
+    assert.equal(read("Apagar Atril.lnk"), `${process.execPath}|"${home.launcher}" stop-from-menu`);
+    removeMenu(menu);
+    assert.ok(!existsSync(menu));
+    assert.match(menuOf(homeFrom({ LOCALAPPDATA: "C:\\a" }), { APPDATA: "C:\\r" }), /^C:\\r\\.*\\Programs\\Atril$/);
+    assert.notEqual(menuOf(home, { APPDATA: "C:\\r" }), menuOf(homeFrom({ LOCALAPPDATA: "C:\\a" }), { APPDATA: "C:\\r" }));
+  });
+});
+
 describe("the scheduled task", () => {
+  it("does not start by itself when the person starts it", () => {
+    const task = taskFor(homeFrom({ ATRIL_HOME: "C:\\a" }), "PC\\José", "C:\\node.exe", false);
+    assert.doesNotMatch(task, /LogonTrigger/);
+    assert.match(task, /supervise/);
+  });
+
   it("has another name for an installation that is not the usual one", () => {
     assert.equal(taskName(homeFrom({ LOCALAPPDATA: "C:\\a" })), "Atril");
     assert.notEqual(taskName(homeFrom({ LOCALAPPDATA: "C:\\a", ATRIL_HOME: "C:\\b" })), "Atril");
   });
 
   it("starts with the session of one user, without a window, once, for as long as needed", () => {
-    const task = taskFor(homeFrom({ ATRIL_HOME: "C:\\R&D" }), "PC\\José", "C:\\node.exe");
+    const task = taskFor(homeFrom({ ATRIL_HOME: "C:\\R&D" }), "PC\\José", "C:\\node.exe", true);
     assert.match(task, /<LogonTrigger>[^]*<UserId>PC\\José<\/UserId>/);
     assert.match(task, /<RunLevel>LeastPrivilege<\/RunLevel>/);
     assert.match(task, /<MultipleInstancesPolicy>IgnoreNew</);
     assert.match(task, /<ExecutionTimeLimit>PT0S</);
-    assert.match(task, /conhost\.exe<\/Command>\s*<Arguments>--headless "C:\\node\.exe" "C:\\R&amp;D\\atril\.mts" supervise</);
+    assert.match(task, /conhost\.exe<\/Command>\s*<Arguments>--headless "C:\\node\.exe" "C:\\R&amp;D\\atril\.mjs" supervise</);
   });
 });

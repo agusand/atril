@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { MIGRATIONS } from "../../packages/server/src/personal-schema.ts";
 import { folderOf, Problem, readRelease, readReleases, releasesIn, writeJson, type Home, type Release } from "./home.ts";
 
@@ -23,6 +23,9 @@ const LONGEST_COMPLAINT = 60;
 /** Not needed to run a package. */
 const LEFT_OUT = new Set(["node_modules", "test", "dist"]);
 
+/** Node does not run TypeScript inside `node_modules`: there it is only for whoever writes code. */
+const ONLY_TO_COMPILE = /\.(?:[cm]?ts|map)$/;
+
 export interface Assembly {
   repository: string;
   /** The built application. */
@@ -34,8 +37,8 @@ export interface Assembly {
 
 /** Writes a whole release: its code, what it needs to run, the content and the built application. */
 export function assemble(home: Home, { repository, web, now, tested }: Assembly): Release {
-  const commit = git(repository, "rev-parse", "--short", "HEAD").trim();
-  const id = `${now.toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}-${commit}`;
+  const commit = git(repository, "rev-parse", "HEAD").trim();
+  const id = `${now.toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}-${commit.slice(0, 7)}`;
   const folder = folderOf(home, id);
   mkdirSync(home.releases, { recursive: true });
   // Fails if it exists.
@@ -55,6 +58,11 @@ export function assemble(home: Home, { repository, web, now, tested }: Assembly)
   // The last one: without it, the release is half done.
   writeJson(join(folder, "release.json"), release);
   return release;
+}
+
+/** Files with changes that no commit has, of those that are said. */
+export function uncommittedIn(repository: string, paths: readonly string[]): string[] {
+  return git(repository, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all", "--", ...paths).split("\0").filter((line) => line !== "").map((line) => line.slice(3));
 }
 
 /** A digest for each part, of the files that Git has or would add. */
@@ -95,7 +103,8 @@ function copyDependencies(repository: string, folder: string): void {
     const place = relative(root, real);
     if (place === "") continue;
     if (place.startsWith("..")) throw new Problem(`${path} está afuera del proyecto, y no sé cómo incluirlo en la versión.`);
-    copyInto(real, join(folder, place), place.split(sep).includes("node_modules") ? new Set(["node_modules"]) : LEFT_OUT);
+    const isOurs = !place.split(sep).includes("node_modules");
+    copyInto(real, join(folder, place), isOurs ? (name) => LEFT_OUT.has(name) : (name) => name === "node_modules" || ONLY_TO_COMPILE.test(name));
     const linked = relative(root, path);
     if (linked === place) continue;
     mkdirSync(dirname(join(folder, linked)), { recursive: true });
@@ -105,12 +114,12 @@ function copyDependencies(repository: string, folder: string): void {
 }
 
 /** Each file is on the disk when it ends, so that a power cut does not leave a release that only seems whole. */
-function copyInto(from: string, to: string, leftOut: ReadonlySet<string> = new Set()): void {
+function copyInto(from: string, to: string, isLeftOut: (name: string) => boolean = () => false): void {
   mkdirSync(to, { recursive: true });
   for (const entry of readdirSync(from, { withFileTypes: true })) {
-    if (leftOut.has(basename(entry.name))) continue;
+    if (isLeftOut(entry.name)) continue;
     const [source, target] = [join(from, entry.name), join(to, entry.name)];
-    if (entry.isDirectory()) copyInto(source, target);
+    if (entry.isDirectory()) copyInto(source, target, isLeftOut);
     else writeFileSync(target, readFileSync(source), { flush: true });
   }
 }

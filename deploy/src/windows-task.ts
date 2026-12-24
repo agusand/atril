@@ -12,16 +12,16 @@ export function taskName({ folder, isUsual }: Home): string {
 }
 
 /**
- * The task that Windows runs when the person enters. It needs no administrator rights because it is only for that person.
+ * The task that runs Atril without a window. Windows starts it when the person enters or, without a trigger, only when it is asked to. It needs no administrator rights because it is only for that person.
  * `conhost --headless` gives Node a console that is never shown. Windows would also hide it by running the task without a
  * session, but it asks for administrator rights to create that one. Starting again after a fall is for the supervisor: Windows
  * only sees the end of conhost.
  */
-export function taskFor({ folder, launcher }: Home, user: string, node: string): string {
+export function taskFor({ folder, launcher }: Home, user: string, node: string, startsWithWindows: boolean): string {
   return `<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo><Description>Atril: el servicio de estudio de esta computadora.</Description></RegistrationInfo>
-  <Triggers><LogonTrigger><Enabled>true</Enabled><UserId>${escaped(user)}</UserId></LogonTrigger></Triggers>
+  <Triggers>${startsWithWindows ? `<LogonTrigger><Enabled>true</Enabled><UserId>${escaped(user)}</UserId></LogonTrigger>` : ""}</Triggers>
   <Principals>
     <Principal id="Author"><UserId>${escaped(user)}</UserId><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal>
   </Principals>
@@ -44,10 +44,10 @@ export function taskFor({ folder, launcher }: Home, user: string, node: string):
 }
 
 /** Creates the task, or leaves it as it has to be. */
-export function registerTask(home: Home): void {
+export function registerTask(home: Home, startsWithWindows: boolean): void {
   const file = join(home.folder, "task.xml");
   // The encoding that Windows expects of these files.
-  writeFileSync(file, `\ufeff${taskFor(home, `${process.env["USERDOMAIN"]}\\${process.env["USERNAME"]}`, process.execPath)}`, "utf16le");
+  writeFileSync(file, `\ufeff${taskFor(home, `${process.env["USERDOMAIN"]}\\${process.env["USERNAME"]}`, process.execPath, startsWithWindows)}`, "utf16le");
   try {
     orFail(schtasks("/create", "/tn", taskName(home), "/xml", file, "/f"), "No pude crear la tarea programada de Windows.");
   } finally {

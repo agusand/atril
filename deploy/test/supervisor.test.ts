@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -90,6 +90,13 @@ describe("the process that keeps the service running", () => {
     activate(home, "one");
     assert.equal(await supervise(home, { retryMs: 1 }), 1);
     assert.equal(startsIn(home.folder), 1);
+  });
+
+  it("loads no library, because it takes memory all the time that Atril runs", () => {
+    const { stdout, stderr } = spawnSync(process.execPath, ["--input-type=module", "-e", `import { registerHooks } from "node:module";
+      registerHooks({ load: (url, context, next) => { if (/node_modules|packages.server.src.(?:copies|protocol|storage)/.test(url)) console.log(url); return next(url, context); } });
+      await import(${JSON.stringify(new URL("../src/supervisor.ts", import.meta.url).href)}); console.log("loaded");`], { encoding: "utf8" });
+    assert.equal(stdout, "loaded\n", stderr);
   });
 
   it("is only one: another one ends and leaves the first", async (t) => {

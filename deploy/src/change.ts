@@ -1,6 +1,6 @@
 import { rmSync } from "node:fs";
 import { setTimeout } from "node:timers/promises";
-import { readConfig, type Config } from "./config.ts";
+import { readConfig, urlOf, type Config } from "./config.ts";
 import { ask } from "./control.ts";
 import { readErrors } from "./errors.ts";
 import { checkPortIsFree } from "./free-port.ts";
@@ -38,9 +38,17 @@ const APPEAR_MS = 20_000;
  * The new release is written down as the active one before it starts. If the computer turns off in between, Windows starts the
  * new one, which can read the study both before and after a migration. The old one could not.
  */
-export async function changeRelease(home: Home, { to, start, restore, patienceMs = PATIENCE_MS }: Change): Promise<Changed> {
+export async function changeRelease(home: Home, change: Change): Promise<Changed> {
   const config = readConfig(home);
   if (config === undefined) throw new Problem("Atril no está configurado.");
+  const wasRunning = await ask(home, "status") !== undefined;
+  const changed = await replace(home, config, change);
+  // It had to start to be checked. Whoever starts it by hand, and had it stopped, finds it stopped.
+  if (!wasRunning && config.startsWithWindows !== true) await stop(home);
+  return changed;
+}
+
+async function replace(home: Home, config: Config, { to, start, restore, patienceMs = PATIENCE_MS }: Change): Promise<Changed> {
   const before = readReleases(home);
   const wasRunning = await stop(home);
   let copyBefore: string | null = null;
@@ -130,10 +138,6 @@ function whatIsInstalled(home: Home): { config: Config; active: string } {
   const active = readReleases(home)?.active;
   if (config === undefined || active === undefined) throw new Problem("Atril no está instalado.");
   return { config, active };
-}
-
-export function urlOf({ port }: Config): string {
-  return `http://127.0.0.1:${port}/`;
 }
 
 export function versionOf(home: Home, id: string): number {

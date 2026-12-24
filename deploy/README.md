@@ -1,6 +1,6 @@
 # Local deployment
 
-Puts Atril to work on this Windows computer, apart from the working tree: the study service with its own copy of the code, the content and the built application. It starts with the session of the user, and one command updates it.
+Puts Atril to work on this Windows computer, apart from the working tree: the study service with its own copy of the code, the content and the built application. It starts with Windows or when the person asks for it, as they choose, and one command updates it.
 
 ## Use it
 
@@ -8,14 +8,14 @@ From the root of the repository. The person who uses these commands does not pro
 
 | Command | Does |
 | --- | --- |
-| `npm run atril -- configurar` | Shows the configuration, and creates it the first time. `--datos`, `--puerto`, `--publica` and `--segunda` change it |
-| `npm run deploy -- --primera-vez` | Installs it and creates the study. Only the first time |
-| `npm run deploy` | Updates it with what is in the working tree, committed or not. `--sin-pruebas` skips the tests |
+| `npm run atril -- configurar` | Shows the configuration, and creates it the first time. `--datos`, `--puerto`, `--publica`, `--segunda` and `--inicio` change it |
+| `npm run deploy -- --primera-vez` | Installs it and creates the study. Only the first time. It asks how Atril starts |
+| `npm run deploy` | Updates it with what is in the working tree. The code can be uncommitted, but the content and the rules of its format have to be in Git. `--sin-pruebas` skips the tests |
 | `npm run atril -- estado` | Whether it runs, its release, addresses, last copy, second folder and last errors |
-| `npm run atril -- parar`, `arrancar` | Stops it until the next session, starts it |
+| `npm run atril -- parar`, `arrancar` | Copies the study and stops it, starts it. `Abrir Atril` and `Apagar Atril`, in the Start menu, do the same with a double click |
 | `npm run atril -- volver` | Changes to the other release that is kept |
 | `npm run atril -- recuperar` | Puts back the last good copy of the study. It says what would change and asks |
-| `npm run atril -- desinstalar` | Takes away the program and its task. The study, the copies and the configuration stay |
+| `npm run atril -- desinstalar` | Takes away the program, its task and its shortcuts. The study, the copies and the configuration stay |
 
 Once it is installed, `<whole path>\atril.cmd estado` and the rest work from any folder and with any branch, in PowerShell and in cmd, and that is what the messages say and what the application shows to recover (`src/command.ts`). Updating needs the repository. A short name such as `atril` would need a change in the `PATH` of the user, for something that is copied and not typed.
 
@@ -26,12 +26,28 @@ Once it is installed, `<whole path>\atril.cmd estado` and the rest work from any
 | `%LOCALAPPDATA%\Programs\Atril\config.json` | The configuration |
 | `…\releases\<date>-<commit>\` | Each release, whole: the active one, the other one and one more. `release.json` is its last file |
 | `…\releases.json` | Which release is active, which one is the other, and the copy of the study made between them |
-| `…\atril.mts`, `atril.cmd` | Run the code of the active release |
+| `…\atril.mjs`, `atril.cmd` | Run the code of the active release |
 | `…\errors.json` | The last 30 falls, as the service said them. Losing it or damaging it changes nothing |
-| `%LOCALAPPDATA%\Atril` | The study and its copies. Only the commands of the service write in it. Its `service.log` has the details |
-| Task Scheduler, task `Atril` | The start with Windows |
+| `%LOCALAPPDATA%\Atril` | The study and its copies. Only the commands of the service write in it, except for the next file. Its `service.log` has the details |
+| `…\Atril\installed-contents.jsonl` | For each installation: the fingerprint of its content, and the commit that has it |
+| Task Scheduler, task `Atril` | What starts it without a window. It has a trigger only if it starts with Windows |
+| Start menu, folder `Atril` | The two shortcuts |
 
 The port is 4187 because Tailscale already publishes it. `--publica` has to be that exact address, or the service refuses who comes through it.
+
+## How it starts
+
+`configurar --inicio con-windows` or `a-mano`, at any time. The first installation asks, and does nothing without an answer.
+
+- **By hand**, it takes nothing while it is off, and it cannot be opened from other devices then. `npm run deploy` and `volver` start it to check the release, and leave it off if it was off.
+- **Copies when it is on for only an hour a day:** the service copies each time that it starts, and stopping it copies again. If the computer is turned off without stopping it, nothing recorded is lost, and the next start copies it.
+- **What it takes** (Node 24.22, 2026-12-24): about 100 MB of memory of its own and no processor at rest. Two things keep it there. Node keeps what it compiles in the `cache` of each release, so it does not load the compiler. And the process that stays apart (`src/keep-running.ts`) loads no library.
+
+## Which content was in view
+
+The study keeps with each thing the fingerprint of the content that was on screen. `installed-contents.jsonl` says in which commit that content is. `git show <commit>:content/…` has it, also in many years. It stays next to the study after an update and after uninstalling. It is not in the copies of the study: if the disk is lost, the same fingerprints can be computed again from each commit with `packages/server/src/content-fingerprint.ts`.
+
+So `npm run deploy` refuses content, or rules of its format, with changes that are not in Git.
 
 ## How an update goes
 
@@ -47,7 +63,7 @@ The port is 4187 because Tailscale already publishes it. `--publica` has to be t
 
 This compares the number of migrations. A migration that is edited after it was used here is not noticed by number: step 3 stops that release, because it cannot read the copy.
 
-**If the computer turns off**, the active release starts with the next session:
+**If the computer turns off**, the active release starts the next time:
 
 | When | What is active |
 | --- | --- |
@@ -59,13 +75,13 @@ Closing the window during step 4 is the same, but nothing starts until `arrancar
 
 ## How it keeps running
 
-The task runs `supervise` when the user enters Windows. It starts the service, and starts it again a minute after it falls. After five falls without an hour of work in between it gives up, until `arrancar` or the next session. `errors.json` says why, `gave-up.json` is there until somebody starts or stops it, and `estado` says both. The configuration is read again each time.
+The task runs `supervise`. It starts the service, and starts it again a minute after it falls. After five falls without an hour of work in between it gives up, until `arrancar` or the next session. `errors.json` says why, `gave-up.json` is there until somebody starts or stops it, and `estado` says both. The configuration is read again each time.
 
 **A service that hangs** is started again too. The supervisor asks it for `release.json` each minute, and three times without an answer count as a fall. `arrancar` does the same at once: it only says that Atril runs if it answers.
 
 - **Never two:** the supervisor holds a named pipe, the task ignores a second start, and the service locks the study.
 - **Nothing left behind:** the service stops when its supervisor ends, in whatever way (`src/leash.ts`). Ending the task in the Task Scheduler ends only `conhost`, so use `parar`.
-- **Why a scheduled task:** it starts only for this user, needs no administrator rights, and can be started again without opening a session. The Startup folder cannot do that, and a Windows service needs an administrator and another account.
+- **Why a scheduled task:** it starts only for this user, needs no administrator rights, and can start it without a window at any time, also when nobody chose the start with Windows. The Startup folder cannot do that, and a Windows service needs an administrator and another account.
 - **No window:** the task runs Node inside `conhost.exe --headless`. Windows uses that option itself but does not document it. The documented way, a task without a session, was refused without administrator rights (tested on Windows 11, build 26300).
 
 ## If something fails
@@ -88,8 +104,8 @@ The task runs `supervise` when the user enters Windows. It starts the service, a
 5. `npm run deploy`, without `--primera-vez`.
 6. Publish the port with Tailscale. The name of the new computer is another one, so its address is too.
 
-On the old one: `npm run atril -- desinstalar`. Do not go on studying in both: they do not synchronize.
+On the old one: `npm run atril -- desinstalar`. Do not go on studying in both: they do not synchronize. Bring `installed-contents.jsonl` too.
 
 ## Tests
 
-`npm run test:deploy` and `npm run typecheck:deploy`. They use temporary folders, free ports and processes of their own, and never create a scheduled task. `ATRIL_HOME` says another folder for the program; the task then has another name, so a trial never touches the real one.
+`npm run test:deploy` and `npm run typecheck:deploy`. They use temporary folders, free ports and processes of their own, and never create a scheduled task or touch the Start menu. `ATRIL_HOME` says another folder for the program; the task then has another name, so a trial never touches the real one.

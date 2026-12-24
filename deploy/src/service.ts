@@ -1,6 +1,9 @@
 import { fork, spawnSync } from "node:child_process";
 import { once } from "node:events";
+import { existsSync } from "node:fs";
+import { get, type IncomingMessage } from "node:http";
 import { join } from "node:path";
+import { json } from "node:stream/consumers";
 import { howTo } from "./command.ts";
 import type { Config } from "./config.ts";
 import { fieldsOf, folderOf, Problem, type Home } from "./home.ts";
@@ -30,6 +33,14 @@ export interface CommandResult {
   stderr: string;
 }
 
+/** What lives for a moment has less room, so it is cleaned more often. For one person that is not noticed, and it takes 15 to 40 MB less. */
+const LESS_MEMORY = ["--max-semi-space-size=1"];
+
+/** What Node compiles stays with the release, for the next start: see `launcher.mjs`. The repository is left as it is. */
+function environmentFor(folder: string): NodeJS.ProcessEnv {
+  return existsSync(join(folder, "release.json")) ? { ...process.env, NODE_COMPILE_CACHE: join(folder, "cache") } : process.env;
+}
+
 function cliOf(folder: string): string {
   return join(folder, "packages", "server", "src", "cli.ts");
 }
@@ -45,7 +56,7 @@ export function startArguments(home: Home, folder: string, { dataDirectory, port
 /** Starts the service of a release. It stops when this process ends, in whatever way. */
 export function launch(home: Home, folder: string, args: readonly string[]): Running {
   const child = fork(cliOf(folder), [...args], {
-    cwd: home.folder, execArgv: ["--import", new URL("leash.ts", import.meta.url).href], silent: true, windowsHide: true,
+    cwd: home.folder, execArgv: ["--import", new URL("leash.ts", import.meta.url).href, ...LESS_MEMORY], env: environmentFor(folder), silent: true, windowsHide: true,
   });
   let said = "";
   child.stdout?.resume();
@@ -63,7 +74,7 @@ export function launch(home: Home, folder: string, args: readonly string[]): Run
 
 /** Runs one of its commands until it ends. */
 export function runCommand(folder: string, args: readonly string[], input = ""): CommandResult {
-  const { status, stdout, stderr, error } = spawnSync(process.execPath, [cliOf(folder), ...args], { encoding: "utf8", input, windowsHide: true });
+  const { status, stdout, stderr, error } = spawnSync(process.execPath, [cliOf(folder), ...args], { encoding: "utf8", input, env: environmentFor(folder), windowsHide: true });
   if (error !== undefined) throw error;
   return { isWell: status === 0, stdout, stderr };
 }
@@ -85,8 +96,11 @@ export function copyStudy(home: Home, id: string, { dataDirectory }: Config): st
 /** Whether the service of a release is there. It asks for the smallest thing, and nothing of the study. */
 export async function isAnswering(url: string, id: string): Promise<boolean> {
   try {
-    const answer = await fetch(new URL("release.json", url), { signal: AbortSignal.timeout(ANSWER_MS) });
-    return answer.ok && fieldsOf(await answer.json(), "release.json")["id"] === id;
+    // Not `fetch`, which takes more memory: this runs all the time that Atril does.
+    const answer = await new Promise<IncomingMessage>((resolve, reject) => {
+      get(new URL("release.json", url), { agent: false, signal: AbortSignal.timeout(ANSWER_MS) }, resolve).on("error", reject);
+    });
+    return answer.statusCode === 200 && fieldsOf(await json(answer), "release.json")["id"] === id;
   } catch {
     return false;
   }

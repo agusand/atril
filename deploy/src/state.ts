@@ -1,12 +1,12 @@
 import { join } from "node:path";
 import { namesIn } from "../../packages/server/src/copies.ts";
 import { aheadOf, backupsAnswer, type BackupsAnswer } from "../../packages/server/src/protocol.ts";
-import { urlOf } from "./change.ts";
 import { howTo, howToDeploy } from "./command.ts";
-import type { Config } from "./config.ts";
+import { urlOf, type Config } from "./config.ts";
 import { ask, type Status } from "./control.ts";
 import { readErrors, readGivenUp } from "./errors.ts";
-import { folderOf, readRelease, type Home, type Releases } from "./home.ts";
+import { folderOf, readRelease, readReleases, type Home, type Releases } from "./home.ts";
+import { OPEN, TURN_OFF } from "./menu.ts";
 import { whyNotServing } from "./service.ts";
 import { dateInSpanish, reasonIn, remedyFor } from "./spanish.ts";
 import { hasTask } from "./windows-task.ts";
@@ -26,12 +26,20 @@ export async function describeState(home: Home, config: Config, { active, previo
     `En tus otros dispositivos: ${config.publicAddress === null ? "no está publicado" : `${config.publicAddress}/`}`,
     `Tu estudio: ${config.dataDirectory}`,
     ...(copies === undefined ? describeNames(home, config) : describeCopies(home, copies)),
-    `Arranca con Windows: ${hasTask(home) ? "sí" : `no. Se arregla con: ${howToDeploy()}`}`,
+    sayHowItStarts(home, config),
   ];
   const errors = readErrors(home).slice(-SHOWN_ERRORS);
   lines.push(errors.length === 0 ? "Últimos errores: ninguno" : "Últimos errores:", ...errors.map(({ time, said }) => `  ${dateInSpanish(time)}: ${reasonIn(said)}${remedyFor(home, said)}`));
   if (errors.length > 0) lines.push(`  El detalle, en inglés, está en ${home.errors} y en ${join(config.dataDirectory, "service.log")}`);
   return lines.join("\n");
+}
+
+export function sayHowItStarts(home: Home, { startsWithWindows }: Config): string {
+  if (startsWithWindows === null) return "Cómo se prende: te lo pregunta al instalarlo";
+  const change = (inicio: string) => howTo(home, `configurar --inicio ${inicio}`);
+  const broken = readReleases(home) !== undefined && !hasTask(home) ? `. Falta su tarea en Windows, así que no se puede prender. Se arregla con: ${howToDeploy()}` : "";
+  if (startsWithWindows) return `Se prende solo, al entrar a Windows${broken}. Para prenderlo vos: ${change("a-mano")}`;
+  return `Se prende a mano, con "${OPEN}" y "${TURN_OFF}" en el menú Inicio${broken}. Para que se prenda solo: ${change("con-windows")}`;
 }
 
 function sayWhetherItRuns(home: Home, status: Status | undefined, why: string | undefined, hasOther: boolean): string[] {
@@ -52,7 +60,7 @@ function sayWhetherItRuns(home: Home, status: Status | undefined, why: string | 
 export function nameRelease(home: Home, id: string): string {
   const release = readRelease(folderOf(home, id));
   if (release === undefined) return `${id} (falta su carpeta)`;
-  return `${dateInSpanish(release.builtAt)} (${release.commit}${release.hasUncommitted ? ", con cambios sin guardar en Git" : ""})`;
+  return `${dateInSpanish(release.builtAt)} (${release.commit.slice(0, 7)}${release.hasUncommitted ? ", con cambios sin guardar en Git" : ""})`;
 }
 
 /** Only the service can say more. The names are enough to know of when they are. */

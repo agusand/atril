@@ -1,23 +1,26 @@
+import { spawn } from "node:child_process";
 import { renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { createInterface } from "node:readline/promises";
+import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { changeRelease, ensureRunning, stop, urlOf, versionOf } from "./change.ts";
-import { changeConfig, readConfig, type Config } from "./config.ts";
+import { changeRelease, ensureRunning, stop, versionOf } from "./change.ts";
+import { askPerson, isConfirmed } from "./ask-person.ts";
+import { changeConfig, readConfig, urlOf, type Config } from "./config.ts";
 import { howTo, howToDeploy } from "./command.ts";
 import { alone, ask } from "./control.ts";
-import { forgetGivenUp, noteError } from "./errors.ts";
+import { forgetGivenUp } from "./errors.ts";
 import { folderOf, homeFrom, Problem, readReleases, type Home, type Releases } from "./home.ts";
 import { findOlderCopy } from "./older-copy.ts";
-import { runCommand } from "./service.ts";
+import { menuOf, OPEN, removeMenu } from "./menu.ts";
+import { copyStudy, runCommand } from "./service.ts";
 import { dateInSpanish, explain, inSpanish, remedyFor, sayChanges } from "./spanish.ts";
-import { describeState, nameRelease } from "./state.ts";
-import { supervise } from "./supervisor.ts";
+import { describeState, nameRelease, sayHowItStarts } from "./state.ts";
 import { update } from "./update.ts";
-import { deleteTask, hasTask, runTask } from "./windows-task.ts";
+import { deleteTask, hasTask, registerTask, runTask } from "./windows-task.ts";
 
 const options = {
+  inicio: { type: "string", says: "Cómo se prende: con-windows o a-mano" },
   "primera-vez": { type: "boolean", says: "Crea el estudio. Solo la primera vez en esta computadora" },
   "sin-pruebas": { type: "boolean", says: "Saltea las pruebas. Los tipos y el contenido se revisan igual" },
   datos: { type: "string", says: "Carpeta donde vive tu estudio" },
@@ -26,6 +29,9 @@ const options = {
   segunda: { type: "string", says: "Otra carpeta para las copias, mejor en otro disco, o \"ninguna\"" },
 } as const;
 type Option = keyof typeof options;
+
+/** Long enough to read, in a window that then closes, that it is off. */
+const READ_MS = 2500;
 
 /** Something wrong in what was typed. */
 class UsageError extends Error {}
@@ -41,16 +47,21 @@ type Values = ReturnType<typeof read>["values"];
 const commands: Readonly<Record<string, Command>> = {
   actualizar: {
     says: "Pone en uso lo que hay en el proyecto (es lo mismo que npm run deploy)", options: ["primera-vez", "sin-pruebas"],
-    run: (home, values) => alone(home, () => update(home, configOf(home), { isFirst: values["primera-vez"] ?? false, skipTests: values["sin-pruebas"] ?? false })),
+    run: (home, values) => alone(home, async () => update(home, await withStart(home, configOf(home)), { isFirst: values["primera-vez"] ?? false, skipTests: values["sin-pruebas"] ?? false })),
   },
-  configurar: { says: "Muestra la configuración, o cambia lo que le digas", options: ["datos", "puerto", "publica", "segunda"], run: configure },
+  configurar: {
+    says: "Muestra la configuración, o cambia lo que le digas", options: ["datos", "puerto", "publica", "segunda", "inicio"],
+    // How it starts is also in the scheduled task, which an update writes too.
+    run: (home, values) => values.inicio === undefined ? configure(home, values) : alone(home, () => configure(home, values)),
+  },
   estado: { says: "Dice si está andando, con qué versión, cuándo fue la última copia y qué falló", run: async (home) => console.log(await describeState(home, ...installed(home))) },
-  parar: { says: "Lo para hasta que lo arranques o vuelvas a entrar a Windows", run: (home) => alone(home, () => halt(home)) },
-  arrancar: { says: "Lo arranca", run: (home) => alone(home, () => startAgain(home)) },
+  parar: { says: "Hace una copia de lo que anotaste y lo apaga", run: (home) => alone(home, () => halt(home)) },
+  arrancar: { says: "Lo prende", run: (home) => alone(home, () => startAgain(home)) },
   volver: { says: "Vuelve a la versión que estaba antes. Otra vez volver lleva a la nueva", run: (home) => alone(home, () => goBack(home)) },
   recuperar: { says: "Recupera el estudio desde la última copia buena. Primero te dice qué cambiaría y te pregunta", run: (home) => alone(home, () => recover(home)) },
   desinstalar: { says: "Saca el programa de esta computadora. No toca tu estudio ni sus copias", run: (home) => alone(home, () => uninstall(home)) },
-  supervise: { run: keepRunning },
+  "open-from-menu": { run: (home) => fromMenu(home, () => openApplication(home)) },
+  "stop-from-menu": { run: (home) => fromMenu(home, () => turnOff(home)) },
 };
 
 try {
@@ -104,19 +115,63 @@ function installed(home: Home): [Config, Releases] {
   return [config, releases];
 }
 
-async function configure(home: Home, { datos, puerto, publica, segunda }: Values): Promise<void> {
+async function configure(home: Home, { datos, puerto, publica, segunda, inicio }: Values): Promise<void> {
   const said = { ...(datos !== undefined && { datos }), ...(puerto !== undefined && { puerto }), ...(publica !== undefined && { publica }), ...(segunda !== undefined && { segunda }) };
-  const { dataDirectory, port, publicAddress, second } = changeConfig(home, said, process.env);
-  console.log(`Tu estudio: ${dataDirectory}\nPuerto: ${port}\nDirección pública: ${publicAddress ?? "ninguna"}\nSegunda carpeta para las copias: ${second ?? "ninguna"}\nGuardado en ${home.config}`);
+  const config = changeConfig(home, { ...said, ...(inicio !== undefined && { inicio }) }, process.env);
+  if (inicio !== undefined && readReleases(home) !== undefined) registerTask(home, config.startsWithWindows === true);
+  const { dataDirectory, port, publicAddress, second } = config;
+  console.log(`Tu estudio: ${dataDirectory}\nPuerto: ${port}\nDirección pública: ${publicAddress ?? "ninguna"}\nSegunda carpeta para las copias: ${second ?? "ninguna"}\n${sayHowItStarts(home, config)}\nGuardado en ${home.config}`);
   if (Object.keys(said).length > 0 && await ask(home, "status") !== undefined) console.log(`Para que valga, escribí esto, una línea y después la otra:\n  ${howTo(home, "parar")}\n  ${howTo(home, "arrancar")}`);
 }
 
+/** The first installation asks how it starts, before it does anything. */
+async function withStart(home: Home, config: Config): Promise<Config> {
+  if (config.startsWithWindows !== null) return config;
+  console.log("¿Cómo querés que se prenda Atril?\n\n" +
+    "  1. Solo, cuando entrás a Windows.\n     Está siempre listo, también desde tus otros dispositivos. Ocupa unos 100 MB de memoria todo el tiempo, aunque no estudies.\n\n" +
+    `  2. A mano, cuando vas a estudiar.\n     Se prende y se apaga con doble clic, en el menú Inicio. Apagado no ocupa memoria, pero tampoco se abre desde tus otros dispositivos.\n\n` +
+    "Lo podés cambiar cuando quieras.");
+  const answer = (await askPerson("Escribí 1 o 2: ")).trim();
+  if (answer === "1" || answer === "2") {
+    console.log("Anotado.\n");
+    return changeConfig(home, { inicio: answer === "1" ? "con-windows" : "a-mano" }, process.env);
+  }
+  throw new Problem(`No entendí cuál querés, así que no seguí. No cambié nada. Probá de nuevo, o decilo antes con una de estas:\n  ${howTo(home, "configurar --inicio con-windows")}\n  ${howTo(home, "configurar --inicio a-mano")}`);
+}
+
+/** The window of a shortcut closes when this ends, so a failure waits until it is read. */
+async function fromMenu(home: Home, work: () => Promise<void>): Promise<void> {
+  try {
+    await alone(home, work);
+  } catch (error) {
+    console.error(explain(error));
+    await askPerson("\nApretá Enter para cerrar esta ventana. ");
+    process.exitCode = 1;
+  }
+}
+
+async function openApplication(home: Home): Promise<void> {
+  console.log("Prendiendo Atril…");
+  await startAgain(home);
+  // The program of Windows that opens an address in the browser of the person.
+  spawn(join(process.env["SystemRoot"] ?? "C:\\Windows", "System32", "rundll32.exe"), ["url.dll,FileProtocolHandler", urlOf(configOf(home))], { detached: true, stdio: "ignore" }).unref();
+}
+
+async function turnOff(home: Home): Promise<void> {
+  console.log("Apagando Atril…");
+  await halt(home);
+  await setTimeout(READ_MS);
+}
+
 async function halt(home: Home): Promise<void> {
-  installed(home);
+  const [config, { active }] = installed(home);
   const wasRunning = await stop(home);
   // Whoever stops it knows that it is stopped.
   forgetGivenUp(home);
-  console.log(wasRunning ? `Atril quedó parado. Vuelve a arrancar solo cuando entres a Windows, o con: ${howTo(home, "arrancar")}` : "Atril ya estaba parado.");
+  if (!wasRunning) return console.log("Atril ya estaba parado.");
+  console.log(`Atril quedó parado. ${config.startsWithWindows ? "Vuelve a prenderse solo cuando entres a Windows. Para prenderlo antes" : "Para prenderlo"}: "${OPEN}" en el menú Inicio, o ${howTo(home, "arrancar")}`);
+  // The service copies when it starts and each day. Whoever studies for an hour and stops it would have today's work only in one place.
+  if (copyStudy(home, active, config) !== null) console.log("Lo que anotaste ya está en una copia.");
 }
 
 async function startAgain(home: Home): Promise<void> {
@@ -141,9 +196,9 @@ async function goBack(home: Home): Promise<void> {
     if (!await isConfirmed()) return console.log("No cambié nada.");
   }
   const changed = await changeRelease(home, { to: previous, start: () => runTask(home), ...(copy === undefined ? {} : { restore: copy.file }) });
-  if (changed.status === "changed") return console.log(`Listo. Atril está andando con la versión del ${nameRelease(home, previous)}.`);
+  if (changed.status === "changed") return console.log(`Listo. Atril quedó ${await ask(home, "status") === undefined ? "apagado, " : "andando "}con la versión del ${nameRelease(home, previous)}.`);
   throw new Problem(`La otra versión no arrancó bien. ${changed.problem}\n${
-    changed.status === "returned" ? "Dejé la que estaba, que sigue andando." : `Para ver qué pasa: ${howTo(home, "estado")}`}`);
+    changed.status === "returned" ? "Dejé la que estaba, que funciona." : `Para ver qué pasa: ${howTo(home, "estado")}`}`);
 }
 
 /**
@@ -151,7 +206,7 @@ async function goBack(home: Home): Promise<void> {
  * and the service decides again what it has to put back.
  */
 async function recover(home: Home): Promise<void> {
-  const { dataDirectory, second } = configOf(home);
+  const { dataDirectory, second, startsWithWindows } = configOf(home);
   const active = readReleases(home)?.active;
   const folder = active === undefined ? fileURLToPath(new URL("../..", import.meta.url)) : folderOf(home, active);
   const run = (answer = "") => {
@@ -176,7 +231,7 @@ async function recover(home: Home): Promise<void> {
     failure = error;
     throw error;
   } finally {
-    if (wasRunning || (active !== undefined && hasTask(home))) {
+    if (wasRunning || (active !== undefined && startsWithWindows === true && hasTask(home))) {
       if (failure === undefined) await startAgain(home);
       // What it throws here would hide why the study could not be recovered.
       else await startAgain(home).catch((error: unknown) => { console.error(explain(error)); });
@@ -187,6 +242,7 @@ async function recover(home: Home): Promise<void> {
 async function uninstall(home: Home): Promise<void> {
   await stop(home);
   deleteTask(home);
+  removeMenu(menuOf(home));
   for (const path of [home.releases, home.rehearsal, home.state, home.errors, home.gaveUp, home.launcher, home.command]) {
     rmSync(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
@@ -204,25 +260,4 @@ async function uninstall(home: Home): Promise<void> {
   if (config === undefined) return;
   const { dataDirectory, second } = config;
   console.log(`Tu estudio y sus copias siguen en ${dataDirectory}${second === null ? "" : ` y en ${second}`}. No los toqué.\nLa configuración quedó en ${home.config}`);
-}
-
-/** Anything that is not a clear yes is a no, also when nobody can answer. */
-async function isConfirmed(): Promise<boolean> {
-  const input = createInterface({ input: process.stdin, output: process.stdout });
-  const closed = new Promise<string>((resolve) => { input.once("close", () => resolve("")); });
-  try {
-    return /^\s*s[ií]\s*$/i.test(await Promise.race([input.question("Escribí sí para hacerlo, o cualquier otra cosa para dejar todo como está: "), closed]));
-  } finally {
-    input.close();
-  }
-}
-
-/** What the scheduled task runs. Nobody sees what it writes. */
-async function keepRunning(home: Home): Promise<void> {
-  try {
-    process.exitCode = await supervise(home);
-  } catch (error) {
-    noteError(home, error instanceof Error ? error.message : String(error));
-    throw error;
-  }
 }

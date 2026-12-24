@@ -53,4 +53,14 @@ it("tests what was deployed without tests in the next update that does not skip 
   assert.deepEqual(update("--sin-pruebas"), []);
   assert.deepEqual(update(), [server, web, deploy]);
   assert.deepEqual(update(), []);
+
+  // What an answer said when it was seen has to be in Git.
+  writeFileSync(asked, "");
+  const releases = releasesIn(home);
+  writeFileSync(join(project, "content", "física nueva.yaml"), "x: 1\n");
+  const { status, stderr } = spawnSync(process.execPath, [join(project, "deploy/src/cli.ts"), "actualizar"], { encoding: "utf8", env: { ...process.env, ATRIL_HOME: home.folder, npm_execpath: npm } });
+  assert.equal(status, 1);
+  assert.match(stderr, /content\/física nueva\.yaml[^]*Atril sigue como estaba/);
+  assert.equal(readFileSync(asked, "utf8"), "");
+  assert.deepEqual(releasesIn(home), releases);
 });

@@ -24,8 +24,8 @@ export async function place(t: TestContext): Promise<Place> {
   const home = homeFrom({ ATRIL_HOME: join(root, "programa") });
   const data = join(root, "estudio");
   const port = await freePort();
-  writeJson(home.config, { dataDirectory: data, port, publicAddress: null, second: null });
-  copyFileSync(new URL("../src/launcher.mts", import.meta.url), home.launcher);
+  writeJson(home.config, { dataDirectory: data, port, publicAddress: null, second: null, startsWithWindows: true });
+  copyFileSync(new URL("../src/launcher.mjs", import.meta.url), home.launcher);
   t.after(async () => {
     await ask(home, "stop");
     rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
@@ -59,7 +59,7 @@ export function pretend(home: Home, id: string, {
   const folder = folderOf(home, id);
   const [server, deploy] = [join(folder, "packages/server/src"), join(folder, "deploy/src")];
   for (const path of [server, deploy]) mkdirSync(path, { recursive: true });
-  writeFileSync(join(deploy, "cli.ts"), `await import(${JSON.stringify(new URL("../src/cli.ts", import.meta.url).href)});`);
+  for (const entry of ["cli.ts", "keep-running.ts"]) writeFileSync(join(deploy, entry), `await import(${JSON.stringify(new URL(`../src/${entry}`, import.meta.url).href)});`);
   writeFileSync(join(server, "cli.ts"), `
     import { appendFileSync } from "node:fs";
     import { createServer } from "node:http";

@@ -1,6 +1,5 @@
 import { setTimeout } from "node:timers/promises";
-import { urlOf } from "./change.ts";
-import { readConfig } from "./config.ts";
+import { readConfig, urlOf } from "./config.ts";
 import { answer, type Status } from "./control.ts";
 import { forgetGivenUp, noteError, noteGivenUp } from "./errors.ts";
 import { folderOf, Problem, readReleases, type Home } from "./home.ts";

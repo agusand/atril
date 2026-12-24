@@ -13,7 +13,7 @@ function installedIn(t: TestContext, name: string): Home {
   t.after(() => { rmSync(root, { recursive: true, force: true }); });
   const home = homeFrom({ ATRIL_HOME: join(root, name) });
   mkdirSync(home.folder);
-  copyFileSync(new URL("../src/launcher.mts", import.meta.url), home.launcher);
+  copyFileSync(new URL("../src/launcher.mjs", import.meta.url), home.launcher);
   pretend(home, "one");
   activate(home, "one");
   writeCommand(home);

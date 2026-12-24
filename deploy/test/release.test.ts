@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { assemble, changedParts, discardOld, sourcesOf } from "../src/assemble.ts";
@@ -8,6 +8,7 @@ import { changeRelease, stop } from "../src/change.ts";
 import { readConfig } from "../src/config.ts";
 import { folderOf, readRelease, readReleases, releasesIn } from "../src/home.ts";
 import { createStudy, rehearse } from "../src/rehearse.ts";
+import { noteContent } from "../src/installed-contents.ts";
 import { inSpanish } from "../src/spanish.ts";
 import { activate, place, pretend, repository, served } from "./fixtures.ts";
 
@@ -25,7 +26,7 @@ describe("a release", () => {
     const folder = folderOf(home, id);
     assert.deepEqual(readRelease(folder)?.sources, sourcesOf(repository));
     const packages = readdirSync(join(folder, "node_modules"));
-    assert.ok(packages.includes("hono") && !packages.includes("vite") && !packages.includes("typescript"));
+    assert.ok(packages.includes("hono") && existsSync(join(folder, "node_modules/zod/LICENSE")) && !existsSync(join(folder, "node_modules/zod/src/index.ts")) && !packages.includes("vite") && !packages.includes("typescript"));
     assert.equal(realpathSync(join(folder, "node_modules", "academic-content")), realpathSync(join(folder, "packages", "academic-content")));
 
     const config = readConfig(home);
@@ -35,6 +36,16 @@ describe("a release", () => {
     await createStudy(home, config, id);
     assert.deepEqual(await changeRelease(home, { to: id, start }), { status: "changed" });
     assert.equal(await served(url), id);
+    // What was compiled is kept with the release, so that running it does not need the compiler.
+    assert.ok(readdirSync(join(folder, "cache")).length > 0);
+
+    await noteContent(data, { release: id, folder, commit: "a".repeat(40), now: new Date(0) });
+    await noteContent(data, { release: "other", folder, commit: "b".repeat(40), now: new Date(1) });
+    const { contentFingerprint } = await (await fetch(`${url}api/1/content`)).json() as { contentFingerprint: string };
+    assert.deepEqual(readFileSync(join(data, "installed-contents.jsonl"), "utf8").trimEnd().split("\n").map((line): unknown => JSON.parse(line)), [
+      { installedAt: "1970-01-01T00:00:00.000Z", contentFingerprint, commit: "a".repeat(40), release: id },
+      { installedAt: "1970-01-01T00:00:00.001Z", contentFingerprint, commit: "b".repeat(40), release: "other" },
+    ]);
 
     const stored = await fetch(`${url}api/1/changes`, {
       method: "POST", headers: { "content-type": "application/json" },

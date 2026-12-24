@@ -3,8 +3,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
 import { changeRelease, ensureRunning, stop } from "../src/change.ts";
+import { readConfig } from "../src/config.ts";
 import { ask } from "../src/control.ts";
-import { Problem, readReleases } from "../src/home.ts";
+import { Problem, readReleases, writeJson } from "../src/home.ts";
 import { copyStudy } from "../src/service.ts";
 import { activate, place, pretend, served, until, type Pretended } from "./fixtures.ts";
 
@@ -134,8 +135,19 @@ describe("a change of release", () => {
       backupSays: "Copy: nothing is recorded yet.\nAttention: a copy of January 15, 2027, with 6 changes, has 6 that this study does not have.\n" +
         'If you put an older study back on purpose, run this and it is not said again:\n  node "cli.ts" keep personal-2027-01-15T08-01-40-000Z.db',
     });
-    assert.equal(copyStudy(home, "one", { dataDirectory: data, port: 1, publicAddress: null, second: null }), null);
+    assert.equal(copyStudy(home, "one", { dataDirectory: data, port: 1, publicAddress: null, second: null, startsWithWindows: null }), null);
   });
+
+  for (const [startsWithWindows, after] of [[true, "new"], [false, undefined]] as const) {
+    it(`leaves it ${startsWithWindows ? "running when it starts with Windows" : "stopped when it is started by hand"} if it was stopped`, async (t) => {
+      const { home, url, start } = await installed(t, {});
+      await stop(home);
+      writeJson(home.config, { ...readConfig(home), startsWithWindows });
+      assert.deepEqual(await changeRelease(home, { to: "new", start }), { status: "changed" });
+      assert.equal(readReleases(home)?.active, "new");
+      assert.equal(await served(url), after);
+    });
+  }
 
   it("says whether there was something to stop", async (t) => {
     const { home, url } = await installed(t, {});

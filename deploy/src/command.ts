@@ -27,5 +27,5 @@ export function howToDeploy(options = ""): string {
 
 export function writeCommand({ command }: Home): void {
   // `(goto)` ends the file before Node starts, because uninstalling deletes it. The rest of the line still runs, and gives its exit code.
-  writeWhole(command, `@(goto) 2>nul & "${process.execPath}" "%~dp0atril.mts" %*\r\n`);
+  writeWhole(command, `@(goto) 2>nul & "${process.execPath}" "%~dp0atril.mjs" %*\r\n`);
 }

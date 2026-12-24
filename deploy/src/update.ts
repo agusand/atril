@@ -1,13 +1,15 @@
 import { copyFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { assemble, changedParts, discardOld, npm, sourcesOf } from "./assemble.ts";
-import { changeRelease, urlOf, type Changed } from "./change.ts";
+import { assemble, changedParts, discardOld, npm, sourcesOf, uncommittedIn } from "./assemble.ts";
+import { changeRelease, type Changed } from "./change.ts";
 import { howTo, howToDeploy, writeCommand } from "./command.ts";
-import type { Config } from "./config.ts";
+import { urlOf, type Config } from "./config.ts";
 import { ask } from "./control.ts";
 import { checkPortIsFree } from "./free-port.ts";
 import { folderOf, Problem, readRelease, readReleases, type Home, type Release } from "./home.ts";
+import { NAMED_BY_FINGERPRINT, noteContent } from "./installed-contents.ts";
+import { menuOf, OPEN, removeMenu, TURN_OFF, writeMenu } from "./menu.ts";
 import { createStudy, discardRehearsal, rehearse } from "./rehearse.ts";
 import { copyStudy } from "./service.ts";
 import { explain } from "./spanish.ts";
@@ -27,29 +29,49 @@ export async function update(home: Home, config: Config, options: UpdateOptions)
   if (existsSync(join(repository, "release.json"))) throw new Problem(`Actualizar se hace desde el proyecto, con: ${howToDeploy()}`);
   const before = readReleases(home);
   if (options.isFirst && before !== undefined) throw new Problem(`Atril ya está instalado y tiene un estudio. Para actualizarlo: ${howToDeploy()}`);
+  checkContentIsCommitted();
   if (await ask(home, "status") === undefined) await checkPortIsFree(config.port);
   discardOld(home);
   discardRehearsal(home);
 
+  const note = ({ id, commit }: Release) => noteContent(config.dataDirectory, { release: id, folder: folderOf(home, id), commit, now: new Date() });
   const release = await orSayNothingChanged(home, async () => {
     const prepared = await prepare(home, before === undefined ? undefined : readRelease(folderOf(home, before.active)), options);
     await tryWithCopy(home, config, prepared.id, before?.active ?? prepared.id, options.isFirst);
+    if (!options.isFirst) await note(prepared);
     return prepared;
   });
   if (options.isFirst) {
-    await step("Creo el estudio", () => createStudy(home, config, release.id)).catch((error: unknown) => {
+    await step("Creo el estudio", async () => {
+      await createStudy(home, config, release.id);
+      await note(release);
+    }).catch((error: unknown) => {
       throw new Problem(`${explain(error)}\n\nAtril no quedó instalado. Si el estudio llegó a crearse, seguí con: ${howToDeploy()}`, { cause: error });
     });
   }
-  copyFileSync(new URL("launcher.mts", import.meta.url), home.launcher);
+  copyFileSync(new URL("launcher.mjs", import.meta.url), home.launcher);
   writeCommand(home);
-  registerTask(home);
+  registerTask(home, config.startsWithWindows === true);
+  writeMenu(home, menuOf(home));
   const changed = await step("Cambio a la versión nueva y miro que conteste", () => changeRelease(home, { to: release.id, start: () => runTask(home) }), ({ status }) => status === "changed");
-  if (changed.status === "nothing-before") deleteTask(home);
+  if (changed.status === "nothing-before") {
+    deleteTask(home);
+    removeMenu(menuOf(home));
+  }
   if (changed.status !== "changed") throw new Problem(sayFailure(home, changed));
   discardOld(home);
-  console.log(`\nListo. Atril quedó andando con la versión del ${nameRelease(home, release.id)}.\nEn esta computadora: ${urlOf(config)}`);
-  if (config.publicAddress !== null) console.log(`En tus otros dispositivos: ${config.publicAddress}/`);
+  const isRunning = await ask(home, "status") !== undefined;
+  console.log(`\nListo. Atril quedó ${isRunning ? "andando" : "instalado y apagado"}, con la versión del ${nameRelease(home, release.id)}.`);
+  console.log(isRunning ? `En esta computadora: ${urlOf(config)}` : `Para estudiar, buscá "${OPEN}" en el menú Inicio. Al terminar, "${TURN_OFF}".`);
+  if (isRunning && config.publicAddress !== null) console.log(`En tus otros dispositivos: ${config.publicAddress}/`);
+}
+
+/** The study keeps the fingerprint of what one had in view, and only Git says what that was. */
+function checkContentIsCommitted(): void {
+  const changed = uncommittedIn(repository, NAMED_BY_FINGERPRINT);
+  if (changed.length === 0) return;
+  throw new Problem(`Hay cambios sin guardar en Git en los programas de estudio:\n${changed.map((file) => `  ${file}`).join("\n")}\n` +
+    "Si se usaran así, más adelante nadie podría saber qué decía una respuesta cuando la viste. Hay que guardarlos en Git (git commit) y probar de nuevo.\nAtril sigue como estaba.");
 }
 
 async function prepare(home: Home, active: Release | undefined, { skipTests }: UpdateOptions): Promise<Release> {
@@ -84,7 +106,7 @@ function sayFailure(home: Home, { status, problem }: Exclude<Changed, { status: 
   const why = `La versión nueva no arrancó bien. ${problem}`;
   switch (status) {
     case "returned":
-      return `${why}\nVolví a la versión anterior, que está andando. El estudio está como estaba.`;
+      return `${why}\nVolví a la versión anterior, que funciona. El estudio está como estaba.`;
     case "not-returned":
       return `${why}\nVolví a la versión anterior, pero tampoco contesta. El estudio no se borró. Mirá qué pasa con: ${howTo(home, "estado")}`;
     case "newer-study":
