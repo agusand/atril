@@ -2,8 +2,6 @@
 
 The base that every program shares: the validated content and the personal state of the learner, kept apart. It has no interface, no HTTP and no tutor yet.
 
-**Do not record real progress yet:** see [Before real use](#before-real-use).
-
 ```ts
 import { createStudy, openStudy } from "server";
 
@@ -202,6 +200,7 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 | `keepStudy({ dataDirectory, second }, isThatOne)` | Keeps the answer that the person knows what that copy has and the study does not |
 | `planRecovery({ dataDirectory, second })` | Finds the copy to put back, and says what each side would lose |
 | `restoreBackup({ file, dataDirectory, replace, isLossKnown, now })` | Puts a copy in the place of `personal.db` |
+| `exportStudy({ dataDirectory, folder })` | Writes everything as text, in a new folder |
 
 **A backup** is one file, `personal-<UTC time>.db`, with everything in `personal.db`. It is written aside, read whole, forced to the disk and renamed. A copy is not repeated while nothing changes. There is always one before a migration, and the migration does not start without it. Something can be recorded while it is made.
 
@@ -221,11 +220,7 @@ That answer is kept in `known-branches.json`, in the data folder, and not in the
 
 **Restoring** needs only the copy: titles are in it, and the content comes from its own files. It creates the folder if there is none, refuses while another process holds that folder (`in-use`), and refuses to replace a database without `replace`. What was there stays in the folder as `replaced-<time>-personal.db`, and `later` says how many of its changes the copy does not have. If it is interrupted between moving the old one and placing the new one, opening the study fails with `restore-interrupted`: restore again.
 
-## Before real use
-
-These must exist first:
-
-- **Export** that can be read without this application.
+**The export** depends only on `personal.db`, so the same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
 
 ## Not here yet
 
@@ -236,7 +231,7 @@ Still without a place to be recorded:
 - "needs review" for readings and activities;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: export, HTTP, interface, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: HTTP, interface, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;
