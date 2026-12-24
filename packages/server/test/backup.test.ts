@@ -4,10 +4,10 @@ import { once } from "node:events";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { describe, it } from "node:test";
+import { describe, it, type TestContext } from "node:test";
 import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { backupState, makeBackups } from "../src/index.ts";
+import { backupState, keepStudy, makeBackups } from "../src/index.ts";
 import { copyBefore } from "../src/backup.ts";
 import { holdCopies } from "../src/data-lock.ts";
 import { APPLICATION_ID, MIGRATIONS } from "../src/personal-schema.ts";
@@ -15,10 +15,13 @@ import { Database, migrate } from "../src/storage.ts";
 import { changeLetter, damage, day, files, NOW, pragma, studied, text } from "./copies.ts";
 import { accepted, ready, RECEIVED, record, stamp, task } from "./fixtures.ts";
 
+/** The copies have nothing that the study does not have. */
+const EQUAL = { apart: 0, ahead: null };
+
 describe("a backup", () => {
   it("is one dated file that is complete, also while the study is open", async (t) => {
     const { backUp, copies, copy } = await studied(t);
-    assert.deepEqual(backUp(), { main: { status: "made", file: `personal-${NOW}.db`, changes: 5, notDeleted: [], apart: 0 }, second: null });
+    assert.deepEqual(backUp(), { main: { status: "made", file: `personal-${NOW}.db`, changes: 5, notDeleted: [], ...EQUAL }, second: null });
     assert.deepEqual(copies(), [`personal-${NOW}.db`]);
     assert.equal(pragma(copy(), "application_id"), APPLICATION_ID);
     assert.equal(pragma(copy(), "user_version"), MIGRATIONS.length);
@@ -32,20 +35,20 @@ describe("a backup", () => {
       database.exec("PRAGMA cache_size = 1; BEGIN; UPDATE change SET field = printf('%.*c', 100000, 'x')"); process.kill(process.pid, "SIGKILL");`;
     spawnSync(process.execPath, ["-e", crash, personal]);
     assert.ok(existsSync(`${personal}-journal`));
-    assert.deepEqual(backUp().main, { status: "made", file: `personal-${NOW}.db`, changes: 5, notDeleted: [], apart: 0 });
+    assert.deepEqual(backUp().main, { status: "made", file: `personal-${NOW}.db`, changes: 5, notDeleted: [], ...EQUAL });
   });
 
   it("is not repeated while nothing changes, nor made of nothing", async (t) => {
     const { backUp, copies, clock, study } = await studied(t);
     backUp();
     clock.now += day;
-    assert.deepEqual(backUp().main, { status: "unchanged", file: `personal-${NOW}.db`, changes: 5 });
+    assert.deepEqual(backUp().main, { status: "unchanged", file: `personal-${NOW}.db`, changes: 5, ...EQUAL });
     record(study, 6, task("physics.read", "pending"));
     assert.equal(backUp().main.status, "made");
     assert.equal(copies().length, 2);
 
     const other = await ready(t);
-    assert.deepEqual(makeBackups({ dataDirectory: other.dataDirectory, now: () => RECEIVED }).main, { status: "nothing-recorded" });
+    assert.deepEqual(makeBackups({ dataDirectory: other.dataDirectory, now: () => RECEIVED }).main, { status: "nothing-recorded", ...EQUAL });
     assert.ok(!existsSync(join(other.dataDirectory, "backups")));
   });
 
@@ -124,7 +127,7 @@ describe("a backup", () => {
     const report = backUp(second);
     assert.deepEqual(report.second, report.main);
     assert.deepEqual(Object.keys(files(second)), Object.keys(files(folder)));
-    const copy = { folder, last: "2027-01-15T08:01:40.000Z", copies: 1, sameVolume: true };
+    const copy = { folder, last: "2027-01-15T08:01:40.000Z", copies: 1, sameVolume: true, ...EQUAL };
     assert.deepEqual(backupState({ dataDirectory, second }), { main: copy, second: { ...copy, folder: second } });
     assert.deepEqual(backupState({ dataDirectory }), { main: copy, second: null });
 
@@ -135,7 +138,7 @@ describe("a backup", () => {
     assert.equal(other.main.status, "made");
     assert.ok(other.second?.status === "failed");
     assert.equal(other.second.code, "copy-failed");
-    assert.deepEqual(backupState({ dataDirectory, second: impossible }).second, { folder: impossible, last: null, copies: 0, sameVolume: false });
+    assert.deepEqual(backupState({ dataDirectory, second: impossible }).second, { folder: impossible, last: null, copies: 0, sameVolume: false, ...EQUAL });
   });
 
   it("is made before a migration, which does not start if it cannot be made", async (t) => {
@@ -188,7 +191,7 @@ describe("copies when something goes wrong", () => {
     clock.now -= day;
     assert.equal(backUp().main.status, "made");
     clock.now += 1;
-    assert.deepEqual(backUp().main, { status: "unchanged", file: `personal-${NOW}.db`, changes: 5 });
+    assert.deepEqual(backUp().main, { status: "unchanged", file: `personal-${NOW}.db`, changes: 5, ...EQUAL });
     assert.equal(copies().length, 2);
   });
 
@@ -284,6 +287,16 @@ describe("copies when something goes wrong", () => {
     assert.equal(copies().length, 2);
   });
 
+  it("notices that titles that a copy has are gone", async (t) => {
+    const { backUp, copies, dataDirectory } = await studied(t);
+    backUp();
+    const database = new DatabaseSync(join(dataDirectory, "personal.db"));
+    database.exec("DELETE FROM title WHERE title = 'Force'");
+    database.close();
+    assert.throws(() => backUp(), { code: "damaged", message: /titles.*gone/ });
+    assert.equal(copies().length, 1);
+  });
+
   it("makes another when a letter changed in the last one, and keeps that one", async (t) => {
     const { backUp, copies, copy, clock } = await studied(t);
     backUp();
@@ -331,5 +344,91 @@ describe("copies when something goes wrong", () => {
     assert.throws(() => makeBackups({ dataDirectory, second: dataDirectory, now: () => RECEIVED }), { code: "same-folder", message: /not a second place/ });
     assert.throws(() => makeBackups({ dataDirectory, second: join(dataDirectory, "..copies"), now: () => RECEIVED }), { code: "same-folder" });
     assert.throws(() => makeBackups({ dataDirectory, second: join(dataDirectory, "..", "data", "backups"), now: () => RECEIVED }), { code: "same-folder" });
+  });
+});
+
+describe("copies that have more than the study (N1, R1)", () => {
+  /** A study of 7 changes with two copies, whose place an older one of 5 takes. */
+  async function replaced(t: TestContext) {
+    const place = await studied(t);
+    const { study, backUp, copy, clock, dataDirectory, open } = place;
+    const personal = join(dataDirectory, "personal.db");
+    backUp();
+    const older = readFileSync(copy());
+    for (const number of [6, 7]) record(study, number, task("physics.read", "pending"));
+    clock.now += day;
+    backUp();
+    study.close();
+    writeFileSync(personal, older);
+    const { ahead } = backUp().main.status === "unchanged" ? backupState({ dataDirectory }).main : { ahead: null };
+    assert.ok(ahead);
+    const told = () => backupState({ dataDirectory }).main.ahead;
+    const keep = () => keepStudy({ dataDirectory }, ({ branch }) => branch?.digest === ahead.branch);
+    return { ...place, personal, older, ahead, told, keep, study: open() };
+  }
+
+  it("are told in every result and in the state, with what each one lacks, also after recording something", async (t) => {
+    const { study, backUp, told, ahead, create, personal } = await replaced(t);
+    const { branch } = ahead;
+    assert.match(branch, /^[0-9a-f]{64}$/);
+    const copy = { file: "personal-2027-01-16T08-01-40-000Z.db", time: "2027-01-16T08:01:40.000Z", changes: 7, missing: 2, later: 0, branch };
+    assert.deepEqual(backUp().main, { status: "unchanged", file: `personal-${NOW}.db`, changes: 5, apart: 1, ahead: copy });
+    assert.deepEqual(told(), copy);
+    for (const number of [8, 9, 10]) record(study, number, { ...text, value: { ...text.value, text: `duda ${number}` } });
+    assert.deepEqual(told(), { ...copy, later: 3 });
+    const { main } = backUp();
+    assert.deepEqual([main.status, main.apart, main.ahead], ["made", 1, { ...copy, later: 3 }]);
+
+    study.close();
+    renameSync(personal, `${personal}-old`);
+    const empty = create({ startOver: true });
+    const { status, apart, ahead: most } = backUp().main;
+    assert.deepEqual([status, apart, most?.missing, most?.later], ["nothing-recorded", 3, 8, 0]);
+    record(empty, 1, task("physics.read", "skipped"));
+    const { apart: all, ahead: still } = backUp().main;
+    assert.deepEqual([all, still?.missing, still?.later], [3, 8, 1]);
+  });
+
+  it("are not told again once the person says to know, whatever is recorded, until something else is lost", async (t) => {
+    const { study, backUp, told, keep, clock, personal, older, create, dataDirectory } = await replaced(t);
+    assert.equal(keepStudy({ dataDirectory }, () => false), false);
+    assert.ok(told());
+    assert.ok(keep());
+    assert.equal(told(), null);
+    for (const number of [8, 9]) record(study, number, task("physics.read", "completed"));
+    clock.now += day;
+    const { main } = backUp();
+    assert.deepEqual([main.status, main.apart, main.ahead], ["made", 1, null]);
+    // The older one takes its place once more: now it is other changes that were lost.
+    study.close();
+    writeFileSync(personal, older);
+    assert.deepEqual([told()?.missing, told()?.changes], [2, 7]);
+    assert.equal(told()?.time, new Date(clock.now).toISOString());
+    // One that is older still lacks more than what the person said to know, also of the first copy.
+    assert.ok(keepStudy({ dataDirectory }, ({ name }) => name === told()?.file));
+    assert.equal(told(), null);
+    renameSync(personal, `${personal}-old`);
+    create({ startOver: true });
+    assert.equal(told()?.missing, 7);
+  });
+
+  it("are told again if the study had them back and they are lost another time", async (t) => {
+    const { study, backUp, told, keep, clock, personal, older, copies, folder } = await replaced(t);
+    assert.ok(keep());
+    study.close();
+    writeFileSync(personal, readFileSync(join(folder, copies().at(-1) ?? "")));
+    clock.now += day;
+    assert.equal(backUp().main.status, "unchanged");
+    writeFileSync(personal, older);
+    assert.equal(told()?.missing, 2);
+  });
+
+  it("are told again if the answer cannot be read", async (t) => {
+    const { told, keep, dataDirectory } = await replaced(t);
+    assert.ok(keep());
+    writeFileSync(join(dataDirectory, "known-branches.json"), "{");
+    assert.equal(told()?.missing, 2);
+    assert.ok(keep());
+    assert.equal(told(), null);
   });
 });

@@ -35,6 +35,7 @@ study.close();
 | File | Holds | If it is lost |
 | --- | --- | --- |
 | `backups/` | Copies of `personal.db` | See [Copies](#copies) |
+| `known-branches.json` | What the person said to know that is missing in the study | It asks again |
 | `personal.db` | Current state, texts, journal, and what each thing was called when something was last recorded about it | Only a backup brings it back |
 | `content.db` | A copy of the last valid content | Delete it at will: it is built again from the files |
 
@@ -171,7 +172,7 @@ What a prompt or a question became follows from its activity or evaluation, as a
 | A file or folder is read-only | `read-only` |
 | A file is damaged | `damaged`. Nothing is repaired or deleted automatically. Everything is checked before each copy |
 
-Migrations of `personal.db` are the list in `src/personal-schema.ts`, numbered by position and tracked with `user_version`. Add new ones at the end and never edit one that was released. A migration can rebuild a table that others refer to: references are checked when it ends. One that changes what the journal says has to compute the digests again, from `src/journal-digest.ts`.
+Migrations of `personal.db` are the list in `src/personal-schema.ts`, numbered by position and tracked with `user_version`. Add new ones at the end and never edit one that was released. A migration can rebuild a table that others refer to: references are checked when it ends. One that changes what the journal says has to compute the digests again, from `src/journal-digest.ts`, and copies from before it would then look like another history: it has to say how to compare them.
 
 ## Size
 
@@ -196,17 +197,22 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 | Function | Does |
 | --- | --- |
 | `makeBackups({ dataDirectory, second, now })` | Copies `personal.db` to `backups/`, inside the data folder, and to a second folder if there is one |
-| `backupState({ dataDirectory, second })` | When the last copy of each folder was made, how many there are, and whether they are on the same volume as the data. `second` is null when there is no second folder |
+| `backupState({ dataDirectory, second })` | When the last copy of each folder was made, how many there are, whether they are on the same volume as the data, and how they compare with the study. `second` is null when there is no second folder |
+| `keepStudy({ dataDirectory, second }, isThatOne)` | Keeps the answer that the person knows what that copy has and the study does not |
 
 **A backup** is one file, `personal-<UTC time>.db`, with everything in `personal.db`. It is written aside, read whole, forced to the disk and renamed. A copy is not repeated while nothing changes. There is always one before a migration, and the migration does not start without it. Something can be recorded while it is made.
 
-**A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged` and nothing is deleted. Restoring a copy is not available yet. The last copy is read in the same way, and a new one is made if it is damaged.
+**A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged` and nothing is deleted. The last copy is read in the same way, and a new one is made if it is damaged. The journal does not say which titles there were, so titles that are gone are noticed only if a copy has them.
 
 These are kept: the last 10; the last one of each of 14 days, of 12 months and of every year that have any; and all those made before a migration. "Last" is the one with more changes, whatever its date, because a clock can be wrong. A copy with some change that the present study does not have, for example after restoring an old one, is never deleted and is counted in `apart`. One that cannot be deleted, because another program has it open, is noted in `notDeleted` and tried again the next time.
 
 What an interrupted copy leaves is deleted by the next one. `copying.lock` tells it that no other process is writing there.
 
 **With only one folder, one failure of the disk loses everything.** A second folder inside the data folder is refused. One on the same volume is accepted with a warning (`sameVolume`). Two volumes can still be on the same disk, which is not noticed.
+
+**An older or empty study may have taken the place of the last one.** So each copy is compared with the study from the last change that both have, and not only from the end. `ahead` is the copy with something that the study does not have: `missing` says how many changes, and `later` how many the study has and the copy does not. Recording something does not end it. It ends when the changes are back, or when the person says to know about them.
+
+That answer is kept in `known-branches.json`, in the data folder, and not in the study, because it would go away with it. It names the first change that is missing (`branch`). So it is for that copy, for those before it on the same way, and for those that go on from it. If the study gets those changes back, the answer is forgotten: losing them again is something new.
 
 ## Before real use
 
@@ -224,7 +230,7 @@ Still without a place to be recorded:
 - "needs review" for readings and activities;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: restoring a copy, export, HTTP, interface, tutor, notes and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: restoring a copy, export, HTTP, interface, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;

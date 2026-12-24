@@ -1,13 +1,14 @@
 import { existsSync, renameSync, statSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
-import { copyBefore, howToRestore } from "./backup.ts";
+import { copyBefore } from "./backup.ts";
+import { howToRestore } from "./copies.ts";
 import { digestOfChange, digestOfTitle } from "./journal-digest.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
   decision, journalEntry, studyState, writingState,
-  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type StudyState, type UndoRequest,
+  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type StudyState, type UndoRequest, type WritingState,
 } from "./study-state.ts";
 
 export type RefusalCode =
@@ -214,11 +215,18 @@ export class PersonalStore {
     return this.#database.all(
       (row) => ({ ...decode(row), firstSource: writingRow.parse(row).first_source }),
       `SELECT text.*, (
-         SELECT min(first.seq) FROM change AS first WHERE first.reference = text.reference AND first.item = text.item
+         SELECT min(first.seq) FROM change AS first WHERE first.field = 'writing' AND first.item = text.item
        ) AS first_source
        FROM (${STATES} WHERE ${IS_TEXT} AND state.reference IN (SELECT value FROM json_each(?))) AS text ORDER BY first_source`,
       JSON.stringify(references),
     );
+  }
+
+  /** One text, if it was not deleted. */
+  writing(reference: string, writing: string): WritingState | undefined {
+    return this.#database.first(
+      decodeState((state) => writingState.parse(state)), `${STATES} WHERE ${IS_TEXT} AND state.reference = ? AND state.item = ?`, reference, writing,
+    )?.state;
   }
 
   /** What a text was written about, also if it was deleted or undone. */

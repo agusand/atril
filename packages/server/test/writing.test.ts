@@ -120,6 +120,26 @@ describe("what the learner writes", () => {
     assert.deepEqual(texts(study, "physics.read"), [{ reference: "activity:physics.read", id: 1, text: "a" }]);
   });
 
+  it("is read and written at once although there are many texts about the same thing", async (t) => {
+    const { study, dataDirectory } = await ready(t);
+    record(study, 1, here(1, doubt("Una explicación larga. ".repeat(80))));
+    const database = new DatabaseSync(join(dataDirectory, "personal.db"));
+    // Written directly, because one by one would take long. Each text has its own first change.
+    database.exec(`
+      PRAGMA foreign_keys = OFF;
+      WITH RECURSIVE n(i) AS (SELECT 2 UNION ALL SELECT i + 1 FROM n WHERE i < 4000)
+      INSERT INTO change SELECT i, printf('00000000-0000-4000-8000-%012d', i), device_id, occurred_at, received_at, content_fingerprint, NULL, field, reference,
+        printf('00000000-0000-4000-9000-%012d', i), NULL, new_value, NULL, i, settles, digest FROM n JOIN change ON seq = 1;
+      INSERT INTO current_state SELECT field, reference, item, new_value, seq FROM change WHERE seq > 1;
+    `);
+    database.close();
+    const start = performance.now();
+    assert.equal(study.writings("activity:physics.read").length, 4000);
+    record(study, 4001, here(4000, doubt("b")));
+    // It takes less than a second. When the cost grew with the square of the texts, it took a minute.
+    assert.ok(performance.now() - start < 10_000);
+  });
+
   it("is stored once when the same change is sent twice", async (t) => {
     const { study } = await ready(t);
     const change = { ...stamp(1), ...here(1, doubt("a")) };

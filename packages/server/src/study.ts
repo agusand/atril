@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { describeReference } from "academic-content";
 import type { z } from "zod";
 import { arrivesAt, carryOver, Decisions, type CarryOver, type Suggestion } from "./carry-over.ts";
-import { mainFolder } from "./backup.ts";
+import { mainFolder } from "./copies.ts";
 import { ContentStore } from "./content-store.ts";
 import type { Lineage } from "./lineage.ts";
 import { PersonalStore, type Admission, type HistoryQuery, type RecordResult, type Refusal } from "./personal-store.ts";
@@ -181,9 +181,7 @@ export class Study {
       return { code: "writing-id-reused", message };
     }
     // What was written can always be edited and deleted, even if nothing says any more what it was about.
-    const stored = change.field === "writing"
-      ? this.#personal.writingsOf([change.reference]).find(({ state }) => state.writing === change.writing)?.state
-      : undefined;
+    const stored = change.field === "writing" ? this.#personal.writing(change.reference, change.writing) : undefined;
     if (change.field === "writing" && change.value === null && stored === undefined) {
       return { code: "nothing-recorded", message: `The ${describeReference(change.reference)} does not have that text, so there is nothing to delete.` };
     }
