@@ -2,6 +2,44 @@ import { z } from "zod";
 
 // What the service and its clients say to each other. A browser can import this module: it uses nothing of Node.
 
+/** Raise the number only for a change that an old client could not understand. */
+export const API = "/api/1";
+
+const contentFingerprint = z.string().nullable();
+const reference = z.string();
+
+export const contentAnswer = z.strictObject({
+  /** The content in use, to send it with each change. Null when there is none. */
+  contentFingerprint,
+  programs: z.array(z.strictObject({ id: z.string(), version: z.string(), title: z.string(), description: z.string().nullable() })),
+});
+
+const stage = z.strictObject({
+  id: z.string(), title: z.string(), purpose: z.string().nullable(), optional: z.boolean(),
+  /** Empty in a stage that is planned but not written. */
+  steps: z.array(z.strictObject({ activity: reference, optional: z.boolean(), note: z.string().nullable() })),
+});
+
+const area = z.strictObject({
+  id: z.string(), title: z.string(), level: z.string().nullable(), activities: z.array(reference),
+  get areas() {
+    return z.array(area);
+  },
+});
+
+/** What a program contains. Each list is in the order of the content. */
+export const programOutline = z.strictObject({
+  id: z.string(), version: z.string(), title: z.string(), description: z.string().nullable(),
+  /** The main route. */
+  stages: z.array(stage),
+  alternativeRoutes: z.array(z.strictObject({ id: z.string(), title: z.string(), useWhen: z.string().nullable(), stages: z.array(stage) })),
+  areas: z.array(area),
+  /** Its activities, editions, parts and concepts, in order of study. */
+  titles: z.array(z.strictObject({ reference, title: z.string() })),
+});
+export type ProgramOutline = z.infer<typeof programOutline>;
+export const programAnswer = z.strictObject({ contentFingerprint, program: programOutline });
+
 const branch = z.string().regex(/^[0-9a-f]{64}$/, "Write the branch as the copy gives it.");
 /**
  * A copy with changes that the study does not have. `missing` says how many, and `later` how many the study has and the copy
@@ -35,3 +73,5 @@ export const backupsAnswer = z.strictObject({
   lastTry: z.string(),
 });
 export type BackupsAnswer = z.infer<typeof backupsAnswer>;
+
+export const errorAnswer = z.strictObject({ error: z.strictObject({ code: z.string(), message: z.string() }) });

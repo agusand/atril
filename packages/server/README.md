@@ -1,6 +1,8 @@
 # Study server
 
-The base that every program shares: the validated content and the personal state of the learner, kept apart. It has no interface, no HTTP and no tutor yet.
+The base that every program shares: the validated content and the personal state of the learner, kept apart. A small service gives them to the application, only on this computer.
+
+## From code
 
 ```ts
 import { createStudy, openStudy } from "server";
@@ -43,6 +45,31 @@ Opening uses the content already stored and does not look at the files. `refresh
 - `nothing`: there is no content that this version can read. That happens if `content.db` is missing or its tables have another format, and the files are not valid either. `progressOf` returns undefined, `suggestions` is empty and `record` is refused with `content-unavailable`. The history and undo still work. A store with another format is not deleted until there is a valid one to replace it.
 
 A program covers the activities of its routes and areas, the editions and parts those activities and its stages use (with the sections inside them), the concepts they treat or need, and the parts and concepts that their prompts point to. Adding a program is adding files.
+
+## The API
+
+`startService(options)` starts it.
+
+Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request and answer, and a browser can import it.
+
+| Request | Gives |
+| --- | --- |
+| `GET /content` | The programs, and the fingerprint of the content in use |
+| `GET /programs/:program` | Its routes, stages, steps and areas, and the title of everything it covers, in order of study |
+
+Every answer about the content has its `contentFingerprint`.
+
+An error is `{ "error": { "code", "message" } }`. An error never names folders or shows internal details: those go to the log of the service, which never has what the learner wrote.
+
+| Status | When |
+| --- | --- |
+| 403 | It comes with another name (`wrong-host`) or from another site (`wrong-origin`) |
+| 404 | It speaks of something that does not exist |
+| 500, 503, 507 | The service failed, is busy or has no content, or the disk is full |
+
+**Who can use it.** It listens on `127.0.0.1` and answers only to its own names and pages. It has no password: any program of this computer can ask it. To open it from other devices, publish it with Tailscale and give that one address as `publicAddress`: an exact `https://` name and port, without patterns. Everybody who can open that address can use it. A development server that passes `/api` on has to send the address of the service as `Host` and `Origin`; in Vite, `changeOrigin: true` and `headers: { origin }`.
+
+Two services cannot use the same data: the second one fails with `in-use`. Backing up and exporting can run at the same time.
 
 ## What is recorded
 
@@ -169,7 +196,7 @@ What a prompt or a question became follows from its activity or evaluation, as a
 | A copy cannot be written | `copy-failed`, and no file with the name of a copy is left |
 | A migration fails | `migration-failed`. That migration is undone |
 | A file or folder is read-only | `read-only` |
-| A file is damaged | `damaged`. Nothing is repaired or deleted automatically. Everything is checked before each copy |
+| A file is damaged | `damaged`. Nothing is repaired or deleted automatically. The service checks everything when it starts and before each copy |
 
 Migrations of `personal.db` are the list in `src/personal-schema.ts`, numbered by position and tracked with `user_version`. Add new ones at the end and never edit one that was released. A migration can rebuild a table that others refer to: references are checked when it ends. One that changes what the journal says has to compute the digests again, from `src/journal-digest.ts`, and copies from before it would then look like another history: it has to say how to compare them.
 
@@ -190,6 +217,7 @@ Copies, at 50 changes a day with a text of 1,500 characters in one of every five
 | | 5 years, 91,000 changes (171 MB) | 20 years, 365,000 changes (678 MB) |
 | --- | --- | --- |
 | A copy, with every check | 3 s | 13 s |
+| Starting, which makes one first | 3 s | 13 s |
 | Longest read while one is made | 5 ms | 6 ms |
 | Longest change while one is made | 0.6 s | 2.3 s |
 
@@ -200,6 +228,15 @@ SQLite stops the changes while it checks the structure of the file. After about 
 From this directory: `npm test` and `npm run typecheck`. Tests use folders of their own in the temporary directory of the system. `STUDY_SCENARIOS=400 node --test test/random.test.ts` checks more random histories than the usual 12.
 
 `src/storage.ts` is the only module that uses `node:sqlite`.
+
+## Dependencies
+
+| Package | Why | Licence |
+| --- | --- | --- |
+| `hono` | Routes, limits and security headers. Decision 3 | MIT |
+| `@hono/node-server` | Runs it on Node, and serves files with their types and ranges | MIT |
+| `zod` | Every shape that enters, leaves or is read back | MIT |
+| `academic-content` | Loads and validates the content | This repository |
 
 ## Copies
 
@@ -214,11 +251,11 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 
 **A backup** is one file, `personal-<UTC time>.db`, with everything in `personal.db`. It is written aside, read whole, forced to the disk and renamed. A copy is not repeated while nothing changes. There is always one before a migration, and the migration does not start without it. Something can be recorded while it is made.
 
-**A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged` and nothing is deleted. The last copy is read in the same way, and a new one is made if it is damaged. The journal does not say which titles there were, so titles that are gone are noticed only if a copy has them.
+**A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged`, nothing is deleted, and the service does not start. The last copy is read in the same way, and a new one is made if it is damaged. The journal does not say which titles there were, so titles that are gone are noticed only if a copy has them.
 
 These are kept: the last 10; the last one of each of 14 days, of 12 months and of every year that have any; and all those made before a migration. "Last" is the one with more changes, whatever its date, because a clock can be wrong. A copy with some change that the present study does not have, for example after restoring an old one, is never deleted and is counted in `apart`. One that cannot be deleted, because another program has it open, is noted in `notDeleted` and tried again the next time.
 
-**Daily copies** (`src/daily-copies.ts`) begin with one and then make one each day, in a process of their own. After a failure it is tried again each hour, and only the second folder if that is the one that failed.
+**Daily copies** (`src/daily-copies.ts`) begin with one and then make one each day, in a process of their own, so the service goes on answering. After a failure it is tried again each hour, and only the second folder if that is the one that failed.
 
 What an interrupted copy leaves is deleted by the next one. `copying.lock` tells it that no other process is writing there.
 
@@ -243,7 +280,7 @@ Still without a place to be recorded:
 - "needs review" for readings and activities;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: HTTP, interface, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: recording through HTTP, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;
