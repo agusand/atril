@@ -1,22 +1,26 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
-import type { BackupsAnswer } from "../../packages/server/src/protocol.ts";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { ask } from "../src/control.ts";
 import { homeFrom, writeJson, type Releases } from "../src/home.ts";
 import { inSpanish } from "../src/spanish.ts";
 import { describeCopies } from "../src/state.ts";
+import { supervise } from "../src/supervisor.ts";
 import { taskFor, taskName } from "../src/windows-task.ts";
 import { activate, place, pretend, served, until } from "./fixtures.ts";
+import { studyIn } from "./study-fixture.ts";
+
+const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
 
 function run(t: TestContext, ...args: string[]) {
   const folder = mkdtempSync(join(tmpdir(), "atril-words-"));
   t.after(() => { rmSync(folder, { recursive: true, force: true }); });
-  const { status, stdout, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL("../src/cli.ts", import.meta.url)), ...args], {
+  const { status, stdout, stderr } = spawnSync(process.execPath, [cli, ...args], {
     encoding: "utf8", env: { ...process.env, ATRIL_HOME: join(folder, "programa") },
   });
   return { status, stdout, stderr, folder };
@@ -39,7 +43,16 @@ describe("what the person reads", () => {
     ["C:\\x\\personal.db could not be opened. Check that its folder exists and that it can be written.", /No puedo abrir/],
     ["C:\\x\\backups could not be written: EACCES: permission denied, open 'x'.", /No puedo escribir.*EACCES/],
     ["C:\\x\\personal.db is damaged or is not a database. Stop the service, keep the damaged file and put a copy in its place. The copies are in C:\\x\\backups.", /personal\.db está dañado/],
-    ["C:\\x\\personal.db has data that this version cannot read. Stop the service, keep the damaged file.", /personal\.db está dañado/],
+    ["C:\\x\\personal.db has data that this version cannot read. Stop the service, keep the damaged file.", /algo de C.*que esta versión no puede leer/],
+    ["C:\\x\\copy.db was made on 15 de enero de 2027, 12:00 by a newer version of Atril and has 3 changes. It is not damaged, but this version cannot read it.", /La copia .* es del 15 de enero.*3 cambios.*versión más nueva.*No está dañada/],
+    ["C:\\x\\copy.db was made on 15 de enero de 2027, 12:00 by a newer version of Atril. It is not damaged, but this version cannot read it.", /No está dañada/],
+    ["Update Atril to use what a newer version wrote. Do not delete those copies: they can have texts that are nowhere else.", /actualizá[^]*No borres/i],
+    ["There is no copy that this version can put back in C:\\x. Nothing was changed. Update Atril to use those of the newer version.", /No hay ninguna copia que esta versión pueda/],
+    ["personal-1.db is of a newer version of Atril, so this version cannot tell what it has that the study does not. Nothing was changed.", /personal-1\.db es de una versión más nueva.*No cambié nada/],
+    ["C:\\x\\copy.db was made on 15 de enero de 2027, 12:00 by a newer version of Atril and has 1 change. It is not damaged, but this version cannot read it.", /tiene 1 cambio y es/],
+    ["C:\\x\\personal.db was written by a newer version of the application: it has something that this one does not know. Update the application. The file was not changed.", /versión más nueva/],
+    ["The study in C:\\x is as it was written.", /está bien/],
+    ["The service stopped answering.", /dejó de contestar/],
     ["C:\\x\\content.db is damaged. Stop the service and delete it.", /content\.db.*[Bb]orrala.*no tiene nada tuyo/],
     ["C:\\x\\content.db was made by an earlier version of the application. Delete it.", /content\.db.*[Bb]orrala/],
     ["C:\\x\\personal.db is another database, not the one that belongs there. Put the right file in its place. It was not changed.", /no es el del estudio/],
@@ -84,21 +97,51 @@ it("does not create a study where Atril is already installed, or where there is 
   activate(home, "one");
   const { status, stdout, stderr } = spawnSync(process.execPath, [home.launcher, "actualizar", "--primera-vez"], { encoding: "utf8" });
   assert.deepEqual([status, stdout], [1, ""]);
-  assert.match(stderr, /ya está instalado.*npm run deploy$/m);
+  assert.match(stderr, /ya está instalado.*npm run deploy --prefix /);
   assert.match(inSpanish("C:\\x\\personal.db already exists. Open it instead of creating it."), /Ya hay un estudio en .*sin --primera-vez/);
 });
 
-it("says why the study could not be recovered, also when Atril does not start afterwards", async (t) => {
+it("does not stop Atril when there is nothing to recover from, and says why", async (t) => {
   const { home, url, start } = await place(t);
   pretend(home, "one", { cannotRecover: "There is no good copy to put back in C:\\x. Nothing was changed. If there is another folder with copies, say it with --second." });
   activate(home, "one");
   start();
   await until(async () => await served(url) === "one");
-  // This installation has no scheduled task, so it cannot start again.
+  const since = (await ask(home, "status"))?.since;
   const { status, stderr } = spawnSync(process.execPath, [home.launcher, "recuperar"], { encoding: "utf8" });
   assert.equal(status, 1);
-  assert.match(stderr, /tarea programada/);
   assert.match(stderr, /No hay ninguna copia buena para recuperar C:\\x\..*configurar --segunda/);
+  assert.equal((await ask(home, "status"))?.since, since);
+});
+
+it("asks before it stops Atril, which goes on if the window is closed at the question", async (t) => {
+  const { home, url, start } = await place(t);
+  pretend(home, "one", { cannotPutBack: "x" });
+  activate(home, "one");
+  start();
+  await until(async () => await served(url) === "one");
+  const since = (await ask(home, "status"))?.since;
+  const child = spawn(process.execPath, [home.launcher, "recuperar"], { stdio: ["pipe", "pipe", "ignore"] });
+  let said = "";
+  child.stdout.setEncoding("utf8").on("data", (text: string) => { said += text; });
+  await until(() => Promise.resolve(said.includes("Escribí sí")));
+  assert.equal(await served(url), "one");
+  child.kill("SIGKILL");
+  await once(child, "exit");
+  assert.equal((await ask(home, "status"))?.since, since);
+});
+
+it("says why the study could not be recovered, also when Atril does not start afterwards", async (t) => {
+  const { home, url, start } = await place(t);
+  pretend(home, "one", { cannotPutBack: "C:\\x\\personal.db could not grow because the disk is full. Free some space and try again." });
+  activate(home, "one");
+  start();
+  await until(async () => await served(url) === "one");
+  // This installation has no scheduled task, so it cannot start again.
+  const { status, stderr } = spawnSync(process.execPath, [home.launcher, "recuperar"], { encoding: "utf8", input: "sí\n" });
+  assert.equal(status, 1);
+  assert.match(stderr, /tarea programada/);
+  assert.match(stderr, /El disco está lleno/);
 });
 
 it("does not offer to go back with a copy that is gone, and leaves Atril running", async (t) => {
@@ -111,21 +154,105 @@ it("does not offer to go back with a copy that is gone, and leaves Atril running
   const since = (await ask(home, "status"))?.since;
   const { status, stdout, stderr } = spawnSync(process.execPath, [home.launcher, "volver"], { encoding: "utf8", input: "sí\n" });
   assert.equal(status, 1);
-  assert.match(stderr, /no hay una copia de antes de actualizar\. No cambié nada\./);
+  assert.match(stderr, /no hay una copia de antes de actualizar que se pueda usar\. No cambié nada\./);
   assert.doesNotMatch(stdout, /Escribí sí/);
   assert.equal(await served(url), "newer");
   assert.equal((await ask(home, "status"))?.since, since);
 });
 
+it("goes back with the copy made before the migration when the other one is gone, saying its date and what would be missing", async (t) => {
+  const { home, data } = await place(t);
+  const study = studyIn(data);
+  await study.create();
+  const made = await study.write(0, "Uno", "Dos");
+  renameSync(join(data, "backups", made), join(data, "backups", made.replace(".db", "-before-version-2.db")));
+  await study.write(5, "Tres", "Cuatro", "Cinco");
+  pretend(home, "older", { databaseVersion: 1 });
+  pretend(home, "newer", { databaseVersion: 2 });
+  writeJson(home.state, { active: "newer", previous: "older", copyBefore: join(data, "backups", "gone.db") } satisfies Releases);
+  const { status, stdout, stderr } = spawnSync(process.execPath, [home.launcher, "volver"], { encoding: "utf8", input: "no\n" });
+  assert.equal(status, 0, stderr);
+  assert.match(stdout, /15 de enero de 2027.*2 cambios/);
+  assert.match(stdout, /3 cambios/);
+  assert.match(stdout, /No cambié nada/);
+});
+
+it("says that it gave up, why, and how to go on", async (t) => {
+  const { home } = await place(t);
+  pretend(home, "old");
+  pretend(home, "one", { falls: { code: 1, says: "Port 1 is in use by another program." } });
+  activate(home, "one", "old");
+  const state = () => spawnSync(process.execPath, [home.launcher, "estado"], { encoding: "utf8" }).stdout;
+  await supervise(home, { retryMs: 1, limit: 2 });
+  assert.match(state(), /^Atril dejó de intentar arrancar.*El puerto 1 lo está usando otro programa\.[^]*volver/);
+  assert.doesNotMatch(state(), /está parado/);
+  // Whoever stops it knows about it.
+  spawnSync(process.execPath, [home.launcher, "parar"]);
+  assert.match(state(), /^Atril está parado/);
+});
+
+it("says that Atril is there and does not answer, instead of that it is starting", async (t) => {
+  const { home, url, start } = await place(t);
+  pretend(home, "one");
+  activate(home, "one");
+  start();
+  await until(async () => await served(url) === "one");
+  void fetch(`${url}hang`).catch(() => undefined);
+  await until(async () => await served(url) === undefined);
+  const { stdout } = spawnSync(process.execPath, [home.launcher, "estado"], { encoding: "utf8" });
+  assert.match(stdout, /^Atril está prendido, pero no contesta/);
+});
+
+describe("when a file of the program is damaged or cannot be written", () => {
+  it("uninstalls without the configuration, puts it aside, and does not say that nothing changed", async (t) => {
+    const { home } = await place(t);
+    pretend(home, "one");
+    activate(home, "one");
+    writeFileSync(home.config, "{ broken");
+    const { status, stdout, stderr } = spawnSync(process.execPath, [cli, "desinstalar"], { encoding: "utf8", env: { ...process.env, ATRIL_HOME: home.folder } });
+    assert.equal(status, 0, stderr);
+    assert.doesNotMatch(stdout + stderr, /No cambié nada/);
+    assert.match(stdout, /ya no está instalado[^]*configurar/);
+    assert.ok(!existsSync(home.releases) && !existsSync(home.config));
+    assert.deepEqual(readdirSync(home.folder).filter((name) => name.startsWith("config")).map((name) => readFileSync(join(home.folder, name), "utf8")), ["{ broken"]);
+  });
+
+  it("says in Spanish that the list of releases is damaged, and what to do", async (t) => {
+    const { home } = await place(t);
+    writeFileSync(home.state, "{ broken");
+    const { status, stderr } = spawnSync(process.execPath, [home.launcher, "estado"], { encoding: "utf8" });
+    assert.equal(status, 1);
+    assert.match(stderr, /releases\.json[^]*desinstalar/);
+    assert.doesNotMatch(stderr, /^\s+at /m);
+  });
+
+  for (const [code, message] of [["ENOSPC", /El disco está lleno/], ["EACCES", /No puedo escribir/], ["EIO", /Algo falló/]] as const) {
+    it(`says ${code} in Spanish, without a stack`, async (t) => {
+      const { home } = await place(t);
+      const patch = join(home.folder, "patch.mjs");
+      writeFileSync(patch, `import fs from "node:fs"; import { syncBuiltinESMExports } from "node:module";
+        fs.writeFileSync = (file) => { throw Object.assign(new Error("${code}: no space left on device, write"), { code: "${code}", syscall: "write", path: String(file) }); };
+        syncBuiltinESMExports();`);
+      const { status, stderr } = spawnSync(process.execPath, ["--import", pathToFileURL(patch).href, cli, "configurar", "--puerto", "4300"], { encoding: "utf8", env: { ...process.env, ATRIL_HOME: home.folder } });
+      assert.equal(status, 1);
+      assert.match(stderr, message);
+      assert.doesNotMatch(stderr, /^\s+at /m);
+    });
+  }
+});
+
 it("speaks of the same copy that recovering would choose, when both folders have one ahead", () => {
-  const folder = (day: string, missing: number, later: number): BackupsAnswer["main"] => {
+  const folder = (day: string, missing: number, later: number) => {
     const time = `2027-01-${day}T12:00:00.000Z`;
-    return {
+    return Object.assign({
       folder: `C:\\${day}`, last: time, copies: 1, sameVolume: false, failure: null, notDeleted: 0, apart: 1,
       ahead: { file: `${day}.db`, time, changes: 9, missing, later, branch: "0".repeat(64) },
-    };
+    // From the service on, it also says which copies are of a newer version.
+    }, { newer: day === "20" ? [{ file: "n.db", time, changes: 4 }] : [] });
   };
-  assert.match(describeCopies(homeFrom({ ATRIL_HOME: "C:\\nothing here" }), { main: folder("10", 9, 3), second: folder("20", 2, 0) }).join("\n"), /Atención: la copia del 20 de enero de 2027 .* \(2\)\./);
+  const said = describeCopies(homeFrom({ ATRIL_HOME: "C:\\nothing here" }), { main: folder("10", 9, 3), second: folder("20", 2, 0) }).join("\n");
+  assert.match(said, /Atención: la copia del 20 de enero de 2027 .* \(2\)\./);
+  assert.match(said, /1 copia de una versión más nueva.*No est[^]*dañad/);
 });
 
 describe("the scheduled task", () => {

@@ -74,9 +74,12 @@ function portFrom(typed: string): number {
   return port;
 }
 
+/** The same names that the service accepts: two or more parts, and the last one begins with a letter. */
+const PUBLIC_NAME = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/;
+
 function addressFrom(typed: string): string {
   const url = URL.canParse(typed) ? new URL(typed) : undefined;
-  if (url?.protocol !== "https:" || url.href !== `${url.origin}/`) {
+  if (url?.protocol !== "https:" || !PUBLIC_NAME.test(url.hostname) || url.hostname.endsWith(".localhost") || url.href !== `${url.origin}/`) {
     throw new Problem(`"${typed}" no es una dirección pública. Tiene que ser como https://nombre.ejemplo.ts.net:8443, sin nada después.`);
   }
   return url.origin;

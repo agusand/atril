@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { changeRelease, stop } from "../src/change.ts";
+import { changeRelease, ensureRunning, stop } from "../src/change.ts";
 import { ask } from "../src/control.ts";
-import { readReleases } from "../src/home.ts";
+import { Problem, readReleases } from "../src/home.ts";
 import { copyStudy } from "../src/service.ts";
 import { activate, place, pretend, served, until, type Pretended } from "./fixtures.ts";
 
@@ -31,7 +31,8 @@ describe("a change of release", () => {
     assert.match(calls(), /old start[^\n]*\nold backup[^\n]*\nnew start/);
   });
 
-  for (const [what, next] of [["cannot start", { falls: { code: 1, says } }], ["starts and serves something else", { serves: "other" }]] as const) {
+  for (const [what, next] of [["cannot start", { falls: { code: 1, says } }], ["starts and serves something else", { serves: "other" }],
+    ["answers, but cannot read the study", { cannotRead: true }]] as const) {
     it(`goes back by itself when the new one ${what}`, async (t) => {
       const { home, url, start, before } = await installed(t, { next });
       const changed = await changeRelease(home, { to: "new", start, patienceMs: 3000 });
@@ -41,6 +42,49 @@ describe("a change of release", () => {
       assert.deepEqual(readReleases(home), before);
     });
   }
+
+  it("goes back when Windows refuses to start the new one, or the list of errors is damaged", async (t) => {
+    const { home, url, start, before } = await installed(t, {});
+    writeFileSync(home.errors, "{ broken");
+    let refused = false;
+    const changed = await changeRelease(home, { to: "new", start: () => {
+      if (refused) return start();
+      refused = true;
+      throw new Problem("Windows no pudo.");
+    } });
+    assert.deepEqual(changed, { status: "returned", problem: "Windows no pudo." });
+    assert.equal(await served(url), "old");
+    assert.deepEqual(readReleases(home), before);
+  });
+
+  it("starts Atril again when it is there and does not answer, and leaves it when it does", async (t) => {
+    const { home, url, start } = await installed(t, {});
+    assert.equal(await ensureRunning(home, start), "already");
+    void fetch(`${url}hang`).catch(() => undefined);
+    await until(async () => await served(url) === undefined);
+    assert.equal(await ensureRunning(home, start), "started");
+    assert.equal(await served(url), "old");
+
+    // The supervisor waits a minute after a fall. Whoever asks does not.
+    await stop(home);
+    pretend(home, "old", { falls: { code: 1, says } });
+    start();
+    await until(async () => (await ask(home, "status"))?.failures === 1);
+    await assert.rejects(ensureRunning(home, start), /no arrancó bien/);
+    pretend(home, "old");
+    assert.equal(await ensureRunning(home, start), "started");
+    assert.equal(await served(url), "old");
+  });
+
+  it("leaves the new one when what was recorded with it stops the former one from reading the study", async (t) => {
+    const { home, start } = await installed(t, { next: { serves: "other" } });
+    pretend(home, "old", { falls: { code: 1, says: "C:\\x\\personal.db was written by a newer version of the application: it has something that this one does not know. Update the application. The file was not changed." } });
+    const changed = await changeRelease(home, { to: "new", start, patienceMs: 3000 });
+    assert.equal(changed.status, "unreadable");
+    assert.equal(readReleases(home)?.active, "new");
+    assert.equal(readReleases(home)?.previous, "old");
+    assert.equal((await ask(home, "status"))?.release, "new");
+  });
 
   it("does not go back to a release that cannot read the study any more", async (t) => {
     const { home, start } = await installed(t, { next: { falls: { code: 1, says }, databaseVersion: 2 } });

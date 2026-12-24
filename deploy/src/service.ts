@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { howTo } from "./command.ts";
 import type { Config } from "./config.ts";
 import { fieldsOf, folderOf, Problem, type Home } from "./home.ts";
-import { reasonIn } from "./spanish.ts";
+import { OF_A_NEWER_VERSION, reasonIn } from "./spanish.ts";
 
 // How the study service of a release is used: only through its own commands and its address.
 
@@ -12,6 +12,12 @@ import { reasonIn } from "./spanish.ts";
 const LONGEST_SAID = 4000;
 /** It answers what it was answering and ends a copy that it was making. Ending it is safe too. */
 const STOP_MS = 10_000;
+const ANSWER_MS = 5000;
+/** How long an answer that is not right has to go on, to be sure of it. */
+const SURE_MS = 2000;
+const NO_ANSWER = "No contesta.";
+/** Services from before the check of the start say it only when they are asked for the study. */
+const CANNOT_READ = "El servicio contesta, pero no puede leer tu estudio. No quiere decir que esté dañado: puede tener algo de otra versión de Atril.";
 
 export interface Running {
   ended: Promise<{ code: number | null; said: string }>;
@@ -76,9 +82,24 @@ export function copyStudy(home: Home, id: string, { dataDirectory }: Config): st
   throw new Problem(`La copia del estudio terminó, pero no entiendo cómo se llama: ${stdout.trim()}`);
 }
 
+/** Whether the service of a release is there. It asks for the smallest thing, and nothing of the study. */
+export async function isAnswering(url: string, id: string): Promise<boolean> {
+  try {
+    const answer = await fetch(new URL("release.json", url), { signal: AbortSignal.timeout(ANSWER_MS) });
+    return answer.ok && fieldsOf(await answer.json(), "release.json")["id"] === id;
+  } catch {
+    return false;
+  }
+}
+
+/** Whether the reason that a release does not work is that the study has something of a newer one. */
+export function isOlderThanStudy(problem: string): boolean {
+  return problem.includes(OF_A_NEWER_VERSION) || problem.includes(CANNOT_READ);
+}
+
 /** Why a release is not answering well at an address. Undefined when it is. */
 export async function whyNotServing(url: string, id: string): Promise<string | undefined> {
-  const get = (path: string) => fetch(new URL(path, url), { headers: { accept: "*/*" }, signal: AbortSignal.timeout(5000) });
+  const get = (path: string) => fetch(new URL(path, url), { headers: { accept: "*/*" }, signal: AbortSignal.timeout(ANSWER_MS) });
   try {
     const own = await get("release.json");
     const served = own.ok ? fieldsOf(await own.json(), "release.json")["id"] : undefined;
@@ -88,9 +109,31 @@ export async function whyNotServing(url: string, id: string): Promise<string | u
     if (pieces.length === 0) return "La página de Atril llegó vacía.";
     for (const path of pieces) if (!(await get(path)).ok) return `A la página de Atril le falta ${path}.`;
     const content = await get("api/1/content");
-    if (!content.ok || typeof fieldsOf(await content.json(), "content")["contentFingerprint"] !== "string") return "El servicio contesta, pero sin los programas de estudio.";
+    const { contentFingerprint, programs } = content.ok ? fieldsOf(await content.json(), "content") : {};
+    if (typeof contentFingerprint !== "string" || !Array.isArray(programs)) return "El servicio contesta, pero sin los programas de estudio.";
+    // What is recorded is read only when it is asked for, and another version may have recorded something that this one does not know.
+    for (const program of programs) {
+      const { id: name } = fieldsOf(program, "content");
+      const study = await get(`api/1/programs/${encodeURIComponent(String(name))}/study`);
+      await study.arrayBuffer();
+      if (!study.ok) return CANNOT_READ;
+    }
     return undefined;
   } catch {
-    return "No contesta.";
+    return NO_ANSWER;
   }
+}
+
+/**
+ * Follows a release that was just started. While nothing answers, it can still be starting. When something answers and it is not
+ * right, it is given a moment and no more: waiting longer would only leave the person without Atril.
+ */
+export function followStart(url: string, id: string): () => Promise<{ status: "well" } | { status: "waiting" | "wrong"; why: string }> {
+  let wrongSince: number | undefined;
+  return async () => {
+    const why = await whyNotServing(url, id);
+    if (why === undefined) return { status: "well" };
+    wrongSince = why === NO_ANSWER ? undefined : wrongSince ?? Date.now();
+    return { status: wrongSince !== undefined && Date.now() - wrongSince >= SURE_MS ? "wrong" : "waiting", why };
+  };
 }

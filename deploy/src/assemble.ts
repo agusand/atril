@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, sep } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { MIGRATIONS } from "../../packages/server/src/personal-schema.ts";
 import { folderOf, Problem, readRelease, readReleases, releasesIn, writeJson, type Home, type Release } from "./home.ts";
 
@@ -50,7 +50,7 @@ export function assemble(home: Home, { repository, web, now, tested }: Assembly)
   writeJson(join(folder, "web", "release.json"), { id });
   const release: Release = {
     id, builtAt: now.toISOString(), commit, hasUncommitted: git(repository, "status", "--porcelain").trim() !== "",
-    databaseVersion: MIGRATIONS.length, sources: sourcesOf(repository), tested,
+    databaseVersion: MIGRATIONS.length, sources: sourcesOf(repository), tested, from: resolve(repository),
   };
   // The last one: without it, the release is half done.
   writeJson(join(folder, "release.json"), release);

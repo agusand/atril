@@ -1,16 +1,17 @@
-import { existsSync, rmSync } from "node:fs";
+import { renameSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { changeRelease, startAndWait, stop, urlOf, versionOf } from "./change.ts";
+import { changeRelease, ensureRunning, stop, urlOf, versionOf } from "./change.ts";
 import { changeConfig, readConfig, type Config } from "./config.ts";
-import { howTo } from "./command.ts";
+import { howTo, howToDeploy } from "./command.ts";
 import { alone, ask } from "./control.ts";
-import { noteError } from "./errors.ts";
-import { checkPortIsFree } from "./free-port.ts";
+import { forgetGivenUp, noteError } from "./errors.ts";
 import { folderOf, homeFrom, Problem, readReleases, type Home, type Releases } from "./home.ts";
+import { findOlderCopy } from "./older-copy.ts";
 import { runCommand } from "./service.ts";
-import { inSpanish, remedyFor } from "./spanish.ts";
+import { dateInSpanish, explain, inSpanish, remedyFor, sayChanges } from "./spanish.ts";
 import { describeState, nameRelease } from "./state.ts";
 import { supervise } from "./supervisor.ts";
 import { update } from "./update.ts";
@@ -59,7 +60,7 @@ try {
     console.error(`${error.message}\nPara ver qué se puede hacer: ${howTo(homeFrom(process.env), "").trimEnd()}`);
     process.exitCode = 2;
   } else {
-    console.error(error instanceof Problem ? error.message : error);
+    console.error(explain(error));
     process.exitCode = 1;
   }
 }
@@ -99,7 +100,7 @@ function configOf(home: Home): Config {
 function installed(home: Home): [Config, Releases] {
   const config = configOf(home);
   const releases = readReleases(home);
-  if (releases === undefined) throw new Problem("Atril está configurado, pero todavía no está instalado. Se instala con: npm run deploy");
+  if (releases === undefined) throw new Problem(`Atril está configurado, pero todavía no está instalado. Se instala con: ${howToDeploy()}`);
   return [config, releases];
 }
 
@@ -112,52 +113,63 @@ async function configure(home: Home, { datos, puerto, publica, segunda }: Values
 
 async function halt(home: Home): Promise<void> {
   installed(home);
-  console.log(await stop(home) ? `Atril quedó parado. Vuelve a arrancar solo cuando entres a Windows, o con: ${howTo(home, "arrancar")}` : "Atril ya estaba parado.");
+  const wasRunning = await stop(home);
+  // Whoever stops it knows that it is stopped.
+  forgetGivenUp(home);
+  console.log(wasRunning ? `Atril quedó parado. Vuelve a arrancar solo cuando entres a Windows, o con: ${howTo(home, "arrancar")}` : "Atril ya estaba parado.");
 }
 
 async function startAgain(home: Home): Promise<void> {
-  const [config, { active }] = installed(home);
-  if (await ask(home, "status") !== undefined) return console.log(`Atril ya está andando. Para ver cómo está: ${howTo(home, "estado")}`);
-  await checkPortIsFree(config.port);
-  const problem = await startAndWait(home, config, { id: active, start: () => runTask(home) });
-  if (problem !== undefined) throw new Problem(`Atril no arrancó bien. ${problem}\nPara ver más: ${howTo(home, "estado")}`);
-  console.log(`Atril está andando en ${urlOf(config)}`);
+  const [config] = installed(home);
+  const outcome = await ensureRunning(home, () => runTask(home)).catch((error: unknown) => {
+    throw new Problem(`${explain(error)}\nPara ver más: ${howTo(home, "estado")}`, { cause: error });
+  });
+  console.log(`Atril ${outcome === "already" ? "ya estaba" : "está"} andando en ${urlOf(config)}`);
 }
 
 async function goBack(home: Home): Promise<void> {
-  const [, { active, previous, copyBefore }] = installed(home);
+  const [{ dataDirectory }, { active, previous, copyBefore }] = installed(home);
   if (previous === null) throw new Problem("No hay otra versión guardada a la cual volver. No cambié nada.");
   console.log(`Ahora: ${nameRelease(home, active)}\nLa otra: ${nameRelease(home, previous)}`);
   const cannotRead = versionOf(home, previous) < versionOf(home, active);
+  const copy = cannotRead ? findOlderCopy(dataDirectory, copyBefore, versionOf(home, previous)) : undefined;
   if (cannotRead) {
-    // The service deletes old copies, so the one that is written down can be gone.
-    if (copyBefore === null || !existsSync(copyBefore)) throw new Problem("La otra versión no puede leer el estudio como está ahora, y no hay una copia de antes de actualizar. No cambié nada.");
-    console.log(`La otra versión no puede leer el estudio como está ahora. Para volver, pondría la copia de antes de actualizar:\n  ${copyBefore}\n` +
-      "Lo que anotaste después de esa copia dejaría de estar en el estudio. No se borra: queda en la misma carpeta con otro nombre.");
+    if (copy === undefined) throw new Problem("La otra versión no puede leer el estudio como está ahora, y no hay una copia de antes de actualizar que se pueda usar. No cambié nada.");
+    console.log(`La otra versión no puede leer el estudio como está ahora. Para volver, pondría la copia del ${dateInSpanish(copy.time)}, que tiene ${sayChanges(copy.changes)}.\n` +
+      `${copy.lost === null ? "No pude contar qué tiene el estudio que esa copia no tiene. Todo eso dejaría" : `El estudio tiene ${sayChanges(copy.lost)} que esa copia no tiene. Dejarían`} de estar en el estudio. ` +
+      "No se borra: lo que hay ahora queda en la misma carpeta con otro nombre.");
     if (!await isConfirmed()) return console.log("No cambié nada.");
   }
-  const changed = await changeRelease(home, { to: previous, start: () => runTask(home), ...(cannotRead && copyBefore !== null ? { restore: copyBefore } : {}) });
+  const changed = await changeRelease(home, { to: previous, start: () => runTask(home), ...(copy === undefined ? {} : { restore: copy.file }) });
   if (changed.status === "changed") return console.log(`Listo. Atril está andando con la versión del ${nameRelease(home, previous)}.`);
   throw new Problem(`La otra versión no arrancó bien. ${changed.problem}\n${
     changed.status === "returned" ? "Dejé la que estaba, que sigue andando." : `Para ver qué pasa: ${howTo(home, "estado")}`}`);
 }
 
-/** Asks here, in the words of the person, and gives the answer to the service, which decides again what it has to put back. */
+/**
+ * Says what would change and asks while Atril goes on, so closing the window leaves everything as it was. Only after a yes it stops,
+ * and the service decides again what it has to put back.
+ */
 async function recover(home: Home): Promise<void> {
   const { dataDirectory, second } = configOf(home);
   const active = readReleases(home)?.active;
   const folder = active === undefined ? fileURLToPath(new URL("../..", import.meta.url)) : folderOf(home, active);
-  const args = ["recover", "--data", dataDirectory, ...(second === null ? [] : ["--second", second])];
+  const run = (answer = "") => {
+    const result = runCommand(folder, ["recover", "--data", dataDirectory, ...(second === null ? [] : ["--second", second])], answer);
+    // Without an answer it says that it did nothing. The question is asked here.
+    return { ...result, stdout: result.stdout.replace(/Write yes to put this copy back: Nothing was changed\.\s*$/, "") };
+  };
+  const plan = run();
+  if (plan.stdout.trim() !== "") console.log(inSpanish(plan.stdout));
+  if (!plan.isWell) throw new Problem(`${inSpanish(plan.stderr)}${remedyFor(home, plan.stderr)}`);
+  if (!plan.stdout.includes("The copy to put back is")) return;
+  if (!await isConfirmed()) return console.log("No cambié nada.");
+
   const wasRunning = await stop(home);
   let failure: unknown;
   try {
-    const plan = runCommand(folder, args);
-    // Nobody answered this time, so it says that it did nothing. The question comes now.
-    console.log(inSpanish(plan.stdout.replace(/Write yes to put this copy back: Nothing was changed\.\s*$/, "")));
-    if (!plan.isWell) throw new Problem(`${inSpanish(plan.stderr)}${remedyFor(home, plan.stderr)}`);
-    if (!plan.stdout.includes("The copy to put back is")) return;
-    if (!await isConfirmed()) return console.log("No cambié nada.");
-    const done = runCommand(folder, args, "yes\n");
+    if (run().stdout !== plan.stdout) throw new Problem("Mientras contestabas se anotó algo más en el estudio, así que no lo cambié. Probá de nuevo.");
+    const done = run("yes\n");
     if (!done.isWell) throw new Problem(inSpanish(done.stderr));
     console.log(inSpanish(done.stdout.slice(done.stdout.indexOf("Restored"))));
   } catch (error) {
@@ -167,7 +179,7 @@ async function recover(home: Home): Promise<void> {
     if (wasRunning || (active !== undefined && hasTask(home))) {
       if (failure === undefined) await startAgain(home);
       // What it throws here would hide why the study could not be recovered.
-      else await startAgain(home).catch((error: unknown) => { console.error(error instanceof Problem ? error.message : error); });
+      else await startAgain(home).catch((error: unknown) => { console.error(explain(error)); });
     }
   }
 }
@@ -175,12 +187,22 @@ async function recover(home: Home): Promise<void> {
 async function uninstall(home: Home): Promise<void> {
   await stop(home);
   deleteTask(home);
-  for (const path of [home.releases, home.rehearsal, home.state, home.errors, home.launcher, home.command]) {
+  for (const path of [home.releases, home.rehearsal, home.state, home.errors, home.gaveUp, home.launcher, home.command]) {
     rmSync(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
   console.log("Atril ya no está instalado en esta computadora.");
-  if (!existsSync(home.config)) return;
-  const { dataDirectory, second } = configOf(home);
+  let config: Config | undefined;
+  try {
+    config = readConfig(home);
+  } catch {
+    // Aside, so that Atril can be configured and installed again.
+    const aside = join(home.folder, `config.damaged-${Date.now()}.json`);
+    renameSync(home.config, aside);
+    return console.log(`No toqué tu estudio, pero no puedo decirte dónde está: la configuración no se entiende. La dejé en ${aside}\n` +
+      `Antes de instalar Atril de nuevo: ${howTo(home, "configurar")}`);
+  }
+  if (config === undefined) return;
+  const { dataDirectory, second } = config;
   console.log(`Tu estudio y sus copias siguen en ${dataDirectory}${second === null ? "" : ` y en ${second}`}. No los toqué.\nLa configuración quedó en ${home.config}`);
 }
 

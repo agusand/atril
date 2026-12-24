@@ -11,8 +11,11 @@ export async function checkPortIsFree(port: number): Promise<void> {
   try {
     await listenOnce(port);
   } catch (error) {
-    if (!(error instanceof Error && "code" in error && error.code === "EADDRINUSE")) throw error;
-    throw new Problem(`El puerto ${port} lo está usando otro programa. Cerralo y probá de nuevo. No cambié nada.`);
+    const code = error instanceof Error && "code" in error ? error.code : undefined;
+    if (code === "EADDRINUSE") throw new Problem(`El puerto ${port} lo está usando otro programa. Cerralo y probá de nuevo.`);
+    // Windows keeps ranges of ports for itself, and refuses them although nobody uses them.
+    if (code === "EACCES") throw new Problem(`Windows no deja usar el puerto ${port}. Elegí otro con: configurar --puerto <número>`);
+    throw error;
   }
 }
 

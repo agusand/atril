@@ -3,7 +3,7 @@ import { setTimeout } from "node:timers/promises";
 import type { Config } from "./config.ts";
 import { freePort } from "./free-port.ts";
 import { folderOf, Problem, type Home } from "./home.ts";
-import { launch, runCommand, startArguments, whyNotServing } from "./service.ts";
+import { followStart, launch, runCommand, startArguments } from "./service.ts";
 import { reasonIn } from "./spanish.ts";
 
 const CANNOT_USE = "La versión nueva no pudo arrancar con el estudio, así que no la pongo en uso.";
@@ -45,12 +45,13 @@ async function startOnce(home: Home, id: string, config: Config, isNew: boolean)
   try {
     let fallen: string | undefined;
     void service.ended.then(({ said }) => { fallen = said; });
+    const look = followStart(`http://127.0.0.1:${port}/`, id);
     const begun = Date.now();
     for (;;) {
       if (fallen !== undefined) throw new Problem(`${CANNOT_USE} ${reasonIn(fallen)}`);
-      const why = await whyNotServing(`http://127.0.0.1:${port}/`, id);
-      if (why === undefined) return;
-      if (Date.now() - begun > PATIENCE_MS) throw new Problem(`${CANNOT_USE} ${why}`);
+      const seen = await look();
+      if (seen.status === "well") return;
+      if (seen.status === "wrong" || Date.now() - begun > PATIENCE_MS) throw new Problem(`${CANNOT_USE} ${seen.why}`);
       await setTimeout(100);
     }
   } finally {

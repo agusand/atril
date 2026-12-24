@@ -2,10 +2,10 @@ import { join } from "node:path";
 import { namesIn } from "../../packages/server/src/copies.ts";
 import { aheadOf, backupsAnswer, type BackupsAnswer } from "../../packages/server/src/protocol.ts";
 import { urlOf } from "./change.ts";
-import { howTo } from "./command.ts";
+import { howTo, howToDeploy } from "./command.ts";
 import type { Config } from "./config.ts";
-import { ask } from "./control.ts";
-import { readErrors } from "./errors.ts";
+import { ask, type Status } from "./control.ts";
+import { readErrors, readGivenUp } from "./errors.ts";
 import { folderOf, readRelease, type Home, type Releases } from "./home.ts";
 import { whyNotServing } from "./service.ts";
 import { dateInSpanish, reasonIn, remedyFor } from "./spanish.ts";
@@ -19,21 +19,34 @@ export async function describeState(home: Home, config: Config, { active, previo
   const why = status === undefined ? undefined : await whyNotServing(urlOf(config), status.release);
   const copies = status === undefined ? undefined : await copiesOf(urlOf(config));
   const lines = [
-    status === undefined ? `Atril está parado. Para arrancarlo: ${howTo(home, "arrancar")}`
-      : why === undefined ? `Atril está andando desde el ${dateInSpanish(status.since)}.`
-      : `Atril está intentando arrancar, pero todavía no contesta bien. ${why}`,
+    ...sayWhetherItRuns(home, status, why, previous !== null),
     `Versión: ${nameRelease(home, status?.release ?? active)}`,
     `La otra versión guardada, a la que lleva "volver": ${previous === null ? "no hay" : nameRelease(home, previous)}`,
     `En esta computadora: ${urlOf(config)}`,
     `En tus otros dispositivos: ${config.publicAddress === null ? "no está publicado" : `${config.publicAddress}/`}`,
     `Tu estudio: ${config.dataDirectory}`,
     ...(copies === undefined ? describeNames(home, config) : describeCopies(home, copies)),
-    `Arranca con Windows: ${hasTask(home) ? "sí" : "no. Se arregla con: npm run deploy"}`,
+    `Arranca con Windows: ${hasTask(home) ? "sí" : `no. Se arregla con: ${howToDeploy()}`}`,
   ];
   const errors = readErrors(home).slice(-SHOWN_ERRORS);
   lines.push(errors.length === 0 ? "Últimos errores: ninguno" : "Últimos errores:", ...errors.map(({ time, said }) => `  ${dateInSpanish(time)}: ${reasonIn(said)}${remedyFor(home, said)}`));
   if (errors.length > 0) lines.push(`  El detalle, en inglés, está en ${home.errors} y en ${join(config.dataDirectory, "service.log")}`);
   return lines.join("\n");
+}
+
+function sayWhetherItRuns(home: Home, status: Status | undefined, why: string | undefined, hasOther: boolean): string[] {
+  if (status !== undefined) {
+    if (why === undefined) return [`Atril está andando desde el ${dateInSpanish(status.since)}.`];
+    if (status.failures > 0) return [`Atril se cayó y está intentando arrancar de nuevo (van ${status.failures}). ${why}`];
+    return [`Atril está prendido, pero no contesta bien. ${why}`, `  Si recién arrancó, esperá un minuto. Para arrancarlo de nuevo: ${howTo(home, "arrancar")}`];
+  }
+  const gaveUp = readGivenUp(home);
+  if (gaveUp === undefined) return [`Atril está parado. Para arrancarlo: ${howTo(home, "arrancar")}`];
+  return [
+    `Atril dejó de intentar arrancar el ${dateInSpanish(gaveUp.time)}, porque se cayó varias veces seguidas. ${reasonIn(gaveUp.said)}${remedyFor(home, gaveUp.said)}`,
+    `  Para probar otra vez: ${howTo(home, "arrancar")}`,
+    ...(hasOther ? [`  Para usar la otra versión guardada: ${howTo(home, "volver")}`] : []),
+  ];
 }
 
 export function nameRelease(home: Home, id: string): string {
@@ -54,6 +67,8 @@ export function describeCopies(home: Home, copies: Pick<BackupsAnswer, "main" | 
   const lines = [`Última copia: ${sayLast(main.last)}${sayTrouble(main)}`];
   lines.push(other === null ? `Segunda carpeta: ${sayNoSecond(home)}` : `Segunda carpeta: ${other.folder}. Última copia: ${sayLast(other.last)}${sayTrouble(other)}${
     other.sameVolume ? ". Ojo: está en el mismo disco que el estudio" : ""}`);
+  const newer = [main, ...(other === null ? [] : [other])].flatMap(newerIn).length;
+  if (newer > 0) lines.push(`Hay ${newer === 1 ? "1 copia" : `${newer} copias`} de una versión más nueva de Atril, que esta no puede leer. No ${newer === 1 ? "está dañada" : "están dañadas"}, y se van a poder usar cuando actualices.`);
   const ahead = aheadOf(copies);
   if (ahead) lines.push(`Atención: la copia del ${dateInSpanish(ahead.time)} tiene cosas que el estudio no tiene (${ahead.missing}). Para verlo, sin cambiar nada hasta que digas que sí: ${howTo(home, "recuperar")}`);
   return lines;
@@ -65,8 +80,20 @@ function sayLast(time: string | null | undefined): string {
   return time ? dateInSpanish(time) : "todavía no hay";
 }
 
+/** The codes of the service, for the person. One that is not here is shown as it is. */
+const failures: Readonly<Record<string, string>> = {
+  damaged: "el estudio está dañado", "newer-database": "hay algo de una versión más nueva de Atril", "disk-full": "el disco está lleno",
+  "read-only": "no se puede escribir ahí", locked: "otro programa lo está usando", "in-use": "se estaba haciendo otra copia",
+  "copy-failed": "no se pudo escribir ahí", "cannot-open": "no se pudo abrir la carpeta",
+};
+
 function sayTrouble({ failure }: BackupsAnswer["main"]): string {
-  return failure === null ? "" : `. La última vez no se pudo hacer (${failure})`;
+  return failure === null ? "" : `. La última vez no se pudo hacer: ${failures[failure] ?? failure}`;
+}
+
+/** The copies that a newer version wrote. Only the services that tell them apart say them. */
+function newerIn(folder: object): unknown[] {
+  return "newer" in folder && Array.isArray(folder.newer) ? folder.newer : [];
 }
 
 /** Undefined when it does not answer, or it is a release that says it in another way. */

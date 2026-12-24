@@ -3,9 +3,10 @@ import { setTimeout } from "node:timers/promises";
 import { readConfig, type Config } from "./config.ts";
 import { ask } from "./control.ts";
 import { readErrors } from "./errors.ts";
+import { checkPortIsFree } from "./free-port.ts";
 import { folderOf, Problem, readRelease, readReleases, writeJson, type Home, type Releases } from "./home.ts";
-import { copyStudy, runCommand, whyNotServing } from "./service.ts";
-import { reasonIn, remedyFor } from "./spanish.ts";
+import { copyStudy, followStart, isOlderThanStudy, runCommand, whyNotServing } from "./service.ts";
+import { explain, reasonIn, remedyFor } from "./spanish.ts";
 
 export interface Change {
   /** The release that takes the place of the active one. */
@@ -20,8 +21,11 @@ export interface Change {
 
 export type Changed =
   | { status: "changed" }
-  /** `not-returned`: the previous one did not answer either. `newer-study`: it cannot read the study any more. */
-  | { status: "returned" | "not-returned" | "newer-study" | "nothing-before"; problem: string };
+  /**
+   * `not-returned`: the previous one did not answer either. `newer-study`: it does not know the tables of the study any more.
+   * `unreadable`: something was recorded that it does not know. In both, the new one stays, because it can read the study.
+   */
+  | { status: "returned" | "not-returned" | "newer-study" | "unreadable" | "nothing-before"; problem: string };
 
 const PATIENCE_MS = 120_000;
 /** How long the system can take to start the process that supervises. */
@@ -63,7 +67,12 @@ export async function changeRelease(home: Home, { to, start, restore, patienceMs
   // The study goes back too, and after: if the computer turns off in between, the newer release is active and can read either one.
   if (restore !== undefined && copyBefore !== null) putBack(home, before.active, config, copyBefore);
   const again = await startAndWait(home, config, { id: before.active, start, patienceMs });
-  return { status: again === undefined ? "returned" : "not-returned", problem };
+  if (again === undefined) return { status: "returned", problem };
+  if (!isOlderThanStudy(again)) return { status: "not-returned", problem };
+  await stop(home);
+  writeJson(home.state, { active: to, previous: before.active, copyBefore } satisfies Releases);
+  await startAndWait(home, config, { id: to, start, patienceMs });
+  return { status: "unreadable", problem };
 }
 
 /** Whether there was something to stop. When it returns, nobody uses the study or the port. */
@@ -76,7 +85,13 @@ export async function startAndWait(
   home: Home, config: Config, { id, start, patienceMs = PATIENCE_MS }: { id: string; start: () => void; patienceMs?: number },
 ): Promise<string | undefined> {
   const begun = Date.now();
-  start();
+  try {
+    start();
+  } catch (error) {
+    // Whoever asked can still go back.
+    return explain(error);
+  }
+  const look = followStart(urlOf(config), id);
   let problem = "Windows no arrancó la tarea.";
   while (Date.now() - begun < patienceMs) {
     const status = await ask(home, "status");
@@ -84,13 +99,37 @@ export async function startAndWait(
     const failure = status?.problem ?? readErrors(home).find(({ time }) => Date.parse(time) >= begun)?.said;
     if (failure !== undefined && failure !== null) return `${reasonIn(failure)}${remedyFor(home, failure)}`;
     if (status !== undefined) {
-      const why = await whyNotServing(urlOf(config), id);
-      if (why === undefined) return undefined;
-      problem = why;
+      const seen = await look();
+      if (seen.status === "well") return undefined;
+      problem = seen.why;
+      if (seen.status === "wrong") return problem;
     } else if (Date.now() - begun > APPEAR_MS) return problem;
     await setTimeout(200);
   }
   return problem;
+}
+
+/**
+ * Leaves the active release answering. A process that supervises is not enough: it can be waiting after a fall, or have a service
+ * that does not answer. Then it starts everything again, with the configuration of now.
+ */
+export async function ensureRunning(home: Home, start: () => void): Promise<"already" | "started"> {
+  const { config, active } = whatIsInstalled(home);
+  if (await ask(home, "status") !== undefined) {
+    if (await whyNotServing(urlOf(config), active) === undefined) return "already";
+    await stop(home);
+  }
+  await checkPortIsFree(config.port);
+  const problem = await startAndWait(home, config, { id: active, start });
+  if (problem !== undefined) throw new Problem(`Atril no arrancó bien. ${problem}`);
+  return "started";
+}
+
+function whatIsInstalled(home: Home): { config: Config; active: string } {
+  const config = readConfig(home);
+  const active = readReleases(home)?.active;
+  if (config === undefined || active === undefined) throw new Problem("Atril no está instalado.");
+  return { config, active };
 }
 
 export function urlOf({ port }: Config): string {

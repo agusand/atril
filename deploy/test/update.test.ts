@@ -32,7 +32,8 @@ it("tests what was deployed without tests in the next update that does not skip 
       encoding: "utf8", env: { ...process.env, ATRIL_HOME: home.folder, npm_execpath: npm },
     });
     assert.equal(status, 1);
-    assert.match(stderr, /No pude hacer una copia del estudio/);
+    assert.match(stderr, /No pude hacer una copia del estudio[^]*npm run deploy --prefix .*proyecto.* -- --primera-vez/);
+    assert.match(stderr, /No cambié nada/);
     const made = releasesIn(home).find((id) => !known.has(id));
     assert.ok(made, stderr);
     known.add(made);

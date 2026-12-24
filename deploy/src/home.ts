@@ -16,6 +16,8 @@ export interface Home {
   releases: string;
   /** The last times that the service fell or could not start. */
   errors: string;
+  /** Only there when it fell too many times and nothing starts it again. */
+  gaveUp: string;
   /** A copy of the study with which a new release is tried. Only there meanwhile. */
   rehearsal: string;
   launcher: string;
@@ -43,6 +45,8 @@ export interface Release {
   sources: Readonly<Record<string, string>>;
   /** The digests with which the tests of each part last passed. A release can be made without testing it. */
   tested: Readonly<Record<string, string>>;
+  /** The folder of the repository that made it, to say from where to update. */
+  from?: string;
 }
 
 /** `ATRIL_HOME` is for tests, and for the launcher, which knows where it is. */
@@ -53,7 +57,7 @@ export function homeFrom(environment: Readonly<Record<string, string | undefined
   if (folder === undefined) throw new Problem("Windows no dice cuál es tu carpeta de programas (falta LOCALAPPDATA).");
   return {
     folder, config: join(folder, "config.json"), state: join(folder, "releases.json"), releases: join(folder, "releases"),
-    errors: join(folder, "errors.json"), rehearsal: join(folder, "rehearsal"), launcher: join(folder, "atril.mts"), command: join(folder, "atril.cmd"),
+    errors: join(folder, "errors.json"), gaveUp: join(folder, "gave-up.json"), rehearsal: join(folder, "rehearsal"), launcher: join(folder, "atril.mts"), command: join(folder, "atril.cmd"),
     isUsual: folder === usual,
   };
 }
@@ -74,10 +78,13 @@ export function readRelease(folder: string): Release | undefined {
   const file = join(folder, "release.json");
   const found = readJson(file);
   if (found === undefined) return undefined;
-  const { id, builtAt, commit, hasUncommitted, databaseVersion, sources, tested } = fieldsOf(found, file);
+  const { id, builtAt, commit, hasUncommitted, databaseVersion, sources, tested, from } = fieldsOf(found, file);
   if (typeof id !== "string" || typeof builtAt !== "string" || typeof commit !== "string" || typeof hasUncommitted !== "boolean" ||
     typeof databaseVersion !== "number") throw unreadable(file);
-  return { id, builtAt, commit, hasUncommitted, databaseVersion, sources: digestsFrom(sources, file), tested: digestsFrom(tested, file) };
+  return {
+    id, builtAt, commit, hasUncommitted, databaseVersion, sources: digestsFrom(sources, file), tested: digestsFrom(tested, file),
+    ...(typeof from === "string" ? { from } : {}),
+  };
 }
 
 function digestsFrom(value: unknown, file: string): Record<string, string> {
@@ -135,7 +142,7 @@ export function isStringOrNull(value: unknown): value is string | null {
 }
 
 export function unreadable(file: string): Problem {
-  return new Problem(`No puedo entender el archivo ${file}. No cambié nada.`);
+  return new Problem(`No puedo entender el archivo ${file}.`);
 }
 
 function orIfMissing<T, U>(read: () => T, otherwise: U): T | U {

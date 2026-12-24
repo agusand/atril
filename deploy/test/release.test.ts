@@ -87,6 +87,8 @@ describe("a release", () => {
     const config = readConfig(home);
     assert.ok(config);
     await assert.rejects(rehearse(home, config, "bad", null), /dañado/);
+    pretend(home, "other", { cannotRead: true });
+    await assert.rejects(rehearse(home, config, "other", null), /no puede leer/);
     assert.ok(!existsSync(home.rehearsal));
   });
 });

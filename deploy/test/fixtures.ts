@@ -45,12 +45,16 @@ export interface Pretended {
   backupSays?: string;
   /** What it says when it cannot recover the study. */
   cannotRecover?: string;
+  /** It offers a copy to recover, and then cannot put it back, for this reason. */
+  cannotPutBack?: string;
+  /** It answers, except about the study of its program: something there is of another version. */
+  cannotRead?: boolean;
   databaseVersion?: number;
 }
 
 /** A release with a service that answers like the real one in what the deployment looks at, and writes down how it is called. */
 export function pretend(home: Home, id: string, {
-  falls, serves = id, backupFails = false, backupSays = "Copy: personal-2027-01-15T08-01-40-000Z.db, with 3 changes.", cannotRecover, databaseVersion = 1,
+  falls, serves = id, backupFails = false, backupSays = "Copy: personal-2027-01-15T08-01-40-000Z.db, with 3 changes.", cannotRecover, cannotPutBack, cannotRead = false, databaseVersion = 1,
 }: Pretended = {}): void {
   const folder = folderOf(home, id);
   const [server, deploy] = [join(folder, "packages/server/src"), join(folder, "deploy/src")];
@@ -66,15 +70,24 @@ export function pretend(home: Home, id: string, {
     if (command === "backup") {
       if (${backupFails}) { console.error("personal.db is damaged: row 1."); process.exit(1); }
       console.log(${JSON.stringify(backupSays)});
-    } else if (command === "recover") { console.error(${JSON.stringify(cannotRecover ?? "")}); process.exitCode = 1; }
+    } else if (command === "recover") {
+      const answer = ${JSON.stringify(cannotPutBack ?? null)} && await new Promise((resolve) => { process.stdin.once("data", (text) => resolve(String(text))); process.stdin.once("end", () => resolve("")); });
+      if (answer !== null) console.log("The copy to put back is of January 15, 2027 and has 3 changes: C:\\\\x.db.");
+      if (answer === "") console.log("Write yes to put this copy back: Nothing was changed.");
+      else { console.error(answer === null ? ${JSON.stringify(cannotRecover ?? "")} : ${JSON.stringify(cannotPutBack ?? "")}); process.exitCode = 1; }
+    }
     else if (command === "restore") console.log("Restored 3 changes in x.");
     else if (falls) { console.error(falls.says); process.exitCode = falls.code; }
     else {
       const answers = {
         "/release.json": ${JSON.stringify(JSON.stringify({ id: serves }))}, "/": '<script src="/assets/a.js"></script>', "/assets/a.js": "1",
-        "/api/1/content": '{"contentFingerprint":"f","programs":[]}',
+        "/api/1/content": '{"contentFingerprint":"f","programs":[{"id":"physics"}]}',
+        ${cannotRead ? "" : `"/api/1/programs/physics/study": "{}",`}
       };
+      let isHung = false;
       const server = createServer((request, response) => {
+        if (isHung) return;
+        if (request.url === "/hang") isHung = true;
         if (request.url === "/fall") process.exit(1);
         const found = answers[request.url];
         response.statusCode = found === undefined ? 404 : 200;

@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
+import { setTimeout } from "node:timers/promises";
+import { readConfig } from "../src/config.ts";
 import { ask } from "../src/control.ts";
 import { readErrors } from "../src/errors.ts";
+import { freePort } from "../src/free-port.ts";
+import { writeJson } from "../src/home.ts";
 import { supervise } from "../src/supervisor.ts";
 import { activate, place, pretend, served, until } from "./fixtures.ts";
 
@@ -34,6 +38,50 @@ describe("the process that keeps the service running", () => {
     assert.equal(await supervise(home, { retryMs: 1, limit: 3 }), 1);
     assert.equal(startsIn(home.folder), 3);
     assert.match(readErrors(home).map(({ said }) => said).join("\n"), /(Port 1 is in use[^]*){3}/);
+  });
+
+  it("goes on when the list of errors is damaged or cannot be written", async (t) => {
+    for (const spoil of [(file: string) => writeFileSync(file, "{ broken"), (file: string) => mkdirSync(join(file, "x"), { recursive: true })]) {
+      const { home } = await place(t);
+      pretend(home, "one", { falls: { code: 1, says: "Port 1 is in use by another program." } });
+      activate(home, "one");
+      spoil(home.errors);
+      assert.equal(await supervise(home, { retryMs: 1, limit: 2 }), 1);
+      assert.equal(startsIn(home.folder), 2);
+      assert.ok(Array.isArray(readErrors(home)));
+    }
+  });
+
+  it("starts again a service that is running and does not answer", async (t) => {
+    const { home, url } = await place(t);
+    pretend(home, "one");
+    activate(home, "one");
+    const ended = supervise(home, { retryMs: 10, watchMs: 100 });
+    await until(async () => await served(url) === "one");
+    // Until the supervisor has seen an answer, it takes the silence for a slow start.
+    await setTimeout(1000);
+    void fetch(`${url}hang`).catch(() => undefined);
+    await until(async () => startsIn(home.folder) === 2 && await served(url) === "one");
+    assert.match((await ask(home, "status"))?.problem ?? "", /stopped answering/);
+    await ask(home, "stop");
+    assert.equal(await ended, 0);
+  });
+
+  it("uses the configuration of now each time that it starts the service", async (t) => {
+    const { home, url } = await place(t);
+    pretend(home, "one", { falls: { code: 1, says: "x" } });
+    activate(home, "one");
+    const good = readConfig(home);
+    assert.ok(good);
+    const port = await freePort();
+    const ended = supervise(home, { retryMs: 300 });
+    await until(async () => (await ask(home, "status"))?.failures === 1);
+    pretend(home, "one");
+    writeJson(home.config, { ...good, port });
+    await until(async () => await served(`http://127.0.0.1:${port}/`) === "one");
+    assert.equal(await served(url), undefined);
+    await ask(home, "stop");
+    await ended;
   });
 
   it("does not try again when what it was asked is wrong", async (t) => {

@@ -2,17 +2,20 @@
 // sentence that changes there is noticed here. What is not known stays as it is: it is better than hiding it.
 
 import { howTo } from "./command.ts";
-import type { Home } from "./home.ts";
+import { Problem, type Home } from "./home.ts";
 
 type Said = readonly [pattern: RegExp, spanish: string | ((...found: string[]) => string)];
 
 const changes = (count = "") => count === "1" ? "1 cambio" : `${count} cambios`;
 
+/** How it is said that a release is older than what is in the study. */
+export const OF_A_NEWER_VERSION = "tiene algo de una versión más nueva de Atril, que esta no puede leer. No está dañado.";
+
 const sentences: readonly Said[] = [
   // Why it does not start.
   [/^Port (\d+) is in use by another program\..*$/, "El puerto $1 lo está usando otro programa."],
   [/^.* is in use by the study service\..*$/, "Otro Atril está usando este estudio."],
-  [/^.* was written by a newer version of the application.*$/, "El estudio lo escribió una versión más nueva de Atril, y esta no lo puede leer."],
+  [/^(.*) was written by a newer version of the application.*$/, `El archivo $1 ${OF_A_NEWER_VERSION}`],
   [/^(.*) is in use by another (?:process|operation)\..*$/, "El archivo $1 lo está usando otro programa. Probá de nuevo en un rato."],
   [/^Another copy is being made in (.*?)\. .*$/, "Se está haciendo otra copia en $1. Probá de nuevo cuando termine."],
   [/^(.*) cannot be written\..*$/, "No puedo escribir en $1. Fijate si es de solo lectura."],
@@ -21,7 +24,8 @@ const sentences: readonly Said[] = [
   [/^(.*) could not be opened\..*$/, "No puedo abrir $1. Fijate si su carpeta existe y se puede escribir en ella."],
   [/^(.*content\.db) (?:is damaged|has data that this version cannot read|was made by an earlier version).*$/,
     "La copia del contenido, $1, no sirve. Borrala con Atril parado: no tiene nada tuyo, y se hace de nuevo."],
-  [/^(.*?) has data that this version cannot read\..*$/, "El archivo $1 está dañado. No se borró nada."],
+  // It says it of what a newer version wrote too, so it is not called damaged.
+  [/^(.*?) has data that this version cannot read\..*$/, "Hay algo de $1 que esta versión no puede leer. Puede ser de una versión más nueva de Atril. No se borró nada."],
   [/^(.*) is another database, not the one that belongs there\..*$/, "El archivo $1 no es el del estudio. No lo cambié."],
   [/^Migration \d+ of (.*) failed, and the data is as it was before it\..*$/, "No pude pasar $1 a la forma nueva de guardar el estudio. Quedó como estaba."],
   [/^(.*) is in the same folder as the data, so it is not a second place\..*$/, "La carpeta $1 está adentro de la del estudio, así que no es un segundo lugar."],
@@ -36,10 +40,17 @@ const sentences: readonly Said[] = [
   [/^(.*) (?:is empty|has nothing)\.$/, "El archivo $1 no tiene nada."],
   [/^(.*) has nothing, but it seems that it existed.*$/, "Falta $1, pero parece que existía."],
   // From the supervisor, when the service said nothing.
+  [/^The service stopped answering\.$/, "El servicio dejó de contestar, así que se arrancó de nuevo."],
   [/^The service ended with code .*$/, "El servicio se cerró de golpe, sin decir por qué."],
   // What recovering says.
   [/^The study in (.*) is as it was written, and has everything that the copies have(, except .*)?\.$/,
     (_all, folder, except) => `El estudio de ${folder} está bien y tiene todo lo que tienen las copias${except ? ", salvo lo que ya dijiste que no te hace falta" : ""}.`],
+  [/^The study in (.*) is as it was written\.$/, "El estudio de $1 está bien."],
+  [/^(.*) was made on (.*) by a newer version of Atril(?: and has (\d+) changes?)?\. It is not damaged.*$/,
+    (_all, file, date, count) => `La copia ${file} es del ${date}${count === undefined ? "" : `, tiene ${changes(count)}`} y es de una versión más nueva de Atril, que esta no puede leer. No está dañada.`],
+  [/^(.*) is of a newer version of Atril, so this version cannot tell .*$/, "La copia $1 es de una versión más nueva de Atril, así que esta no puede saber qué tiene que al estudio le falte. No cambié nada."],
+  [/^Update Atril to use what a newer version wrote\..*$/, "Para usar lo que escribió una versión más nueva, actualizá Atril. No borres esas copias: pueden tener textos que no están en otro lado."],
+  [/^There is no copy that this version can put back in (.*?)\. Nothing was changed\..*$/, "No hay ninguna copia que esta versión pueda poner en $1. No cambié nada. Para usar las de la versión más nueva, actualizá Atril."],
   [/^Copies with those changes: (\d+)\..*$/, "Copias con esos cambios: $1. No se borran."],
   [/^(?:Write yes to put this copy back: )?Nothing was changed\.$/, "No cambié nada."],
   [/^(.*) is damaged too, so it is not used\.$/, "La copia $1 también está dañada, así que no la uso."],
@@ -74,8 +85,23 @@ export function reasonIn(said: string): string {
 /** What the person can do about a failure of the study in use, if there is something. */
 export function remedyFor(home: Home, said: string): string {
   if (said.startsWith("There is no good copy")) return ` Si tenés copias en otra carpeta, decila con: ${howTo(home, "configurar --segunda <carpeta>")}`;
-  const isAboutStudy = /personal\.db (?:is damaged|has data that this version cannot read)|^A restore did not end|has nothing, but it seems that it existed/m.test(said);
+  const isAboutStudy = /personal\.db is damaged|^A restore did not end|has nothing, but it seems that it existed/m.test(said);
   return isAboutStudy ? ` Para recuperar el estudio: ${howTo(home, "recuperar")}` : "";
+}
+
+/** Any error, as the person can read it. */
+export function explain(error: unknown): string {
+  if (error instanceof Problem) return error.message;
+  const message = error instanceof Error ? error.message : String(error);
+  const code = error instanceof Error && "code" in error ? error.code : undefined;
+  const path = error instanceof Error && "path" in error && typeof error.path === "string" ? ` en ${error.path}` : "";
+  if (code === "ENOSPC") return "El disco está lleno. Liberá espacio y probá de nuevo.";
+  if (code === "EPERM" || code === "EACCES" || code === "EBUSY" || code === "EROFS") return `No puedo escribir${path}. Fijate si otro programa lo está usando, y probá de nuevo.`;
+  return `Algo falló que no esperaba. Dice, en inglés: ${message}`;
+}
+
+export function sayChanges(count: number): string {
+  return changes(String(count));
 }
 
 /** In the clock and the words of the person. */

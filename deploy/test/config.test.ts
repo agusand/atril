@@ -39,6 +39,8 @@ describe("the configuration", () => {
     ["a port that is not one", { puerto: "70000" }, /puerto/],
     ["an address without https", { publica: "http://atril.example.ts.net" }, /https/],
     ["an address with a path", { publica: "https://atril.example.ts.net/study" }, /https/],
+    ["an address that is not a public name", { publica: "https://localhost:8443" }, /https/],
+    ["an address with numbers", { publica: "https://100.64.0.1" }, /https/],
     ["a relative folder", { datos: "study" }, /completa/],
     ["a study in the repository", { datos: join(repository, "study") }, /repositorio/],
     ["a study in OneDrive", { datos: "C:\\Users\\ana\\OneDrive\\Atril" }, /OneDrive/],
@@ -59,7 +61,7 @@ describe("the configuration", () => {
   it("does not replace a file that it does not understand", (t) => {
     const home = emptyHome(t);
     writeWhole(home.config, "{ broken");
-    assert.throws(() => changeConfig(home, {}, environment), /No puedo entender/);
+    assert.throws(() => changeConfig(home, {}, environment), /No puedo entender (?!.*No cambié)/);
     assert.equal(readFileSync(home.config, "utf8"), "{ broken");
   });
 });
