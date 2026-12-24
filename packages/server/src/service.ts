@@ -69,7 +69,7 @@ export async function startService(options: ServiceOptions): Promise<Service> {
 
     const content = await study.content.refresh();
     let own: string[] = [];
-    const app = createApp({ study, origins: () => [...own, ...published], webDirectory, log });
+    const app = createApp({ study, copies, origins: () => [...own, ...published], webDirectory, log });
     const server = createAdaptorServer({ fetch: app.fetch, serverOptions: { requestTimeout: REQUEST_MS, headersTimeout: REQUEST_MS } });
     if (!("closeAllConnections" in server)) throw new Error("The server is not an HTTP/1 server.");
     // Also for a client that asks and never reads the answer.

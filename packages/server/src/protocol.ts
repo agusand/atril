@@ -1,6 +1,11 @@
 import { z } from "zod";
+import {
+  activityValue, journalEntry, ownerReference, readingValue, recordableReference, studyState, suggestionReason, understandingValue, writingState,
+} from "./study-state.ts";
 
 // What the service and its clients say to each other. A browser can import this module: it uses nothing of Node.
+
+export { changeRequest, undoRequest, type ChangeRequest, type UndoRequest } from "./study-state.ts";
 
 /** Raise the number only for a change that an old client could not understand. */
 export const API = "/api/1";
@@ -40,6 +45,43 @@ export const programOutline = z.strictObject({
 export type ProgramOutline = z.infer<typeof programOutline>;
 export const programAnswer = z.strictObject({ contentFingerprint, program: programOutline });
 
+function progress<Value extends z.ZodType>(value: Value) {
+  return z.array(z.strictObject({ reference, value: value.nullable(), carriedFrom: z.array(reference) }));
+}
+
+export const progressAnswer = z.strictObject({
+  contentFingerprint, activities: progress(activityValue), parts: progress(readingValue), concepts: progress(understandingValue),
+});
+
+export const writingsQuery = z.strictObject({ about: ownerReference });
+export const writingsAnswer = z.strictObject({
+  contentFingerprint, writings: z.array(writingState.extend({ shownAt: reference, occurredAt: z.int() })),
+});
+
+const waiting = {
+  reason: suggestionReason,
+  successors: z.array(z.strictObject({ reference, equivalence: z.enum(["full", "partial", "none"]) })),
+};
+const [activityState, readingState, understandingState] = studyState.options;
+export const suggestionsAnswer = z.strictObject({
+  contentFingerprint,
+  suggestions: z.array(z.discriminatedUnion("field", [
+    activityState.extend(waiting), readingState.extend(waiting), understandingState.extend(waiting), writingState.extend(waiting),
+  ])),
+});
+
+export const historyQuery = z.strictObject({
+  reference: recordableReference.optional(),
+  /** Only changes with a lower `seq`, to ask for the next page. */
+  before: z.coerce.number().int().min(1).optional(),
+  limit: z.coerce.number().int().min(1).max(500).default(100),
+});
+/** The newest first. */
+export const historyAnswer = z.strictObject({ changes: z.array(journalEntry) });
+
+/** `applied` is false when the same change was already stored. */
+export const recordAnswer = z.strictObject({ applied: z.boolean(), change: journalEntry });
+
 const branch = z.string().regex(/^[0-9a-f]{64}$/, "Write the branch as the copy gives it.");
 /**
  * A copy with changes that the study does not have. `missing` says how many, and `later` how many the study has and the copy
@@ -48,6 +90,8 @@ const branch = z.string().regex(/^[0-9a-f]{64}$/, "Write the branch as the copy 
 export const aheadCopy = z.strictObject({
   file: z.string(), time: z.string(), changes: z.int(), missing: z.int(), later: z.int(), branch,
 }).nullable();
+/** "I know, I restored an older one", about the `branch` of the copy that is ahead. */
+export const keepRequest = z.strictObject({ branch });
 
 const copies = z.strictObject({
   /** Where they are, in the computer of the service. */

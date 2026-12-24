@@ -2,7 +2,7 @@ import { fork, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { backupState, type BackupFolders } from "./backup.ts";
+import { backupState, keepStudy, type BackupFolders } from "./backup.ts";
 import { aheadCopy, type BackupsAnswer } from "./protocol.ts";
 import { StorageError, storageErrorCodes } from "./storage.ts";
 
@@ -72,6 +72,11 @@ export class DailyCopies {
       main: { ...main, ...this.#results.main }, second: second === null ? null : { ...second, ...this.#results.second },
       lastTry: new Date(this.#lastTry).toISOString(),
     };
+  }
+
+  /** Keeps the answer that the person knows what the study does not have. False if no copy has that branch. */
+  keep(branch: string): boolean {
+    return keepStudy(this.#folders, (copy) => copy.branch?.digest === branch);
   }
 
   /** What an interrupted copy leaves is deleted by the next one. */

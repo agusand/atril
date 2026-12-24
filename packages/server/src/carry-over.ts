@@ -1,7 +1,8 @@
 import { isDeepStrictEqual } from "node:util";
 import type { Successor } from "academic-content";
+import type { z } from "zod";
 import type { Lineage } from "./lineage.ts";
-import type { Decision, Recorded, StudyState, WritingState } from "./study-state.ts";
+import type { Decision, Recorded, StudyState, suggestionReason, WritingState } from "./study-state.ts";
 
 // Follows each old value through the changes of the content, one step at a time, as if the learner had looked at every
 // step. The rules are in "Identifiers that changed" in the guide.
@@ -13,18 +14,7 @@ export type Suggestion = (StudyState | WritingState) & {
   successors: readonly Successor[];
 };
 
-export type SuggestionReason =
-  | "not-equivalent"
-  | "split"
-  /** Several old identifiers became one and say different things. */
-  | "merged-values-differ"
-  /** Several old identifiers became one, and some have nothing recorded or are not decided yet. */
-  | "merged-partly-recorded"
-  /** The successor has a value from before this one led to it. That value is shown. */
-  | "already-recorded"
-  | "retired"
-  /** Neither the content nor its ledger know it. The files may be incomplete, so there is nothing to decide yet. */
-  | "unknown";
+export type SuggestionReason = z.infer<typeof suggestionReason>;
 
 export interface Carried {
   state: StudyState;

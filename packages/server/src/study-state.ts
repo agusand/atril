@@ -3,7 +3,7 @@ import { z } from "zod";
 
 // What the learner can state, and the shape of each change. See "What is recorded" in the guide.
 
-type ReferencedKind = "activity" | "part" | "edition" | "concept" | "prompt" | "question";
+type ReferencedKind = "activity" | "part" | "edition" | "concept" | "prompt" | "question" | "evaluation";
 
 /** From the published schema, because the code of academic-content reads files and a browser cannot import it. */
 const entityReference = z.string().regex(new RegExp(contract.$defs.EntityReference.pattern), "Write a complete reference, such as \"part:book/first/ch1\".");
@@ -58,9 +58,12 @@ const reading = { field: z.literal("reading"), reference: referenceTo("part", "e
 const understanding = { field: z.literal("understanding"), reference: referenceTo("concept") };
 /** `writing` is an identifier made by the client, because there can be many texts about the same thing. */
 const writing = { field: z.literal("writing"), reference: referenceTo("activity", "prompt", "question"), writing: z.uuid().toLowerCase() };
-const recordedReference = referenceTo("activity", "part", "edition", "concept", "prompt", "question");
+/** What something can be recorded about. */
+export const recordableReference = referenceTo("activity", "part", "edition", "concept", "prompt", "question");
 /** `successor` is null when nothing took the place of the old identifier. */
-const succession = { field: z.literal("succession"), reference: recordedReference, successor: recordedReference.nullable() };
+const succession = { field: z.literal("succession"), reference: recordableReference, successor: recordableReference.nullable() };
+/** What asks something, and has the texts about it. */
+export const ownerReference = referenceTo("activity", "evaluation");
 
 /** The current value of an activity, a part, an edition or a concept. */
 export const studyState = z.discriminatedUnion("field", [
@@ -75,6 +78,21 @@ export type WritingState = z.infer<typeof writingState>;
 
 export const decision = z.strictObject({ ...succession, value: successionValue });
 export type Decision = z.infer<typeof decision>;
+
+/** Why something recorded for an old identifier waits for the learner. */
+export const suggestionReason = z.enum([
+  "not-equivalent",
+  "split",
+  /** Several old identifiers became one and say different things. */
+  "merged-values-differ",
+  /** Several old identifiers became one, and some have nothing recorded or are not decided yet. */
+  "merged-partly-recorded",
+  /** The successor has a value from before this one led to it. That value is shown. */
+  "already-recorded",
+  "retired",
+  /** Neither the content nor its ledger know it. The files may be incomplete, so there is nothing to decide yet. */
+  "unknown",
+]);
 
 /** A current value with what the journal says about it. */
 export interface Recorded<State> {

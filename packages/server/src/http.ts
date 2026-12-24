@@ -4,13 +4,16 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono, type MiddlewareHandler } from "hono";
 import { secureHeaders } from "hono/secure-headers";
 import { fail, unknownProgram, type Status } from "./answers.ts";
+import type { DailyCopies } from "./daily-copies.ts";
 import { outlineOf } from "./outline.ts";
 import { API, contentAnswer, programAnswer } from "./protocol.ts";
 import { StorageError, type StorageErrorCode } from "./storage.ts";
+import { addStudyRoutes } from "./study-api.ts";
 import type { Study } from "./study.ts";
 
 export interface AppOptions {
   study: Study;
+  copies: Pick<DailyCopies, "state" | "keep">;
   /** The addresses with which this service can be opened, such as `http://127.0.0.1:5287`. */
   origins: () => readonly string[];
   /** The built application. */
@@ -26,7 +29,7 @@ const failures: Partial<Record<StorageErrorCode, { status: Status; message: stri
   "newer-database": { status: 503, message: "A newer version of the application changed the data. Update the service." },
 };
 
-export function createApp({ study, origins, webDirectory, log }: AppOptions): Hono {
+export function createApp({ study, copies, origins, webDirectory, log }: AppOptions): Hono {
   const app = new Hono();
   const { content } = study;
   const contentFingerprint = () => content.fingerprint() ?? null;
@@ -63,6 +66,7 @@ export function createApp({ study, origins, webDirectory, log }: AppOptions): Ho
     const named = scope.map((reference) => ({ reference, title: titles.get(reference) ?? reference }));
     return c.json(programAnswer.parse({ contentFingerprint: fingerprint, program: outlineOf(program, named) }));
   });
+  addStudyRoutes(api, study, copies);
   api.all("*", (c) => fail(c, 404, "not-found", "There is nothing at this address."));
   app.route(API, api);
 

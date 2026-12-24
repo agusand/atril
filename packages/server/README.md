@@ -56,18 +56,39 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | --- | --- |
 | `GET /content` | The programs, and the fingerprint of the content in use |
 | `GET /programs/:program` | Its routes, stages, steps and areas, and the title of everything it covers, in order of study |
+| `GET /programs/:program/progress` | What is recorded about all of that |
+| `GET /writings?about=activity:…` | What the learner wrote about an activity, or an `evaluation:`, and what they ask |
+| `GET /suggestions` | Old identifiers that wait for a decision |
+| `GET /history?reference=…&before=…&limit=…` | Changes, the newest first. 100, or up to 500 |
+| `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `second` is null when there is no second folder. Also `lastTry` |
+| `POST /backups/known` | `{ "branch" }`, of the copy that is `ahead`: the person knows and it was on purpose. Gives the same as `GET /backups`, or `404` with `unknown-branch` |
+| `POST /changes`, `POST /undos` | `201` with the stored change, or `200` with `applied: false` if it was already there |
 
-Every answer about the content has its `contentFingerprint`.
+Every answer about the content has its `contentFingerprint`. Send with each change the one of what was on screen.
 
-An error is `{ "error": { "code", "message" } }`. An error never names folders or shows internal details: those go to the log of the service, which never has what the learner wrote.
+An error is `{ "error": { "code", "message" } }`. The codes of a refused change are those of `record`. An error never names folders or shows internal details: those go to the log of the service, which never has what the learner wrote. Only `GET /backups` says where the copies are.
 
 | Status | When |
 | --- | --- |
+| 400, 413, 415, 422 | The request is not valid, is larger than 256 KB, is not JSON, or has an impossible time |
 | 403 | It comes with another name (`wrong-host`) or from another site (`wrong-origin`) |
-| 404 | It speaks of something that does not exist |
+| 404, 409 | It speaks of something that does not exist, or does not fit with what is recorded |
 | 500, 503, 507 | The service failed, is busy or has no content, or the disk is full |
 
-**Who can use it.** It listens on `127.0.0.1` and answers only to its own names and pages. It has no password: any program of this computer can ask it. To open it from other devices, publish it with Tailscale and give that one address as `publicAddress`: an exact `https://` name and port, without patterns. Everybody who can open that address can use it. A development server that passes `/api` on has to send the address of the service as `Host` and `Origin`; in Vite, `changeOrigin: true` and `headers: { origin }`.
+**What can be sent again.** A change or an undo can always be sent again **exactly as it was**, with the same `changeId`, `occurredAt` and `contentFingerprint`: it is never applied twice. `200` with `applied: false` says that it was already there. So the client keeps each change until it gets `200` or `201`, and does this with the rest:
+
+| Answer | Stored | What to do |
+| --- | --- | --- |
+| None: the connection ended or it took too long | Perhaps | Send it again |
+| `503` with `locked` | No | Send it again after a second or two. It happens during a copy when the study is very large |
+| `500` | Perhaps | Send it again later, a few times. Then say it to the person |
+| `503` with `read-only`, `newer-database` or `content-unavailable`, `507` | No | Say it to the person, and send it again when it is solved |
+| `422` with `implausible-time`; `404` with `unknown-reference`, `unknown-successor` or `unknown-change` | No | The same answer comes back until the clock is right, the content has it, or the change to undo has arrived. Keep it and say it to the person |
+| Any other `4xx` | No | Do not send it again by itself: it is not valid, or no longer fits with what is recorded |
+
+`POST /backups/known` can also be sent again.
+
+**Who can use it.** It listens on `127.0.0.1` and answers only to its own names and pages. It has no password: any program of this computer can ask it. To open it from other devices, publish it with Tailscale and give that one address as `publicAddress`: an exact `https://` name and port, without patterns. Everybody who can open that address can read and write the study. A development server that passes `/api` on has to send the address of the service as `Host` and `Origin`; in Vite, `changeOrigin: true` and `headers: { origin }`.
 
 Two services cannot use the same data: the second one fails with `in-use`. Backing up and exporting can run at the same time.
 
@@ -280,7 +301,7 @@ Still without a place to be recorded:
 - "needs review" for readings and activities;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: recording through HTTP, tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;
