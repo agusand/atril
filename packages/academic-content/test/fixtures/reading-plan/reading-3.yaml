@@ -1,0 +1,14 @@
+format: 1
+kind: activity
+id: physics.work-and-energy
+type: reading
+title: Trabajo y energía potencial
+motivation: Ver nacer la energía de la ley de Newton.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch13]
+    attention:
+      - note: El paso de una igualdad entre derivadas a una entre cantidades totales.
+      - note: Qué fuerzas no aparecen en la cuenta de la energía, y por qué.
+      - note: Cuando sume muchos cuerpos, controlá que cada par se cuente una sola vez.
+      - note: Antes de leer el resultado sobre una esfera, apostá cuál va a ser.

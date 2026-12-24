@@ -34,6 +34,10 @@
           "description": "Why this is worth doing, and why now.",
           "$ref": "#/$defs/Prose"
         },
+        "skipIf": {
+          "description": "Who can skip the whole of it, as the end of a sentence that begins with \"you can skip it if\". A part that can be left out goes in the resource.",
+          "$ref": "#/$defs/Prose"
+        },
         "instructions": {
           "description": "How to carry it out, and whatever should stay at hand. Always visible, so never put here the answer to something that is asked.",
           "$ref": "#/$defs/Prose"
@@ -203,6 +207,10 @@
         },
         "motivation": {
           "description": "Why this is worth doing, and why now.",
+          "$ref": "#/$defs/Prose"
+        },
+        "skipIf": {
+          "description": "Who can skip the whole of it, as the end of a sentence that begins with \"you can skip it if\". A part that can be left out goes in the resource.",
           "$ref": "#/$defs/Prose"
         },
         "instructions": {
@@ -386,6 +394,10 @@
         },
         "motivation": {
           "description": "Why this is worth doing, and why now.",
+          "$ref": "#/$defs/Prose"
+        },
+        "skipIf": {
+          "description": "Who can skip the whole of it, as the end of a sentence that begins with \"you can skip it if\". A part that can be left out goes in the resource.",
           "$ref": "#/$defs/Prose"
         },
         "instructions": {

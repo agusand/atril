@@ -1,0 +1,14 @@
+format: 1
+kind: work
+id: simmons-differential-equations
+type: book
+title: Ecuaciones diferenciales
+editions:
+  - id: third-english
+    contents:
+      - { id: s1, type: section, number: "1" }
+      - { id: s2, type: section, number: "2" }
+      - { id: s3, type: section, number: "3" }
+      - { id: s4, type: section, number: "4" }
+      - { id: s5, type: section, number: "5" }
+      - { id: s6, type: section, number: "6" }

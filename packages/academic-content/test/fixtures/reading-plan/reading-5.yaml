@@ -1,0 +1,8 @@
+format: 1
+kind: activity
+id: physics.partial-derivatives
+type: reading
+title: Derivadas parciales
+motivation: Herramienta mínima para obtener una fuerza a partir de un potencial.
+skipIf: ya te suenan familiares.
+resources: [{ edition: apostol-calculus-1/second, parts: [s4-22] }]

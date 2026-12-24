@@ -33,6 +33,10 @@
     "title": {
       "$ref": "#/$defs/Prose"
     },
+    "titleToConfirm": {
+      "description": "The title is not known to be the printed one: it is short, or only says what the work is about, until somebody looks at it.",
+      "type": "boolean"
+    },
     "authors": {
       "type": "array",
       "items": {

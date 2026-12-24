@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { difficulty, envelope, id, prose, proseList, verification, workRecord } from "./common.ts";
+import { criteria, difficulty, envelope, id, prose, proseList, verification, workRecord } from "./common.ts";
 
 const questionFields = {
   id: id.describe("Unique in the evaluation."),
@@ -9,10 +9,7 @@ const questionFields = {
   answer: z
     .strictObject({
       expected: prose.optional().describe("A good answer."),
-      criteria: z
-        .array(z.strictObject({ description: prose, dimension: id.optional().describe("Dimension of evidence it speaks to.") }))
-        .optional()
-        .describe("What to look for in the answer."),
+      criteria: criteria.optional().describe("What to look for in the answer."),
       frequentMistakes: proseList.optional(),
       followUps: proseList.optional().describe("Questions that go deeper into the answer."),
     })

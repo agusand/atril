@@ -1,0 +1,9 @@
+format: 1
+kind: activity
+id: physics.energy-as-a-theorem
+type: reading
+title: El teorema fundamental del cálculo
+motivation: Lo que acabás de leer, visto como teorema. La energía se conserva porque una derivada nula obliga a que la función sea constante.
+skipIf: podés demostrar el teorema fundamental del cálculo.
+resources:
+  - { edition: apostol-calculus-1/second, parts: [s2-14, s4-14, s5-1, s5-2, s5-3, s5-4] }

@@ -1,0 +1,12 @@
+format: 1
+kind: work
+id: marsden-tromba-vector-calculus
+type: book
+title: Cálculo Vectorial
+editions:
+  - id: sixth
+    contents:
+      - { id: s4-3, type: section, number: "4.3" }
+      - { id: s4-4, type: section, number: "4.4" }
+      - { id: ch7, type: chapter, number: "7" }
+      - { id: ch8, type: chapter, number: "8" }

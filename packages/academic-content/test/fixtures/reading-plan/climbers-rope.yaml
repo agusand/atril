@@ -1,0 +1,113 @@
+format: 1
+kind: exercise
+id: physics.climbers-rope
+title: La cuerda que frena a un escalador
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: Entre 2 y 3 horas. Es una estimación, nadie lo probó.
+statement: |
+  Un escalador de 80 kg sube por una pared vertical. Lo asegura un compañero parado al pie, que no se mueve ni suelta cuerda. Entre los dos hay 20 m de cuerda. La cuerda pasa por un mosquetón fijo a la pared, 15 m arriba del compañero, y sigue 5 m más hasta el escalador, que está justo encima. El escalador se suelta.
+
+  La cuerda se comporta como un resorte: estirarla un 10 % exige 2,4 kN, un 20 % exige el doble, y así. En reposo no tiene holgura. Tomá $g = 9{,}81\ \mathrm{m/s^2}$.
+
+  1. Suponé que el mosquetón no roza. ¿Cuál es la fuerza máxima sobre el escalador? Mostrá que una caída de 4 m con 8 m de cuerda da la misma. ¿De qué depende, entonces, la violencia de una caída?
+  2. Un escalador en caída libre muy larga llegaría a unos 55 m/s. ¿Estuvo bien ignorar el aire?
+  3. En realidad la cuerda da media vuelta sobre el mosquetón y roza, con coeficiente 0,25. ¿Cuánto valen ahora las fuerzas máximas sobre el escalador, sobre el compañero y sobre el mosquetón? Suponé que cada tramo tiene siempre la misma cantidad de cuerda y que, mientras se estira, desliza hacia el escalador.
+  4. ¿Qué parte de la energía que perdió el escalador al caer no quedó en la cuerda? Decí dónde está, y calculala sin usar la conservación de la energía.
+  5. El rozamiento, ¿protege o perjudica? Contestá para cada uno de los tres.
+prerequisites:
+  - { target: activity:physics.what-is-a-force, relation: strict, note: Rozamiento y fuerza elástica. }
+  - { target: activity:physics.growth-and-drag, relation: strict, note: Crecimiento y resistencia del aire. }
+  - { target: activity:physics.work-and-energy, relation: strict, note: Trabajo. }
+  - { target: activity:physics.energy-as-a-theorem, relation: strict, note: Integrar para pasar de fuerza a energía. }
+  - { target: activity:physics.potential-energy-and-fields, relation: strict, note: Energía potencial y fuerzas que no la tienen. }
+hints:
+  - |
+    Dibujá tres momentos: la salida, el instante en que la cuerda se tensa y el punto más bajo. ¿Cuánto vale la velocidad en el primero y en el último?
+  - |
+    Para el mosquetón, mirá un pedacito de cuerda que abarca un ángulo muy chico. Las dos tensiones casi se cancelan, pero no apuntan igual: queda una fuerza contra el metal.
+  - |
+    Con rozamiento, la cuerda del lado del compañero tira menos y se estira menos. Escribí el estiramiento total en función de la tensión del lado del escalador. Vuelve a ser un resorte, más duro.
+solution:
+  answer: |
+    Sin rozamiento, 5,20 kN sobre el escalador y el compañero, y 10,39 kN sobre el mosquetón. Depende de la caída dividida por la cuerda.
+    Con rozamiento, 6,48, 2,95 y 9,43 kN. Un 31 % de la energía queda como calor en el mosquetón y la cuerda.
+  reasoning: |
+    **Datos en símbolos.** $L=20$ m, $a=5$ m (tramo del escalador después de caer), $b=15$ m, caída libre $H=10$ m, $K=24\,000$ N (tensión por unidad de estiramiento relativo), $W=mg=784{,}8$ N.
+
+    **1. Sin rozamiento.** La cuerda es un resorte de constante $K/L$. En el punto más bajo la velocidad es cero, igual que en la salida. El peso trabajó en una distancia $H+x$:
+
+    $$W(H+x)=\frac{K x^2}{2L}.$$
+
+    Con $T=Kx/L$ queda $T^2-2WT-2WK\,H/L=0$, y
+
+    $$T=W\left(1+\sqrt{1+\frac{2K}{W}\frac{H}{L}}\right).$$
+
+    Con $H/L=0{,}5$: $T\approx 5{,}20$ kN, 6,6 veces el peso. El estiramiento es $x=TL/K\approx 4{,}33$ m; el compañero está 15 m abajo del mosquetón, así que no llega al suelo.
+
+    Sólo aparece $H/L$. Con 4 m y 8 m da lo mismo: hay más energía para frenar, pero también más cuerda para absorberla. La violencia depende del cociente entre caída y cuerda, no de la altura. Y aun con $H=0$ la tensión máxima es $2W$.
+
+    *Otra manera.* Con la ley de Newton, $m\,v\,\dfrac{dv}{dx}=W-\dfrac{K}{L}x$. Integrando desde $v^2=2gH$, $x=0$ hasta $v=0$ sale la misma ecuación. Es lo que hace el teorema de la energía por adentro.
+
+    **2. El aire.** Con resistencia proporcional a $v^2$ y velocidad límite $V$, $\dfrac{d(v^2)}{dy}=2g\left(1-\dfrac{v^2}{V^2}\right)$. Es una ecuación lineal en $v^2$:
+
+    $$v^2=V^2\left(1-e^{-2gy/V^2}\right).$$
+
+    Para $y=10$ m el exponente es $s\approx0{,}065$. La velocidad baja de 14,0 a 13,8 m/s. Se pierde una fracción $1-\dfrac{1-e^{-s}}{s}\approx\dfrac s2\approx 3{,}2\,\%$ de la energía, y la fuerza baja algo más de 1 %. Estuvo bien ignorarlo.
+
+    **3. Con rozamiento.** En un arco $d\theta$ con tensión $\tau$, la cuerda aprieta el metal con $\tau\,d\theta$. El rozamiento es $\mu\tau\,d\theta$, y eso es lo que cambia la tensión:
+
+    $$\frac{d\tau}{d\theta}=\mu\tau\quad\Rightarrow\quad \frac{T_{\text{escalador}}}{T_{\text{compañero}}}=\rho=e^{\mu\pi}\approx 2{,}19.$$
+
+    *Otra manera.* Partí la media vuelta en $N$ esquinas chicas. Cada una multiplica la tensión por $1+\mu\pi/N$; con $N$ grande el producto tiende a $e^{\mu\pi}$.
+
+    El estiramiento total, visto por el escalador, es
+
+    $$x=\frac{Ta}{K}+\frac{(T/\rho)\,b}{K}=\frac{T}{K}\,L_{\text{ef}},\qquad L_{\text{ef}}=a+\frac b\rho\approx 11{,}84\ \text{m}.$$
+
+    Es la misma cuenta con una cuerda más corta:
+
+    $$T=W\left(1+\sqrt{1+\frac{2KH}{W L_{\text{ef}}}}\right)\approx 6{,}48\ \text{kN}.$$
+
+    El mosquetón recibe la suma de las dos tensiones, porque ambas tiran hacia abajo.
+
+    | Fuerza máxima | Sin rozamiento | Con rozamiento |
+    |---|---|---|
+    | Escalador | 5,20 kN | 6,48 kN |
+    | Compañero | 5,20 kN | 2,95 kN |
+    | Mosquetón | 10,39 kN | 9,43 kN |
+
+    **4. La energía que falta.** Ahora $x\approx3{,}20$ m. El peso entregó $W(H+x)\approx10{,}36$ kJ. En la cuerda quedaron
+
+    $$\frac{T^2a}{2K}+\frac{(T/\rho)^2b}{2K}\approx 7{,}10\ \text{kJ}.$$
+
+    Faltan 3,25 kJ, un 31 %. Están en el mosquetón y en la cuerda que lo tocó, como calor.
+
+    *Sin usar la conservación.* La cuerda que desliza es lo que se estira el lado del compañero: $\delta=\dfrac{Tb}{\rho K}$. La fuerza de rozamiento es la diferencia de tensiones, $T(1-1/\rho)$, y crece en proporción con $\delta$. El trabajo es el área de un triángulo:
+
+    $$Q=\frac12\,T\left(1-\frac1\rho\right)\frac{Tb}{\rho K}\approx 3{,}25\ \text{kJ}.$$
+
+    Coincide.
+
+    **5. ¿Protege?** Al compañero, mucho. Al mosquetón, un poco. Al escalador lo perjudica: recibe 25 % más, porque buena parte de la cuerda queda «escondida» detrás del rozamiento y ayuda menos.
+
+    **Control.** Se integró el movimiento paso a paso con un programa: dio las mismas tensiones, 5,195 y 6,480 kN.
+  verification:
+    status: unverified
+    note: La escribió una IA. Un programa controló las cuentas, y nadie revisó el planteo.
+criteria:
+  - description: la expresión con $H/L$ antes que los números, y la frase que la explica
+  - description: el trabajo del peso durante el estiramiento, no sólo durante la caída libre
+  - description: una razón cuantitativa para despreciar el aire
+  - description: la energía disipada por dos caminos que coinciden
+  - description: una respuesta distinta para cada persona en el punto 5
+frequentMistakes:
+  - |
+    Igualar peso y tensión en el punto más bajo: ahí la velocidad es cero, no la aceleración.
+  - Tomar 5 m de caída libre en lugar de 10.
+  - |
+    Usar $\mu N$ con una sola normal para toda la media vuelta.
+  - Olvidar que el mosquetón recibe las dos tensiones.
+further:
+  question: "Al deslizar, pasa cuerda de un lado al otro: ¿cuánta, y qué le hace al resultado?"
+  answer: Pasan casi 2 m. Si se lleva esa cuenta, la fuerza sobre el escalador baja a unos 6,2 kN, un 4 % menos.

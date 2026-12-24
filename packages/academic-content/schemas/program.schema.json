@@ -322,11 +322,19 @@
         "title": {
           "$ref": "#/$defs/Prose"
         },
+        "summary": {
+          "description": "Its subjects, in one line.",
+          "$ref": "#/$defs/Prose"
+        },
         "purpose": {
+          "description": "What it is for.",
+          "$ref": "#/$defs/Prose"
+        },
+        "whyHere": {
+          "description": "Why it comes at this point of the route.",
           "$ref": "#/$defs/Prose"
         },
         "steps": {
-          "description": "Activities in recommended order. They may alternate books and areas.",
           "type": "array",
           "items": {
             "type": "object",
@@ -346,14 +354,26 @@
               "activity"
             ],
             "additionalProperties": false
+          },
+          "description": "Activities in recommended order. They may alternate books and areas."
+        },
+        "phases": {
+          "description": "Its phases, in order. They have the steps, so a stage with phases has none of its own.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Phase"
           }
         },
         "optional": {
-          "description": "A branch that is not part of the trunk of the route.",
+          "description": "It can be left out. If it is not a destination either, it is a branch of the trunk.",
+          "type": "boolean"
+        },
+        "destination": {
+          "description": "It goes on from the end of the trunk, towards what the program wants to reach.",
           "type": "boolean"
         },
         "resources": {
-          "description": "Its main works. They can be chosen before its activities are written.",
+          "description": "Its main works, in the order they are read; one that is taken up again appears again. They can be chosen before its activities are written.",
           "type": "array",
           "items": {
             "$ref": "#/$defs/Resource"
@@ -385,7 +405,62 @@
         "title"
       ],
       "additionalProperties": false,
-      "description": "Stretch of a route. A stage without steps is planned but not written yet."
+      "description": "Stretch of a route. A stage without steps, its own or in its phases, is planned but not written yet.",
+      "not": {
+        "required": [
+          "steps",
+          "phases"
+        ]
+      }
+    },
+    "Phase": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique in the program, across all its stages and routes.",
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "$ref": "#/$defs/Prose"
+        },
+        "outcome": {
+          "description": "What the learner can do afterwards.",
+          "$ref": "#/$defs/Prose"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "activity": {
+                "$ref": "#/$defs/Id"
+              },
+              "optional": {
+                "type": "boolean"
+              },
+              "note": {
+                "description": "Why it comes at this point.",
+                "$ref": "#/$defs/Prose"
+              }
+            },
+            "required": [
+              "activity"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Activities in recommended order. They may alternate books and areas."
+        },
+        "closing": {
+          "description": "The exercise that closes it: one problem that brings together what was read. Without it, it is not written yet.",
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false,
+      "description": "Stretch of a stage that ends with one problem. A phase without steps is planned but not written yet."
     },
     "Resource": {
       "type": "object",

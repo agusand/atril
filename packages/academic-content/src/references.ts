@@ -72,11 +72,12 @@ function activityReferences(activity: Activity): Reference[] {
   ];
 }
 
-function exerciseReferences({ concepts, prerequisites: needed, source }: Exercise): Reference[] {
+function exerciseReferences({ concepts, prerequisites: needed, source, criteria }: Exercise): Reference[] {
   return [
     ...conceptUses(concepts),
     ...prerequisites(needed, ["prerequisites"]),
     ...(source?.edition === undefined ? [] : editionAndPart(source.edition, source.part)),
+    ...dimensions(criteria, ["criteria"]),
   ];
 }
 
@@ -92,13 +93,15 @@ function evaluationReferences(evaluation: Evaluation): Reference[] {
     ...plain("concept", evaluation.concepts, ["concepts"]),
     ...evaluation.questions.flatMap((question, index) => [
       ...plain("concept", question.concepts, ["questions", index, "concepts"]),
-      ...(question.answer?.criteria ?? []).flatMap(({ dimension }, at): Reference[] =>
-        dimension === undefined
-          ? []
-          : [{ kind: "dimension", id: dimension, path: ["questions", index, "answer", "criteria", at, "dimension"] }],
-      ),
+      ...dimensions(question.answer?.criteria, ["questions", index, "answer", "criteria"]),
     ]),
   ];
+}
+
+function dimensions(criteria: Exercise["criteria"] = [], path: Path): Reference[] {
+  return criteria.flatMap(({ dimension }, index): Reference[] =>
+    dimension === undefined ? [] : [{ kind: "dimension", id: dimension, path: [...path, index, "dimension"] }],
+  );
 }
 
 function plain(kind: EntityKind, ids: readonly string[] = [], path: Path): Reference[] {
@@ -149,8 +152,14 @@ function stages(list: readonly Stage[] = [], path: Path): Reference[] {
   return list.flatMap((stage, index) => [
     ...resources(stage.resources, [...path, index, "resources"]),
     ...prerequisites(stage.prerequisites, [...path, index, "prerequisites"]),
-    ...(stage.steps ?? []).map(({ activity }, at): Reference => ({
-      kind: "activity", id: activity, path: [...path, index, "steps", at, "activity"],
-    })),
+    ...steps(stage.steps, [...path, index, "steps"]),
+    ...(stage.phases ?? []).flatMap((phase, at): Reference[] => [
+      ...steps(phase.steps, [...path, index, "phases", at, "steps"]),
+      ...(phase.closing === undefined ? [] : [{ kind: "exercise" as const, id: phase.closing, path: [...path, index, "phases", at, "closing"] }]),
+    ]),
   ]);
+}
+
+function steps(list: Stage["steps"] = [], path: Path): Reference[] {
+  return list.map(({ activity }, index) => ({ kind: "activity", id: activity, path: [...path, index, "activity"] }));
 }

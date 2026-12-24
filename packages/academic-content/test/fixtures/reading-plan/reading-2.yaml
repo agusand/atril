@@ -1,0 +1,13 @@
+format: 1
+kind: activity
+id: physics.growth-and-drag
+type: reading
+title: Ecuaciones de primer orden, crecimiento y caída con resistencia
+motivation: Las fuerzas que dependen de la velocidad piden una ecuación diferencial.
+skipIf: podés deducir la velocidad límite de un cuerpo que cae en el aire.
+resources:
+  - { edition: simmons-differential-equations/third-english, parts: [s1, s2, s3, s4, s5] }
+  - edition: simmons-differential-equations/third-english
+    parts: [s6]
+    role: supplementary
+    note: Usa la conservación de la energía para hallar la curva de descenso más rápido.

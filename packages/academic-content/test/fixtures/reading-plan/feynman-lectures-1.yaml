@@ -1,0 +1,11 @@
+format: 1
+kind: work
+id: feynman-lectures-1
+type: book
+title: "The Feynman Lectures on Physics, Volume I"
+editions:
+  - id: english
+    contents:
+      - { id: ch12, type: chapter, number: "12", title: Characteristics of force }
+      - { id: ch13, type: chapter, number: "13", title: Work and potential energy }
+      - { id: ch14, type: chapter, number: "14" }

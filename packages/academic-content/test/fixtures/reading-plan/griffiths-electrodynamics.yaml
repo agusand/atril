@@ -1,0 +1,15 @@
+format: 1
+kind: work
+id: griffiths-electrodynamics
+type: book
+title: Introduction to Electrodynamics
+editions:
+  - id: fifth
+    contents:
+      - { id: ch1, type: chapter, number: "1" }
+      - { id: ch2, type: chapter, number: "2" }
+      - { id: ch3, type: chapter, number: "3" }
+      - { id: ch4, type: chapter, number: "4" }
+      - { id: ch5, type: chapter, number: "5" }
+      - { id: ch6, type: chapter, number: "6" }
+      - { id: ch7, type: chapter, number: "7" }

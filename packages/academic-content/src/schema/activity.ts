@@ -14,6 +14,9 @@ const fields = {
   summary: prose.optional(),
   objectives: proseList.optional(),
   motivation: prose.optional().describe("Why this is worth doing, and why now."),
+  skipIf: prose
+    .optional()
+    .describe("Who can skip the whole of it, as the end of a sentence that begins with \"you can skip it if\". A part that can be left out goes in the resource."),
   instructions: prose.optional().describe("How to carry it out, and whatever should stay at hand. Always visible, so never put here the answer to something that is asked."),
   prompts: z.array(prompt).optional().describe("What is asked of the learner, each thing at its moment. Those with the same role go in order."),
   debrief: prose

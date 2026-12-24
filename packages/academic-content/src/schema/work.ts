@@ -73,6 +73,10 @@ export const work = z.strictObject({
     "book", "paper", "article", "course", "video", "documentation", "code-repository", "website", "other",
   ]),
   title: prose,
+  titleToConfirm: z
+    .boolean()
+    .optional()
+    .describe("The title is not known to be the printed one: it is short, or only says what the work is about, until somebody looks at it."),
   authors: proseList.optional(),
   year: z.int().optional().describe("Year of first publication."),
   description: prose.optional(),

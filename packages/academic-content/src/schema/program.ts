@@ -48,28 +48,55 @@ const area = z
 
 export type Area = z.infer<typeof area>;
 
+const steps = z
+  .array(
+    z.strictObject({
+      activity: id,
+      optional: z.boolean().optional(),
+      note: prose.optional().describe("Why it comes at this point."),
+    }),
+  )
+  .describe("Activities in recommended order. They may alternate books and areas.");
+
+const phase = z
+  .strictObject({
+    id: id.describe("Unique in the program, across all its stages and routes."),
+    title: prose,
+    outcome: prose.optional().describe("What the learner can do afterwards."),
+    steps: steps.optional(),
+    closing: id.optional().describe("The exercise that closes it: one problem that brings together what was read. Without it, it is not written yet."),
+  })
+  .meta({ id: "Phase", description: "Stretch of a stage that ends with one problem. A phase without steps is planned but not written yet." });
+
+export type Phase = z.infer<typeof phase>;
+
 const stage = z
   .strictObject({
     id: id.describe("Unique in the program, across all its routes."),
     title: prose,
-    purpose: prose.optional(),
-    steps: z
-      .array(
-        z.strictObject({
-          activity: id,
-          optional: z.boolean().optional(),
-          note: prose.optional().describe("Why it comes at this point."),
-        }),
-      )
+    summary: prose.optional().describe("Its subjects, in one line."),
+    purpose: prose.optional().describe("What it is for."),
+    whyHere: prose.optional().describe("Why it comes at this point of the route."),
+    steps: steps.optional(),
+    phases: z.array(phase).optional().describe("Its phases, in order. They have the steps, so a stage with phases has none of its own."),
+    optional: z.boolean().optional().describe("It can be left out. If it is not a destination either, it is a branch of the trunk."),
+    destination: z.boolean().optional().describe("It goes on from the end of the trunk, towards what the program wants to reach."),
+    resources: z
+      .array(resource)
       .optional()
-      .describe("Activities in recommended order. They may alternate books and areas."),
-    optional: z.boolean().optional().describe("A branch that is not part of the trunk of the route."),
-    resources: z.array(resource).optional().describe("Its main works. They can be chosen before its activities are written."),
+      .describe("Its main works, in the order they are read; one that is taken up again appears again. They can be chosen before its activities are written."),
     prerequisites: z.array(prerequisite).optional().describe("What the stage as a whole needs."),
     ...workRecord,
     verification: verification.optional().describe("Covers the claims of the stage that do not carry their own state."),
   })
-  .meta({ id: "Stage", description: "Stretch of a route. A stage without steps is planned but not written yet." });
+  .refine((value) => value.steps === undefined || value.phases === undefined, {
+    error: 'Move the "steps" of the stage into its "phases", or remove "phases".',
+  })
+  .meta({
+    id: "Stage",
+    description: "Stretch of a route. A stage without steps, its own or in its phases, is planned but not written yet.",
+    not: { required: ["steps", "phases"] },
+  });
 
 export type Stage = z.infer<typeof stage>;
 

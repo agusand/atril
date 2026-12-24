@@ -14,6 +14,7 @@ This guide is enough to write valid content without reading the source. It start
 - [Exercises](#exercises)
 - [Evaluations](#evaluations)
 - [Programs](#programs)
+- [Phases, readings and closing problems](#phases-readings-and-closing-problems)
 - [Planned stages](#planned-stages)
 - [Verification](#verification)
 - [How identifiers evolve](#how-identifiers-evolve)
@@ -174,7 +175,7 @@ Things inside a file are unique only within their owner, and their full identifi
 | --- | --- |
 | Edition | `<work>/<edition>` |
 | Part (chapter, section, file...) | `<work>/<edition>/<part>` |
-| Area, route or stage | `<program>/<id>` |
+| Area, route, stage or phase | `<program>/<id>` |
 | Question | `<evaluation>/<question>` |
 | Prompt | `<activity>/<prompt>` |
 
@@ -208,6 +209,8 @@ editions:
 - `errata` lists only errors that change what is understood. An activity shows those of the parts it uses, so do not repeat them in `attention`. Each one needs `parts` or `pages`, and its own `verification`: `contentsVerification` does not cover errata.
 - `printings` is needed only when something does not hold for all. `{ from: 6 }` is the sixth and every later one, and `{ to: 5 }` every one up to the fifth.
 - A table of contents that gives no pages does not verify `pages`. Give the part its own `verification`.
+
+**A title that nobody confirmed.** A plan often names a book by its authors or with a short title. Write in `title` what is known, such as `Livi–Politi, sobre física estadística fuera del equilibrio`, and add `titleToConfirm: true`. Never complete it from memory. When somebody opens the book, correct the title and remove the mark; the `id` stays.
 
 **Concept.** The `description` decides whether two programs mean the same thing. If they do not, use two concepts, even when the name matches. `dependsOn` lists concepts without which this one cannot be stated in any program. What a particular reading needs goes in the prerequisites of its activity.
 
@@ -259,6 +262,7 @@ These are the fields for a reading unit. The other types use the same ones:
 | Central concepts | `concepts` |
 | Parts that need special attention | `resources[].attention` |
 | Parts that can be skipped | `resources[].skippable` |
+| Who can skip the whole of it | `skipIf` |
 | Good places to stop | `resources[].stops` |
 | Questions and tasks, each at its moment | `prompts` |
 | Links with previous knowledge | `connections.earlier` |
@@ -356,7 +360,9 @@ What is produced (the essay, the program) goes in `deliverables`, with its lengt
 | A question or a task | `prompts[].text` | `instructions` |
 | Its answer | `prompts[].answer` | `debrief`, or anything visible |
 | An explanation that belongs to no single prompt | `debrief` | |
-| What deserves care or can be skipped | `attention`, `skippable` | `instructions` |
+| What to look for, or what part can be skipped | `attention`, `skippable` | `instructions` |
+| Who can skip the whole activity, because they already know it | `skipIf` | `skippable`, which is for parts |
+| What an activity is for | `motivation` | `note` of the step, which says why it comes at that point of this route |
 | Where to stop | `stops`, or `instructions` if there is no material to point to | |
 | An error in a book | `errata` of the edition | `attention` |
 | What the learner can do at the end | `understandingCriteria` | `prompts` |
@@ -402,7 +408,20 @@ source:
   locator: <problem number as printed>
 ```
 
-`hints` go from the lightest to the most revealing. `solution` has a short `answer` and the `reasoning`. The application must hide both until the learner asks. An activity lists the exercises that belong to it.
+`hints` go from the lightest to the most revealing. `solution` has a short `answer` and the `reasoning`. The application must hide both until the learner asks. An activity lists the exercises that belong to it. One that closes a phase is named by the phase.
+
+For an exercise that takes hours on paper there is also:
+
+| Field | Says |
+| --- | --- |
+| `materials` | What to have at hand |
+| `time` | Estimated time, and where to split it |
+| `prerequisites` | What it brings together: the readings, each with a `note` that says what it uses of them |
+| `criteria` | What a good answer has, with the same form as in an evaluation |
+| `frequentMistakes` | Usual mistakes |
+| `further` | A `question` to go further, and an `answer` that says where it leads. Without `answer`, it is an open question |
+
+The application shows `statement`, `materials`, `time` and the question of `further`. Everything else gives something away, also `prerequisites`, so it stays hidden until the learner asks.
 
 ## Evaluations
 
@@ -441,17 +460,122 @@ The library of a program is not written as a list: it is the set of works used b
 
 `version` is the version of the program's content. `format` is the version of this format, and changes only when existing files would stop being valid.
 
-## Planned stages
+## Phases, readings and closing problems
 
-A stage without `steps` is planned but not written yet. It can already say what matters for the whole plan:
+A stage can be a list of `steps`, or have `phases`, which have the steps. It cannot have both. Each phase has:
 
 | Field | Says |
 | --- | --- |
+| `id`, `title` | The only ones required |
+| `outcome` | What the learner can do afterwards |
+| `steps` | Its readings, in order. They can go to another book and come back |
+| `closing` | The exercise that closes it: one problem that brings together what was read, not a list of drills |
+
+**A reading is an activity, and it can be this short.** Someone who sits down and reads needs nothing to answer. Of these fields, only `motivation` and `skipIf` are optional:
+
+```yaml
+format: 1
+kind: activity
+id: my-physics.partial-derivatives
+type: reading
+title: Derivadas parciales
+motivation: Herramienta mínima para obtener una fuerza a partir de un potencial.
+skipIf: ya te suenan familiares.
+resources: [{ edition: apostol-calculus-1/second, parts: [s4-22] }]
+```
+
+`skipIf` ends a sentence that begins with "Podés saltearla si". If only some sections can be skipped, use `skippable`; if it can be left out for no particular reason, `optional` in its step. What to look for goes in `attention`, one remark for each thing. A good place to rest goes in `stops`.
+
+This is a phase with that reading and its problem, followed by a phase and a stage that are only planned:
+
+```yaml
+format: 1
+kind: program
+id: my-physics
+version: 0.3.0
+title: Mi programa de física
+route:
+  stages:
+    - id: mechanics
+      title: Volver a leer física
+      phases:
+        - id: forces
+          title: Qué hace una fuerza
+          outcome: Elegir entre fuerzas y energía, y decir qué se pierde y dónde.
+          steps:
+            - activity: my-physics.partial-derivatives
+            - activity: my-physics.gravitation
+          closing: my-physics.sliding-block
+        - id: rotation
+          title: Lo que gira
+          outcome: Usar el momento angular para saber cómo termina un sistema.
+    - id: fields
+      title: Campos y potenciales
+      whyHere: Los teoremas integrales se repasan justo antes de usarlos.
+      prerequisites:
+        - { target: stage:my-physics/mechanics, relation: strict }
+```
+
+```yaml
+format: 1
+kind: exercise
+id: my-physics.sliding-block
+title: El bloque que no vuelve igual
+origin: original
+materials: [Papel y lápiz]
+time: Alrededor de media hora.
+statement: |
+  Un bloque sube deslizando por un plano inclinado con rozamiento, se detiene y vuelve a bajar. ¿Llega con la misma velocidad con que
+  salió? Contestá primero con fuerzas y después con energía.
+prerequisites:
+  - { target: activity:my-physics.partial-derivatives, relation: recommended, note: Obtener la fuerza a partir del potencial. }
+hints:
+  - Dibujá el rozamiento a la subida y a la bajada.
+solution:
+  answer: No. Llega más despacio.
+  reasoning: |
+    El peso hace trabajo total cero, porque el bloque vuelve a la misma altura. El rozamiento se opone siempre al movimiento, así que
+    hace trabajo negativo en los dos tramos. La energía que falta es calor.
+criteria:
+  - description: las dos respuestas, por fuerzas y por energía, y que coinciden
+frequentMistakes:
+  - Cancelar el trabajo del rozamiento porque el camino es de ida y vuelta.
+further:
+  question: ¿Tarda lo mismo en subir que en bajar?
+  answer: No, tarda más en bajar. La aceleración es menor.
+```
+
+**What is not written is not marked: it is missing.** The application must show it as such:
+
+| Missing | Means |
+| --- | --- |
+| The `steps` of a phase | The phase is only planned |
+| The `closing` of a phase | Its problem is not written yet |
+| Both `steps` and `phases` in a stage, or `steps` in all of its phases | The stage is only planned |
+
+**Order can change, identifiers cannot.** Progress is kept with the activity and not with its place, so a reading can move inside a phase, to another phase or to another stage, and phases can move between stages. Name a reading after its subject, not after its number or its phase. If a phase stops existing, record it in the [ledger](#how-identifiers-evolve) as `phase:<program>/<id>`.
+
+## Planned stages
+
+A stage without steps is planned but not written yet. It can already say what matters for the whole plan:
+
+| Field | Says |
+| --- | --- |
+| `summary` | Its subjects, in one line |
 | `purpose` | What it is for |
-| `resources` | Its main works, with the same fields as in an activity |
+| `whyHere` | Why it comes at that point |
+| `resources` | Its main works, in the order they are read, with the same fields as in an activity. `parts` says what is read and `note` what for. A book that is taken up again appears again |
 | `prerequisites` | What the whole stage needs, which can be another stage |
-| `optional` | `true` for a branch that is not part of the trunk |
+| `destination`, `optional` | Its place in the whole route |
 | `elaboration`, `reviews`, `verification` | What was done, reviewed and checked |
+
+| Place in the route | Write |
+| --- | --- |
+| Trunk | Nothing |
+| Destination: goes on from the end of the trunk | `destination: true` |
+| Branch: for whoever wants it | `optional: true` |
+
+What a stage leads to is not written: it is every stage that has it in its `prerequisites`. If a book or a chapter number is not confirmed, say so in the `verification` of the resource, and see [titles that nobody confirmed](#catalogue-works-and-concepts). Whether the learner owns a book is personal state.
 
 ```yaml
 format: 1
@@ -478,7 +602,7 @@ route:
         note: Order proposed by the author. Not contrasted with the book.
 ```
 
-When you write the activities, add `steps` and keep the `id`. What each activity uses goes in the activity; leave in the stage only its main works.
+When you write the activities, add `steps` or `phases` and keep the `id`. What each activity uses goes in the activity; leave in the stage only its main works.
 
 ## Verification
 
@@ -633,7 +757,7 @@ With `full`, a learner who only read about pendulums would be shown as having fi
 
 ### Identifiers inside something that was replaced
 
-The full identifier of a chapter, question, prompt, area or stage includes its owner, so it changes when the owner does. Often you do not need to write anything: **when the owner has exactly one successor, and that successor has a child with the same local identifier, the child follows it**, with the `equivalence` of the owner. **When the owner was retired, its children are retired with it.** Retiring a book takes one entry, not one for each chapter. Both rules hold through several levels and changes: from work to edition to chapter, or when an owner was replaced by another that was retired later.
+The full identifier of a chapter, question, prompt, area, stage or phase includes its owner, so it changes when the owner does. Often you do not need to write anything: **when the owner has exactly one successor, and that successor has a child with the same local identifier, the child follows it**, with the `equivalence` of the owner. **When the owner was retired, its children are retired with it.** Retiring a book takes one entry, not one for each chapter. Both rules hold through several levels and changes: from work to edition to chapter, or when an owner was replaced by another that was retired later.
 
 In any other case, give the child its own entry: the owner was split, or the child disappeared, changed its identifier or moved elsewhere. Without it, nothing says what happened to the child, which is not the same as retired. An entry of its own always comes first, so a question can survive an evaluation that was retired.
 

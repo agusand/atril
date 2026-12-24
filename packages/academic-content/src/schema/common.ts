@@ -53,6 +53,7 @@ export const entityForms = {
   area: ["program", "area"],
   route: ["program", "route"],
   stage: ["program", "stage"],
+  phase: ["program", "phase"],
   activity: ["activity"],
   prompt: ["activity", "prompt"],
   exercise: ["exercise"],
@@ -189,6 +190,9 @@ export const workRecord = { elaboration: elaboration.optional(), reviews: z.arra
 export const difficulty = z
   .enum(["introductory", "moderate", "challenging", "advanced"])
   .meta({ id: "Difficulty", description: "Estimated difficulty for the intended learner." });
+
+/** What to look for in an answer, whoever judges it. */
+export const criteria = z.array(z.strictObject({ description: prose, dimension: id.optional().describe("Dimension of evidence it speaks to.") }));
 
 const treatments = z
   .array(z.enum(["overview", "intuitive", "formal", "proof", "applied"]))

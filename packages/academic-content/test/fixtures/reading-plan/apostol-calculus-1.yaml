@@ -1,0 +1,15 @@
+format: 1
+kind: work
+id: apostol-calculus-1
+type: book
+title: "Calculus, Volume I"
+editions:
+  - id: second
+    contents:
+      - { id: s2-14, type: section, number: "2.14" }
+      - { id: s4-14, type: section, number: "4.14" }
+      - { id: s4-22, type: section, number: "4.22" }
+      - { id: s5-1, type: section, number: "5.1" }
+      - { id: s5-2, type: section, number: "5.2" }
+      - { id: s5-3, type: section, number: "5.3" }
+      - { id: s5-4, type: section, number: "5.4" }

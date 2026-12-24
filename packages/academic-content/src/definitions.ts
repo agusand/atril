@@ -75,5 +75,8 @@ function areas(list: readonly Area[] = [], owner: string, path: Path): Definitio
 }
 
 function stages(list: readonly Stage[] = [], owner: string, path: Path): Definition[] {
-  return list.map(({ id }, index) => ({ kind: "stage", id: `${owner}/${id}`, path: [...path, index, "id"] }));
+  return list.flatMap(({ id, phases = [] }, index): Definition[] => [
+    { kind: "stage", id: `${owner}/${id}`, path: [...path, index, "id"] },
+    ...phases.map((phase, at): Definition => ({ kind: "phase", id: `${owner}/${phase.id}`, path: [...path, index, "phases", at, "id"] })),
+  ]);
 }

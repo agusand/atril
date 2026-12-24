@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  conceptUse, difficulty, editionPath, envelope, id, objectWithRules, prerequisite, prose, proseList, verification, webUrl, workRecord,
+  conceptUse, criteria, difficulty, editionPath, envelope, id, objectWithRules, prerequisite, prose, proseList, verification, webUrl, workRecord,
 } from "./common.ts";
 
 const licence = z
@@ -31,6 +31,8 @@ const fields = {
   concepts: z.array(conceptUse).optional(),
   prerequisites: z.array(prerequisite).optional(),
   difficulty: difficulty.optional(),
+  materials: proseList.optional().describe("What to have at hand, such as paper or a calculator."),
+  time: prose.optional().describe("Estimated time, and where it can be split if it is long."),
   hints: proseList.optional().describe("From the lightest to the most revealing. They are shown one at a time."),
   solution: z
     .strictObject({
@@ -39,7 +41,12 @@ const fields = {
       verification: verification.optional().describe("Whether the solution was checked."),
     })
     .optional(),
+  criteria: criteria.optional().describe("What a good answer has. Hidden until the learner asks, because it shows the way."),
   frequentMistakes: proseList.optional(),
+  further: z
+    .strictObject({ question: prose, answer: prose.optional().describe("Where it leads. Hidden until the learner asks.") })
+    .optional()
+    .describe("One question that goes further, for whoever wants more."),
   ...workRecord,
   verification: verification.optional().describe("Covers the statement and the source, not the solution."),
 };

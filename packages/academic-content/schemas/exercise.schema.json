@@ -43,6 +43,17 @@
         "difficulty": {
           "$ref": "#/$defs/Difficulty"
         },
+        "materials": {
+          "description": "What to have at hand, such as paper or a calculator.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "time": {
+          "description": "Estimated time, and where it can be split if it is long.",
+          "$ref": "#/$defs/Prose"
+        },
         "hints": {
           "description": "From the lightest to the most revealing. They are shown one at a time.",
           "type": "array",
@@ -71,11 +82,48 @@
           ],
           "additionalProperties": false
         },
+        "criteria": {
+          "description": "What a good answer has. Hidden until the learner asks, because it shows the way.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "$ref": "#/$defs/Prose"
+              },
+              "dimension": {
+                "description": "Dimension of evidence it speaks to.",
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "required": [
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
         "frequentMistakes": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Prose"
           }
+        },
+        "further": {
+          "description": "One question that goes further, for whoever wants more.",
+          "type": "object",
+          "properties": {
+            "question": {
+              "$ref": "#/$defs/Prose"
+            },
+            "answer": {
+              "description": "Where it leads. Hidden until the learner asks.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
         },
         "elaboration": {
           "$ref": "#/$defs/Elaboration"
@@ -156,6 +204,17 @@
         "difficulty": {
           "$ref": "#/$defs/Difficulty"
         },
+        "materials": {
+          "description": "What to have at hand, such as paper or a calculator.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "time": {
+          "description": "Estimated time, and where it can be split if it is long.",
+          "$ref": "#/$defs/Prose"
+        },
         "hints": {
           "description": "From the lightest to the most revealing. They are shown one at a time.",
           "type": "array",
@@ -184,11 +243,48 @@
           ],
           "additionalProperties": false
         },
+        "criteria": {
+          "description": "What a good answer has. Hidden until the learner asks, because it shows the way.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "$ref": "#/$defs/Prose"
+              },
+              "dimension": {
+                "description": "Dimension of evidence it speaks to.",
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "required": [
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
         "frequentMistakes": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Prose"
           }
+        },
+        "further": {
+          "description": "One question that goes further, for whoever wants more.",
+          "type": "object",
+          "properties": {
+            "question": {
+              "$ref": "#/$defs/Prose"
+            },
+            "answer": {
+              "description": "Where it leads. Hidden until the learner asks.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
         },
         "elaboration": {
           "$ref": "#/$defs/Elaboration"
@@ -271,6 +367,17 @@
         "difficulty": {
           "$ref": "#/$defs/Difficulty"
         },
+        "materials": {
+          "description": "What to have at hand, such as paper or a calculator.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          }
+        },
+        "time": {
+          "description": "Estimated time, and where it can be split if it is long.",
+          "$ref": "#/$defs/Prose"
+        },
         "hints": {
           "description": "From the lightest to the most revealing. They are shown one at a time.",
           "type": "array",
@@ -299,11 +406,48 @@
           ],
           "additionalProperties": false
         },
+        "criteria": {
+          "description": "What a good answer has. Hidden until the learner asks, because it shows the way.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "$ref": "#/$defs/Prose"
+              },
+              "dimension": {
+                "description": "Dimension of evidence it speaks to.",
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "required": [
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
         "frequentMistakes": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Prose"
           }
+        },
+        "further": {
+          "description": "One question that goes further, for whoever wants more.",
+          "type": "object",
+          "properties": {
+            "question": {
+              "$ref": "#/$defs/Prose"
+            },
+            "answer": {
+              "description": "Where it leads. Hidden until the learner asks.",
+              "$ref": "#/$defs/Prose"
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
         },
         "elaboration": {
           "$ref": "#/$defs/Elaboration"
