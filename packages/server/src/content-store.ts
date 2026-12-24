@@ -140,9 +140,10 @@ export class ContentStore {
     return this.#first(() => true, "SELECT 1 FROM definition WHERE reference = ?", reference) ?? false;
   }
 
-  /** What an activity asks, or the questions of an evaluation, as typed references. */
+  /** What an activity asks, or the questions of an evaluation, as typed references. A problem asks only itself. */
   askedIn(owner: string): string[] {
     const [kind, id] = owner.split(":");
+    if (kind === "exercise") return [];
     const nested = kind === "activity" ? `prompt:${id}/` : `question:${id}/`;
     // Every reference that starts like that, since "0" is the character that follows "/".
     return this.#all(

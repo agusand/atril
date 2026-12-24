@@ -7,7 +7,7 @@ import { buildJsonSchemas } from "academic-content";
  * Raise it when something else changes in what is stored, or when academic-content starts to reject what it accepted, unless
  * its schemas show it. The content is then built again, and the one stored before is served until that succeeds.
  */
-const RULES_VERSION = 2;
+const RULES_VERSION = 3;
 
 /** Files open at the same time. Opening them one by one takes five times longer on Windows. */
 const FILES_AT_ONCE = 32;

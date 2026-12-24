@@ -5,7 +5,7 @@ import { Library } from "./library/Library.tsx";
 import type { Link, Navigation } from "./navigation.ts";
 import { Route, RouteLedge } from "./route/Route.tsx";
 import { CopiesNote } from "./saving/Copies.tsx";
-import { isOnOneDisk } from "./saving/copies-state.ts";
+import { awayOf } from "./saving/copies-state.ts";
 import type { Keeper } from "./saving/keeper.ts";
 import type { View } from "./saving/view.ts";
 import { Header } from "./shell/Header.tsx";
@@ -46,7 +46,7 @@ export function Outside({ programs, library, program, place, view, keeper, navig
   const { screen } = place;
   const last = lasts[program.id] ?? null;
   const next = nextStep(stepsOf([program]), studies, last);
-  const home = { program, studies, last, linkToStep, toRoute, isOnOneDisk: copies !== null && isOnOneDisk(copies) };
+  const home = { program, studies, last, linkToStep, toRoute, away: copies === null ? null : awayOf(copies) };
   const ribbons = ribbonsOf(programs, studies, lasts);
   const linkToStage = (owner: string, stage: string): Link => linkTo(addressOfStage(owner, stage), screen === "route" ? "stay" : "forward");
   const linkToBook = (book: string): Link => linkTo(addressOfBook(book), screen === "library" ? "stay" : "forward");

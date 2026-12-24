@@ -1,3 +1,4 @@
+import type { Away } from "./saving/copies-state.ts";
 import type { Notice, Saving } from "./saving/view.ts";
 import type { Act } from "./study/acts.ts";
 import type { Standing } from "./study/home.ts";
@@ -53,6 +54,20 @@ const days = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeZone: "UT
 /** The day of the person when they did it, wherever it is read. Without their local time, the one of this device. */
 const dayOf = (at: number, utcOffset: number | null): string =>
   (utcOffset === null ? new Date(at).toLocaleDateString("es-AR", { dateStyle: "long" }) : days.format(new Date(at + utcOffset * 60_000)));
+/** The copy outside of the computer, as far as it is known. */
+const away = (copy: Away): string => {
+  const thereIs = (time: string | null): string =>
+    (time === null ? "Tu estudio todavía no tiene una copia fuera de la computadora." : `Tu estudio tiene una copia fuera de la computadora, del ${moment(time)}.`);
+  switch (copy.kind) {
+    case "kept": return `${thereIs(copy.time)} Si la computadora se rompe, esa queda.`;
+    case "behind": return `${thereIs(copy.time)} Todavía no tiene lo último que hiciste.`;
+    case "failed": return `${thereIs(copy.time)} La última vez algo falló al mandarla, y se vuelve a probar solo.`;
+    case "none": return thereIs(null);
+    case "unknown": return "No sé si tu estudio tiene una copia fuera de la computadora.";
+    case "public": return "Atril encontró tu copia de GitHub a la vista de cualquiera, con todo lo que escribiste. Entrá ya a GitHub y hacé privado el repositorio. " +
+      "Después conectala de nuevo desde la computadora, como la primera vez: hasta entonces no se manda nada más.";
+  }
+};
 const changes = (count: number): string => (count === 1 ? "un cambio" : `${count} cambios`);
 
 /** Why something was not accepted, after "Un texto que". */
@@ -392,8 +407,8 @@ export const texts = {
     failed: (code: string, where: "main" | "second") => (code === "damaged"
       ? "El estudio está dañado y no se copia más. Conviene volver a la última copia buena: más abajo dice cómo."
       : `No se pudo hacer la última copia${where === "second" ? " en el otro disco" : ""}${code === "disk-full" ? ", porque no hay lugar" : ""}. Lo que hacés se sigue guardando, y se vuelve a probar solo.`),
-    oneDisk: "Tu estudio y sus copias están en un solo disco: si se rompe, se pierde todo.",
-    oneDiskHow: "Para tener una copia aparte, hay que abrir Atril con otra carpeta, en otro disco o en un pendrive (la opción --second).",
+    away,
+    awayHow: "Para asegurarte de tener una, conectá Atril con GitHub desde la computadora, o elegí otra carpeta para las copias en un pendrive o en otro disco.",
     newer: (copies: readonly { time: string; changes: number | null }[]) => {
       const [last] = copies;
       if (last === undefined) return "";

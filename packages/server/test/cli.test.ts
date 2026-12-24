@@ -65,6 +65,16 @@ describe("the service as a process", () => {
     assert.equal((await fetch(`${url}/api/1/content`)).status, 200);
   });
 
+  it("does not say that the copies are only on this disk when somebody sends them to another place, and says how that goes", async (t) => {
+    const place = workspace(t);
+    const file = join(place.dataDirectory, "..", "state.json");
+    writeFileSync(file, JSON.stringify({ lastWell: null, lastTry: null, sent: null, problem: null, isPublic: false }));
+    const { lines, url } = await launch(place, "--create", "--outside-copies", file);
+    assert.doesNotMatch(lines.join("\n"), /only on this disk/);
+    const { outside } = backupsAnswer.parse(await (await fetch(`${url}/api/1/backups`)).json());
+    assert.deepEqual(outside, { last: null, foundAt: null, lastTry: null, hasFailed: false, isPublic: false });
+  });
+
   it("runs unattended with its own content and application, and writes what it says in the data folder", async (t) => {
     const place = workspace(t);
     const web = join(place.dataDirectory, "..", "web");

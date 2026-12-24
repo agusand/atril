@@ -3,7 +3,7 @@ import { aheadOf, type BackupsAnswer } from "server/protocol";
 import { Icon } from "../shell/Icon.tsx";
 import { Tool } from "../shell/Tool.tsx";
 import { texts } from "../texts.ts";
-import { failureOf, isOnOneDisk, lastCopyOf, newerOf } from "./copies-state.ts";
+import { awayOf, failureOf, lastCopyOf, newerOf } from "./copies-state.ts";
 import type { Keeper } from "./keeper.ts";
 
 const words = texts.copies;
@@ -13,14 +13,15 @@ interface Props { copies: BackupsAnswer; keeper: Keeper }
 
 /** How the copies are: when the last one was made, what is wrong, and how to put one back. */
 export function Copies({ copies, keeper }: Props): JSX.Element {
-  const [ahead, failure, last] = [aheadOf(copies), failureOf(copies), lastCopyOf(copies)];
+  const [ahead, failure, last, away] = [aheadOf(copies), failureOf(copies), lastCopyOf(copies), awayOf(copies)];
   return (
     <section className="copies">
       <h3>{words.title}</h3>
+      {away?.kind === "public" && <p><strong>{words.away(away)}</strong></p>}
       <p>{last === null ? words.none : words.last(last)}</p>
       {failure !== null && <p>{words.failed(failure.code, failure.where)}</p>}
       <NewerCopies copies={copies} />
-      {isOnOneDisk(copies) && <p>{words.oneDisk} {words.oneDiskHow}</p>}
+      {away !== null && away.kind !== "public" && <p>{words.away(away)} {away.kind === "unknown" && words.awayHow}</p>}
       {ahead !== null && <AheadWarning ahead={ahead} copies={copies} keeper={keeper} />}
       {ahead === null && <details><summary className="tool"><Icon name="back" /><span>{words.recover}</span></summary><Recovering copies={copies} /></details>}
     </section>
@@ -29,11 +30,13 @@ export function Copies({ copies, keeper }: Props): JSX.Element {
 
 /** A slip on the home, only when there is something to decide or to repair. */
 export function CopiesNote({ copies, keeper }: Props): JSX.Element | null {
-  const [ahead, failure] = [aheadOf(copies), failureOf(copies)];
-  if (ahead === null && failure === null && newerOf(copies).length === 0) return null;
+  const [ahead, failure, away] = [aheadOf(copies), failureOf(copies), awayOf(copies)];
+  const isPublic = away?.kind === "public";
+  if (ahead === null && failure === null && !isPublic && newerOf(copies).length === 0) return null;
   return (
     <aside className="slip note" aria-label={words.title}>
       <div className="ahead">
+        {isPublic && <p><strong>{words.away(away)}</strong></p>}
         {failure !== null && <p>{words.failed(failure.code, failure.where)}</p>}
         {ahead === null && failure?.code === "damaged" && <details><summary className="tool"><Icon name="back" /><span>{words.recover}</span></summary><Recovering copies={copies} /></details>}
         {ahead !== null && <AheadWarning ahead={ahead} copies={copies} keeper={keeper} />}

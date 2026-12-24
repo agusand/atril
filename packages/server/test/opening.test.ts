@@ -22,7 +22,7 @@ describe("everything of a program in one request", () => {
       contentFingerprint, seq: 0,
       activities: [{ reference: read, value: null, carriedFrom: [], restartedAt: null }],
       parts: ["part:book/first/ch1", "part:book/first/ch1-s1"].map((reference) => ({ reference, value: null, carriedFrom: [] })),
-      concepts: [{ reference: "concept:force", value: null, carriedFrom: [] }], sessions: [], writings: [], unplaced: [],
+      concepts: [{ reference: "concept:force", value: null, carriedFrom: [] }], problems: [], sessions: [], writings: [], unplaced: [],
     });
     const [prediction, answer, elsewhere] = [
       text(guess, 1, { kind: "prediction", text: "El uniforme." }), text("question:exam/why", 2, { kind: "answer", text: "Porque sí." }),

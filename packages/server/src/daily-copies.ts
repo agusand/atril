@@ -5,6 +5,7 @@ import { z } from "zod";
 import { commandToRecover, type Places } from "./advice.ts";
 import { backupState, keepStudy, type BackupFolders } from "./backup.ts";
 import { aheadCopy, newerCopies, type BackupsAnswer } from "./protocol.ts";
+import { readOutside } from "./outside-copy.ts";
 import { StorageError, storageErrorCodes } from "./storage.ts";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -36,6 +37,8 @@ interface Result {
 const WELL: Result = { failure: null, notDeleted: 0 };
 
 export interface DailyCopiesOptions extends Places {
+  /** Where whoever sends the copies to another place writes how it went. */
+  outsideFile?: string;
   now: () => number;
   log: (line: string) => void;
 }
@@ -44,6 +47,7 @@ export interface DailyCopiesOptions extends Places {
 export class DailyCopies {
   readonly #folders: BackupFolders;
   readonly #recoverCommand: string;
+  readonly #outsideFile: string | undefined;
   readonly #now: () => number;
   readonly #log: (line: string) => void;
   readonly #timer: NodeJS.Timeout;
@@ -52,10 +56,11 @@ export class DailyCopies {
   #lastTry = 0;
   #results: { main: Result; second: Result } = { main: WELL, second: WELL };
 
-  private constructor({ now, log, ...places }: DailyCopiesOptions) {
+  private constructor({ now, log, outsideFile, ...places }: DailyCopiesOptions) {
     const { dataDirectory, second } = places;
     this.#folders = { dataDirectory, ...(second === undefined ? {} : { second }) };
     this.#recoverCommand = commandToRecover(places);
+    this.#outsideFile = outsideFile;
     this.#now = now;
     this.#log = log;
     this.#timer = setInterval(() => void this.#makeIfDue(), HOUR_MS);
@@ -74,7 +79,7 @@ export class DailyCopies {
     const { main, second } = backupState(this.#folders);
     return {
       main: { ...main, ...this.#results.main }, second: second === null ? null : { ...second, ...this.#results.second },
-      lastTry: new Date(this.#lastTry).toISOString(), recoverCommand: this.#recoverCommand,
+      lastTry: new Date(this.#lastTry).toISOString(), recoverCommand: this.#recoverCommand, outside: readOutside(this.#outsideFile),
     };
   }
 

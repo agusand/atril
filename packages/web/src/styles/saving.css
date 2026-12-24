@@ -42,7 +42,7 @@
 .unplaced ul { list-style: none; display: grid; gap: var(--space-4); max-block-size: 50vh; padding-block: var(--space-2); overflow-y: auto; }
 .asked-then { font-weight: 700; }
 .said-then { font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
-.one-disk { font: 500 var(--text-small) / 1.35 var(--font-ui); }
+.away { font: 500 var(--text-small) / 1.35 var(--font-ui); }
 
 /* What was written at the same time somewhere else: next to one's own, and smaller. */
 .other-texts { inline-size: 100%; margin-block-start: var(--space-3); padding-inline-start: 1rem; border-inline-start: 3px dotted var(--mine); }

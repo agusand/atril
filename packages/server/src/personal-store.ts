@@ -96,7 +96,7 @@ interface Preparation {
   isTitleSure: boolean;
 }
 
-/** When an activity was begun again for the last time. */
+/** When an activity or a problem was begun again for the last time. */
 export interface Restart {
   state: { reference: string };
   /** The `seq` of the change that said it. */
@@ -122,28 +122,28 @@ const STATES =
   "FROM current_state AS state JOIN change ON change.seq = state.source";
 
 /** Rows of current_state that hold a state, not a text, a decision or how a session goes. */
-const IS_STATE = "state.field IN ('activity', 'reading', 'understanding')";
+const IS_STATE = "state.field IN ('activity', 'reading', 'understanding', 'problem')";
 const IS_TEXT = "state.field = 'writing' AND state.value IS NOT NULL";
 
 /**
- * From the current value of each activity, back through the values that it took the place of, until one that says that it was
+ * From the current value of each activity and problem, back through the values that it took the place of, until one that says that it was
  * begun again. What was undone is not on that way.
  */
 const RESTARTS = `
   WITH RECURSIVE version (seq) AS (
-    SELECT source FROM current_state WHERE field = 'activity'
+    SELECT source FROM current_state WHERE field IN ('activity', 'problem')
     UNION ALL
     SELECT change.old_source FROM version JOIN change USING (seq) WHERE change.old_source IS NOT NULL AND change.new_value ->> 'status' <> 'pending'
   ) SELECT change.reference, change.seq, change.occurred_at FROM version JOIN change USING (seq) WHERE change.new_value ->> 'status' = 'pending'
 `;
 
 /**
- * Every time that an answer was opened, followed back like the restarts until it was taken away, if it was. That null is here too: what
+ * Every time that an answer or a hint was opened, followed back like the restarts until it was taken away, if it was. That null is here too: what
  * came before it does not count, and any other row of that reference is from after it.
  */
 const OPENINGS = `
   WITH RECURSIVE version (seq) AS (
-    SELECT source FROM current_state WHERE field = 'session' AND item = 'answer'
+    SELECT source FROM current_state WHERE field = 'session' AND item IN ('answer', 'hint')
     UNION ALL
     SELECT change.old_source FROM version JOIN change USING (seq) WHERE change.old_source IS NOT NULL AND change.new_value IS NOT NULL
   )
@@ -430,7 +430,7 @@ export class PersonalStore {
   }
 
   /**
-   * Each time that an answer was opened, the first one first, also those before beginning again. A null says that what came before it was
+   * Each time that an answer or a hint was opened, the first one first, also those before beginning again. A null says that what came before it was
    * taken away, also under an old identifier, and any other one of that reference is from after it.
    */
   openings(): Opening[] {

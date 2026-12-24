@@ -2,9 +2,10 @@ import type { Content, Evaluation, Part } from "academic-content";
 
 /**
  * What each thing about which something can be recorded is called, by typed reference, and each evaluation. A prompt or a question is
- * called all that it asks, without its activity or evaluation, so that it only changes with its own words.
+ * called all that it asks, without its activity or evaluation, so that it only changes with its own words. A problem is called its name, in
+ * the first line, and then all that it asks: see `nameIn`.
  */
-export function titlesOf({ activities, evaluations, concepts, works }: Content): Map<string, string> {
+export function titlesOf({ activities, evaluations, exercises, concepts, works }: Content): Map<string, string> {
   const titles = new Map<string, string>();
   for (const { id, title, prompts = [] } of activities.values()) {
     titles.set(`activity:${id}`, title);
@@ -13,6 +14,9 @@ export function titlesOf({ activities, evaluations, concepts, works }: Content):
   for (const { id, title, questions } of evaluations.values()) {
     titles.set(`evaluation:${id}`, title);
     for (const question of questions) titles.set(`question:${id}/${question.id}`, wordsOf(question));
+  }
+  for (const { id, title, statement } of exercises.values()) {
+    titles.set(`exercise:${id}`, [title.trim().replace(/\s+/g, " "), ...(statement === undefined ? [] : [statement.trim()])].join("\n\n"));
   }
   for (const { id, name } of concepts.values()) titles.set(`concept:${id}`, name);
   for (const work of works.values()) {

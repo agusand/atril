@@ -17,7 +17,21 @@ export function newerOf({ main, second }: BackupsAnswer): BackupsAnswer["main"][
   return all.filter(({ file }, i) => all.findIndex((other) => other.file === file) === i).sort((a, b) => (a.time < b.time ? 1 : -1));
 }
 
-/** Whether one failure of a disk would take the study and its copies. */
-export function isOnOneDisk({ second }: BackupsAnswer): boolean {
-  return second === null || second.sameVolume;
+/** What is known of the copy outside of the computer. `time` is when the one that is there was made. */
+export type Away =
+  | { kind: "kept" | "behind"; time: string }
+  | { kind: "failed"; time: string | null }
+  | { kind: "none" | "public" | "unknown" };
+
+/**
+ * Null when nothing is known of it but there is a copy on another disk, which is enough. It is sent from the main folder, so only
+ * with that one is it compared: the same copy can have a later date in the second.
+ */
+export function awayOf({ main, second, outside }: BackupsAnswer): Away | null {
+  if (outside === null) return second === null || second.sameVolume ? { kind: "unknown" } : null;
+  const time = outside.last?.time ?? null;
+  if (outside.isPublic) return { kind: "public" };
+  if (outside.hasFailed) return { kind: "failed", time };
+  if (time === null) return { kind: "none" };
+  return { kind: main.last !== null && time < main.last ? "behind" : "kept", time };
 }

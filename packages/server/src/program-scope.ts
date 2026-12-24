@@ -1,8 +1,8 @@
 import type { Activity, Area, Content, Part, Program, Resource, Stage } from "academic-content";
 
 /**
- * The activities of a program and their evaluations, the editions and parts they use and the concepts they treat or need, as typed
- * references and in order of study. What an activity only connects with is not included: it belongs to other moments or programs.
+ * The activities of a program and their evaluations, its problems, the editions and parts they use and the concepts they treat or need,
+ * as typed references and in order of study. What an activity only connects with is not included: it belongs to other moments or programs.
  */
 export function scopeOf(program: Program, content: Content): string[] {
   const scope = new Set<string>();
@@ -12,6 +12,11 @@ export function scopeOf(program: Program, content: Content): string[] {
   const parts = (list: readonly Resource[] = []) =>
     list.flatMap((resource) => partsOf(resource, content)).forEach((reference) => scope.add(reference));
 
+  const problem = (id: string) => {
+    scope.add(`exercise:${id}`);
+    concepts(content.exercises.get(id)?.concepts?.map(({ concept }) => concept));
+    needs(content.exercises.get(id)?.prerequisites);
+  };
   const activity = (id: string) => {
     const found = content.activities.get(id);
     if (found === undefined || scope.has(`activity:${id}`)) return;
@@ -23,20 +28,21 @@ export function scopeOf(program: Program, content: Content): string[] {
     }
     concepts(found.concepts?.map(({ concept }) => concept));
     needs(found.prerequisites);
-    for (const exercise of found.exercises ?? []) {
-      concepts(content.exercises.get(exercise)?.concepts?.map(({ concept }) => concept));
-      needs(content.exercises.get(exercise)?.prerequisites);
-    }
+    found.exercises?.forEach(problem);
     for (const evaluation of found.evaluations ?? []) {
       scope.add(`evaluation:${evaluation}`);
       concepts(content.evaluations.get(evaluation)?.concepts);
       for (const question of content.evaluations.get(evaluation)?.questions ?? []) concepts(question.concepts);
     }
   };
-  const stage = ({ resources, prerequisites, steps = [] }: Stage) => {
+  const stage = ({ resources, prerequisites, steps = [], phases = [] }: Stage) => {
     parts(resources);
     needs(prerequisites);
     for (const step of steps) activity(step.activity);
+    for (const phase of phases) {
+      for (const step of phase.steps ?? []) activity(step.activity);
+      if (phase.closing !== undefined) problem(phase.closing);
+    }
   };
   const area = ({ activities = [], areas = [] }: Area) => {
     activities.forEach(activity);

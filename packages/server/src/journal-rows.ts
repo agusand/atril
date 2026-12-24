@@ -37,10 +37,16 @@ export function askerOf(reference: string): string | undefined {
   return /^(?:prompt|question):/.test(reference) ? ownerOf(reference)?.owner : undefined;
 }
 
-/** What something was called, so that it can be read on its own. */
+/** Whether it is something with words that are answered: a prompt, a question or a problem. */
+export function isAsked(reference: string): boolean {
+  return /^(?:prompt|question|exercise):/.test(reference);
+}
+
+/** What something was called, so that it can be read on its own. Of a problem, only its name, which is the first line. */
 export function nameIn(titles: readonly Title[], reference: string): string | undefined {
   const called = (one: string | undefined) => titles.find((title) => title.reference === one)?.title;
   const [own, asker] = [called(reference), called(askerOf(reference))];
+  if (reference.startsWith("exercise:")) return own?.split("\n", 1)[0];
   return own === undefined || asker === undefined ? own : `${asker}: ${own}`;
 }
 

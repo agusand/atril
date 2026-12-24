@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  activityValue, journalEntry, ownerReference, readingValue, recordableReference, sessionState, studyState, suggestionReason, understandingValue, writingState,
+  activityValue, journalEntry, ownerReference, problemValue, readingValue, recordableReference, sessionState, studyState, suggestionReason, understandingValue, writingState,
 } from "./study-state.ts";
 
 // What the service and its clients say to each other. A browser can import this module: it uses nothing of Node.
@@ -19,10 +19,31 @@ export const contentAnswer = z.strictObject({
   programs: z.array(z.strictObject({ id: z.string(), version: z.string(), title: z.string(), description: z.string().nullable() })),
 });
 
+/** What is read of a book: only those parts, or all of it when there are none. */
+const resources = z.array(z.strictObject({
+  edition: reference, parts: z.array(reference), role: z.enum(["core", "supplementary", "alternative", "reference"]), note: z.string().nullable(),
+}));
+/** In order. `skipIf` ends a sentence that begins with "you can skip it if". */
+const steps = z.array(z.strictObject({ activity: reference, optional: z.boolean(), note: z.string().nullable(), skipIf: z.string().nullable(), resources }));
+
 const stage = z.strictObject({
-  id: z.string(), title: z.string(), purpose: z.string().nullable(), optional: z.boolean(),
-  /** Empty in a stage that is planned but not written. */
-  steps: z.array(z.strictObject({ activity: reference, optional: z.boolean(), note: z.string().nullable() })),
+  id: z.string(), title: z.string(),
+  /** Its subjects, what it is for, and why it comes there. */
+  summary: z.string().nullable(), purpose: z.string().nullable(), whyHere: z.string().nullable(),
+  optional: z.boolean(),
+  /** It goes on from the end of the trunk. */
+  destination: z.boolean(),
+  /** Nothing of it is written yet: only what it will be. */
+  isPlanned: z.boolean(),
+  /** Its own ones. A stage with phases has them there. */
+  steps,
+  phases: z.array(z.strictObject({
+    id: z.string(), title: z.string(), outcome: z.string().nullable(), isPlanned: z.boolean(), steps,
+    /** The `exercise:` that closes it, or null when it is not written yet. */
+    closing: reference.nullable(),
+  })),
+  /** Its main works, in the order in which they are read. In a planned stage they are all that is known of its readings. */
+  resources,
 });
 
 const area = z.strictObject({
@@ -39,7 +60,7 @@ export const programOutline = z.strictObject({
   stages: z.array(stage),
   alternativeRoutes: z.array(z.strictObject({ id: z.string(), title: z.string(), useWhen: z.string().nullable(), stages: z.array(stage) })),
   areas: z.array(area),
-  /** Its activities, editions, parts and concepts, in order of study. */
+  /** Its activities, editions, parts, concepts and problems, in order of study. */
   titles: z.array(z.strictObject({ reference, title: z.string() })),
 });
 export type ProgramOutline = z.infer<typeof programOutline>;
@@ -51,8 +72,11 @@ function progressIn<Value extends z.ZodType>(value: Value) {
 const activityProgress = progressIn(activityValue);
 const parts = z.array(progressIn(readingValue));
 const concepts = z.array(progressIn(understandingValue));
+const problemProgress = progressIn(problemValue);
 
-export const progressAnswer = z.strictObject({ contentFingerprint, activities: z.array(activityProgress), parts, concepts });
+export const progressAnswer = z.strictObject({
+  contentFingerprint, activities: z.array(activityProgress), parts, concepts, problems: z.array(problemProgress),
+});
 
 export const writingsQuery = z.strictObject({ about: ownerReference });
 const version = { changeId: z.uuid(), apartFrom: z.uuid().nullable() };
@@ -66,7 +90,7 @@ const askedAs = z.array(z.strictObject({ title: z.string(), isSure: z.boolean(),
 const writings = z.array(writingState.extend({ shownAt: reference, ...made, ...version, askedAs }));
 export const writingsAnswer = z.strictObject({ contentFingerprint, writings });
 
-const [actState, placeState, outcomeState, recallState, practiceState, answerState] = sessionState.options;
+const [actState, placeState, outcomeState, recallState, practiceState, answerState, hintState] = sessionState.options;
 const shown = { ...made, carriedFrom: z.array(reference) };
 
 const waiting = {
@@ -82,34 +106,37 @@ export const studyAnswer = z.strictObject({
   /** `restartedAt` is when it was begun again for the last time, or null. What was done before belongs to another time. */
   activities: z.array(activityProgress.extend({ restartedAt: z.int().nullable() })),
   parts, concepts,
+  /** Those that close its phases and those of its activities. */
+  problems: z.array(problemProgress.extend({ restartedAt: z.int().nullable() })),
   /**
    * How each session goes: only the details that have a value. The `occurredAt` of an `answer` is the first time that it was opened since
-   * the activity was begun again or, if it was not opened since then, the first time of all.
+   * the activity or the problem was begun again or, if it was not opened since then, the first time of all. Each `hint` that was opened
+   * comes in the same way, so a problem can have several.
    */
   sessions: z.array(z.discriminatedUnion("detail", [
     actState.extend(shown), placeState.extend(shown), outcomeState.extend(shown), recallState.extend(shown), practiceState.extend(shown),
-    answerState.extend(shown),
+    answerState.extend(shown), hintState.extend(shown),
   ])),
-  /** Those of all its activities and their evaluations, in the order in which each was first written. */
+  /** Those of all its activities, their evaluations and its problems, in the order in which each was first written. */
   writings,
   /** Those about something that is no longer in its activities, until the learner decides about them. */
   unplaced: z.array(writingState.extend({
     ...waiting, ...made, ...version, askedAs,
-    /** The activities and evaluations of the program in which to show it. */
+    /** The activities, evaluations and problems of the program in which to show it. */
     owners: z.array(reference),
     /** What it was about, as it was called when it was written. Null if nothing says it. */
     title: z.string().nullable(),
   })),
 });
 
-const [activityState, readingState, understandingState] = studyState.options;
+const [activityState, readingState, understandingState, problemState] = studyState.options;
 export const suggestionsAnswer = z.strictObject({
   contentFingerprint,
   suggestions: z.array(z.discriminatedUnion("field", [
-    activityState.extend(waiting), readingState.extend(waiting), understandingState.extend(waiting), writingState.extend(waiting),
+    activityState.extend(waiting), readingState.extend(waiting), understandingState.extend(waiting), problemState.extend(waiting), writingState.extend(waiting),
     z.discriminatedUnion("detail", [
       actState.extend(waiting), placeState.extend(waiting), outcomeState.extend(waiting), recallState.extend(waiting), practiceState.extend(waiting),
-      answerState.extend(waiting),
+      answerState.extend(waiting), hintState.extend(waiting),
     ]),
   ])),
 });
@@ -168,6 +195,15 @@ export const backupsAnswer = z.strictObject({
   lastTry: z.string(),
   /** What to write in a terminal of the computer of the service to put back the last good copy, as it is. */
   recoverCommand: z.string(),
+  /**
+   * The copy outside of this computer, by what whoever sends it wrote. Null when it is not known: nobody says it, or it cannot be
+   * understood. `last` is the last one that is there: when it was made and how many changes it has. `foundAt` is when everything was last
+   * found there, and `hasFailed` speaks of the last try. While `isPublic` anybody could read it, and nothing more is sent.
+   */
+  outside: z.strictObject({
+    last: z.strictObject({ time: z.string(), changes: z.int() }).nullable(), foundAt: z.string().nullable(), lastTry: z.string().nullable(),
+    hasFailed: z.boolean(), isPublic: z.boolean(),
+  }).nullable(),
 });
 export type BackupsAnswer = z.infer<typeof backupsAnswer>;
 

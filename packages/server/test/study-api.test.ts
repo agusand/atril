@@ -66,7 +66,7 @@ describe("the study through the API", () => {
     assert.match(recoverCommand, /^node ".*cli\.ts" recover --data ".*data"$/);
     assert.deepEqual(state, {
       main: { folder: join(dataDirectory, "backups"), last: null, copies: 0, sameVolume: true, failure: null, notDeleted: 0, apart: 0, ahead: null, newer: [] }, second: null,
-      lastTry: new Date(RECEIVED).toISOString(),
+      lastTry: new Date(RECEIVED).toISOString(), outside: null,
     });
   });
 

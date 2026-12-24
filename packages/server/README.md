@@ -31,7 +31,7 @@ Then open <http://127.0.0.1:5287>. Ctrl+C stops it.
 
 **If it says that a copy is of a newer version of Atril**, that copy is not damaged. It can have texts that are nowhere else, so do not delete it: update Atril to use it.
 
-**A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB. If the person has another command to recover, say it with `--recover-command`: the messages of `start` and `GET /backups` then give that text, as it is.
+**A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB. If the person has another command to recover, say it with `--recover-command`: the messages of `start` and `GET /backups` then give that text, as it is. If another program sends the copies to another place, `--outside-copies <file>` says where it writes how that goes: see [Copies](#copies).
 
 ### As a scheduled start
 
@@ -97,7 +97,7 @@ Opening uses the content already stored and does not look at the files. `refresh
 - `last-valid`: the content from before stays in use. This also holds when the rules of validation changed since then.
 - `nothing`: there is no content that this version can read. That happens if `content.db` is missing or its tables have another format, and the files are not valid either. `progressOf` returns undefined, `suggestions` is empty and `record` is refused with `content-unavailable`. The history and undo still work. A store with another format is not deleted until there is a valid one to replace it.
 
-A program covers the activities of its routes and areas, the editions and parts those activities and its stages use (with the sections inside them), the concepts they treat or need, and the parts and concepts that their prompts point to. Adding a program is adding files.
+A program covers the activities of its routes, phases and areas, the problems that close its phases and those of its activities, the editions and parts those activities and its stages use (with the sections inside them), the concepts they treat or need, and the parts and concepts that their prompts point to. Adding a program is adding files.
 
 ## The API
 
@@ -108,15 +108,27 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | Request | Gives |
 | --- | --- |
 | `GET /content` | The programs, and the fingerprint of the content in use |
-| `GET /programs/:program` | Its routes, stages, steps and areas, and the title of everything it covers, in order of study |
+| `GET /programs/:program` | Its routes, stages, phases, steps and areas, and the title of everything it covers, in order of study: see [The route](#the-route) |
 | `GET /programs/:program/study` | Everything that is recorded about it, to open the application with one request: see [below](#opening-a-program) |
 | `GET /programs/:program/progress` | Only the progress of all of that |
-| `GET /writings?about=activity:…` | What the learner wrote about an activity, or an `evaluation:`, and what they ask |
+| `GET /writings?about=activity:…` | What the learner wrote about an activity, an `evaluation:` and what they ask, or an `exercise:` |
 | `GET /suggestions` | Old identifiers that wait for a decision |
 | `GET /history?reference=…&before=…&limit=…` | Changes, the newest first. 100, or up to 500 |
-| `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `newer` lists those that a newer version of Atril wrote, as `{ file, time, changes }`: to use them, update Atril. `second` is null when there is no second folder. Also `lastTry`, and `recoverCommand`: what to write in that computer to put back the last good copy |
+| `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `newer` lists those that a newer version of Atril wrote, as `{ file, time, changes }`: to use them, update Atril. `second` is null when there is no second folder. Also `lastTry`, and `recoverCommand`: what to write in that computer to put back the last good copy. `outside` is the copy in another place, or null when it is not known (see [Copies](#copies)) |
 | `POST /backups/known` | `{ "branch" }`, of the copy that is `ahead`: the person knows and it was on purpose. Gives the same as `GET /backups`, or `404` with `unknown-branch` |
 | `POST /changes`, `POST /undos` | `201` with the stored change, or `200` with `applied: false` if it was already there |
+
+### The route
+
+`GET /programs/:program` gives each stage with its `steps`, or with its `phases`, which have the steps. What is not written yet has `isPlanned: true`, and says only what it will be.
+
+| Of | Fields |
+| --- | --- |
+| A stage | `title`, `summary`, `purpose`, `whyHere`, `optional`, `destination`, `isPlanned`, `steps`, `phases`, `resources`: its main works in the order in which they are read |
+| A phase | `title`, `outcome`, `isPlanned`, `steps`, `closing`: the `exercise:` that closes it, or null |
+| A step | `activity`, `optional`, `note`, `skipIf`, `resources`: what is read of which book, in order |
+
+A resource has `edition`, `parts` (empty for the whole edition), `role` and `note`. The names are in `titles`. The words of a problem, its hints and its solution are not here: they are content that an application carries.
 
 ### Opening a program
 
@@ -124,9 +136,9 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 
 | Field | Has |
 | --- | --- |
-| `activities`, `parts`, `concepts` | The same as `progress`. Each activity also has `restartedAt` |
+| `activities`, `parts`, `concepts`, `problems` | The same as `progress`. Each activity and each problem also has `restartedAt` |
 | `sessions` | Each detail of a session that has a value: see [How a session goes](#how-a-session-goes) |
-| `writings` | The same as `GET /writings`, for all its activities and their evaluations |
+| `writings` | The same as `GET /writings`, for all its activities, their evaluations and its problems |
 | `unplaced` | The texts about something that its activities no longer have: see below |
 | `seq` | The last change that is in the answer. If `GET /history?limit=1` has a later one, something changed |
 
@@ -188,10 +200,12 @@ Each thing has one current value, stored under its typed reference:
 | `activity` | An activity | `pending`, `in-progress`, `partially-completed`, `completed`, `skipped` |
 | `reading` | A chapter, a section or a whole edition | `pending`, `in-progress`, `partially-read`, `read`; with a `page` when in progress or partially read |
 | `understanding` | A concept | `pending`, `understood`, `needs-review` |
+| `problem` | An `exercise:`, solved on paper | `pending`, `in-progress`, `postponed`, `done` |
 
 - **Read is not understood.** These are three separate records, and none changes another. Only the learner says that a concept is understood.
 - **Shared or not.** Parts and concepts belong to the catalogue, so every program shows the same record. Activities belong to a program. If two programs list the same activity, it is one activity and has one status.
-- **Only an activity can be skipped.** Skipping is a decision about one program, and a chapter belongs to all of them: skipping it in one would show it as skipped in the others.
+- **Only an activity can be skipped.** Skipping is a decision about one program, and a chapter belongs to all of them: skipping it in one would show it as skipped in the others. "I know it already" about a reading is its activity `skipped`: it is neither pending nor read, and its chapters stay without anything recorded.
+- **Done is not well done.** `done` says that a problem was worked on until the end. How it went is its `outcome`, and neither changes the other. `postponed` is "not now", and `pending` begins it again.
 - **A whole edition** can be recorded, for example a paper without listed chapters. A program shows the edition when it lists no parts of it, or when something is recorded about it. If the edition gets chapters later, its record stays and is shown next to them. The chapters start with nothing: having read the whole does not mark them.
 - **Nothing recorded is `null`.** `pending` is a statement: "I take this as not done".
 - Any status can follow any other. Nothing is blocked.
@@ -209,10 +223,11 @@ A change with `field: "session"` records one detail of the session of an activit
 | --- | --- | --- |
 | `act` | An `activity:` | `{ act }`, the moment in which one is: `begin`, `recall`, `try`, `read`, `rebuild`, `compare`, `discuss`, `later` or `finish` |
 | `place` | An `activity:` | `{ where, page?, passage? }`, where one is in what is read: see [Places](#places) |
-| `outcome` | An `activity:` | `{ outcome }`, how it went for the learner: `understood` or `needs-review` |
+| `outcome` | An `activity:` or an `exercise:` | `{ outcome }`, how it went for the learner: `understood` or `needs-review` |
 | `recall` | A `prompt:` | `{ remembered }`, true or false |
 | `practice` | A `prompt:` | `{ way }`, how it was answered without writing it here: `aloud` or `on-paper` |
-| `answer` | A `prompt:` or a `question:` | `{ seen: true }`: its answer was opened |
+| `answer` | A `prompt:`, a `question:` or an `exercise:` | `{ seen: true }`: its answer, or the solution of the problem, was opened |
+| `hint` | An `exercise:` | `{ hint }`: which one was opened, from 1. `sessions` has one entry for each hint, since its first time, as with an answer. `null` takes them all away |
 
 - **How it went is the judgement of the learner.** It changes neither the `status` of the activity nor what is recorded about its concepts, and they do not change it.
 - **Each detail is a value of its own**, so two devices do not write over each other's, and each one can be undone.
@@ -245,9 +260,9 @@ A text is a change with `field: "writing"`. The client makes its identifier, `wr
 | `kind` | Is about |
 | --- | --- |
 | `prediction` | A `prompt:` |
-| `answer` | A `prompt:`, or a `question:` of an evaluation |
+| `answer` | A `prompt:`, a `question:` of an evaluation, or an `exercise:`: what came out, or where one got stuck |
 | `explanation` | A `prompt:`, or an `activity:` that does not ask for it |
-| `doubt` | An `activity:`. It is the only one that can be `resolved` |
+| `doubt` | An `activity:` or an `exercise:`. It is the only one that can be `resolved` |
 
 It is linked to the identifier of what was asked, never to its wording or position. `place` is optional and says [where in the material](#places). Text is Markdown, with at most 20,000 characters.
 
@@ -282,7 +297,7 @@ A change is refused with `implausible-time` if it says it was made **more than 1
 
 ### What a question said
 
-The words of a question can change under the same identifier. Each change keeps what the things that it speaks of were called: an activity, a chapter, or all that a prompt or a question asks, with its choices. Each different wording is stored once, in `title`, and each change names its own by their digests. So the words are under the digests of the journal: none can change or go away without the study being `damaged`.
+The words of a question can change under the same identifier. Each change keeps what the things that it speaks of were called: an activity, a chapter, or all that a prompt or a question asks, with its choices. A problem is its name and its statement, so `askedAs` has both, and everywhere else only the name is given. Each different wording is stored once, in `title`, and each change names its own by their digests. So the words are under the digests of the journal: none can change or go away without the study being `damaged`.
 
 They are those of the content that the client was showing, also if the service had another one by the time that the change arrived. If the client does not say which one, or `content.db` does not remember it, they are those that the service had, and `isTitleSure` is false. An undo has those of the change that it undoes.
 
@@ -435,6 +450,15 @@ What an interrupted copy leaves is deleted by the next one. `copying.lock` tells
 
 **With only one folder, one failure of the disk loses everything.** A second folder inside the data folder is refused. One on the same volume is accepted with a warning (`sameVolume`). Two volumes can still be on the same disk, which is not noticed.
 
+**A copy outside of this computer** is sent by another program. The service is told with `outsideFile` (`--outside-copies`) where that program writes how it goes, and reads it each time that `GET /backups` asks. It is JSON with at least `lastWell`, `lastTry`, `sent: { time, changes }`, `problem` and `isPublic`; each can be null but the last. `outside` gives:
+
+- `last`: the last copy that is there, when it was made and how many changes it has, or null when there is none;
+- `foundAt`: when everything was last found there, and `lastTry`;
+- `hasFailed`: whether the last try failed. The reason is not given, because it can name the account;
+- `isPublic`: anybody could read it. Nothing more is sent until the person makes it private.
+
+It is null when it is not known: nobody said where the file is, it is missing, or it cannot be understood. That is not the same as having no copy, and never an error.
+
 **An older or empty study may have taken the place of the last one.** So each copy is compared with the study from the last change that both have, and not only from the end. `ahead` is the copy with something that the study does not have: `missing` says how many changes, and `later` how many the study has and the copy does not. Recording something does not end it. It ends when the changes are back, or when the person says to know about them.
 
 That answer is kept in `known-branches.json`, in the data folder, and not in the study, because it would go away with it. It names the first change that is missing (`branch`). So it is for that copy, for those before it on the same way, and for those that go on from it. If the study gets those changes back, the answer is forgotten: losing them again is something new. `restoreBackup` keeps the answer too, about what the study had, if it gets `isLossKnown`.
@@ -452,7 +476,7 @@ That answer is kept in `known-branches.json`, in the data folder, and not in the
 Still without a place to be recorded:
 
 - difficulties, study time and paused programs;
-- the state of exercises, stages and evaluations;
+- the state of stages and evaluations;
 - "needs review" for readings;
 - how deeply a concept was studied (intuitive, formal, applied...).
 

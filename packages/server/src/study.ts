@@ -3,7 +3,7 @@ import type { z } from "zod";
 import { admit } from "./admission.ts";
 import { carryOver, Decisions, type Carried, type CarryOver, type Suggestion, type Undecided } from "./carry-over.ts";
 import { mainFolder } from "./copies.ts";
-import { askerOf, nameIn } from "./journal-rows.ts";
+import { askerOf, isAsked, nameIn } from "./journal-rows.ts";
 import { ContentStore } from "./content-store.ts";
 import { PersonalStore, type HistoryQuery, type RecordResult } from "./personal-store.ts";
 import { leftByRestore, orExplainRestore } from "./restore.ts";
@@ -11,7 +11,7 @@ import { StorageError } from "./storage.ts";
 import { followText, homesOf } from "./text-carry.ts";
 import {
   changeRequest, judgedDetails, undoRequest,
-  type ActivityValue, type JournalEntry, type ReadingValue, type Recorded, type SessionState, type StudyState,
+  type ActivityValue, type JournalEntry, type ProblemValue, type ReadingValue, type Recorded, type SessionState, type StudyState,
   type RecordedWriting, type UnderstandingValue, type VersionOfText, type Wording, type WritingState,
 } from "./study-state.ts";
 
@@ -40,6 +40,8 @@ export interface ProgramProgress {
   /** Chapters and sections. An edition too, when the program lists no parts of it or something is recorded about it. */
   parts: readonly Progress<ReadingValue>[];
   concepts: readonly Progress<UnderstandingValue>[];
+  /** Those that close its phases and those of its activities. */
+  problems: readonly Progress<ProblemValue>[];
 }
 
 /** All that is recorded about a program and what it asks. */
@@ -48,6 +50,7 @@ export interface ProgramStudy extends ProgramProgress {
   seq: number;
   /** `restartedAt` is when it was begun again for the last time. */
   activities: readonly (Progress<ActivityValue> & { restartedAt: number | null })[];
+  problems: readonly (Progress<ProblemValue> & { restartedAt: number | null })[];
   sessions: readonly SessionDetailShown[];
   writings: readonly Writing[];
   /** The texts about something that its activities no longer have, until the learner decides about them. */
@@ -55,7 +58,7 @@ export interface ProgramStudy extends ProgramProgress {
 }
 
 export type UnplacedWriting = Undecided<WritingState> & VersionOfText & Made & Asked & {
-  /** The activities and evaluations of the program in which to show it. */
+  /** The activities, evaluations and problems of the program in which to show it. */
   owners: readonly string[];
   /** What it was about, as it was called when it was written. */
   title: string | null;
@@ -114,12 +117,13 @@ export class Study {
       const old = this.#carryOver();
       const progress = this.#progressOf(program, old.states);
       if (progress === undefined) return undefined;
-      const owners = this.content.scopeOf(program).filter((reference) => /^(?:activity|evaluation):/.test(reference));
+      const owners = this.content.scopeOf(program).filter((reference) => /^(?:activity|evaluation|exercise):/.test(reference));
       const restarts = this.#restarts();
+      const withRestart = <Value>(items: readonly Progress<Value>[]) => items.map((item) => ({ ...item, restartedAt: restarts.get(item.reference) ?? null }));
       return {
         ...progress, seq: this.#personal.history({ limit: 1 })[0]?.seq ?? 0,
-        activities: progress.activities.map((activity) => ({ ...activity, restartedAt: restarts.get(activity.reference) ?? null })),
-        sessions: [...this.#sessionsIn(owners, old.sessions), ...this.#answersIn(owners, restarts)], writings: this.#writingsIn(owners), unplaced: this.#unplacedIn(owners),
+        activities: withRestart(progress.activities), problems: withRestart(progress.problems),
+        sessions: [...this.#sessionsIn(owners, old.sessions), ...this.#openedIn(owners, restarts)], writings: this.#writingsIn(owners), unplaced: this.#unplacedIn(owners),
       };
     });
   }
@@ -178,8 +182,8 @@ export class Study {
     });
   }
 
-  /** When each answer was first opened. It goes where the texts go, and is never a suggestion. */
-  #answersIn(owners: readonly string[], restarts: ReadonlyMap<string, number>): SessionDetailShown[] {
+  /** When each answer and each hint was first opened. They go where the texts go, and are never a suggestion. */
+  #openedIn(owners: readonly string[], restarts: ReadonlyMap<string, number>): SessionDetailShown[] {
     const openings = this.#personal.openings();
     if (openings.length === 0) return [];
     const current = this.#withWhatIsAsked(owners);
@@ -187,19 +191,23 @@ export class Study {
     const arrived = openings.flatMap((opening) => placesOf({ state: opening.state, firstSource: opening.source }).map((place) => ({ place, opening })));
     const restartOf = this.#restartOfAsker(owners, restarts);
     const lineage = this.content.lineage();
-    return [...Map.groupBy(arrived.filter(({ place }) => current.has(place)), ({ place }) => place)].flatMap(([place, found]) => {
+    const groups = Map.groupBy(arrived.filter(({ place }) => current.has(place)), ({ place, opening: { state } }) => `${state.detail} ${place}`);
+    return [...groups.values()].flatMap((found) => {
       const takenAway = found.filter(({ opening: { state } }) => state.value === null).map(({ opening: { state } }) => state.reference);
       // Taking it away also hides what came to that identifier from older ones, wherever it is shown now.
       const hidden = new Set(takenAway.flatMap((reference) => lineage.ancestorsOf(reference)));
-      const seen = found.map(({ opening }) => opening).filter(({ state }) => state.value !== null && !hidden.has(state.reference));
-      const first = seen.find(({ occurredAt }) => occurredAt > restartOf(place)) ?? seen[0];
-      if (first === undefined) return [];
-      const { state, occurredAt, utcOffset } = first;
-      return [{ ...state, reference: place, occurredAt, utcOffset, carriedFrom: state.reference === place ? [] : [state.reference] }];
+      const seen = found.filter(({ opening: { state } }) => state.value !== null && !hidden.has(state.reference));
+      // Each hint is apart. An answer is only one.
+      return [...Map.groupBy(seen, ({ opening: { state } }) => JSON.stringify(state.value)).values()].flatMap((same): SessionDetailShown[] => {
+        const first = same.find(({ place, opening }) => opening.occurredAt > restartOf(place)) ?? same[0];
+        if (first === undefined) return [];
+        const { place, opening: { state, occurredAt, utcOffset } } = first;
+        return [{ ...state, reference: place, occurredAt, utcOffset, carriedFrom: state.reference === place ? [] : [state.reference] }];
+      });
     });
   }
 
-  /** When the activity that asks something was begun again. An evaluation begins again with the activities that have it. */
+  /** When the activity that asks something, or a problem, was begun again. An evaluation begins again with the activities that have it. */
   #restartOfAsker(owners: readonly string[], restarts: ReadonlyMap<string, number>): (reference: string) => number {
     const all = new Map(restarts);
     for (const [activity, time] of restarts) {
@@ -208,7 +216,7 @@ export class Study {
         all.set(`evaluation:${id}`, Math.max(time, all.get(`evaluation:${id}`) ?? 0));
       }
     }
-    return (reference) => all.get(askerOf(reference) ?? "") ?? 0;
+    return (reference) => all.get(askerOf(reference) ?? reference) ?? 0;
   }
 
   #withWhatIsAsked(owners: readonly string[]): ReadonlySet<string> {
@@ -231,7 +239,7 @@ export class Study {
 
   /** Follows only the texts whose question ever said something else than now, which are few. */
   #wordingsOf(texts: readonly RecordedWriting[]): (text: RecordedWriting) => readonly Wording[] {
-    const references = [...new Set(texts.map(({ state }) => state.reference).filter((reference) => askerOf(reference) !== undefined))];
+    const references = [...new Set(texts.map(({ state }) => state.reference).filter(isAsked))];
     const now = this.content.titlesOf(references);
     const reworded = new Set(this.#personal.titlesOf(references).filter(({ reference, title }) => now.get(reference) !== title).map(({ reference }) => reference));
     const found = this.#personal.wordingsOf(texts.filter(({ state }) => reworded.has(state.reference)).map(({ changeId }) => changeId));
@@ -290,6 +298,7 @@ export class Study {
       activities: list(/^activity:/, (state) => (state.field === "activity" ? state.value : null)),
       parts: withoutEmptyEditions(list(/^(?:part|edition):/, (state) => (state.field === "reading" ? state.value : null))),
       concepts: list(/^concept:/, (state) => (state.field === "understanding" ? state.value : null)),
+      problems: list(/^exercise:/, (state) => (state.field === "problem" ? state.value : null)),
     };
   }
 

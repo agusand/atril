@@ -23,14 +23,16 @@ describe("reading through the API", () => {
 
     const response = await get("/api/1/programs/physics");
     assert.equal(response.headers.get("cache-control"), "no-store");
-    const step = { activity: "activity:physics.read", optional: false, note: null };
+    const resources = [{ edition: "edition:book/first", parts: ["part:book/first/ch1"], role: "core", note: null }];
+    const step = { activity: "activity:physics.read", optional: false, note: null, skipIf: null, resources };
+    const rest = { summary: null, whyHere: null, destination: false, isPlanned: false, phases: [], resources: [] };
     assert.deepEqual(programAnswer.parse(await response.json()), { contentFingerprint, program: {
       id: "physics", version: "0.1.0", title: "physics", description: "D.",
       stages: [
-        { id: "start", title: "Start", purpose: null, optional: false, steps: [{ ...step, optional: true, note: "First." }] },
-        { id: "later", title: "Later", purpose: "P.", optional: true, steps: [] },
+        { id: "start", title: "Start", purpose: null, optional: false, ...rest, steps: [{ ...step, optional: true, note: "First." }] },
+        { id: "later", title: "Later", purpose: "P.", optional: true, ...rest, isPlanned: true, steps: [] },
       ],
-      alternativeRoutes: [{ id: "short", title: "Short", useWhen: null, stages: [{ id: "only", title: "Only", purpose: null, optional: false, steps: [step] }] }],
+      alternativeRoutes: [{ id: "short", title: "Short", useWhen: null, stages: [{ id: "only", title: "Only", purpose: null, optional: false, ...rest, steps: [step] }] }],
       areas: [{ id: "top", title: "Top", level: "Subject", activities: [], areas: [{ id: "in", title: "In", level: null, activities: ["activity:physics.read"], areas: [] }] }],
       titles: [
         { reference: "activity:physics.read", title: "physics.read" }, { reference: "edition:book/first", title: "Book (first)" },

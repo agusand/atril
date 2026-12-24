@@ -3,7 +3,7 @@ import { z } from "zod";
 
 // What the learner can state, and the shape of each change. See "What is recorded" in the guide.
 
-type ReferencedKind = "activity" | "part" | "edition" | "concept" | "prompt" | "question" | "evaluation";
+type ReferencedKind = "activity" | "part" | "edition" | "concept" | "prompt" | "question" | "evaluation" | "exercise";
 
 /** From the published schema, because the code of academic-content reads files and a browser cannot import it. */
 const entityReference = z.string().regex(new RegExp(contract.$defs.EntityReference.pattern), "Write a complete reference, such as \"part:book/first/ch1\".");
@@ -26,6 +26,10 @@ export const readingValue = z.discriminatedUnion("status", [
   z.strictObject({ status: z.enum(["in-progress", "partially-read"]), page: page.optional() }),
 ]);
 export type ReadingValue = z.infer<typeof readingValue>;
+
+/** Where one is with a problem on paper. Done is not well done: how it went is an `outcome`, and only the learner says it. */
+export const problemValue = z.strictObject({ status: z.enum(["pending", "in-progress", "postponed", "done"]) });
+export type ProblemValue = z.infer<typeof problemValue>;
 
 export const understandingValue = z.strictObject({ status: z.enum(["pending", "understood", "needs-review"]) });
 export type UnderstandingValue = z.infer<typeof understandingValue>;
@@ -51,9 +55,9 @@ export const writingValue = z.discriminatedUnion("kind", [
 ]);
 export type WritingValue = z.infer<typeof writingValue>;
 
-/** What each kind of text can be about. An explanation or a doubt fits an activity that asks nothing. */
+/** What each kind of text can be about. An explanation or a doubt fits an activity that asks nothing. What came out of a problem is an answer. */
 const subjects: Readonly<Record<WritingValue["kind"], readonly ReferencedKind[]>> = {
-  prediction: ["prompt"], answer: ["prompt", "question"], explanation: ["prompt", "activity"], doubt: ["activity"],
+  prediction: ["prompt"], answer: ["prompt", "question", "exercise"], explanation: ["prompt", "activity"], doubt: ["activity", "exercise"],
 };
 
 function hasRightSubject({ reference, value }: { reference: string; value: WritingValue | null }): boolean {
@@ -71,17 +75,20 @@ export const outcomeValue = z.strictObject({ outcome: z.enum(["understood", "nee
 export const recallValue = z.strictObject({ remembered: z.boolean() });
 /** How something was answered without writing it here. */
 export const practiceValue = z.strictObject({ way: z.enum(["aloud", "on-paper"]) });
-/** That the answer of what is asked was opened. What counts is the first time since the activity was begun again. */
+/** That the answer of what is asked, or the solution of a problem, was opened. What counts is the first time since it was begun again. */
 export const answerValue = z.strictObject({ seen: z.literal(true) });
+/** Which hint of a problem was opened, from 1. Each one counts since its first time, as an answer does. */
+export const hintValue = z.strictObject({ hint: z.int().min(1).max(100) });
 
 const ofActivity = { field: z.literal("session"), reference: referenceTo("activity") };
 const ofPrompt = { field: z.literal("session"), reference: referenceTo("prompt") };
 const act = { ...ofActivity, detail: z.literal("act") };
 const sessionPlace = { ...ofActivity, detail: z.literal("place") };
-const outcome = { ...ofActivity, detail: z.literal("outcome") };
+const outcome = { field: z.literal("session"), reference: referenceTo("activity", "exercise"), detail: z.literal("outcome") };
 const recall = { ...ofPrompt, detail: z.literal("recall") };
 const practice = { ...ofPrompt, detail: z.literal("practice") };
-const answer = { field: z.literal("session"), reference: referenceTo("prompt", "question"), detail: z.literal("answer") };
+const answer = { field: z.literal("session"), reference: referenceTo("prompt", "question", "exercise"), detail: z.literal("answer") };
+const hint = { field: z.literal("session"), reference: referenceTo("exercise"), detail: z.literal("hint") };
 
 /** The current value of a detail. Null when the learner took it away, which also hides one that comes from an old identifier. */
 export const sessionState = z.discriminatedUnion("detail", [
@@ -91,32 +98,35 @@ export const sessionState = z.discriminatedUnion("detail", [
   z.strictObject({ ...recall, value: recallValue.nullable() }),
   z.strictObject({ ...practice, value: practiceValue.nullable() }),
   z.strictObject({ ...answer, value: answerValue.nullable() }),
+  z.strictObject({ ...hint, value: hintValue.nullable() }),
 ]);
 export type SessionState = z.infer<typeof sessionState>;
 export type SessionDetail = SessionState["detail"];
-/** Those with one value, which the learner may have to judge when identifiers change. That an answer was opened is only a fact. */
-export const judgedDetails: readonly SessionDetail[] = sessionState.options.map(({ shape }) => shape.detail.value).filter((detail) => detail !== "answer");
+/** Those with one value, which the learner may have to judge when identifiers change. That an answer or a hint was opened is only a fact. */
+export const judgedDetails: readonly SessionDetail[] = sessionState.options.map(({ shape }) => shape.detail.value).filter((detail) => detail !== "answer" && detail !== "hint");
 
 /** What the learner decides about an old identifier and one of its successors. */
 export const successionValue = z.strictObject({ decision: z.enum(["accepted", "declined"]) });
 
 const activity = { field: z.literal("activity"), reference: referenceTo("activity") };
 const reading = { field: z.literal("reading"), reference: referenceTo("part", "edition") };
+const problem = { field: z.literal("problem"), reference: referenceTo("exercise") };
 const understanding = { field: z.literal("understanding"), reference: referenceTo("concept") };
 /** `writing` is an identifier made by the client, because there can be many texts about the same thing. */
-const writing = { field: z.literal("writing"), reference: referenceTo("activity", "prompt", "question"), writing: z.uuid().toLowerCase() };
+const writing = { field: z.literal("writing"), reference: referenceTo("activity", "prompt", "question", "exercise"), writing: z.uuid().toLowerCase() };
 /** What something can be recorded about. */
-export const recordableReference = referenceTo("activity", "part", "edition", "concept", "prompt", "question");
+export const recordableReference = referenceTo("activity", "part", "edition", "concept", "prompt", "question", "exercise");
 /** `successor` is null when nothing took the place of the old identifier. */
 const succession = { field: z.literal("succession"), reference: recordableReference, successor: recordableReference.nullable() };
 /** What asks something, and has the texts about it. */
-export const ownerReference = referenceTo("activity", "evaluation");
+export const ownerReference = referenceTo("activity", "evaluation", "exercise");
 
-/** The current value of an activity, a part, an edition or a concept. */
+/** The current value of an activity, a part, an edition, a concept or a problem. */
 export const studyState = z.discriminatedUnion("field", [
   z.strictObject({ ...activity, value: activityValue }),
   z.strictObject({ ...reading, value: readingValue }),
   z.strictObject({ ...understanding, value: understandingValue }),
+  z.strictObject({ ...problem, value: problemValue }),
 ]);
 export type StudyState = z.infer<typeof studyState>;
 
@@ -205,6 +215,7 @@ export const changeRequest = z.discriminatedUnion("field", [
   z.strictObject({ ...stamp, ...seen, ...activity, value: activityValue }),
   z.strictObject({ ...stamp, ...seen, ...reading, value: readingValue }),
   z.strictObject({ ...stamp, ...seen, ...understanding, value: understandingValue }),
+  z.strictObject({ ...stamp, ...seen, ...problem, value: problemValue }),
   z.strictObject({ ...stamp, ...seen, ...succession, value: successionValue }),
   z.discriminatedUnion("detail", [
     z.strictObject({ ...stamp, ...seen, ...act, value: actValue.nullable() }),
@@ -213,12 +224,13 @@ export const changeRequest = z.discriminatedUnion("field", [
     z.strictObject({ ...stamp, ...seen, ...recall, value: recallValue.nullable() }),
     z.strictObject({ ...stamp, ...seen, ...practice, value: practiceValue.nullable() }),
     z.strictObject({ ...stamp, ...seen, ...answer, value: answerValue.nullable() }),
+    z.strictObject({ ...stamp, ...seen, ...hint, value: hintValue.nullable() }),
   ]),
   // Null deletes it. The journal keeps what it said. `basedOn` is the change that left the text as the learner had it in view, or null
   // when it is a new one.
   z.strictObject({ ...stamp, ...seen, ...writing, basedOn: z.uuid().toLowerCase().nullable(), value: writingValue.nullable() }).refine(hasRightSubject, {
     path: ["reference"],
-    error: 'A prediction is about a "prompt:", an answer about a "prompt:" or a "question:", an explanation about a "prompt:" or an "activity:", and a doubt about an "activity:".',
+    error: 'A prediction is about a "prompt:", an answer about a "prompt:", a "question:" or an "exercise:", an explanation about a "prompt:" or an "activity:", and a doubt about an "activity:" or an "exercise:".',
   }),
 ]);
 export type ChangeRequest = z.infer<typeof changeRequest>;
@@ -253,6 +265,7 @@ export const journalEntry = z.discriminatedUnion("field", [
   z.strictObject({ ...recorded, ...activity, ...values(activityValue) }),
   z.strictObject({ ...recorded, ...reading, ...values(readingValue) }),
   z.strictObject({ ...recorded, ...understanding, ...values(understandingValue) }),
+  z.strictObject({ ...recorded, ...problem, ...values(problemValue) }),
   z.strictObject({ ...recorded, ...succession, ...values(successionValue) }),
   z.strictObject({
     ...recorded, ...writing, ...values(writingValue),
@@ -267,6 +280,7 @@ export const journalEntry = z.discriminatedUnion("field", [
     z.strictObject({ ...recorded, ...recall, ...values(recallValue) }),
     z.strictObject({ ...recorded, ...practice, ...values(practiceValue) }),
     z.strictObject({ ...recorded, ...answer, ...values(answerValue) }),
+    z.strictObject({ ...recorded, ...hint, ...values(hintValue) }),
   ]),
 ]);
 export type JournalEntry = z.infer<typeof journalEntry>;

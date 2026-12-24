@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { ContentStore } from "./content-store.ts";
 import { endOf, orUndefined, withPersonal } from "./copies.ts";
 import { orCopyFailed } from "./files.ts";
-import { askerOf, nameIn } from "./journal-rows.ts";
+import { askerOf, isAsked, nameIn } from "./journal-rows.ts";
 import { MIGRATIONS } from "./personal-schema.ts";
 import { PersonalStore, type Opening, type TextTimes } from "./personal-store.ts";
 import { StorageError } from "./storage.ts";
@@ -20,7 +20,7 @@ const CHANGES_AT_ONCE = 1000;
 
 const statusNames: Readonly<Record<StudyState["value"]["status"], string>> = {
   pending: "pendiente", "in-progress": "en curso", "partially-completed": "completada en parte", completed: "completada", skipped: "omitida",
-  "partially-read": "leído en parte", read: "leído", understood: "comprendido", "needs-review": "para repasar",
+  "partially-read": "leído en parte", read: "leído", understood: "comprendido", "needs-review": "para repasar", postponed: "para más adelante", done: "hecho",
 };
 const kindNames: Readonly<Record<WritingState["value"]["kind"], string>> = {
   prediction: "Predicción", answer: "Respuesta", explanation: "Explicación", doubt: "Duda",
@@ -31,6 +31,7 @@ const actNames: Readonly<Record<NonNullable<Extract<SessionState, { detail: "act
 };
 const sections: readonly { title: string; field: StudyState["field"] }[] = [
   { title: "Actividades", field: "activity" }, { title: "Lecturas", field: "reading" }, { title: "Conceptos", field: "understanding" },
+  { title: "Problemas", field: "problem" },
 ];
 
 
@@ -109,22 +110,25 @@ function readable(entry: JournalEntry): object {
 function progress(personal: PersonalStore): string {
   const references = personal.references().sort();
   const states = personal.statesOf(references);
-  const parts = sections.map(({ title, field }) => {
+  const parts = sections.flatMap(({ title, field }) => {
     const lines = states.filter(({ state }) => state.field === field).map(stateLine);
-    return `## ${title}\n\n${lines.join("\n") || "Nada anotado."}\n`;
+    // Not every program has problems.
+    if (field === "problem" && lines.length === 0) return [];
+    return [`## ${title}\n\n${lines.join("\n") || "Nada anotado."}\n`];
   });
   const decisions = personal.decisions().map((record) => {
     const { state: { reference, successor, value }, titles } = record;
     const where = successor === null ? "nada, porque se retiró" : `**${titleOf(titles, successor)}** \`${successor}\``;
     return `- **${titleOf(titles, reference)}**: lo anotado ${value.decision === "accepted" ? "vale" : "no vale"} para ${where} (${timeOf(record)}). \`${reference}\``;
   });
-  const answers = openingsOf(personal);
+  const [answers, hints] = [openingsOf(personal, "answer"), openingsOf(personal, "hint")];
   const restarts = new Map(personal.restarts().map(({ state, occurredAt }) => [state.reference, occurredAt]));
   const sessions = references.flatMap((reference) => {
     // How it went before beginning again belongs to another time, and that an answer was seen does not.
     const restart = restarts.get(askerOf(reference) ?? reference) ?? 0;
     const details = judgedDetails.flatMap((detail) => personal.sessionsOf([reference], detail)).filter(({ occurredAt }) => occurredAt > restart);
-    return [...details, ...answers.get(reference)?.slice(0, 1) ?? []];
+    const firstHints = [...Map.groupBy(hints.get(reference) ?? [], ({ state }) => JSON.stringify(state.value)).values()].flatMap((same) => same.slice(0, 1));
+    return [...details, ...firstHints, ...answers.get(reference)?.slice(0, 1) ?? []];
   }).flatMap((record) => {
     const { state, titles } = record;
     const said = sayDetail(state, titles);
@@ -148,17 +152,22 @@ function sayDetail(state: SessionState, titles: readonly Title[]): string | unde
     case "outcome": return state.value.outcome === "understood" ? "lo entendí" : "quiero repasarlo";
     case "recall": return state.value.remembered ? "lo recordé" : "no lo recordé";
     case "practice": return state.value.way === "aloud" ? "lo dije en voz alta" : "lo hice en papel";
-    case "answer": return "vi la respuesta";
+    case "answer": return `vi ${answerName(state.reference)}`;
+    case "hint": return `abrí la pista ${state.value.hint}`;
   }
+}
+
+function answerName(reference: string): string {
+  return reference.startsWith("exercise:") ? "la solución" : "la respuesta";
 }
 
 function sayPlace({ where, page, passage }: PlaceValue, titles: readonly Title[]): string {
   return [titleOf(titles, where), ...(page === undefined ? [] : [`página ${page}`]), ...(passage === undefined ? [] : [`«${passage}»`])].join(", ");
 }
 
-/** The times that each answer was opened, the first one first, or none if it was taken away. */
-function openingsOf(personal: PersonalStore): ReadonlyMap<string, readonly Opening[]> {
-  const groups = Map.groupBy(personal.openings(), ({ state }) => state.reference);
+/** The times that each answer, or the hints of each problem, were opened, the first one first, or none if that was taken away. */
+function openingsOf(personal: PersonalStore, detail: "answer" | "hint"): ReadonlyMap<string, readonly Opening[]> {
+  const groups = Map.groupBy(personal.openings().filter(({ state }) => state.detail === detail), ({ state }) => state.reference);
   return new Map([...groups].map(([reference, all]) => [reference, all.filter(({ state }) => state.value !== null)]));
 }
 
@@ -169,26 +178,29 @@ function titlesIn(content: ContentStore | undefined, references: readonly string
 
 function writings(personal: PersonalStore, content: ContentStore | undefined): string {
   const texts = personal.writingsOf(personal.referencesWithTexts());
-  const answering = texts.filter(({ state }) => askerOf(state.reference) !== undefined).map(({ changeId }) => changeId);
+  const answering = texts.filter(({ state }) => isAsked(state.reference)).map(({ changeId }) => changeId);
   const wordings = personal.wordingsOf(answering);
   const times = personal.timesOf(answering);
-  const answers = openingsOf(personal);
+  const answers = openingsOf(personal, "answer");
   const lineage = orUndefined(() => (content?.isAvailable() ? content.lineage() : undefined));
   const groups = [...Map.groupBy(texts, ({ state }) => state.reference)].map(([reference, group]) => {
     const now = titlesIn(content, [reference, askerOf(reference) ?? reference]);
     // Without the content, or if it no longer has it, what was in view the last time.
     const titles = now.some((title) => title.reference === reference) ? now : personal.lastTitles(reference)?.titles ?? [];
     const asked = titles.find((title) => title.reference === reference)?.title;
+    // The heading has only the name of a problem, which is its first line.
+    const statement = reference.startsWith("exercise:") ? (asked ?? "").split("\n").slice(1).join("\n").trim() : "";
     // Versions of a text come from the same first change.
     const versions = Map.groupBy(group, ({ firstSource }) => firstSource);
     const ancestors = orUndefined(() => lineage?.ancestorsOf(reference));
     const older = ancestors?.flatMap((old) => answers.get(old) ?? []);
-    return [`## ${titleOf(titles, reference)}\n\n\`${reference}\`\n`, ...group.map((text) => {
+    const says = statement === "" ? [] : [`Lo que dice el problema: «${inOneLine(statement)}»\n`];
+    return [`## ${titleOf(titles, reference)}\n\n\`${reference}\`\n`, ...says, ...group.map((text) => {
       const written = times.get(text.changeId);
       const answer = answerSeen(text, written, answers.get(reference) ?? []);
       // Under another identifier it could be the same answer, or not.
       const isSure = answer !== undefined && older !== undefined && !older.some(({ occurredAt }) => occurredAt < answer.occurredAt);
-      const order = written === undefined || !isSure ? [] : [`${sayOrder(written, answer.occurredAt)} La vi por primera vez el ${timeOf(answer)}.\n`];
+      const order = written === undefined || !isSure ? [] : [`${sayOrder(written, answer.occurredAt, answerName(reference))} La vi por primera vez el ${timeOf(answer)}.\n`];
       return writing(text, versions.get(text.firstSource) ?? [], saysOtherwise(wordings.get(text.changeId) ?? [], asked), order);
     })].join("\n");
   });
@@ -209,20 +221,22 @@ function answerSeen({ state: { reference }, titles }: RecordedWriting, written: 
   return first?.isTitleSure ? first : undefined;
 }
 
-function sayOrder({ begun, changed }: TextTimes, seen: number): string {
-  if (changed < seen) return "Lo escribí antes de ver la respuesta.";
-  if (begun === null) return "Lo cambié después de ver la respuesta.";
-  return begun < seen ? "Lo empecé antes de ver la respuesta y lo cambié después." : "Lo escribí después de ver la respuesta.";
+function sayOrder({ begun, changed }: TextTimes, seen: number, answer: string): string {
+  if (changed < seen) return `Lo escribí antes de ver ${answer}.`;
+  if (begun === null) return `Lo cambié después de ver ${answer}.`;
+  return begun < seen ? `Lo empecé antes de ver ${answer} y lo cambié después.` : `Lo escribí después de ver ${answer}.`;
 }
 
 function writing(text: RecordedWriting, versions: readonly RecordedWriting[], asked: readonly Wording[], order: readonly string[]): string {
-  const { state: { value }, titles } = text;
+  const { state: { reference, value }, titles } = text;
+  const isProblem = reference.startsWith("exercise:");
+  const kind = isProblem && value.kind === "answer" ? "Lo que me salió, o dónde me trabé" : kindNames[value.kind];
   const which = versions.length < 2 ? "" : ` (versión ${versions.indexOf(text) + 1} de ${versions.length})`;
-  const heading = `### ${kindNames[value.kind]}${value.kind === "doubt" && value.resolved ? " resuelta" : ""}, ${timeOf(text)}${which}\n`;
+  const heading = `### ${kind}${value.kind === "doubt" && value.resolved ? " resuelta" : ""}, ${timeOf(text)}${which}\n`;
   const where = value.place === undefined ? [] : [`${sayPlace(value.place, titles)}.\n`];
   const lines = asked.map((wording, index) =>
     `- ${index === 0 ? "Cuando lo escribí" : `Desde el ${timeOf(wording)}`}: «${inOneLine(wording.title)}»${wording.isSure ? "" : " (no es seguro)"}`);
-  const question = asked.length === 0 ? [] : [`Lo que decía la pregunta:\n\n${lines.join("\n")}\n`];
+  const question = asked.length === 0 ? [] : [`Lo que decía ${isProblem ? "el problema" : "la pregunta"}:\n\n${lines.join("\n")}\n`];
   // As a quotation, so that a heading in the text of the learner is not taken for one of this file.
   const quoted = value.text.split(/\r?\n/).map((line) => (line === "" ? ">" : `> ${line}`)).join("\n");
   return [heading, ...where, ...question, ...order, `${quoted}\n`].join("\n");
@@ -243,6 +257,7 @@ terminan en \`Z\`, están en hora universal: el dispositivo no dijo su diferenci
 - \`historial.jsonl\`: todos los cambios, también los deshechos y lo que borré. Cada línea es un objeto JSON.
 
 Leer, terminar una actividad, cómo me fue en ella y comprender un concepto se anotan por separado: ninguna de esas cosas implica otra.
+Un problema \`hecho\` es que lo hice, no que esté bien: cómo me fue está aparte.
 
 Al lado de cada título está su identificador en el contenido, como \`part:obra/edición/capítulo\`. El título es el que tenía cuando lo
 anoté. Lo que se pregunta es su propio título, después del de su actividad. En \`escritos.md\`, arriba de cada grupo está lo que la pregunta dice
@@ -261,7 +276,7 @@ Si no dice nada, no se sabe.
 | \`utcOffset\` | Cuántos minutos estaba mi reloj adelante de la hora universal. \`null\` es que no se sabe |
 | \`contentFingerprint\` | Qué versión del contenido tenía a la vista |
 | \`undoes\` | El \`changeId\` del cambio que deshace |
-| \`field\` | De qué es: \`activity\`, \`reading\`, \`understanding\` (concepto), \`session\` (cómo fue una sesión), \`writing\` (texto) o \`succession\` (decisión sobre un identificador viejo) |
+| \`field\` | De qué es: \`activity\`, \`reading\`, \`understanding\` (concepto), \`problem\` (problema en papel), \`session\` (cómo fue una sesión), \`writing\` (texto) o \`succession\` (decisión sobre un identificador viejo) |
 | \`reference\`, \`title\` | Sobre qué es, y cómo se llamaba o qué preguntaba entonces |
 | \`isTitleSure\` | Si eso era lo que yo tenía a la vista, y no sólo lo que había cuando se guardó |
 | \`successor\`, \`writing\`, \`detail\` | El identificador nuevo, en una decisión; el del texto, en un escrito; qué se anota, en una sesión |

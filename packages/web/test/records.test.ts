@@ -40,7 +40,7 @@ it("a text that waits in two programs, or for two reasons, is one, with all its 
     successors: successors.map((successor) => ({ reference: successor, equivalence: "partial" })),
   });
   const study = (id: string, texts: StudyAnswer["unplaced"]): [string, StudyAnswer] =>
-    [id, { contentFingerprint: null, seq: 1, activities: [], parts: [], concepts: [], sessions: [], writings: [], unplaced: texts }];
+    [id, { contentFingerprint: null, seq: 1, activities: [], parts: [], concepts: [], problems: [], sessions: [], writings: [], unplaced: texts }];
   const load = async (...studies: [string, StudyAnswer][]) => {
     const answers = new Map(studies);
     const service: StudyService = {

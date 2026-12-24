@@ -29,6 +29,7 @@ const options = {
   content: { type: "string", value: "<folder>", says: "The content files (content, in the repository)" },
   web: { type: "string", value: "<folder>", says: "The built application (packages/web/dist)" },
   "recover-command": { type: "string", value: "<text>", says: "What to tell the person to write to recover, instead of the command of this program" },
+  "outside-copies": { type: "string", value: "<file>", says: "Where whoever sends the copies to another place writes how it went" },
   unattended: { type: "boolean", says: `Writes what it says in ${LOG}, in the data folder, instead of the screen` },
   replace: { type: "boolean", says: "Puts aside the database that is there. It is renamed, not deleted" },
 } as const;
@@ -52,7 +53,7 @@ interface Command {
 const commands: Readonly<Record<string, Command>> = {
   start: {
     says: "Starts the study service on this computer, and makes a copy each day",
-    options: ["data", "create", "start-over", "second", "port", "public", "content", "web", "recover-command", "unattended"], run: start,
+    options: ["data", "create", "start-over", "second", "port", "public", "content", "web", "recover-command", "outside-copies", "unattended"], run: start,
   },
   backup: { says: "Makes a copy now. The service can be running", options: ["data", "second"], run: backUp },
   recover: {
@@ -115,6 +116,7 @@ async function start(values: Values): Promise<void> {
     port, create: values.create ?? false, startOver: values["start-over"] ?? false, log: say,
     contentDirectory: values.content === undefined ? inRepository("content") : pathOf(values.content),
     webDirectory: values.web === undefined ? inRepository("packages/web/dist") : pathOf(values.web),
+    ...(values["outside-copies"] === undefined ? {} : { outsideFile: pathOf(values["outside-copies"]) }),
     ...folders, ...(values.public === undefined ? {} : { publicAddress: values.public }),
   }).catch((error: unknown) => {
     const advice = error instanceof StorageError ? adviceFor(error, "start", folders) : "";
@@ -138,7 +140,7 @@ function describeStart(service: Service, folders: Places, values: Values, say: (
     for (const { file, path, message, remedy } of service.content.problems) say(`  ${file} ${path}: ${message} ${remedy}`);
   }
   try {
-    describeCopies(service, folders, say);
+    describeCopies(service, folders, values["outside-copies"] !== undefined, say);
   } catch (error) {
     // The service goes on without them: they are tried again each hour.
     say(`The copies could not be looked at. ${error instanceof Error ? error.message : String(error)}`);
@@ -147,13 +149,14 @@ function describeStart(service: Service, folders: Places, values: Values, say: (
   say(`Open ${service.url}. Ctrl+C stops it.`);
 }
 
-function describeCopies(service: Service, folders: Places, say: (line: string) => void): void {
+function describeCopies(service: Service, folders: Places, hasOutside: boolean, say: (line: string) => void): void {
   const state = service.backups();
   const ahead = aheadOf(state);
   const { second } = state;
   if (ahead !== null) say(sayAhead(ahead, folders));
   for (const line of sayNewer([state.main, ...(second === null ? [] : [second])].flatMap(inFolder))) say(line);
-  if (second === null) say("The copies are only on this disk. Say another folder with --second, so that one failure does not take everything.");
+  // If somebody sends them to another place, the application says how that goes.
+  if (second === null && !hasOutside) say("The copies are only on this disk. Say another folder with --second, so that one failure does not take everything.");
   if (second?.sameVolume) say(SAME_VOLUME);
 }
 

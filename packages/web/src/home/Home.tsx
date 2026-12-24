@@ -1,5 +1,6 @@
 import type { JSX, RefObject } from "react";
 import type { Link } from "../navigation.ts";
+import type { Away } from "../saving/copies-state.ts";
 import { Cover } from "../shell/Book.tsx";
 import { Icon } from "../shell/Icon.tsx";
 import { indexOfPlace, materialOf, nameOfPlace, toRead } from "../shell/places.ts";
@@ -23,12 +24,12 @@ export interface HomeProps {
   /** Opens a step where it was left, or at a place of its reading. */
   linkToStep: (activity: string, place?: string) => Link;
   toRoute: Link;
-  /** Whether one failure of the disk would take the study and its copies. */
-  isOnOneDisk: boolean;
+  /** The copy outside of the computer. When it is well nothing is said here, and a public one has a slip of its own. */
+  away: Away | null;
 }
 
 /** The door of Atril: the book on the ledge, where one was, and what comes after. */
-export function Home({ program, studies, last, linkToStep, toRoute, isOnOneDisk, title }: HomeProps & { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
+export function Home({ program, studies, last, linkToStep, toRoute, away, title }: HomeProps & { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
   const steps = stepsOf([program]);
   const standing = standingOf(steps, studies, last);
   const { step, closed } = standing;
@@ -53,7 +54,7 @@ export function Home({ program, studies, last, linkToStep, toRoute, isOnOneDisk,
           ))}</ol>
         </section>}
         <Career program={program} described={standing.kind === "first"} toRoute={toRoute} />
-        {isOnOneDisk && last !== null && <p className="one-disk">{texts.copies.oneDisk}</p>}
+        {away !== null && away.kind !== "kept" && away.kind !== "public" && last !== null && <p className="away">{texts.copies.away(away)}</p>}
       </aside>
     </div>
   );

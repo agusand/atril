@@ -24,6 +24,8 @@ export interface ServiceOptions {
   second?: string;
   /** What to write to recover, if it is not the command of this program. */
   recoverCommand?: string;
+  /** Where whoever sends the copies to another place writes how it went: see `outside-copy.ts`. It is read each time that it is asked. */
+  outsideFile?: string;
   /** The first run: creates the folder and the database. */
   create?: boolean;
   startOver?: boolean;
@@ -66,9 +68,10 @@ export async function startService(options: ServiceOptions): Promise<Service> {
     const study = create ? createStudy({ ...folders, startOver }) : openStudy(folders);
     undo.push(() => study.close());
 
-    const { second, recoverCommand } = options;
+    const { second, recoverCommand, outsideFile } = options;
     const copies = await DailyCopies.start({
       dataDirectory, now, log, ...(second === undefined ? {} : { second }), ...(recoverCommand === undefined ? {} : { recoverCommand }),
+      ...(outsideFile === undefined ? {} : { outsideFile }),
     });
     undo.push(() => copies.stop());
 
