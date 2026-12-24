@@ -9,8 +9,6 @@ objectives:
   - Explicar por qué la noción de curvas cercanas hay que elegirla, y qué cambia según la elección.
   - Demostrar que en un extremo se anula la primera variación.
 motivation: Goldstein deja el lema central del cálculo de variaciones en manos de la intuición. Acá lo ves demostrado, con el mismo plan que el cálculo de una variable.
-instructions: |
-  La unidad supone Goldstein 1.3 y 1.4: vínculos, d'Alembert y ecuaciones de Lagrange. Hacen falta recién en la cuarta lectura.
 prompts:
   - id: differential
     role: recall

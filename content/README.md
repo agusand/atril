@@ -24,7 +24,7 @@ The model is the variational principles unit, in [`programs/physics-mathematics/
 Each one stands alone on a screen, in large type, with nothing around it.
 
 - **One question.** If there is an "and", there are two prompts, or one too many. A final task may add a second short question about its own result.
-- **It is understood alone.** No "that proof" or "the previous curve". Name the thing, or describe it again.
+- **It is understood alone.** No "that proof" or "the previous curve". Name the thing, or describe it again. An equation number is not a name: say what the equation is. The answer too is read away from the rest: repeat the formula it starts from.
 - **It has something to grab.** Prefer a case that can be pictured or worked out (a skate, two rings, $f = x$ on a cusp) to a question about the theory.
 - **`try` must surprise or cost something.** If the learner would guess it without thinking, drop it.
 - **`guide` goes where the book raises it,** with exact pages, and at most one for each page. Do not ask what the book answers in the next line.
@@ -36,6 +36,17 @@ Each one stands alone on a screen, in large type, with nothing around it.
 Do not translate a page into prompts. What does not work as a question on a screen goes in `instructions` if it must stay at hand, in `debrief` if it explains, or out.
 
 **Figures.** Ask for one only where moving something teaches what text cannot. Write down what the person moves, what responds, what they may discover, and the closed formula that will test it. The prompt must make sense without the figure.
+
+## Conversations
+
+The learner reads the evaluations alone, on the same kind of screen, until there is a tutor. The same files must serve an examiner.
+
+- **The question works without anybody on the other side.** No "I will defend the proposal": put that in `oralGuide`.
+- **`expected` is a good answer said by the learner,** in the first person. It does not describe a student.
+- **`criteria` complete the sentence "Fijate si…"** in the second person and in lower case. They say what makes an answer solid.
+- **A criterion asks only for what the question asks.** Test each one: could somebody who answers exactly what is asked, and well, fail it? If so, change the question, make the criterion a follow-up, or drop it. When a question is shortened, read its criteria again.
+- **The other two levels** go first in `frequentMistakes`, as "**A medias:**" and "**Superficial:**". The format has no field for them.
+- **`followUps` come without their answers.** The less obvious ones go in `oralGuide`.
 
 ## Only when it adds something
 
@@ -56,11 +67,13 @@ They are ceilings, not targets. Going over one needs a reason.
 | `answer` | 60 words. 130 if it is a proof or closes the session |
 | `summary` + `motivation` + `instructions` | 70 words. 100 when the book needs a warning or notation, 250 when the text is ours |
 | Each note (`attention`, `skippable`, `stops`, `note`) | 25 words, and 7 notes in all |
-| `debrief` | 130 words, or none. 400 when it corrects a book or completes a text of ours |
+| `debrief` | 130 words, or none. 430 when it corrects a book or completes a text of ours. Cut it with `###` headings: each part is a screen, with at most 120 words or a table |
 | Objectives, criteria, prerequisites and connections | 160 words together |
 | Everything visible in a session, errata apart | 400 words. 500 when the text is ours |
 | Exercises | 0 or 1. Up to 3 in a key unit. All optional |
 | Hints | 6, from lightest to most revealing. One idea each |
+| `prompt` of an evaluation | 35 words |
+| `expected` | 90 words |
 | Oral guide | 4 or 5 questions. Up to 8 to choose from in a key unit |
 | Delayed questions | 2 to 4 |
 

@@ -10,8 +10,8 @@ objectives:
   - Deducir las ecuaciones de Lagrange y señalar dónde se usa que los vínculos son holónomos.
   - Explicar qué relación hay entre este principio y las leyes de Newton.
 motivation: |
-  En Goldstein 1.4 las ecuaciones de Lagrange salen de d'Alembert, mirando un instante por vez. Ahora aparecen comparando historias
-  completas. Las ecuaciones son las mismas; el punto de partida es otro, y es el que sobrevive en teoría de campos y en cuántica.
+  En Goldstein 1.4 las ecuaciones de Lagrange salían de mirar un instante por vez. Ahora salen de comparar historias completas. Ese punto
+  de partida es el que sobrevive en teoría de campos y en cuántica.
 instructions: |
   **Volvés a Goldstein.** La notación cambia, la matemática no:
 
@@ -34,12 +34,12 @@ prompts:
   - id: free-particle
     role: try
     text: |
-      Una partícula libre va de un punto a otro en un tiempo fijo: con velocidad constante, o más rápido al principio y más lento al final.
-      ¿En cuál de los dos casos es menor la acción $\int \tfrac12 m\dot x^2\,dt$?
+      Una partícula libre va de un punto a otro en un tiempo fijo. ¿Cuándo es menor la acción $\int \tfrac12 m\dot x^2\,dt$: con velocidad
+      constante, o yendo más rápido al principio y más lento al final?
     figure: { name: action, values: { system: free, duration: 1.6, onlyThisForce: true } }
     answer: |
-      Con velocidad constante, dure lo que dure. La acción promedia el cuadrado de la velocidad: lo que se paga de más en el tramo rápido no se
-      recupera en el lento.
+      Con velocidad constante, dure lo que dure. La acción crece con el promedio del cuadrado de la velocidad: lo que se paga de más en el tramo
+      rápido no se recupera en el lento.
   - id: any-force
     role: try
     text: |
@@ -49,7 +49,7 @@ prompts:
     pages: { from: 36, to: 43 }
     figure: { name: action, values: { system: oscillator, duration: 1.6 } }
     answer: |
-      No. Si dura menos de medio período, sí. Si dura más, doblar todo el camino **baja** la acción y ondularlo muchas veces la **sube**: el movimiento
+      No. Si dura menos de medio período, sí. Si dura más, doblar todo el camino **baja** la acción, y ondularlo lo bastante la **sube**: el movimiento
       real no es un mínimo ni un máximo. Por eso el principio dice *estacionaria*: un cambio chico del camino no la altera a primer orden.
   - id: independent-variations
     role: guide
@@ -63,7 +63,8 @@ prompts:
     where: part:goldstein-classical-mechanics/third/ch02-s1
     pages: { from: 34, to: 35 }
     answer: |
-      No. Es la misma ecuación diferencial con otros datos: dos posiciones en lugar de posición y velocidad iniciales.
+      No. Es la misma ecuación diferencial con otros datos: dos posiciones en lugar de posición y velocidad iniciales. Ni siquiera
+      fijan siempre un solo movimiento.
   - id: same-equations
     role: guide
     text: $L$ y $5L$ dan las mismas ecuaciones. ¿También las dan $\dot x\dot y$ y $\tfrac12(\dot x^2 + \dot y^2)$?
@@ -77,16 +78,16 @@ prompts:
     text: Explicá qué afirma el principio de Hamilton. Prohibido decir «la naturaleza ahorra».
     length: { amount: 2, unit: minutes }
     answer: |
-      Se comparan todos los caminos que unen dos configuraciones dadas entre dos instantes dados. El movimiento real es el que hace estacionaria
-      la integral de $L$. Vale para sistemas monogénicos: sus fuerzas, salvo las de vínculo, derivan de un potencial. Con coordenadas
-      independientes, equivale a las ecuaciones de Lagrange.
+      Se compara el movimiento real con caminos vecinos, que unen las mismas dos configuraciones entre los mismos dos instantes. En el real, la
+      integral de $L$ es estacionaria: un cambio chico del camino no la altera a primer orden. Vale para sistemas monogénicos, cuyas fuerzas,
+      salvo las de vínculo, derivan de un potencial. Con coordenadas independientes, equivale a las ecuaciones de Lagrange.
 debrief: |
-  **La cuenta del oscilador.** Con $L = \tfrac12 m(\dot x^2 - \omega^2x^2)$, sumale al movimiento real $\eta = \epsilon\,\mathrm{sen}(k\pi
-  t/\tau)$, que se anula en los extremos. El término lineal desaparece y la acción cambia en
+  **La cuenta del oscilador.** Es la partícula atada al resorte: $L = \tfrac12 m(\dot x^2 - \omega^2x^2)$, con período $2\pi/\omega$. Al movimiento
+  real, que dura $\tau$, sumale $\eta = \epsilon\,\mathrm{sen}(k\pi t/\tau)$, que se anula en los extremos. El término lineal desaparece y la acción cambia en
 
   $$\tfrac12 m\int_0^\tau\left(\dot\eta^2 - \omega^2\eta^2\right)dt = \tfrac14 m\epsilon^2\tau\left(\frac{k^2\pi^2}{\tau^2} - \omega^2\right).$$
 
-  Si $\tau > \pi/\omega$, es negativo con $k = 1$ y positivo con $k$ grande.
+  Si $\tau$ pasa de medio período, $\pi/\omega$, eso es negativo con $k = 1$ y positivo con $k$ grande.
 
   **Qué experimento lo sostiene.** Ninguno propio. Para estos sistemas el principio equivale a las ecuaciones de Lagrange, que
   reformulan las de Newton: las pruebas y los límites son los de la mecánica clásica. Lo que agrega es una forma que no depende de las
@@ -151,7 +152,7 @@ prerequisites:
   - target: activity:variational.several-functions-and-constraints
     relation: strict
     note: |
-      Juicio de quien escribe. Goldstein deduce lo que necesita, pero deja el lema fundamental sin demostrar. En rigor alcanza con la
+      Goldstein deduce lo que necesita, pero deja el lema fundamental sin demostrar. En rigor alcanza con la
       sección 9.
   - target: concept:second-variation
     relation: deepened-later

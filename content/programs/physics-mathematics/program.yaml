@@ -94,7 +94,8 @@ route:
       title: Mecánica analítica
       purpose: |
         Reformular la mecánica con principios variacionales, simetrías y espacio de fases. Es el lenguaje de casi todo lo que sigue:
-        cuántica, mecánica estadística, campos y relatividad general.
+        cuántica, mecánica estadística, campos y relatividad general. Se empieza con Goldstein 1.3 y 1.4 ya leídos: vínculos, d'Alembert y
+        ecuaciones de Lagrange.
       prerequisites:
         - { target: concept:newtons-second-law, relation: strict, treatments: [applied] }
         - { target: concept:differential-equations, relation: strict, treatments: [applied] }

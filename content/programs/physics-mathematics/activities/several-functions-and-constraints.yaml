@@ -53,10 +53,12 @@ prompts:
       La integral de $\frac{d\Phi}{dx}$ depende sólo de los extremos, que están fijos. Los dos funcionales difieren en una constante y
       tienen la misma variación.
 debrief: |
-  **Lo que piden los teoremas.** El 1, que la curva no sea extremal de la condición integral. El 2, que $g_y$ y $g_z$ no se anulen a la
-  vez. Ocupan el lugar de $\nabla g \neq 0$.
+  **Los multiplicadores también tienen letra chica.** Con funciones comunes hacía falta $\nabla g \neq 0$. Con curvas, algo ocupa ese
+  lugar. En el teorema 1 de la sección 12, que la curva no sea una extremal de la propia condición integral. En el teorema 2, que $g_y$ y
+  $g_z$ no se anulen a la vez.
 
-  **Un reparo a la observación 1.** El libro la enuncia sin demostrarla, y le falta una salvedad. Tomá $J = \int_0^1 y\,dx$ con la
+  **Un reparo a la observación 1.** Es la de la pág. 48, sobre condiciones con derivadas. El libro la enuncia sin demostrarla, y le falta
+  una salvedad. Tomá $J = \int_0^1 y\,dx$ con la
   condición $z' = y'^2$, y con $y$ y $z$ nulas en los dos extremos. Entonces $\int_0^1 y'^2\,dx = 0$, y la única curva admitida es
   $y = z = 0$: es un mínimo porque está sola. Pero la ecuación de Euler en $y$ de $y + \lambda(z' - y'^2)$ da ahí $1 = 0$, con cualquier
   $\lambda$. Esas curvas excepcionales se llaman *anormales*. Fuera de ellas, el enunciado sirve.

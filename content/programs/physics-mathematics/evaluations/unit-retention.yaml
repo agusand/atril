@@ -17,15 +17,18 @@ questions:
     difficulty: moderate
     answer:
       expected: |
-        (1) Se compara la curva con otras cercanas que tienen los mismos extremos. (2) Se toma la parte lineal del cambio. (3) En un
-        extremo, esa parte se anula para todo incremento admisible, porque de otro modo cambiaría de signo con el incremento. (4) Se
-        elimina la derivada del incremento, con integración por partes o con el lema, y el término de borde se anula. (5) Como el incremento
-        es arbitrario, se anula el factor que lo multiplica.
+        1. Comparo la curva con otras cercanas que tienen los mismos extremos.
+        2. Tomo la parte lineal del cambio.
+        3. En un extremo, esa parte se anula para todo incremento. Si no, cambiaría de signo con él.
+        4. Saco la derivada del incremento, por partes o con el lema. El término de borde se anula.
+        5. Como el incremento es cualquiera, se anula el factor que lo multiplica.
 
-        El que no se invierte es el tercero: que la parte lineal se anule no implica que haya un extremo.
+        El que no se invierte es el tercero: que la parte lineal se anule no asegura que haya un extremo.
       criteria:
-        - { description: Conserva el orden lógico aunque olvide los nombres., dimension: long-term-retention }
-        - { description: Ubica por qué la condición es sólo necesaria., dimension: reasoning }
+        - description: 'conservaste el orden lógico aunque hayas olvidado los nombres.'
+          dimension: long-term-retention
+        - description: 'señalaste el paso que no se invierte.'
+          dimension: reasoning
     verification: &books
       status: verified
       checkedOn: "2026-12-23"
@@ -38,17 +41,19 @@ questions:
     type: conceptual
     prompt: |
       Dos personas describen la misma partícula. Una usa $L$ y la otra $L + \frac{d}{dt}(cx)$, con $c$ constante. ¿En qué van a coincidir y
-      en qué no? ¿Alguna está equivocada?
+      en qué no?
     concepts: [lagrangian, conjugate-momentum]
     difficulty: moderate
     answer:
       expected: |
-        Coinciden en las ecuaciones y en los movimientos. No coinciden en el momento conjugado, que difiere en $c$, ni en el valor de la
-        acción, que difiere en una cantidad que depende sólo de los extremos. Ninguna se equivoca: el momento conjugado pertenece al
-        lagrangiano y no sólo al movimiento. La función energía es la misma, porque $\dot x\,c$ se suma y se resta.
+        Coinciden en las ecuaciones y en los movimientos. No coinciden en el momento conjugado, que difiere en $c$, ni en el valor de la acción,
+        que difiere en algo que depende sólo de los extremos. Ninguna se equivoca: el momento conjugado es del lagrangiano elegido, y no sólo
+        del movimiento. La función energía es la misma, porque $c\,\dot x$ se suma y se resta.
       criteria:
-        - { description: Separa lo que es del movimiento de lo que es de la descripción., dimension: conceptual-understanding }
-        - { description: Lo recuerda o lo reconstruye con una cuenta corta., dimension: long-term-retention }
+        - description: 'pusiste de un lado las ecuaciones y los movimientos, y del otro el momento conjugado.'
+          dimension: conceptual-understanding
+        - description: 'lo recordaste o lo reconstruiste con una cuenta corta.'
+          dimension: long-term-retention
       frequentMistakes:
         - Creer que, si los momentos difieren, las trayectorias también.
     verification:
@@ -64,31 +69,24 @@ questions:
   - id: two-questions-about-h
     type: case-analysis
     prompt: |
-      Un péndulo cuelga de un soporte que un motor sube y baja de manera periódica. Otro cuelga del techo de un ascensor que sube con
-      velocidad constante. Para cada uno, con el ángulo como coordenada: ¿la función energía se conserva? ¿Es la energía $T + V$ medida
-      desde el edificio?
+      Un péndulo cuelga del techo de un ascensor que sube con velocidad constante. Si lo describís con su ángulo, ¿se conserva la función energía? ¿Depende de cómo escribas $L$?
     concepts: [energy-function]
     difficulty: challenging
     answer:
       expected: |
-        En los dos, el cambio de coordenadas depende del tiempo, así que la condición que garantiza $h = T + V$ no se cumple, y en efecto no
-        son iguales.
+        Depende del lagrangiano que escriba. Si pongo $T - V$ medidos desde el edificio, aparece $-mgut$, con $u$ la velocidad del ascensor. Entonces $L$
+        contiene $t$ y $h$ no se conserva.
 
-        **Soporte que oscila.** $L$ depende del tiempo y $h$ no se conserva. No pasa ninguna de las dos cosas.
-
-        **Ascensor con velocidad constante $u$.** En $L$ aparecen un término $m\,u\,\ell\,\dot\theta\,\mathrm{sen}\,\theta$, que es una derivada total, y
-        otros que dependen sólo del tiempo, como $-mgut$. Tal como queda escrito, $\partial L/\partial t = -mgu$, y $h$ no se conserva. Pero
-        todos esos términos son derivadas totales de funciones de $\theta$ y $t$. Si se los descarta queda el lagrangiano de un
-        péndulo común, cuya función energía sí se conserva: es la energía medida desde el ascensor.
-
-        La moraleja es que $h$ depende de las coordenadas y del lagrangiano elegido.
+        Pero ese término, y el otro que trae el movimiento del techo, son derivadas totales. Si los saco, las ecuaciones no cambian y queda el
+        lagrangiano de un péndulo común. Su $h$ sí se conserva: es la energía medida desde el ascensor.
       criteria:
-        - { description: Responde las dos preguntas por separado., dimension: reasoning }
-        - { description: Nota que en el ascensor se puede elegir un lagrangiano equivalente sin tiempo., dimension: connection }
+        - { description: miraste si $L$ contiene el tiempo., dimension: reasoning }
+        - { description: notaste que hay un lagrangiano equivalente sin tiempo., dimension: connection }
       frequentMistakes:
         - Concluir que en el ascensor la física es distinta porque $h$ no se conservó con el primer lagrangiano.
       followUps:
-        - ¿Qué principio general reconocés en el caso del ascensor?
+        - ¿Qué principio general reconocés en este caso?
+        - ¿Y si un motor subiera y bajara el soporte de manera periódica?
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -97,30 +95,31 @@ questions:
           locator: § 2.7, las dos condiciones y la dependencia de h con las coordenadas
         - citation: Comprobación numérica propia
           locator: content/programs/physics-mathematics/checks/texts.check.ts
-      note: Los dos casos se dedujeron acá, y una revisión independiente los rehízo. El programa comprueba el del ascensor.
+      note: El caso se dedujo acá, una revisión independiente lo rehízo y el programa lo comprueba.
   - id: name-the-compared-paths
     type: open
     prompt: |
-      Elegí uno de estos casos y explicá qué curvas se comparan y por qué importa: el movimiento de un oscilador durante mucho tiempo, o un
-      disco que rueda sin deslizar. Si hiciste el ejercicio de la braquistócrona, también vale la curva más corta sobre una esfera.
-    concepts: [hamiltons-principle, nonholonomic-constraint]
+      Un disco vertical rueda sin deslizar por un plano y puede girar. ¿Con qué otros recorridos se puede comparar el suyo, y por qué importa cuáles se elijan?
+    concepts: [nonholonomic-constraint, dalembert-principle]
     difficulty: moderate
     answer:
       expected: |
-        *Esfera:* curvas sobre la esfera con los mismos extremos. Según con cuáles se compare, un arco de más de media vuelta es más
-        largo o más corto. *Oscilador:* historias posibles con las mismas posiciones y tiempos extremos; pasado medio período hay algunos con menos
-        acción que el real. *Disco:* hay dos comparaciones posibles, caminos que cumplen el vínculo o desplazamientos permitidos en cada
-        instante. Dan ecuaciones distintas, y la mecánica usa la segunda.
+        Hay dos maneras. Puedo compararlo con recorridos vecinos que también ruedan sin deslizar. O puedo correr cada posición con un desplazamiento
+        permitido en ese instante, aunque el recorrido corrido ya no ruede bien.
+
+        Importa porque dan ecuaciones distintas: el vínculo del disco no se puede integrar. La mecánica usa la segunda, porque en esos
+        desplazamientos las fuerzas de vínculo no hacen trabajo.
       criteria:
-        - { description: Dice qué queda fijo y qué puede variar., dimension: conceptual-understanding }
-        - { description: Une ese dato con la conclusión del caso., dimension: long-term-retention }
+        - description: 'describiste las dos comparaciones.'
+          dimension: conceptual-understanding
+        - description: 'dijiste que dan ecuaciones distintas.'
+          dimension: long-term-retention
+      followUps:
+        - Si las posiciones estuvieran limitadas sólo por una superficie, ¿importaría la elección?
     verification:
       status: verified
       checkedOn: "2026-12-23"
       sources:
-        - citation: "C. G. Gray y E. F. Taylor, When action is not least, 2007"
-          url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
-          locator: resumen y secciones II y V
         - citation: "C. Cronström y T. Raita, On non-holonomic systems and variational principles, arXiv:0810.3611"
           url: https://arxiv.org/pdf/0810.3611
           locator: sección 2

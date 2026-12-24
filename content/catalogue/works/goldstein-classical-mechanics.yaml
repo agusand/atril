@@ -210,7 +210,9 @@ editions:
           sources:
             - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
               locator: pág. 56, comentario sobre la ecuación (2.46)
-          note: Lo impreso se leyó en esa reimpresión y la corrección se dedujo acá. No figura en las listas de los autores.
+          note: |
+            Lo impreso se leyó en esa reimpresión. Que en un plano horizontal el momento se conserva se dedujo acá. Que los autores pensaran en
+            el aro de 2.4 es una inferencia: el texto dice que ya lo habían tratado. No figura en sus listas.
       - parts: [ch02-s6]
         pages: { from: 57, to: 59 }
         printings: { from: 1, to: 5 }

@@ -9,7 +9,9 @@ concepts:
       $\int_a^b u\,v'\,dx = u(b)v(b) - u(a)v(a) - \int_a^b u'\,v\,dx$.
   - id: multivariable-differentiation
     name: Diferenciación en varias variables
-    description: Derivadas parciales, regla de la cadena y aproximación lineal de una función de varias variables.
+    description: |
+      Derivadas parciales, regla de la cadena y diferencial. El diferencial es la mejor aproximación lineal del cambio de la función cerca de
+      un punto.
   - id: differential-equations
     name: Ecuaciones diferenciales ordinarias
     description: Qué es resolver una ecuación diferencial, con qué datos queda determinada la solución y cómo se separan variables.

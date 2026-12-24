@@ -4,7 +4,9 @@ kind: concepts
 concepts:
   - id: newtons-second-law
     name: Segunda ley de Newton
-    description: La fuerza neta sobre un cuerpo es la variación de su momento por unidad de tiempo, en un sistema inercial.
+    description: |
+      La fuerza neta sobre un cuerpo es la variación de su momento por unidad de tiempo, en un sistema inercial. Si esa fuerza es cero, el
+      momento se conserva.
   - id: keplers-laws
     name: Leyes de Kepler
     description: |

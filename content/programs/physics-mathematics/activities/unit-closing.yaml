@@ -9,10 +9,9 @@ motivation: Terminar de leer deja una sensación de claridad que no siempre coin
 instructions: |
   Es optativo, y no bloquea nada.
 
-  1. **Hoy o mañana, la conversación oral.** Libro cerrado, lápiz y papel. Con cuatro o cinco preguntas alcanza.
-  2. **Dentro de unas semanas, las preguntas diferidas.** Contestalas antes de repasar, y después releé sólo lo que no salió.
+  Para la conversación, cerrá los libros y tené papel a mano. No hace falta contestar todo: con cuatro o cinco preguntas alcanza.
 
-  La conversación muestra si entendés las ideas. Si podés resolver un problema nuevo, lo muestran los ejercicios.
+  Las otras cuatro sirven cuando algo ya se te olvidó. Contestalas sin repasar, y después releé sólo lo que no salió.
 prerequisites:
   - { target: activity:variational.noether-theorem, relation: recommended }
 evaluations: [variational.unit-oral, variational.unit-retention]

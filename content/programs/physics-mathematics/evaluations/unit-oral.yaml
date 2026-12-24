@@ -2,10 +2,10 @@
 format: 1
 kind: evaluation
 id: variational.unit-oral
-title: Examen oral de principios variacionales
+title: Conversación sobre principios variacionales
 description: |
-  Guía para una conversación de cuatro o cinco preguntas, a libro cerrado y con papel. Hay ocho para elegir. En cada una se describe
-  cómo es una respuesta sólida, una parcial y una superficial.
+  Ocho preguntas, a libro cerrado y con papel. No hace falta contestarlas todas: con cuatro o cinco alcanza. Cada una tiene una buena
+  respuesta para comparar con la tuya.
 purpose: integration
 concepts:
   - euler-lagrange-equation
@@ -16,28 +16,32 @@ concepts:
 questions:
   - id: what-the-principle-says
     type: own-words
-    prompt: Contame qué afirma el principio de Hamilton, como si se lo explicaras a alguien que sabe mecánica de Newton y nada más.
+    prompt: |
+      Contame qué afirma el principio de Hamilton y para qué sistemas vale, como si se lo explicaras a alguien que sabe mecánica de Newton y nada más.
     concepts: [hamiltons-principle]
     difficulty: introductory
     answer:
       expected: |
-        **Sólida.** Compara el movimiento real con caminos vecinos entre las mismas configuraciones y en los mismos tiempos. Afirma que la
-        acción es estacionaria: su cambio se anula a primer orden. Aclara para qué sistemas (fuerzas que derivan de un potencial,
-        coordenadas independientes) y dice que equivale a las ecuaciones de Lagrange, sin agregar física.
+        Comparo el movimiento real con caminos vecinos que salen del mismo lugar y llegan al mismo lugar, en los mismos tiempos. A cada camino le asigno un número, la acción: la integral de $L$, que en muchos sistemas es $T - V$. El principio dice que en el camino real la acción es estacionaria: un cambio chico del camino no la altera a primer orden.
 
-        **Parcial.** Dice qué se integra y que es estacionaria, pero no qué queda fijo, o no nombra ninguna condición sobre el sistema.
-
-        **Superficial.** «La naturaleza elige el camino de menor acción», sin poder decir menor entre cuáles.
+        Vale cuando las fuerzas, salvo las de vínculo, derivan de un potencial y las coordenadas son independientes. No agrega física a la de Newton. La dice de otra manera.
       criteria:
-        - { description: Dice qué caminos se comparan y qué tienen en común., dimension: conceptual-understanding }
-        - { description: Dice «estacionaria» y puede explicar la palabra., dimension: formal-understanding }
-        - { description: Se entiende sin fórmulas., dimension: explanation }
+        - description: 'dijiste qué caminos se comparan y qué tienen en común.'
+          dimension: conceptual-understanding
+        - description: 'usaste la palabra «estacionaria» o dijiste lo que significa.'
+          dimension: formal-understanding
+        - description: 'dijiste para qué sistemas vale.'
+          dimension: reasoning
+        - description: 'se entiende sin fórmulas.'
+          dimension: explanation
       frequentMistakes:
-        - Creer que los caminos comparados tienen que cumplir las leyes del movimiento o conservar la energía.
-        - Creer que es una ley nueva, con experimentos propios.
+        - "**A medias:** dice qué se integra y que es estacionaria, pero no qué queda fijo, o no nombra ninguna condición sobre el sistema."
+        - "**Superficial:** «la naturaleza elige el camino de menor acción», sin poder decir menor entre cuáles."
+        - "Creer que los caminos comparados cumplen las leyes del movimiento o conservan la energía."
+        - "Creer que es una ley nueva, con experimentos propios."
       followUps:
         - ¿Los caminos vecinos tienen la misma energía que el real?
-        - Si doy sólo las condiciones iniciales, ¿el principio me sirve?
+        - Si te doy sólo las condiciones iniciales, ¿el principio te sirve?
     verification: &books
       status: verified
       checkedOn: "2026-12-23"
@@ -55,47 +59,50 @@ questions:
     difficulty: moderate
     answer:
       expected: |
-        **Sólida.** Incrementa $y$ en $h$ con $h(a) = h(b) = 0$, se queda con la parte lineal $\int (F_yh + F_{y'}h')\,dx$ y pide que se anule
-        para todo $h$ admisible. Para concluir usa el lema 4 de Gelfand–Fomin, que además prueba que $F_{y'}$ es derivable. Si en
-        cambio integra por partes $F_{y'}h'$, aclara que está suponiendo que existe $\frac{d}{dx}F_{y'}$. Cierra diciendo que la condición
-        es necesaria.
+        Supongo $F$ de clase $C^2$, e $y$ y $h$ de clase $C^1$. Cambio $y$ por $y + h$. Como los extremos están fijos, $h(a) = h(b) = 0$. Me quedo con la parte lineal del cambio, que en un extremo se anula para toda $h$ admisible:
 
-        **Parcial.** La cuenta está bien, pero pasa de «la integral es cero» a «el integrando es cero» sin nombrar que $h$ es arbitraria.
+        $$\int_a^b (F_yh + F_{y'}h')\,dx = 0 .$$
 
-        **Superficial.** Recuerda el resultado y manipula símbolos $\delta$ sin poder decir qué es $\delta y$.
+        El lema 4 de Gelfand–Fomin me da dos cosas: que $F_{y'}$ se puede derivar, y que su derivada es $F_y$. O sea, $F_y - \frac{d}{dx}F_{y'} = 0$. Si integrara por partes, estaría suponiendo la primera.
       criteria:
-        - { description: Justifica el paso de la integral al integrando., dimension: formal-understanding }
-        - { description: Ubica dónde se usan los extremos fijos., dimension: reasoning }
-        - { description: Distingue condición necesaria de suficiente., dimension: reasoning }
+        - description: 'justificaste el paso de la integral a la ecuación, con un lema o porque $h$ es cualquiera.'
+          dimension: formal-understanding
+        - description: 'dijiste dónde se usan los extremos fijos.'
+          dimension: reasoning
       frequentMistakes:
-        - Olvidar el término de borde.
-        - Creer que $h$ y $h'$ se pueden elegir por separado.
+        - "**A medias:** la cuenta está bien, pero pasa de «la integral es cero» a «el integrando es cero» sin decir que $h$ es arbitraria."
+        - "**Superficial:** recuerda el resultado y mueve símbolos $\\delta$ sin poder decir qué es $\\delta y$."
+        - "Olvidar el término de borde."
+        - "Creer que $h$ y $h'$ se pueden elegir por separado."
       followUps:
-        - ¿Qué cambia si dejo libre el valor de $y(b)$?
-        - ¿Y si hay dos funciones incógnita, pero están atadas por $g(x, y, z) = 0$?
+        - ¿Alcanza con cumplir la ecuación para que haya un mínimo?
+        - ¿Qué cambia si dejás libre el valor de $y(b)$?
+        - ¿Y si hay dos funciones incógnita, atadas por $g(x, y, z) = 0$?
     verification: *books
   - id: least-action
     type: error-identification
-    prompt: Un libro de divulgación dice que la naturaleza siempre minimiza la acción. ¿Se lo aceptás?
+    prompt: |
+      Un libro de divulgación dice que la naturaleza siempre minimiza la acción. ¿Se lo aceptás? Justificá con un ejemplo.
     concepts: [hamiltons-principle, euler-lagrange-equation]
     difficulty: moderate
     answer:
       expected: |
-        **Sólida.** No. De las ecuaciones de movimiento sale sólo que la acción es estacionaria. Da un contraejemplo: el oscilador durante
-        más de medio período. Sabe que hay variaciones que bajan la
-        acción y otras que la suben, y que en intervalos suficientemente cortos sí es un mínimo.
+        No. De las ecuaciones de movimiento sale sólo que la acción es estacionaria.
 
-        **Parcial.** Corrige «mínima» por «estacionaria», sin ejemplo ni idea de cuándo falla.
-
-        **Superficial.** Dice que «puede ser un máximo». No: con una variación bien ondulada la energía cinética hace crecer la acción.
+        En tramos cortos sí es un mínimo. Pero un oscilador que se mueve durante más de medio período ya no lo es: si doblo todo el camino, la acción baja. Tampoco es un máximo, porque con un camino bien ondulado la energía cinética la hace crecer.
       criteria:
-        - { description: Da un caso concreto donde no es un mínimo., dimension: application }
-        - { description: Explica por qué tampoco es un máximo., dimension: reasoning }
+        - description: 'diste un caso concreto donde no es un mínimo.'
+          dimension: application
+        - description: 'no la cambiaste por «es un máximo».'
+          dimension: reasoning
       frequentMistakes:
-        - Creer que «estacionaria» y «mínima» son sinónimos de distinta elegancia.
+        - "**A medias:** corrige «mínima» por «estacionaria», sin un ejemplo ni idea de cuándo falla."
+        - "**Superficial:** dice que «puede ser un máximo»."
+        - "Creer que «estacionaria» y «mínima» son sinónimos."
       followUps:
-        - (Sólo si hizo el ejercicio.) ¿Por qué en la braquistócrona sí podemos decir «mínimo»?
-        - Mostrame una variación que baje la acción del oscilador.
+        - ¿Por qué tampoco es un máximo?
+        - Mostrá una variación que baje la acción del oscilador.
+        - 'Si hiciste el ejercicio de la braquistócrona: ¿por qué ahí sí se puede decir «mínimo»?'
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -110,25 +117,22 @@ questions:
   - id: why-fixed-ends
     type: formula-interpretation
     prompt: |
-      Sobre un movimiento real, si se mueven también las posiciones extremas pero no los tiempos, el cambio de la acción a primer orden es
-      $\delta S = p\cdot\delta q\,\big|_{t_1}^{t_2}$. Interpretá esa fórmula. ¿De dónde sale y qué te dice sobre los extremos fijos?
+      En un movimiento real, corré un poco el punto de llegada, sin cambiar los tiempos. La acción cambia, a primer orden, en $p\cdot\delta q$. ¿Por qué no importa lo que pasa en el medio?
     concepts: [hamiltons-principle, conjugate-momentum]
     difficulty: moderate
     answer:
       expected: |
-        **Sólida.** Es el término de borde de la integración por partes; la parte integral se anula porque el movimiento cumple las
-        ecuaciones. Con extremos fijos desaparece, y por eso se fijan. Si un extremo es libre, pedir $\delta S = 0$ obliga a $p = 0$ ahí:
-        es la condición natural $F_{y'} = 0$. Puede notar que $p$ mide cuánto cambia la acción al correr la llegada.
-
-        **Parcial.** Reconoce el término de borde y no saca ninguna consecuencia para un extremo libre.
-
-        **Superficial.** «Los extremos se fijan porque sabemos de dónde sale y adónde llega».
+        Porque en el medio el movimiento cumple las ecuaciones de Lagrange. Al integrar por partes, el cambio de la acción se parte en dos: una integral, que tiene como factor esas ecuaciones y se anula, y un término de borde, que es $p\cdot\delta q$.
       criteria:
-        - { description: Identifica el origen del término., dimension: formal-understanding }
-        - { description: Lo relaciona con las condiciones naturales., dimension: connection }
+        - description: 'dijiste que en el medio el movimiento cumple las ecuaciones de Lagrange, y que por eso esa parte se anula.'
+          dimension: formal-understanding
+      frequentMistakes:
+        - "**A medias:** habla de un término de borde, sin decir por qué se anula el resto."
+        - "**Superficial:** «porque el camino es el mismo», cuando en realidad cambia entero."
       followUps:
-        - Si a $L$ le sumo $\frac{d}{dt}F(q, t)$, ¿qué le pasa a esta fórmula?
-        - ¿Esto te recuerda algún paso de la demostración de Noether?
+        - Si la llegada queda libre, ¿qué condición aparece ahí?
+        - Si a $L$ le sumás $\frac{d}{dt}F(q, t)$, ¿qué le pasa a este resultado?
+        - ¿Te recuerda algún paso de la demostración de Noether?
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -141,34 +145,29 @@ questions:
   - id: constraint-inside-the-action
     type: argument-defence
     prompt: |
-      Alguien propone tratar cualquier vínculo sumándolo a $L$ con un multiplicador y haciendo estacionaria la integral. Tomá dos
-      casos, una cuenta sobre una esfera y un disco vertical que rueda sin deslizar en un plano inclinado y puede girar, y decidí si está bien. Yo voy a defender la
-      propuesta.
+      Alguien propone sumar cualquier vínculo a $L$ con un multiplicador. ¿Funciona con una cuenta sobre una esfera? ¿Y con un disco vertical que rueda y gira en una pendiente? ¿Por qué?
     concepts: [holonomic-constraint, nonholonomic-constraint, dalembert-principle]
     difficulty: challenging
     answer:
       expected: |
-        **Sólida.** Para la esfera está bien: el vínculo depende de las posiciones. Para el disco no. Los caminos vecinos que cumplen el
-        vínculo no son los que se obtienen con desplazamientos permitidos en cada instante, y la hipótesis física, que las fuerzas de vínculo
-        no hacen trabajo virtual, habla de los segundos. Escribe las correctas, $\frac{d}{dt}L_{\dot q_k} - L_{q_k} = \sum\lambda_\alpha a_{\alpha k}$
-        más el vínculo, y dice que la propuesta agrega un término que, si el vínculo no es integrable, en general no se puede absorber en el
-        multiplicador. Puede agregar que las ecuaciones son distintas aunque algún movimiento particular cumpla las dos, como el del disco en
-        un plano horizontal. Reconoce que el problema variacional está bien planteado como matemática.
+        Con la esfera, sí: el vínculo limita la posición. Con el disco, no. Los caminos vecinos que cumplen el vínculo no son los que obtengo con desplazamientos permitidos en cada instante. Y la física habla de los segundos: en ellos, las fuerzas de vínculo no hacen trabajo.
 
-        **Parcial.** Sabe cuál falla y recuerda las ecuaciones correctas, pero no puede explicar por qué.
-
-        **Superficial.** «Con velocidades no se puede». Un aro que baja rodando derecho por una pendiente lo desmiente.
+        Las ecuaciones correctas son las de d'Alembert, $\frac{d}{dt}L_{\dot q_k} - L_{q_k} = \sum_\alpha\lambda_\alpha a_{\alpha k}$, más el vínculo. La propuesta agrega un término que, si el vínculo no se puede integrar, en general no se puede absorber en el multiplicador.
       criteria:
-        - { description: Dice qué caminos compara cada método., dimension: conceptual-understanding }
-        - { description: Usa la integrabilidad como criterio y no la presencia de velocidades., dimension: reasoning }
-        - { description: Sostiene la posición ante objeciones sin exagerarla., dimension: explanation }
+        - description: 'explicaste qué falla con el disco, por los caminos que se comparan o por el término que sobra.'
+          dimension: conceptual-understanding
+        - description: 'no lo rechazaste sólo porque el vínculo tiene velocidades.'
+          dimension: reasoning
+        - description: 'no concluiste que Lagrange no sirve con vínculos no holónomos.'
+          dimension: explanation
       frequentMistakes:
-        - Confundir «no holónomo» con «rueda».
-        - Concluir que Lagrange no sirve con vínculos no holónomos.
+        - "**A medias:** sabe cuál falla y recuerda las ecuaciones correctas, pero no puede explicar por qué."
+        - "**Superficial:** «con velocidades no se puede»."
+        - "Confundir «no holónomo» con «rueda»."
       followUps:
-        - Pero Gelfand y Fomin dicen que con condiciones que tienen derivadas el multiplicador funciona. ¿Se equivocan?
-        - ¿Y un aro que baja rodando derecho por una pendiente? ¿En cuál de los dos casos lo ponés?
-        - ¿Qué se podría medir para decidir entre los dos métodos?
+        - Gelfand y Fomin dicen que el multiplicador funciona con condiciones que tienen derivadas. ¿Se equivocan?
+        - ¿Y un aro que baja rodando derecho por la pendiente?
+        - ¿Qué medirías para decidir entre los dos métodos?
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -185,37 +184,32 @@ questions:
   - id: arm-on-a-turning-pivot
     type: transfer
     prompt: |
-      Una barra sin masa, de largo $\ell$, une una partícula de masa $m$ con un soporte. Todo está sobre una mesa horizontal sin
-      rozamiento. Un motor lleva el soporte por un círculo de radio $b$ con velocidad angular constante $\Omega$, y la barra gira libre
-      alrededor de él. Podés describirla con su ángulo $\theta$ respecto de una dirección fija de la mesa, o con $\alpha = \theta - \Omega t$.
-      ¿Qué podés decir de la función energía en cada caso?
+      En una mesa sin rozamiento, una barra sin masa, con una partícula en la punta, gira libre sobre su soporte. Un motor lo lleva en círculos, a velocidad constante. ¿Qué coordenada da una función energía que se conserve? ¿Es la energía?
     concepts: [energy-function]
     difficulty: challenging
     answer:
       expected: |
-        **Sólida.** Con $\alpha$, $L = \tfrac12m\left[\ell^2(\dot\alpha + \Omega)^2 + 2b\ell\,\Omega(\dot\alpha + \Omega)\cos\alpha + b^2\Omega^2\right]$ no
-        contiene $t$. Se conserva $h_\alpha = \tfrac12m\ell^2\dot\alpha^2 - mb\ell\,\Omega^2\cos\alpha + \text{cte}$: un péndulo que «cuelga» hacia
-        afuera. Con $\theta$, $L$ depende de $t$ a través de $\cos(\theta - \Omega t)$, y $h_\theta = \tfrac12m\ell^2\dot\theta^2 + \text{cte}$ no se
-        conserva. Ninguna de las dos es la energía cinética, que tampoco se conserva: el motor entrega y recibe energía. (Salvo en los
-        dos equilibrios, $\alpha = 0$ y $\alpha = \pi$, donde todo es constante.) El movimiento es uno solo; $h$ depende de cómo se lo describe.
+        El ángulo $\alpha$ de la barra, medido desde la dirección que va del centro del círculo al soporte. Con largo $\ell$, radio $b$ y velocidad $\Omega$, $L$ no contiene $t$ y se conserva
 
-        **Parcial.** Hace bien una de las dos coordenadas y no explica por qué la otra da algo distinto, o llama energía a $h_\alpha$.
+        $$h = \tfrac12m\ell^2\dot\alpha^2 - mb\ell\,\Omega^2\cos\alpha + \text{cte}.$$
 
-        **Superficial.** «No hay potencial ni rozamiento, así que la energía se conserva», o «la energía no puede depender de la coordenada».
-
-        **Repreguntas.** Quieta hacia afuera ($\alpha = 0$, estable) o hacia adentro ($\alpha = \pi$, inestable). Con el soporte libre se conserva la
-        energía cinética total. Una partícula en un potencial $V(x, t)$, o un sistema con rozamiento.
+        Es un péndulo que «cuelga» hacia afuera. Con el ángulo $\theta = \alpha + \Omega t$, medido desde la mesa, $L$ depende de $t$, y su función energía cambia. Ninguna es la energía cinética, que el motor sube y baja. (Salvo en los equilibrios, $\alpha = 0$ y $\alpha = \pi$.) El movimiento es uno solo; $h$ depende de cómo lo describo.
       criteria:
-        - { description: Mira si L contiene el tiempo en cada coordenada., dimension: application }
-        - { description: Separa que h se conserve de que sea la energía., dimension: reasoning }
-        - { description: Explica quién entrega la energía., dimension: conceptual-understanding }
+        - description: 'elegiste la coordenada porque con ella $L$ no contiene el tiempo.'
+          dimension: application
+        - description: 'dijiste que $h$ se conserva y, aun así, no es la energía.'
+          dimension: reasoning
+        - description: 'si dijiste que la energía cambia, dijiste quién la entrega.'
+          dimension: conceptual-understanding
       frequentMistakes:
-        - Olvidar el término cruzado entre las dos velocidades.
-        - Creer que una de las dos respuestas tiene que estar mal.
+        - "**A medias:** encuentra la coordenada, pero llama energía a $h$, o no dice por qué se conserva."
+        - "**Superficial:** «no hay potencial ni rozamiento, así que la energía se conserva»."
+        - "Olvidar el término cruzado entre las dos velocidades."
       followUps:
+        - ¿Por qué el ángulo medido desde la mesa no sirve?
         - ¿En qué posiciones puede quedarse quieta la barra para alguien que gira con el motor?
         - Si el soporte girara libre, sin motor, ¿qué cambiaría?
-        - Dame un sistema donde $h$ sea la energía y no se conserve.
+        - Buscá un sistema donde $h$ sea la energía y no se conserve.
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -228,31 +222,29 @@ questions:
         El sistema se resolvió acá, no aparece en ninguna otra parte de la unidad y no se cotejó con una resolución publicada.
   - id: noether-hypotheses
     type: proof-reconstruction
-    prompt: Enunciá el teorema de Noether con sus hipótesis y demostralo. Después decime en qué renglón usaste las ecuaciones de movimiento.
+    prompt: |
+      Enunciá el teorema de Noether con sus hipótesis y demostralo. Marcá el renglón donde usaste las ecuaciones de movimiento.
     concepts: [noether-theorem]
     difficulty: challenging
     answer:
       expected: |
-        **Sólida.** Familia diferenciable que pasa por la identidad, $L$ invariante salvo $\frac{d}{dt}F_s(q, t)$ para todo $q$, $\dot q$, $t$, y un
-        camino que cumple Euler–Lagrange. Deriva en $s = 0$, reemplaza $\partial L/\partial q$ por $\dot p$ y obtiene
-        $p\cdot\xi - G$ constante. Señala que ese reemplazo es el único uso de las ecuaciones.
+        Tomo una familia diferenciable de transformaciones $h_s$, con $h_0$ la identidad. Supongo que, para todo $q$, $\dot q$, $t$, cambia $L$ sólo en $\frac{d}{dt}F_s(q, t)$. Entonces, en cada movimiento, $p\cdot\xi - G$ es constante, con $\xi = \partial_sh_s$ y $G = \partial_sF_s$ en $s = 0$.
 
-        **Parcial.** Demuestra el caso estricto y olvida la derivada total, o la incluye sin que aparezca $G$ en el resultado.
-
-        **Superficial.** «A cada simetría le corresponde una cantidad conservada», sin decir simetría de qué.
-
-        **Repreguntas.** El tren da $pt - mx$. Con un vínculo no holónomo, $\dot I = \lambda\,a\cdot\xi$, que se anula si $\xi$ es un desplazamiento
-        permitido. El cambio de escala no da ninguna cantidad conservada: está en el ejercicio de las tres simetrías.
+        Derivo la igualdad en $s = 0$: $\frac{\partial L}{\partial q}\cdot\xi + p\cdot\dot\xi = \dot G$. Acá uso las ecuaciones de movimiento, y sólo acá: $\frac{\partial L}{\partial q} = \dot p$. Queda $\frac{d}{dt}(p\cdot\xi) = \dot G$.
       criteria:
-        - { description: Enuncia qué es lo que permanece invariante y salvo qué., dimension: formal-understanding }
-        - { description: Ubica el uso de las ecuaciones de movimiento., dimension: reasoning }
+        - description: dijiste qué permanece invariante, y salvo qué.
+          dimension: formal-understanding
+        - description: marcaste el único lugar donde entran las ecuaciones de movimiento.
+          dimension: reasoning
       frequentMistakes:
-        - Comprobar la invariancia sólo sobre las soluciones, con una derivada total de una función que depende de $\dot q$.
-        - Aplicarlo a una reflexión.
+        - "**A medias:** demuestra el caso estricto y olvida la derivada total, o la incluye y $G$ no aparece en el resultado."
+        - "**Superficial:** «a cada simetría le corresponde una cantidad conservada», sin decir simetría de qué."
+        - "Comprobar la igualdad sólo sobre los movimientos, con una función que depende de $\\dot q$."
+        - "Aplicarlo a una reflexión."
       followUps:
         - Probalo con $x \to x + st$ para la partícula libre.
         - ¿Qué cambia si hay un vínculo no holónomo?
-        - (Sólo si hizo el ejercicio.) Cambiar de escala un sistema planetario lleva soluciones a soluciones. ¿Qué se conserva?
+        - 'Si hiciste el ejercicio de las tres simetrías: agrandar un sistema planetario lleva soluciones a soluciones. ¿Qué se conserva?'
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -264,22 +256,23 @@ questions:
         La fuente cubre el enunciado y la prueba. Las respuestas a la segunda y la tercera repregunta se dedujeron acá.
   - id: what-would-refute-it
     type: argument-defence
-    prompt: ¿Qué experimento podría refutar el principio de Hamilton? ¿Y el teorema de Noether? Defendé tu respuesta.
+    prompt: |
+      ¿Qué experimento podría refutar el principio de Hamilton? ¿Y el teorema de Noether?
     concepts: [hamiltons-principle, noether-theorem]
     difficulty: challenging
     answer:
       expected: |
-        **Sólida.** Separa las dos cosas. El principio, junto con un lagrangiano concreto, equivale a unas ecuaciones de movimiento. Un
-        experimento que las contradiga refuta ese lagrangiano en ese dominio, y no «lo variacional» en general. El teorema es matemática:
-        un experimento sólo puede mostrar que un sistema no cumple las hipótesis. Agrega que reformular no es inútil, porque la forma
-        variacional es la que se generaliza.
+        Son dos casos distintos. El principio, con un lagrangiano concreto, equivale a unas ecuaciones de movimiento. Si un experimento las contradice, cae ese lagrangiano en ese dominio, y no la idea de un principio variacional.
 
-        **Parcial.** Dice que Noether es un teorema, pero trata al principio como una ley independiente de las de Newton.
-
-        **Superficial.** «Está comprobado por todos los experimentos», o «no se puede refutar porque es matemática», para los dos por igual.
+        El teorema es matemática: ningún experimento lo refuta. Lo que puedo medir es si un sistema cumple sus hipótesis. Y que el principio sólo reformule leyes conocidas no lo vuelve inútil, porque esa forma es la que se generaliza.
       criteria:
-        - { description: Distingue teorema de hipótesis física., dimension: reasoning }
-        - { description: Reconoce la equivalencia con las ecuaciones ya conocidas., dimension: connection }
+        - description: 'para Noether, dijiste que un experimento prueba si el sistema cumple las hipótesis, y no el teorema.'
+          dimension: reasoning
+        - description: 'para el principio, buscaste un experimento contra las ecuaciones de movimiento que salen de él.'
+          dimension: connection
+      frequentMistakes:
+        - "**A medias:** dice que Noether es un teorema, pero trata al principio como una ley independiente de las de Newton."
+        - "**Superficial:** «está comprobado por todos los experimentos», o «es matemática y no se puede refutar», para los dos por igual."
       followUps:
         - Si dos formulaciones predicen lo mismo, ¿por qué preferir una?
         - Se mide que el momento de un cuerpo no se conserva. ¿Qué concluís?
@@ -298,6 +291,18 @@ oralGuide:
     **Durante.** Una pregunta por vez. Dejá pensar y dejá escribir. No confirmes ni corrijas hasta que la respuesta esté completa.
     Después elegí una sola repregunta, la que apunte al lugar más débil. Si se traba, ofrecé un paso chico y anotá que hubo ayuda. Si una
     respuesta es correcta con otras palabras, vale.
+
+    **Cómo juzgar.** `expected` es una respuesta sólida, dicha como la diría quien estudia. `criteria` dice qué la hace sólida. Entre los
+    errores frecuentes, «A medias» y «Superficial» describen los otros dos niveles.
+
+    **Repreguntas con respuesta menos obvia.** La barra queda quieta hacia afuera ($\alpha = 0$, estable) o hacia adentro ($\alpha = \pi$,
+    inestable); con el soporte libre se conserva la energía cinética total; y $h$ es la energía y no se conserva para una partícula en un
+    potencial $V(x, t)$ o para un sistema con rozamiento. En Noether, el tren da $pt - mx$; con un vínculo no holónomo,
+    $\frac{d}{dt}(p\cdot\xi - G) = \lambda\,a\cdot\xi$, que se anula si $\xi$ es un desplazamiento permitido; y agrandar un sistema planetario no da
+    ninguna cantidad conservada. Con la llegada libre, pedir que la acción sea estacionaria obliga a $p = 0$ ahí: es la condición natural
+    $F_{y'} = 0$, y por eso se fijan los extremos. La acción no es un máximo porque un camino bien ondulado la hace crecer.
+
+    **Para discutir.** En `constraint-inside-the-action` conviene defender la propuesta equivocada y ver si la persona sostiene su posición.
 
     **Lo que ya leyó.** Goldstein 1.3, 1.4 (supuestas por la unidad) y 2; Gelfand–Fomin, secciones 1 a 4, 6 a 9 y 12, y el texto propio
     sobre Noether.

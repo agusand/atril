@@ -47,12 +47,13 @@ prompts:
   - id: energy-of-the-wire
     role: close
     text: |
-      Una cuenta corre sin rozamiento por un alambre recto que un motor hace girar, en un plano horizontal, con velocidad angular $\Omega$.
-      Calculá su función energía $h$. ¿Se conserva? ¿Es la energía?
+      Una cuenta corre sin rozamiento por un alambre recto que un motor hace girar, en un plano horizontal, con velocidad angular constante
+      $\Omega$. Encontrá una cantidad que se conserve.
     length: { amount: 6, unit: lines }
     answer: |
-      $L = \tfrac12m(\dot r^2 + \Omega^2r^2)$ no contiene $t$, así que $h = \tfrac12m(\dot r^2 - \Omega^2r^2)$ se conserva. No es la energía,
-      que tiene el otro signo: la supera en $m\Omega^2r^2$. Cuando $r$ cambia, el motor entrega o recibe lo que cambia esa diferencia.
+      La función energía. Como $L = \tfrac12m(\dot r^2 + \Omega^2r^2)$ no contiene $t$, se conserva $h = \tfrac12m(\dot r^2 - \Omega^2r^2)$. No es la
+      energía de la cuenta, que lleva el otro signo y la supera en $m\Omega^2r^2$. Cuando $r$ cambia, el motor pone o recibe lo que cambia esa
+      diferencia.
 debrief: |
   **Dos preguntas, cuatro respuestas.**
 

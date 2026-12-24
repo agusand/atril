@@ -33,24 +33,25 @@ prompts:
     figure: { name: shifted-skate, values: { shift: 0.3 } }
     answer: |
       No. Las posiciones nuevas forman un círculo más grande, y el filo ya no apunta a lo largo de él: tendría que resbalar de costado. En
-      cada instante el corrimiento estaba permitido; el recorrido entero, no. Son dos maneras distintas de comparar, y con vínculos de
-      posición no se nota la diferencia.
+      cada instante el corrimiento estaba permitido; el recorrido entero, no. Con una cuenta en un alambre circular también hay un
+      error, pero de segundo orden en el corrimiento. Acá es de primer orden.
   - id: missing-term
     role: guide
     text: |
-      Tomá un solo vínculo, $f = \sum_j a_j(q)\,\dot q_j$, y un multiplicador $\mu(t)$. ¿Sale (2.27) de (2.26)?
+      Tomá un vínculo $f = \sum_j a_j(q)\,\dot q_j$. En (2.26), Goldstein usa $L + \mu(t) f$ como lagrangiano. ¿Su ecuación de Euler es la que
+      él escribe en (2.27)?
     where: part:goldstein-classical-mechanics/third/ch02-s4
     pages: { from: 47, to: 47 }
     answer: |
-      No. La ecuación de Euler de $L + \mu f$ es
+      No. Él escribe $-\mu\,a_k$ en el segundo miembro. La cuenta da
 
       $$\frac{d}{dt}\frac{\partial L}{\partial \dot q_k} - \frac{\partial L}{\partial q_k}
       = -\dot\mu\,a_k + \mu\sum_j\left(\frac{\partial a_j}{\partial q_k} - \frac{\partial a_k}{\partial q_j}\right)\dot q_j .$$
 
-      El primer término es el del libro, con $\dot\mu$ en lugar de $\mu$: sólo cambia el nombre de una incógnita. **El segundo falta.**
+      Que aparezca $\dot\mu$ en lugar de $\mu$ sólo cambia el nombre de una incógnita. **El segundo término falta en el libro.**
   - id: rolling-hoop
     role: guide
-    text: El aro que baja rodando tiene un vínculo con velocidades. ¿Por qué con él se puede usar el multiplicador en la acción?
+    text: Un aro baja rodando, y su vínculo tiene velocidades. ¿Por qué con él sí se puede usar el multiplicador en la acción?
     where: part:goldstein-classical-mechanics/third/ch02-s4
     pages: { from: 49, to: 50 }
     answer: |
@@ -59,31 +60,35 @@ prompts:
       multiplicador.
   - id: what-is-compared
     role: close
-    text: Un vínculo no holónomo se puede meter en la acción con un multiplicador, o tratar con d'Alembert. ¿Qué compara cada método, y con cuál se queda la mecánica?
+    text: Hay dos métodos para un vínculo no holónomo, sumarlo a la acción con un multiplicador o usar d'Alembert. ¿Qué compara cada uno?
     length: { amount: 2, unit: minutes }
     answer: |
       Meter el vínculo en la acción compara caminos que lo cumplen de punta a punta. D'Alembert mira los desplazamientos permitidos en cada
       instante, aunque el camino corrido ya no lo cumpla. La hipótesis física es sobre esos desplazamientos: en ellos, las fuerzas de
       vínculo no hacen trabajo. La mecánica se queda con d'Alembert.
 debrief: |
-  ### Lo correcto
+  ### La ecuación correcta
 
   Para $\sum_k a_{\alpha k}(q, t)\,\dot q_k + a_{\alpha 0}(q, t) = 0$, d'Alembert da
 
   $$\frac{d}{dt}\frac{\partial L}{\partial \dot q_k} - \frac{\partial L}{\partial q_k} = \sum_\alpha \lambda_\alpha\,a_{\alpha k},$$
 
-  más los vínculos, que se imponen **sólo al movimiento real**. Es (2.27) con otro nombre para el multiplicador.
+  más los vínculos, que se imponen **sólo al movimiento real**. Es la ecuación (2.27) del libro, con otro nombre
+  para el multiplicador.
 
-  **Leer la fuerza.** En la semiesfera, con $f = r - a$, la fuerza hacia afuera es $\lambda = Mg(3\cos\theta - 2)$. En cero, la masa se despega.
+  El multiplicador da la fuerza de vínculo. En la semiesfera de la pág. 47, con $f = r - a$, si la masa parte del reposo arriba, la
+  superficie empuja hacia afuera con $\lambda = Mg(3\cos\theta - 2)$. En cero, la masa se despega.
 
-  | Vínculo | ¿Multiplicador dentro de la acción? |
+  ### Qué vínculos se pueden sumar a la acción
+
+  | Vínculo | ¿Se puede? |
   | --- | --- |
   | $f(q, t) = 0$, aunque se mueva | Sí |
   | Con velocidades pero integrable | Sí |
-  | Lineal en las velocidades y no integrable | No: d'Alembert |
+  | Lineal en las velocidades y no integrable | No: usá d'Alembert |
   | Desigualdades; no lineal en las velocidades | Fuera de esta unidad |
 
-  ### Un caso que separa los métodos: el disco
+  ### Un disco en una pendiente
 
   Un disco vertical de radio $R$ rueda sin deslizar en un plano y puede girar: $\dot x = R\dot\theta\cos\varphi$,
   $\dot y = R\dot\theta\,\mathrm{sen}\,\varphi$. Inclinemos el plano, con $x$ hacia abajo y $g'$ la gravedad a lo largo de la pendiente. Con
@@ -97,12 +102,18 @@ debrief: |
 
   Con $\varphi = \varphi_0 + \omega t$ y $\omega \neq 0$, las funciones $\mathrm{sen}\,\varphi$, $t\,\mathrm{sen}\,\varphi$ y $\cos\varphi$ son
   linealmente independientes, y la igualdad exige $mg' = 0$. **El disco que rueda y gira en una pendiente no cumple las ecuaciones
-  variacionales.** En un plano horizontal cumple las cuatro, con $P = Q = 0$, aunque el vínculo no sea integrable: la de $\theta$
+  variacionales.**
+
+  ### El mismo disco en un plano horizontal
+
+  Sin pendiente sí cumple las cuatro ecuaciones variacionales, con $P = Q = 0$, aunque el vínculo no sea integrable. La de $\theta$
   pide que $(I + mR^2)\,\dot\theta$ sea constante, y lo es ($I$, momento de inercia respecto del eje). Pero ahí hay además otras soluciones,
   que ningún disco sigue.
 
-  **Qué experimento lo sostiene.** Los dos métodos predicen movimientos distintos: se puede medir. Lewis y Murray usaron una bola sobre
-  una mesa giratoria. Según su resumen, que es lo que leímos, las ecuaciones no holónomas concuerdan razonablemente con una fricción
+  ### Qué experimento lo sostiene
+
+  Los dos métodos predicen, en general, movimientos distintos: se puede medir. Lewis y Murray usaron una bola sobre
+  una mesa giratoria. Leímos sólo su resumen: las ecuaciones de d'Alembert concuerdan razonablemente, con una fricción
   adecuada.
 resources:
   - edition: goldstein-classical-mechanics/third

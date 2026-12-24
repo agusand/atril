@@ -47,29 +47,30 @@ prompts:
   - id: train
     role: try
     text: |
-      Desde un tren, la velocidad de una partícula libre pasa de $\dot x$ a $\dot x + s$. El cambio de $L = \tfrac12 m\dot x^2$ es la derivada
-      total de una función de $x$ y $t$. ¿De cuál?
+      Desde un tren, la velocidad de una partícula libre pasa de $\dot x$ a $\dot x + s$. El cambio de $L = \tfrac12 m\dot x^2$ es
+      $\frac{d}{dt}$ de una función de $x$ y $t$. ¿Cuál?
     answer: |
-      De $msx + \tfrac12 ms^2t$, salvo una constante: $\tfrac12 m(\dot x + s)^2 - \tfrac12 m\dot x^2 = ms\dot x + \tfrac12 ms^2$. Por eso las
+      $msx + \tfrac12 ms^2t$, salvo una constante: $\tfrac12 m(\dot x + s)^2 - \tfrac12 m\dot x^2 = ms\dot x + \tfrac12 ms^2$. Por eso las
       ecuaciones de movimiento son las mismas.
   - id: prove-it
     role: guide
     text: |
-      Supongamos $L(h_s, \dot q_s, t) = L(q, \dot q, t) + \frac{d}{dt}F_s(q, t)$. Demostrá que $p\cdot\xi - G$ es constante en cada movimiento, con $\xi = \partial_s h_s$ y $G = \partial_s F_s$ en $s = 0$.
+      Supongamos $L(h_s, \dot q_s, t) = L(q, \dot q, t) + \frac{d}{dt}F_s(q, t)$. Demostrá que $p\cdot\xi - G$ se conserva en todo movimiento. ($h_0$ es la identidad; $\xi = \partial_s h_s$ y $G = \partial_s F_s$, en $s = 0$.)
     length: { amount: 10, unit: lines }
     answer: |
-      Derivamos (1) en $s = 0$. Como $h_s$ es $C^2$, las derivadas en $s$ conmutan con las de $q$ y $t$, y para todos los $q$, $\dot q$, $t$
+      Derivamos $L(h_s, \dot q_s, t) = L(q, \dot q, t) + \frac{d}{dt}F_s(q, t)$ respecto de $s$, en $s = 0$. Como $h_s$ es $C^2$, esa derivada
+      conmuta con las de $q$ y $t$. Para todos los $q$, $\dot q$, $t$ queda
 
       $$\frac{\partial L}{\partial q}\cdot\xi + p\cdot\left(\frac{\partial\xi}{\partial q}\,\dot q + \frac{\partial\xi}{\partial t}\right)
       = \frac{\partial G}{\partial q}\cdot\dot q + \frac{\partial G}{\partial t}. \tag{2}$$
 
-      Ahora elegimos un camino que cumple las ecuaciones. Sobre él $\partial L/\partial q = \dot p$, el paréntesis es la derivada de
+      Ahora elegimos un camino que cumple las ecuaciones de movimiento. Sobre él $\partial L/\partial q = \dot p$, el paréntesis es la derivada de
       $\xi(q(t), t)$ y el segundo miembro, la de $G(q(t), t)$. Entonces
 
       $$\dot p\cdot\xi + p\cdot\frac{d\xi}{dt} = \frac{dG}{dt}, \qquad\text{o sea}\qquad \frac{d}{dt}\left(p\cdot\xi - G\right) = 0.
       \qquad\blacksquare$$
 
-      Sólo se usó (2): alcanza con que la simetría valga a primer orden en $s$.
+      Sólo se usó (2). Alcanza con que la simetría valga a primer orden en $s$.
   - id: train-charge
     role: guide
     text: Una partícula libre cumple las mismas ecuaciones vista desde un tren a velocidad constante. ¿Qué cantidad conservada le corresponde a esa simetría?
@@ -84,13 +85,13 @@ prompts:
     text: Enunciá el teorema de Noether y decí para qué sirve cada una de sus hipótesis.
     length: { amount: 3, unit: minutes }
     answer: |
-      - *La familia pasa por la identidad y es diferenciable:* para derivar en $s = 0$. Una reflexión no da nada por este camino.
-      - *Vale para todo $q$, $\dot q$, $t$, y $F_s$ no depende de $\dot q$:* trabajan juntas. Si pidiéramos la igualdad sólo sobre las
-        soluciones y además dejáramos que $F_s$ dependiera de $\dot q$, no diría nada: sobre las soluciones, una transformación cualquiera
-        cambia $L$, a primer orden, en $\frac{d}{dt}(p\cdot\xi)$. La «cantidad conservada» sería $p\cdot\xi - p\cdot\xi = 0$.
-      - *Euler–Lagrange:* sólo en $\partial L/\partial q = \dot p$. Con un vínculo no holónomo, $\dot p = \partial L/\partial q + \lambda a$, y
-        queda $\dot I = \lambda\,a\cdot\xi$. $I$ se conserva si $\xi$ es un desplazamiento permitido, $a\cdot\xi = 0$; si no, el argumento no
-        alcanza.
+      Si una familia de transformaciones cambia $L$, a lo sumo, en una derivada total $\frac{d}{dt}F_s$, entonces $p\cdot\xi - G$
+      es constante en cada movimiento. Acá $\xi = \partial_sh_s$ y $G = \partial_sF_s$, en $s = 0$.
+
+      - *La familia es diferenciable y pasa por la identidad.* Así se puede derivar en $s = 0$.
+      - *La igualdad vale para todo $q$, $\dot q$, $t$, y $F_s$ no depende de $\dot q$.* Si se pidiera sólo sobre los movimientos y con cualquier
+        $F_s$, la cumpliría cualquier transformación, y el teorema no diría nada.
+      - *El camino cumple Euler–Lagrange.* Se usa una sola vez, para cambiar $\partial L/\partial q$ por $\dot p$.
 debrief: |
   ### Dos ejemplos más
 
@@ -100,7 +101,7 @@ debrief: |
 
   ### ¿Y la energía?
 
-  Correr el tiempo no es una $h_s(q, t)$. La salida corta es la de Goldstein 2.7: $\dot h = -\partial L/\partial t$, con
+  Correr el tiempo no es una transformación $h_s(q, t)$ de las que usa el teorema. La salida corta es la de Goldstein 2.7: $\dot h = -\partial L/\partial t$, con
   $h = p\cdot\dot q - L$. La general admite también $t \to t + s\,\tau(q, t)$ a primer orden y pide que $L\,dt$ cambie en una diferencial
   total. Para todos los $q$, $\dot q$, $t$,
 
@@ -118,14 +119,18 @@ debrief: |
 
   | | Transformaciones | Qué pide | Qué deja afuera |
   | --- | --- | --- | --- |
-  | Este texto | de $q$ y $t$, sin $\dot q$ | $L\,dt$ invariante salvo diferencial total | las que dependen de $\dot q$ |
-  | Gelfand–Fomin 20 | de $x$ e $y$; pueden depender de $y'$ | invariancia estricta en todo intervalo | el cambio de sistema inercial en su forma habitual |
-  | Goldstein 2.6 | correr una coordenada | que no aparezca en $L$ | simetrías que ninguna de tus coordenadas muestra |
-  | Goldstein 13.7 | de campos, espacio y tiempo | invariancia de forma y de la integral | la divergencia: la menciona y no la incluye |
+  | Este texto | de $q$ y $t$ | $L\,dt$ igual, salvo diferencial total | las que dependen de $\dot q$ |
+  | Gelfand–Fomin 20 | de $x$, $y$, también con $y'$ | integral idéntica | el tren, en su forma habitual |
+  | Goldstein 2.6 | correr una coordenada | que no esté en $L$ | simetrías que tus coordenadas no muestran |
+  | Goldstein 13.7 | de campos | misma forma, misma integral | la derivada total: la menciona, no la usa |
 
   ### Lo que el teorema no dice
 
-  Que toda simetría de las *ecuaciones* dé una cantidad conservada, ni que esa cantidad sea independiente del tiempo: $pt - mx$ no lo es.
+  No dice que toda simetría de las *ecuaciones* dé una cantidad conservada. Tampoco que esa cantidad no dependa del tiempo: la del tren,
+  $pt - mx$, depende.
+
+  Y no alcanza, solo, si hay un vínculo no holónomo. Entonces $\dot p = \partial L/\partial q + \lambda a$, y la misma cuenta da
+  $\frac{d}{dt}(p\cdot\xi - G) = \lambda\,a\cdot\xi$. Se conserva si $\xi$ es un desplazamiento permitido, $a\cdot\xi = 0$.
 
   **Qué experimento lo sostiene.** Ninguno: es un teorema. Lo que se mide es si un sistema tiene la simetría.
 resources:
