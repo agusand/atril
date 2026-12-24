@@ -4,12 +4,13 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { changeRelease, startAndWait, stop, urlOf, versionOf } from "./change.ts";
 import { changeConfig, readConfig, type Config } from "./config.ts";
+import { howTo } from "./command.ts";
 import { alone, ask } from "./control.ts";
 import { noteError } from "./errors.ts";
 import { checkPortIsFree } from "./free-port.ts";
 import { folderOf, homeFrom, Problem, readReleases, type Home, type Releases } from "./home.ts";
 import { runCommand } from "./service.ts";
-import { inSpanish } from "./spanish.ts";
+import { inSpanish, remedyFor } from "./spanish.ts";
 import { describeState, nameRelease } from "./state.ts";
 import { supervise } from "./supervisor.ts";
 import { update } from "./update.ts";
@@ -55,7 +56,7 @@ try {
   await main(process.argv.slice(2));
 } catch (error) {
   if (error instanceof UsageError) {
-    console.error(`${error.message}\nPara ver qué se puede hacer: npm run atril`);
+    console.error(`${error.message}\nPara ver qué se puede hacer: ${howTo(homeFrom(process.env), "").trimEnd()}`);
     process.exitCode = 2;
   } else {
     console.error(error instanceof Problem ? error.message : error);
@@ -64,13 +65,14 @@ try {
 }
 
 async function main(args: readonly string[]): Promise<void> {
+  const home = homeFrom(process.env);
   const { values, positionals: [name, ...rest] } = read(args);
-  if (name === undefined && Object.keys(values).length === 0) return console.log(help());
+  if (name === undefined && Object.keys(values).length === 0) return console.log(help(home));
   const command = name !== undefined && Object.hasOwn(commands, name) ? commands[name] : undefined;
   if (command === undefined) throw new UsageError(name === undefined ? "Falta decir qué hacer." : `No conozco "${name}".`);
   const foreign = [...rest, ...Object.keys(values).filter((option) => !command.options?.some((known) => known === option)).map((option) => `--${option}`)];
   if (foreign.length > 0) throw new UsageError(`"${name}" no lleva ${foreign.join(" ")}.`);
-  await command.run(homeFrom(process.env), values);
+  await command.run(home, values);
 }
 
 function read(args: readonly string[]) {
@@ -81,16 +83,16 @@ function read(args: readonly string[]) {
   }
 }
 
-function help(): string {
+function help(home: Home): string {
   const lines = Object.entries(commands).flatMap(([name, { says, options: own = [] }]) => says === undefined ? [] : [
     `  ${name.padEnd(12)} ${says}`, ...own.map((option) => `      ${`--${option}`.padEnd(14)} ${options[option].says}`),
   ]);
-  return `Atril en esta computadora.\n\nnpm run atril -- <qué hacer>\n\n${lines.join("\n")}`;
+  return `Atril en esta computadora.\n\n${howTo(home, "<qué hacer>")}\n\n${lines.join("\n")}`;
 }
 
 function configOf(home: Home): Config {
   const config = readConfig(home);
-  if (config === undefined) throw new Problem("Atril no está configurado en esta computadora. Empezá con: npm run atril -- configurar");
+  if (config === undefined) throw new Problem(`Atril no está configurado en esta computadora. Empezá con: ${howTo(home, "configurar")}`);
   return config;
 }
 
@@ -105,20 +107,20 @@ async function configure(home: Home, { datos, puerto, publica, segunda }: Values
   const said = { ...(datos !== undefined && { datos }), ...(puerto !== undefined && { puerto }), ...(publica !== undefined && { publica }), ...(segunda !== undefined && { segunda }) };
   const { dataDirectory, port, publicAddress, second } = changeConfig(home, said, process.env);
   console.log(`Tu estudio: ${dataDirectory}\nPuerto: ${port}\nDirección pública: ${publicAddress ?? "ninguna"}\nSegunda carpeta para las copias: ${second ?? "ninguna"}\nGuardado en ${home.config}`);
-  if (Object.keys(said).length > 0 && await ask(home, "status") !== undefined) console.log("Para que valga: npm run atril -- parar, y después npm run atril -- arrancar");
+  if (Object.keys(said).length > 0 && await ask(home, "status") !== undefined) console.log(`Para que valga, escribí esto, una línea y después la otra:\n  ${howTo(home, "parar")}\n  ${howTo(home, "arrancar")}`);
 }
 
 async function halt(home: Home): Promise<void> {
   installed(home);
-  console.log(await stop(home) ? "Atril quedó parado. Vuelve a arrancar solo cuando entres a Windows, o con: npm run atril -- arrancar" : "Atril ya estaba parado.");
+  console.log(await stop(home) ? `Atril quedó parado. Vuelve a arrancar solo cuando entres a Windows, o con: ${howTo(home, "arrancar")}` : "Atril ya estaba parado.");
 }
 
 async function startAgain(home: Home): Promise<void> {
   const [config, { active }] = installed(home);
-  if (await ask(home, "status") !== undefined) return console.log("Atril ya está andando. Para ver cómo está: npm run atril -- estado");
+  if (await ask(home, "status") !== undefined) return console.log(`Atril ya está andando. Para ver cómo está: ${howTo(home, "estado")}`);
   await checkPortIsFree(config.port);
   const problem = await startAndWait(home, config, { id: active, start: () => runTask(home) });
-  if (problem !== undefined) throw new Problem(`Atril no arrancó bien. ${problem}\nPara ver más: npm run atril -- estado`);
+  if (problem !== undefined) throw new Problem(`Atril no arrancó bien. ${problem}\nPara ver más: ${howTo(home, "estado")}`);
   console.log(`Atril está andando en ${urlOf(config)}`);
 }
 
@@ -137,7 +139,7 @@ async function goBack(home: Home): Promise<void> {
   const changed = await changeRelease(home, { to: previous, start: () => runTask(home), ...(cannotRead && copyBefore !== null ? { restore: copyBefore } : {}) });
   if (changed.status === "changed") return console.log(`Listo. Atril está andando con la versión del ${nameRelease(home, previous)}.`);
   throw new Problem(`La otra versión no arrancó bien. ${changed.problem}\n${
-    changed.status === "returned" ? "Dejé la que estaba, que sigue andando." : "Para ver qué pasa: npm run atril -- estado"}`);
+    changed.status === "returned" ? "Dejé la que estaba, que sigue andando." : `Para ver qué pasa: ${howTo(home, "estado")}`}`);
 }
 
 /** Asks here, in the words of the person, and gives the answer to the service, which decides again what it has to put back. */
@@ -152,7 +154,7 @@ async function recover(home: Home): Promise<void> {
     const plan = runCommand(folder, args);
     // Nobody answered this time, so it says that it did nothing. The question comes now.
     console.log(inSpanish(plan.stdout.replace(/Write yes to put this copy back: Nothing was changed\.\s*$/, "")));
-    if (!plan.isWell) throw new Problem(inSpanish(plan.stderr));
+    if (!plan.isWell) throw new Problem(`${inSpanish(plan.stderr)}${remedyFor(home, plan.stderr)}`);
     if (!plan.stdout.includes("The copy to put back is")) return;
     if (!await isConfirmed()) return console.log("No cambié nada.");
     const done = runCommand(folder, args, "yes\n");

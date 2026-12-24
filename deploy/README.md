@@ -17,7 +17,7 @@ From the root of the repository. The person who uses these commands does not pro
 | `npm run atril -- recuperar` | Puts back the last good copy of the study. It says what would change and asks |
 | `npm run atril -- desinstalar` | Takes away the program and its task. The study, the copies and the configuration stay |
 
-If the repository is on a branch without `deploy/`, `%LOCALAPPDATA%\Programs\Atril\atril.cmd` does the same, except updating.
+Once it is installed, `<whole path>\atril.cmd estado` and the rest work from any folder and with any branch, in PowerShell and in cmd, and that is what the messages say and what the application shows to recover (`src/command.ts`). Updating needs the repository. A short name such as `atril` would need a change in the `PATH` of the user, for something that is copied and not typed.
 
 ## What is where
 

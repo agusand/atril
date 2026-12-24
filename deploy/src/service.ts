@@ -1,6 +1,7 @@
 import { fork, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { join } from "node:path";
+import { howTo } from "./command.ts";
 import type { Config } from "./config.ts";
 import { fieldsOf, folderOf, Problem, type Home } from "./home.ts";
 import { reasonIn } from "./spanish.ts";
@@ -27,9 +28,10 @@ function cliOf(folder: string): string {
   return join(folder, "packages", "server", "src", "cli.ts");
 }
 
-export function startArguments(folder: string, { dataDirectory, port, publicAddress, second }: Config): string[] {
+export function startArguments(home: Home, folder: string, { dataDirectory, port, publicAddress, second }: Config): string[] {
   return [
     "start", "--unattended", "--data", dataDirectory, "--content", join(folder, "content"), "--web", join(folder, "web"), "--port", String(port),
+    "--recover-command", howTo(home, "recuperar"),
     ...(publicAddress === null ? [] : ["--public", publicAddress]), ...(second === null ? [] : ["--second", second]),
   ];
 }

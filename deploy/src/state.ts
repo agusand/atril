@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { namesIn } from "../../packages/server/src/copies.ts";
 import { aheadOf, backupsAnswer, type BackupsAnswer } from "../../packages/server/src/protocol.ts";
 import { urlOf } from "./change.ts";
+import { howTo } from "./command.ts";
 import type { Config } from "./config.ts";
 import { ask } from "./control.ts";
 import { readErrors } from "./errors.ts";
@@ -18,7 +19,7 @@ export async function describeState(home: Home, config: Config, { active, previo
   const why = status === undefined ? undefined : await whyNotServing(urlOf(config), status.release);
   const copies = status === undefined ? undefined : await copiesOf(urlOf(config));
   const lines = [
-    status === undefined ? "Atril está parado. Para arrancarlo: npm run atril -- arrancar"
+    status === undefined ? `Atril está parado. Para arrancarlo: ${howTo(home, "arrancar")}`
       : why === undefined ? `Atril está andando desde el ${dateInSpanish(status.since)}.`
       : `Atril está intentando arrancar, pero todavía no contesta bien. ${why}`,
     `Versión: ${nameRelease(home, status?.release ?? active)}`,
@@ -26,11 +27,11 @@ export async function describeState(home: Home, config: Config, { active, previo
     `En esta computadora: ${urlOf(config)}`,
     `En tus otros dispositivos: ${config.publicAddress === null ? "no está publicado" : `${config.publicAddress}/`}`,
     `Tu estudio: ${config.dataDirectory}`,
-    ...(copies === undefined ? describeNames(config) : describeCopies(copies)),
+    ...(copies === undefined ? describeNames(home, config) : describeCopies(home, copies)),
     `Arranca con Windows: ${hasTask(home) ? "sí" : "no. Se arregla con: npm run deploy"}`,
   ];
   const errors = readErrors(home).slice(-SHOWN_ERRORS);
-  lines.push(errors.length === 0 ? "Últimos errores: ninguno" : "Últimos errores:", ...errors.map(({ time, said }) => `  ${dateInSpanish(time)}: ${reasonIn(said)}${remedyFor(said)}`));
+  lines.push(errors.length === 0 ? "Últimos errores: ninguno" : "Últimos errores:", ...errors.map(({ time, said }) => `  ${dateInSpanish(time)}: ${reasonIn(said)}${remedyFor(home, said)}`));
   if (errors.length > 0) lines.push(`  El detalle, en inglés, está en ${home.errors} y en ${join(config.dataDirectory, "service.log")}`);
   return lines.join("\n");
 }
@@ -42,23 +43,23 @@ export function nameRelease(home: Home, id: string): string {
 }
 
 /** Only the service can say more. The names are enough to know of when they are. */
-function describeNames({ dataDirectory, second }: Config): string[] {
+function describeNames(home: Home, { dataDirectory, second }: Config): string[] {
   const last = namesIn(join(dataDirectory, "backups"))[0]?.time;
-  return [`Última copia: ${sayLast(last)}`, `Segunda carpeta: ${second ?? NO_SECOND}`];
+  return [`Última copia: ${sayLast(last)}`, `Segunda carpeta: ${second ?? sayNoSecond(home)}`];
 }
 
 /** From what the service answers. */
-export function describeCopies(copies: Pick<BackupsAnswer, "main" | "second">): string[] {
+export function describeCopies(home: Home, copies: Pick<BackupsAnswer, "main" | "second">): string[] {
   const { main, second: other } = copies;
   const lines = [`Última copia: ${sayLast(main.last)}${sayTrouble(main)}`];
-  lines.push(other === null ? `Segunda carpeta: ${NO_SECOND}` : `Segunda carpeta: ${other.folder}. Última copia: ${sayLast(other.last)}${sayTrouble(other)}${
+  lines.push(other === null ? `Segunda carpeta: ${sayNoSecond(home)}` : `Segunda carpeta: ${other.folder}. Última copia: ${sayLast(other.last)}${sayTrouble(other)}${
     other.sameVolume ? ". Ojo: está en el mismo disco que el estudio" : ""}`);
   const ahead = aheadOf(copies);
-  if (ahead) lines.push(`Atención: la copia del ${dateInSpanish(ahead.time)} tiene cosas que el estudio no tiene (${ahead.missing}). Para verlo, sin cambiar nada hasta que digas que sí: npm run atril -- recuperar`);
+  if (ahead) lines.push(`Atención: la copia del ${dateInSpanish(ahead.time)} tiene cosas que el estudio no tiene (${ahead.missing}). Para verlo, sin cambiar nada hasta que digas que sí: ${howTo(home, "recuperar")}`);
   return lines;
 }
 
-const NO_SECOND = "no hay. Si se rompe el disco se pierden el estudio y las copias. Para elegir una: npm run atril -- configurar --segunda <carpeta>";
+const sayNoSecond = (home: Home) => `no hay. Si se rompe el disco se pierden el estudio y las copias. Para elegir una: ${howTo(home, "configurar --segunda <carpeta>")}`;
 
 function sayLast(time: string | null | undefined): string {
   return time ? dateInSpanish(time) : "todavía no hay";

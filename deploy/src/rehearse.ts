@@ -41,7 +41,7 @@ export function discardRehearsal({ rehearsal }: Home): void {
 async function startOnce(home: Home, id: string, config: Config, isNew: boolean): Promise<void> {
   const folder = folderOf(home, id);
   const port = await freePort();
-  const service = launch(home, folder, [...startArguments(folder, { ...config, port }), ...(isNew ? ["--create"] : [])]);
+  const service = launch(home, folder, [...startArguments(home, folder, { ...config, port }), ...(isNew ? ["--create"] : [])]);
   try {
     let fallen: string | undefined;
     void service.ended.then(({ said }) => { fallen = said; });

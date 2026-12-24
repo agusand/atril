@@ -82,7 +82,7 @@ export async function startAndWait(
     const status = await ask(home, "status");
     // It may have fallen and gone between two looks.
     const failure = status?.problem ?? readErrors(home).find(({ time }) => Date.parse(time) >= begun)?.said;
-    if (failure !== undefined && failure !== null) return `${reasonIn(failure)}${remedyFor(failure)}`;
+    if (failure !== undefined && failure !== null) return `${reasonIn(failure)}${remedyFor(home, failure)}`;
     if (status !== undefined) {
       const why = await whyNotServing(urlOf(config), id);
       if (why === undefined) return undefined;

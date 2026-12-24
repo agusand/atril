@@ -29,6 +29,35 @@ describe("what the person reads", () => {
     assert.equal(inSpanish("Something nobody expected.\nat line 3"), "Something nobody expected.\nat line 3");
   });
 
+  // As the service writes them. What the person can do about each one is in the messages of the commands.
+  for (const [said, spanish] of [
+    ["C:\\x\\personal.db is in use by another process. Try again, and close the other program if it goes on.", /personal\.db lo está usando otro programa/],
+    ["C:\\x\\personal.db is in use by another operation. Try again.", /lo está usando otro programa/],
+    ["Another copy is being made in C:\\x\\backups. Try again when it ends.", /otra copia/],
+    ["C:\\x\\personal.db cannot be written. Check the permissions of the file and of its folder.", /No puedo escribir/],
+    ["C:\\x\\personal.db could not grow because the disk is full. Free some space and try again.", /disco está lleno/],
+    ["C:\\x\\personal.db could not be opened. Check that its folder exists and that it can be written.", /No puedo abrir/],
+    ["C:\\x\\backups could not be written: EACCES: permission denied, open 'x'.", /No puedo escribir.*EACCES/],
+    ["C:\\x\\personal.db is damaged or is not a database. Stop the service, keep the damaged file and put a copy in its place. The copies are in C:\\x\\backups.", /personal\.db está dañado/],
+    ["C:\\x\\personal.db has data that this version cannot read. Stop the service, keep the damaged file.", /personal\.db está dañado/],
+    ["C:\\x\\content.db is damaged. Stop the service and delete it.", /content\.db.*[Bb]orrala.*no tiene nada tuyo/],
+    ["C:\\x\\content.db was made by an earlier version of the application. Delete it.", /content\.db.*[Bb]orrala/],
+    ["C:\\x\\personal.db is another database, not the one that belongs there. Put the right file in its place. It was not changed.", /no es el del estudio/],
+    ["Migration 2 of C:\\x\\personal.db failed, and the data is as it was before it. x", /Quedó como estaba/],
+    ["C:\\x\\copy.db is not a file.", /No existe/],
+    ["C:\\x\\copy.db is empty.", /no tiene nada/],
+    ["C:\\x\\copy.db has nothing.", /no tiene nada/],
+    ["E:\\x is in the same folder as the data, so it is not a second place. Choose one on another disk or device.", /adentro de la del estudio/],
+    ["C:\\x is inside the repository, where personal data does not belong.", /repositorio/],
+    ["C:\\x is inside OneDrive, which can damage a database that is in use. Copies can go there, with --second.", /OneDrive/],
+    ['"https://x" is not a public address such as https://name.example.ts.net:8443.', /dirección pública/],
+  ] as const) {
+    it(`says in Spanish: ${said.slice(0, 60)}`, () => {
+      assert.match(inSpanish(said), spanish);
+      assert.doesNotMatch(inSpanish(said), /\b(?:the|is|of|that|try|check|not)\b/i);
+    });
+  }
+
   it("lists the commands without arguments, and refuses what it does not know with code 2", (t) => {
     const help = run(t);
     assert.equal(help.status, 0);
@@ -96,7 +125,7 @@ it("speaks of the same copy that recovering would choose, when both folders have
       ahead: { file: `${day}.db`, time, changes: 9, missing, later, branch: "0".repeat(64) },
     };
   };
-  assert.match(describeCopies({ main: folder("10", 9, 3), second: folder("20", 2, 0) }).join("\n"), /Atención: la copia del 20 de enero de 2027 .* \(2\)\./);
+  assert.match(describeCopies(homeFrom({ ATRIL_HOME: "C:\\nothing here" }), { main: folder("10", 9, 3), second: folder("20", 2, 0) }).join("\n"), /Atención: la copia del 20 de enero de 2027 .* \(2\)\./);
 });
 
 describe("the scheduled task", () => {

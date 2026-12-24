@@ -43,7 +43,7 @@ export async function supervise(home: Home, patience: Partial<Patience> = {}): P
     while (!stopping.signal.aborted) {
       const started = Date.now();
       status = { ...status, since: new Date(started).toISOString() };
-      const service = launch(home, folder, startArguments(folder, config));
+      const service = launch(home, folder, startArguments(home, folder, config));
       const stop = () => void service.stop();
       stopping.signal.addEventListener("abort", stop, { once: true });
       const { code, said } = await service.ended;
