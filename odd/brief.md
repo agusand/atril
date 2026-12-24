@@ -2278,3 +2278,11 @@ Supongo que si, ya sabes que necesito jajaja encara eso
 <!-- L6 Local deployment, always up to date, reachable through Tailscale | 2026-12-23 -->
 
 Che, ¿sabes qué me gustaría? Esto es Augusto Personal. A medida que vas avanzando en el desarrollo, podés ir actualizando un deployment local, observir, digamos, lo que va quedando, y eso mismo a su vez, lo podés exponer vía tailscale.
+
+<!-- L7 Second look at the published copy | 2026-12-24 -->
+
+Chey, podéis hacer una revisión más del diseño, no muy grande, pero hay algunas cositas como, no sé, para pasar de claro oscuro, meter un iconito, esas opciones de nabbar subrayadas, son bastante feas, algo modernito, algo que haría un diseñador. La IUX mejoró mucho, yo sé, esto que vos estás poniendo, que me estás poniendo compartiendo acá por DayScape, que es, no sé por qué me manda el principio de Hamilton, no es la main page, digamos.
+
+<!-- L8 Design review | 2026-12-24 -->
+
+Ademas de eso que te mencione, metele una review con criterio de designer ux/ui. No venimos mal para nada, pero mejor si pulimos
