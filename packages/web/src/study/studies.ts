@@ -23,11 +23,15 @@ export function progressOf(session: StudySession, studies: Studies): Progress {
   return JSON.stringify(done) === JSON.stringify(fresh) ? "untouched" : "started";
 }
 
-/** Where to go on: the last step opened, or the one after it when it was closed. Null when nothing is left. */
+/**
+ * Where to go on: the last step opened, or the first one after it that is not closed. At the end, the first one that was
+ * skipped. Null when every step is closed.
+ */
 export function nextStep(steps: readonly StudySession[], studies: Studies, last: string | null): { step: StudySession; started: boolean } | null {
+  const isOpen = (each: StudySession): boolean => progressOf(each, studies) !== "closed";
   const at = steps.findIndex(({ activity }) => activity === last);
   const step = steps[at];
-  if (step !== undefined && progressOf(step, studies) !== "closed") return { step, started: true };
-  const next = steps[at + 1];
+  if (step !== undefined && isOpen(step)) return { step, started: true };
+  const next = steps.slice(at + 1).find(isOpen) ?? steps.find(isOpen);
   return next === undefined ? null : { step: next, started: progressOf(next, studies) !== "untouched" };
 }

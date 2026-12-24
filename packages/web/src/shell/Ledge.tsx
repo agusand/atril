@@ -9,7 +9,7 @@ interface Props extends Omit<ActProps, "title" | "nextTitle"> {
   act: Act;
   /** Of the next step in its own stage, where the numbers start again. */
   nextPosition: number | null;
-  toRoute: Link;
+  toHome: Link;
 }
 
 /** Where everything rests: the thread of the session, and the way on. */
@@ -36,12 +36,12 @@ export function Ledge(props: Props): JSX.Element {
 }
 
 /** The last act has the way out of the session: first to close it, and then to the next step. */
-function WayOut({ session, state, dispatch, linkToStep, nextPosition, toRoute }: Props): JSX.Element {
+function WayOut({ session, state, dispatch, linkToStep, nextPosition, toHome }: Props): JSX.Element {
   const { next } = session.after;
   if (!state.closed) {
     return <button type="button" className="go" data-ready onClick={() => dispatch({ type: "close" })}>{texts.terminar.close(nameOfPlace(session, state.place))}</button>;
   }
   return next === null || nextPosition === null
-    ? <a className="go" data-lead {...toRoute}>{texts.toRoute}</a>
+    ? <a className="go" data-lead {...toHome}>{texts.toHome}</a>
     : <a className="go" data-lead {...linkToStep(next)}>{texts.nextStep(nextPosition)}</a>;
 }

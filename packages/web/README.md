@@ -20,11 +20,11 @@ A lectern in a room. The sheet with what to do now stands on a ledge, and the le
 
 - **Controls are one family.** The next step is a filled button. Secondary actions are `Tool`: an icon and its words, never underlined, with a surface only under the pointer and on at most one of each area. Underlining is for links inside a text. The icons are one set, in `src/shell/Icon.tsx`.
 
-`src/styles/tokens.css` is the source of colour, type and space, and replaces the values of `design/system.md`. Each act has its own stylesheet in `src/styles/`.
+`src/styles/tokens.css` is the source of colour, type, corners and space, with a closed scale of eight sizes, and replaces the values of `design/system.md`. Each act has its own stylesheet in `src/styles/`.
 
 ## Acts
 
-`/pasos` lists the steps, and all of them are open. `/` goes there until there is a home. A session has only the acts for which its activity has something (`src/study/acts.ts`):
+`/` is the home (`src/home/`): where one was, what to do now and what comes after. It says only what is in the content or was done while the page is open. The stages of the career that are not written yet come from the table in `docs/curriculum/<program>/README.md` (`build/career.ts`), until the program itself lists them. `/pasos` lists the steps, and all of them are open. A session has only the acts for which its activity has something (`src/study/acts.ts`):
 
 | Address, after `/estudio/<activity>/` | When it exists | One thing to do |
 | --- | --- | --- |

@@ -44,7 +44,7 @@
 /* Each knot is at the start of its stretch, so the first one is on the edge of the sheets, however many there are. */
 .thread { display: flex; list-style: none; max-inline-size: 58rem; }
 .thread li { flex: 1 1 0; min-inline-size: 0; position: relative; }
-.thread li:last-child { flex: none; }
+.thread li:last-child:not(:first-child) { flex: none; }
 .thread li:not(:last-child)::before {
   content: ""; position: absolute; inset-block-start: 0.85rem; inset-inline: 1.2rem 0.3rem;
   block-size: 3px; background: var(--ledge-lip);
@@ -145,7 +145,7 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
 }
 /* The word gives way to the place where one is. */
 @media (max-width: 900px) {
-  .app:not([data-act="ruta"]) .brand span { display: none; }
+  .app:not([data-act="ruta"], [data-act="inicio"]) .brand span { display: none; }
   .unsaved { white-space: nowrap; }
   /* The icons alone. The words stay for whoever listens to them. */
   .tools .tool { inline-size: var(--target); padding: 0; }
@@ -157,7 +157,7 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
   :root:has(.app[data-act="ruta"]) { --ledge-height: 7.4rem; }
   /* The mark, the step and the tools in one row, with the notice under them. */
   .lintel { flex-wrap: wrap; gap: 0 var(--space-2); padding: 0.4rem 0.75rem 0.2rem; }
-  .app:not([data-act="ruta"]) .where-title { display: none; }
+  .app:not([data-act="ruta"], [data-act="inicio"]) .where-title { display: none; }
   .brand { margin: 0; }
   .tools { margin-inline-start: auto; }
   .unsaved { order: 5; inline-size: 100%; margin: 0; justify-content: center; padding-block: 0.1rem 0.3rem; }
@@ -165,11 +165,11 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
   .ledge nav { flex: none; }
   .stop-name { display: none; }
   .thread { padding-inline: 0.5rem; }
-  .thread a[aria-current] .stop-name { display: block; position: absolute; inset-block-start: 1.75rem; }
-  .thread li:last-child a { inline-size: 0.9rem; min-inline-size: 0; }
-  .thread li:last-child a::before { content: ""; position: absolute; inset: 0 -0.5rem 0 -2rem; }
-  .thread li:last-child a[aria-current] .stop-name { inset-inline-end: 0; }
-  .thread a { min-block-size: 2.9rem; }
+  .thread a[aria-current] .stop-name { display: block; white-space: nowrap; position: absolute; inset-block-start: 1.75rem; }
+  .thread li:last-child:not(:first-child) a { inline-size: 0.9rem; min-inline-size: 0; }
+  .thread li:last-child:not(:first-child) a::before { content: ""; position: absolute; inset: 0 -0.5rem 0 -2rem; }
+  .thread li:last-child:not(:first-child) a[aria-current] .stop-name { inset-inline-end: 0; }
+  .thread a { inline-size: 100%; min-inline-size: 0; min-block-size: 2.9rem; }
   .stage { padding-inline: 0.5rem; }
 }
 /* A window with little height: the ledge stays in one row, with the knots, the name of where one is and the way on. */
@@ -182,7 +182,7 @@ table { border-collapse: collapse; margin-block-start: var(--space-3); }
   .ledge nav { flex: 1; }
   .thread li { flex: 0 0 2.75rem; }
   .thread li:has([aria-current]) { flex: 0 0 auto; }
-  .thread li:last-child a { inline-size: auto; min-inline-size: 2.75rem; }
+  .thread li:last-child:not(:first-child) a { inline-size: auto; min-inline-size: 2.75rem; }
   .thread li:not(:last-child)::before { display: none; }
   .thread a { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-block-size: var(--target); min-inline-size: 2.75rem; padding: 0 0.4rem; }
   .stop-name { display: none; }

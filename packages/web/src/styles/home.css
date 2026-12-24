@@ -1,0 +1,81 @@
+/* The home: the book on the ledge, one sheet with what to do now, and on the wall of the room what comes after. */
+.home { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); align-items: end; gap: clamp(1.75rem, 3.5vw, 3.5rem); inline-size: 100%; max-inline-size: var(--frame); margin-inline: auto; }
+.home[data-book] { grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr) minmax(16rem, 20rem); }
+/* It is as tall as what it says: a sheet left on the lectern, not a page to fill. */
+.here { min-block-size: min(34rem, 72vh); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.here > * { margin-block: 0; }
+.here > .quiet { max-inline-size: 38rem; }
+.what-for { font-family: var(--font-ui); }
+/* The book already says it. */
+@media (min-width: 1101px) { .home[data-book] .what-for { display: none; } }
+.pick-up { margin-block-start: var(--space-3); padding-inline-start: 1.1rem; border-inline-start: 3px solid var(--mine); }
+.pick-up .my-words { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-block: var(--space-1) var(--space-2); }
+.finished { margin-block-start: auto; padding-block-start: var(--space-3); }
+
+.beyond { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-5) var(--space-6); color: var(--room-ink); }
+.beyond h2 { color: inherit; }
+.coming { list-style: none; margin-block-start: var(--space-2); }
+.coming li + li { border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.coming a { display: grid; gap: 0.15rem; margin-inline: -0.75rem; padding: 0.7rem 0.75rem; border-radius: var(--round-press); text-decoration: none; }
+.coming strong { font: 700 var(--text-body) / 1.15 var(--font-text); }
+.coming span { font: 500 var(--text-small) / 1.3 var(--font-ui); }
+@media (hover: hover) { .coming a:hover { background: color-mix(in srgb, currentColor 9%, transparent); } }
+
+/* Every stage of the career, side by side like closed books; those that can be opened stand up. */
+.career { margin-block-start: auto; display: grid; gap: var(--space-2); font: 500 var(--text-small) / 1.35 var(--font-ui); }
+.career p + p { margin: 0; }
+.stages { display: flex; align-items: end; gap: 3px; block-size: 1.75rem; max-inline-size: 20rem; border-block-end: 2px solid currentColor; }
+.stages i { flex: 1; max-inline-size: 1rem; block-size: 0.7rem; background: color-mix(in srgb, currentColor 35%, transparent); border-radius: 1px 1px 0 0; }
+.stages i[data-ready] { block-size: 100%; background: currentColor; }
+
+/* The steps, as knots. Before beginning nothing is of the person, so nothing has their colour. */
+.of-steps li[data-reached]::before { background: var(--ledge-lip); }
+.of-steps li:has(> a[data-done])::before { background: var(--on-ledge-mine); }
+.of-steps a[data-progress="untouched"][aria-current] .knot { border-color: var(--on-ledge); outline-color: color-mix(in srgb, var(--on-ledge) 35%, transparent); }
+.of-steps a[data-progress="started"] .knot { border-color: var(--on-ledge-mine); }
+
+@media (min-height: 830px) and (min-width: 1301px) {
+  .home .books .book { --w: 15.25rem; --h: 22rem; }
+  .here { min-block-size: 37rem; }
+}
+@media (max-height: 830px) and (min-width: 901px) {
+  .home .sheet { min-block-size: min(31rem, 74vh); }
+  .beyond { padding-block: var(--space-3) var(--space-5); }
+  .pick-up .my-words { -webkit-line-clamp: 2; }
+}
+@media (max-width: 1100px) {
+  .home, .home[data-book] { grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem); }
+}
+/* A tablet upright: the book and the sheet stay on the ledge, and what comes after goes over them. */
+@media (min-width: 721px) and (max-width: 900px) and (min-height: 900px) {
+  .home, .home[data-book] { grid-template: "beyond" 1fr "here" auto / minmax(0, 1fr); }
+  .home[data-book] { grid-template: "beyond beyond" 1fr "book here" auto / 13.5rem minmax(0, 1fr); }
+  .home > .books { display: grid; grid-area: book; }
+  .home > .books > :not(:first-child) { display: none; }
+  .here { grid-area: here; min-block-size: 36rem; }
+  .home[data-book] .what-for { display: none; }
+  .beyond { grid-area: beyond; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; align-content: start; column-gap: var(--space-7); }
+  .career { grid-area: 1 / 2 / span 2; margin: 0; }
+}
+@media (max-width: 720px) {
+  .home, .home[data-book] { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0; }
+  .here { min-block-size: 0; gap: var(--space-3); padding-block-end: var(--space-5); border-radius: var(--round-sheet); }
+  .here .eyebrow span { display: block; margin: 0; }
+  .here h1 { text-wrap: wrap; }
+  .beyond { padding: var(--space-5) 0.75rem var(--space-5); }
+  /* The book, small, in the corner of the sheet. */
+  .home > .books { display: block; position: absolute; z-index: 1; inset-block-end: auto; inset-inline-end: 1.5rem; margin-block-start: 1rem; }
+  .home > .books > :not(:first-child), .home > .books figcaption { display: none; }
+  .home > .books .book { --w: 4.6rem; --h: 6.4rem; --d: 1rem; }
+  .home > .books .book-cover { padding: 0.6rem 0.3rem 0.3rem 0.7rem; box-shadow: inset 4px 0 0 var(--cover-dark); }
+  .home > .books .book-title { font-size: 0.8rem; }
+  .home > .books .book-authors { display: none; }
+  .home > .books .ribbon { inline-size: 1.5rem; block-size: 2.9rem; inset-inline-end: 0.6rem; inset-block-end: -0.3rem; font-size: 0.85rem; }
+  .home[data-book] .eyebrow, .home[data-book] h1 { padding-inline-end: 5.6rem; }
+}
+@media (max-height: 520px) {
+  .home, .home[data-book] { align-items: start; }
+  .home .sheet { min-block-size: 0; }
+  .home > .books { display: none; }
+  .home[data-book] .eyebrow, .home[data-book] h1 { padding-inline-end: 0; }
+}

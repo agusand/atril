@@ -15,6 +15,7 @@ import "./styles/text.css";
 import "./styles/compare.css";
 import "./styles/finish.css";
 import "./styles/route.css";
+import "./styles/home.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import programs from "virtual:study-programs";

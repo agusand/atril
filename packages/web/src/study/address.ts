@@ -1,7 +1,8 @@
 import { actsOf, type Act } from "./acts.ts";
 import type { Program, StudySession } from "./study-session.ts";
 
-/** The list of steps. `/` is kept for the home. */
+export const HOME = "/";
+/** The list of steps. */
 export const ROUTE = "/pasos";
 
 /** `act` is null when the address does not name one that this session has. */
@@ -16,7 +17,12 @@ export function stepsOf(programs: readonly Program[]): StudySession[] {
   return programs.flatMap(({ stages }) => stages.flatMap(({ steps }) => steps));
 }
 
-/** What an address opens. Null for anything that is not a step: there the route is shown. */
+/** The screen of an address. What is nowhere opens the home. */
+export function placeOf(programs: readonly Program[], path: string): Location | "home" | "steps" {
+  return locate(programs, path) ?? (/^\/pasos\/?$/.test(path) ? "steps" : "home");
+}
+
+/** The step that an address opens, if it is that of one. */
 export function locate(programs: readonly Program[], path: string): Location | null {
   const [, activity, name] = /^\/estudio\/([^/]+)(?:\/([^/]+))?\/?$/.exec(path) ?? [];
   const session = stepsOf(programs).find((step) => step.activity === activity);

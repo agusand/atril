@@ -153,7 +153,9 @@ it("one goes on where one was last, or with the next step after closing it", () 
   assert.deepEqual(nextStep(steps, closed, id), { step: after, started: false });
   assert.deepEqual(nextStep(steps, advanceStudies(after, closed, { type: "judge", judgement: "review" }), id), { step: after, started: true });
   const last = get(sessions, "variational.unit-closing");
-  assert.equal(nextStep(steps, advanceStudies(last, {}, { type: "close" }), last.activity), null);
+  assert.deepEqual(nextStep(steps, advanceStudies(last, {}, { type: "close" }), last.activity), { step: get(sessions, first), started: false });
+  const all = steps.reduce<Studies>((studies, step) => advanceStudies(step, studies, { type: "close" }), {});
+  assert.equal(nextStep(steps, all, last.activity), null);
 });
 
 describe("addresses", () => {

@@ -28,7 +28,8 @@
 .telling .asked.long { font-size: var(--text-asked); line-height: 1.2; }
 .pad { display: flex; flex-direction: column; gap: var(--space-3); padding: clamp(1.5rem, 3.4vw, 3.25rem) clamp(1.5rem, 3.4vw, 3.25rem) var(--space-5); background: var(--well); }
 .pad label { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
-.pad textarea { flex: 1; min-block-size: 11rem; border: 0; background: none; padding: 0; resize: none; field-sizing: content; }
+/* As tall as what is written, so that its button stays next to it. Alone, it takes the page. */
+.pad textarea { flex: none; min-block-size: 11rem; border: 0; background: none; padding: 0; resize: none; field-sizing: content; }
 .pad textarea:focus-visible { outline: none; }
 .pad:focus-within { box-shadow: inset 3px 0 0 var(--mine); }
 .aloud { display: grid; justify-items: start; gap: var(--space-3); }
@@ -39,10 +40,9 @@
 @keyframes breathe { from { transform: scaleX(0); } }
 .options { display: grid; gap: var(--space-3); padding-inline-start: 1.4rem; line-height: 1.35; }
 .pad > .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-.pad > .solid { align-self: start; }
 .pad .wager { flex: 1; margin: 0; align-content: start; grid-template-rows: auto; }
-.pad form.wager { grid-template-rows: auto 1fr auto; align-content: stretch; }
-.pad .wager textarea { block-size: 100%; max-block-size: none; }
+.pad > textarea:last-child { flex: 1; }
+.pad .wager textarea { min-block-size: 11rem; max-block-size: none; }
 .pad:has(.wager:not(form), .answer):focus-within { box-shadow: none; }
 .deliverables ul { padding-inline-start: 1.3rem; }
 /* The words shrink to what they say, to leave room for the answer under them. */

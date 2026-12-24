@@ -54,6 +54,13 @@ export function toRead(reading: BookReading, book: number): string {
   return reading.leaves[first.from]?.page == null ? what : `${what}, ${pagesOf(reading, { from: first.from, to: last.to })}`;
 }
 
+/** What a step has to read, in one line: "Goldstein secciones 2.1 a 2.3, págs. 34 a 45." */
+export function materialOf({ reading, optional }: StudySession): string {
+  if (reading?.kind === "book") return reading.books.map(({ authors, title }, i) => `${authors[0]?.split(" ").at(-1) ?? title}, ${toRead(reading, i)}.`).join(" ");
+  if (reading?.kind === "text") return texts.ruta.text;
+  return optional ? texts.ruta.optional : "";
+}
+
 /** Whether a number comes right after another: 3 after 2, or 2.4 after 2.3. */
 function follows(before: string, after: string): boolean {
   const [a, b] = [before.split("."), after.split(".")];

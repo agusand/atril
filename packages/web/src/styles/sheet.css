@@ -30,6 +30,15 @@
 .answer > div > * + * { margin-block-start: var(--space-3); }
 .answer h3 { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); margin-block-start: var(--space-5); }
 
+.app:is([data-act="inicio"], [data-act="ruta"]) .stage { display: flex; flex-direction: column; }
+.eyebrow { color: var(--ink-soft); font: 700 var(--text-small) / 1.3 var(--font-ui); }
+.eyebrow span { margin-inline-start: var(--space-3); font-weight: 500; }
+
+/* With more than one program, their names over everything that belongs to the one that is open. */
+.programs { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); inline-size: 100%; max-inline-size: var(--frame); margin: 0 auto var(--space-3); color: var(--room-ink); }
+.programs button { min-block-size: var(--target); padding: 0; border: 0; border-block-end: 3px solid transparent; background: none; font: 500 var(--text-small) / 1.2 var(--font-ui); }
+.programs button[aria-current] { border-color: currentColor; font-weight: 700; }
+
 @media (max-height: 910px) and (min-width: 901px) {
   .sheet:not(.recalling, .writing, .text-of-ours) { padding-block: 1.4rem 1.1rem; }
 }
@@ -41,10 +50,12 @@
   .index button { inline-size: auto; white-space: nowrap; padding: 0.35rem 0.8rem; border-inline-start: 0; border-block-end: 4px solid var(--line); }
 }
 @media (max-width: 720px) {
-  .asked.long .katex { font-size: 1em; }
+  .asked.long .katex { font-size: 0.93em; }
   .prose :is(td, th) { min-inline-size: 6.5rem; padding-inline-end: 0.8rem; font-size: var(--text-small); line-height: 1.35; }
   .prose blockquote { padding: var(--space-3) var(--space-4); font-size: var(--text-body); }
   .prose .katex-display > .katex, .answer .katex-display > .katex { font-size: 0.98em; }
+  .programs { flex-wrap: nowrap; overflow-x: auto; padding-inline: 0.75rem; }
+  .programs button { flex: none; }
 }
 @media (max-height: 520px) {
   .sheet:not(.recalling, .writing, .text-of-ours) { padding-block: 0.8rem 1rem; }

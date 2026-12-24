@@ -1,4 +1,5 @@
 import type { Act } from "./study/acts.ts";
+import type { Standing } from "./study/home.ts";
 import type { Prompt, Relation, Remark } from "./study/study-session.ts";
 
 /** Everything the interface says. What belongs to an activity comes from the content, never from here. */
@@ -24,6 +25,27 @@ const withoutBook: Readonly<Record<"text" | "nothing", Partial<Record<Act, strin
   text: { leer: "Leer el texto", reconstruir: "Tapar el texto" },
   nothing: { intentar: "Probar primero", reconstruir: "Hacerlo sin mirar" },
 };
+
+const list = new Intl.ListFormat("es", { type: "conjunction" });
+
+/** What one does in each act, for whoever has not seen one. */
+const ways = (reading: Reading): Partial<Record<Act, string>> => ({
+  retomar: "recordás lo que hace falta", intentar: "probás", leer: reading === "book" ? "leés con el libro" : "leés",
+  reconstruir: "lo contás sin mirar", comparar: "comparás",
+});
+/** What is left to do. */
+const pending: Partial<Record<Act, string>> = {
+  retomar: "contestar de memoria", intentar: "probar antes de leer", leer: "leer hasta el final", reconstruir: "contarlo sin mirar",
+  comparar: "compararlo", conversar: "la conversación",
+};
+/** The way back to where one was. */
+const resumes = {
+  empezar: "Empezar", retomar: "Seguir de memoria", intentar: "Seguir probando", leer: "Seguir leyendo", reconstruir: "Seguir sin mirar",
+  comparar: "Seguir comparando", conversar: "Seguir conversando", despues: "Seguir con las preguntas", terminar: "Ir a terminarlo",
+} as const satisfies Record<Act, string>;
+
+interface StageName { number: number; title: string }
+const howMany = (stages: number): string => (stages === 1 ? "Es una sola etapa." : `Son ${number(stages)} etapas.`);
 
 const relations = {
   strict: "Hace falta antes", recommended: "Ayuda", "acquired-during": "Se aprende acá", "deepened-later": "Vuelve más adelante", review: "Conviene repasarlo",
@@ -60,6 +82,7 @@ export const texts = {
   acts,
   go: (act: Act, reading: Reading): string => (reading === "book" ? goes[act] : withoutBook[reading ?? "nothing"][act] ?? goes[act]),
   goOn: "Seguir",
+  toHome: "Ir al inicio",
   toRoute: "Ver todos los pasos",
   nextStep: (n: number) => `Ir al paso ${n}`,
   session: "La sesión",
@@ -70,6 +93,7 @@ export const texts = {
   onPage: (n: number) => `la página ${n}`,
   sections: (count: number, names: string) => `${count === 1 ? "sección" : "secciones"} ${names}`,
   toRead: (what: string) => `Para hoy: ${what}`,
+  stepNumber: (n: number) => `Paso ${n}`,
   step: (n: number, total: number) => `Paso ${n} de ${total}`,
   questions: "Preguntas",
   aQuestion: (n: number) => `la pregunta ${n}`,
@@ -77,8 +101,34 @@ export const texts = {
   nextQuestion: "Siguiente pregunta",
   length: ({ amount, unit }: NonNullable<Prompt["length"]>) => `Con ${amountOf(amount, unit)} alcanza`,
 
+  inicio: {
+    programs: "Programas",
+    standing: { first: "Empezá por acá", resume: "Donde quedaste", next: "Lo que sigue", done: "Hasta acá está escrito" } as const satisfies Record<Standing["kind"], string>,
+    how: (acts: readonly Act[], reading: Reading) => `Así va una sesión: ${list.format(acts.flatMap((act) => ways(reading)[act] ?? []))}. Podés parar donde quieras.`,
+    readUntil: (place: string, last: string) => `Vas por ${place}, y la lectura llega hasta ${last}.`,
+    readAll: (last: string) => `Leíste hasta el final, ${last}.`,
+    missing: (acts: readonly Act[]) => `Te falta ${list.format(acts.flatMap((act) => pending[act] ?? []))}.`,
+    justBegun: "Recién lo empezás.",
+    onlyClose: "Ya podés cerrarlo.",
+    doubt: (step: string | null) => (step === null ? "Te quedó una duda" : `Te quedó una duda de «${step}»`),
+    wrote: (step: string | null) => (step === null ? "Escribiste" : `Escribiste en «${step}»`),
+    finished: "Terminaste",
+    after: "Después",
+    career: "La carrera entera",
+    /** Next to the description of the program, which already says what is written. */
+    stageOf: (stages: number, ready: readonly StageName[]) => (stages === ready.length ? howMany(stages) : `Es la etapa ${list.format(ready.map((stage) => String(stage.number)))} de ${stages}.`),
+    written: (stages: number, ready: readonly StageName[]) =>
+      stages === ready.length ? howMany(stages)
+        : `Son ${number(stages)} etapas. Por ahora podés estudiar en ${number(ready.length) === "un" ? "una" : number(ready.length)}: ${list.format(ready.map((stage) => `la ${stage.number}, ${stage.title}`))}. ${stages - ready.length === 1 ? "La otra todavía no está escrita" : "Las demás todavía no están escritas"}.`,
+    start: "Empezar",
+    goOn: (act: Act, place: string | null) => (act === "leer" && place !== null ? `Seguir en ${place}` : resumes[act]),
+    allDone: "Terminaste todos los pasos",
+    allDoneWhat: "Es todo lo que está escrito por ahora. Podés volver a cualquiera.",
+  },
   ruta: {
     open: "Se leen en este orden, pero podés entrar a cualquiera.",
+    stage: (n: number, total: number) => `Etapa ${n} de ${total}`,
+    current: "Estás acá.",
     goOn: (n: number, started: boolean) => `${started ? "Seguir con" : "Empezar"} el paso ${n}`,
     text: "Un texto nuestro, para leer acá.",
     optional: "Optativo.",

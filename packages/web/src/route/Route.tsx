@@ -1,7 +1,7 @@
 import type { JSX, RefObject } from "react";
 import type { Link } from "../navigation.ts";
 import { Cover, type CoverProps } from "../shell/Book.tsx";
-import { toRead } from "../shell/places.ts";
+import { materialOf } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { progressOf, type Studies } from "../study/studies.ts";
 import type { Program, Stage, StudySession } from "../study/study-session.ts";
@@ -10,45 +10,42 @@ import { texts } from "../texts.ts";
 const words = texts.ruta;
 
 interface Props {
-  programs: readonly Program[];
+  program: Program;
+  /** The step where the way on goes. */
+  current: string | null;
   studies: Studies;
   linkToStep: (activity: string) => Link;
   title: RefObject<HTMLHeadingElement | null>;
 }
 
 /** The steps of each stage, all open, with the books that they use. */
-export function Route({ programs, studies, linkToStep, title }: Props): JSX.Element {
+export function Route({ program, current, studies, linkToStep, title }: Props): JSX.Element {
   return (
-    <div className="route">{programs.flatMap(({ stages }) => stages).map((stage, i) => (
+    <div className="route">{program.stages.map((stage, i) => (
       <section key={stage.title} className="stage-of-study">
         <header>
+          <p className="eyebrow">{words.stage(stage.number, program.career.length)}</p>
           <h1 {...(i === 0 ? { ref: title } : {})} tabIndex={-1}>{stage.title}</h1>
           <Rich as="p" className="lead" html={stage.purpose} />
         </header>
-        <ol className="steps">{stage.steps.map((step, n) => <Step key={step.activity} step={step} number={n + 1} studies={studies} link={linkToStep(step.activity)} />)}</ol>
+        <ol className="steps">{stage.steps.map((step, n) => <Step key={step.activity} step={step} number={n + 1} isCurrent={step.activity === current} studies={studies} link={linkToStep(step.activity)} />)}</ol>
         <div className="shelf" aria-hidden="true">{booksOf(stage).map((book) => <Cover key={book.title} {...book} />)}</div>
       </section>
     ))}</div>
   );
 }
 
-function Step({ step, number, studies, link }: { step: StudySession; number: number; studies: Studies; link: Link }): JSX.Element {
+function Step({ step, number, isCurrent, studies, link }: { step: StudySession; number: number; isCurrent: boolean; studies: Studies; link: Link }): JSX.Element {
   const progress = progressOf(step, studies);
   return (
     <li data-progress={progress}>
-      <a {...link}>
+      <a {...link} aria-current={isCurrent ? "step" : undefined}>
         <span className="number" aria-hidden="true">{number}</span>
         <span className="step-title">{step.title}</span>
-        <span className="step-what">{whatOf(step)}{progress !== "untouched" && <em> {words.progress[progress]}</em>}</span>
+        <span className="step-what">{materialOf(step)}{progress !== "untouched" && <em> {words.progress[progress]}</em>}{isCurrent && <b> {words.current}</b>}</span>
       </a>
     </li>
   );
-}
-
-function whatOf({ reading, optional }: StudySession): string {
-  if (reading?.kind === "book") return reading.books.map(({ authors, title }, i) => `${authors[0]?.split(" ").at(-1) ?? title} ${toRead(reading, i)}.`).join(" ");
-  if (reading?.kind === "text") return words.text;
-  return optional ? words.optional : "";
 }
 
 /** Each book once, in the order in which it appears. */
@@ -62,7 +59,7 @@ export function RouteLedge({ next, linkToStep }: { next: { step: StudySession; s
   return (
     <footer className="ledge">
       <p>{words.open}</p>
-      {next !== null && <a className="go" data-ready {...linkToStep(next.step.activity)}>{words.goOn(next.step.place.position, next.started)}</a>}
+      {next !== null && <a className="go" data-ready={next.started || undefined} data-lead={!next.started || undefined} {...linkToStep(next.step.activity)}>{words.goOn(next.step.place.position, next.started)}</a>}
     </footer>
   );
 }

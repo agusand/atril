@@ -8,10 +8,10 @@ import { Mark } from "./Mark.tsx";
 import type { Mood } from "./mood.ts";
 import { Tool } from "./Tool.tsx";
 
-interface Props { session: StudySession | null; title: string; toRoute: Link; mood: Mood; onSwitchMood: () => void }
+interface Props { session: StudySession | null; title: string; toHome: Link; toRoute: Link; mood: Mood; onSwitchMood: () => void }
 
 /** Where one is, on the left, and what one can do from anywhere, on the right. Outside a session `session` is null. */
-export function Header({ session, title, toRoute, mood, onSwitchMood }: Props): JSX.Element {
+export function Header({ session, title, toHome, toRoute, mood, onSwitchMood }: Props): JSX.Element {
   const hand = useRef<HTMLDialogElement>(null);
   const [isOpen, setOpen] = useState(false);
   const handTitle = texts.hand.title(session?.reading?.kind === "text");
@@ -21,7 +21,7 @@ export function Header({ session, title, toRoute, mood, onSwitchMood }: Props): 
   };
   return (
     <header className="lintel">
-      <a className="brand" {...toRoute} aria-label={texts.toRoute}><Mark /><span>{texts.brand}</span></a>
+      <a className="brand" {...toHome} aria-label={texts.toHome}><Mark /><span>{texts.brand}</span></a>
       <p className="where-title">{title}</p>
       {session !== null && (
         <a className="tool step-tool" {...toRoute} data-tip={texts.toRoute}><Icon name="steps" /><span>{texts.step(session.place.position, session.place.steps)}</span></a>

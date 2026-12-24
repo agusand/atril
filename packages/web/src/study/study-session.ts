@@ -5,11 +5,17 @@ import type { FigureRequest } from "../figures/figures.ts";
  * parses YAML, Markdown or TeX, and nothing here or in the screens knows about a particular activity.
  */
 export interface Program {
+  id: string;
   title: string;
+  description: Html;
+  /** The stages that have something to study. */
   stages: readonly Stage[];
+  /** The titles of every stage of the career, also of those without anything written yet. */
+  career: readonly string[];
 }
 
-export interface Stage { title: string; purpose: Html; steps: readonly StudySession[] }
+/** `number` is its place in the career, from 1. */
+export interface Stage { number: number; title: string; purpose: Html; steps: readonly StudySession[] }
 
 /** One activity, as what there is to do in it. */
 export interface StudySession {
