@@ -1,12 +1,16 @@
-import type { Content, Evaluation, Part } from "academic-content";
+import type { Content, Evaluation, Part, Phase, Program } from "academic-content";
 
 /**
  * What each thing about which something can be recorded is called, by typed reference, and each evaluation. A prompt or a question is
  * called all that it asks, without its activity or evaluation, so that it only changes with its own words. A problem is called its name, in
  * the first line, and then all that it asks: see `nameIn`.
  */
-export function titlesOf({ activities, evaluations, exercises, concepts, works }: Content): Map<string, string> {
+export function titlesOf({ programs, activities, evaluations, exercises, concepts, works }: Content): Map<string, string> {
   const titles = new Map<string, string>();
+  for (const { id, title, route, alternativeRoutes = [] } of programs.values()) {
+    titles.set(`program:${id}`, title);
+    for (const phase of phasesOf([route, ...alternativeRoutes])) titles.set(`phase:${id}/${phase.id}`, phase.title);
+  }
   for (const { id, title, prompts = [] } of activities.values()) {
     titles.set(`activity:${id}`, title);
     for (const prompt of prompts) titles.set(`prompt:${id}/${prompt.id}`, prompt.text.trim());
@@ -32,6 +36,10 @@ export function titlesOf({ activities, evaluations, exercises, concepts, works }
     }
   }
   return titles;
+}
+
+function phasesOf(routes: readonly Program["route"][]): Phase[] {
+  return routes.flatMap((route) => route?.stages ?? []).flatMap(({ phases = [] }) => phases);
 }
 
 /** With its choices, because an answer can be only one of them, in an order that does not say which is right. */

@@ -140,10 +140,10 @@ export class ContentStore {
     return this.#first(() => true, "SELECT 1 FROM definition WHERE reference = ?", reference) ?? false;
   }
 
-  /** What an activity asks, or the questions of an evaluation, as typed references. A problem asks only itself. */
+  /** What an activity asks, or the questions of an evaluation, as typed references. Nothing else has anything inside that is asked. */
   askedIn(owner: string): string[] {
     const [kind, id] = owner.split(":");
-    if (kind === "exercise") return [];
+    if (kind !== "activity" && kind !== "evaluation") return [];
     const nested = kind === "activity" ? `prompt:${id}/` : `question:${id}/`;
     // Every reference that starts like that, since "0" is the character that follows "/".
     return this.#all(
@@ -191,6 +191,11 @@ export class ContentStore {
     return this.#all(
       (row) => referenceRow.parse(row).reference, "SELECT reference FROM program_scope WHERE program = ? ORDER BY position", program,
     );
+  }
+
+  /** What a program covers that can have texts: its activities, evaluations, problems and phases, and itself. */
+  ownersIn(program: string): string[] {
+    return this.scopeOf(program).filter((reference) => /^(?:activity|evaluation|exercise|phase|program):/.test(reference));
   }
 
   /** What became of old identifiers. It is read each time because another process may have stored newer content. */

@@ -6,9 +6,12 @@ import { mainFolder } from "./copies.ts";
 import { askerOf, isAsked, nameIn } from "./journal-rows.ts";
 import { ContentStore } from "./content-store.ts";
 import { PersonalStore, type HistoryQuery, type RecordResult } from "./personal-store.ts";
+import type { ProgramSummary, TextsQuery } from "./protocol.ts";
 import { leftByRestore, orExplainRestore } from "./restore.ts";
 import { StorageError } from "./storage.ts";
-import { followText, homesOf } from "./text-carry.ts";
+import { summaryOf } from "./summary.ts";
+import { followerOfTexts, followText } from "./text-carry.ts";
+import { listTexts, openDoubtsIn, type TextPage } from "./text-list.ts";
 import {
   changeRequest, judgedDetails, undoRequest,
   type ActivityValue, type JournalEntry, type ProblemValue, type ReadingValue, type Recorded, type SessionState, type StudyState,
@@ -58,7 +61,7 @@ export interface ProgramStudy extends ProgramProgress {
 }
 
 export type UnplacedWriting = Undecided<WritingState> & VersionOfText & Made & Asked & {
-  /** The activities, evaluations and problems of the program in which to show it. */
+  /** The activities, evaluations, problems and phases of the program in which to show it, or the program. */
   owners: readonly string[];
   /** What it was about, as it was called when it was written. */
   title: string | null;
@@ -117,14 +120,43 @@ export class Study {
       const old = this.#carryOver();
       const progress = this.#progressOf(program, old.states);
       if (progress === undefined) return undefined;
-      const owners = this.content.scopeOf(program).filter((reference) => /^(?:activity|evaluation|exercise):/.test(reference));
+      const owners = this.content.ownersIn(program);
       const restarts = this.#restarts();
       const withRestart = <Value>(items: readonly Progress<Value>[]) => items.map((item) => ({ ...item, restartedAt: restarts.get(item.reference) ?? null }));
       return {
-        ...progress, seq: this.#personal.history({ limit: 1 })[0]?.seq ?? 0,
+        ...progress, seq: this.#lastSeq(),
         activities: withRestart(progress.activities), problems: withRestart(progress.problems),
         sessions: [...this.#sessionsIn(owners, old.sessions), ...this.#openedIn(owners, restarts)], writings: this.#writingsIn(owners), unplaced: this.#unplacedIn(owners),
       };
+    });
+  }
+
+  /** The texts of a program or of all, by pages and with where each was written. Undefined if the content does not have the program. */
+  texts(query: TextsQuery): TextPage | undefined {
+    return this.#snapshot(() => {
+      if (query.program !== undefined && !this.content.isDefined(`program:${query.program}`)) return undefined;
+      return listTexts(query, this.content, this.#personal);
+    });
+  }
+
+  /** What was done of each program, with the detail of what was done since a moment. */
+  summary(since: number): { seq: number; programs: readonly ProgramSummary[] } {
+    return this.#snapshot(() => {
+      const { states, sessions } = this.#carryOver();
+      const restarts = this.#restarts();
+      const openDoubts = openDoubtsIn(this.content, this.#personal);
+      const programs = this.content.programs().map((program) => {
+        const scope = this.content.scopeOf(program.id);
+        const recordOf = this.#recordsIn(scope, states);
+        const details = this.#sessionsIn(scope.filter((reference) => reference.startsWith("exercise:")), sessions);
+        const outcomes = new Map(details.flatMap(({ detail, reference, value, occurredAt }) =>
+          (detail === "outcome" && value !== null && occurredAt > (restarts.get(reference) ?? 0) ? [[reference, value.outcome] as const] : [])));
+        return summaryOf(program, {
+          scope, since, openDoubts: openDoubts(program.id), activityOf: (id) => this.content.activity(id),
+          recordOf: (reference) => recordOf(reference)?.record, outcomeOf: (problem) => outcomes.get(problem) ?? null,
+        });
+      });
+      return { seq: this.#lastSeq(), programs };
     });
   }
 
@@ -139,8 +171,8 @@ export class Study {
   }
 
   /**
-   * What the learner wrote about an `activity:` or an `evaluation:` and what they ask, or about old identifiers that became
-   * them, in the order in which it was first written.
+   * What the learner wrote about something that has texts, such as an `activity:` or a `program:`, and what it asks, or about old identifiers
+   * that became them, in the order in which it was first written.
    */
   writings(owner: string): Writing[] {
     return this.#snapshot(() => (this.content.isDefined(owner) ? this.#writingsIn([owner]) : []));
@@ -169,6 +201,10 @@ export class Study {
 
   #snapshot<T>(work: () => T): T {
     return this.content.snapshot(() => this.#personal.snapshot(work));
+  }
+
+  #lastSeq(): number {
+    return this.#personal.history({ limit: 1 })[0]?.seq ?? 0;
   }
 
   #sessionsIn(owners: readonly string[], old: CarriedOver["sessions"]): SessionDetailShown[] {
@@ -247,14 +283,12 @@ export class Study {
   }
 
   #unplacedIn(owners: readonly string[]): UnplacedWriting[] {
-    const old = this.content.undefinedAmong(this.#personal.referencesWithTexts());
+    const { old, follow } = followerOfTexts(this.content, this.#personal);
     if (old.length === 0) return [];
-    const lineage = this.content.lineage();
-    const decisions = new Decisions(this.#personal.decisions());
     const texts = this.#personal.writingsOf(old);
     const wordingsOf = this.#wordingsOf(texts);
-    return texts.flatMap((text) => followText(text, decisions, lineage).suggestions.flatMap((suggestion) => {
-      const homes = homesOf(text, suggestion.successors, decisions, lineage).filter((home) => owners.includes(home));
+    return texts.flatMap((text) => follow(text).waiting.flatMap(({ suggestion, homes: all }) => {
+      const homes = all.filter((home) => owners.includes(home));
       const { occurredAt, utcOffset, changeId, apartFrom, titles, state: { reference } } = text;
       const last = titles.find((title) => title.reference === reference)?.title;
       return homes.length === 0 ? [] : [{
@@ -283,16 +317,20 @@ export class Study {
     return (text) => (lineage.isInUse(text.state.reference) ? [text.state.reference] : followText(text, decisions, lineage).shown);
   }
 
-  #progressOf(program: string, { carried }: CarryOver<StudyState>): ProgramProgress | undefined {
+  /** What each of these shows: its own record or, without one, that of the old identifiers that led to it. */
+  #recordsIn(scope: readonly string[], { carried }: CarryOver<StudyState>): (reference: string) => Carried<StudyState> | undefined {
+    const own = new Map(this.#personal.statesOf(scope).map((record) => [record.state.reference, { record, from: [] }]));
+    return (reference) => own.get(reference) ?? carried.get(reference);
+  }
+
+  #progressOf(program: string, old: CarryOver<StudyState>): ProgramProgress | undefined {
     if (!this.content.isDefined(`program:${program}`)) return undefined;
     const scope = this.content.scopeOf(program);
-    const own = new Map(this.#personal.statesOf(scope).map(({ state }) => [state.reference, state]));
+    const recordOf = this.#recordsIn(scope, old);
     const list = <Value>(kind: RegExp, valueOf: (state: StudyState) => Value | null): Progress<Value>[] =>
       scope.filter((reference) => kind.test(reference)).map((reference) => {
-        const recorded = own.get(reference);
-        const old = recorded === undefined ? carried.get(reference) : undefined;
-        const state = recorded ?? old?.record.state;
-        return { reference, value: state === undefined ? null : valueOf(state), carriedFrom: old?.from ?? [] };
+        const { record, from = [] } = recordOf(reference) ?? {};
+        return { reference, value: record === undefined ? null : valueOf(record.state), carriedFrom: from };
       });
     return {
       activities: list(/^activity:/, (state) => (state.field === "activity" ? state.value : null)),
@@ -314,11 +352,8 @@ export class Study {
   }
 
   #textSuggestions(): Suggestion[] {
-    const old = this.content.undefinedAmong(this.#personal.referencesWithTexts());
-    if (old.length === 0) return [];
-    const lineage = this.content.lineage();
-    const decisions = new Decisions(this.#personal.decisions());
-    return this.#personal.writingsOf(old).flatMap((text) => followText(text, decisions, lineage).suggestions);
+    const { old, follow } = followerOfTexts(this.content, this.#personal);
+    return this.#personal.writingsOf(old).flatMap((text) => follow(text).waiting.map(({ suggestion }) => suggestion));
   }
 
 }

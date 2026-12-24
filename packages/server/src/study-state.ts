@@ -3,7 +3,7 @@ import { z } from "zod";
 
 // What the learner can state, and the shape of each change. See "What is recorded" in the guide.
 
-type ReferencedKind = "activity" | "part" | "edition" | "concept" | "prompt" | "question" | "evaluation" | "exercise";
+type ReferencedKind = "activity" | "part" | "edition" | "concept" | "prompt" | "question" | "evaluation" | "exercise" | "phase" | "program";
 
 /** From the published schema, because the code of academic-content reads files and a browser cannot import it. */
 const entityReference = z.string().regex(new RegExp(contract.$defs.EntityReference.pattern), "Write a complete reference, such as \"part:book/first/ch1\".");
@@ -48,16 +48,21 @@ export type PlaceValue = z.infer<typeof placeValue>;
 const place = placeValue.optional();
 const text = z.string().max(20_000, "Write at most 20000 characters.").regex(/\S/, "Write something.");
 
-/** Something that the learner wrote. Only a doubt can be resolved. */
+/** Something that the learner wrote. Only a doubt can be resolved, and opened again. */
 export const writingValue = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.enum(["prediction", "explanation", "answer"]), text, place }),
+  z.strictObject({ kind: z.enum(["prediction", "explanation", "answer", "note"]), text, place }),
   z.strictObject({ kind: z.literal("doubt"), text, resolved: z.boolean(), place }),
 ]);
 export type WritingValue = z.infer<typeof writingValue>;
+export const writingKind = z.enum([...writingValue.options[0].shape.kind.options, "doubt"]);
 
-/** What each kind of text can be about. An explanation or a doubt fits an activity that asks nothing. What came out of a problem is an answer. */
+/**
+ * What each kind of text can be about. An explanation or a doubt fits an activity that asks nothing. What came out of a problem is an answer.
+ * A note answers nothing, so it can also be about a phase or a whole program.
+ */
 const subjects: Readonly<Record<WritingValue["kind"], readonly ReferencedKind[]>> = {
   prediction: ["prompt"], answer: ["prompt", "question", "exercise"], explanation: ["prompt", "activity"], doubt: ["activity", "exercise"],
+  note: ["activity", "exercise", "phase", "program"],
 };
 
 function hasRightSubject({ reference, value }: { reference: string; value: WritingValue | null }): boolean {
@@ -113,13 +118,13 @@ const reading = { field: z.literal("reading"), reference: referenceTo("part", "e
 const problem = { field: z.literal("problem"), reference: referenceTo("exercise") };
 const understanding = { field: z.literal("understanding"), reference: referenceTo("concept") };
 /** `writing` is an identifier made by the client, because there can be many texts about the same thing. */
-const writing = { field: z.literal("writing"), reference: referenceTo("activity", "prompt", "question", "exercise"), writing: z.uuid().toLowerCase() };
+const writing = { field: z.literal("writing"), reference: referenceTo("activity", "prompt", "question", "exercise", "phase", "program"), writing: z.uuid().toLowerCase() };
 /** What something can be recorded about. */
-export const recordableReference = referenceTo("activity", "part", "edition", "concept", "prompt", "question", "exercise");
+export const recordableReference = referenceTo("activity", "part", "edition", "concept", "prompt", "question", "exercise", "phase", "program");
 /** `successor` is null when nothing took the place of the old identifier. */
 const succession = { field: z.literal("succession"), reference: recordableReference, successor: recordableReference.nullable() };
-/** What asks something, and has the texts about it. */
-export const ownerReference = referenceTo("activity", "evaluation", "exercise");
+/** What has texts: what asks something, a phase or a program. */
+export const ownerReference = referenceTo("activity", "evaluation", "exercise", "phase", "program");
 
 /** The current value of an activity, a part, an edition, a concept or a problem. */
 export const studyState = z.discriminatedUnion("field", [
@@ -230,7 +235,7 @@ export const changeRequest = z.discriminatedUnion("field", [
   // when it is a new one.
   z.strictObject({ ...stamp, ...seen, ...writing, basedOn: z.uuid().toLowerCase().nullable(), value: writingValue.nullable() }).refine(hasRightSubject, {
     path: ["reference"],
-    error: 'A prediction is about a "prompt:", an answer about a "prompt:", a "question:" or an "exercise:", an explanation about a "prompt:" or an "activity:", and a doubt about an "activity:" or an "exercise:".',
+    error: 'A prediction is about a "prompt:", an answer about a "prompt:", a "question:" or an "exercise:", an explanation about a "prompt:" or an "activity:", a doubt about an "activity:" or an "exercise:", and a note about an "activity:", an "exercise:", a "phase:" or a "program:".',
   }),
 ]);
 export type ChangeRequest = z.infer<typeof changeRequest>;

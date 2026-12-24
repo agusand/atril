@@ -23,7 +23,7 @@ const statusNames: Readonly<Record<StudyState["value"]["status"], string>> = {
   "partially-read": "leído en parte", read: "leído", understood: "comprendido", "needs-review": "para repasar", postponed: "para más adelante", done: "hecho",
 };
 const kindNames: Readonly<Record<WritingState["value"]["kind"], string>> = {
-  prediction: "Predicción", answer: "Respuesta", explanation: "Explicación", doubt: "Duda",
+  prediction: "Predicción", answer: "Respuesta", explanation: "Explicación", doubt: "Duda", note: "Nota",
 };
 const actNames: Readonly<Record<NonNullable<Extract<SessionState, { detail: "act" }>["value"]>["act"], string>> = {
   begin: "empezar", recall: "recordar", try: "intentar", read: "leer", rebuild: "reconstruir", compare: "comparar", discuss: "conversar",
@@ -253,7 +253,7 @@ terminan en \`Z\`, están en hora universal: el dispositivo no dijo su diferenci
 
 - \`progreso.md\`: el estado de cada actividad, lectura y concepto, y cómo fue cada sesión, con la fecha en que lo anoté.
   Lo de una actividad que empecé de nuevo está desde esa vez, y lo de antes, en el historial.
-- \`escritos.md\`: mis predicciones, respuestas, explicaciones y dudas. Son Markdown, con las fórmulas en TeX entre \`$\`.
+- \`escritos.md\`: mis notas, predicciones, respuestas, explicaciones y dudas. Son Markdown, con las fórmulas en TeX entre \`$\`.
 - \`historial.jsonl\`: todos los cambios, también los deshechos y lo que borré. Cada línea es un objeto JSON.
 
 Leer, terminar una actividad, cómo me fue en ella y comprender un concepto se anotan por separado: ninguna de esas cosas implica otra.

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  activityValue, journalEntry, ownerReference, problemValue, readingValue, recordableReference, sessionState, studyState, suggestionReason, understandingValue, writingState,
+  activityValue, journalEntry, ownerReference, problemValue, readingValue, recordableReference, sessionState, studyState, suggestionReason, understandingValue, writingKind, writingState,
 } from "./study-state.ts";
 
 // What the service and its clients say to each other. A browser can import this module: it uses nothing of Node.
@@ -90,6 +90,42 @@ const askedAs = z.array(z.strictObject({ title: z.string(), isSure: z.boolean(),
 const writings = z.array(writingState.extend({ shownAt: reference, ...made, ...version, askedAs }));
 export const writingsAnswer = z.strictObject({ contentFingerprint, writings });
 
+const DIGITS = "(?:0|[1-9][0-9]{0,15})";
+export const textsQuery = z.strictObject({
+  /** Only those that the program has. */
+  program: z.string().optional(),
+  kind: writingKind.optional(),
+  /** Only the doubts that are not solved. */
+  open: z.literal("true").optional(),
+  /** All of them have to be in the text, in any order, also inside other words. Accents and capitals do not count. */
+  words: z.string().max(200, "Write at most 200 characters.").optional(),
+  /** The `next` of the page before, as it came. */
+  before: z.string().regex(new RegExp(`^${DIGITS}-${DIGITS}$`), 'Write the "next" of the page before, as it came.').optional(),
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+});
+export type TextsQuery = z.infer<typeof textsQuery>;
+/** The last changed first, by the clock of the learner. */
+export const textsAnswer = z.strictObject({
+  contentFingerprint,
+  texts: z.array(writingState.extend({
+    ...made, ...version,
+    /** What it is shown at today, as in `writings`. Empty while it waits for a decision, or when what it was about is gone. */
+    shownAt: z.array(reference).readonly(),
+    /** The activities, evaluations, problems, phases and programs in which to open it. Empty when nothing has it any more. */
+    owners: z.array(reference).readonly(),
+    /** What the first of its owners is called or, without any, what the one that it had was called. Null if nothing says it. */
+    title: z.string().nullable(),
+    /** What it was asked, with the words of when it last changed, in Markdown. Null when it answers nothing. */
+    asked: z.string().nullable(),
+    /** What the `where` of its place was called: the book and the chapter. */
+    placeTitle: z.string().nullable(),
+    /** The identifiers of the programs that have it. */
+    programs: z.array(z.string()).readonly(),
+  })).readonly(),
+  /** To ask for the next page, or null when this is the last one. */
+  next: z.string().nullable(),
+});
+
 const [actState, placeState, outcomeState, recallState, practiceState, answerState, hintState] = sessionState.options;
 const shown = { ...made, carriedFrom: z.array(reference) };
 
@@ -122,12 +158,37 @@ export const studyAnswer = z.strictObject({
   /** Those about something that is no longer in its activities, until the learner decides about them. */
   unplaced: z.array(writingState.extend({
     ...waiting, ...made, ...version, askedAs,
-    /** The activities, evaluations and problems of the program in which to show it. */
+    /** The activities, evaluations, problems and phases of the program in which to show it, or the program. */
     owners: z.array(reference),
     /** What it was about, as it was called when it was written. Null if nothing says it. */
     title: z.string().nullable(),
   })),
 });
+
+export const summaryQuery = z.strictObject({
+  /** From when to give what was `done`: UTC, in milliseconds since 1970. */
+  since: z.string().regex(/^\d{1,16}$/, "Write the milliseconds since 1970.").transform(Number),
+});
+/** How many are written, and how many were completed and skipped. What is skipped was not done. */
+const readingCount = { written: z.int(), completed: z.int(), skipped: z.int() };
+const programSummary = z.strictObject({
+  id: z.string(),
+  /** Its activities, each one once. */
+  readings: z.strictObject(readingCount),
+  /** The same of each edition that is the main work of some, in order of study. One that is read with two books is in both. */
+  books: z.array(z.strictObject({ edition: reference, ...readingCount })),
+  /** Those with everything that is not optional completed or skipped, and their problem done. They are since the last of those. */
+  closedPhases: z.array(z.strictObject({ reference, ...made })),
+  /** Those with something recorded, in order of study. `outcome` is how it went, since it was begun again, or null if the learner did not say. */
+  problems: z.array(z.strictObject({ reference, status: problemValue.shape.status, outcome: outcomeState.shape.value.unwrap().shape.outcome.nullable(), ...made })),
+  /** The doubts that are not solved. */
+  openDoubts: z.int(),
+  /** The activities completed, the chapters read and the problems done that are still so, since that moment, the last one first. */
+  done: z.array(z.strictObject({ field: z.enum(["activity", "reading", "problem"]), reference, ...made })),
+});
+export type ProgramSummary = z.infer<typeof programSummary>;
+/** What was done, in counts and dates. Something that two programs share is in both. */
+export const summaryAnswer = z.strictObject({ contentFingerprint, seq: z.int(), programs: z.array(programSummary) });
 
 const [activityState, readingState, understandingState, problemState] = studyState.options;
 export const suggestionsAnswer = z.strictObject({

@@ -1,6 +1,10 @@
 import { ownerOf, type Successor } from "academic-content";
-import { obstacleOf, type Decisions, type SuggestionReason, type Undecided } from "./carry-over.ts";
+import { Decisions, obstacleOf, type SuggestionReason, type Undecided } from "./carry-over.ts";
+import type { ContentStore } from "./content-store.ts";
+import { askerOf } from "./journal-rows.ts";
 import type { Lineage } from "./lineage.ts";
+import type { PersonalStore } from "./personal-store.ts";
+import type { RecordedWriting, WritingState } from "./study-state.ts";
 
 // A text says nothing about progress, so it never competes with others: an activity shows its own and all that reach it.
 // It goes along with a whole and equivalent successor. Anywhere else it waits for the decision that its state waits for.
@@ -18,6 +22,26 @@ interface Followed<State> {
   suggestions: readonly Undecided<State>[];
   /** Where it waits for a decision. */
   waits: readonly string[];
+}
+
+/** Where a text about an old identifier is shown, and what waits for a decision, each with what has it meanwhile. */
+interface FollowedText {
+  shown: readonly string[];
+  waiting: readonly { suggestion: Undecided<WritingState>; homes: readonly string[] }[];
+}
+
+/** The old identifiers that have texts, and how to follow each of those texts. */
+export function followerOfTexts(content: ContentStore, personal: PersonalStore): { old: readonly string[]; follow: (text: RecordedWriting) => FollowedText } {
+  const old = content.undefinedAmong(personal.referencesWithTexts());
+  const decisions = new Decisions(old.length === 0 ? [] : personal.decisions());
+  const lineage = content.lineage();
+  return {
+    old,
+    follow: (text) => {
+      const { shown, suggestions } = followText(text, decisions, lineage);
+      return { shown, waiting: suggestions.map((suggestion) => ({ suggestion, homes: homesOf(text, suggestion.successors, decisions, lineage) })) };
+    },
+  };
 }
 
 /** Follows a text of an old activity through the changes of the content. What is stored keeps its old identifier. */
@@ -61,13 +85,13 @@ export function followText<State extends { reference: string }>(
 }
 
 /**
- * The activities and evaluations in which to show a text that waits: those of what could take the place of what it was about or, if
- * nothing can, what its own activity is today.
+ * What has a text that waits: what asks, or is, what could take the place of what it was about or, if nothing can, what its own activity is
+ * today. The note of a phase that is gone goes to its program.
  */
-export function homesOf<State extends { reference: string }>(
+function homesOf<State extends { reference: string }>(
   { state, firstSource }: Followable<State>, successors: readonly Successor[], decisions: Decisions, lineage: Lineage,
 ): string[] {
-  if (successors.length > 0) return [...new Set(successors.map(({ reference }) => ownerOf(reference)?.owner ?? reference))];
+  if (successors.length > 0) return [...new Set(successors.map(({ reference }) => askerOf(reference) ?? reference))];
   const owner = ownerOf(state.reference)?.owner;
   if (owner === undefined) return [];
   if (lineage.isInUse(owner)) return [owner];

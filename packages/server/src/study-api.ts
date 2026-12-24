@@ -5,7 +5,8 @@ import { fail, unknownProgram, type Status } from "./answers.ts";
 import type { DailyCopies } from "./daily-copies.ts";
 import type { RecordResult, RefusalCode } from "./personal-store.ts";
 import {
-  backupsAnswer, historyAnswer, historyQuery, keepRequest, progressAnswer, recordAnswer, studyAnswer, suggestionsAnswer, writingsAnswer, writingsQuery,
+  backupsAnswer, historyAnswer, historyQuery, keepRequest, progressAnswer, recordAnswer, studyAnswer, suggestionsAnswer, summaryAnswer, summaryQuery,
+  textsAnswer, textsQuery, writingsAnswer, writingsQuery,
 } from "./protocol.ts";
 import type { Study } from "./study.ts";
 
@@ -44,6 +45,19 @@ export function addStudyRoutes(api: Hono, study: Study, copies: Pick<DailyCopies
     const { about } = query.data;
     if (!content.isDefined(about)) return fail(c, 404, "unknown-reference", "The content does not have it.");
     return c.json(writingsAnswer.parse({ contentFingerprint: contentFingerprint(), writings: study.writings(about) }));
+  });
+  api.get("/texts", (c) => {
+    const query = textsQuery.safeParse(c.req.query());
+    if (!query.success) return invalid(c, query.error);
+    const fingerprint = contentFingerprint();
+    const page = study.texts(query.data);
+    return page === undefined ? unknownProgram(c) : c.json(textsAnswer.parse({ contentFingerprint: fingerprint, ...page }));
+  });
+  api.get("/summary", (c) => {
+    const query = summaryQuery.safeParse(c.req.query());
+    if (!query.success) return invalid(c, query.error);
+    const fingerprint = contentFingerprint();
+    return c.json(summaryAnswer.parse({ contentFingerprint: fingerprint, ...study.summary(query.data.since) }));
   });
   api.get("/suggestions", (c) =>
     c.json(suggestionsAnswer.parse({ contentFingerprint: contentFingerprint(), suggestions: study.suggestions() })));

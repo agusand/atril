@@ -62,7 +62,7 @@ export function createApp({ study, copies, origins, webDirectory, log }: AppOpti
     const fingerprint = contentFingerprint();
     const program = content.program(c.req.param("program"));
     if (program === undefined) return unknownProgram(c);
-    const scope = content.scopeOf(program.id).filter((reference) => !reference.startsWith("evaluation:"));
+    const scope = content.scopeOf(program.id).filter((reference) => !/^(?:evaluation|phase|program):/.test(reference));
     const titles = content.titlesOf(scope);
     const all = [...titles].map(([reference, title]) => ({ reference, title }));
     const named = scope.map((reference) => ({ reference, title: nameIn(all, reference) ?? reference }));

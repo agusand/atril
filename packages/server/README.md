@@ -68,6 +68,8 @@ study.record({
 });
 study.undo({ changeId: another, deviceId, occurredAt, undoes: changeId });
 study.writings("activity:some.activity"); // what the learner wrote about it and what it asks
+study.texts({ words: "energia", limit: 50 }); // the texts of all the programs or of one, to look through and to search
+study.summary(since);                   // what was done of each program, in counts and dates
 study.suggestions();                    // old identifiers that need a decision
 study.history({ reference, limit: 50 });
 study.close();
@@ -111,7 +113,9 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | `GET /programs/:program` | Its routes, stages, phases, steps and areas, and the title of everything it covers, in order of study: see [The route](#the-route) |
 | `GET /programs/:program/study` | Everything that is recorded about it, to open the application with one request: see [below](#opening-a-program) |
 | `GET /programs/:program/progress` | Only the progress of all of that |
-| `GET /writings?about=activity:…` | What the learner wrote about an activity, an `evaluation:` and what they ask, or an `exercise:` |
+| `GET /writings?about=activity:…` | What the learner wrote about an activity, an `evaluation:` and what they ask, an `exercise:`, a `phase:` or a `program:` |
+| `GET /texts?program=…&kind=…&open=true&words=…&before=…&limit=…` | All the texts, the last changed first, to look through them and to search: see [below](#all-the-texts) |
+| `GET /summary?since=…` | What was done of each program, in counts and dates: see [below](#what-was-done) |
 | `GET /suggestions` | Old identifiers that wait for a decision |
 | `GET /history?reference=…&before=…&limit=…` | Changes, the newest first. 100, or up to 500 |
 | `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `newer` lists those that a newer version of Atril wrote, as `{ file, time, changes }`: to use them, update Atril. `second` is null when there is no second folder. Also `lastTry`, and `recoverCommand`: what to write in that computer to put back the last good copy. `outside` is the copy in another place, or null when it is not known (see [Copies](#copies)) |
@@ -138,7 +142,7 @@ A resource has `edition`, `parts` (empty for the whole edition), `role` and `not
 | --- | --- |
 | `activities`, `parts`, `concepts`, `problems` | The same as `progress`. Each activity and each problem also has `restartedAt` |
 | `sessions` | Each detail of a session that has a value: see [How a session goes](#how-a-session-goes) |
-| `writings` | The same as `GET /writings`, for all its activities, their evaluations and its problems |
+| `writings` | The same as `GET /writings`, for all its activities, their evaluations, its problems and its phases, and for the program itself |
 | `unplaced` | The texts about something that its activities no longer have: see below |
 | `seq` | The last change that is in the answer. If `GET /history?limit=1` has a later one, something changed |
 
@@ -146,11 +150,50 @@ A resource has `edition`, `parts` (empty for the whole edition), `role` and `not
 
 **`unplaced`** has the texts whose prompt or question was replaced by something that is not the same, was retired or is gone. They are not in `writings`. Besides what a text has, each one says:
 
-- `owners`: the activities and evaluations of the program in which to show it;
+- `owners`: the activities, evaluations, problems and phases of the program in which to show it, or the program;
 - `title`: what it was about, as it was called when it was written;
 - `reason` and `successors`: why it waits and what the learner can decide, as in `GET /suggestions`. See [Identifiers that changed](#identifiers-that-changed).
 
 It leaves this list when the learner accepts it for a successor, and then it is in `writings`, or declines it. It can be edited and deleted meanwhile. The texts of an activity that was retired have no step in which to show them: they are only in `GET /suggestions`.
+
+### All the texts
+
+`GET /texts` gives what the learner wrote, the last changed first by their own clock. All its parameters are optional and go together:
+
+| Parameter | Leaves only |
+| --- | --- |
+| `program` | Those that a program has. Without it, also those about something that no program has any more |
+| `kind` | Those of a [kind](#what-the-learner-writes) |
+| `open=true` | The doubts that are not solved |
+| `words` | Those that have all these words, in any order and also inside others: `integral` finds `integrales`. Accents and capitals do not count, so `ano` finds `año`. It looks in what the learner wrote, formulas included, and not in titles. At most 200 characters |
+| `limit` | The first 50, or up to 200 |
+| `before` | Those that follow: the `next` of the page before, as it came. `next` is null in the last page |
+
+Besides what a text has, without `askedAs`, each one says:
+
+- `shownAt`: what it is shown at today, as a list. It is empty while the text waits for a decision, or when what it was about is gone;
+- `owners`: the activities, evaluations, problems, phases and programs in which to open it. It is empty when nothing has it any more;
+- `title`: what the first of them is called today or, without any, what it was called;
+- `asked`: what it was asked, with the words of when it last changed, or null when it answers nothing;
+- `placeTitle`: the book and the chapter of its `place`;
+- `programs`: the programs that have it.
+
+A text that changes between two pages goes to the front and is not repeated. The others are neither repeated nor lost.
+
+### What was done
+
+`GET /summary` gives the `seq` of the last change and, for each program:
+
+| Field | Has |
+| --- | --- |
+| `readings` | How many activities are `written`, and how many were `completed` and `skipped`. What is skipped was not done |
+| `books` | The same of each edition that is the main work (`core`) of some activity. One that is read with two books is in both, so these do not add up to `readings` |
+| `closedPhases` | Those with every step that is not optional completed or skipped, and their problem `done`. The date is that of the last of those |
+| `problems` | Those with something recorded: their `status` and, apart, how it went (`outcome`) since it was begun again, or null |
+| `openDoubts` | How many doubts are not solved |
+| `done` | The activities completed, the chapters read and the problems done, the last one first, since the moment `since` (UTC, in milliseconds). The client groups them by weeks |
+
+It comes from what is recorded now, so what was undone or begun again is not there. **A date is when it was recorded**, which can be long after reading, as when somebody marks at once what they had read before. Something that two programs share is in both. There are no percentages, streaks or study time, on purpose.
 
 ### Changes and errors
 
@@ -263,8 +306,13 @@ A text is a change with `field: "writing"`. The client makes its identifier, `wr
 | `answer` | A `prompt:`, a `question:` of an evaluation, or an `exercise:`: what came out, or where one got stuck |
 | `explanation` | A `prompt:`, or an `activity:` that does not ask for it |
 | `doubt` | An `activity:` or an `exercise:`. It is the only one that can be `resolved` |
+| `note` | An `activity:`, an `exercise:`, a `phase:` or a whole `program:`. It answers nothing |
 
-It is linked to the identifier of what was asked, never to its wording or position. `place` is optional and says [where in the material](#places). Text is Markdown, with at most 20,000 characters.
+**A doubt is solved, and opened again, with an edit** that only changes `resolved`. As any other, it can be undone.
+
+**A version from before the notes does not open a study that has one**, and says `newer-database`: update it, and never put an older copy in its place. If the note was deleted or undone it can open it, except when a deleted one was about a phase or a program, but not its history nor its export.
+
+A text is linked to the identifier of what was asked, never to its wording or position. `place` is optional and says [where in the material](#places). Text is Markdown with formulas in TeX, as it was typed, with at most 20,000 characters.
 
 **Every change of a text says what the learner had in view.** `basedOn` is the `changeId` that came with the text, or that of the last change that the client made to it, whether it was answered or not. It is `null` for a new one. The service decides in one transaction:
 
@@ -367,7 +415,7 @@ Whether an old value is shown depends on the equivalence that the author wrote. 
 - They never compete. An identifier shows its own texts and all those that reach it. `shownAt` says where each one is today, and `reference` where it was written.
 - They go along with a whole successor with `full` equivalence, whatever was decided about its state. Anywhere else they are suggestions, and wait for the same decision about those two identifiers. That decision holds when the text is edited later, because it is still the same one. A new text is asked about again.
 
-What a prompt or a question became follows from its activity or evaluation, as a chapter follows its edition.
+What a prompt or a question became follows from its activity or evaluation, as a chapter follows its edition and a phase its program. The notes of a phase that was retired wait in its program.
 
 ## When something fails
 
@@ -400,6 +448,16 @@ It assumes thousands of units and decades of changes. Measured on the developer'
 | Progress of the program | 0.3 s |
 | Everything of the program to open it, with 3,000 texts of 1,500 characters and 15,000 details of sessions (7 MB) | 1.4 s |
 | Record a change | 7 ms |
+
+With 5,000 texts of 1,500 characters over the real program, through the API:
+
+| Operation | Time |
+| --- | --- |
+| `GET /texts`, a page of 50 or of 200, with or without words | 0.3 s |
+| `GET /texts?open=true`, with 800 open doubts | 0.1 s |
+| `GET /summary` | 0.1 s |
+
+Each search reads all the texts, so it grows with them, and there is no index that could say something else than they do. The service answers nothing else meanwhile: an application that searches while one types has to wait for a pause.
 
 Copies, at 50 changes a day with a text of 1,500 characters in one of every five:
 
@@ -480,7 +538,7 @@ Still without a place to be recorded:
 - "needs review" for readings;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: tutor and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;

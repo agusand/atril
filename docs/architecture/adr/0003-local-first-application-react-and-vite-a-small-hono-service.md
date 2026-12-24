@@ -1,12 +1,12 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:3@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:3@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0003: Local-first application: React and Vite, a small Hono service, SQLite for personal state and Markdown notes
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: superseded by [ADR 0068](0068-local-first-application-react-and-vite-a-small-hono-service.md)
+- Revision: 2
 
 ## Context
 
@@ -58,7 +58,7 @@ The computer must be on until offline study arrives in story 28. node:sqlite is 
 ## Supersession chain
 
 - Supersedes: none
-- Superseded by: none
+- Superseded by: [ADR 0068](0068-local-first-application-react-and-vite-a-small-hono-service.md)
 
 ## Provenance
 

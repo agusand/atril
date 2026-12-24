@@ -1,11 +1,11 @@
 import type { Activity, Area, Content, Part, Program, Resource, Stage } from "academic-content";
 
 /**
- * The activities of a program and their evaluations, its problems, the editions and parts they use and the concepts they treat or need,
+ * A program, its phases, its activities and their evaluations, its problems, the editions and parts they use and the concepts they treat or need,
  * as typed references and in order of study. What an activity only connects with is not included: it belongs to other moments or programs.
  */
 export function scopeOf(program: Program, content: Content): string[] {
-  const scope = new Set<string>();
+  const scope = new Set([`program:${program.id}`]);
   const concepts = (ids: readonly string[] = []) => ids.forEach((id) => scope.add(`concept:${id}`));
   const needs = (list: Activity["prerequisites"] = []) =>
     list.filter(({ target }) => target.startsWith("concept:")).forEach(({ target }) => scope.add(target));
@@ -40,6 +40,7 @@ export function scopeOf(program: Program, content: Content): string[] {
     needs(prerequisites);
     for (const step of steps) activity(step.activity);
     for (const phase of phases) {
+      scope.add(`phase:${program.id}/${phase.id}`);
       for (const step of phase.steps ?? []) activity(step.activity);
       if (phase.closing !== undefined) problem(phase.closing);
     }

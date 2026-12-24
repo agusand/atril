@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 67 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 69 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -34,13 +34,13 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 - proposed: 0
 - adopted: 60
-- superseded: 1
-- revoked: 6
+- superseded: 2
+- revoked: 7
 - rejected: 0
 
 - [ADR 0001: Run Gentle Shell as the tutor engine, over RPC, behind a local service](adr/0001-run-gentle-shell-as-the-tutor-engine-over-rpc-behind-a-local.md) - adopted
 - [ADR 0002: Write academic programs as versioned YAML files with a shared catalogue](adr/0002-write-academic-programs-as-versioned-yaml-files-with-a-share.md) - adopted
-- [ADR 0003: Local-first application: React and Vite, a small Hono service, SQLite for personal state and Markdown notes](adr/0003-local-first-application-react-and-vite-a-small-hono-service.md) - adopted
+- [ADR 0003: Local-first application: React and Vite, a small Hono service, SQLite for personal state and Markdown notes](adr/0003-local-first-application-react-and-vite-a-small-hono-service.md) - superseded by [ADR 0068](adr/0068-local-first-application-react-and-vite-a-small-hono-service.md)
 - [ADR 0004: Atril artboards keep their own inline copy of tokens, base CSS and demo script](adr/0004-atril-artboards-keep-their-own-inline-copy-of-tokens-base-cs.md) - adopted
 - [ADR 0005: Keep personal-store.ts as one file of 327 lines](adr/0005-keep-personal-store-ts-as-one-file-of-327-lines.md) - adopted
 - [ADR 0006: Keep acts.css as one file of about 300 lines](adr/0006-keep-acts-css-as-one-file-of-about-300-lines.md) - revoked
@@ -65,7 +65,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0025: Translate what the service says with a table of sentences in deploy](adr/0025-translate-what-the-service-says-with-a-table-of-sentences-in.md) - adopted
 - [ADR 0026: Write the five session details out in each schema list instead of generating the lists](adr/0026-write-the-five-session-details-out-in-each-schema-list-inste.md) - adopted
 - [ADR 0027: Keep the rule that chooses the version of a text inside personal-store.ts](adr/0027-keep-the-rule-that-chooses-the-version-of-a-text-inside-pers.md) - adopted
-- [ADR 0028: Keep the walk over texts of old identifiers in both #unplacedIn and #textSuggestions](adr/0028-keep-the-walk-over-texts-of-old-identifiers-in-both-unplaced.md) - adopted
+- [ADR 0028: Keep the walk over texts of old identifiers in both #unplacedIn and #textSuggestions](adr/0028-keep-the-walk-over-texts-of-old-identifiers-in-both-unplaced.md) - revoked
 - [ADR 0029: Keep the small record helper in both session-state.ts and records.ts](adr/0029-keep-the-small-record-helper-in-both-session-state-ts-and-re.md) - adopted
 - [ADR 0030: When a question was split into several, and the person moves an old text to one of its successors, should the browser keep offering that text for the other successors? `apply` removes it from `unplace](adr/0030-when-a-question-was-split-into-several-and-the-person-moves.md) - adopted
 - [ADR 0031: Keep the limit of a passage title in translate.ts as well as in the schema of the service](adr/0031-keep-the-limit-of-a-passage-title-in-translate-ts-as-well-as.md) - adopted
@@ -105,3 +105,5 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0065: Keep translate.ts as one file now that it also records marks, hints and problems](adr/0065-keep-translate-ts-as-one-file-now-that-it-also-records-marks.md) - adopted
 - [ADR 0066: Keep the E07 table of 06-10.md and the related map documents as they are while the stage 7 reading plan carries the choice and order of readings](adr/0066-keep-the-e07-table-of-06-10-md-and-the-related-map-documents.md) - adopted
 - [ADR 0067: The mandatory policy 'Strong typing' forbids escape hatches that silence the type checker. The prototype has three: `parse(...) as T` in construir.ts, over five hand-written interfaces that repeat the](adr/0067-the-mandatory-policy-strong-typing-forbids-escape-hatches-th.md) - adopted
+- [ADR 0068: Local-first application: React and Vite, a small Hono service, and SQLite for the personal state and the notes](adr/0068-local-first-application-react-and-vite-a-small-hono-service.md) - adopted
+- [ADR 0069: Keep the listing of a program's phases in both titles.ts and summary.ts](adr/0069-keep-the-listing-of-a-program-s-phases-in-both-titles-ts-and.md) - adopted

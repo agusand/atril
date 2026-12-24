@@ -177,7 +177,7 @@ describe("what the learner writes", () => {
   const invalid: { name: string; request: object; code?: string; says: RegExp }[] = [
     { name: "a blank text", request: here(1, doubt(" \n")), says: /text/ },
     { name: "a text that is too long", request: here(1, doubt("x".repeat(20_001))), says: /20.?000/ },
-    { name: "an unknown kind", request: here(1, { ...good, kind: "note" }), says: /kind/ },
+    { name: "an unknown kind", request: here(1, { ...good, kind: "mood" }), says: /kind/ },
     { name: "something else that is resolved", request: here(1, { ...good, kind: "prediction" }), says: /resolved/ },
     { name: "a page of nowhere", request: here(1, { ...good, place: { page: "39" } }), says: /where/ },
     { name: "a text that is not of an activity", request: write("concept:force", 1, good), says: /activity:/ },

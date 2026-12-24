@@ -206,7 +206,7 @@ describe("decisions through later changes of the content", () => {
     assert.deepEqual(study.suggestions().map(({ reference, reason }) => ({ reference, reason })), [{ reference: "activity:x", reason: "already-recorded" }]);
   });
 
-  it("are about what has a record: not about an edition whose chapters have it, nor about a program", async (t) => {
+  it("are about what has a record: not about an edition whose chapters have it, nor about a program without notes, nor a stage", async (t) => {
     const { study, write } = await ready(t);
     record(study, 1, part("book/first/ch1", { status: "read" }));
     const resources = [{ edition: "book/second", parts: ["ch1"] }];
@@ -218,7 +218,8 @@ describe("decisions through later changes of the content", () => {
     await study.content.refresh();
     const about = (reference: string, successor: string) => ({ ...stamp(2), field: "succession", reference, successor, value: { decision: "declined" } });
     refused(study.record(about("edition:book/first", "edition:book/second")), "nothing-recorded", /edition "book\/first"/);
-    refused(study.record(about("program:old", "program:physics")), "invalid-request", /reference/);
+    refused(study.record(about("program:old", "program:physics")), "nothing-recorded", /program "old"/);
+    refused(study.record(about("stage:old/start", "stage:physics/start")), "invalid-request", /reference/);
     assert.equal(study.history().length, 1);
     record(study, 2, { ...about("part:book/first/ch1", "part:book/second/ch1") });
     assert.equal(shown(study, "physics", "part:book/second/ch1").value, null);

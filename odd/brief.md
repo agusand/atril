@@ -2369,3 +2369,7 @@ Con respecto a la pantalla nueva: No estoy seguro. Hay algo que no me cierra. Ti
 <!-- L21 After using the prototype (design/prototipo) | 2026-12-24 -->
 
 Ok, mejoro mucho, se ve lindo, creo que vamos por bunen camino. No se si hay, pero me gustaria algo tipo: "Lo que tenes que saber al terminar", para una fase o incluso poara cada item
+
+<!-- L22 Where the notes are kept, after being told that it changes the earlier choice of Markdown files (decision 3), with a table of what each option gives | 2026-12-24 -->
+
+(¿Dónde querés que se guarden tus notas?) En Atril, con exportación (recomendada)

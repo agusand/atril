@@ -1,12 +1,13 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:28@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:28@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0028: Keep the walk over texts of old identifiers in both #unplacedIn and #textSuggestions
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: revoked
+- Reason: Its limit was reached: the list of texts was a third consumer of the texts of old identifiers, so the walk now lives once in followerOfTexts (packages/server/src/text-carry.ts).
+- Revision: 2
 
 ## Context
 
@@ -55,7 +56,7 @@ No policy applies: No active policy requires merging repeated wiring between two
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent review-architect-my1brivt-5l-y1rt
+- Recorded by: agent el-gentleman
 - Source: manual
 
 ## Reconsideration

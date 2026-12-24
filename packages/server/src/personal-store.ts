@@ -325,6 +325,17 @@ export class PersonalStore {
 
   /** The texts about these typed references, in the order in which each was first written. */
   writingsOf(references: readonly string[]): RecordedWriting[] {
+    return this.#texts("state.reference IN (SELECT value FROM json_each(?))", JSON.stringify(references));
+  }
+
+  /** All the texts, or only those of a kind, or the doubts that are not solved, in that same order. */
+  texts({ kind, isOpen }: { kind?: WritingValue["kind"] | undefined; isOpen: boolean }): RecordedWriting[] {
+    // A doubt says whether it is solved, and nothing else does.
+    const open = isOpen ? "state.value ->> 'resolved' = 0" : "true";
+    return kind === undefined ? this.#texts(open) : this.#texts(`${open} AND state.value ->> 'kind' = ?`, kind);
+  }
+
+  #texts(which: string, ...values: readonly string[]): RecordedWriting[] {
     const decode = decodeState((state) => writingState.parse(state));
     return this.#all(
       (row) => {
@@ -338,9 +349,9 @@ export class PersonalStore {
            SELECT change.apart_from FROM version JOIN change ON change.field = 'writing' AND change.item = version.item WHERE change.apart_from IS NOT NULL
          ) SELECT min(seq) FROM change WHERE field = 'writing' AND item IN (SELECT item FROM version)
        ) AS first_source
-       FROM (${STATES} WHERE ${IS_TEXT} AND state.reference IN (SELECT value FROM json_each(?))) AS text
+       FROM (${STATES} WHERE ${IS_TEXT} AND ${which}) AS text
        JOIN change AS first ON first.seq = (SELECT min(seq) FROM change WHERE field = 'writing' AND item = text.item) ORDER BY first.seq`,
-      JSON.stringify(references),
+      ...values,
     );
   }
 
