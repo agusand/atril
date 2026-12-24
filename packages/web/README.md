@@ -60,6 +60,7 @@ An act that already gave what it is for fills its knot and lights the way on. No
 | `translate.ts` | From that to a session, and from what the person does to changes. The study does not know the names of the screens |
 | `load.ts`, `service.ts` | Everything of a program in one request, and the rest of the API |
 | `outbox.ts`, `shelf.ts`, `browser-vault.ts` | What waits, and where the browser keeps it |
+| `erased.ts` | The texts that the person deleted while the page is open, to bring them back |
 | `desk-memory.ts` | What this browser remembers of the screen and of the device, which is not sent |
 | `bring-over.ts` | Reads what older applications kept in the browser. It can go when none has it any more |
 | `turns.ts` | When each change can be sent, and what to do when the service refuses or fails |
@@ -76,7 +77,9 @@ An act that already gave what it is for fills its knot and lights the way on. No
 
 - **The same text changed in two places.** Each change of a text says on which one it is based. If the text had changed, the service keeps both and says where this one is, and both are shown. Each browser goes on with its own, so nothing changes under the hands of the person, and only the person takes one away.
 - **A mark** (the page, how it went) has one value, and the service keeps the last one that arrives. So after a time without connection the keeper first asks what there is, and does not send a mark that is older. Between asking and sending, another device could still change it.
-- **An older study in the place of the last one.** The keeper remembers the last change that it saw of the journal. If the study does not have it, the texts that were in view are offered to be saved again.
+- **A text deleted by mistake** can be brought back below its place until the page is loaded again. It is recorded once more with the same name, like any other change, so it also works without connection and never goes over what another device wrote since.
+- **Stopping halfway** is recorded as `partially-completed`, and the step stays open: only ending at the last page counts as finished.
+- **An older study in the place of the last one.** The keeper remembers the last change that it saw of the journal. If the study does not have it, the texts that were in view are offered to be saved again. They never go over what is there by then: each one is added next to it.
 - **A question that changed or went away.** Its texts are shown in the step, with the question as it was, until the person moves them to the new one or puts them aside.
 - **Beginning a step again** records `pending` for its activity and deletes nothing. What was done before that moment belongs to another time, and the texts are in the drawer.
 - **An older application.** The build takes the fingerprint of the content, and each change says it. When the service has another one, the person is offered to load the page again.

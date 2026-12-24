@@ -6,7 +6,7 @@ import { indexOfPlace, materialOf, nameOfPlace, toRead } from "../shell/places.t
 import { Rich } from "../shell/Rich.tsx";
 import { actsOf, allActs } from "../study/acts.ts";
 import { stepsOf } from "../study/address.ts";
-import { comingAfter, pendingOf, standingOf, threadToPickUp, type Standing, type Thread } from "../study/home.ts";
+import { actToResume, comingAfter, pendingOf, standingOf, threadToPickUp, type Standing, type Thread } from "../study/home.ts";
 import { placesOf } from "../study/session-state.ts";
 import { progressOf, sessionOf, type Studies } from "../study/studies.ts";
 import type { Program, StudySession } from "../study/study-session.ts";
@@ -145,6 +145,6 @@ export function HomeLedge({ program, studies, last, linkToStep, toSteps }: HomeP
 function wayIn(kind: Standing["kind"], step: StudySession, studies: Studies): string {
   if (kind === "first") return words.start;
   if (kind === "next") return texts.nextStep(step.place.position);
-  const { act, place } = sessionOf(step, studies);
-  return words.goOn(act ?? actsOf(step)[0] ?? "terminar", step.reading?.kind === "book" ? nameOfPlace(step, place) : null);
+  const { place } = sessionOf(step, studies);
+  return words.goOn(actToResume(step, studies), step.reading?.kind === "book" ? nameOfPlace(step, place) : null);
 }

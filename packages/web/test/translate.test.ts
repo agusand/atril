@@ -27,6 +27,9 @@ describe("a question of a text of ours", () => {
     }]);
     const state = sessionFrom(session, doubted.records, null);
     assert.deepEqual([state.written, state.doubts, state.others], [{ [about]: "la respuesta" }, [{ place: about, text: "la duda", at: 2 }], []]);
+    // Of another version one knows of which of the two it is.
+    const elsewhere = apply(doubted.records, { fact: { field: "writing", reference: `activity:${session.activity}`, writing: "x", value: { kind: "doubt", text: "vieja", resolved: false, place: { where: about } } }, occurredAt: 1, changeId: "x" });
+    assert.deepEqual(sessionFrom(session, elsewhere, null).others, [{ id: "x", about, text: "vieja", at: 1, isDoubt: true }]);
     // Each one goes on by itself, also for what this browser remembers.
     const edited = after(session, doubted.records, { type: "write", about, text: "otra respuesta" }, 3);
     assert.deepEqual(edited.facts.map((fact) => fact.field === "writing" && fact.writing), ["text-1"]);

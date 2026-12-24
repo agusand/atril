@@ -17,6 +17,14 @@ it("the way on names a book only when there is one", () => {
   assert.deepEqual([texts.go("leer", "book"), texts.go("leer", "text")], ["Abrir el libro", "Leer el texto"]);
 });
 
+it("the day when something was written is the one of the person, and the day of a check is the one that it says", (t) => {
+  const { TZ } = process.env;
+  t.after(() => { if (TZ === undefined) delete process.env["TZ"]; else process.env["TZ"] = TZ; });
+  process.env["TZ"] = "America/Argentina/Buenos_Aires";
+  const night = Date.parse("2026-12-25T01:30:00.000Z");
+  assert.deepEqual([texts.hand.writtenOn(night), texts.hand.verified("2026-12-24")], ["24 de diciembre de 2026", "Comprobado el 24 de diciembre de 2026"]);
+});
+
 it("a length agrees with its unit", () => {
   const said = (["minutes", "lines", "words", "pages"] as const).map((unit) => [texts.length({ amount: 1, unit }), texts.length({ amount: 2, unit })]);
   assert.deepEqual(said, [

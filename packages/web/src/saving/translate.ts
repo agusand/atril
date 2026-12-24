@@ -69,7 +69,7 @@ export function sessionFrom(session: StudySession, records: Records, desk: OnThi
   return {
     act: act === undefined ? null : acts[act],
     begun: (status !== null && status !== "pending") || now.length > 0,
-    closed: status === "completed" || status === "partially-completed",
+    closed: status === "completed" ? "whole" : status === "partially-completed" ? "halfway" : null,
     place: (place === undefined ? undefined : placeIn(session, place)) ?? fresh.place,
     written, writtenAt: Object.fromEntries(answers.map(({ about, at }) => [about, at])),
     confirmed: [...tried, ...practised("on-paper").filter((prompt) => written[prompt] === undefined)],
@@ -78,7 +78,8 @@ export function sessionFrom(session: StudySession, records: Records, desk: OnThi
     opened: mine?.opened ?? [], figures: { ...fresh.figures, ...mine?.figures },
     doubts: doubts.sort((a, b) => places.indexOf(a.place) - places.indexOf(b.place)),
     earlier: texts.filter(({ at }) => at <= round).map(({ about, value, at }) => ({ about, text: value.text, at })),
-    others: now.filter((text) => !main.includes(text)).map(({ about, value, at, writing }): OtherText => ({ about, text: value.text, at, id: writing })),
+    others: now.filter((text) => !main.includes(text)).map(({ about, value, at, writing }): OtherText => ({ about, text: value.text, at, id: writing, isDoubt: value.kind === "doubt" })),
+    erased: [],
     unplaced: unplacedIn(session, records),
   };
 }
@@ -98,7 +99,7 @@ export function factsOf(session: StudySession, event: SessionEvent, before: Sess
   const reference = referenceOf(session);
   // Everything stays recorded: from here on, it belongs to the time before.
   if (event.type === "start-again") return [{ field: "activity", reference, value: { status: "pending" } }];
-  const status = !after.begun ? null : !after.closed ? "in-progress" : isAtTheEnd(session, after) ? "completed" : "partially-completed";
+  const status = !after.begun ? null : after.closed === null ? "in-progress" : after.closed === "whole" ? "completed" : "partially-completed";
   const facts: Fact[] = [];
   if (status !== null && records.activities[reference]?.status !== status) facts.push({ field: "activity", reference, value: { status } });
   // Looking around is not worth recording. Once something is done, it is also recorded where.
@@ -148,7 +149,7 @@ export function factsOf(session: StudySession, event: SessionEvent, before: Sess
       break;
     }
     case "settle": facts.push(...decisionsAbout(session, records, event)); break;
-    case "enter": case "unveil": case "move-figure": case "open": case "reopen": break;
+    case "enter": case "unveil": case "move-figure": case "open": case "reopen": case "restore": break;
   }
   return facts;
 }
@@ -244,10 +245,6 @@ export function sessionOfReference(sessions: readonly StudySession[], reference:
 function kindOf({ prompts }: StudySession, about: string): "prediction" | "answer" | "explanation" {
   if (prompts.try.some(({ reference }) => reference === about)) return "prediction";
   return prompts.close.some(({ reference }) => reference === about) ? "explanation" : "answer";
-}
-
-function isAtTheEnd(session: StudySession, { place }: SessionState): boolean {
-  return place === (placesOf(session).at(-1) ?? null);
 }
 
 /** A place of the reading as the study names it: a page of a part, a passage of our text, or something that it asks. */

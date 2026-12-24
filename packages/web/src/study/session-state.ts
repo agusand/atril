@@ -28,18 +28,22 @@ export interface SessionState {
   /** What the person asked to see: the reference of a prompt or a question, or a fold of the activity. */
   opened: readonly string[];
   judgement: Judgement | null;
-  closed: boolean;
+  /** Whether the session was ended, and if it was at the end of the reading. Halfway, the step stays open. */
+  closed: "whole" | "halfway" | null;
   /** What was written before starting again, the oldest first. */
   earlier: readonly Written[];
   /** Other texts about the same thing, written at the same time in another tab or device. None is thrown away. */
   others: readonly OtherText[];
+  /** Texts that the person deleted while this page is open, the last one at the end. They can come back. */
+  erased: readonly OtherText[];
   /** Texts about something that this step does not ask any more. */
   unplaced: readonly UnplacedText[];
 }
 
 /** `about` is what asked for it, or the place of a doubt. */
 export interface Written { about: string; text: string; at: number }
-export interface OtherText extends Written { id: string }
+/** `isDoubt` tells a doubt from an answer, which can be about the same question. */
+export interface OtherText extends Written { id: string; isDoubt: boolean }
 /** `title` is what it was about, as it was called. `canMove` says whether something took its place, and `canDecide` whether it is known what became of it. */
 export interface UnplacedText { id: string; title: string | null; text: string; at: number; canMove: boolean; canDecide: boolean }
 
@@ -67,6 +71,8 @@ export type SessionEvent =
   | { type: "start-again" }
   /** Takes away one of the `others`. */
   | { type: "leave-out"; id: string }
+  /** Brings back one of the `erased`. */
+  | { type: "restore"; id: string }
   /** What to do with one of the `unplaced`: to what took the place of its question, or out of the step. */
   | { type: "settle"; id: string; answer: "move" | "put-aside" };
 
@@ -75,7 +81,7 @@ export function startSession(session: StudySession): SessionState {
     figure === null ? [] : [[reference, { experiment: figure.start, tried: nothingTried, measuring: false }] as const]);
   return {
     act: null, begun: false, place: placesOf(session)[0] ?? null, recalled: {}, written: {}, writtenAt: {}, confirmed: [], spoken: [],
-    figures: Object.fromEntries(withFigure), doubts: [], opened: [], judgement: null, closed: false, earlier: [], others: [], unplaced: [],
+    figures: Object.fromEntries(withFigure), doubts: [], opened: [], judgement: null, closed: null, earlier: [], others: [], erased: [], unplaced: [],
   };
 }
 
@@ -119,7 +125,7 @@ function step(session: StudySession, state: SessionState, event: SessionEvent, a
       return { ...state, figures: put(state.figures, event.about, { ...figure, experiment: event.experiment, tried }) };
     }
     case "go-to":
-      return event.place === state.place || !placesOf(session).includes(event.place) ? state : { ...state, place: event.place, closed: false };
+      return event.place === state.place || !placesOf(session).includes(event.place) ? state : { ...state, place: event.place, closed: null };
     case "doubt": {
       const places = placesOf(session);
       if (!places.includes(event.place)) return state;
@@ -130,11 +136,20 @@ function step(session: StudySession, state: SessionState, event: SessionEvent, a
     }
     case "open": return { ...state, opened: add(state.opened, event.about) };
     case "judge": return { ...state, judgement: state.judgement === event.judgement ? null : event.judgement };
-    case "close": return { ...state, closed: true };
-    case "reopen": return { ...state, closed: false };
+    case "close": return { ...state, closed: state.place === (placesOf(session).at(-1) ?? null) ? "whole" : "halfway" };
+    case "reopen": return { ...state, closed: null };
     case "start-again": return { ...startSession(session), unplaced: state.unplaced, earlier: [...state.earlier, ...state.others, ...everyText(state)].map(({ about, text, at: when }) => ({ about, text, at: when })).sort((a, b) => a.at - b.at) };
     case "settle": return { ...state, unplaced: state.unplaced.filter(({ id }) => id !== event.id) };
     case "leave-out": return { ...state, others: state.others.filter(({ id }) => id !== event.id) };
+    case "restore": {
+      const back = state.erased.find(({ id }) => id === event.id);
+      if (back === undefined) return state;
+      const { about, text, isDoubt } = back;
+      const next = { ...state, erased: state.erased.filter((each) => each !== back) };
+      // What was written since stays where it is, and this is seen next to it.
+      if (isDoubt ? state.doubts.some(({ place }) => place === about) : state.written[about] !== undefined) return { ...next, others: [...state.others, { ...back, at }] };
+      return isDoubt ? step(session, next, { type: "doubt", place: about, text }, at) : { ...next, written: put(state.written, about, text), writtenAt: put(state.writtenAt, about, at) };
+    }
   }
 }
 

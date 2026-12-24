@@ -13,11 +13,11 @@ export function advanceStudies(session: StudySession, studies: Studies, event: S
   return { ...studies, [session.activity]: advance(session, sessionOf(session, studies), event, at) };
 }
 
-/** Looking around does not start a step: something has to be done in it. */
+/** Looking around does not start a step: something has to be done in it. Stopping halfway does not close it. */
 export function progressOf(session: StudySession, studies: Studies): Progress {
   const state = studies[session.activity];
   if (state === undefined) return "untouched";
-  if (state.closed) return "closed";
+  if (state.closed === "whole") return "closed";
   return state.begun ? "started" : "untouched";
 }
 

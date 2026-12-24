@@ -54,7 +54,7 @@ export function ReadText(props: ActProps & { reading: TextReading }): JSX.Elemen
           {next !== undefined && <button type="button" className={prompt === undefined ? "solid" : "outlined"} onClick={() => goTo(next)}>{at + 1 < reading.passages.length ? texts.goOn : words.toTask(taskNumber(at + 1))}</button>}
           <Jotting icon="doubt" open={texts.leer.doubt} change={texts.leer.changeDoubt} label={texts.leer.doubtLabel} placeholder={texts.leer.doubtPlaceholder}
             text={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""} onWrite={(text) => dispatch({ type: "doubt", place, text })} />
-          {prompt === undefined && <OtherTexts about={place} state={state} dispatch={dispatch} />}
+          <OtherTexts about={place} isDoubt state={state} dispatch={dispatch} />
         </footer>
       </div>
     </article>

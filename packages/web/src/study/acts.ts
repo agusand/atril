@@ -79,7 +79,7 @@ export function isDone(session: StudySession, state: SessionState, act: Act): bo
     }
     case "conversar": return questionsOf(session, false).some(did);
     case "despues": return questionsOf(session, true).some(did);
-    case "terminar": return state.closed;
+    case "terminar": return state.closed !== null;
   }
 }
 

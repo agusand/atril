@@ -7,9 +7,6 @@ import { Rich } from "./Rich.tsx";
 import { Tool } from "./Tool.tsx";
 
 const words = texts.hand;
-const longDate = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeZone: "UTC" });
-/** The day of the person, not that of UTC. */
-const localDate = new Intl.DateTimeFormat("es-AR", { dateStyle: "long" });
 
 /** What is useful now and then, one gesture away and never in the way. */
 export function Hand({ session, earlier, ref, onClose }: { session: StudySession; earlier: readonly Written[]; ref: RefObject<HTMLDialogElement | null>; onClose: () => void }): JSX.Element {
@@ -31,7 +28,7 @@ export function Hand({ session, earlier, ref, onClose }: { session: StudySession
         </Drawer>}
         {reading?.kind === "book" && reading.books.map((book) => <Copy key={book.title} book={book} />)}
         {earlier.length > 0 && <Drawer title={words.earlier}>{earlier.map(({ about, text, at }) => (
-          <section key={about + at}><Asked session={session} about={about} /><p className="my-words">{text}</p><p className="aside">{localDate.format(new Date(at))}</p></section>
+          <section key={about + at}><Asked session={session} about={about} /><p className="my-words">{text}</p><p className="aside">{words.writtenOn(at)}</p></section>
         ))}</Drawer>}
         {reference.objectives.length > 0 && <Drawer title={words.objectives}>
           <ul>{reference.objectives.map((html) => <Rich key={html} as="li" html={html} />)}</ul>
@@ -65,7 +62,7 @@ function Checked({ check: { about, checkedOn, note, sources } }: { check: Check 
   return (
     <section>
       <h3>{about}</h3>
-      <p>{checkedOn === null ? words.unverified : words.verified(longDate.format(new Date(checkedOn)))}. <Rich as="span" html={note} /></p>
+      <p>{checkedOn === null ? words.unverified : words.verified(checkedOn)}. <Rich as="span" html={note} /></p>
       <ul>{sources.map(({ citation, locator, url }) => (
         <li key={citation + locator}>
           {url === null ? <Rich as="span" html={citation} /> : <a href={url} rel="noreferrer" dangerouslySetInnerHTML={{ __html: citation }} />}

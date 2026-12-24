@@ -48,6 +48,8 @@ const resumes = {
 const moments = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 /** "3 de enero de 2027 a las 10:30". */
 const moment = (time: string): string => moments.format(new Date(time));
+/** Of a day that the content says, whatever the hour is here. */
+const days = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeZone: "UTC" });
 const changes = (count: number): string => (count === 1 ? "un cambio" : `${count} cambios`);
 
 /** Why something was not accepted, after "Un texto que". */
@@ -260,6 +262,7 @@ export const texts = {
     stopped: (place: string) => `Quedaste en ${place}.`,
     finished: (place: string) => `Llegaste al final, en ${place}.`,
     judged: { understood: "Dijiste que lo entendiste.", review: "Te quedó para repasar." },
+    stillOpen: "Este paso queda abierto. Cuando vuelvas, seguís desde ahí.",
     doubted: "Tus dudas",
     nothing: "Esta vez no escribiste nada.",
     onlyRead: "Esta vez leíste, sin escribir.",
@@ -323,10 +326,14 @@ export const texts = {
     lost: "No puedo traer lo tuyo",
     lostWhat: "Lo que tenías guardado sigue en la computadora, pero ahora no hay conexión con ella. Sigo probando solo.",
     lostButHere: "Lo último que hiciste acá está en este navegador y se guarda cuando vuelva.",
-    otherVersion: "Escrito en otro lugar",
+    otherAnswer: "Otra versión de tu respuesta",
+    otherDoubt: "Otra versión de tu duda",
+    erasedAnswer: "Borraste lo que habías escrito.",
+    erasedDoubt: "Borraste una duda.",
+    undo: "Deshacer",
     leaveOut: "Sacarlo de acá",
     notices: {
-      "kept-both": "Este texto también cambió en otra pestaña o dispositivo. Guardé los dos: el otro está al lado del tuyo.",
+      "kept-both": "Un texto tenía además otros cambios, hechos en otra pestaña, en otro dispositivo o antes de un cierre inesperado. Guardé las dos versiones: la otra está debajo de lo que escribiste.",
       "came-back": "Borraste un texto que había cambiado en otro lugar. Lo dejé, por si lo querés.",
       "begun-again": "En otro dispositivo empezaste un paso de nuevo. Lo que habías escrito en él está, dentro de ese paso, en «Lo que escribiste antes», junto a la notación y las fuentes.",
       "went-on-elsewhere": "En otro dispositivo seguiste más adelante. Te dejé ahí.",
@@ -371,13 +378,15 @@ export const texts = {
     notation: "Antes de empezar",
     questions: "Preguntas de lectura",
     earlier: "Lo que escribiste antes",
+    /** The day of the person: at night, in UTC it is already the next one. */
+    writtenOn: (at: number) => new Date(at).toLocaleDateString("es-AR", { dateStyle: "long" }),
     doubtOf: (place: string | null) => (place === null ? "Una duda" : `Una duda de ${place}`),
     prerequisites: "Qué hace falta antes",
     relations,
     objectives: "Para qué es este paso",
     copy: (title: string) => `Tu ejemplar de ${title}`,
     checks: "De dónde sale y qué se comprobó",
-    verified: (date: string) => `Comprobado el ${date}`,
+    verified: (day: string) => `Comprobado el ${days.format(new Date(day))}`,
     unverified: "Sin comprobar",
   },
   figure: {

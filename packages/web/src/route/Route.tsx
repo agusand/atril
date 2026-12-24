@@ -1,9 +1,9 @@
 import type { JSX, RefObject } from "react";
 import type { Link } from "../navigation.ts";
 import { Cover, type CoverProps } from "../shell/Book.tsx";
-import { materialOf } from "../shell/places.ts";
+import { materialOf, nameOfPlace } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
-import { progressOf, type Studies } from "../study/studies.ts";
+import { progressOf, sessionOf, type Studies } from "../study/studies.ts";
 import type { Program, Stage, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 
@@ -37,12 +37,14 @@ export function Route({ program, current, studies, linkToStep, title }: Props): 
 
 function Step({ step, number, isCurrent, studies, link }: { step: StudySession; number: number; isCurrent: boolean; studies: Studies; link: Link }): JSX.Element {
   const progress = progressOf(step, studies);
+  const { closed, place } = sessionOf(step, studies);
+  const stopped = closed === "halfway" ? nameOfPlace(step, place) : null;
   return (
     <li data-progress={progress}>
       <a {...link} aria-current={isCurrent ? "step" : undefined}>
         <span className="number" aria-hidden="true">{number}</span>
         <span className="step-title">{step.title}</span>
-        <span className="step-what">{materialOf(step)}{progress !== "untouched" && <em> {words.progress[progress]}</em>}{isCurrent && <b> {words.current}</b>}</span>
+        <span className="step-what">{materialOf(step)}{progress !== "untouched" && <em> {stopped === null ? words.progress[progress] : texts.terminar.stopped(stopped)}</em>}{isCurrent && <b> {words.current}</b>}</span>
       </a>
     </li>
   );

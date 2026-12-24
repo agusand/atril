@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { stagesOfPlan } from "../build/career.ts";
 import { locate, placeOf, stepsOf } from "../src/study/address.ts";
-import { comingAfter, pendingOf, standingOf, threadToPickUp } from "../src/study/home.ts";
+import { actToResume, comingAfter, pendingOf, standingOf, threadToPickUp } from "../src/study/home.ts";
 import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
-import { advanceStudies, type Studies } from "../src/study/studies.ts";
+import { advanceStudies, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Program, StudySession } from "../src/study/study-session.ts";
 import { contentOf, get, sessionsOf } from "./repository.ts";
 
@@ -20,6 +20,9 @@ before(async () => {
 const doing = (session: StudySession, ...events: readonly SessionEvent[]): Studies =>
   events.reduce<Studies>((studies, event, i) => advanceStudies(session, studies, event, i + 1), {});
 const close: SessionEvent = { type: "close" };
+/** Reads a step until the end and closes it. */
+const finish = (session: StudySession, studies: Studies = {}): Studies =>
+  [{ type: "go-to", place: placesOf(session).at(-1) ?? "" } as const, close].reduce((now, event, i) => advanceStudies(session, now, event, i + 1), studies);
 
 describe("the home", () => {
   it("proposes the first step to whoever comes for the first time", () => {
@@ -36,9 +39,22 @@ describe("the home", () => {
     assert.deepEqual(pendingOf(hamilton, read), ["reconstruir", "comparar"]);
   });
 
+  it("goes on with the reading in the page where one stopped, when it was not the last one", () => {
+    const place = placesOf(hamilton)[3] ?? "";
+    const studies = doing(hamilton, { type: "enter", act: "leer" }, { type: "go-to", place }, { type: "enter", act: "terminar" }, close);
+    assert.deepEqual(standingOf(steps, studies, hamilton.activity), { kind: "resume", step: hamilton, closed: null });
+    assert.equal(actToResume(hamilton, studies), "leer");
+    assert.equal(sessionOf(hamilton, studies).place, place);
+    assert.deepEqual(pendingOf(hamilton, studies), ["leer", "reconstruir", "comparar"]);
+    // What one did afterwards is where one is.
+    assert.equal(actToResume(hamilton, advanceStudies(hamilton, studies, { type: "enter", act: "reconstruir" })), "reconstruir");
+    assert.equal(actToResume(hamilton, advanceStudies(hamilton, finish(hamilton), { type: "enter", act: "terminar" })), "terminar");
+    assert.equal(actToResume(hamilton, {}), "retomar");
+  });
+
   it("after closing a step proposes the next one, or goes back to it if it was already started", () => {
     const at = steps.indexOf(hamilton);
-    const [following, closed] = [steps[at + 1], doing(hamilton, close)];
+    const [following, closed] = [steps[at + 1], finish(hamilton)];
     assert.ok(following !== undefined);
     assert.deepEqual(standingOf(steps, closed, hamilton.activity), { kind: "next", step: following, closed: hamilton });
     const started = advanceStudies(following, closed, { type: "judge", judgement: "review" });
@@ -48,22 +64,22 @@ describe("the home", () => {
   it("at the end of what is written offers what was skipped, and after that nothing", () => {
     const last = steps.at(-1);
     assert.ok(last !== undefined);
-    assert.deepEqual(standingOf(steps, doing(last, close), last.activity), { kind: "next", step: steps[0], closed: last });
-    const all = steps.reduce<Studies>((studies, step) => advanceStudies(step, studies, close), {});
+    assert.deepEqual(standingOf(steps, finish(last), last.activity), { kind: "next", step: steps[0], closed: last });
+    const all = steps.reduce<Studies>((studies, step) => finish(step, studies), {});
     assert.deepEqual(standingOf(steps, all, last.activity), { kind: "done", step: null, closed: last });
   });
 
   it("has nothing left when every step is closed, also after opening the first one again", () => {
     const [first] = steps;
     assert.ok(first !== undefined);
-    const all = steps.reduce<Studies>((studies, step) => advanceStudies(step, studies, close), {});
+    const all = steps.reduce<Studies>((studies, step) => finish(step, studies), {});
     assert.deepEqual(standingOf(steps, all, first.activity), { kind: "done", step: null, closed: first });
   });
 
   it("passes over the steps that were closed before their turn", () => {
     const [first, second, third] = steps;
     assert.ok(first !== undefined && second !== undefined && third !== undefined);
-    const two = advanceStudies(first, doing(second, close), close);
+    const two = finish(first, finish(second));
     assert.deepEqual(standingOf(steps, two, first.activity), { kind: "next", step: third, closed: first });
   });
 
@@ -91,7 +107,7 @@ describe("the home", () => {
     assert.deepEqual(comingAfter(steps, {}, hamilton), steps.slice(at + 1, at + 3));
     const [following] = steps.slice(at + 1);
     assert.ok(following !== undefined);
-    assert.deepEqual(comingAfter(steps, doing(following, close), hamilton), steps.slice(at + 2, at + 4));
+    assert.deepEqual(comingAfter(steps, finish(following), hamilton), steps.slice(at + 2, at + 4));
     const last = steps.at(-1);
     assert.ok(last !== undefined);
     assert.deepEqual(comingAfter(steps, {}, last), []);

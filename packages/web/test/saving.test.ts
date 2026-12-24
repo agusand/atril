@@ -398,7 +398,7 @@ describe("when something goes wrong", () => {
     await new Promise((resolve) => setTimeout(resolve, 150));
     assert.ok(turns <= 5, `${turns} turns`);
     await saved(tab);
-    assert.equal(of(tab).closed, true);
+    assert.equal(of(tab).closed, "halfway");
   });
 
   it("nothing goes on after stopping while it opened", async (t) => {
@@ -890,6 +890,72 @@ describe("what waits in the browser", () => {
     await saved(tab);
     tab.stop();
     assert.equal((await place.tab(mine)).view.saving, "saved");
+  });
+});
+
+describe("a text deleted by mistake", () => {
+  const gone = (tab: Keeper): string[] => of(tab).erased.map(({ text }) => text);
+
+  it("comes back as it was, also in the service, and until then it is offered", async (t) => {
+    const place = await desk(t, programs);
+    const tab = await place.tab(browser());
+    all(tab, hamilton, write(guide, "un párrafo entero"), doubt(page(37), "una duda"));
+    await saved(tab);
+    all(tab, hamilton, write(guide, ""), doubt(page(37), ""));
+    assert.deepEqual([gone(tab), of(tab).written[guide], of(tab).doubts], [["un párrafo entero", "una duda"], undefined, []]);
+    await saved(tab);
+    // Reading on does not take it away.
+    tab.record(hamilton, goTo(page(38)));
+    await saved(tab);
+    for (const { id } of of(tab).erased) tab.record(hamilton, { type: "restore", id });
+    assert.deepEqual([gone(tab), of(tab).written[guide], of(tab).doubts.map(({ place: at, text }) => [at, text])], [[], "un párrafo entero", [[page(37), "una duda"]]]);
+    await saved(tab);
+    const elsewhere = of(await place.tab(browser()));
+    assert.deepEqual([elsewhere.written[guide], elsewhere.doubts.map(({ text }) => text), elsewhere.others], ["un párrafo entero", ["una duda"], []]);
+  });
+
+  it("comes back whole when it was deleted letter by letter, and without connection", async (t) => {
+    const place = await desk(t, programs);
+    let isCut = false;
+    const tab = await place.tab(browser(), { isCut: () => isCut });
+    tab.record(hamilton, write(guide, "abc"));
+    await saved(tab);
+    isCut = true;
+    all(tab, hamilton, write(guide, "abcd"), write(guide, "abc"), write(guide, "ab"), write(guide, "a"), write(guide, ""));
+    assert.deepEqual(gone(tab), ["abcd"]);
+    tab.record(hamilton, { type: "restore", id: of(tab).erased[0]?.id ?? "" });
+    isCut = false;
+    await tab.wake();
+    await saved(tab);
+    assert.equal(of(await place.tab(browser())).written[guide], "abcd");
+  });
+
+  it("comes back as it was in an attempt too: without confirming it", async (t) => {
+    const place = await desk(t, programs);
+    const tab = await place.tab(browser());
+    all(tab, hamilton, write(free, "me parece que"), write(free, ""));
+    tab.record(hamilton, { type: "restore", id: of(tab).erased[0]?.id ?? "" });
+    await saved(tab);
+    assert.deepEqual([of(tab).written[free], of(tab).confirmed], ["me parece que", []]);
+  });
+
+  it("does not go over what was written since, and the other version that was taken away comes back too", async (t) => {
+    const place = await desk(t, programs);
+    const tab = await place.tab(browser());
+    all(tab, hamilton, write(guide, "primero"), write(guide, ""), write(guide, "segundo"));
+    tab.record(hamilton, { type: "restore", id: of(tab).erased[0]?.id ?? "" });
+    const both = (): string[] => [of(tab).written[guide] ?? "", ...of(tab).others.map(({ text }) => text)];
+    assert.deepEqual(both(), ["segundo", "primero"]);
+    await saved(tab);
+    tab.record(hamilton, { type: "leave-out", id: of(tab).others[0]?.id ?? "" });
+    assert.deepEqual([both(), gone(tab)], [["segundo"], ["primero"]]);
+    await saved(tab);
+    tab.record(hamilton, { type: "restore", id: of(tab).erased[0]?.id ?? "" });
+    await saved(tab);
+    assert.deepEqual([both(), gone(tab)], [["segundo", "primero"], []]);
+    // Beginning again leaves everything in what was written before, and nothing to undo.
+    all(tab, hamilton, write(guide, ""), { type: "start-again" });
+    assert.deepEqual(gone(tab), []);
   });
 });
 

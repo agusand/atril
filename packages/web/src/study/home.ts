@@ -19,10 +19,16 @@ export function standingOf(steps: readonly StudySession[], studies: Studies, las
   return { kind: going.started ? "resume" : closed === null ? "first" : "next", step: going.step, closed };
 }
 
+/** Where a step opens. After stopping halfway it is the reading: the session was ended, and what is left is to go on. */
+export function actToResume(session: StudySession, studies: Studies): Act {
+  const { act, closed } = sessionOf(session, studies);
+  return act === "terminar" && closed === "halfway" ? "leer" : act ?? actsOf(session)[0] ?? "terminar";
+}
+
 /** What a step still has from the act where the person was. What was left out before is not brought up. */
 export function pendingOf(session: StudySession, studies: Studies): Act[] {
   const state = sessionOf(session, studies);
-  const from = state.act === null ? 0 : allActs.indexOf(state.act);
+  const from = state.act === null ? 0 : allActs.indexOf(actToResume(session, studies));
   return actsOf(session).filter((act) => act !== "empezar" && act !== "despues" && act !== "terminar" && allActs.indexOf(act) >= from && !isDone(session, state, act));
 }
 

@@ -35,10 +35,11 @@ export function Ledge(props: Props): JSX.Element {
 
 /** The last act has the way out of the session: first to close it, and then to the next step. */
 function WayOut({ session, state, dispatch, linkToStep, next, toHome }: Props): JSX.Element {
-  if (!state.closed) {
+  if (state.closed === null) {
     return <button type="button" className="go" data-ready onClick={() => dispatch({ type: "close" })}>{texts.terminar.close(nameOfPlace(session, state.place))}</button>;
   }
-  return next === null
+  // Halfway there is nothing to go to: the step waits where it was left.
+  return next === null || state.closed === "halfway"
     ? <a className="go" data-lead {...toHome}>{texts.toHome}</a>
     : <a className="go" data-lead {...linkToStep(next.activity)}>{texts.nextStep(next.place.position)}</a>;
 }

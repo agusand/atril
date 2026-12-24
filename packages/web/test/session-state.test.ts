@@ -27,7 +27,7 @@ const page = (number: number): string => placesOf(session)[number - 34] ?? "";
 describe("a study session", () => {
   it("starts with nothing written, nothing revealed and the first page", () => {
     const state = after();
-    assert.deepEqual([state.place, state.written, state.opened, state.judgement, state.closed], [page(34), {}, [], null, false]);
+    assert.deepEqual([state.place, state.written, state.opened, state.judgement, state.closed], [page(34), {}, [], null, null]);
   });
 
   it("confirms an attempt only when there is one, on the screen or on paper, and lets it be changed", () => {
@@ -80,12 +80,13 @@ describe("a study session", () => {
 
   it("keeps read and understood apart, and says it is closed until something changes", () => {
     const read = after({ type: "go-to", place: page(45) }, { type: "close" });
-    assert.deepEqual([read.judgement, read.closed], [null, true]);
+    assert.deepEqual([read.judgement, read.closed], [null, "whole"]);
+    assert.equal(after({ type: "go-to", place: page(37) }, { type: "close" }).closed, "halfway");
     const judged = after({ type: "judge", judgement: "understood" });
     assert.deepEqual([judged.place, judged.judgement], [page(34), "understood"]);
     assert.equal(advance(session, judged, { type: "judge", judgement: "understood" }).judgement, null);
-    assert.equal(advance(session, read, { type: "reopen" }).closed, false);
-    assert.equal(advance(session, read, { type: "go-to", place: page(44) }).closed, false);
+    assert.equal(advance(session, read, { type: "reopen" }).closed, null);
+    assert.equal(advance(session, read, { type: "go-to", place: page(44) }).closed, null);
   });
 
   it("starts again without losing what was written: it goes with what was written before", () => {
@@ -98,7 +99,7 @@ describe("a study session", () => {
     assert.deepEqual(again.reduce((now, event) => advance(session, now, event, 9), state).earlier.map(({ text }) => text), ["a", "b", "c"]);
     // The text of another device can be later than the one that this browser goes on with.
     const written = after({ type: "write", about: free, text: "mine" });
-    const both = { ...written, writtenAt: { [free]: 3 }, others: [{ id: "x", about: free, text: "later", at: 5 }] };
+    const both = { ...written, writtenAt: { [free]: 3 }, others: [{ id: "x", about: free, text: "later", at: 5, isDoubt: false }] };
     assert.deepEqual(advance(session, both, { type: "start-again" }, 9).earlier.map(({ at }) => at), [3, 5]);
   });
 
@@ -143,6 +144,8 @@ describe("the studies of a program", () => {
     steps.reduce<Studies>((studies, [activity, event]) => advanceStudies(get(sessions, activity), studies, event), {});
 
   it("keep what was done in a step while another one is open", () => {
+    // Stopping before the end of the reading leaves it open.
+    assert.equal(progressOf(session, run([id, { type: "go-to", place: page(37) }], [id, { type: "close" }])), "started");
     const studies = run([id, write], [euler, { type: "go-to", place: placesOf(get(sessions, euler))[3] ?? "" }]);
     assert.equal(sessionOf(session, studies).written[free], "a");
     assert.equal(sessionOf(get(sessions, euler), studies).written[free], undefined);
@@ -152,7 +155,9 @@ describe("the studies of a program", () => {
     assert.equal(progressOf(session, {}), "untouched");
     assert.equal(progressOf(session, run([id, { type: "enter", act: "leer" }])), "untouched");
     assert.equal(progressOf(session, run([id, write])), "started");
-    assert.equal(progressOf(session, run([id, write], [id, { type: "close" }])), "closed");
+    assert.equal(progressOf(session, run([id, write], [id, { type: "go-to", place: page(45) }], [id, { type: "close" }])), "closed");
+    // Stopping before the end of the reading leaves it open.
+    assert.equal(progressOf(session, run([id, { type: "go-to", place: page(37) }], [id, { type: "close" }])), "started");
     const studies = run([id, write], [euler, { type: "judge", judgement: "review" }], [euler, { type: "start-again" }]);
     assert.deepEqual([progressOf(session, studies), progressOf(get(sessions, euler), studies)], ["started", "untouched"]);
   });
@@ -163,13 +168,15 @@ it("one goes on where one was last, or with the next step after closing it", () 
   const first = steps[0]?.activity ?? "";
   assert.deepEqual(nextStep(steps, {}, null), { step: get(sessions, first), started: false });
   assert.deepEqual(nextStep(steps, {}, id), { step: session, started: true });
-  const closed = advanceStudies(session, {}, { type: "close" });
+  const finish = (step: StudySession, studies: Studies): Studies =>
+    ([{ type: "go-to", place: placesOf(step).at(-1) ?? "" }, { type: "close" }] as const).reduce((now, event) => advanceStudies(step, now, event), studies);
+  const closed = finish(session, {});
   const after = get(sessions, "variational.goldstein-constraints");
   assert.deepEqual(nextStep(steps, closed, id), { step: after, started: false });
   assert.deepEqual(nextStep(steps, advanceStudies(after, closed, { type: "judge", judgement: "review" }), id), { step: after, started: true });
   const last = get(sessions, "variational.unit-closing");
-  assert.deepEqual(nextStep(steps, advanceStudies(last, {}, { type: "close" }), last.activity), { step: get(sessions, first), started: false });
-  const all = steps.reduce<Studies>((studies, step) => advanceStudies(step, studies, { type: "close" }), {});
+  assert.deepEqual(nextStep(steps, finish(last, {}), last.activity), { step: get(sessions, first), started: false });
+  const all = steps.reduce<Studies>((studies, step) => finish(step, studies), {});
   assert.equal(nextStep(steps, all, last.activity), null);
 });
 

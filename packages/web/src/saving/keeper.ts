@@ -5,6 +5,7 @@ import type { Program, StudySession } from "../study/study-session.ts";
 import { bringOver } from "./bring-over.ts";
 import { DeskMemory, type Lasts } from "./desk-memory.ts";
 import { isAnotherStudy, lastChange, loadStudy, NO_MARK, type Mark } from "./load.ts";
+import { Erased } from "./erased.ts";
 import { isFact, Outbox, type Entry } from "./outbox.ts";
 import { apply, detailOf, isSame, missingFrom, nothingRecorded, subjectOf, textOf, valueOf, type Fact, type Records, type Seen } from "./records.ts";
 import type { RecordAnswer, Reply, StudyService } from "./service.ts";
@@ -42,6 +43,7 @@ export class Keeper {
   readonly #turns: Turns;
   readonly #outbox: Outbox;
   readonly #desk: DeskMemory;
+  readonly #erased = new Erased();
   readonly #listeners = new Set<() => void>();
   #records: Records = nothingRecorded;
   #view: View = openingView;
@@ -139,10 +141,15 @@ export class Keeper {
 
     const known = this.#overlay();
     const desk = this.#desk.of(session);
-    for (const fact of factsOf(session, event, before, after, known, desk, () => crypto.randomUUID())) this.#add(fact, at);
+    const facts = event.type === "restore" ? this.#erased.back(event.id) : factsOf(session, event, before, after, known, desk, () => crypto.randomUUID());
+    for (const fact of facts) {
+      this.#erased.follow(session, fact, known);
+      this.#add(fact, at);
+    }
+    if (event.type === "start-again") this.#erased.forget(session);
     this.#desk.keep(session, deskOf(session, after, this.#overlay()));
-    // What a text becomes when it changes its place is only in the records.
-    if (event.type === "settle") this.#rebuild();
+    // What a text becomes when it changes its place, is deleted or comes back is only in the records.
+    if (event.type === "settle" || event.type === "restore" || facts.some(({ field, value }) => field === "writing" && value === null)) this.#rebuild();
     else this.#show({ studies: next, lasts, ...this.#situation() });
     this.#schedule();
   }
@@ -317,7 +324,7 @@ export class Keeper {
       const [desk, state] = [this.#desk.of(session), records.activities[referenceOf(session)]];
       const shown = sessionFrom(session, records, desk);
       const hasTexts = shown.begun || shown.unplaced.length + shown.earlier.length > 0;
-      if (state !== undefined || desk !== null || hasTexts || shown.act !== null) studies[session.activity] = shown;
+      if (state !== undefined || desk !== null || hasTexts || shown.act !== null) studies[session.activity] = { ...shown, erased: this.#erased.of(session, records) };
     }
     this.#show({ studies, lasts: this.#desk.lasts(records), ...this.#situation(), ...change });
   }

@@ -27,6 +27,7 @@ import { Ledge } from "./shell/Ledge.tsx";
 import { useMood } from "./shell/mood.ts";
 import { actsOf, type Act } from "./study/acts.ts";
 import { addressOf, HOME, placeOf, ROUTE, stepsOf } from "./study/address.ts";
+import { actToResume } from "./study/home.ts";
 import type { SessionEvent } from "./study/session-state.ts";
 import { nextStep, sessionOf } from "./study/studies.ts";
 import type { Program, StudySession } from "./study/study-session.ts";
@@ -61,7 +62,7 @@ export function App({ programs, keeper }: { programs: readonly Program[]; keeper
   const program = programs.find(({ id }) => id === (owner ?? chosen)) ?? programs[0];
 
   function resume(step: StudySession): Act {
-    return studies[step.activity]?.act ?? actsOf(step)[0] ?? "terminar";
+    return actToResume(step, studies);
   }
 
   const address = here === null || act === null ? (place === "steps" ? ROUTE : HOME) : addressOf(here.session, act);

@@ -102,7 +102,7 @@ function Carried({ session, state, dispatch, reading, at, place }: ActProps & { 
         <Jotting icon="doubt" open={words.doubt} change={words.changeDoubt} label={words.doubtLabel} placeholder={words.doubtPlaceholder}
           text={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""} onWrite={(text) => dispatch({ type: "doubt", place, text })} />
         {here !== undefined && isGuide && <OtherTexts about={here.reference} state={state} dispatch={dispatch} />}
-        <OtherTexts about={place} state={state} dispatch={dispatch} />
+        <OtherTexts about={place} isDoubt state={state} dispatch={dispatch} />
       </div>
     </div>
   );
