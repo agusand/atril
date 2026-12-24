@@ -1,0 +1,107 @@
+/* What asks for something: the question on one side and, on the other, where to try it or to write it. */
+.halves { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 4rem); }
+.saying { display: flex; flex-direction: column; gap: var(--space-4); }
+.wager { margin-block-start: auto; display: grid; gap: var(--space-3); justify-items: start; }
+.wager label { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
+.wager h2 { color: var(--mine); }
+.wager p + p { margin: 0; }
+.wager:focus-visible { outline: none; }
+.trying { display: flex; flex-direction: column; min-inline-size: 0; }
+.trying > * { flex: 1; }
+.wager .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.wager .fate { color: var(--ink-soft); }
+.wager .answer { justify-self: stretch; }
+.halves > .saying .asked { font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2rem); }
+
+/* Several questions of one act: which one, and which ones were already done. */
+.pager { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pager button { min-inline-size: var(--target); min-block-size: var(--target); border: 1.5px solid var(--control); border-radius: 50%; background: none; font: 700 1.0625rem / 1 var(--font-ui); }
+.pager button:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.pager button[data-done] { border-color: var(--mine); color: var(--mine); }
+.pager button[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+
+/* One page asks and the other is to fill. */
+.writing { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); padding: 0; }
+.telling { display: flex; flex-direction: column; gap: var(--space-5); padding: clamp(1.5rem, 3.4vw, 3.25rem) clamp(1.5rem, 3.4vw, 3.25rem) var(--space-6); }
+.telling .asked { font-size: min(var(--text-huge), max(2rem, 4.9vh)); line-height: 1.1; }
+.pad { display: flex; flex-direction: column; gap: var(--space-3); padding: clamp(1.5rem, 3.4vw, 3.25rem) clamp(1.5rem, 3.4vw, 3.25rem) var(--space-5); background: var(--well); }
+.pad label { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
+.pad textarea { flex: 1; min-block-size: 11rem; border: 0; background: none; padding: 0; resize: none; field-sizing: content; font-size: var(--text-large); }
+.pad textarea:focus-visible { outline: none; }
+.pad:focus-within { box-shadow: inset 0 0 0 3px var(--mine); }
+.aloud { margin-block-start: auto; display: grid; justify-items: start; gap: var(--space-3); }
+.aloud .outlined { min-block-size: 3.5rem; font-size: 1.1875rem; border-width: 2px; }
+.aloud p { min-block-size: 2.7em; color: var(--ink-soft); }
+.breath { justify-self: stretch; block-size: 8px; background: var(--well); }
+.breath i { display: block; block-size: 100%; background: var(--mine); transform-origin: left; animation: breathe var(--breath) linear both; }
+@keyframes breathe { from { transform: scaleX(0); } }
+.telling .asked.long { font-size: min(clamp(1.5rem, 1rem + 1.7vw, 2.4rem), max(1.6rem, 4.3vh)); line-height: 1.2; }
+.options { display: grid; gap: var(--space-3); padding-inline-start: 1.4rem; font-size: 1.3125rem; line-height: 1.35; }
+.telling .another { align-self: start; margin-block-start: auto; }
+.pad > .solid { align-self: start; }
+.pad .wager { flex: 1; margin: 0; align-content: start; grid-template-rows: auto; }
+.pad form.wager { grid-template-rows: auto 1fr auto; align-content: stretch; }
+.pad .wager textarea { block-size: 100%; }
+.pad .wager .my-words, .on-paper .my-words { font-size: var(--text-large); }
+.pad:has(.wager:not(form), .answer):focus-within { box-shadow: none; }
+.deliverables ul { padding-inline-start: 1.3rem; }
+/* The words shrink to what they say, to leave room for the answer under them. */
+.conversing .pad:has(.answer) textarea { flex: none; min-block-size: 4.5rem; font-size: var(--text-lead); }
+.conversing .answer { padding-block-start: var(--space-4); border-block-start: 1px solid var(--control); }
+
+/* The door of what is for later. */
+.waiting { display: grid; align-content: center; justify-items: start; gap: var(--space-5); min-block-size: min(34rem, 70vh); }
+.waiting .lead { max-inline-size: 40rem; font-size: var(--text-large); }
+
+/* How an activity without questions opens. */
+.beginning > header > * + * { margin-block-start: var(--space-5); }
+.beginning h2 { margin-block-end: var(--space-2); }
+.needed { list-style: none; }
+.how { display: flex; flex-direction: column; gap: var(--space-6); }
+.instructions { font-size: 1.3125rem; }
+.instructions > * + * { margin-block-start: var(--space-3); }
+.instructions ol { padding-inline-start: 1.4rem; }
+.instructions li + li { margin-block-start: var(--space-3); }
+.doors { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
+.doors a { display: grid; align-content: start; gap: var(--space-2); block-size: 100%; padding: var(--space-5); background: var(--well); border-block-start: 6px solid var(--ink); color: var(--ink); text-decoration: none; font: 500 var(--text-small) / 1.3 var(--font-ui); box-shadow: 0 6px 18px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.5)); }
+.doors strong { font: 800 1.625rem / 1.1 var(--font-text); }
+.doors a:hover { background: color-mix(in srgb, var(--ink) 6%, var(--well)); }
+
+@media (max-height: 910px) and (min-width: 901px) {
+  .telling, .pad { padding-block-start: 1.6rem; }
+  .saying { --text-asked: 1.7rem; gap: var(--space-3); }
+  .wager { gap: var(--space-2); }
+  .wager textarea { max-block-size: 7rem; }
+  .action-figure { gap: var(--space-2); --instrument: 13rem; }
+  .pad .wager textarea { max-block-size: none; }
+}
+@media (max-width: 900px) {
+  .halves { grid-template-columns: minmax(0, 1fr); }
+  .writing { grid-template: auto 1fr / minmax(0, 1fr); }
+  .aloud p { min-block-size: 0; }
+  .wager { margin-block-start: 0; }
+}
+@media (min-width: 721px) and (max-width: 900px) and (min-height: 900px) {
+  .telling .asked { font-size: 3.1rem; }
+  .telling .asked.long { font-size: 2.3rem; }
+  .pad textarea { font-size: 1.9rem; }
+}
+@media (max-width: 720px) {
+  .telling, .pad { padding: var(--space-5) 1.25rem; gap: var(--space-4); }
+  .telling .asked.long { font-size: 1.5rem; }
+  .conversing .pad textarea { min-block-size: 5rem; }
+}
+@media (max-height: 520px) {
+  .telling, .pad { padding: 0.8rem 1.25rem; gap: 0.6rem; }
+  .aloud { margin-block-start: 0; gap: 0.5rem; }
+  .aloud .outlined { min-block-size: var(--target); }
+  .wager { margin-block-start: 0; }
+  .saying { gap: 0.5rem; }
+  .saying > p { font-size: 1.125rem; line-height: 1.35; }
+  .wager textarea { max-block-size: 4.5rem; }
+  .telling .asked, .telling .asked.long, .halves > .saying .asked { font-size: 1.4rem; }
+}
+@media (max-height: 520px) and (min-width: 701px) {
+  .halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .writing { grid-template: 1fr / minmax(0, 1fr) minmax(0, 1fr); }
+}

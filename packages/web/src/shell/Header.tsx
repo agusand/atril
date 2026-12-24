@@ -1,26 +1,39 @@
-import { useRef, type JSX } from "react";
+import { useRef, useState, type JSX } from "react";
+import type { Link } from "../navigation.ts";
 import type { StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { Hand } from "./Hand.tsx";
+import { Icon } from "./Icon.tsx";
 import { Mark } from "./Mark.tsx";
 import type { Mood } from "./mood.ts";
+import { Tool } from "./Tool.tsx";
 
-interface Props { session: StudySession; mood: Mood; onSwitchMood: () => void }
+interface Props { session: StudySession | null; title: string; toRoute: Link; mood: Mood; onSwitchMood: () => void }
 
-export function Header({ session, mood, onSwitchMood }: Props): JSX.Element {
+/** Where one is, on the left, and what one can do from anywhere, on the right. Outside a session `session` is null. */
+export function Header({ session, title, toRoute, mood, onSwitchMood }: Props): JSX.Element {
   const hand = useRef<HTMLDialogElement>(null);
-  const { position, steps } = session.place;
-  const other = mood === "day" ? "night" : "day";
+  const [isOpen, setOpen] = useState(false);
+  const handTitle = texts.hand.title(session?.reading?.kind === "text");
+  const consult = (): void => {
+    hand.current?.showModal();
+    setOpen(true);
+  };
   return (
     <header className="lintel">
-      <p className="brand"><Mark /><span>{texts.brand}</span></p>
-      <p className="where"><span className="where-title">{session.title}</span> <span className="where-step">{texts.step(position, steps.length)}</span></p>
-      <p className="unsaved">{texts.unsaved}</p>
-      <button type="button" className="plain" aria-label={texts.mood[other]} onClick={onSwitchMood}>
-        {other === "night" ? texts.mood.nightShort : texts.mood.dayShort}
-      </button>
-      <button type="button" className="plain consult" aria-haspopup="dialog" onClick={() => hand.current?.showModal()}>{texts.hand.open}</button>
-      <Hand session={session} ref={hand} />
+      <a className="brand" {...toRoute} aria-label={texts.toRoute}><Mark /><span>{texts.brand}</span></a>
+      <p className="where-title">{title}</p>
+      {session !== null && (
+        <a className="tool step-tool" {...toRoute} data-tip={texts.toRoute}><Icon name="steps" /><span>{texts.step(session.place.position, session.place.steps)}</span></a>
+      )}
+      <p className="unsaved"><Icon name="unsaved" />{texts.unsaved}</p>
+      <div className="tools">
+        {session !== null && <Tool icon="notes" className="surface" aria-haspopup="dialog" aria-expanded={isOpen} onClick={consult}>{handTitle}</Tool>}
+        <button type="button" className="tool icon-only mood" aria-label={texts.mood[mood === "day" ? "night" : "day"]} data-tip={texts.mood[mood === "day" ? "night" : "day"]} onClick={onSwitchMood}>
+          <Icon name="sun" /><Icon name="moon" />
+        </button>
+      </div>
+      {session !== null && <Hand session={session} ref={hand} onClose={() => setOpen(false)} />}
     </header>
   );
 }

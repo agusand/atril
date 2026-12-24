@@ -1,5 +1,7 @@
 import "./action-figure.css";
 import { useState, type JSX } from "react";
+import { Icon } from "../../shell/Icon.tsx";
+import { Tool } from "../../shell/Tool.tsx";
 import { texts } from "../../texts.ts";
 import { action, DURATION, excess, largestExcess, MASS, PERIOD, REACH, type Experiment, type System } from "./action.ts";
 import type { Suggestion } from "./exploration.ts";
@@ -18,12 +20,14 @@ interface Props {
   onUnveil?: () => void;
   /** What the person has not tried yet. */
   suggestion?: Suggestion | null;
+  /** Leaves the choice of the force out. */
+  fixedForce?: boolean;
   /** After opening the explanation, the figure can show the cases that it speaks of. */
   explained?: boolean;
 }
 
 /** Bend the path of a particle between two fixed ends, and see what its action does. */
-export function ActionFigure({ experiment, onChange, measuring, onUnveil, suggestion = null, explained = false }: Props): JSX.Element {
+export function ActionFigure({ experiment, onChange, measuring, onUnveil, suggestion = null, fixedForce = false, explained = false }: Props): JSX.Element {
   const { system, duration, bends } = experiment;
   const difference = excess(experiment);
   const [explored, setExplored] = useState({ low: Math.min(0, difference), high: Math.max(0, difference) });
@@ -46,12 +50,12 @@ export function ActionFigure({ experiment, onChange, measuring, onUnveil, sugges
   return (
     <section className="action-figure" aria-label={words.name}>
       <div className="setup">
-        <fieldset className="switch">
+        {!fixedForce && <fieldset className="switch">
           <legend className="visually-hidden">{words.system}</legend>
           {systems.map((name) => (
             <label key={name}><input type="radio" name="system" checked={system === name} onChange={() => change({ ...experiment, system: name })} /><span>{words.systems[name]}</span></label>
           ))}
-        </fieldset>
+        </fieldset>}
         <label className="duration">
           <span>{words.duration}</span>
           <span className="duration-track">
@@ -59,7 +63,7 @@ export function ActionFigure({ experiment, onChange, measuring, onUnveil, sugges
               type="range" min={DURATION.shortest} max={DURATION.longest} step={0.1} value={duration} aria-valuetext={words.seconds(duration)}
               onChange={(event) => change({ ...experiment, duration: event.target.valueAsNumber })}
             />
-            {explained && <small style={{ left: `${(100 * (PERIOD / 2 - DURATION.shortest)) / (DURATION.longest - DURATION.shortest)}%` }}>{words.halfPeriod}</small>}
+            {explained && system === "oscillator" && <small style={{ left: `${(100 * (PERIOD / 2 - DURATION.shortest)) / (DURATION.longest - DURATION.shortest)}%` }}>{words.halfPeriod}</small>}
           </span>
           <output>{words.seconds(duration)}</output>
         </label>
@@ -71,19 +75,17 @@ export function ActionFigure({ experiment, onChange, measuring, onUnveil, sugges
       {measuring ? (
         <p className="readout"><b>{words.action} {words.joules(action(experiment))}</b> <span>{words.difference(difference)}</span></p>
       ) : (
-        <p className="readout">{words.veiled} {onUnveil !== undefined && <button type="button" className="plain" onClick={onUnveil}>{words.unveil}</button>}</p>
+        <p className="readout">{words.veiled} {onUnveil !== undefined && <Tool icon="eye" onClick={onUnveil}>{words.unveil}</Tool>}</p>
       )}
       {suggestion !== null && <p className="next-try" role="status">{words.suggestions[suggestion]}</p>}
       <div className="doing">
-        <button type="button" className="outlined" onClick={play}>{words.play}</button>
-        {isBent && <button type="button" className="outlined" onClick={() => bend([0, 0])}>{words.reset}</button>}
-        {explained && ([1, 2] as const).map((k) => (
-          <button key={k} type="button" className="outlined" onClick={() => change({ system: "oscillator", duration: DURATION.longest, bends: k === 1 ? [0.8, 0] : [0, 0.8] })}>
-            {words.example} <i>k</i> = {k}
-          </button>
+        <Tool icon="play" onClick={play}>{words.play}</Tool>
+        {isBent && <Tool icon="again" onClick={() => bend([0, 0])}>{words.reset}</Tool>}
+        {explained && !fixedForce && ([1, 2] as const).map((k) => (
+          <Tool key={k} icon="eye" onClick={() => change({ system: "oscillator", duration: DURATION.longest, bends: k === 1 ? [0.8, 0] : [0, 0.8] })}>{words.example} <i>k</i> = {k}</Tool>
         ))}
       </div>
-      <details className="assumptions"><summary>{words.assumptions}</summary><p>{words.assumed(MASS, REACH, PERIOD)}</p></details>
+      <details className="assumptions"><summary className="tool"><Icon name="info" /><span>{words.assumptions}</span></summary><p>{words.assumed(MASS, REACH, PERIOD)}</p></details>
     </section>
   );
 }

@@ -1,41 +1,95 @@
-import type { Act, Piece } from "./study/session-state.ts";
-import type { Relation, RemarkKind } from "./study/study-session.ts";
+import type { Act } from "./study/acts.ts";
+import type { Prompt, Relation, Remark } from "./study/study-session.ts";
 
 /** Everything the interface says. What belongs to an activity comes from the content, never from here. */
 const decimal = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const short = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 const acts = {
-  retomar: { name: "Retomar", go: "Empezar" },
-  predecir: { name: "Predecir", go: "Hacer una predicción" },
-  leer: { name: "Leer", go: "Abrir el libro" },
-  explicar: { name: "Explicar", go: "Cerré el libro" },
-  comparar: { name: "Comparar", go: "Comparar" },
-  terminar: { name: "Terminar", go: "Terminar por hoy" },
-} as const satisfies Record<Act, { name: string; go: string }>;
+  empezar: "Empezar", retomar: "Retomar", intentar: "Intentar", leer: "Leer", reconstruir: "Reconstruir", comparar: "Comparar",
+  conversar: "Conversar", despues: "Más adelante", terminar: "Terminar",
+} as const satisfies Record<Act, string>;
 
-const remarks = {
-  errata: "Ojo", skippable: "Podés saltearlo", attention: "Mirá bien", stop: "Dónde parar",
-} as const satisfies Record<RemarkKind, string>;
+/** What an activity gives to read, if anything. */
+type Reading = "book" | "text" | null;
+
+/** What the way on says, by where it goes, with a book on the desk. */
+const goes = {
+  empezar: "Empezar", retomar: "Retomar", intentar: "Probar antes de leer", leer: "Abrir el libro", reconstruir: "Cerré el libro",
+  comparar: "Comparar", conversar: "Empezar la conversación", despues: "Ver las de más adelante", terminar: "Terminar por hoy",
+} as const satisfies Record<Act, string>;
+
+/** What changes when there is no book. */
+const withoutBook: Readonly<Record<"text" | "nothing", Partial<Record<Act, string>>>> = {
+  text: { leer: "Leer el texto", reconstruir: "Tapar el texto" },
+  nothing: { intentar: "Probar primero", reconstruir: "Hacerlo sin mirar" },
+};
 
 const relations = {
   strict: "Hace falta antes", recommended: "Ayuda", "acquired-during": "Se aprende acá", "deepened-later": "Vuelve más adelante", review: "Conviene repasarlo",
 } as const satisfies Record<Relation, string>;
 
-const pieces = {
-  prediction: "Tu predicción", questions: "Las preguntas", explanation: "Tu explicación", notes: "Tus dudas",
-} as const satisfies Record<Piece, string>;
+const units = { minutes: ["un minuto", "minutos"], lines: ["un renglón", "renglones"], words: ["una palabra", "palabras"], pages: ["una página", "páginas"] } as const;
+const numbers = ["cero", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
+/** "la pág. 4", "las págs. 4 a 6". */
+const the = (pages: string): string => `${pages.startsWith("págs.") ? "las" : "la"} ${pages}`;
+const number = (n: number): string => numbers[n] ?? String(n);
+const amountOf = (n: number, unit: keyof typeof units): string => (n === 1 ? units[unit][0] : `${number(n)} ${units[unit][1]}`);
+
+/** Whether something holds for the copy at hand can depend on its printing. */
+function printings(range: Remark["printings"]): string {
+  if (range === null) return "";
+  if (range.to !== null && (range.from ?? 1) === range.to) return range.to === 1 ? ", si es la primera impresión" : `, si es la ${range.to}.ª impresión`;
+  if (range.from === null || range.from === 1) return range.to === null ? "" : `, si es una de las primeras ${number(range.to)} impresiones`;
+  return range.to === null ? `, de la ${range.from}.ª impresión en adelante` : `, impresiones ${range.from} a ${range.to}`;
+}
+
+function remark({ kind, section, printings: range }: Remark): string {
+  switch (kind) {
+    case "opening": return "Antes de empezar";
+    case "errata": return `Hay un error${printings(range)}`;
+    case "skippable": return `${section === null ? "Podés saltearlo" : `Podés saltear ${section}`}${printings(range)}`;
+    case "omitted": return `La sección ${section ?? ""} no hace falta${printings(range)}`;
+    case "attention": return `${section === null ? "Mirá bien" : `Mirá bien ${section}`}${printings(range)}`;
+    case "stop": return `${section === null ? "Podés parar acá" : `Podés parar al final de ${section}`}${printings(range)}`;
+  }
+}
 
 export const texts = {
   brand: "Atril",
   acts,
+  go: (act: Act, reading: Reading): string => (reading === "book" ? goes[act] : withoutBook[reading ?? "nothing"][act] ?? goes[act]),
+  goOn: "Seguir",
+  toRoute: "Ver todos los pasos",
+  nextStep: (n: number) => `Ir al paso ${n}`,
   session: "La sesión",
   unsaved: "Todavía no se guarda nada",
-  mood: { day: "Pasar a modo claro", night: "Pasar a modo oscuro", dayShort: "Claro", nightShort: "Oscuro" },
+  mood: { day: "Pasar a modo claro", night: "Pasar a modo oscuro" },
   page: (n: number) => `pág. ${n}`,
   pages: (from: number, to: number) => `págs. ${from} a ${to}`,
+  onPage: (n: number) => `la página ${n}`,
+  sections: (count: number, names: string) => `${count === 1 ? "sección" : "secciones"} ${names}`,
+  toRead: (what: string) => `Para hoy: ${what}`,
   step: (n: number, total: number) => `Paso ${n} de ${total}`,
+  questions: "Preguntas",
+  aQuestion: (n: number) => `la pregunta ${n}`,
+  question: (n: number, total: number) => `Pregunta ${n} de ${total}`,
+  nextQuestion: "Siguiente pregunta",
+  length: ({ amount, unit }: NonNullable<Prompt["length"]>) => `Con ${amountOf(amount, unit)} alcanza`,
 
+  ruta: {
+    open: "Se leen en este orden, pero podés entrar a cualquiera.",
+    goOn: (n: number, started: boolean) => `${started ? "Seguir con" : "Empezar"} el paso ${n}`,
+    text: "Un texto nuestro, para leer acá.",
+    optional: "Optativo.",
+    progress: { started: "Empezado.", closed: "Terminado." },
+  },
+  empezar: {
+    needed: "Conviene haber hecho",
+    now: "Hoy o mañana",
+    later: "Dentro de unas semanas",
+    count: (n: number) => `${n} preguntas`,
+  },
   retomar: {
     recall: "De memoria",
     count: (n: number, total: number) => `${n} de ${total}`,
@@ -43,91 +97,121 @@ export const texts = {
     no: "No me sale",
     again: "Volver a esta pregunta",
     remind: "Recordármelo",
-    explained: (book: string, place: string) => `Está en ${book}, ${place}.`,
+    where: "Dónde está",
+    inBook: "Está en",
+    inStep: "Lo viste en",
+    advice: "Conviene repasar lo que no salió. Si preferís, seguí igual.",
     fresh: "Lo tenés fresco. Ya podés seguir.",
   },
-  predecir: {
-    title: "Antes de abrir el libro",
-    label: "Tu predicción",
+  escribir: { didOnPaper: "Lo hice en papel", onPaper: "Lo hiciste en papel.", writeHere: "Escribirlo acá" },
+  intentar: {
+    title: (reading: Reading) => (reading === "book" ? "Antes de abrir el libro" : "Antes de leer"),
+    label: "Tu respuesta",
     placeholder: "Me parece que… porque…",
-    commit: "Confirmar mi predicción",
-    revise: "Cambiar mi predicción",
-    committed: "Predijiste",
+    confirm: "Confirmar mi respuesta",
+    revise: "Cambiarla",
+    confirmed: "Respondiste",
+    answeredAt: (pages: string) => `Esta pregunta vuelve en ${the(pages)}. Después la comparás con lo que escribiste.`,
   },
   leer: {
     title: "Con el libro",
-    where: "Estás en la página",
-    previous: "Página anterior",
-    next: "Página siguiente",
+    where: "Estás en",
+    previous: "Atrás",
+    next: "Adelante",
     rail: "Página del libro",
     mine: "Vos dijiste:",
-    remarks,
-    noteOpen: "Anotar una duda en esta página",
-    noteChange: "Cambiar lo que anoté",
-    noteLabel: (page: number) => `Tu duda en la página ${page}`,
-    notePlaceholder: "No entiendo por qué…",
-    noteDone: "Seguir leyendo",
+    ends: (section: string) => `Termina ${section}, empieza`,
+    waitsAt: (pages: string) => `Para ${the(pages)}`,
+    from: (pages: string) => `Quedó de ${the(pages)}`,
+    remark,
+    says: "Dice",
+    answer: "Contestar",
+    changeAnswer: "Cambiar mi respuesta",
+    answerLabel: "Tu respuesta",
+    answerPlaceholder: "Me parece que…",
+    doubt: "Anotar una duda",
+    changeDoubt: "Cambiar la duda",
+    doubtLabel: "Tu duda",
+    doubtPlaceholder: "No entiendo por qué…",
+    goOn: "Seguir leyendo",
     skipTo: (page: number) => `Ir a la ${page}`,
   },
-  explicar: {
-    title: "Con el libro cerrado",
-    speak: (minutes: number) => `Empezar los ${minutes === 2 ? "dos" : minutes} minutos`,
+  texto: {
+    index: "Partes del texto",
+    task: (n: number) => `Pregunta ${n}`,
+    taskOf: (n: number, total: number) => `Te toca a vos. Pregunta ${n} de ${total}`,
+    toTask: (n: number) => (n === 1 ? "Ahora te toca a vos" : "Siguiente"),
+    label: "Tu respuesta",
+    placeholder: "Empezaría por…",
+  },
+  reconstruir: {
+    title: (reading: Reading) => (reading === "book" ? "Con el libro cerrado" : "Sin mirar"),
+    speak: (minutes: number) => `Decirlo en voz alta, ${amountOf(minutes, "minutes")}`,
     speaking: "Hablá. La línea se completa cuando pasa el tiempo.",
-    stop: "Ya lo expliqué",
+    stop: "Ya lo dije",
     spoken: "Listo. Si algo se te trabó, anotalo: es lo que más sirve después.",
-    label: "O escribilo con tus palabras",
-    placeholder: "El principio dice que…",
+    orWrite: "O escribilo con tus palabras",
+    write: "Escribilo con tus palabras",
+    placeholder: "Empieza así…",
+    deliverables: "Lo que vas a producir",
   },
   comparar: {
     title: "Al lado de lo tuyo",
-    pieces,
+    pieces: { attempts: "Antes de leer", guides: "Mientras leías", closing: "Al cerrar", debrief: "Para redondear", doubts: "Tus dudas" },
     open: "Abrir la explicación",
     openAnswer: "Ver la respuesta",
     sealed: "Leé primero lo tuyo. La explicación está acá cuando la quieras.",
-    nothingPredicted: "No escribiste una predicción.",
-    predict: "Hacerla ahora",
-    nothingExplained: "No escribiste nada. Si lo dijiste en voz alta, acordate de cómo empezaste.",
-    explain: "Escribir ahora",
-    backTo: (page: number) => `Volver a la página ${page}`,
+    debrief: "Lo que no entra en ninguna pregunta. Para el final, con todo lo demás ya pensado.",
+    nothing: "No escribiste nada.",
+    write: "Hacerlo ahora",
+    aloud: "Lo dijiste en voz alta. Acordate de cómo empezaste.",
+    onPaper: "Lo hiciste en papel. Ponelo al lado.",
+    backTo: (place: string) => `Volver a ${place}`,
     criteria: "Lo tenés si…",
+    look: "Fijate si…",
+    further: "Si te salió, seguí con esto",
+  },
+  conversar: {
+    label: "Contestá en voz alta y anotá lo principal",
+    placeholder: "Diría que…",
+    open: "Ver una buena respuesta",
+    another: "Otra pregunta",
+    openNow: "Contestarlas ahora igual",
   },
   terminar: {
     where: "¿En qué página quedaste?",
-    close: (page: number) => `Terminar en la página ${page}`,
+    whereInText: "¿Hasta dónde llegaste?",
+    close: (place: string | null) => (place === null ? "Terminar" : `Terminar en ${place}`),
     judge: "¿Cómo te quedó?",
     judgeOptional: "No hace falta contestar. Haberlo leído y haberlo entendido son dos cosas distintas.",
+    judgeWhole: "No hace falta contestar. Es sólo para vos, para cuando vuelvas.",
     judgements: { understood: "Lo entendí", review: "Quiero repasarlo" },
     closed: "Listo por hoy",
-    stopped: (page: number) => `Quedaste en la página ${page}.`,
-    finished: (page: number) => `Llegaste al final, en la página ${page}.`,
+    stopped: (place: string) => `Quedaste en ${place}.`,
+    finished: (place: string) => `Llegaste al final, en ${place}.`,
     judged: { understood: "Dijiste que lo entendiste.", review: "Querés repasarlo." },
-    predicted: "Lo que predijiste",
-    explained: "Lo que explicaste",
-    aloud: "Lo dijiste en voz alta.",
     doubted: "Tus dudas",
-    nothing: "Nada escrito.",
+    nothing: "Esta vez no escribiste nada.",
     next: "Lo que sigue",
-    notYet: "Ese paso todavía no está en Atril.",
+    last: (stage: string) => `Es el último paso de ${stage}.`,
     optional: "Si te quedaste con ganas",
-    reopen: "Volver al libro",
-    startAgain: "Empezar de nuevo",
-    willErase: "Se borra todo lo que escribiste en esta sesión.",
+    exercise: (name: string) => `Hay un ejercicio, «${name}». Todavía no se puede abrir acá.`,
+    reopen: "Volver a este paso",
+    startAgain: "Empezarlo de nuevo",
+    willErase: "Se borra todo lo que escribiste en este paso.",
     erase: "Borrar y empezar",
     keep: "No, dejarlo como está",
   },
   hand: {
-    open: "Notación y fuentes",
-    title: "Notación y fuentes",
+    title: (ownText: boolean) => (ownText ? "El texto y sus fuentes" : "Notación y fuentes"),
     close: "Cerrar",
-    place: "Dónde está este paso",
-    here: "estás acá",
-    optional: "optativo",
-    notation: "Notación",
+    text: "El texto",
+    notation: "Antes de empezar",
     questions: "Preguntas de lectura",
     prerequisites: "Qué hace falta antes",
     relations,
     objectives: "Para qué es este paso",
-    copy: "Tu ejemplar",
+    copy: (title: string) => `Tu ejemplar de ${title}`,
     checks: "De dónde sale y qué se comprobó",
     verified: (date: string) => `Comprobado el ${date}`,
     unverified: "Sin comprobar",
@@ -148,9 +232,8 @@ export const texts = {
     ] as const,
     suggestions: {
       bend: "Arrastrá el punto del medio y mirá qué hace la acción.",
-      "other-force": "¿Y con la otra fuerza? Dejá el camino doblado y cambiala.",
       "other-duration": "¿Y con otra duración? Llevala de una punta a la otra.",
-      "look-back": "¿Qué queda de tu predicción?",
+      "look-back": "¿Qué queda de lo que respondiste?",
     },
     real: "movimiento real",
     play: "Ver el movimiento",
@@ -162,8 +245,8 @@ export const texts = {
       if (size === decimal.format(0)) return "igual que el movimiento real";
       return `${size} ${value > 0 ? "más" : "menos"} que el movimiento real`;
     },
-    veiled: "La acción aparece cuando confirmes tu predicción.",
-    unveil: "Mostrar la acción sin predecir",
+    veiled: "La acción aparece cuando confirmes tu respuesta.",
+    unveil: "Mostrar la acción sin responder",
     more: "más acción",
     less: "menos",
     halfPeriod: "medio período",

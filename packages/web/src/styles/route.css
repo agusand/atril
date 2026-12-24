@@ -1,0 +1,44 @@
+/* The steps of a stage: a thread down the page, with the books that they use standing on the ledge. */
+.app[data-act="ruta"] .stage { align-items: stretch; }
+.app[data-act="ruta"] .ledge { justify-content: space-between; }
+.route { inline-size: 100%; max-inline-size: 82rem; margin-inline: auto; display: grid; gap: 0; color: var(--room-ink); }
+.stage-of-study { display: grid; grid-template: "about steps" auto "shelf steps" 1fr / minmax(0, 0.72fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); min-block-size: calc(100dvh - var(--ledge-height) - 4.6rem); }
+.stage-of-study > header { grid-area: about; padding-block-start: var(--space-4); }
+.stage-of-study > header > * + * { margin-block-start: var(--space-4); }
+.steps { grid-area: steps; list-style: none; align-self: end; padding: var(--space-4) clamp(1rem, 2.4vw, 2.25rem); background: var(--sheet); color: var(--ink); border-radius: 4px 4px 0 0; box-shadow: inset 0 1px 0 var(--sheet-edge), 0 10px 44px rgb(var(--shadow) / var(--shadow-strength)); }
+.steps li { position: relative; }
+.steps li + li::before { content: ""; position: absolute; inset-inline-start: 1.55rem; inset-block: -0.85rem calc(100% - 0.85rem); inline-size: 3px; background: var(--line); }
+.steps li[data-progress="closed"] + li::before { background: var(--mine); }
+.steps a { display: grid; grid-template: "number title" auto "number what" auto / 3.25rem minmax(0, 1fr); column-gap: var(--space-4); align-items: center; padding-block: 0.7rem; color: inherit; text-decoration: none; }
+.number { grid-area: number; display: grid; place-items: center; inline-size: 3.25rem; block-size: 3.25rem; border: 3px solid var(--line); border-radius: 50%; background: var(--sheet); font: 800 1.5rem / 1 var(--font-text); font-variant-numeric: lining-nums; }
+.steps li:not([data-progress="untouched"]) .number { border-color: var(--mine); color: var(--mine); }
+.steps li[data-progress="closed"] .number { background: var(--mine); color: var(--on-mine); }
+.step-title { grid-area: title; align-self: end; font: 700 1.375rem / 1.12 var(--font-text); }
+.step-what { grid-area: what; align-self: start; font: 500 1.0625rem / 1.3 var(--font-ui); color: var(--ink-soft); }
+.step-what em { font-style: normal; font-weight: 700; color: var(--mine); }
+.steps a:hover .step-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.shelf { grid-area: shelf; align-self: end; display: flex; gap: var(--space-6); padding-inline: var(--space-4); }
+.shelf .book-place { position: static; }
+.shelf .book { --w: 9.5rem; --h: 13.5rem; --d: 2rem; }
+.shelf .book-title { font-size: 1.4375rem; }
+.shelf .book-cover { padding: 1rem 0.8rem 0.8rem 1.2rem; }
+
+@media (max-height: 820px) and (min-width: 901px) {
+  .steps { padding-block: var(--space-2); }
+  .steps a { padding-block: 0.42rem; }
+  .number { inline-size: 2.75rem; block-size: 2.75rem; font-size: 1.3rem; }
+  .steps a { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .steps li + li::before { inset-inline-start: 1.3rem; }
+  .step-title { font-size: 1.25rem; }
+  .stage-of-study h1 { font-size: 2.9rem; }
+}
+@media (max-width: 900px) {
+  .stage-of-study { grid-template: "about" auto "steps" auto / minmax(0, 1fr); }
+  .shelf { display: none; }
+  .steps { margin-block-start: var(--space-5); }
+}
+@media (max-width: 720px) {
+  .stage-of-study > header { padding-inline: 0.75rem; }
+  .stage-of-study > header .lead { font-size: var(--text-body); }
+  .step-title { font-size: 1.25rem; }
+}

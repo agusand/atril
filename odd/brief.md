@@ -2286,3 +2286,9 @@ Chey, podéis hacer una revisión más del diseño, no muy grande, pero hay algu
 <!-- L8 Design review | 2026-12-24 -->
 
 Ademas de eso que te mencione, metele una review con criterio de designer ux/ui. No venimos mal para nada, pero mejor si pulimos
+
+<!-- L9 What is missing and when it can be used; answer about the second copy | 2026-12-24 -->
+
+Hay otra pregunta que te tengo y tiene que ver con lo de que te dije de la página que se muestra al principio de Hamilton. ¿Qué es lo que pasa? ¿No está todavía completo el programa de estudio? ¿Es la única vista que tenemos? ¿Cuáles son los siguientes pasos? ¿Cuándo se va a poder usar?
+
+(About the place of the second copy of the personal data:) Github, que se yo

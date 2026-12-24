@@ -19,6 +19,7 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - S11. L7: "para pasar de claro oscuro, meter un iconito, esas opciones de nabbar subrayadas, son bastante feas, algo modernito, algo que haría un diseñador." The controls of the application look designed: icons where they are clear, no underlined text as navigation.
 - S12. L7: "no sé por qué me manda el principio de Hamilton, no es la main page, digamos." The address of Atril opens a home, not a step.
 - S13. L8: "metele una review con criterio de designer ux/ui. No venimos mal para nada, pero mejor si pulimos." It polishes; the direction stays.
+- S14. L9: "Github, que se yo", about the second place for the copies of the personal data.
 
 ## Critique of the parent (what must not come back)
 
@@ -36,11 +37,12 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - [x] T3 (S1) The developer uses it and decides. Answer in L5: "Supongo que si, ya sabes que necesito jajaja encara eso". The direction goes on; details are the parent's.
 - [ ] T4 (S8) The study service: HTTP on the loopback address, the learner's writing, backup, restore and export. Route: worker.
 - [x] T5 (S9) Structure in the content format for what a session needs, instead of a plan written by hand. Route: worker. Evidence: d52c56d, 209 tests, approved by the architect as the second judgement that decision 7 asks for.
-- [ ] T6 (S6, S9) Move the unit to that structure and let every activity open as a session. Route: worker. Depends on T2, T5.
+- [x] T6 (S6, S9) Move the unit to that structure and let every activity open as a session. Route: worker. Depends on T2, T5. Evidence: eight steps at their own addresses, 45 tests, screens looked at by the parent; published.
 - [ ] T7 (S8) Connect the session to the service: what one does is saved. Route: worker. Depends on T2, T4.
 - [ ] T8 (S2, S6, S11, S12) Home first, then program route and library, on this look, with the header and controls redesigned. Route: worker. Depends on T6. Goes before T7, because of L7.
 - [ ] T9 (S10) The local deployment runs on its own: the study service instead of a static copy, started with Windows, and one command to update it. Route: worker. Depends on T4.
 - [ ] T10 (S2, S3, S7, S11, S13) Review with the criteria of a UX/UI designer, by someone who did not make the screens, and polish. Route: verifier for the review, then the worker of the application together with T8.
+- [ ] T11 (S14) The second copy goes to a private GitHub repository. Route: worker. Depends on T4 and T9. Before the first upload, the developer sees what is sent, where and how it is protected.
 
 ## Log
 
@@ -59,3 +61,5 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - L8: in `odd/brief.md`.
 - 2026-12-24: T10, the review is done by an AI agent: `odd/research/design-review-application.md`. Accepted by the parent as a whole, to be applied with the home; its test images were deleted with its scratch folder, so the parent judges the result in the application.
 - 2026-12-24: T4, piece 2 (copies, digest chain, lock) committed as dba0d1a after four rounds with the architect; each one found real defects. The second independent attack is running. Restore, export, HTTP and commands remain in the working tree.
+- L9: in `odd/brief.md`.
+- For T7 or later: all sessions are bundled together (148 kB compressed for 8 steps); with hundreds, the service must serve them one by one.

@@ -1,135 +1,158 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { buildSession } from "../build/build-session.ts";
-import { hamiltonPrinciple } from "../build/plans/hamilton-principle.ts";
-import { actAt, actPath, acts, advance, isDone, sectionAt, startSession, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
-import type { StudySession } from "../src/study/study-session.ts";
-import { repositoryContent } from "./hamilton.ts";
+import { isDone, type Act } from "../src/study/acts.ts";
+import { addressOf, locate } from "../src/study/address.ts";
+import { advance, placesOf, startSession, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
+import { advanceStudies, nextStep, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
+import type { Program, StudySession } from "../src/study/study-session.ts";
+import { contentOf, get, sessionsOf } from "./repository.ts";
 
+const id = "variational.hamilton-principle";
+const free = `prompt:${id}/free-particle`;
+const force = `prompt:${id}/any-force`;
+const tell = `prompt:${id}/say-it`;
+
+let programs: Program[];
+let sessions: Map<string, StudySession>;
 let session: StudySession;
-before(async () => { session = buildSession(await repositoryContent(), hamiltonPrinciple); });
+before(async () => {
+  ({ programs, sessions } = sessionsOf(await contentOf("content")));
+  session = get(sessions, id);
+});
 
 const after = (...events: readonly SessionEvent[]): SessionState =>
   events.reduce((state, event) => advance(session, state, event), startSession(session));
-const done = (state: SessionState) => acts.filter((act) => isDone(session, state, act));
+const page = (number: number): string => placesOf(session)[number - 34] ?? "";
 
 describe("a study session", () => {
-  it("starts with nothing done, nothing revealed and the first page", () => {
+  it("starts with nothing written, nothing revealed and the first page", () => {
     const state = after();
-    assert.deepEqual(done(state), []);
-    assert.deepEqual([state.page, state.measuring, state.opened.length, state.judgement, state.closed], [34, false, 0, null, false]);
+    assert.deepEqual([state.place, state.written, state.opened, state.judgement, state.closed], [page(34), {}, [], null, false]);
   });
 
-  it("commits a prediction only when there is one, and lets it be changed", () => {
-    assert.equal(after({ type: "write-prediction", text: "  \n" }, { type: "commit-prediction" }).prediction.committed, false);
-    assert.equal(after({ type: "write-prediction", text: " \n" }).prediction.text, "");
-    const committed = after({ type: "write-prediction", text: " la uniforme " }, { type: "commit-prediction" });
-    assert.deepEqual(committed.prediction, { text: "la uniforme", committed: true });
-    assert.equal(committed.measuring, true);
-    assert.deepEqual(advance(session, committed, { type: "write-prediction", text: "otra" }), committed);
-    const revised = advance(session, committed, { type: "revise-prediction" });
-    assert.deepEqual(revised.prediction, { text: "la uniforme", committed: false });
+  it("confirms an attempt only when there is one, on the screen or on paper, and lets it be changed", () => {
+    assert.deepEqual(after({ type: "write", about: free, text: " \n" }), after());
+    assert.deepEqual(after({ type: "confirm", about: free }).confirmed, []);
+    const confirmed = after({ type: "write", about: free, text: " la uniforme " }, { type: "confirm", about: free });
+    assert.deepEqual([confirmed.written[free], confirmed.confirmed], ["la uniforme", [free]]);
+    assert.equal(advance(session, confirmed, { type: "write", about: free, text: "otra" }), confirmed);
+    assert.deepEqual(advance(session, confirmed, { type: "revise", about: free }).confirmed, []);
+    const onPaper = after({ type: "confirm", about: force, onPaper: true });
+    assert.deepEqual([onPaper.confirmed, onPaper.written], [[force], {}]);
   });
 
-  it("measures without a prediction when the person asks for it", () => {
-    const state = after({ type: "measure-anyway" });
-    assert.deepEqual([state.measuring, state.prediction.committed], [true, false]);
+  it("keeps each text with its question, and one for each", () => {
+    const state = after({ type: "write", about: free, text: "a" }, { type: "write", about: tell, text: "b" }, { type: "write", about: tell, text: "c" });
+    assert.deepEqual(state.written, { [free]: "a", [tell]: "c" });
+    assert.deepEqual(advance(session, state, { type: "write", about: tell, text: "" }).written, { [free]: "a" });
   });
 
-  it("keeps the page inside the reading, and finishes it on the last one", () => {
-    assert.equal(after({ type: "turn-to", page: 33 }).page, 34);
-    assert.equal(after({ type: "turn-to", page: 60 }).page, 45);
-    assert.equal(after({ type: "turn-to", page: Number.NaN }).page, 34);
-    assert.deepEqual(done(after({ type: "turn-to", page: 44 })), []);
-    assert.deepEqual(done(after({ type: "turn-to", page: 45 })), ["leer"]);
-  });
-
-  it("keeps read and understood apart", () => {
-    const read = after({ type: "turn-to", page: 45 });
-    assert.equal(read.judgement, null);
-    const judged = after({ type: "judge", judgement: "understood" });
-    assert.deepEqual([judged.page, judged.judgement, isDone(session, judged, "leer")], [34, "understood", false]);
-    assert.equal(advance(session, judged, { type: "judge", judgement: "understood" }).judgement, null);
-    assert.equal(advance(session, judged, { type: "judge", judgement: "review" }).judgement, "review");
-  });
-
-  it("opens an explanation only when asked, and each answer by itself", () => {
-    const everythingElse = after(
-      { type: "write-prediction", text: "x" }, { type: "commit-prediction" }, { type: "turn-to", page: 45 },
-      { type: "write-explanation", text: "y" }, { type: "finish-speaking" }, { type: "judge", judgement: "review" }, { type: "close" },
-    );
-    assert.deepEqual(everythingElse.opened, []);
-    const opened = after({ type: "open", fold: "answer-1" }, { type: "open", fold: "answer-1" });
-    assert.deepEqual(opened.opened, ["answer-1"]);
-    assert.deepEqual(advance(session, opened, { type: "open", fold: "prediction" }).opened, ["answer-1", "prediction"]);
-    assert.deepEqual(done(opened), ["comparar"]);
-  });
-
-  it("recalls each question by itself, and an answer can be taken back", () => {
-    const first = after({ type: "recall", question: 0, answer: "no" }, { type: "recall", question: 1, answer: "yes" });
-    assert.deepEqual(first.recalled, ["no", "yes", null]);
-    assert.deepEqual(done(first), []);
-    const all = advance(session, first, { type: "recall", question: 2, answer: "yes" });
-    assert.deepEqual(done(all), ["retomar"]);
-    assert.deepEqual(advance(session, all, { type: "recall", question: 0, answer: null }).recalled, [null, "yes", "yes"]);
-    assert.equal(advance(session, all, { type: "recall", question: 7, answer: "yes" }), all);
-  });
-
-  it("counts an explanation said aloud as much as a written one", () => {
-    assert.deepEqual(done(after({ type: "finish-speaking" })), ["explicar"]);
-    assert.deepEqual(done(after({ type: "write-explanation", text: "una frase" })), ["explicar"]);
-    assert.deepEqual(done(after({ type: "write-explanation", text: "  " })), []);
-  });
-
-  it("keeps one note for each page, in the order of the book, and forgets an empty one", () => {
-    const written = after(
-      { type: "write-note", page: 41, text: "¿Por qué estacionario?" }, { type: "write-note", page: 36, text: "No veo el signo" },
-      { type: "write-note", page: 41, text: "¿Por qué no mínimo?" },
-    );
-    assert.deepEqual(written.notes, [{ page: 36, text: "No veo el signo" }, { page: 41, text: "¿Por qué no mínimo?" }]);
-    assert.equal(written.page, 34);
-    assert.deepEqual(advance(session, written, { type: "write-note", page: 36, text: "  " }).notes, [{ page: 41, text: "¿Por qué no mínimo?" }]);
-    assert.deepEqual(after({ type: "write-note", page: 99, text: "x" }).notes, []);
-  });
-
-  it("closes where the person stopped, keeps everything, and opens again on the same page", () => {
-    const closed = after(
-      { type: "write-prediction", text: "la uniforme" }, { type: "commit-prediction" }, { type: "turn-to", page: 40 },
-      { type: "write-note", page: 40, text: "duda" }, { type: "write-explanation", text: "y" }, { type: "close" },
-    );
-    assert.deepEqual([closed.closed, closed.page, isDone(session, closed, "terminar")], [true, 40, true]);
-    assert.deepEqual([closed.prediction.text, closed.notes.length, closed.explanation], ["la uniforme", 1, "y"]);
-    const again = advance(session, closed, { type: "reopen" });
-    assert.deepEqual(again, { ...closed, closed: false });
-    assert.equal(advance(session, closed, { type: "turn-to", page: 41 }).closed, false);
-  });
-
-  it("starts again from nothing only when asked", () => {
-    const used = after({ type: "write-explanation", text: "y" }, { type: "write-note", page: 40, text: "duda" }, { type: "close" });
-    assert.deepEqual(advance(session, used, { type: "start-again" }), startSession(session));
-  });
-
-  it("remembers what was tried with a bent path, from the moment the action is shown", () => {
+  it("shows the action of a figure after an attempt, or when asked, and remembers what was tried since", () => {
     const bent = { system: "free", duration: 1.6, bends: [0.4, 0] } as const;
-    assert.equal(after({ type: "experiment", experiment: bent }).tried.free, null);
-    assert.deepEqual(after({ type: "experiment", experiment: bent }, { type: "measure-anyway" }).tried.free, { from: 1.6, to: 1.6 });
-    const more = after({ type: "measure-anyway" }, { type: "experiment", experiment: bent }, { type: "experiment", experiment: { ...bent, duration: 2.5 } });
-    assert.deepEqual(more.tried, { free: { from: 1.6, to: 2.5 }, oscillator: null });
-    assert.deepEqual(after({ type: "measure-anyway" }, { type: "experiment", experiment: { ...bent, bends: [0, 0] } }).tried.free, null);
-    // The other point alone always raises the action, so it does not count as having looked.
-    assert.deepEqual(after({ type: "measure-anyway" }, { type: "experiment", experiment: { ...bent, bends: [0, 0.4] } }).tried.free, null);
+    const move = (duration = 1.6): SessionEvent => ({ type: "move-figure", about: free, experiment: { ...bent, duration } });
+    assert.equal(after(move()).figures[free]?.tried.free, null);
+    assert.deepEqual(after(move(), { type: "unveil", about: free }).figures[free]?.tried.free, { from: 1.6, to: 1.6 });
+    const tried = after({ type: "write", about: free, text: "a" }, { type: "confirm", about: free }, move(), move(2.5));
+    assert.deepEqual(tried.figures[free]?.tried, { free: { from: 1.6, to: 2.5 }, oscillator: null });
+    assert.deepEqual(tried.figures[force], after().figures[force]);
+    assert.equal(tried.figures[force]?.experiment.system, "oscillator");
+  });
+
+  it("goes only to places of its reading", () => {
+    assert.equal(after({ type: "go-to", place: page(40) }).place, page(40));
+    assert.equal(after({ type: "go-to", place: "nowhere" }).place, page(34));
+  });
+
+  it("keeps one doubt for each place, in the order of the reading, and forgets an empty one", () => {
+    const state = after({ type: "doubt", place: page(41), text: "x" }, { type: "doubt", place: page(36), text: "y" }, { type: "doubt", place: page(41), text: "z" });
+    assert.deepEqual(state.doubts, [{ place: page(36), text: "y" }, { place: page(41), text: "z" }]);
+    assert.deepEqual(advance(session, state, { type: "doubt", place: page(36), text: " " }).doubts, [{ place: page(41), text: "z" }]);
+    assert.deepEqual(after({ type: "doubt", place: "nowhere", text: "x" }).doubts, []);
+  });
+
+  it("opens an explanation only when asked, and each one by itself", () => {
+    const state = after({ type: "write", about: free, text: "a" }, { type: "confirm", about: free }, { type: "go-to", place: page(45) }, { type: "spoke", about: tell });
+    assert.deepEqual(state.opened, []);
+    assert.deepEqual(after({ type: "open", about: free }, { type: "open", about: free }).opened, [free]);
+  });
+
+  it("keeps read and understood apart, and says it is closed until something changes", () => {
+    const read = after({ type: "go-to", place: page(45) }, { type: "close" });
+    assert.deepEqual([read.judgement, read.closed], [null, true]);
+    const judged = after({ type: "judge", judgement: "understood" });
+    assert.deepEqual([judged.place, judged.judgement], [page(34), "understood"]);
+    assert.equal(advance(session, judged, { type: "judge", judgement: "understood" }).judgement, null);
+    assert.equal(advance(session, read, { type: "reopen" }).closed, false);
+    assert.equal(advance(session, read, { type: "go-to", place: page(44) }).closed, false);
+    assert.deepEqual(advance(session, read, { type: "start-again" }), startSession(session));
+  });
+
+  it("says when each act gave what it is for", () => {
+    const whole: readonly Act[] = ["retomar", "intentar", "leer", "reconstruir", "comparar", "terminar"];
+    const done = (state: SessionState): Act[] => whole.filter((act) => isDone(session, state, act));
+    assert.deepEqual(done(after()), []);
+    const recalled = session.prompts.recall.map(({ reference }): SessionEvent => ({ type: "recall", about: reference, answer: "yes" }));
+    assert.deepEqual(done(after(...recalled.slice(1))), []);
+    assert.deepEqual(done(after(...recalled)), ["retomar"]);
+    assert.deepEqual(done(after({ type: "confirm", about: free, onPaper: true })), []);
+    assert.deepEqual(done(after({ type: "confirm", about: free, onPaper: true }, { type: "confirm", about: force, onPaper: true })), ["intentar"]);
+    assert.deepEqual(done(after({ type: "go-to", place: page(45) })), ["leer"]);
+    assert.deepEqual(done(after({ type: "spoke", about: tell })), ["reconstruir"]);
+    assert.deepEqual(done(after({ type: "write", about: tell, text: "algo" })), ["reconstruir"]);
+    assert.deepEqual(done(after({ type: "open", about: free })), ["comparar"]);
+    assert.deepEqual(done(after({ type: "open", about: "debrief" })), ["comparar"]);
+    // The door of the questions for later is not an answer to compare with.
+    assert.deepEqual(done(after({ type: "open", about: "evaluation:variational.unit-retention" })), []);
+    assert.deepEqual(done(after({ type: "close" })), ["terminar"]);
+  });
+
+  it("without a reading has no place", () => {
+    const closing = get(sessions, "variational.unit-closing");
+    assert.deepEqual([startSession(closing).place, placesOf(closing)], [null, []]);
   });
 });
 
-it("a page where a section ends and another begins belongs to the one that begins", () => {
-  assert.deepEqual([34, 35, 36, 43, 44, 45].map((page) => sectionAt(session, page)), [0, 0, 1, 1, 2, 2]);
+describe("the studies of a program", () => {
+  const euler = "variational.euler-equation";
+  const write = { type: "write", about: free, text: "a" } as const;
+  const run = (...steps: readonly [string, SessionEvent][]): Studies =>
+    steps.reduce<Studies>((studies, [activity, event]) => advanceStudies(get(sessions, activity), studies, event), {});
+
+  it("keep what was done in a step while another one is open", () => {
+    const studies = run([id, write], [euler, { type: "go-to", place: placesOf(get(sessions, euler))[3] ?? "" }]);
+    assert.equal(sessionOf(session, studies).written[free], "a");
+    assert.equal(sessionOf(get(sessions, euler), studies).written[free], undefined);
+  });
+
+  it("start only with something done, and starting one again leaves the others", () => {
+    assert.equal(progressOf(session, {}), "untouched");
+    assert.equal(progressOf(session, run([id, { type: "enter", act: "leer" }])), "untouched");
+    assert.equal(progressOf(session, run([id, write])), "started");
+    assert.equal(progressOf(session, run([id, write], [id, { type: "close" }])), "closed");
+    const studies = run([id, write], [euler, { type: "judge", judgement: "review" }], [euler, { type: "start-again" }]);
+    assert.deepEqual([progressOf(session, studies), progressOf(get(sessions, euler), studies)], ["started", "untouched"]);
+  });
 });
 
-it("every act has its own address, and an unknown one has none", () => {
-  for (const act of acts) assert.equal(actAt(session.activity, actPath(session.activity, act)), act);
-  assert.equal(actPath(session.activity, "leer"), "/estudio/variational.hamilton-principle/leer");
-  assert.equal(actAt(session.activity, "/estudio/variational.hamilton-principle/leer/"), "leer");
-  for (const path of ["/", "/estudio/variational.hamilton-principle", "/estudio/other/leer", "/estudio/variational.hamilton-principle/nada"]) {
-    assert.equal(actAt(session.activity, path), null);
-  }
+it("one goes on where one was last, or with the next step after closing it", () => {
+  const steps = [...sessions.values()];
+  const first = steps[0]?.activity ?? "";
+  assert.deepEqual(nextStep(steps, {}, null), { step: get(sessions, first), started: false });
+  assert.deepEqual(nextStep(steps, {}, id), { step: session, started: true });
+  const closed = advanceStudies(session, {}, { type: "close" });
+  const after = get(sessions, "variational.goldstein-constraints");
+  assert.deepEqual(nextStep(steps, closed, id), { step: after, started: false });
+  assert.deepEqual(nextStep(steps, advanceStudies(after, closed, { type: "judge", judgement: "review" }), id), { step: after, started: true });
+  const last = get(sessions, "variational.unit-closing");
+  assert.equal(nextStep(steps, advanceStudies(last, {}, { type: "close" }), last.activity), null);
+});
+
+describe("addresses", () => {
+  it("name the step and the act, and go back to the act where the person was", () => {
+    assert.equal(addressOf(session, "leer"), `/estudio/${id}/leer`);
+    assert.deepEqual(locate(programs, `/estudio/${id}/leer/`), { session, act: "leer" });
+    assert.deepEqual(locate(programs, `/estudio/${id}`), { session, act: null });
+    assert.deepEqual(locate(programs, `/estudio/${id}/conversar`), { session, act: null });
+    for (const path of ["/", "/estudio/nobody/leer", "/otra"]) assert.equal(locate(programs, path), null);
+  });
 });

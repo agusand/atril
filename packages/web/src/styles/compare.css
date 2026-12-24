@@ -1,0 +1,88 @@
+/* Compare: before opening, one's own words have the page. Afterwards they make room for the explanation. */
+.comparing { display: flex; flex-direction: column; }
+.comparing > :last-child { flex: 1; }
+.comparing > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); margin-block-end: var(--space-5); }
+.pieces { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.pieces button { min-block-size: var(--target); padding: 0; border: 0; border-block-end: 4px solid transparent; background: none; color: var(--ink-soft); font: 700 1.125rem / 1.2 var(--font-ui); }
+.pieces button:hover { color: var(--ink); }
+.pieces button[aria-current] { color: var(--ink); border-color: var(--ink); }
+.comparing .halves { grid-template: "yours explained" auto "trying explained" 1fr / minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--space-4); }
+.comparing .yours { grid-area: yours; }
+.comparing .explained { grid-area: explained; }
+.comparing .trying { grid-area: trying; --instrument: clamp(13rem, 30vh, 20rem); }
+.yours { display: grid; align-content: start; gap: var(--space-4); }
+.yours .my-words { font-size: var(--text-large); }
+.halves:not([data-open]) > .yours:has(.reminder) .my-words { font-size: var(--text-huge); line-height: 1.15; }
+.halves[data-open] .yours .my-words { font-size: var(--text-lead); }
+.reminder { font-size: var(--text-lead); line-height: 1.3; color: var(--ink-soft); }
+[data-open] .reminder { font-size: var(--text-body); }
+.reminder p + p { margin: 0; }
+.explained { font-size: clamp(1.25rem, 1rem + 0.5vw, 1.4375rem); }
+.explained h2 { font: 800 var(--text-asked) / 1.05 var(--font-text); color: var(--ink); margin-block-end: var(--space-3); }
+.explained ul { padding-inline-start: 1.3rem; margin-block-end: var(--space-5); }
+.explained li + li { margin-block-start: var(--space-3); }
+.sealed { align-self: stretch; display: grid; gap: var(--space-4); justify-items: start; --fold: 5.5rem; align-content: center; padding: calc(var(--fold) + 1.5rem) var(--space-6) var(--space-6); background: linear-gradient(rgb(var(--shadow) / calc(var(--shadow-strength) * 0.45)), transparent) 0 var(--fold) / 100% 1.6rem no-repeat, var(--well); border-radius: 3px; box-shadow: 0 5px 16px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.6)); }
+.sealed .solid { min-block-size: 3.5rem; font-size: 1.1875rem; padding-inline: 1.75rem; }
+.sealed p { font-size: var(--text-asked); line-height: 1.2; color: var(--ink-soft); }
+/* A single explanation is read across the sheet; several, one at a time beside their names. */
+.debrief { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+.debrief[data-single] { grid-template-columns: minmax(0, 1fr); }
+.debrief .prose { max-inline-size: 48rem; }
+/* A short answer alone takes the size of what it is: the thing to read. */
+.halves:not(:has(.trying, .answer h2)) .answer { font-size: clamp(1.4rem, 1rem + 1vw, 1.8rem); line-height: 1.4; }
+.explained:not(.sealed) h2 { margin-block: var(--space-5) var(--space-3); font-size: 1.75rem; }
+.answers li > div > .my-words { margin-block-start: var(--space-3); font-size: 1.3125rem; }
+
+.answers { counter-reset: answer; list-style: none; padding: 0; display: grid; grid-auto-rows: 1fr; }
+.answers li { counter-increment: answer; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-4); align-items: center; padding-block: var(--space-4); border-block-start: 1px solid var(--line); }
+.answers li::before { content: counter(answer); align-self: center; font: 800 2.25rem / 1 var(--font-text); color: var(--ink-soft); }
+.answers .asked { font-size: clamp(1.4rem, 1rem + 1.15vw, 2rem); text-wrap: pretty; }
+.answers .asked.long { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); }
+.answers .outlined { justify-self: start; margin-inline-start: var(--space-5); }
+/* A formula on its own line needs the width of the sheet: cut, it would say something else. */
+.answers li:has(.unfolded .formula-block) > .unfolded { grid-column: 2 / -1; padding-inline-start: 0; border: 0; margin-block-start: var(--space-3); }
+.answers li:has(.unfolded .formula-block) > div:first-of-type { grid-column: 2 / -1; }
+.answers .unfolded { padding-inline-start: var(--space-5); border-inline-start: 1px solid var(--line); font-size: clamp(1.25rem, 1rem + 0.6vw, 1.5rem); line-height: 1.35; }
+.doubts { list-style: none; display: grid; align-content: start; }
+.doubts li { padding-block: var(--space-4) var(--space-5); border-block-start: 1px solid var(--line); }
+.doubts .my-words { font-size: var(--text-large); }
+.doubts li:only-child .my-words { font-size: var(--text-huge); line-height: 1.15; }
+/* A sheet as large as what it holds. */
+.comparing:has(.doubts) { min-block-size: min(24rem, 60vh); }
+.doubts .tool { margin-block-start: var(--space-3); }
+
+@media (max-height: 910px) and (min-width: 901px) {
+  .comparing > header { margin-block-end: var(--space-3); }
+  .comparing .trying { --instrument: 12rem; }
+  .halves:not([data-open]) > .yours:has(.reminder) .my-words { font-size: 2rem; }
+}
+@media (max-width: 900px) {
+  .comparing .halves { grid-template: "yours" auto "explained" 1fr "trying" auto / minmax(0, 1fr); row-gap: var(--space-5); }
+  .debrief { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+}
+@media (max-width: 720px) {
+  .sealed { --fold: 2.5rem; padding: calc(var(--fold) + 1.25rem) var(--space-5) var(--space-5); }
+  .pieces { flex-wrap: nowrap; gap: 0 var(--space-4); max-inline-size: 100%; overflow-x: auto; }
+  .pieces button { flex: none; }
+  .pieces button { font-size: 1.0625rem; }
+  .comparing > header { margin-block-end: var(--space-4); }
+  .explained .katex-display > .katex { font-size: 0.98em; }
+  .answers { grid-auto-rows: auto; }
+  .answers li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+  .answers li::before { display: none; }
+  .answers .outlined { margin: 0; }
+  .answers li:has(.unfolded .formula-block) > :is(.unfolded, div:first-of-type) { grid-column: 1 / -1; }
+  .answers .unfolded { padding: 0; border: 0; }
+  .halves:not([data-open]) > .yours:has(.reminder) .my-words { font-size: 1.5rem; line-height: 1.25; }
+  .reminder { font-size: var(--text-body); }
+}
+@media (max-height: 520px) {
+  .comparing > header { margin-block-end: 0.5rem; }
+  .halves:not([data-open]) > .yours:has(.reminder) .my-words { font-size: 1.4rem; line-height: 1.25; }
+  .reminder { font-size: 1.125rem; }
+  .sealed { align-self: start; --fold: 1.2rem; gap: 0.6rem; padding: calc(var(--fold) + 0.8rem) 1.25rem 0.8rem; }
+  .sealed p { font-size: 1.25rem; }
+}
+@media (max-height: 520px) and (min-width: 701px) {
+  .comparing .halves { grid-template: "yours explained" auto "trying explained" 1fr / minmax(0, 1fr) minmax(0, 1fr); }
+}

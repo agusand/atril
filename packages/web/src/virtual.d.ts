@@ -1,4 +1,4 @@
-declare module "virtual:study-session" {
-  const session: import("./study/study-session.ts").StudySession;
-  export default session;
+declare module "virtual:study-programs" {
+  const programs: readonly import("./study/study-session.ts").Program[];
+  export default programs;
 }

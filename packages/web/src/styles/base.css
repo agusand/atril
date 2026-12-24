@@ -25,7 +25,7 @@ button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--mine); outline-offset: 3px; border-radius: 3px; }
 
-a { color: var(--mine); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 
 /* The words of the program that ask for something. */
 .asked { font-size: var(--text-asked); font-weight: 500; line-height: 1.16; letter-spacing: -0.008em; text-wrap: balance; }
@@ -38,22 +38,58 @@ a { color: var(--mine); text-underline-offset: 0.18em; text-decoration-thickness
 /* The words of the person. */
 .my-words { color: var(--mine); font-style: italic; font-size: var(--text-lead); line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-.solid, .outlined, .choice, .plain, .slip button {
+.solid, .outlined, .choice {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.35em;
   min-block-size: var(--target); padding: 0.4rem 1.15rem;
   border: 1.5px solid transparent; border-radius: 5px; background: none;
   font: 700 1.0625rem / 1.2 var(--font-ui); text-decoration: none; text-align: center;
 }
-.solid { background: var(--mine); color: var(--on-mine); box-shadow: 0 2px 0 rgb(var(--shadow) / 0.35); }
-.solid:hover { background: var(--mine-strong); }
+.solid { background: var(--ink); color: var(--sheet); box-shadow: 0 2px 0 rgb(var(--shadow) / 0.35); }
+.solid:hover { background: color-mix(in srgb, var(--ink) 86%, var(--sheet)); }
+/* The one button that commits what the person did has their colour. */
+.solid.commit { background: var(--mine); color: var(--on-mine); }
+.solid.commit:hover { background: var(--mine-strong); }
 .solid:active { transform: translateY(2px); box-shadow: none; }
 .outlined { border-color: var(--control); color: var(--ink); }
-.outlined:hover { border-color: var(--mine); color: var(--mine); }
-.plain { padding-inline: 0.5rem; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; font-weight: 500; }
-.plain:hover { color: var(--mine); }
+.outlined:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .choice { flex: 1 1 10rem; border-color: var(--control); min-block-size: 3.5rem; font-size: 1.1875rem; }
-.choice:hover, .choice[aria-pressed="true"] { border-color: var(--mine); background: var(--mine-wash); }
+@media (hover: hover) { .choice:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, var(--sheet)); } }
+.choice[aria-pressed="true"] { border-color: var(--mine); background: var(--mine-wash); }
 .choice[aria-pressed="true"] { color: var(--mine); box-shadow: inset 0 -4px 0 var(--mine); }
+
+/*
+ * Secondary actions: an icon and its words, never underlined. The surface appears under the pointer; at most one of an
+ * area has it always (`surface`), or they would become a row of grey pills. It takes its colour from the text around it,
+ * so the same control works on a sheet, on the dark desk, on a slip of paper and in the header. It is never in the
+ * colour of the person: that one is for what they did.
+ * Underlining is left for links inside a text.
+ */
+.tool {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; inline-size: fit-content;
+  min-block-size: var(--target); padding: 0.35rem 0.95rem 0.35rem 0.75rem; border: 0; border-radius: 8px;
+  background: none; color: inherit; cursor: pointer; list-style: none;
+  font: 700 1.0625rem / 1.15 var(--font-ui); text-align: start; text-decoration: none;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.tool::-webkit-details-marker { display: none; }
+@media (hover: hover) { .tool:hover, .tool.surface:hover { background: color-mix(in srgb, currentColor 15%, transparent); } }
+.tool:active, .tool.surface:active { background: color-mix(in srgb, currentColor 24%, transparent); }
+.tool:is([aria-expanded="true"], [aria-pressed="true"]), details[open] > .tool { background: color-mix(in srgb, currentColor 20%, transparent); }
+.tool:focus-visible { border-radius: 8px; }
+.tool.surface { background: color-mix(in srgb, currentColor 7%, transparent); }
+/* Without a surface, its icon lines up with the text above it. */
+main .tool:not(.surface, .icon-only) { padding-inline-start: 0.5rem; margin-inline-start: -0.5rem; }
+.icon-only { inline-size: var(--target); padding: 0; }
+.icon { flex: none; inline-size: 1.3rem; block-size: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* What an icon alone does, in words, for whoever points at it or reaches it with the keyboard. */
+[data-tip]::after {
+  content: attr(data-tip); position: absolute; z-index: 5; inset-block-start: calc(100% + 0.5rem); inset-inline-end: 0; inline-size: max-content;
+  padding: 0.4rem 0.7rem; border-radius: 6px; background: var(--ink); color: var(--sheet); font: 500 1rem / 1.2 var(--font-ui);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); pointer-events: none;
+}
+@media (hover: hover) { [data-tip]:hover::after { opacity: 1; visibility: visible; transform: none; transition-delay: 350ms; } }
+[data-tip]:focus-visible::after { opacity: 1; visibility: visible; transform: none; }
 
 textarea {
   display: block; inline-size: 100%; resize: vertical;

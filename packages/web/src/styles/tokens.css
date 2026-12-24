@@ -2,7 +2,7 @@
  * Atril is a lectern. Things rest on a ledge in a room, and light says what to look at.
  *
  * One colour has one meaning: --mine is the hand of the person. What they predicted, bent or wrote, how far they
- * went and what they can do next are in that colour. Everything printed is in ink. The warm slip is only for
+ * went and the one button that commits their work are in that colour. Everything else is in ink. The warm slip is only for
  * warnings left between the pages.
  */
 :root {
@@ -32,8 +32,15 @@
   --text-large: clamp(1.5rem, 1rem + 1.7vw, 2.25rem);
   --text-huge: clamp(1.9rem, 1.1rem + 2.7vw, 3.6rem);
 
-  --cover: #6d1f2b;
-  --cover-dark: #4a121c;
+  /* Covers of the books, in the order in which a program opens them. */
+  --cover: #24456b;
+  --cover-dark: #152c47;
+  --cover-1: #6d1f2b;
+  --cover-1-dark: #4a121c;
+  --cover-2: #5a4a1e;
+  --cover-2-dark: #3a2f11;
+  --cover-3: #4b2f5c;
+  --cover-3-dark: #301d3c;
   --on-cover: #f6e9dc;
   --leaf: #e9e2cf;
   --on-slip: #2a2108;

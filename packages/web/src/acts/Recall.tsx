@@ -1,40 +1,36 @@
 import { useEffect, useRef, type JSX } from "react";
-import { Book } from "../shell/Book.tsx";
+import { BesideBooks } from "../shell/Book.tsx";
+import { Icon } from "../shell/Icon.tsx";
 import { Rich } from "../shell/Rich.tsx";
-import type { Help, Html } from "../study/study-session.ts";
+import type { Prompt } from "../study/study-session.ts";
+import { reminderOf } from "../study/acts.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
+import { Asked } from "./Asked.tsx";
+import { Tool } from "../shell/Tool.tsx";
 
 const words = texts.retomar;
 
-export function Recall({ session, state, dispatch, title }: ActProps): JSX.Element {
-  return (
-    <div className="with-book">
-      <Book session={session} />
-      <article className="sheet recalling">
-        <header>
-          <h1 ref={title} tabIndex={-1}>{session.title}</h1>
-          <Rich as="p" className="lead" html={session.summary} />
-        </header>
-        <Deck questions={session.recall.questions} advice={session.recall.advice} help={session.recall.help} book={session.book.title} recalled={state.recalled} dispatch={dispatch} />
-        <Rich className="quiet reasons" html={session.motivation} />
-      </article>
-    </div>
+export function Recall({ session, state, dispatch, linkToStep, title }: ActProps): JSX.Element {
+  const sheet = (
+    <article className="sheet recalling">
+      <header>
+        <h1 ref={title} tabIndex={-1} data-long={session.title.length > 36 || undefined}>{session.title}</h1>
+        <Rich as="p" className="lead" html={session.summary} />
+      </header>
+      <Deck prompts={session.prompts.recall} state={state} dispatch={dispatch} linkToStep={linkToStep} />
+      <Rich className="quiet reasons" html={session.motivation} />
+    </article>
   );
+  return <BesideBooks session={session}>{sheet}</BesideBooks>;
 }
 
-interface DeckProps extends Pick<ActProps, "dispatch"> {
-  questions: readonly Html[];
-  advice: Html;
-  help: readonly Help[];
-  book: string;
-  recalled: ActProps["state"]["recalled"];
-}
+type DeckProps = Pick<ActProps, "state" | "dispatch" | "linkToStep"> & { prompts: readonly Prompt[] };
 
 /** One question at a time. With all of them answered, what they add up to. */
-function Deck({ questions, advice, help, book, recalled, dispatch }: DeckProps): JSX.Element {
-  const current = recalled.indexOf(null);
-  const question = questions[current];
+function Deck({ prompts, state: { recalled }, dispatch, linkToStep }: DeckProps): JSX.Element {
+  const current = prompts.findIndex(({ reference }) => recalled[reference] === undefined);
+  const prompt = prompts[current];
   const area = useRef<HTMLDivElement>(null);
   const shown = useRef(current);
   // The button that was pressed goes away with its question, so the focus moves to what replaced it.
@@ -43,44 +39,49 @@ function Deck({ questions, advice, help, book, recalled, dispatch }: DeckProps):
     shown.current = current;
   }, [current]);
 
-  if (question === undefined) {
+  if (prompt === undefined) {
     return (
       <div className="deck" ref={area} tabIndex={-1}>
         <h2>{words.recall}</h2>
-        {recalled.includes("no") ? <Rich as="p" className="advice" html={advice} /> : <p className="advice">{words.fresh}</p>}
-        <ul className="recalled">{questions.map((html, i) => (
-          <li key={html} data-answer={recalled[i]}>
-            <Rich as="p" className="first-capital" html={html} />
-            <p><strong>{recalled[i] === "yes" ? words.yes : words.no}</strong>{" "}
-              <button type="button" className="plain" onClick={() => dispatch({ type: "recall", question: i, answer: null })}>{words.again}</button></p>
-            {recalled[i] === "no" && <Reminder help={help[i]} book={book} />}
-          </li>
-        ))}</ul>
+        <p className="advice">{Object.values(recalled).includes("no") ? words.advice : words.fresh}</p>
+        <ul className="recalled">{prompts.map((each) => {
+          const { reference, text } = each;
+          return <li key={reference}>
+            <Rich as="p" html={text} />
+            <p><strong>{recalled[reference] === "yes" ? words.yes : words.no}</strong>{" "}
+              <Tool icon="back" onClick={() => dispatch({ type: "recall", about: reference, answer: null })}>{words.again}</Tool></p>
+            {recalled[reference] === "no" && <Reminder prompt={each} linkToStep={linkToStep} />}
+          </li>;
+        })}</ul>
       </div>
     );
   }
+  const answer = (value: "yes" | "no"): void => dispatch({ type: "recall", about: prompt.reference, answer: value });
   return (
     <div className="deck" ref={area} tabIndex={-1}>
-      <h2>{words.recall} <span className="count">{words.count(current + 1, questions.length)}</span></h2>
-      <div className="card" data-left={questions.length - 1 - current}>
-        <Rich key={question} as="p" className="asked first-capital dealt" html={question} />
-      </div>
+      <h2>{words.recall} <span className="count">{words.count(current + 1, prompts.length)}</span></h2>
+      <div className="card" data-left={prompts.length - 1 - current}><div key={prompt.reference} className="dealt"><Asked prompt={prompt} /></div></div>
       <div className="choices">
-        <button type="button" className="choice" onClick={() => dispatch({ type: "recall", question: current, answer: "yes" })}>{words.yes}</button>
-        <button type="button" className="choice" onClick={() => dispatch({ type: "recall", question: current, answer: "no" })}>{words.no}</button>
+        <button type="button" className="choice" onClick={() => answer("yes")}>{words.yes}</button>
+        <button type="button" className="choice" onClick={() => answer("no")}>{words.no}</button>
       </div>
     </div>
   );
 }
 
-/** What the content already says about a question, folded so that one can still try. */
-function Reminder({ help, book }: { help: Help | undefined; book: string }): JSX.Element | null {
-  if (help === undefined) return null;
+/** The answer of a question, and what the content says about it, folded so that one can still try. */
+function Reminder({ prompt, linkToStep }: { prompt: Prompt } & Pick<ActProps, "linkToStep">): JSX.Element | null {
+  const reminder = reminderOf(prompt);
+  if (reminder === null) return null;
+  const { answer, concepts, places } = reminder;
   return (
     <details className="reminder-note">
-      <summary>{words.remind}</summary>
-      <p><Rich as="span" className="strong" html={help.name} />. <Rich as="span" html={help.html} /></p>
-      <p className="quiet">{words.explained(book, help.place)}</p>
+      <summary className="tool"><Icon name="hint" /><span>{answer !== null || concepts.length > 0 ? words.remind : words.where}</span></summary>
+      {answer !== null && <Rich html={answer} />}
+      {concepts.map(({ name, html }) => <p key={name}><Rich as="span" className="strong" html={name} />. <Rich as="span" html={html} /></p>)}
+      {places.map(({ name, step }) => (
+        <p key={name} className="quiet">{step === null ? <>{words.inBook} <Rich as="span" html={name} />.</> : <>{words.inStep} <a {...linkToStep(step)}><Rich as="span" html={name} /></a>.</>}</p>
+      ))}
     </details>
   );
 }

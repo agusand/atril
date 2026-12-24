@@ -1,0 +1,25 @@
+/* A text of ours: its parts at the side, and one piece of it to read or to work out. */
+.text-of-ours { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); }
+.text-of-ours nav { align-self: start; position: sticky; inset-block-start: 1.5rem; }
+.text-of-ours .piece { display: flex; flex-direction: column; }
+.text-of-ours .piece footer { margin-block-start: auto; padding-block-start: var(--space-5); }
+.text-of-ours .piece > .asked { font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.5rem); max-inline-size: 46rem; }
+.text-of-ours .piece > .asked.long { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.25; }
+.task { display: grid; gap: var(--space-5); justify-items: start; }
+.task .pad { justify-self: stretch; padding: var(--space-5); border-radius: 3px; min-block-size: 13rem; }
+.task .pad textarea { min-block-size: 7rem; font-size: var(--text-lead); }
+.task[data-open] { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.task[data-open] .pad { align-self: start; }
+.task .answer { justify-self: stretch; min-inline-size: 0; }
+
+@media (max-height: 910px) and (min-width: 901px) {
+  .text-of-ours { padding-block: 1.6rem 1.2rem; }
+}
+@media (max-width: 900px) {
+  .text-of-ours { grid-template: auto 1fr / minmax(0, 1fr); row-gap: var(--space-5); }
+  .text-of-ours nav { position: static; min-inline-size: 0; }
+  .task[data-open] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 520px) {
+  .text-of-ours { padding-block: 0.6rem 1rem; row-gap: var(--space-3); }
+}

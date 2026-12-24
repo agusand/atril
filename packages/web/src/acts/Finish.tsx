@@ -1,10 +1,15 @@
-import { useEffect, useRef, useState, type JSX, type ReactNode } from "react";
-import { Book } from "../shell/Book.tsx";
+import { useEffect, useRef, useState, type JSX } from "react";
+import { BesideBooks } from "../shell/Book.tsx";
+import { indexOfPlace, labelOfPlace, nameOfPlace } from "../shell/places.ts";
+import { Icon } from "../shell/Icon.tsx";
 import { Rich } from "../shell/Rich.tsx";
-import { readingPages, type Judgement } from "../study/session-state.ts";
+import { actsOf } from "../study/acts.ts";
+import { placesOf, type Judgement } from "../study/session-state.ts";
+import type { Prompt, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
 import { PageStepper } from "./PageStepper.tsx";
+import { Tool } from "../shell/Tool.tsx";
 
 const words = texts.terminar;
 const judgements: readonly Judgement[] = ["understood", "review"];
@@ -14,81 +19,99 @@ export function Finish(props: ActProps): JSX.Element {
   const { session, state, title } = props;
   const wasClosed = useRef(state.closed);
   useEffect(() => {
-    if (state.closed !== wasClosed.current) title.current?.focus({ preventScroll: true });
+    if (state.closed !== wasClosed.current) {
+      scrollTo(0, 0);
+      title.current?.focus({ preventScroll: true });
+    }
     wasClosed.current = state.closed;
   }, [state.closed, title]);
-  return (
-    <div className="with-book">
-      <Book session={session} marker={state.closed ? state.page : null} />
-      {state.closed ? <Closed {...props} /> : <Stopping {...props} />}
-    </div>
-  );
+  const sheet = state.closed ? <Closed {...props} /> : <Stopping {...props} />;
+  return <BesideBooks session={session} place={state.closed ? state.place : null}>{sheet}</BesideBooks>;
 }
 
 function Stopping({ session, state, dispatch, title }: ActProps): JSX.Element {
-  const { page, judgement } = state;
-  const turnTo = (target: number): void => dispatch({ type: "turn-to", page: target });
+  const { place, judgement } = state;
+  const places = placesOf(session);
+  const at = indexOfPlace(session, place);
+  const page = session.reading?.kind === "book" ? session.reading.leaves[at]?.page ?? null : null;
+  const step = (by: -1 | 1): void => {
+    const target = places[at + by];
+    if (target !== undefined) dispatch({ type: "go-to", place: target });
+  };
+  const judge = (
+    <fieldset className="judge">
+      <legend className={place === null ? "visually-hidden" : undefined}>{words.judge}</legend>
+      {judgements.map((name) => (
+        <button key={name} type="button" className="choice" aria-pressed={judgement === name} onClick={() => dispatch({ type: "judge", judgement: name })}>{words.judgements[name]}</button>
+      ))}
+      <p className="quiet">{place === null ? words.judgeWhole : words.judgeOptional}</p>
+    </fieldset>
+  );
+  if (place === null) return <article className="sheet stopping alone"><h1 ref={title} tabIndex={-1}>{words.judge}</h1>{judge}</article>;
   return (
     <article className="sheet folded stopping">
       <div>
-        <h1 ref={title} tabIndex={-1} id="stopped">{words.where}</h1>
-        <PageStepper session={session} page={page} turnTo={turnTo} labelledBy="stopped" />
+        <h1 ref={title} tabIndex={-1} id="stopped">{page === null ? words.whereInText : words.where}</h1>
+        <PageStepper place={page ?? labelOfPlace(session, place) ?? ""} isFirst={at === 0} isLast={at === places.length - 1} onStep={step} labelledBy="stopped" />
       </div>
-      <fieldset className="judge">
-        <legend>{words.judge}</legend>
-        {judgements.map((name) => (
-          <button key={name} type="button" className="choice" aria-pressed={judgement === name} onClick={() => dispatch({ type: "judge", judgement: name })}>{words.judgements[name]}</button>
-        ))}
-        <p className="quiet">{words.judgeOptional}</p>
-      </fieldset>
+      {judge}
     </article>
   );
 }
 
-function Closed({ session, state, dispatch, linkTo, title }: ActProps): JSX.Element {
-  const { page, prediction, explanation, notes, judgement, spoken } = state;
-  const { next, optional } = session.after;
+function Closed({ session, state, dispatch, linkTo, linkToStep, nextTitle, title }: ActProps): JSX.Element {
+  const { place, judgement } = state;
+  const name = nameOfPlace(session, place);
+  const back = linkTo(actsOf(session).includes("leer") ? "leer" : actsOf(session)[0] ?? "terminar");
+  const { next, optional, exercises } = session.after;
   return (
     <article className="sheet folded closed arriving">
       <div>
         <h1 ref={title} tabIndex={-1}>{words.closed}</h1>
-        <p className="lead">{page === readingPages(session).last ? words.finished(page) : words.stopped(page)} {judgement !== null && words.judged[judgement]}</p>
-        <div className="stayed">
-          <Stayed title={words.predicted}>{prediction.text !== "" && <p className="my-words">{prediction.text}</p>}</Stayed>
-          <Stayed title={words.explained}>
-            {explanation.trim() !== "" ? <p className="my-words">{explanation}</p> : spoken && <p>{words.aloud}</p>}
-          </Stayed>
-          <Stayed title={words.doubted}>{notes.length > 0 && (
-            <ul>{notes.map((note) => <li key={note.page}><b>{texts.page(note.page)}</b> <span className="my-words">{note.text}</span></li>)}</ul>
-          )}</Stayed>
-        </div>
+        <p className="lead">{name !== null && (place === placesOf(session).at(-1) ? words.finished(name) : words.stopped(name))} {judgement !== null && words.judged[judgement]}</p>
+        <Stayed session={session} state={state} />
       </div>
       <div className="onward">
-        <section className="coming">
-          <h2>{words.next}</h2>
-          {next !== null && <><p className="next-title">{next.title}</p><Rich as="p" html={next.summary} /><p className="quiet">{words.notYet}</p></>}
+        {next === null && <p className="lead">{words.last(session.place.stage)}</p>}
+        {next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...linkToStep(next)}>{nextTitle} <Icon name="forward" /></a></p></section>}
+        {(optional.length > 0 || exercises.length > 0) && <section><h2>{words.optional}</h2>
+          {optional.map(({ name: work, note, url }) => <p key={work}>{url === null ? <strong lang="en">{work}</strong> : <a href={url} rel="noreferrer" lang="en">{work}</a>}. <Rich as="span" html={note} /></p>)}
+          {exercises.map((exercise) => <p key={exercise}>{words.exercise(exercise)}</p>)}
+        </section>}
+        <section className="again">
+          <a className="tool" {...back} onClick={(event) => { dispatch({ type: "reopen" }); back.onClick(event); }}><Icon name="back" /><span>{words.reopen}</span></a>
+          <StartAgain session={session} dispatch={dispatch} linkTo={linkTo} />
         </section>
-        {optional.map(({ name, note, url }) => (
-          <section key={name} className="coming"><h2>{words.optional}</h2><Rich as="p" html={note} />
-            {url !== null && <p><a href={url} rel="noreferrer" lang="en">{name}</a></p>}</section>
-        ))}
-        <StartAgain dispatch={dispatch} linkTo={linkTo} />
       </div>
     </article>
   );
 }
 
-function Stayed({ title, children }: { title: string; children: ReactNode }): JSX.Element {
-  return <section><h2>{title}</h2>{children || <p className="quiet">{words.nothing}</p>}</section>;
+/** Everything written, next to what asked for it. */
+function Stayed({ session, state }: Pick<ActProps, "session" | "state">): JSX.Element {
+  const written = everyPrompt(session).filter(({ reference }) => state.written[reference] !== undefined);
+  if (written.length === 0 && state.doubts.length === 0) return <p className="quiet">{words.nothing}</p>;
+  return (
+    <div className="stayed">
+      {written.map(({ reference, text }) => <section key={reference}><Rich as="p" className="reminder" html={text} /><p className="my-words">{state.written[reference]}</p></section>)}
+      {state.doubts.length > 0 && <section><h2>{words.doubted}</h2><ul>{state.doubts.map(({ place, text }) => (
+        <li key={place}><b>{nameOfPlace(session, place)}</b> <span className="my-words">{text}</span></li>
+      ))}</ul></section>}
+    </div>
+  );
+}
+
+function everyPrompt({ prompts, evaluations }: StudySession): Prompt[] {
+  return [...prompts.try, ...prompts.guide, ...prompts.close, ...evaluations.flatMap(({ questions }) => questions)];
 }
 
 /** Starting again throws away what was written, so it asks once. */
-function StartAgain({ dispatch, linkTo }: Pick<ActProps, "dispatch" | "linkTo">): JSX.Element {
+function StartAgain({ session, dispatch, linkTo }: Pick<ActProps, "session" | "dispatch" | "linkTo">): JSX.Element {
   const [asking, setAsking] = useState(false);
-  const first = linkTo("retomar");
-  if (!asking) return <button type="button" className="plain again" onClick={() => setAsking(true)}>{words.startAgain}</button>;
+  const first = linkTo(actsOf(session)[0] ?? "terminar");
+  if (!asking) return <Tool icon="again" onClick={() => setAsking(true)}>{words.startAgain}</Tool>;
   return (
-    <div className="again" role="group" aria-label={words.startAgain}>
+    <div className="asking" role="group" aria-label={words.startAgain}>
       <p role="status">{words.willErase}</p>
       <a className="outlined" {...first} onClick={(event) => { dispatch({ type: "start-again" }); first.onClick(event); }}>{words.erase}</a>
       <button type="button" className="outlined" autoFocus onClick={() => setAsking(false)}>{words.keep}</button>

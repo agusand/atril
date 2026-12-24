@@ -5,7 +5,7 @@ import { DURATION, type Experiment, type System } from "./action.ts";
  * always raises the action, so whoever moved only that one has not seen what the figure is for.
  */
 export type Tried = Readonly<Record<System, { from: number; to: number } | null>>;
-export type Suggestion = "bend" | "other-force" | "other-duration" | "look-back";
+export type Suggestion = "bend" | "other-duration" | "look-back";
 
 export const nothingTried: Tried = { free: null, oscillator: null };
 
@@ -23,9 +23,8 @@ export function addTry(tried: Tried, { system, duration, bends }: Experiment): T
 
 /** What is left to try. It names what to move, never what will happen. */
 export function suggest(tried: Tried, system: System): Suggestion {
-  if (tried.free === null && tried.oscillator === null) return "bend";
-  if (tried.free === null || tried.oscillator === null) return "other-force";
-  const { from, to } = tried[system] ?? { from: Infinity, to: -Infinity };
-  const everyDuration = from <= DURATION.shortest + NEAR && to >= DURATION.longest - NEAR;
+  const span = tried[system];
+  if (span === null) return "bend";
+  const everyDuration = span.from <= DURATION.shortest + NEAR && span.to >= DURATION.longest - NEAR;
   return everyDuration ? "look-back" : "other-duration";
 }

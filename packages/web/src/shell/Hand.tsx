@@ -1,46 +1,47 @@
 import type { JSX, ReactNode, RefObject } from "react";
-import type { Check, StudySession } from "../study/study-session.ts";
+import type { Book, Check, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { Rich } from "./Rich.tsx";
+import { Tool } from "./Tool.tsx";
 
 const words = texts.hand;
 const longDate = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeZone: "UTC" });
 
 /** What is useful now and then, one gesture away and never in the way. */
-export function Hand({ session, ref }: { session: StudySession; ref: RefObject<HTMLDialogElement | null> }): JSX.Element {
-  const { place, recall, reading, reference, book } = session;
+export function Hand({ session, ref, onClose }: { session: StudySession; ref: RefObject<HTMLDialogElement | null>; onClose: () => void }): JSX.Element {
+  const { instructions, reading, prompts, reference } = session;
+  const guides = prompts.guide;
   return (
-    <dialog ref={ref} className="hand" aria-labelledby="hand-title" onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+    <dialog ref={ref} className="hand" onClose={onClose} aria-labelledby="hand-title" onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
       <div className="hand-inside">
         <header>
-          <h2 id="hand-title">{words.title}</h2>
-          <button type="button" className="plain" onClick={() => ref.current?.close()}>{words.close}</button>
+          <h2 id="hand-title">{words.title(reading?.kind === "text")}</h2>
+          <Tool icon="close" tip={words.close} className="icon-only" onClick={() => ref.current?.close()} />
         </header>
-        <Drawer title={words.notation} open><Rich html={recall.reference} className="notation" /></Drawer>
-        <Drawer title={words.questions}>
-          <ol>{reading.questions.map((html) => <Rich key={html} as="li" html={html} />)}</ol>
-        </Drawer>
-        <Drawer title={words.copy}><Rich html={book.note} /></Drawer>
-        <Drawer title={words.place}>
-          <p>{place.stage}</p>
-          <ol>{place.steps.map(({ title, optional }, i) => (
-            <li key={title} aria-current={i + 1 === place.position ? "step" : undefined}>
-              {title}{optional && ` (${words.optional})`}{i + 1 === place.position && ` (${words.here})`}
-            </li>
-          ))}</ol>
-        </Drawer>
-        <Drawer title={words.objectives}>
+        {instructions !== "" && <Drawer title={words.notation} open><Rich html={instructions} className="notation" /></Drawer>}
+        {reading?.kind === "text" && reading.passages.length > 0 && <Drawer title={words.text} open>{reading.passages.map(({ title, html }) => (
+          <section key={title}><Rich as="h3" html={title} /><Rich html={html} /></section>
+        ))}</Drawer>}
+        {guides.length > 0 && <Drawer title={words.questions}>
+          <ol>{guides.map(({ reference: id, text }) => <Rich key={id} as="li" html={text} />)}</ol>
+        </Drawer>}
+        {reading?.kind === "book" && reading.books.map((book) => <Copy key={book.title} book={book} />)}
+        {reference.objectives.length > 0 && <Drawer title={words.objectives}>
           <ul>{reference.objectives.map((html) => <Rich key={html} as="li" html={html} />)}</ul>
-        </Drawer>
-        <Drawer title={words.prerequisites}>
+        </Drawer>}
+        {reference.prerequisites.length > 0 && <Drawer title={words.prerequisites}>
           <ul>{reference.prerequisites.map(({ name, relation, note }) => (
             <li key={name}><Rich as="span" className="strong" html={name} /> <span className="aside">{words.relations[relation]}.</span> <Rich as="span" html={note} /></li>
           ))}</ul>
-        </Drawer>
-        <Drawer title={words.checks}>{reference.checks.map((check) => <Checked key={check.about} check={check} />)}</Drawer>
+        </Drawer>}
+        <Drawer title={words.checks}>{reference.checks.map((check, i) => <Checked key={i} check={check} />)}</Drawer>
       </div>
     </dialog>
   );
+}
+
+function Copy({ book: { title, edition, note } }: { book: Book }): JSX.Element {
+  return <Drawer title={words.copy(title)}><p>{edition}</p><Rich html={note} /></Drawer>;
 }
 
 function Drawer({ title, open = false, children }: { title: string; open?: boolean; children: ReactNode }): JSX.Element {

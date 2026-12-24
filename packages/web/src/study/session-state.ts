@@ -1,157 +1,122 @@
 import type { Experiment } from "../figures/action/action.ts";
 import { addTry, nothingTried, type Tried } from "../figures/action/exploration.ts";
+import type { Act } from "./acts.ts";
 import type { StudySession } from "./study-session.ts";
 
 /**
- * What the person has done in a session. For now it lives in the memory of the page. The study server will keep it
- * later: only this module and the place that calls it know that.
+ * What the person has done in one activity. For now it lives in the memory of the page; the study service will keep
+ * it later. Everything written is kept with the reference of what asked for it, never with its position.
  */
 export interface SessionState {
-  /** One answer for each question to recall. */
-  recalled: readonly (Recollection | null)[];
-  prediction: { text: string; committed: boolean };
-  /** Whether the figure shows the action. It waits for a prediction, or for the person to ask. */
-  measuring: boolean;
-  experiment: Experiment;
-  tried: Tried;
-  page: number;
-  /** At most one for each page, in the order of the book. */
-  notes: readonly Note[];
-  explanation: string;
-  /** Whether the explanation aloud reached its end. */
-  spoken: boolean;
-  opened: readonly Fold[];
+  /** Where the person was, to go back there. Null until something is opened. */
+  act: Act | null;
+  /** One of `placesOf`: a page of the book or a piece of the text. Null when there is nothing to read. */
+  place: string | null;
+  recalled: Readonly<Record<string, Recollection>>;
+  written: Readonly<Record<string, string>>;
+  /** Attempts already made, on the screen or on paper. */
+  confirmed: readonly string[];
+  /** What was said aloud until the end. */
+  spoken: readonly string[];
+  figures: Readonly<Record<string, FigureState>>;
+  /** At most one for each place, in the order of the reading. */
+  doubts: readonly Doubt[];
+  /** What the person asked to see: the reference of a prompt or a question, or a fold of the activity. */
+  opened: readonly string[];
   judgement: Judgement | null;
-  /** Whether the session was closed, with the marker at `page`. */
   closed: boolean;
 }
 
-/** A doubt, or anything else, that the person left on a page. */
-export interface Note { page: number; text: string }
-
-export const acts = ["retomar", "predecir", "leer", "explicar", "comparar", "terminar"] as const;
-export type Act = (typeof acts)[number];
 export type Recollection = "yes" | "no";
 export type Judgement = "understood" | "review";
-/** What the comparison puts side by side, one at a time. */
-export const pieces = ["prediction", "questions", "explanation", "notes"] as const;
-export type Piece = (typeof pieces)[number];
-/** What stays folded until the person asks: each explanation, and each answer by its position. */
-export type Fold = "prediction" | "explanation" | `answer-${number}`;
+export interface Doubt { place: string; text: string }
+/** `measuring` says whether the figure shows the action. It waits for an attempt, or for the person to ask. */
+export interface FigureState { experiment: Experiment; tried: Tried; measuring: boolean }
 
 export type SessionEvent =
-  | { type: "recall"; question: number; answer: Recollection | null }
-  | { type: "write-prediction"; text: string }
-  | { type: "commit-prediction" }
-  | { type: "revise-prediction" }
-  | { type: "measure-anyway" }
-  | { type: "experiment"; experiment: Experiment }
-  | { type: "turn-to"; page: number }
-  | { type: "write-note"; page: number; text: string }
-  | { type: "write-explanation"; text: string }
-  | { type: "finish-speaking" }
-  | { type: "open"; fold: Fold }
+  | { type: "enter"; act: Act }
+  | { type: "recall"; about: string; answer: Recollection | null }
+  | { type: "write"; about: string; text: string }
+  | { type: "confirm"; about: string; onPaper?: boolean }
+  | { type: "revise"; about: string }
+  | { type: "spoke"; about: string }
+  | { type: "unveil"; about: string }
+  | { type: "move-figure"; about: string; experiment: Experiment }
+  | { type: "go-to"; place: string }
+  | { type: "doubt"; place: string; text: string }
+  | { type: "open"; about: string }
   | { type: "judge"; judgement: Judgement }
   | { type: "close" }
   | { type: "reopen" }
   | { type: "start-again" };
 
 export function startSession(session: StudySession): SessionState {
+  const withFigure = session.prompts.try.flatMap(({ reference, figure }) =>
+    figure === null ? [] : [[reference, { experiment: figure.start, tried: nothingTried, measuring: false }] as const]);
   return {
-    recalled: session.recall.questions.map(() => null),
-    prediction: { text: "", committed: false },
-    measuring: false,
-    experiment: { system: "free", duration: 1.6, bends: [0, 0] },
-    tried: nothingTried,
-    page: readingPages(session).first,
-    notes: [],
-    explanation: "",
-    spoken: false,
-    opened: [],
-    judgement: null,
-    closed: false,
+    act: null, place: placesOf(session)[0] ?? null, recalled: {}, written: {}, confirmed: [], spoken: [],
+    figures: Object.fromEntries(withFigure), doubts: [], opened: [], judgement: null, closed: false,
   };
+}
+
+/** Each place of the reading of an activity, in order. */
+export function placesOf({ reading, prompts }: StudySession): string[] {
+  if (reading === null) return [];
+  if (reading.kind === "book") return reading.leaves.map(({ id }) => id);
+  return [...reading.passages.map(({ name }) => name), ...prompts.guide.map(({ reference }) => reference)];
 }
 
 export function advance(session: StudySession, state: SessionState, event: SessionEvent): SessionState {
   switch (event.type) {
-    case "recall":
-      if (state.recalled[event.question] === undefined) return state;
-      return { ...state, recalled: state.recalled.with(event.question, event.answer) };
-    case "write-prediction":
-      return state.prediction.committed ? state : { ...state, prediction: { text: event.text.trim() === "" ? "" : event.text, committed: false } };
-    case "commit-prediction": {
-      const text = state.prediction.text.trim();
-      return text === "" ? state : { ...measure(state), prediction: { text, committed: true } };
+    case "enter": return { ...state, act: event.act };
+    case "recall": return { ...state, recalled: put(state.recalled, event.about, event.answer) };
+    case "write":
+      return state.confirmed.includes(event.about) ? state : { ...state, written: put(state.written, event.about, event.text.trim() === "" ? null : event.text) };
+    case "confirm": {
+      const text = state.written[event.about];
+      if (text === undefined && event.onPaper !== true) return state;
+      const written = text === undefined ? state.written : put(state.written, event.about, text.trim());
+      return measure({ ...state, written, confirmed: add(state.confirmed, event.about) }, event.about);
     }
-    case "revise-prediction":
-      return { ...state, prediction: { ...state.prediction, committed: false } };
-    case "measure-anyway":
-      return measure(state);
-    case "experiment":
-      return {
-        ...state, experiment: event.experiment, tried: state.measuring ? addTry(state.tried, event.experiment) : state.tried,
-      };
-    case "turn-to": {
-      if (!Number.isFinite(event.page)) return state;
-      const { first, last } = readingPages(session);
-      const page = Math.min(last, Math.max(first, Math.round(event.page)));
-      return page === state.page ? state : { ...state, page, closed: false };
+    case "revise": return { ...state, confirmed: state.confirmed.filter((about) => about !== event.about) };
+    case "spoke": return { ...state, spoken: add(state.spoken, event.about) };
+    case "unveil": return measure(state, event.about);
+    case "move-figure": {
+      const figure = state.figures[event.about];
+      if (figure === undefined) return state;
+      const tried = figure.measuring ? addTry(figure.tried, event.experiment) : figure.tried;
+      return { ...state, figures: put(state.figures, event.about, { ...figure, experiment: event.experiment, tried }) };
     }
-    case "write-note": {
-      const { first, last } = readingPages(session);
-      if (event.page < first || event.page > last) return state;
-      const others = state.notes.filter(({ page }) => page !== event.page);
-      const notes = event.text.trim() === "" ? others : [...others, { page: event.page, text: event.text }];
-      return { ...state, notes: notes.sort((a, b) => a.page - b.page) };
+    case "go-to":
+      return event.place === state.place || !placesOf(session).includes(event.place) ? state : { ...state, place: event.place, closed: false };
+    case "doubt": {
+      const places = placesOf(session);
+      if (!places.includes(event.place)) return state;
+      const others = state.doubts.filter(({ place }) => place !== event.place);
+      const doubts = event.text.trim() === "" ? others : [...others, { place: event.place, text: event.text }];
+      return { ...state, doubts: doubts.sort((a, b) => places.indexOf(a.place) - places.indexOf(b.place)) };
     }
-    case "write-explanation":
-      return { ...state, explanation: event.text };
-    case "finish-speaking":
-      return { ...state, spoken: true };
-    case "open":
-      return state.opened.includes(event.fold) ? state : { ...state, opened: [...state.opened, event.fold] };
-    case "judge":
-      return { ...state, judgement: state.judgement === event.judgement ? null : event.judgement };
-    case "close":
-      return { ...state, closed: true };
-    case "reopen":
-      return { ...state, closed: false };
-    case "start-again":
-      return startSession(session);
+    case "open": return { ...state, opened: add(state.opened, event.about) };
+    case "judge": return { ...state, judgement: state.judgement === event.judgement ? null : event.judgement };
+    case "close": return { ...state, closed: true };
+    case "reopen": return { ...state, closed: false };
+    case "start-again": return startSession(session);
   }
 }
 
-function measure(state: SessionState): SessionState {
-  return { ...state, measuring: true, tried: addTry(state.tried, state.experiment) };
+function measure(state: SessionState, about: string): SessionState {
+  const figure = state.figures[about];
+  if (figure === undefined) return state;
+  return { ...state, figures: put(state.figures, about, { ...figure, measuring: true, tried: addTry(figure.tried, figure.experiment) }) };
 }
 
-/** Whether an act already gave what it is for. It only guides the eye: nothing waits for it. */
-export function isDone(session: StudySession, state: SessionState, act: Act): boolean {
-  switch (act) {
-    case "retomar": return state.recalled.every((answer) => answer !== null);
-    case "predecir": return state.prediction.committed;
-    case "leer": return state.page === readingPages(session).last;
-    case "explicar": return state.spoken || state.explanation.trim() !== "";
-    case "comparar": return state.opened.length > 0;
-    case "terminar": return state.closed;
-  }
+function add(list: readonly string[], item: string): readonly string[] {
+  return list.includes(item) ? list : [...list, item];
 }
 
-export function readingPages({ book }: StudySession): { first: number; last: number } {
-  return { first: Math.min(...book.sections.map(({ from }) => from)), last: Math.max(...book.sections.map(({ to }) => to)) };
-}
-
-/** Position of the section of a page. Where one ends and another begins, it is the one that begins. */
-export function sectionAt({ book }: StudySession, page: number): number {
-  return book.sections.findLastIndex(({ from }) => from <= page);
-}
-
-export function actPath(activity: string, act: Act): string {
-  return `/estudio/${activity}/${act}`;
-}
-
-/** The act of an address, or null when it is of nothing in this session. */
-export function actAt(activity: string, path: string): Act | null {
-  return acts.find((act) => actPath(activity, act) === path.replace(/\/$/, "")) ?? null;
+/** The record with one value changed, or without it when there is none. */
+function put<Value>(record: Readonly<Record<string, Value>>, key: string, value: Value | null): Readonly<Record<string, Value>> {
+  if (value !== null) return { ...record, [key]: value };
+  const { [key]: _gone, ...others } = record;
+  return others;
 }

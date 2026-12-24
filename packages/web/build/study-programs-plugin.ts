@@ -2,27 +2,26 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadContentDirectory } from "academic-content";
 import type { Plugin } from "vite";
-import { buildSession } from "./build-session.ts";
-import { hamiltonPrinciple } from "./plans/hamilton-principle.ts";
+import { buildPrograms } from "./build-program.ts";
 
-const name = "virtual:study-session";
+const name = "virtual:study-programs";
 const resolved = `\0${name}`;
 const contentDirectory = fileURLToPath(new URL("../../../content", import.meta.url));
 
-/** Gives the browser the session as data, validated and rendered. A change in `content/` reloads it. */
-export function studySession(): Plugin {
+/** Gives the browser every session as data, validated and rendered. A change in `content/` reloads it. */
+export function studyPrograms(): Plugin {
   return {
-    name: "study-session",
-    resolveId: { filter: { id: /^virtual:study-session$/ }, handler: () => resolved },
+    name: "study-programs",
+    resolveId: { filter: { id: /^virtual:study-programs$/ }, handler: () => resolved },
     load: {
-      filter: { id: /study-session$/ },
+      filter: { id: /study-programs$/ },
       async handler(id) {
         if (id !== resolved) return null;
         const result = await loadContentDirectory(contentDirectory);
         if (!result.ok) {
           return this.error(result.problems.map(({ file, path, message, remedy }) => `${file} ${path}: ${message} ${remedy}`).join("\n"));
         }
-        return `export default ${JSON.stringify(buildSession(result.content, hamiltonPrinciple))};`;
+        return `export default ${JSON.stringify(buildPrograms(result.content, (message) => this.warn(message)))};`;
       },
     },
     configureServer(server) {

@@ -43,11 +43,10 @@
 .meter[data-veiled] .well { stroke-dasharray: 4 4; }
 
 .readout { min-block-size: var(--target); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); font-size: 1.1875rem; }
-.readout .plain { padding-inline: 0; }
 .readout b { font: 800 1.75rem / 1.1 var(--font-text); color: var(--mine); font-variant-numeric: lining-nums tabular-nums; }
 .next-try { font: 600 1.25rem / 1.25 var(--font-text); color: var(--ink); }
 .doing { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.assumptions summary { cursor: pointer; min-block-size: var(--target); display: flex; align-items: center; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.assumptions[open] summary { margin-block-end: var(--space-2); }
 .assumptions p { color: var(--ink-soft); }
 @media (max-width: 720px) {
   .instrument { min-block-size: 15rem; grid-template-columns: minmax(0, 1fr) 5.2rem; }

@@ -13,43 +13,80 @@ motivation: |
   En Goldstein 1.4 las ecuaciones de Lagrange salen de d'Alembert, mirando un instante por vez. Ahora aparecen comparando historias
   completas. Las ecuaciones son las mismas; el punto de partida es otro, y es el que sobrevive en teoría de campos y en cuántica.
 instructions: |
-  **Volvés a Goldstein.** Tres preguntas para retomar, sin mirar: ¿qué es un vínculo holónomo? ¿Qué trabajo suponés nulo en el
-  principio de d'Alembert? ¿Cómo se escribe la ecuación de Lagrange para $q_j$? Si alguna no sale, repasá 1.3 o 1.4 antes de
-  seguir.
-
-  La notación cambia, la matemática no:
+  **Volvés a Goldstein.** La notación cambia, la matemática no:
 
   | Gelfand–Fomin | $x$ | $y_i(x)$ | $F(x, y, y')$ | $J$ | $h$ |
   | --- | --- | --- | --- | --- | --- |
   | Goldstein, en mecánica | $t$ | $q_i(t)$ | $L(q, \dot q, t)$ | $I$ | $\delta q$ |
-
-  **Antes de leer.** Una partícula libre va de un punto a otro en un tiempo fijo. Compará la acción $\int \tfrac12 m\dot x^2\,dt$ del
-  movimiento uniforme con la de uno que va más rápido al principio y más lento al final. ¿Cuál es menor? ¿Pasará lo mismo con
-  cualquier fuerza y con cualquier duración?
-
-  **Mientras leés.**
-
-  1. ¿En qué renglón de 2.3 se usa que las variaciones $\delta q_i$ son independientes?
-  2. El principio pide conocer la llegada para determinar el camino. ¿Significa que la partícula «sabe» adónde va?
-  3. $L$ y $5L$ dan las mismas ecuaciones. ¿Y $\dot x\dot y$ y $\tfrac12(\dot x^2 + \dot y^2)$?
-
-  **Dónde parar.** Al final de 2.1, si querés dos sesiones; si no, al final de 2.3, antes de «Extending Hamilton's Principle».
-
-  **Al cerrar el libro.** Explicá en voz alta y en dos minutos qué afirma el principio. Prohibido decir «la naturaleza ahorra».
+prompts:
+  - id: holonomic
+    role: recall
+    text: ¿Qué es un vínculo holónomo?
+    revisit: [concept:holonomic-constraint, part:goldstein-classical-mechanics/third/ch01-s3]
+  - id: dalembert
+    role: recall
+    text: ¿Qué trabajo suponés nulo en el principio de d'Alembert?
+    revisit: [concept:dalembert-principle, part:goldstein-classical-mechanics/third/ch01-s4]
+  - id: lagrange-equation
+    role: recall
+    text: ¿Cómo se escribe la ecuación de Lagrange para $q_j$?
+    revisit: [concept:euler-lagrange-equation, part:goldstein-classical-mechanics/third/ch01-s4]
+  - id: free-particle
+    role: try
+    text: |
+      Una partícula libre va de un punto a otro en un tiempo fijo: con velocidad constante, o más rápido al principio y más lento al final.
+      ¿En cuál de los dos casos es menor la acción $\int \tfrac12 m\dot x^2\,dt$?
+    figure: { name: action, values: { system: free, duration: 1.6, onlyThisForce: true } }
+    answer: |
+      Con velocidad constante, dure lo que dure. La acción promedia el cuadrado de la velocidad: lo que se paga de más en el tramo rápido no se
+      recupera en el lento.
+  - id: any-force
+    role: try
+    text: |
+      Una partícula atada a un resorte va de un punto a otro en un tiempo fijo. ¿Su movimiento real es siempre el de menor acción, dure lo que
+      dure?
+    where: part:goldstein-classical-mechanics/third/ch02-s2
+    pages: { from: 36, to: 43 }
+    figure: { name: action, values: { system: oscillator, duration: 1.6 } }
+    answer: |
+      No. Si dura menos de medio período, sí. Si dura más, doblar todo el camino **baja** la acción y ondularlo muchas veces la **sube**: el movimiento
+      real no es un mínimo ni un máximo. Por eso el principio dice *estacionaria*: un cambio chico del camino no la altera a primer orden.
+  - id: independent-variations
+    role: guide
+    text: ¿En qué renglón de 2.3 se usa que las variaciones $\delta q_i$ son independientes?
+    where: part:goldstein-classical-mechanics/third/ch02-s3
+    pages: { from: 44, to: 44 }
+    answer: Donde se pide que se anule por separado cada coeficiente de $\delta y_i$, justo antes de (2.18).
+  - id: knows-the-end
+    role: guide
+    text: El principio pide conocer la llegada para determinar el camino. ¿Significa que la partícula «sabe» adónde va?
+    where: part:goldstein-classical-mechanics/third/ch02-s1
+    pages: { from: 34, to: 35 }
+    answer: |
+      No. Es la misma ecuación diferencial con otros datos: dos posiciones en lugar de posición y velocidad iniciales.
+  - id: same-equations
+    role: guide
+    text: $L$ y $5L$ dan las mismas ecuaciones. ¿También las dan $\dot x\dot y$ y $\tfrac12(\dot x^2 + \dot y^2)$?
+    where: part:goldstein-classical-mechanics/third/ch02-s3
+    pages: { from: 45, to: 45 }
+    answer: |
+      Sí: en los dos casos $\ddot x = \ddot y = 0$. Lagrangianos con las mismas ecuaciones pueden diferir en más que una derivada
+      total.
+  - id: say-it
+    role: close
+    text: Explicá qué afirma el principio de Hamilton. Prohibido decir «la naturaleza ahorra».
+    length: { amount: 2, unit: minutes }
+    answer: |
+      Se comparan todos los caminos que unen dos configuraciones dadas entre dos instantes dados. El movimiento real es el que hace estacionaria
+      la integral de $L$. Vale para sistemas monogénicos: sus fuerzas, salvo las de vínculo, derivan de un potencial. Con coordenadas
+      independientes, equivale a las ecuaciones de Lagrange.
 debrief: |
-  **Estacionario no es mínimo.** Para la partícula libre gana siempre el movimiento uniforme. Con otras fuerzas, no. En el
-  oscilador, $L = \tfrac12 m(\dot x^2 - \omega^2x^2)$, sumale al movimiento real una variación $\eta$ que se anule en los extremos. El
-  término lineal desaparece y queda
+  **La cuenta del oscilador.** Con $L = \tfrac12 m(\dot x^2 - \omega^2x^2)$, sumale al movimiento real $\eta = \epsilon\,\mathrm{sen}(k\pi
+  t/\tau)$, que se anula en los extremos. El término lineal desaparece y la acción cambia en
 
-  $$S[x + \eta] - S[x] = \tfrac12 m\int_0^\tau\left(\dot\eta^2 - \omega^2\eta^2\right)dt.$$
+  $$\tfrac12 m\int_0^\tau\left(\dot\eta^2 - \omega^2\eta^2\right)dt = \tfrac14 m\epsilon^2\tau\left(\frac{k^2\pi^2}{\tau^2} - \omega^2\right).$$
 
-  Con $\eta = \epsilon\,\mathrm{sen}(k\pi t/\tau)$ eso vale $\tfrac14 m\epsilon^2\tau\,(k^2\pi^2/\tau^2 - \omega^2)$. Si $\tau > \pi/\omega$, más de
-  medio período, con $k = 1$ la acción **baja** y con $k$ grande **sube**: no es un mínimo ni un máximo. En intervalos cortos sí es un
-  mínimo.
-
-  **Las preguntas.** (1) Donde se pide que se anule por separado cada coeficiente de $\delta y_i$, justo antes de (2.18). (2) No. Es la
-  misma ecuación diferencial con otros datos: dos posiciones en lugar de posición y velocidad iniciales. (3) También: en los dos
-  casos $\ddot x = \ddot y = 0$. Lagrangianos con las mismas ecuaciones pueden diferir en más que una derivada total.
+  Si $\tau > \pi/\omega$, es negativo con $k = 1$ y positivo con $k$ grande.
 
   **Qué experimento lo sostiene.** Ninguno propio. Para estos sistemas el principio equivale a las ecuaciones de Lagrange, que
   reformulan las de Newton: las pruebas y los límites son los de la mecánica clásica. Lo que agrega es una forma que no depende de las
@@ -59,21 +96,23 @@ resources:
     parts: [ch02-s1, ch02-s2, ch02-s3]
     attention:
       - parts: [ch02-s1]
+        pages: { from: 34, to: 35 }
         note: La palabra *stationary* y sus condiciones. Sistema monogénico es aquel cuyas fuerzas, salvo las de vínculo, derivan de un potencial.
       - parts: [ch02-s2]
-        note: La discusión que sigue a la catenaria (págs. 41–42). Es lo único de esta sección que conviene leer despacio.
+        pages: { from: 41, to: 42 }
+        note: La discusión que sigue a la catenaria. Es lo único de esta sección que conviene leer despacio.
       - parts: [ch02-s3]
-        note: La exigencia de vínculos holónomos aparece en la última página, casi al pasar. Subrayala.
-      - parts: [ch02-s2]
-        note: |
-          **Erratas, según tu impresión.** *De la 1 a la 5:* en la pág. 40 hay que intercambiar $x$ e $y$ en la superficie mínima, y en la 43
-          la cicloide cerca del origen es $(y/a)^3 = \tfrac92\,(x/a)^2$. *Todas:* (2.3), en la pág. 36, supone que $x$ avanza siempre en el
-          mismo sentido.
+        pages: { from: 45, to: 45 }
+        note: La exigencia de vínculos holónomos aparece casi al pasar. Subrayala.
     skippable:
       - parts: [ch02-s2]
+        pages: { from: 36, to: 38 }
         note: |
-          Las págs. 36–38: ya hiciste esa deducción con más rigor. Mirá sólo cómo define $\delta y$ con el parámetro $\alpha$, porque el
-          resto del libro usa esa notación.
+          Ya hiciste esa deducción con más rigor. Mirá sólo cómo define $\delta y$ con el parámetro $\alpha$, porque el resto del libro usa
+          esa notación.
+    stops:
+      - { parts: [ch02-s1], note: Si querés dos sesiones. }
+      - { parts: [ch02-s3], note: Antes de «Extending Hamilton's Principle». }
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -133,9 +172,12 @@ verification:
   status: verified
   checkedOn: "2026-12-23"
   sources:
+    - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
+      locator: §§ 2.1 y 2.3, págs. 34 y 44–45, para el enunciado y sus condiciones
     - citation: Comprobación propia
       locator: content/programs/physics-mathematics/checks/texts.check.ts
     - citation: C. G. Gray y E. F. Taylor, When action is not least, 2007
       url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
       locator: resumen y sección V
-  note: Cubre la cuenta del oscilador. El comentario sobre qué experimento sostiene el principio es una posición razonada.
+  note: |
+    Cubre las respuestas y la cuenta del oscilador. El comentario sobre qué experimento sostiene el principio es una posición razonada.

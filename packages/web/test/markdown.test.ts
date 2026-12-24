@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { renderBlock, renderInline } from "../build/markdown.ts";
+import { passages, renderBlock, renderInline } from "../build/markdown.ts";
 
 describe("text of the content", () => {
   it("keeps the punctuation around a formula in the same unbreakable piece", () => {
@@ -27,5 +27,17 @@ describe("text of the content", () => {
 
   it("refuses a formula that cannot be drawn", () => {
     assert.throws(() => renderInline("$\\nosuchcommand$"), /nosuchcommand/);
+  });
+});
+
+describe("a long text", () => {
+  it("is cut at its headings, or at the names in bold when it has none", () => {
+    const titles = (text: string) => passages(text).map(({ title }) => title);
+    assert.deepEqual(titles("Antes.\n\n### Uno\n\nTexto.\n\n**Dos.** Sigue en uno.\n\n### Tres\n\nFin."), ["", "Uno", "Tres"]);
+    assert.deepEqual(titles("## Parte\n\n### Uno\n\nTexto."), ["Parte", "Uno"]);
+    assert.deepEqual(titles("**Uno.** Texto.\n\nMás de uno.\n\n**Dos preguntas, cuatro respuestas.**\n\n| a |\n| --- |\n| 1 |"), ["Uno", "Dos preguntas, cuatro respuestas"]);
+    assert.deepEqual(titles("Una **palabra** fuerte."), [""]);
+    assert.deepEqual(passages(""), []);
+    assert.match(passages("**Uno.** Texto.\n\nMás.")[0]?.html ?? "", /^<p>Texto\.<\/p>\s*<p>Más\.<\/p>$/);
   });
 });
