@@ -2,6 +2,54 @@
 
 The base that every program shares: the validated content and the personal state of the learner, kept apart. A small service gives them to the application, only on this computer.
 
+## Use it
+
+From the root of the repository:
+
+```sh
+npm run build                                      # the application
+npm start --workspace server -- --create           # the first time
+npm start --workspace server -- --second E:\atril  # from then on
+```
+
+Then open <http://127.0.0.1:5287>. Ctrl+C stops it.
+
+| Command | Does |
+| --- | --- |
+| `npm start --workspace server -- [options]` | Starts the service. It makes a copy when it starts and then each day |
+| `npm run atril --workspace server -- backup` | Makes a copy now |
+| `npm run atril --workspace server -- recover` | Puts back the last good copy. It says of when it is, how many changes it has and what would be missing, and asks first |
+| `npm run atril --workspace server -- keep <copy>` | Answers "I know, I restored an older one" when it warns that a copy has changes that the study does not have |
+| `npm run atril --workspace server -- restore <copy>` | Puts back a copy that you choose |
+| `npm run atril --workspace server -- export <folder>` | Writes everything as text that a person can read |
+
+`--help` after any of them explains its options. The study lives in `%LOCALAPPDATA%\Atril` (on Linux, `~/.local/share/atril`; on macOS, `~/Library/Application Support/Atril`), or in the folder given with `--data`. A folder in this repository or in OneDrive is refused. New content files are read when the service starts.
+
+**If something goes wrong**, read the message and run the command that it gives, as it is: it already has the folders of the study. `recover` and `restore` need the service stopped, and never delete what was there.
+
+**If it says that a copy has changes that the study does not have**, an older or empty study took the place of the last one. It says so each time that it starts, also after you record something new. `recover` says what each one has that the other does not, and asks. If you put the older one there on purpose, `keep` ends the warning. A yes to `recover` also ends it for what it said would be missing. `restore` asks nothing, so the warning comes after it.
+
+**A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB.
+
+### As a scheduled start
+
+What the task of Windows, or of another system, needs to know:
+
+- **Command:** `node <copy>\packages\server\src\cli.ts start --unattended --data <folder> --content <folder> --web <folder> --second <folder> --public <address>`, with absolute paths. It does not depend on the current folder.
+- **User:** the person who studies, not the system. Without `--data` the folder depends on the user, and the user also has to be able to write in the second one.
+- **Create it once by hand** with `--create`, never in the task: with it, starting fails when the study already exists.
+- **Only one:** a second start on the same data ends with code 1 and `in-use`, and does no harm. So does one with the port taken.
+- **How it ends:** 0 when it was stopped, 1 when it could not start or fell, 2 when the command or an option is not understood. Restart it after a 1, with a pause of a minute. A folder or a public address that is refused also ends with 1. That, `damaged` and `restore-interrupted` need a person: restarting does not help.
+- **Stopping it** in any way is safe, also ending the process. No confirmed change is lost.
+- **What it says** goes to `service.log`, in the data folder. What cannot be written there goes to the error output.
+- **The clock** can be wrong when Windows starts. Copies go on when it is corrected, but a change that arrives meanwhile can be refused (`implausible-time`) or keep a wrong date.
+- **To update it:** stop it, change the copy of the code, the content and the application, and start it. A migration makes its own copy before.
+- **Copies** are made in a process of their own, and the service goes on answering. The one of the start comes before the first answer: see [Size](#size).
+
+**Give it a second folder with `--second`, on another disk or device.** Without it, one failure of the disk takes the study and its copies.
+
+**To install it on another computer**, copy the repository and the newest `personal-*.db`, run `restore <copy>`, and start it without `--create`.
+
 ## From code
 
 ```ts
@@ -26,6 +74,8 @@ study.close();
 
 ## Where data lives
 
+The service and the commands choose the folder. From code, it is `dataDirectory`.
+
 `createStudy` creates `personal.db` and fails if there is one. `openStudy` never creates it: if the file is missing or empty it fails with `missing-database`, because starting again in silence would hide a loss.
 
 `createStudy` also refuses, with `lost-database`, when there is no `personal.db` but there are signs that there was one: `content.db`, `backups/`, what a restore left (`replaced-…`, `restoring.partial`), or the journal that SQLite leaves when it is interrupted (`personal.db-journal`). Restore a backup. If there is nothing to restore, or the interrupted one was the first run, `createStudy({ ..., startOver: true })` begins again. That journal is never deleted: it is renamed to `personal.db-journal.kept-<time>`, in case it helps to recover something. `startOver` never replaces a database that has something.
@@ -48,7 +98,7 @@ A program covers the activities of its routes and areas, the editions and parts 
 
 ## The API
 
-`startService(options)` starts it.
+`startService(options)` starts it. The commands use it too.
 
 Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request and answer, and a browser can import it.
 

@@ -118,4 +118,13 @@ export const backupsAnswer = z.strictObject({
 });
 export type BackupsAnswer = z.infer<typeof backupsAnswer>;
 
+/**
+ * The copy to speak of when both folders have one ahead: the one that has more of the study and then the one with more changes,
+ * as recovering chooses.
+ */
+export function aheadOf({ main, second }: Pick<BackupsAnswer, "main" | "second">): NonNullable<BackupsAnswer["main"]["ahead"]> | null {
+  return [main.ahead, second?.ahead ?? null].filter((copy) => copy !== null)
+    .sort((one, other) => (one.later - other.later) || (other.missing - one.missing))[0] ?? null;
+}
+
 export const errorAnswer = z.strictObject({ error: z.strictObject({ code: z.string(), message: z.string() }) });

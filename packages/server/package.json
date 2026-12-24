@@ -12,6 +12,8 @@
     "./protocol": "./src/protocol.ts"
   },
   "scripts": {
+    "atril": "node src/cli.ts",
+    "start": "node src/cli.ts start",
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --project tsconfig.json"
   },

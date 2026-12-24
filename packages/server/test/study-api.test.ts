@@ -7,7 +7,9 @@ import { describe, it } from "node:test";
 import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { makeBackups } from "../src/index.ts";
-import { backupsAnswer, historyAnswer, progressAnswer, recordAnswer, suggestionsAnswer, writingsAnswer } from "../src/protocol.ts";
+import {
+  aheadOf, backupsAnswer, historyAnswer, progressAnswer, recordAnswer, suggestionsAnswer, writingsAnswer, type BackupsAnswer,
+} from "../src/protocol.ts";
 import { base, changeId, changes, contentOf, RECEIVED, stamp, task } from "./fixtures.ts";
 import { failure, served } from "./served.ts";
 
@@ -179,6 +181,17 @@ describe("a client that asks and never reads", () => {
 });
 
 describe("the protocol", () => {
+  it("speaks of the copy that recovering would choose when both folders have one ahead", () => {
+    const folder = { folder: "", last: null, copies: 1, sameVolume: false, failure: null, notDeleted: 0, apart: 1 };
+    const ahead = (later: number, missing: number) => ({ ...folder, ahead: { file: `${later}-${missing}`, time: "", changes: 9, later, missing, branch: "" } });
+    const none = { ...folder, ahead: null };
+    const chosen = (main: BackupsAnswer["main"], second: BackupsAnswer["second"]) => aheadOf({ main, second })?.file;
+    assert.equal(chosen(ahead(1, 9), ahead(0, 2)), "0-2");
+    assert.equal(chosen(ahead(1, 2), ahead(1, 9)), "1-9");
+    assert.deepEqual([chosen(none, ahead(1, 1)), chosen(ahead(1, 1), null)], ["1-1", "1-1"]);
+    assert.equal(aheadOf({ main: none, second: null }), null);
+  });
+
   it("can be imported by a browser, without modules of Node", () => {
     const check = `import { registerHooks } from "node:module";
       registerHooks({ resolve(name, context, next) {
