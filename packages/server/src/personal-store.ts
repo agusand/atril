@@ -4,14 +4,14 @@ import { z } from "zod";
 import { copyBefore } from "./backup.ts";
 import { howToRestore } from "./copies.ts";
 import { digestOfChange, digestOfTitle } from "./journal-digest.ts";
-import { CHANGES, changeRow, subjectOf, toEntry, type ChangeRow, type Key } from "./journal-rows.ts";
+import { CHANGES, changeRow, subjectOf, TITLED, titlesFrom, toEntry, type ChangeRow, type Key } from "./journal-rows.ts";
 import { checkCurrentValues, orNewer } from "./newer-values.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
   decision, sessionState, studyState, writingState, writingValue,
   type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type SessionDetail, type SessionState, type StudyState, type UndoRequest, type WritingState,
-  type WritingValue,
+  type Title, type Wording, type WritingValue,
 } from "./study-state.ts";
 
 export type RefusalCode =
@@ -48,11 +48,14 @@ export interface HistoryQuery {
   limit?: number;
 }
 
-/** What a new change settles besides its own value, and what the things it speaks of are called. */
+/** What a new change settles besides its own value, what the things it speaks of were called, and whether the learner had that in view. */
 export interface Admission {
   settles: readonly string[];
-  titles: ReadonlyMap<string, string>;
+  titles: readonly Title[];
+  isTitleSure: boolean;
 }
+
+export type Called = Pick<Admission, "titles" | "isTitleSure">;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Enough for a clock that is set wrong by some hours. It bounds how far in the future a date can be, not how wrong it is. */
@@ -76,7 +79,8 @@ interface Preparation {
   apartFrom?: string | null;
   next: Sourced | { value: string | null; source: "itself" };
   settles: readonly string[];
-  titles?: ReadonlyMap<string, string>;
+  titles: readonly Title[];
+  isTitleSure: boolean;
 }
 
 /** When an activity was begun again for the last time. */
@@ -88,16 +92,19 @@ export interface Restart {
 }
 
 const stateRow = z.object({
-  field: z.string(), reference: z.string(), item: z.string(), value: z.string().nullable(), source: z.int(), occurred_at: z.int(), settles: z.string(),
+  field: z.string(), reference: z.string(), item: z.string(), value: z.string().nullable(), source: z.int(), occurred_at: z.int(), utc_offset: z.int().nullable(), settles: z.string(), titled: z.string(),
 });
 const writingRow = stateRow.extend({ first_source: z.int(), change_id: z.string(), apart_from: z.string().nullable() });
 const settlesSchema = z.array(z.string());
 const restartRow = z.object({ reference: z.string(), seq: z.int(), occurred_at: z.int() });
 const titleRow = z.object({ reference: z.string(), title: z.string() });
+const titledRow = z.object({ titled: z.string(), knows_titles: z.int() });
+const wordingRow = z.object({ text: z.string(), title: z.string(), knows_titles: z.int(), occurred_at: z.int(), utc_offset: z.int().nullable() });
 const lastRow = z.object({ seq: z.int(), digest: z.string() });
 const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
 const STATES =
-  "SELECT state.field, state.reference, state.item, state.value, state.source, change.occurred_at, change.settles, change.change_id " +
+  "SELECT state.field, state.reference, state.item, state.value, state.source, change.occurred_at, change.utc_offset, change.settles, change.change_id, " +
+  `${TITLED} ` +
   "FROM current_state AS state JOIN change ON change.seq = state.source";
 
 /** Rows of current_state that hold a state, not a text, a decision or how a session goes. */
@@ -114,6 +121,22 @@ const RESTARTS = `
     UNION ALL
     SELECT change.old_source FROM version JOIN change USING (seq) WHERE change.old_source IS NOT NULL AND change.new_value ->> 'status' <> 'pending'
   ) SELECT change.reference, change.seq, change.occurred_at FROM version JOIN change USING (seq) WHERE change.new_value ->> 'status' = 'pending'
+`;
+
+const WORDINGS = `
+  WITH RECURSIVE version (text, change_id) AS (
+    SELECT value, value FROM json_each(?)
+    UNION
+    SELECT version.text, before.change_id FROM version JOIN change USING (change_id)
+    -- An undo goes on from the change that it brought back.
+    JOIN change AS before ON before.seq = CASE WHEN change.undoes IS NULL THEN (SELECT base.seq FROM change AS base WHERE base.change_id = change.based_on)
+      ELSE change.new_source END AND before.field = 'writing' AND before.reference = change.reference
+    WHERE change.new_value IS NOT NULL -- What is written after deleting a text is a new beginning.
+  )
+  SELECT version.text, title.title, change.knows_titles, change.occurred_at, change.utc_offset
+  FROM version JOIN change USING (change_id) JOIN json_each(change.titles) AS named
+  JOIN title ON title.digest = named.value AND title.reference = change.reference
+  WHERE change.new_value IS NOT NULL AND change.undoes IS NULL ORDER BY change.seq
 `;
 
 /** The personal state of the learner and the journal of its changes. It knows nothing about the content. */
@@ -180,10 +203,10 @@ export class PersonalStore {
 
   /** `admit` judges a change that was not stored yet. */
   record(request: ChangeRequest, admit: (request: ChangeRequest) => Refusal | Admission): RecordResult {
-    const { changeId, deviceId, occurredAt, contentFingerprint = null, value, ...subject } = request;
+    const { changeId, deviceId, occurredAt, utcOffset = null, contentFingerprint = null, value, ...subject } = request;
     const text = value === null ? null : JSON.stringify(value);
     const newValue: unknown = text === null ? null : JSON.parse(text);
-    return this.#once(request, { changeId, deviceId, occurredAt, contentFingerprint, undoes: null, ...subject, newValue }, () => {
+    return this.#once(request, { changeId, deviceId, occurredAt, utcOffset, contentFingerprint, undoes: null, ...subject, newValue }, () => {
       const admission = admit(request);
       if ("code" in admission) return admission;
       const change = { undoes: null, next: { value: text, source: "itself" as const }, ...admission };
@@ -214,7 +237,7 @@ export class PersonalStore {
 
   /** A change can be undone while the value it left is still the current one. */
   undo(request: UndoRequest): RecordResult {
-    return this.#once(request, { ...request, contentFingerprint: request.contentFingerprint ?? null }, () => {
+    return this.#once(request, { ...request, contentFingerprint: request.contentFingerprint ?? null, utcOffset: request.utcOffset ?? null }, () => {
       const target = this.#change(request.undoes);
       if (target === undefined) return { code: "unknown-change", message: `There is no change ${request.undoes} to undo.` };
       if (this.#current(target).source !== target.new_source) {
@@ -223,7 +246,7 @@ export class PersonalStore {
           message: `The change ${request.undoes} was already undone, or the same thing changed again later. Undo the later change first, or record the value you want.`,
         };
       }
-      return { key: target, undoes: target.seq, next: { value: target.old_value, source: target.old_source }, settles: [] };
+      return { key: target, undoes: target.seq, next: { value: target.old_value, source: target.old_source }, settles: [], ...calledBy(target) };
     });
   }
 
@@ -295,11 +318,42 @@ export class PersonalStore {
     );
   }
 
-  /** What these typed references were called when something was last recorded about them. */
-  titlesOf(references: readonly string[]): Map<string, string> {
-    return new Map(this.#all(
+  /** Everything that these typed references were called when something was recorded about them. */
+  titlesOf(references: readonly string[]): Title[] {
+    return this.#all(
       (row) => titleRow.parse(row), "SELECT reference, title FROM title WHERE reference IN (SELECT value FROM json_each(?))", JSON.stringify(references),
-    ).map(({ reference, title }) => [reference, title]));
+    );
+  }
+
+  /** What the last change about this typed reference says that things were called. */
+  lastTitles(reference: string): Called | undefined {
+    return this.#first(
+      (row) => calledBy(titledRow.parse(row)),
+      `SELECT change.knows_titles, ${TITLED} FROM change WHERE change.reference = ? ORDER BY change.seq DESC LIMIT 1`, reference,
+    );
+  }
+
+  titlesBy(changeId: string): Called | undefined {
+    return this.#first(
+      (row) => calledBy(titledRow.parse(row)), `SELECT change.knows_titles, ${TITLED} FROM change WHERE change.change_id = ?`, changeId,
+    );
+  }
+
+  /**
+   * What was asked while each text was written, the oldest words first. A text is named by the change that left it as it is, and followed
+   * back by what each change was based on, so another version has the past that it shares.
+   */
+  wordingsOf(texts: readonly string[]): ReadonlyMap<string, readonly Wording[]> {
+    const found = new Map<string, Wording[]>();
+    for (const row of this.#all((each) => wordingRow.parse(each), WORDINGS, JSON.stringify(texts))) {
+      const wordings = found.get(row.text) ?? [];
+      found.set(row.text, wordings);
+      const isSure = row.knows_titles === 1;
+      const same = wordings.find(({ title }) => title === row.title);
+      if (same === undefined) wordings.push({ title: row.title, isSure, occurredAt: row.occurred_at, utcOffset: row.utc_offset });
+      else same.isSure ||= isSure;
+    }
+    return found;
   }
 
   /** What has some text. */
@@ -374,17 +428,17 @@ export class PersonalStore {
 
   /** Writes the journal and the current state. Always in the transaction of `#once`. */
   #append(
-    { changeId, deviceId, occurredAt, contentFingerprint }: ChangeRequest | UndoRequest, receivedAt: number,
-    { key: { field, reference, item }, undoes, next, settles, titles = new Map(), basedOn = null, apartFrom = null }: Preparation,
+    { changeId, deviceId, occurredAt, utcOffset, contentFingerprint }: ChangeRequest | UndoRequest, receivedAt: number,
+    { key: { field, reference, item }, undoes, next, settles, titles, isTitleSure, basedOn = null, apartFrom = null }: Preparation,
   ): void {
     const previous = this.#current({ field, reference, item });
     const last = this.#first((row) => lastRow.parse(row), "SELECT seq, digest FROM change ORDER BY seq DESC LIMIT 1") ?? { seq: 0, digest: "" };
     const seq = last.seq + 1;
     const source = next.source === "itself" ? seq : next.source;
     const change = {
-      seq, change_id: changeId, device_id: deviceId, occurred_at: occurredAt, received_at: receivedAt, content_fingerprint: contentFingerprint ?? null,
+      seq, change_id: changeId, device_id: deviceId, occurred_at: occurredAt, utc_offset: utcOffset ?? null, received_at: receivedAt, content_fingerprint: contentFingerprint ?? null,
       undoes, field, reference, item, based_on: basedOn, apart_from: apartFrom, old_value: previous.value, new_value: next.value, old_source: previous.source, new_source: source,
-      settles: JSON.stringify(settles),
+      settles: JSON.stringify(settles), titles: JSON.stringify(titles.map(digestOfTitle)), knows_titles: isTitleSure ? 1 : 0,
     };
     this.#database.insert("change", { ...change, digest: digestOfChange(last.digest, change) });
     if (source === null) {
@@ -395,8 +449,8 @@ export class PersonalStore {
         field, reference, item, next.value, source,
       );
     }
-    for (const [subject, title] of titles) {
-      this.#database.run("INSERT OR REPLACE INTO title (reference, title, digest) VALUES (?, ?, ?)", subject, title, digestOfTitle(subject, title));
+    for (const title of titles) {
+      this.#database.run("INSERT OR IGNORE INTO title (digest, reference, title) VALUES (?, ?, ?)", digestOfTitle(title), title.reference, title.title);
     }
   }
 
@@ -431,6 +485,11 @@ export class PersonalStore {
   }
 }
 
+/** What a change says that things were called. An undo is about what the change that it undoes was about. */
+function calledBy({ titled, knows_titles }: Pick<ChangeRow, "titled" | "knows_titles">): Called {
+  return { titles: titlesFrom(titled), isTitleSure: knows_titles === 1 };
+}
+
 function isMissingOrEmpty(file: string): boolean {
   return (statSync(file, { throwIfNoEntry: false })?.size ?? 0) === 0;
 }
@@ -453,7 +512,7 @@ function itemOf(request: ChangeRequest): string {
 
 function decodeState<T>(parse: (state: unknown) => T): Decode<Recorded<T>> {
   return (row) => {
-    const { value, source, occurred_at: occurredAt, settles, ...key } = stateRow.parse(row);
-    return { state: parse({ ...subjectOf(key), value: value === null ? null : JSON.parse(value) }), source, occurredAt, settles: settlesSchema.parse(JSON.parse(settles)) };
+    const { value, source, occurred_at: occurredAt, utc_offset: utcOffset, settles, titled, ...key } = stateRow.parse(row);
+    return { state: parse({ ...subjectOf(key), value: value === null ? null : JSON.parse(value) }), source, occurredAt, utcOffset, settles: settlesSchema.parse(JSON.parse(settles)), titles: titlesFrom(titled) };
   };
 }

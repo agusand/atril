@@ -34,7 +34,7 @@ describe("the study through the API", () => {
     assert.deepEqual(progress.activities, [{ reference: "activity:physics.read", value: { status: "completed" }, carriedFrom: [] }]);
     const writings = async () => writingsAnswer.parse(await (await get("/api/1/writings?about=activity:physics.read")).json()).writings;
     const { basedOn: _new, ...current } = writing;
-    assert.deepEqual(await writings(), [{ ...current, shownAt: writing.reference, occurredAt: stamp(2).occurredAt, changeId: changeId(2), apartFrom: null }]);
+    assert.deepEqual(await writings(), [{ ...current, shownAt: writing.reference, occurredAt: stamp(2).occurredAt, changeId: changeId(2), apartFrom: null, utcOffset: null, askedAs: [] }]);
     await failure(await get("/api/1/writings?about=activity:other"), 404, "unknown-reference");
     await failure(await get("/api/1/writings"), 400, "invalid-request");
     await failure(await get("/api/1/programs/other/progress"), 404, "unknown-program");

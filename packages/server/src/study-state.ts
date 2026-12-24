@@ -136,6 +136,21 @@ export const suggestionReason = z.enum([
   "unknown",
 ]);
 
+export interface Title {
+  reference: string;
+  title: string;
+}
+
+/** What a question said when a text was written or changed. */
+export interface Wording {
+  title: string;
+  /** Whether the learner had those words in view, and not only the service when the change arrived. */
+  isSure: boolean;
+  /** Since when, for this text. */
+  occurredAt: number;
+  utcOffset: number | null;
+}
+
 /** A current value with what the journal says about it. */
 export interface Recorded<State> {
   state: State;
@@ -143,6 +158,9 @@ export interface Recorded<State> {
   source: number;
   /** When the learner made that change. */
   occurredAt: number;
+  utcOffset: number | null;
+  /** What the things that it speaks of were called then. */
+  titles: readonly Title[];
   /** The old identifiers with something recorded that led here in the content that the learner had in view. */
   settles: readonly string[];
 }
@@ -168,8 +186,15 @@ const stamp = {
 
 /** Summary of the content, as `ContentStore.fingerprint` gives it. */
 const fingerprint = z.string().regex(/^[0-9a-f]{64}$/, "Write the fingerprint that the content gives: 64 hexadecimal digits.");
-/** The content that the client was showing when the learner made the change. */
-const seen = { contentFingerprint: fingerprint.optional() };
+/**
+ * How many minutes the clock of the learner was ahead of UTC: -180 in Buenos Aires and 345 in Kathmandu. In a browser,
+ * `-new Date(occurredAt).getTimezoneOffset()`.
+ */
+const utcOffset = z.int().min(-12 * 60).max(14 * 60).multipleOf(15, "Write whole quarters of an hour, in minutes.")
+  // JSON can say -0.
+  .overwrite((minutes) => minutes + 0);
+/** What the client was showing when the learner made the change, and its clock. */
+const seen = { contentFingerprint: fingerprint.optional(), utcOffset: utcOffset.optional() };
 
 export const changeRequest = z.discriminatedUnion("field", [
   z.strictObject({ ...stamp, ...seen, ...activity, value: activityValue }),
@@ -203,6 +228,12 @@ const recorded = {
   receivedAt: z.int(),
   /** The content that the client was showing. Null when it did not say. */
   contentFingerprint: fingerprint.nullable(),
+  /** Null when the client did not say it. */
+  utcOffset: utcOffset.nullable(),
+  /** What it is about, as it was called then. A question is "<its activity or evaluation>: <all that it asks>". Null if nothing says it. */
+  title: z.string().nullable(),
+  /** Whether that is what the learner had in view, and not only what the service had when the change arrived. */
+  isTitleSure: z.boolean(),
   /** The change that this one undoes. */
   undoes: z.uuid().nullable(),
 };

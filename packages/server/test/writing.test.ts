@@ -48,6 +48,7 @@ describe("what the learner writes", () => {
     const reopened = open();
     assert.deepEqual(reopened.writings(activity), written.with(1, edited).map((text, index) => ({
       ...text, shownAt: text.reference, occurredAt: stamp(index === 1 ? 6 : index + 1).occurredAt, changeId: changeId(index === 1 ? 6 : index + 1), apartFrom: null,
+      utcOffset: null, askedAs: [],
     })));
     assert.deepEqual(reopened.writings("evaluation:exam").map(({ value }) => value.text), ["Porque sí."]);
     assert.deepEqual(reopened.writings("activity:other"), []);
@@ -61,7 +62,7 @@ describe("what the learner writes", () => {
     assert.deepEqual(study.writings("activity:physics.read"), []);
     assert.deepEqual(study.history().map((entry) => [entry.oldValue, entry.newValue]), [[steps[1], null], [first, steps[1]], [null, first]]);
     assert.deepEqual(accepted(study.undo({ ...stamp(4), undoes: changeId(3) })), {
-      ...stamp(4), seq: 4, receivedAt: RECEIVED, contentFingerprint: null, undoes: changeId(3),
+      ...stamp(4), seq: 4, receivedAt: RECEIVED, contentFingerprint: null, utcOffset: null, title: "physics.read", isTitleSure: true, undoes: changeId(3),
       field: "writing", reference: "activity:physics.read", writing: textId(1), basedOn: null, apartFrom: null, oldValue: null, newValue: steps[1],
     });
     assert.deepEqual(study.writings("activity:physics.read").map(({ value }) => value), [steps[1]]);
@@ -152,8 +153,8 @@ describe("what the learner writes", () => {
     database.exec(`
       PRAGMA foreign_keys = OFF;
       WITH RECURSIVE n(i) AS (SELECT 2 UNION ALL SELECT i + 1 FROM n WHERE i < 4000)
-      INSERT INTO change SELECT i, printf('00000000-0000-4000-8000-%012d', i), device_id, occurred_at, received_at, content_fingerprint, NULL, field, reference,
-        printf('00000000-0000-4000-9000-%012d', i), NULL, NULL, NULL, new_value, NULL, i, settles, digest FROM n JOIN change ON seq = 1;
+      INSERT INTO change SELECT i, printf('00000000-0000-4000-8000-%012d', i), device_id, occurred_at, utc_offset, received_at, content_fingerprint, NULL, field, reference,
+        printf('00000000-0000-4000-9000-%012d', i), NULL, NULL, NULL, new_value, NULL, i, settles, titles, knows_titles, digest FROM n JOIN change ON seq = 1;
       INSERT INTO current_state SELECT field, reference, item, new_value, seq FROM change WHERE seq > 1;
     `);
     database.close();
@@ -322,10 +323,11 @@ describe("titles", () => {
     await study.content.refresh();
     record(study, 3, here(1, doubt("a", place("3"))), { field: "understanding", reference: "concept:old", value: { status: "pending" } });
     const database = new DatabaseSync(join(dataDirectory, "personal.db"), { readOnly: true });
-    const titles = database.prepare("SELECT reference, title FROM title ORDER BY reference").all().map((row) => ({ ...row }));
+    const titles = database.prepare("SELECT reference, title FROM title ORDER BY reference, title").all().map((row) => ({ ...row }));
     database.close();
     assert.deepEqual(titles, [
       { reference: "activity:physics.read", title: "Nuevo" },
+      { reference: "activity:physics.read", title: "physics.read" },
       { reference: "part:book/first/ch1", title: "Book (first): One" },
     ]);
   });

@@ -1,9 +1,10 @@
 import { describeReference } from "academic-content";
 import { arrivesAt, Decisions } from "./carry-over.ts";
 import type { ContentStore } from "./content-store.ts";
+import { askerOf } from "./journal-rows.ts";
 import type { Lineage } from "./lineage.ts";
-import type { Admission, PersonalStore, Refusal } from "./personal-store.ts";
-import { sessionDetails, type ChangeRequest, type Decision, type Recorded, type SessionState, type StudyState } from "./study-state.ts";
+import type { Admission, Called, PersonalStore, Refusal } from "./personal-store.ts";
+import { sessionDetails, type ChangeRequest, type Decision, type Recorded, type SessionState, type StudyState, type Title } from "./study-state.ts";
 import { followText } from "./text-carry.ts";
 
 // Which changes can be recorded, according to the content, its ledger and what is already recorded.
@@ -28,14 +29,29 @@ export function admit(change: ChangeRequest, content: ContentStore, personal: Pe
   const lineage = content.lineage();
   const refusal = refuse(change, lineage, personal);
   if (refusal !== undefined) return refusal;
+  const called = titlesFor(change, content, personal);
   // With other content in view, or without saying which, nothing shows that the learner knew what leads here today.
-  const titles = content.titlesOf(referencesIn(change));
-  if (change.contentFingerprint !== content.fingerprint()) return { settles: [], titles };
+  if (change.contentFingerprint !== content.fingerprint()) return { settles: [], ...called };
   const subject = change.field === "succession" ? change.successor : reference;
   const ancestors = subject === null ? [] : lineage.ancestorsOf(subject);
   const before: readonly Recorded<StudyState | SessionState>[] = change.field === "session" ? personal.sessionsOf(ancestors, change.detail)
     : change.field === "succession" ? recordsIn(personal).flatMap((recordsOf) => recordsOf(ancestors)) : personal.statesOf(ancestors);
-  return { settles: [...new Set(before.map(({ state }) => state.reference))], titles };
+  return { settles: [...new Set(before.map(({ state }) => state.reference))], ...called };
+}
+
+/** What the learner had in view. If nobody knows, what there is now. What the content no longer has is called as it was before. */
+function titlesFor(change: ChangeRequest, content: ContentStore, personal: PersonalStore): Called {
+  const references = [...new Set(referencesIn(change).flatMap((reference) => [reference, askerOf(reference) ?? reference]))];
+  const inView = change.contentFingerprint === undefined ? undefined : content.titlesAt(change.contentFingerprint, references);
+  const now = inView ?? content.titlesOf(references);
+  const before = [change.field === "writing" && change.basedOn !== null ? personal.titlesBy(change.basedOn) : undefined, personal.lastTitles(change.reference)]
+    .flatMap((called) => (called === undefined ? [] : called.titles.map((title) => ({ ...title, isSure: called.isTitleSure }))));
+  const found = references.flatMap((reference) => {
+    const title = now.get(reference);
+    // A title that was not sure does not become sure by passing to another change.
+    return (title === undefined ? before.find((known) => known.reference === reference) : { reference, title, isSure: true }) ?? [];
+  });
+  return { titles: found.map(({ reference, title }): Title => ({ reference, title })), isTitleSure: inView !== undefined && found.every(({ isSure }) => isSure) };
 }
 
 function refuse(change: ChangeRequest, lineage: Lineage, personal: PersonalStore): Refusal | undefined {

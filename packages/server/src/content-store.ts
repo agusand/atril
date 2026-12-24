@@ -14,18 +14,23 @@ import { titlesOf } from "./titles.ts";
 const APPLICATION_ID = 0x53434f4e;
 
 /** Raise it when this code can no longer read tables written before. Content stored before is then not served. */
-const TABLES_VERSION = 2;
+const TABLES_VERSION = 4;
 
 const HOW_TO_REPLACE = "It only holds a copy of the content files: close the application and delete it.";
 
 const TABLES = `
-  DROP TABLE IF EXISTS build;
   DROP TABLE IF EXISTS entity;
   DROP TABLE IF EXISTS definition;
   DROP TABLE IF EXISTS program_scope;
   DROP TABLE IF EXISTS ledger;
-  -- One row: the files that the rest comes from.
-  CREATE TABLE build (fingerprint TEXT NOT NULL) STRICT;
+  -- The files that each build came from. The rest comes from those of the last one.
+  CREATE TABLE IF NOT EXISTS build (number INTEGER PRIMARY KEY, fingerprint TEXT NOT NULL) STRICT;
+  -- What something was called until a build, if it was called something else in the next one. A client can still show it.
+  CREATE TABLE IF NOT EXISTS past_title (
+    reference TEXT, until INTEGER,
+    title TEXT, -- NULL when it was not there
+    PRIMARY KEY (reference, until)
+  ) STRICT, WITHOUT ROWID;
   -- Everything with a body of its own, as JSON.
   CREATE TABLE entity (reference TEXT PRIMARY KEY, body TEXT NOT NULL) STRICT, WITHOUT ROWID;
   -- Every identifier in use, nested ones included, with what it is called if something can be recorded about it.
@@ -36,6 +41,9 @@ const TABLES = `
   -- What became of old identifiers, as JSON.
   CREATE TABLE ledger (position INTEGER PRIMARY KEY, body TEXT NOT NULL) STRICT;
 `;
+
+/** The tables that each build adds to, when they are of another version. */
+const START_OVER = "DROP TABLE IF EXISTS build; DROP TABLE IF EXISTS past_title;";
 
 export type RefreshResult =
   | { status: "unchanged" }
@@ -48,7 +56,9 @@ const dimensionSchema = documentSchemas.dimensions.shape.dimensions.element;
 const changeSchema = documentSchemas.changes.shape.changes.element;
 const referenceRow = z.object({ reference: z.string() });
 const titleRow = z.object({ reference: z.string(), title: z.string() });
+const pastTitleRow = z.object({ reference: z.string(), title: z.string().nullable() });
 const bodyRow = z.object({ body: z.string() });
+const buildRow = z.object({ number: z.int() });
 const fingerprintRow = z.object({ fingerprint: z.string() });
 
 /** The last valid content, in a database that can be deleted at any time because it comes from the files. */
@@ -102,11 +112,11 @@ export class ContentStore {
   }
 
   /**
-   * Identifies the content in use, or undefined when there is none. A client asks for it before it asks for what it shows, and
-   * sends it with each change.
+   * Identifies the content in use, or undefined when there is none. A client takes it together with what it shows, and sends it
+   * with each change.
    */
   fingerprint(): string | undefined {
-    return this.#first((row) => fingerprintRow.parse(row).fingerprint, "SELECT fingerprint FROM build");
+    return this.#first((row) => fingerprintRow.parse(row).fingerprint, "SELECT fingerprint FROM build ORDER BY number DESC LIMIT 1");
   }
 
   programs(): Program[] {
@@ -146,6 +156,25 @@ export class ContentStore {
       (row) => titleRow.parse(row), "SELECT reference, title FROM definition WHERE title IS NOT NULL AND reference IN (SELECT value FROM json_each(?))",
       JSON.stringify(references),
     ).map(({ reference, title }) => [reference, title]));
+  }
+
+  /** What they were called in the content with that fingerprint, or undefined when it was never here. Deleting this database forgets it. */
+  titlesAt(fingerprint: string, references: readonly string[]): Map<string, string> | undefined {
+    const [build] = this.#all((row) => buildRow.parse(row), "SELECT number FROM build WHERE fingerprint = ? ORDER BY number DESC LIMIT 1", fingerprint);
+    if (build === undefined) return undefined;
+    const past = this.#all(
+      (row) => pastTitleRow.parse(row),
+      // SQLite gives the title of the row with the least `until`.
+      `SELECT reference, title, min(until) FROM past_title
+       WHERE until >= CAST(? AS INTEGER) AND reference IN (SELECT value FROM json_each(?)) GROUP BY reference`,
+      String(build.number), JSON.stringify(references),
+    );
+    const titles = this.titlesOf(references);
+    for (const { reference, title } of past) {
+      if (title === null) titles.delete(reference);
+      else titles.set(reference, title);
+    }
+    return titles;
   }
 
   /** The typed references of this list that name nothing in the content. None when there is no content to compare with. */
@@ -199,11 +228,20 @@ export class ContentStore {
   #store(content: Content, fingerprint: string): void {
     const database = this.#database;
     database.transaction(() => {
-      database.changeTables(TABLES, TABLES_VERSION, APPLICATION_ID);
+      const before = this.#all((row) => titleRow.parse(row), "SELECT reference, title FROM definition WHERE title IS NOT NULL");
+      const last = this.#first((row) => buildRow.parse(row).number, "SELECT number FROM build ORDER BY number DESC LIMIT 1") ?? 0;
+      database.changeTables(database.version() === TABLES_VERSION ? TABLES : START_OVER + TABLES, TABLES_VERSION, APPLICATION_ID);
       for (const [reference, body] of entitiesOf(content)) {
         database.run("INSERT INTO entity (reference, body) VALUES (?, ?)", reference, JSON.stringify(body));
       }
       const titles = titlesOf(content);
+      for (const { reference, title } of before) {
+        if (titles.get(reference) !== title) database.run("INSERT INTO past_title (reference, until, title) VALUES (?, ?, ?)", reference, last, title);
+      }
+      const known = new Set(before.map(({ reference }) => reference));
+      if (last > 0) for (const reference of titles.keys()) {
+        if (!known.has(reference)) database.run("INSERT INTO past_title (reference, until, title) VALUES (?, ?, NULL)", reference, last);
+      }
       for (const { kind, id } of documentsOf(content).flatMap(definitionsOf)) {
         const reference = `${kind}:${id}`;
         database.run("INSERT INTO definition (reference, title) VALUES (?, ?)", reference, titles.get(reference) ?? null);
@@ -216,7 +254,7 @@ export class ContentStore {
       for (const [position, change] of content.changes.entries()) {
         database.run("INSERT INTO ledger (position, body) VALUES (?, ?)", position, JSON.stringify(change));
       }
-      database.run("INSERT INTO build (fingerprint) VALUES (?)", fingerprint);
+      database.run("INSERT INTO build (number, fingerprint) VALUES (?, ?)", last + 1, fingerprint);
     });
   }
 }

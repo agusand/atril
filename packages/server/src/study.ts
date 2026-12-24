@@ -3,6 +3,7 @@ import type { z } from "zod";
 import { admit } from "./admission.ts";
 import { carryOver, Decisions, type Carried, type CarryOver, type Suggestion, type Undecided } from "./carry-over.ts";
 import { mainFolder } from "./copies.ts";
+import { askerOf, nameIn } from "./journal-rows.ts";
 import { ContentStore } from "./content-store.ts";
 import { PersonalStore, type HistoryQuery, type RecordResult } from "./personal-store.ts";
 import { leftByRestore, orExplainRestore } from "./restore.ts";
@@ -11,7 +12,7 @@ import { followText, homesOf } from "./text-carry.ts";
 import {
   changeRequest, sessionDetails, undoRequest,
   type ActivityValue, type JournalEntry, type ReadingValue, type Recorded, type SessionState, type StudyState,
-  type UnderstandingValue, type VersionOfText, type WritingState,
+  type RecordedWriting, type UnderstandingValue, type VersionOfText, type Wording, type WritingState,
 } from "./study-state.ts";
 
 export interface StudyOptions {
@@ -53,8 +54,7 @@ export interface ProgramStudy extends ProgramProgress {
   unplaced: readonly UnplacedWriting[];
 }
 
-export type UnplacedWriting = Undecided<WritingState> & VersionOfText & {
-  occurredAt: number;
+export type UnplacedWriting = Undecided<WritingState> & VersionOfText & Made & Asked & {
   /** The activities and evaluations of the program in which to show it. */
   owners: readonly string[];
   /** What it was about, as it was called when it was written. */
@@ -62,7 +62,7 @@ export type UnplacedWriting = Undecided<WritingState> & VersionOfText & {
 }
 
 /** A detail of a session that has a value. */
-export type SessionDetailShown = SessionState & Pick<Progress<unknown>, "carriedFrom"> & { occurredAt: number };
+export type SessionDetailShown = SessionState & Pick<Progress<unknown>, "carriedFrom"> & Made;
 
 /** What is recorded for old identifiers. Each detail of the sessions is followed apart. */
 interface CarriedOver {
@@ -71,7 +71,13 @@ interface CarriedOver {
 }
 
 /** A text of the learner. `reference` is what it was written about, which can be an old identifier of `shownAt`. */
-export type Writing = WritingState & VersionOfText & { shownAt: string; occurredAt: number };
+export type Writing = WritingState & VersionOfText & Made & Asked & { shownAt: string };
+
+type Made = Pick<Recorded<unknown>, "occurredAt" | "utcOffset">;
+interface Asked {
+  /** What the question said while the text was written, when it is not what it says now, the oldest first. */
+  askedAs: readonly Wording[];
+}
 
 /** The content and the personal state together. Every operation reads what is stored, so several processes can work at once. */
 export class Study {
@@ -167,8 +173,8 @@ export class Study {
     return sessionDetails.flatMap((detail, index) => {
       const own = this.#personal.sessionsOf(recorded, detail).map((record): Carried<SessionState> => ({ record, from: [] }));
       const shown = new Map([...(old[index]?.carried ?? []), ...own.map((each) => [each.record.state.reference, each] as const)]);
-      return [...shown].flatMap(([reference, { record: { state, occurredAt }, from }]) =>
-        (state.value === null || !current.has(reference) ? [] : [{ ...state, reference, occurredAt, carriedFrom: from }]));
+      return [...shown].flatMap(([reference, { record: { state, occurredAt, utcOffset }, from }]) =>
+        (state.value === null || !current.has(reference) ? [] : [{ ...state, reference, occurredAt, utcOffset, carriedFrom: from }]));
     });
   }
 
@@ -182,8 +188,21 @@ export class Study {
     const old = this.content.undefinedAmong(written);
     const texts = this.#personal.writingsOf([...written.filter((reference) => current.has(reference)), ...old]);
     const placesOf = this.#followerOf(old);
-    return texts.flatMap((text) => placesOf(text).filter((place) => current.has(place))
-      .map((shownAt) => ({ ...text.state, shownAt, occurredAt: text.occurredAt, changeId: text.changeId, apartFrom: text.apartFrom })));
+    const wordingsOf = this.#wordingsOf(texts);
+    const now = this.content.titlesOf([...current]);
+    return texts.flatMap((text) => placesOf(text).filter((place) => current.has(place)).map((shownAt) => {
+      const { state, occurredAt, utcOffset, changeId, apartFrom } = text;
+      return { ...state, shownAt, occurredAt, utcOffset, changeId, apartFrom, askedAs: wordingsOf(text).filter(({ title }) => title !== now.get(shownAt)) };
+    }));
+  }
+
+  /** Follows only the texts whose question ever said something else than now, which are few. */
+  #wordingsOf(texts: readonly RecordedWriting[]): (text: RecordedWriting) => readonly Wording[] {
+    const references = [...new Set(texts.map(({ state }) => state.reference).filter((reference) => askerOf(reference) !== undefined))];
+    const now = this.content.titlesOf(references);
+    const reworded = new Set(this.#personal.titlesOf(references).filter(({ reference, title }) => now.get(reference) !== title).map(({ reference }) => reference));
+    const found = this.#personal.wordingsOf(texts.filter(({ state }) => reworded.has(state.reference)).map(({ changeId }) => changeId));
+    return ({ changeId }) => found.get(changeId) ?? [];
   }
 
   #unplacedIn(owners: readonly string[]): UnplacedWriting[] {
@@ -191,11 +210,16 @@ export class Study {
     if (old.length === 0) return [];
     const lineage = this.content.lineage();
     const decisions = new Decisions(this.#personal.decisions());
-    const titles = this.#personal.titlesOf(old);
-    return this.#personal.writingsOf(old).flatMap((text) => followText(text, decisions, lineage).suggestions.flatMap((suggestion) => {
+    const texts = this.#personal.writingsOf(old);
+    const wordingsOf = this.#wordingsOf(texts);
+    return texts.flatMap((text) => followText(text, decisions, lineage).suggestions.flatMap((suggestion) => {
       const homes = homesOf(text, suggestion.successors, decisions, lineage).filter((home) => owners.includes(home));
-      const { occurredAt, changeId, apartFrom } = text;
-      return homes.length === 0 ? [] : [{ ...suggestion, occurredAt, changeId, apartFrom, owners: homes, title: titles.get(suggestion.reference) ?? null }];
+      const { occurredAt, utcOffset, changeId, apartFrom, titles, state: { reference } } = text;
+      const last = titles.find((title) => title.reference === reference)?.title;
+      return homes.length === 0 ? [] : [{
+        ...suggestion, occurredAt, utcOffset, changeId, apartFrom, owners: homes, title: nameIn(titles, reference) ?? null,
+        askedAs: wordingsOf(text).filter(({ title }) => title !== last),
+      }];
     }));
   }
 

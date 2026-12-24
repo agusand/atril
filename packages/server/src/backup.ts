@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
-  checkTitles, compare, containedIn, contains, copiesIn, endOf, isSound, mainFolder, namesIn, openPersonal, orUndefined, stateOf, withPersonal,
+  compare, containedIn, contains, copiesIn, endOf, isSound, mainFolder, namesIn, openPersonal, orUndefined, stateOf, withPersonal,
   type Comparison, type CopiesState, type Copy,
 } from "./copies.ts";
 import { holdCopies } from "./data-lock.ts";
@@ -55,7 +55,6 @@ export function makeBackups({ dataDirectory, second, now }: BackupFolders & { no
   checkSecond({ dataDirectory, ...(second === undefined ? {} : { second }) });
   const file = join(dataDirectory, "personal.db");
   return withPersonal(file, { recover: true }, (database) => {
-    checkTitles(database, mainFolder(file));
     forgetBranches(dataDirectory, (branch) => contains(database, branch));
     const main = copyInto(database, mainFolder(file), now());
     return { main, second: second === undefined ? null : orFailed(() => copyInto(database, second, now())) };

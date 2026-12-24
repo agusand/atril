@@ -61,7 +61,7 @@ const study = openStudy({ dataDirectory, contentDirectory }); // createStudy, on
 await study.content.refresh();          // validates and stores the files again if any changed
 study.progressOf("physics-example");    // what is recorded about everything the program covers, or undefined
 study.studyOf("physics-example");       // that, with its texts and when each activity was begun again
-const contentFingerprint = study.content.fingerprint(); // ask for it before what you show
+const contentFingerprint = study.content.fingerprint(); // read it together with what you show, without waiting in between
 study.record({
   changeId, deviceId, occurredAt, contentFingerprint,
   field: "reading", reference: "part:some-book/first/ch7", value: { status: "in-progress", page: "112" },
@@ -90,7 +90,7 @@ The service and the commands choose the folder. From code, it is `dataDirectory`
 | `backups/` | Copies of `personal.db` | See [Copies](#copies) |
 | `known-branches.json` | What the person said to know that is missing in the study | It asks again |
 | `personal.db` | Current state, texts, journal, and what each thing was called when something was last recorded about it | Only a backup brings it back |
-| `content.db` | A copy of the last valid content | Delete it at will: it is built again from the files |
+| `content.db` | A copy of the last valid content | Delete it at will: it is built again from the files. It also remembers what the questions said in the contents before, for a device that still shows one of them |
 
 Opening uses the content already stored and does not look at the files. `refresh` compares the bytes of the files with those of the last build and does nothing if they are the same. If the new files are not valid, it returns the problems, and `serving` says what is left:
 
@@ -268,11 +268,25 @@ Every change adds a row to `change` with the old and the new value and updates `
 
 A client gives each change a UUID (`changeId`), a `deviceId` and `occurredAt`, in UTC milliseconds. The server adds `seq`, the order in which it stored them, and `receivedAt`, the time of its own clock.
 
-**`contentFingerprint` says which content the client was showing** when the learner made the change. It is optional. The service uses it for one thing: a new value also settles the old ones that lead to it only if the learner could see that they did (see [Identifiers that changed](#identifiers-that-changed)). If it is absent, or is not that of the content in use when the change arrives, the change is stored and settles nothing else. The worst outcome is a question too many. Ask for it before you ask for what you show: if the content changes in between, it will not match, which is the safe side.
+**`utcOffset` is the local time of the learner**: how many minutes their clock was ahead of UTC, in whole quarters of an hour from -720 to 840. In a browser it is `-new Date(occurredAt).getTimezoneOffset()`. It is optional, so that a text is never refused for lack of it. Without it `null` is stored for ever, and the export says that date in UTC. Machine times and the names of the copies are always in UTC.
+
+**`contentFingerprint` says which content the client was showing** when the learner made the change. It is optional. The service uses it for two things. One is to know [what a question said](#what-a-question-said). The other: a new value also settles the old ones that lead to it only if the learner could see that they did (see [Identifiers that changed](#identifiers-that-changed)). If it is absent, or is not that of the content in use when the change arrives, the change is stored and settles nothing else. The worst outcome is a question too many. Take it from the same answer as what you show, never from an earlier one: if the content changed in between, the service would keep, as sure, words that were not on screen. If you cannot tell which content you showed, leave it out.
 
 All that is part of the change. Sending the same change again returns the stored one with `applied: false`. Using its identifier for another change is refused.
 
 A change is refused with `implausible-time` if it says it was made **more than 1 day after or 2 years before** it arrives. This keeps out dates that are absurd, such as those of a clock set to the wrong year, and accepts a device that was offline for months. **It does not prove that a date is right:** a device that is 60 days ahead and sends its changes 60 days later is accepted, with dates that are 60 days late. Synchronization will need each device to send its present clock too, to measure the difference.
+
+### What a question said
+
+The words of a question can change under the same identifier. Each change keeps what the things that it speaks of were called: an activity, a chapter, or all that a prompt or a question asks, with its choices. Each different wording is stored once, in `title`, and each change names its own by their digests. So the words are under the digests of the journal: none can change or go away without the study being `damaged`.
+
+They are those of the content that the client was showing, also if the service had another one by the time that the change arrived. If the client does not say which one, or `content.db` does not remember it, they are those that the service had, and `isTitleSure` is false. An undo has those of the change that it undoes.
+
+Each change in the history says `title` and `isTitleSure`. **Each text says `askedAs`**: what the question said while it was written that it does not say now, the oldest first, each with `{ title, isSure, occurredAt, utcOffset }`. It is empty when the words are the same, and for what is not a question. An edit with the new words in view does not hide the earlier ones, and another version of a text has those that it shares. The words are Markdown, as the author wrote them.
+
+Only what is asked is kept. The answer and the criteria of a question, and the text of an activity, are in the history of the content files: `contentFingerprint` says which files.
+
+### Correcting and undoing
 
 **To correct**, record the right value. **To undo**, name the change. One rule decides:
 
@@ -407,7 +421,7 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 
 **A backup** is one file, `personal-<UTC time>.db`, with everything in `personal.db`. It is written aside, read whole, forced to the disk and renamed. A copy is not repeated while nothing changes. There is always one before a migration, and the migration does not start without it. Something can be recorded while it is made.
 
-**A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged`, nothing is deleted, and the service does not start. The last copy is read in the same way, and a new one is made if it is damaged. The journal does not say which titles there were, so titles that are gone are noticed only if a copy has them.
+**A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged`, nothing is deleted, and the service does not start. The last copy is read in the same way, and a new one is made if it is damaged. The journal names the words of each question, so those are covered too.
 
 These are kept: the last 10; the last one of each of 14 days, of 12 months and of every year that have any; and all those made before a migration. "Last" is the one with more changes, whatever its date, because a clock can be wrong. A copy with some change that the present study does not have, for example after restoring an old one, is never deleted and is counted in `apart`. One that cannot be deleted, because another program has it open, is noted in `notDeleted` and tried again the next time.
 
@@ -427,7 +441,7 @@ That answer is kept in `known-branches.json`, in the data folder, and not in the
 
 **Restoring** needs only the copy: titles are in it, and the content comes from its own files. It creates the folder if there is none, refuses while another process holds that folder (`in-use`), and refuses to replace a database without `replace`. What was there stays in the folder as `replaced-<time>-personal.db`, and `later` says how many of its changes the copy does not have. If it is interrupted between moving the old one and placing the new one, opening the study fails with `restore-interrupted`: restore again.
 
-**The export** depends only on `personal.db`, so the same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
+**The export** needs only `personal.db`. If `content.db` is there, it says what each question asks now, next to what it asked when it was answered. Dates are in the time of the learner, with the offset (`2026-12-24 22:30 -03:00`), and in `UTC` when it is not known. Versions of the same text are numbered. The same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
 
 ## Not here yet
 

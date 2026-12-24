@@ -29,7 +29,7 @@ describe("how a session goes", () => {
   it("is kept a detail at a time, and survives a new start", async (t) => {
     const service = await served(t, files);
     await send(service, 1, ...all);
-    const expected = all.map((state, index) => ({ ...state, occurredAt: stamp(index + 1).occurredAt, carriedFrom: [] }));
+    const expected = all.map((state, index) => ({ ...state, occurredAt: stamp(index + 1).occurredAt, utcOffset: null, carriedFrom: [] }));
     const byName = (list: readonly object[]) => list.map((state) => JSON.stringify(state)).sort();
     assert.deepEqual(byName((await opening(service)).sessions), byName(expected));
     assert.deepEqual((await opening(service, "software")).sessions, []);
@@ -164,13 +164,13 @@ describe("the export of a session", () => {
     const exported = (name: string) => readFileSync(join(folder, name), "utf8");
     const section = /## Sesiones\n\n([^]*?)\n\n## /.exec(exported("progreso.md"))?.[1]?.split("\n");
     assert.deepEqual(section, [
-      "- **physics.read**: en el momento de leer (2027-01-15). `activity:physics.read`",
-      "- **physics.read**: voy por physics.read, «El teorema» (2027-01-15). `activity:physics.read`",
-      "- **physics.read**: quiero repasarlo (2027-01-15). `activity:physics.read`",
-      "- **physics.read: ¿Qué camino gana?**: no lo recordé (2027-01-15). `prompt:physics.read/guess`",
-      "- **physics.read: Contalo.**: lo dije en voz alta (2027-01-15). `prompt:physics.read/tell`",
+      "- **physics.read**: en el momento de leer (2027-01-15 08:00 UTC). `activity:physics.read`",
+      "- **physics.read**: voy por physics.read, «El teorema» (2027-01-15 08:00 UTC). `activity:physics.read`",
+      "- **physics.read**: quiero repasarlo (2027-01-15 08:00 UTC). `activity:physics.read`",
+      "- **physics.read: ¿Qué camino gana?**: no lo recordé (2027-01-15 08:00 UTC). `prompt:physics.read/guess`",
+      "- **physics.read: Contalo.**: lo dije en voz alta (2027-01-15 08:00 UTC). `prompt:physics.read/tell`",
     ]);
-    assert.match(exported("escritos.md"), /### Duda, 2027-01-15\n\nphysics\.read, «El teorema»\.\n\n> ¿Por qué\?/);
+    assert.match(exported("escritos.md"), /### Duda, 2027-01-15 08:00 UTC\n\nphysics\.read, «El teorema»\.\n\n> ¿Por qué\?/);
     assert.match(exported("LEEME.md"), /`session`/);
     assert.equal(exported("historial.jsonl").trimEnd().split("\n").length, 7);
   });

@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { journalEntry, type JournalEntry } from "./study-state.ts";
+import { ownerOf } from "academic-content";
+import { journalEntry, type JournalEntry, type Title } from "./study-state.ts";
 
 // Turns the rows of the journal into what they say.
 
@@ -11,14 +12,37 @@ export interface Key {
 }
 
 export const changeRow = z.object({
-  seq: z.int(), change_id: z.string(), device_id: z.string(), occurred_at: z.int(), received_at: z.int(), content_fingerprint: z.string().nullable(), undone_id: z.string().nullable(),
+  seq: z.int(), change_id: z.string(), device_id: z.string(), occurred_at: z.int(), utc_offset: z.int().nullable(), received_at: z.int(), content_fingerprint: z.string().nullable(), undone_id: z.string().nullable(),
   field: z.string(), reference: z.string(), item: z.string(),
   based_on: z.string().nullable(), apart_from: z.string().nullable(), old_value: z.string().nullable(), new_value: z.string().nullable(),
-  old_source: z.int().nullable(), new_source: z.int().nullable(),
+  old_source: z.int().nullable(), new_source: z.int().nullable(), knows_titles: z.int(), titled: z.string(),
 });
 export type ChangeRow = z.infer<typeof changeRow>;
 
-export const CHANGES = "SELECT change.*, undone.change_id AS undone_id FROM change LEFT JOIN change AS undone ON undone.seq = change.undoes";
+/** The titles of a change, in JSON. */
+export const TITLED = `(
+  SELECT json_group_array(json_object('reference', title.reference, 'title', title.title))
+  FROM json_each(change.titles) AS named JOIN title ON title.digest = named.value
+) AS titled`;
+
+export const CHANGES = `SELECT change.*, undone.change_id AS undone_id, ${TITLED} FROM change LEFT JOIN change AS undone ON undone.seq = change.undoes`;
+
+const titlesSchema = z.array(z.strictObject({ reference: z.string(), title: z.string() }));
+export function titlesFrom(titled: string): Title[] {
+  return titlesSchema.parse(JSON.parse(titled));
+}
+
+/** What asks a prompt or a question. Undefined for anything else. */
+export function askerOf(reference: string): string | undefined {
+  return /^(?:prompt|question):/.test(reference) ? ownerOf(reference)?.owner : undefined;
+}
+
+/** What something was called, so that it can be read on its own. */
+export function nameIn(titles: readonly Title[], reference: string): string | undefined {
+  const called = (one: string | undefined) => titles.find((title) => title.reference === one)?.title;
+  const [own, asker] = [called(reference), called(askerOf(reference))];
+  return own === undefined || asker === undefined ? own : `${asker}: ${own}`;
+}
 
 export function subjectOf({ field, reference, item }: Key): object {
   if (field === "succession") return { field, reference, successor: item === "" ? null : item };
@@ -30,7 +54,8 @@ export function toEntry(row: ChangeRow): JournalEntry {
   const value = (text: string | null): unknown => (text === null ? null : JSON.parse(text));
   return journalEntry.parse({
     seq: row.seq, changeId: row.change_id, deviceId: row.device_id, occurredAt: row.occurred_at, receivedAt: row.received_at,
-    contentFingerprint: row.content_fingerprint, undoes: row.undone_id, ...subjectOf(row),
+    contentFingerprint: row.content_fingerprint, utcOffset: row.utc_offset,
+    title: nameIn(titlesFrom(row.titled), row.reference) ?? null, isTitleSure: row.knows_titles === 1, undoes: row.undone_id, ...subjectOf(row),
     ...(row.field === "writing" ? { basedOn: row.based_on, apartFrom: row.apart_from } : {}), oldValue: value(row.old_value), newValue: value(row.new_value),
   });
 }

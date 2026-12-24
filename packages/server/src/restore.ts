@@ -2,7 +2,7 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, renameSync
 import { join } from "node:path";
 import type { BackupFolders } from "./backup.ts";
 import {
-  byWhatIsSaved, checkPoints, checkTitles, contains, copiesIn, endOf, kindOf, lastInCommon, mainFolder, namesIn, openPersonal, orUndefined, pointAt,
+  byWhatIsSaved, checkPoints, contains, copiesIn, endOf, kindOf, lastInCommon, mainFolder, namesIn, openPersonal, orUndefined, pointAt,
   withPersonal, type NewerCopy, type Point,
 } from "./copies.ts";
 import { holdData } from "./data-lock.ts";
@@ -124,7 +124,7 @@ export function planRecovery({ dataDirectory, second }: BackupFolders): Recovery
     checkPoints(study);
     return find(study);
   }) ?? find(undefined);
-  const isWhole = orUndefined(() => withPersonal(personal, { recover: true }, (study) => { checkTitles(study, mainFolder(personal)); return true; })) ?? false;
+  const isWhole = orUndefined(() => withPersonal(personal, { recover: true }, () => true)) ?? false;
   // A sound study is never changed for something that it already has.
   const candidates = all.filter(({ branch, isKnown }) => !isWhole || (branch !== null && !isKnown)).sort(byWhatIsSaved);
   const newer = written.filter(({ file }) => kindOf(file) === "newer");

@@ -15,7 +15,8 @@ describe("recording", () => {
     record(study, 1, reading("10"), reading("20"));
     study.close();
     const reopened = open();
-    const entry = { deviceId: DEVICE, undoes: null, receivedAt: RECEIVED, contentFingerprint: reopened.content.fingerprint(), field: "reading", reference: chapter };
+    const said = { utcOffset: null, title: "Book (first): One", isTitleSure: true };
+    const entry = { deviceId: DEVICE, ...said, undoes: null, receivedAt: RECEIVED, contentFingerprint: reopened.content.fingerprint(), field: "reading", reference: chapter };
     const value = (page: string) => ({ status: "in-progress", page });
     assert.deepEqual(reopened.history(), [
       { seq: 2, changeId: changeId(2), occurredAt: 1_800_000_000_002, ...entry, oldValue: value("10"), newValue: value("20") },
@@ -155,6 +156,7 @@ describe("undoing", () => {
     const undone = accepted(study.undo({ ...stamp(3), undoes: changeId(2) }));
     assert.deepEqual(undone, {
       ...stamp(3), seq: 3, undoes: changeId(2), receivedAt: RECEIVED, contentFingerprint: null, field: "reading", reference: chapter,
+      utcOffset: null, title: "Book (first): One", isTitleSure: true,
       oldValue: page("20"), newValue: page("10"),
     });
     assert.deepEqual(shown(study, "physics", chapter).value, page("10"));

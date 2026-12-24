@@ -36,7 +36,7 @@ it("a text that waits is also something that one had in view, if an older study 
 
 it("a text that waits in two programs, or for two reasons, is one, with all its owners and successors", async () => {
   const unplaced = (owner: string, reason: "split" | "unknown", successors: readonly string[]): StudyAnswer["unplaced"][number] => ({
-    field: "writing", writing, reference, value: value("antes"), occurredAt: 1, changeId: first, apartFrom: null, owners: [owner], title: "La pregunta", reason,
+    field: "writing", writing, reference, value: value("antes"), occurredAt: 1, utcOffset: null, askedAs: [], changeId: first, apartFrom: null, owners: [owner], title: "La pregunta", reason,
     successors: successors.map((successor) => ({ reference: successor, equivalence: "partial" })),
   });
   const study = (id: string, texts: StudyAnswer["unplaced"]): [string, StudyAnswer] =>

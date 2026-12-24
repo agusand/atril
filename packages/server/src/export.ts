@@ -1,14 +1,19 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { checkTitles, endOf, mainFolder, titlesOf, withPersonal } from "./copies.ts";
+import { ContentStore } from "./content-store.ts";
+import { endOf, orUndefined, withPersonal } from "./copies.ts";
 import { orCopyFailed } from "./files.ts";
+import { askerOf, nameIn } from "./journal-rows.ts";
 import { MIGRATIONS } from "./personal-schema.ts";
 import { PersonalStore } from "./personal-store.ts";
 import { StorageError } from "./storage.ts";
-import { sessionDetails, type JournalEntry, type PlaceValue, type Recorded, type SessionState, type StudyState, type WritingState } from "./study-state.ts";
+import {
+  sessionDetails,
+  type JournalEntry, type PlaceValue, type Recorded, type RecordedWriting, type SessionState, type StudyState, type Title, type Wording, type WritingState,
+} from "./study-state.ts";
 
-// Everything the learner recorded, as text that can be read without this application or its content. It depends only on the
-// personal database: the same data always gives the same bytes.
+// Everything the learner recorded, as text that can be read without this application or its content. It depends on the personal database.
+// From the content it only takes, if it is there, what the questions say now, to put it next to what they said when they were answered.
 
 const CHANGES_AT_ONCE = 1000;
 
@@ -27,7 +32,8 @@ const sections: readonly { title: string; field: StudyState["field"] }[] = [
   { title: "Actividades", field: "activity" }, { title: "Lecturas", field: "reading" }, { title: "Conceptos", field: "understanding" },
 ];
 
-type TitleOf = (reference: string) => string;
+/** What these typed references are called now, if the content is there to say it. */
+type TitlesNow = (references: readonly string[]) => readonly Title[];
 
 /** Writes the export in a new folder. */
 export function exportStudy({ dataDirectory, folder: typed }: { dataDirectory: string; folder: string }): void {
@@ -47,16 +53,17 @@ export function exportStudy({ dataDirectory, folder: typed }: { dataDirectory: s
         if (database.version() < MIGRATIONS.length) {
           throw new StorageError("failed", `${personalFile} was written by an earlier version. Open the study once to bring it up to date.`);
         }
-        checkTitles(database, mainFolder(personalFile));
         mkdirSync(partial, { recursive: true });
         database.copyTo(copy);
       });
-      const { titles, total } = withPersonal(copy, {}, (database) => ({ titles: titlesOf(database), total: endOf(database)?.seq ?? 0 }));
+      const total = withPersonal(copy, {}, (database) => endOf(database)?.seq ?? 0);
+      const content = contentIn(dataDirectory);
       const personal = PersonalStore.open(copy, Date.now);
       try {
-        writeExport(personal, titles, total, partial);
+        writeExport(personal, (references) => titlesIn(content, references), total, partial);
       } finally {
         personal.close();
+        content?.close();
       }
       rmSync(copy);
       if (existsSync(folder)) rmdirSync(folder);
@@ -67,9 +74,19 @@ export function exportStudy({ dataDirectory, folder: typed }: { dataDirectory: s
   });
 }
 
-function writeExport(personal: PersonalStore, titles: ReadonlyMap<string, string>, total: number, folder: string): void {
-  // The title of a prompt or a question is its whole wording, which can have several lines.
-  const titleOf: TitleOf = (reference) => (titles.get(reference) ?? reference).replace(/\s+/g, " ");
+/** Undefined when it is missing or cannot be read: what the learner recorded can be exported without it. */
+function contentIn(dataDirectory: string): ContentStore | undefined {
+  const file = join(dataDirectory, "content.db");
+  if (!existsSync(file)) return undefined;
+  try {
+    return ContentStore.open(file, "");
+  } catch (error) {
+    if (error instanceof StorageError) return undefined;
+    throw error;
+  }
+}
+
+function writeExport(personal: PersonalStore, titlesNow: TitlesNow, total: number, folder: string): void {
   let last: JournalEntry | undefined;
   const history = join(folder, "historial.jsonl");
   writeFileSync(history, "");
@@ -77,76 +94,108 @@ function writeExport(personal: PersonalStore, titles: ReadonlyMap<string, string
   for (let done = 0; done < total; done += CHANGES_AT_ONCE) {
     const limit = Math.min(CHANGES_AT_ONCE, total - done);
     const page = personal.history({ before: done + limit + 1, limit }).reverse();
-    appendFileSync(history, page.map((entry) => `${JSON.stringify(readable(entry, titleOf))}\n`).join(""));
+    appendFileSync(history, page.map((entry) => `${JSON.stringify(readable(entry))}\n`).join(""));
     last = page.at(-1);
   }
-  writeFileSync(join(folder, "progreso.md"), progress(personal, titleOf));
-  writeFileSync(join(folder, "escritos.md"), writings(personal.writingsOf(personal.referencesWithTexts()), titleOf));
+  writeFileSync(join(folder, "progreso.md"), progress(personal));
+  writeFileSync(join(folder, "escritos.md"), writings(personal, titlesNow));
   writeFileSync(join(folder, "LEEME.md"), guide(total, last));
 }
 
-function readable(entry: JournalEntry, titleOf: TitleOf): object {
-  return { ...entry, title: titleOf(entry.reference), occurredAt: isoTime(entry.occurredAt), receivedAt: isoTime(entry.receivedAt) };
+function readable(entry: JournalEntry): object {
+  const { title, occurredAt, utcOffset, receivedAt, reference } = entry;
+  return { ...entry, title: title ?? reference, occurredAt: isoTime(occurredAt, utcOffset), receivedAt: new Date(receivedAt).toISOString() };
 }
 
-function progress(personal: PersonalStore, titleOf: TitleOf): string {
+function progress(personal: PersonalStore): string {
   const references = personal.references().sort();
   const states = personal.statesOf(references);
   const parts = sections.map(({ title, field }) => {
-    const lines = states.filter(({ state }) => state.field === field).map((record) => stateLine(record, titleOf));
+    const lines = states.filter(({ state }) => state.field === field).map(stateLine);
     return `## ${title}\n\n${lines.join("\n") || "Nada anotado."}\n`;
   });
-  const decisions = personal.decisions().map(({ state: { reference, successor, value }, occurredAt }) =>
-    `- **${titleOf(reference)}**: lo anotado ${value.decision === "accepted" ? "vale" : "no vale"} para ${
-      successor === null ? "nada, porque se retiró" : `**${titleOf(successor)}** \`${successor}\``} (${day(occurredAt)}). \`${reference}\``);
-  const sessions = references.flatMap((reference) => sessionDetails.flatMap((detail) => personal.sessionsOf([reference], detail))).flatMap(({ state, occurredAt }) => {
-    const said = sayDetail(state, titleOf);
-    return said === undefined ? [] : [`- **${titleOf(state.reference)}**: ${said} (${day(occurredAt)}). \`${state.reference}\``];
+  const decisions = personal.decisions().map((record) => {
+    const { state: { reference, successor, value }, titles } = record;
+    const where = successor === null ? "nada, porque se retiró" : `**${titleOf(titles, successor)}** \`${successor}\``;
+    return `- **${titleOf(titles, reference)}**: lo anotado ${value.decision === "accepted" ? "vale" : "no vale"} para ${where} (${timeOf(record)}). \`${reference}\``;
+  });
+  const sessions = references.flatMap((reference) => sessionDetails.flatMap((detail) => personal.sessionsOf([reference], detail))).flatMap((record) => {
+    const { state, titles } = record;
+    const said = sayDetail(state, titles);
+    return said === undefined ? [] : [`- **${titleOf(titles, state.reference)}**: ${said} (${timeOf(record)}). \`${state.reference}\``];
   });
   return [`# Progreso\n`, ...parts, `## Sesiones\n\n${sessions.join("\n") || "Nada anotado."}\n`, `## Decisiones sobre lo que cambió de identificador\n\n${decisions.join("\n") || "Ninguna."}\n`].join("\n");
 }
 
-function stateLine({ state, occurredAt }: Recorded<StudyState>, titleOf: TitleOf): string {
-  const page = "page" in state.value && state.value.page !== undefined ? `, página ${state.value.page}` : "";
-  return `- **${titleOf(state.reference)}**: ${statusNames[state.value.status]}${page} (${day(occurredAt)}). \`${state.reference}\``;
+function stateLine(record: Recorded<StudyState>): string {
+  const { state: { reference, value }, titles } = record;
+  const page = "page" in value && value.page !== undefined ? `, página ${value.page}` : "";
+  return `- **${titleOf(titles, reference)}**: ${statusNames[value.status]}${page} (${timeOf(record)}). \`${reference}\``;
 }
 
 /** Undefined when it was taken away. */
-function sayDetail(state: SessionState, titleOf: TitleOf): string | undefined {
+function sayDetail(state: SessionState, titles: readonly Title[]): string | undefined {
   if (state.value === null) return undefined;
   switch (state.detail) {
     case "act": return `en el momento de ${actNames[state.value.act]}`;
-    case "place": return `voy por ${sayPlace(state.value, titleOf)}`;
+    case "place": return `voy por ${sayPlace(state.value, titles)}`;
     case "outcome": return state.value.outcome === "understood" ? "lo entendí" : "quiero repasarlo";
     case "recall": return state.value.remembered ? "lo recordé" : "no lo recordé";
     case "practice": return state.value.way === "aloud" ? "lo dije en voz alta" : "lo hice en papel";
   }
 }
 
-function sayPlace({ where, page, passage }: PlaceValue, titleOf: TitleOf): string {
-  return [titleOf(where), ...(page === undefined ? [] : [`página ${page}`]), ...(passage === undefined ? [] : [`«${passage}»`])].join(", ");
+function sayPlace({ where, page, passage }: PlaceValue, titles: readonly Title[]): string {
+  return [titleOf(titles, where), ...(page === undefined ? [] : [`página ${page}`]), ...(passage === undefined ? [] : [`«${passage}»`])].join(", ");
 }
 
-function writings(texts: readonly Recorded<WritingState>[], titleOf: TitleOf): string {
-  const groups = [...Map.groupBy(texts, ({ state }) => state.reference)].map(([reference, group]) =>
-    [`## ${titleOf(reference)}\n\n\`${reference}\`\n`, ...group.map((text) => writing(text, titleOf))].join("\n"));
+/** What these typed references are called now. Nothing when the content is missing or cannot be read. */
+function titlesIn(content: ContentStore | undefined, references: readonly string[]): readonly Title[] {
+  return orUndefined(() => [...content?.titlesOf(references) ?? []].map(([reference, title]) => ({ reference, title }))) ?? [];
+}
+
+function writings(personal: PersonalStore, titlesNow: TitlesNow): string {
+  const texts = personal.writingsOf(personal.referencesWithTexts());
+  const wordings = personal.wordingsOf(texts.filter(({ state }) => askerOf(state.reference) !== undefined).map(({ changeId }) => changeId));
+  const groups = [...Map.groupBy(texts, ({ state }) => state.reference)].map(([reference, group]) => {
+    const now = titlesNow([reference, askerOf(reference) ?? reference]);
+    // Without the content, or if it no longer has it, what was in view the last time.
+    const titles = now.some((title) => title.reference === reference) ? now : personal.lastTitles(reference)?.titles ?? [];
+    const asked = titles.find((title) => title.reference === reference)?.title;
+    // Versions of a text come from the same first change.
+    const versions = Map.groupBy(group, ({ firstSource }) => firstSource);
+    return [`## ${titleOf(titles, reference)}\n\n\`${reference}\`\n`, ...group.map((text) =>
+      writing(text, versions.get(text.firstSource) ?? [], saysOtherwise(wordings.get(text.changeId) ?? [], asked)))].join("\n");
+  });
   return ["# Escritos\n", ...(groups.length === 0 ? ["Nada escrito.\n"] : groups)].join("\n");
 }
 
-function writing({ state: { value }, occurredAt }: Recorded<WritingState>, titleOf: TitleOf): string {
-  const heading = `### ${kindNames[value.kind]}${value.kind === "doubt" && value.resolved ? " resuelta" : ""}, ${day(occurredAt)}\n`;
-  const { place } = value;
-  const where = place === undefined ? [] : [`${sayPlace(place, titleOf)}.\n`];
+/** Nothing when the question always said what it says now. */
+function saysOtherwise(wordings: readonly Wording[], now: string | undefined): readonly Wording[] {
+  return wordings.every(({ title, isSure }) => isSure && title === now) ? [] : wordings;
+}
+
+function writing(text: RecordedWriting, versions: readonly RecordedWriting[], asked: readonly Wording[]): string {
+  const { state: { value }, titles } = text;
+  const which = versions.length < 2 ? "" : ` (versión ${versions.indexOf(text) + 1} de ${versions.length})`;
+  const heading = `### ${kindNames[value.kind]}${value.kind === "doubt" && value.resolved ? " resuelta" : ""}, ${timeOf(text)}${which}\n`;
+  const where = value.place === undefined ? [] : [`${sayPlace(value.place, titles)}.\n`];
+  const lines = asked.map((wording, index) =>
+    `- ${index === 0 ? "Cuando lo escribí" : `Desde el ${timeOf(wording)}`}: «${inOneLine(wording.title)}»${wording.isSure ? "" : " (no es seguro)"}`);
+  const question = asked.length === 0 ? [] : [`Lo que decía la pregunta:\n\n${lines.join("\n")}\n`];
   // As a quotation, so that a heading in the text of the learner is not taken for one of this file.
   const quoted = value.text.split(/\r?\n/).map((line) => (line === "" ? ">" : `> ${line}`)).join("\n");
-  return [heading, ...where, `${quoted}\n`].join("\n");
+  return [heading, ...where, ...question, `${quoted}\n`].join("\n");
 }
 
 function guide(total: number, last: JournalEntry | undefined): string {
-  const until = last === undefined ? "Todavía no hay cambios." : `Son ${total} cambios, hasta el ${isoTime(last.receivedAt)}.`;
+  const until = last === undefined ? "Todavía no hay cambios." : `Son ${total} cambios, guardados hasta el ${new Date(last.receivedAt).toISOString()}.`;
   return `# Lo que estudié
 
-Estos archivos se leen con cualquier editor de texto. ${until} Las fechas están en UTC.
+Estos archivos se leen con cualquier editor de texto. ${until}
+
+Las fechas son las del lugar donde estaba. Terminan con la diferencia de mi reloj con la hora universal, como \`-03:00\`. Las que dicen \`UTC\`, o
+terminan en \`Z\`, están en hora universal: el dispositivo no dijo su diferencia, o es una hora de la computadora que las guardó.
 
 - \`progreso.md\`: el estado de cada actividad, lectura y concepto, y cómo fue cada sesión, con la fecha en que lo anoté.
 - \`escritos.md\`: mis predicciones, respuestas, explicaciones y dudas. Son Markdown, con las fórmulas en TeX entre \`$\`.
@@ -154,8 +203,9 @@ Estos archivos se leen con cualquier editor de texto. ${until} Las fechas están
 
 Leer, terminar una actividad, cómo me fue en ella y comprender un concepto se anotan por separado: ninguna de esas cosas implica otra.
 
-Al lado de cada título está su identificador en el contenido, como \`part:obra/edición/capítulo\`. El título es el que tenía la última vez
-que anoté algo sobre eso.
+Al lado de cada título está su identificador en el contenido, como \`part:obra/edición/capítulo\`. El título es el que tenía cuando lo
+anoté. Lo que se pregunta es su propio título, después del de su actividad. En \`escritos.md\`, arriba de cada grupo está lo que la pregunta dice
+ahora y, si decía otra cosa cuando escribí, también eso. «No es seguro» es que no se sabe si yo tenía esas palabras a la vista.
 
 ## Campos del historial
 
@@ -163,16 +213,39 @@ que anoté algo sobre eso.
 | --- | --- |
 | \`seq\` | Orden en que se guardó |
 | \`changeId\`, \`deviceId\` | Identificadores del cambio y del dispositivo |
-| \`occurredAt\`, \`receivedAt\` | Cuándo lo hice y cuándo se guardó |
+| \`occurredAt\`, \`receivedAt\` | Cuándo lo hice, en mi hora, y cuándo se guardó, en hora universal |
+| \`utcOffset\` | Cuántos minutos estaba mi reloj adelante de la hora universal. \`null\` es que no se sabe |
 | \`contentFingerprint\` | Qué versión del contenido tenía a la vista |
 | \`undoes\` | El \`changeId\` del cambio que deshace |
 | \`field\` | De qué es: \`activity\`, \`reading\`, \`understanding\` (concepto), \`session\` (cómo fue una sesión), \`writing\` (texto) o \`succession\` (decisión sobre un identificador viejo) |
-| \`reference\`, \`title\` | Sobre qué es |
+| \`reference\`, \`title\` | Sobre qué es, y cómo se llamaba o qué preguntaba entonces |
+| \`isTitleSure\` | Si eso era lo que yo tenía a la vista, y no sólo lo que había cuando se guardó |
 | \`successor\`, \`writing\`, \`detail\` | El identificador nuevo, en una decisión; el del texto, en un escrito; qué se anota, en una sesión |
 | \`basedOn\`, \`apartFrom\` | En un escrito: el cambio que lo había dejado como yo lo veía, y de qué texto es otra versión, si se guardó aparte |
 | \`oldValue\`, \`newValue\` | Qué decía antes y qué dice después. \`null\` es que no había nada, o que lo borré o lo quité |
 `;
 }
 
-const isoTime = (time: number): string => new Date(time).toISOString();
-const day = (time: number): string => isoTime(time).slice(0, "2027-01-15".length);
+function titleOf(titles: readonly Title[], reference: string): string {
+  return inOneLine(nameIn(titles, reference) ?? reference);
+}
+
+/** A question can have several lines. */
+const inOneLine = (text: string): string => text.replace(/\s+/g, " ");
+
+/** In the clock of the learner, or in UTC when it is not known. */
+function isoTime(time: number, utcOffset: number | null): string {
+  const local = new Date(time + (utcOffset ?? 0) * 60_000).toISOString();
+  return utcOffset === null ? local : local.replace("Z", sayOffset(utcOffset));
+}
+
+function sayOffset(minutes: number): string {
+  const [hours, rest] = [Math.floor(Math.abs(minutes) / 60), Math.abs(minutes) % 60].map((part) => String(part).padStart(2, "0"));
+  return `${minutes < 0 ? "-" : "+"}${hours}:${rest}`;
+}
+
+/** `2026-12-24 22:30 -03:00` */
+function timeOf({ occurredAt, utcOffset }: { occurredAt: number; utcOffset: number | null }): string {
+  const [day = "", time = ""] = isoTime(occurredAt, utcOffset).split("T");
+  return `${day} ${time.slice(0, "22:30".length)} ${utcOffset === null ? "UTC" : sayOffset(utcOffset)}`;
+}

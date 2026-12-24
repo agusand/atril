@@ -128,11 +128,12 @@ describe("versions of the personal database", () => {
   // The way SQLite recommends to change a table: https://sqlite.org/lang_altertable.html#otheralter
   const rebuild = `
     CREATE TABLE new_change (
-      seq INTEGER PRIMARY KEY, change_id TEXT NOT NULL UNIQUE, device_id TEXT NOT NULL, occurred_at INTEGER NOT NULL, received_at INTEGER NOT NULL,
+      seq INTEGER PRIMARY KEY, change_id TEXT NOT NULL UNIQUE, device_id TEXT NOT NULL, occurred_at INTEGER NOT NULL, utc_offset INTEGER, received_at INTEGER NOT NULL,
       content_fingerprint TEXT,
       undoes INTEGER REFERENCES change (seq), field TEXT NOT NULL, reference TEXT NOT NULL, item TEXT NOT NULL,
       based_on TEXT, apart_from TEXT, old_value TEXT, new_value TEXT,
-      old_source INTEGER REFERENCES change (seq), new_source INTEGER REFERENCES change (seq), settles TEXT NOT NULL, digest TEXT NOT NULL, extra TEXT NOT NULL DEFAULT 'new'
+      old_source INTEGER REFERENCES change (seq), new_source INTEGER REFERENCES change (seq), settles TEXT NOT NULL, titles TEXT NOT NULL,
+      knows_titles INTEGER NOT NULL, digest TEXT NOT NULL, extra TEXT NOT NULL DEFAULT 'new'
     ) STRICT;
     INSERT INTO new_change SELECT *, 'new' FROM change;
     DROP TABLE change;

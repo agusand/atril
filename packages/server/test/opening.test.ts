@@ -34,8 +34,8 @@ describe("everything of a program in one request", () => {
     assert.deepEqual(activities, [{ reference: read, value: { status: "completed" }, carriedFrom: [], restartedAt: null }]);
     assert.deepEqual(parts[0]?.value, { status: "read" });
     assert.deepEqual(writings, [
-      { ...answer, shownAt: "question:exam/why", occurredAt: stamp(1).occurredAt, changeId: changeId(1), apartFrom: null },
-      { ...prediction, shownAt: guess, occurredAt: stamp(3).occurredAt, changeId: changeId(3), apartFrom: null },
+      { ...answer, shownAt: "question:exam/why", occurredAt: stamp(1).occurredAt, changeId: changeId(1), apartFrom: null, utcOffset: null, askedAs: [] },
+      { ...prediction, shownAt: guess, occurredAt: stamp(3).occurredAt, changeId: changeId(3), apartFrom: null, utcOffset: null, askedAs: [] },
     ]);
     assert.deepEqual((await opening(service, "software")).writings.map(({ reference }) => reference), ["activity:software.build"]);
     await failure(await service.get("/api/1/programs/other/study"), 404, "unknown-program");

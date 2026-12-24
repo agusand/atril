@@ -2,7 +2,7 @@ import { readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import { volumeOf } from "./folders.ts";
-import { checkContents, digestOfTitle } from "./journal-digest.ts";
+import { checkContents } from "./journal-digest.ts";
 import { hasNewerValues } from "./newer-values.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, StorageError } from "./storage.ts";
@@ -12,7 +12,6 @@ import { Database, StorageError } from "./storage.ts";
 const NAME = /^personal-(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-(\d{3})Z(-before-version-\d+)?\.db$/;
 
 const pointRow = z.object({ seq: z.int(), digest: z.string() });
-const titleRow = z.object({ reference: z.string(), title: z.string(), digest: z.string() });
 
 /** A place in a history: a change and its digest, which stands for everything before it too. */
 export interface Point {
@@ -227,24 +226,6 @@ export function kindOf(copy: string): "readable" | "newer" | "damaged" {
 
 export function isSound(copy: string): boolean {
   return orUndefined(() => withPersonal(copy, {}, () => true)) ?? false;
-}
-
-/**
- * Titles are never deleted, so the study has all those of its copies. The journal does not say which ones there were: only a
- * copy can tell that some are gone.
- */
-export function checkTitles(study: Database, folder: string): void {
-  const [newest] = containedIn(copiesIn(folder, study, []).copies);
-  if (newest === undefined) return;
-  const known = new Set(titlesOf(study).keys());
-  const before = orUndefined(() => openPersonal(join(folder, newest.name), {}, titlesOf)) ?? new Map<string, string>();
-  if ([...before.keys()].some((reference) => !known.has(reference))) study.failAsDamaged(`Some titles that ${newest.name} has are gone.`);
-}
-
-/** What each thing was called when something was last recorded about it. One that is damaged is left out. */
-export function titlesOf(database: Database): Map<string, string> {
-  const rows = database.all((row) => titleRow.parse(row), "SELECT reference, title, digest FROM title");
-  return new Map(rows.filter(({ reference, title, digest }) => digestOfTitle(reference, title) === digest).map(({ reference, title }) => [reference, title]));
 }
 
 export function stateOf(folder: string, dataDirectory: string, known: readonly Point[]): CopiesState {

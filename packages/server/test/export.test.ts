@@ -18,11 +18,11 @@ describe("the export", () => {
     assert.deepEqual(others, {});
     assert.match(guide, /6 cambios/);
     assert.match(guide, /`apartFrom`/);
-    assert.match(progress, /## Actividades\n\n- \*\*physics\.read\*\*: completada \(2027-01-15\)\. `activity:physics\.read`/);
-    assert.match(progress, /- \*\*Book \(first\): One\*\*: en curso, página 39 \(2027-01-15\)/);
+    assert.match(progress, /## Actividades\n\n- \*\*physics\.read\*\*: completada \(2027-01-15 08:00 UTC\)\. `activity:physics\.read`/);
+    assert.match(progress, /- \*\*Book \(first\): One\*\*: en curso, página 39 \(2027-01-15 08:00 UTC\)/);
     assert.doesNotMatch(progress, /Force/);
-    assert.match(writings, /## physics\.read\n[^]*### Duda, 2027-01-15\n\nBook \(first\): One, página 39\.\n\n> # ¿Por qué\?\n>\n> \$x\^2\$\n/);
-    assert.match(writings, /### Explicación, 2027-01-15\n\n> Es estacionaria\./);
+    assert.match(writings, /## physics\.read\n[^]*### Duda, 2027-01-15 08:00 UTC\n\nBook \(first\): One, página 39\.\n\n> # ¿Por qué\?\n>\n> \$x\^2\$\n/);
+    assert.match(writings, /### Explicación, 2027-01-15 08:00 UTC\n\n> Es estacionaria\./);
     const changes: unknown[] = history.trimEnd().split("\n").map((line) => JSON.parse(line));
     assert.equal(changes.length, 6);
     assert.deepEqual(changes[0], {

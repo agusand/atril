@@ -9,6 +9,7 @@ export const MIGRATIONS: readonly string[] = [`
     change_id TEXT NOT NULL UNIQUE,
     device_id TEXT NOT NULL,
     occurred_at INTEGER NOT NULL, -- when the learner made it: UTC, in milliseconds since 1970
+    utc_offset INTEGER, -- minutes that the clock of the learner was ahead of UTC, or NULL when the client did not say
     received_at INTEGER NOT NULL, -- when this service stored it
     content_fingerprint TEXT, -- the content that the client was showing, or NULL when it did not say
     undoes INTEGER REFERENCES change (seq),
@@ -24,6 +25,9 @@ export const MIGRATIONS: readonly string[] = [`
     new_source INTEGER REFERENCES change (seq),
     -- JSON list: the old identifiers with something recorded that led to this one in the content that the learner had in view.
     settles TEXT NOT NULL,
+    -- JSON list: the digests, in the table of titles, of what each thing it speaks of was called, and of the activity or evaluation that asks it.
+    titles TEXT NOT NULL,
+    knows_titles INTEGER NOT NULL, -- 1 when they are those of the content that the learner had in view, 0 when it is not known
     digest TEXT NOT NULL -- of this change and of the digest before it, in hexadecimal: see journal-digest.ts
   ) STRICT;
   CREATE INDEX change_by_reference ON change (reference, seq);
@@ -37,6 +41,8 @@ export const MIGRATIONS: readonly string[] = [`
     source INTEGER NOT NULL REFERENCES change (seq),
     PRIMARY KEY (field, reference, item)
   ) STRICT, WITHOUT ROWID;
-  -- What each identifier was called when something was last recorded about it, to read all this without the content.
-  CREATE TABLE title (reference TEXT PRIMARY KEY, title TEXT NOT NULL, digest TEXT NOT NULL) STRICT, WITHOUT ROWID;
+  -- Everything that each identifier was called when something was recorded about it, to read all this without the content. A question is
+  -- called what it asks. Rows are never edited or deleted, and each one is named by its digest.
+  CREATE TABLE title (digest TEXT PRIMARY KEY, reference TEXT NOT NULL, title TEXT NOT NULL) STRICT, WITHOUT ROWID;
+  CREATE INDEX title_by_reference ON title (reference);
 `];

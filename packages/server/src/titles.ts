@@ -1,14 +1,18 @@
-import type { Content, Part } from "academic-content";
+import type { Content, Evaluation, Part } from "academic-content";
 
-/** A title that can be read on its own for each thing about which something can be recorded, by typed reference. */
+/**
+ * What each thing about which something can be recorded is called, by typed reference, and each evaluation. A prompt or a question is
+ * called all that it asks, without its activity or evaluation, so that it only changes with its own words.
+ */
 export function titlesOf({ activities, evaluations, concepts, works }: Content): Map<string, string> {
   const titles = new Map<string, string>();
   for (const { id, title, prompts = [] } of activities.values()) {
     titles.set(`activity:${id}`, title);
-    for (const prompt of prompts) titles.set(`prompt:${id}/${prompt.id}`, `${title}: ${prompt.text.trim()}`);
+    for (const prompt of prompts) titles.set(`prompt:${id}/${prompt.id}`, prompt.text.trim());
   }
   for (const { id, title, questions } of evaluations.values()) {
-    for (const question of questions) titles.set(`question:${id}/${question.id}`, `${title}: ${question.prompt.trim()}`);
+    titles.set(`evaluation:${id}`, title);
+    for (const question of questions) titles.set(`question:${id}/${question.id}`, wordsOf(question));
   }
   for (const { id, name } of concepts.values()) titles.set(`concept:${id}`, name);
   for (const work of works.values()) {
@@ -24,4 +28,11 @@ export function titlesOf({ activities, evaluations, concepts, works }: Content):
     }
   }
   return titles;
+}
+
+/** With its choices, because an answer can be only one of them, in an order that does not say which is right. */
+function wordsOf(question: Evaluation["questions"][number]): string {
+  if (question.type !== "multiple-choice") return question.prompt.trim();
+  const choices = [...question.correctOptions, ...question.distractors.map(({ text }) => text)].map((choice) => `- ${choice.trim()}`);
+  return `${question.prompt.trim()}\n\n${choices.sort().join("\n")}`;
 }

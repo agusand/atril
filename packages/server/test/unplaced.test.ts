@@ -29,7 +29,7 @@ describe("a text about something that its activity no longer has", () => {
     const { writings } = await opening(service);
     assert.deepEqual(writings, []);
     assert.deepEqual(await unplaced(service), [{
-      ...prediction, occurredAt: stamp(1).occurredAt, changeId: changeId(1), apartFrom: null, owners: [read], title: about,
+      ...prediction, occurredAt: stamp(1).occurredAt, changeId: changeId(1), apartFrom: null, utcOffset: null, askedAs: [], owners: [read], title: about,
       reason: "not-equivalent", successors: [{ reference: "prompt:physics.read/other", equivalence: "partial" }],
     }]);
     assert.deepEqual(await unplaced(service, "software"), []);

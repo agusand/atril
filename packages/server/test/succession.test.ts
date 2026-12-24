@@ -125,7 +125,7 @@ describe("a change that the learner has to judge", () => {
     assert.deepEqual(shown(study, "physics", "activity:b"), nothing);
     assert.deepEqual(study.suggestions()[0]?.successors.map(({ reference }) => reference), ["activity:b"]);
     assert.deepEqual(study.history({ limit: 1 }), [{
-      ...stamp(4), seq: 4, undoes: changeId(2), receivedAt: RECEIVED, contentFingerprint: null, field: "succession", reference: "activity:a", successor: "activity:b",
+      ...stamp(4), seq: 4, undoes: changeId(2), receivedAt: RECEIVED, contentFingerprint: null, utcOffset: null, title: "a", isTitleSure: true, field: "succession", reference: "activity:a", successor: "activity:b",
       oldValue: { decision: "accepted" }, newValue: null,
     }]);
   });

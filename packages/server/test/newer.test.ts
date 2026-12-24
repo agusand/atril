@@ -40,8 +40,8 @@ function sayUnknown(database: DatabaseSync): void {
   database.prepare("INSERT INTO current_state VALUES (?, ?, ?, ?, ?)").run(said.field, said.reference, said.item, said.new_value, said.seq);
 }
 function pick(row: Record<string, unknown>) {
-  const { change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, new_source, settles } = row;
-  return { seq: Number(row["seq"]), change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, new_source, settles };
+  const { change_id, device_id, occurred_at, utc_offset, received_at, content_fingerprint, undoes, new_source, settles, titles, knows_titles } = row;
+  return { seq: Number(row["seq"]), change_id, device_id, occurred_at, utc_offset, received_at, content_fingerprint, undoes, new_source, settles, titles, knows_titles };
 }
 
 /** A newer version undid the last change, which can be an undo too. What it brings back keeps its earlier source. */
@@ -54,8 +54,8 @@ function undoLast(database: DatabaseSync): void {
     old_value: new_value, new_value: old_value, old_source: new_source, new_source: old_source,
   };
   database.prepare(`INSERT INTO change (seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, item,
-      old_value, new_value, old_source, new_source, settles, digest)
-    SELECT ?, ?, device_id, occurred_at, received_at, content_fingerprint, seq, field, reference, item, new_value, old_value, new_source, old_source, settles, ?
+      old_value, new_value, old_source, new_source, settles, titles, knows_titles, digest)
+    SELECT ?, ?, device_id, occurred_at, received_at, content_fingerprint, seq, field, reference, item, new_value, old_value, new_source, old_source, settles, titles, knows_titles, ?
     FROM change WHERE seq = ?`).run(seq, undo.change_id, digestOfChange(String(last["digest"]), undo), target);
   database.prepare("DELETE FROM current_state WHERE (field, reference, item) IN (SELECT field, reference, item FROM change WHERE seq = ?)").run(seq);
   database.prepare("INSERT INTO current_state SELECT field, reference, item, new_value, new_source FROM change WHERE seq = ? AND new_source IS NOT NULL").run(seq);
@@ -70,8 +70,8 @@ function goOn(database: DatabaseSync): void {
     ...pick(last), seq, change_id: changeId(90 + seq), undoes: null, field: "understanding", reference, item: "", based_on: null, apart_from: null,
     old_value: null, new_value: value, old_source: null, new_source: seq,
   };
-  database.prepare(`INSERT INTO change (seq, change_id, device_id, occurred_at, received_at, content_fingerprint, field, reference, item, new_value, new_source, settles, digest)
-    SELECT ?, ?, device_id, occurred_at, received_at, content_fingerprint, 'understanding', ?, '', ?, ?, settles, ? FROM change WHERE seq = ?`)
+  database.prepare(`INSERT INTO change (seq, change_id, device_id, occurred_at, received_at, content_fingerprint, field, reference, item, new_value, new_source, settles, titles, knows_titles, digest)
+    SELECT ?, ?, device_id, occurred_at, received_at, content_fingerprint, 'understanding', ?, '', ?, ?, settles, titles, knows_titles, ? FROM change WHERE seq = ?`)
     .run(seq, next.change_id, reference, value, seq, digestOfChange(String(last["digest"]), next), Number(last["seq"]));
   database.prepare("INSERT INTO current_state VALUES ('understanding', ?, '', ?, ?)").run(reference, value, seq);
 }

@@ -56,11 +56,18 @@ export const progressAnswer = z.strictObject({ contentFingerprint, activities: z
 
 export const writingsQuery = z.strictObject({ about: ownerReference });
 const version = { changeId: z.uuid(), apartFrom: z.uuid().nullable() };
-const writings = z.array(writingState.extend({ shownAt: reference, occurredAt: z.int(), ...version }));
+/** When the learner did it: UTC, in milliseconds since 1970, and how many minutes their clock was ahead of it, or null if it is not known. */
+const made = { occurredAt: z.int(), utcOffset: z.int().nullable() };
+/**
+ * All that the question said while the text was written and it does not say now, the oldest first, and since when for this text. It is
+ * Markdown, as its author wrote it. Empty when nothing changed. `isSure` is false when nobody knows if the learner had those words in view.
+ */
+const askedAs = z.array(z.strictObject({ title: z.string(), isSure: z.boolean(), ...made })).readonly();
+const writings = z.array(writingState.extend({ shownAt: reference, ...made, ...version, askedAs }));
 export const writingsAnswer = z.strictObject({ contentFingerprint, writings });
 
 const [actState, placeState, outcomeState, recallState, practiceState] = sessionState.options;
-const shown = { occurredAt: z.int(), carriedFrom: z.array(reference) };
+const shown = { ...made, carriedFrom: z.array(reference) };
 
 const waiting = {
   reason: suggestionReason,
@@ -83,7 +90,7 @@ export const studyAnswer = z.strictObject({
   writings,
   /** Those about something that is no longer in its activities, until the learner decides about them. */
   unplaced: z.array(writingState.extend({
-    ...waiting, occurredAt: z.int(), ...version,
+    ...waiting, ...made, ...version, askedAs,
     /** The activities and evaluations of the program in which to show it. */
     owners: z.array(reference),
     /** What it was about, as it was called when it was written. Null if nothing says it. */
