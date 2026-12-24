@@ -27,15 +27,23 @@ export function readErrors({ errors }: Home): Failure[] {
   }) ?? [];
 }
 
-/** After too many falls, nothing starts it again until the person or the next session of Windows do. */
-export function noteGivenUp(home: Home, said: string): void {
-  tryTo(() => writeJson(home.gaveUp, { time: new Date().toISOString(), said } satisfies Failure));
+export interface GivenUp extends Failure {
+  /** How many times in a row it fell. */
+  falls: number;
 }
 
-export function readGivenUp({ gaveUp }: Home): Failure | undefined {
+/** After too many falls, or one that would always be the same, nothing starts it again until the person or the next session of Windows do. */
+export function noteGivenUp(home: Home, said: string, falls: number): void {
+  tryTo(() => writeJson(home.gaveUp, { time: new Date().toISOString(), said, falls } satisfies GivenUp));
+}
+
+export function readGivenUp({ gaveUp }: Home): GivenUp | undefined {
   return tryTo(() => {
     const found = readJson(gaveUp);
-    return found === undefined ? undefined : failureFrom(found, gaveUp);
+    if (found === undefined) return undefined;
+    const { falls } = fieldsOf(found, gaveUp);
+    // One that was written before it counted them did it after several.
+    return { ...failureFrom(found, gaveUp), falls: typeof falls === "number" ? falls : Infinity };
   });
 }
 

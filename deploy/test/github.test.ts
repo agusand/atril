@@ -60,10 +60,106 @@ describe("connecting with GitHub", () => {
     assert.match(github.calls.join("\n"), /repos\/ana\/atril-copias\/keys .*ssh-ed25519 .*read_only=false/);
     assert.doesNotMatch(text + github.calls.join("\n"), /PRIVATE/);
     // Only this user, and nobody by inheritance.
-    const allowed = spawnSync("icacls", [filesOf(home).access], { encoding: "utf8" }).stdout.match(/\S+:\([^\r\n]*\)/g);
-    assert.equal(allowed?.length, 1);
-    assert.ok(allowed[0].toLowerCase().includes(`${process.env["USERNAME"]?.toLowerCase()}:`));
+    for (const name of readdirSync(home.github)) {
+      const allowed = spawnSync("icacls", [join(home.github, name)], { encoding: "utf8" }).stdout.match(/\S+:\([^\r\n]*\)/g);
+      assert.equal(allowed?.length, 1, name);
+      assert.ok(allowed[0].toLowerCase().includes(`${process.env["USERNAME"]?.toLowerCase()}:`));
+    }
   });
+
+  it("says before a yes what stays in GitHub, how to delete it, and what losing the account means", async (t) => {
+    const { home, said, connectIt } = await world(t);
+    await connectIt(home, false);
+    const text = said.join("\n");
+    assert.match(text, /GitHub las borra cuando quiere, no en el momento/);
+    assert.match(text, /[Dd]esconectar no borra nada.*https:\/\/github\.com\/ana\/atril-copias\/settings/);
+    assert.match(text, /si perdés tu cuenta de GitHub, perdés esta copia/);
+  });
+
+  it("does not connect with a repository that anyone can see, whatever gh says", async (t) => {
+    const { home, github, said, connectIt } = await world(t);
+    const { gh } = github;
+    github.gh = (...args) => {
+      const answer = gh(...args);
+      const made = github.repositories.get("ana/atril-copias");
+      if (args.includes("user/repos") && made !== undefined) made.isPrivate = false;
+      return answer;
+    };
+    await assert.rejects(connectIt(), /público/);
+    assert.doesNotMatch(said.join("\n"), /Conectado/);
+    assert.deepEqual(github.repositories.get("ana/atril-copias")?.accesses, []);
+    assert.ok(!existsSync(home.github));
+  });
+
+  for (const [what, spoil] of [
+    ["there is no answer", (github: Awaited<ReturnType<typeof world>>["github"]) => { github.isOnline = false; }],
+    ["GitHub refuses to say it", (github: Awaited<ReturnType<typeof world>>["github"]) => { github.isLimited = true; }],
+  ] as const) {
+    it(`does not connect when ${what}, and does not promise to try again by itself`, async (t) => {
+      const { home, github, connectIt } = await world(t);
+      spoil(github);
+      await assert.rejects(connectIt(), ({ message }: Error) => {
+        assert.match(message, /No pude confirmar que el repositorio ana\/atril-copias sea privado, así que no conecté nada\. Probá de nuevo en un rato: .*conectar$/);
+        assert.doesNotMatch(message, /Se prueba de nuevo/);
+        return true;
+      });
+      assert.ok(!existsSync(home.github));
+      assert.deepEqual(github.repositories.get("ana/atril-copias")?.accesses, []);
+    });
+  }
+
+  it("says to try again with the repository that was chosen", async (t) => {
+    const { home, github } = await world(t);
+    github.isLimited = true;
+    await assert.rejects(connect(home, { gh: github.gh, confirm: () => Promise.resolve(true), say: () => undefined, name: "otra" }), /ana\/otra .*conectar --repositorio otra$/);
+  });
+
+  for (const [what, left] of [["empty", ""], ["full of zeros", "\0".repeat(90)], ["cut in the middle", "ssh-ed25519 "]] as const) {
+    it(`takes away no key of others when the one of a connection that was cut is ${what}, and says it`, async (t) => {
+      const { home, github, remote, said } = await connected(t);
+      // The access that there is belongs to another computer, and here only the half done one is left.
+      renameSync(home.github, `${home.github}.new`);
+      writeFileSync(join(`${home.github}.new`, "access.pub"), left);
+      const before = [...remote.accesses];
+      assert.equal(before.length, 1);
+      said.length = 0;
+      await disconnect(home, { gh: github.gh, say: (line) => said.push(line) });
+      assert.deepEqual(remote.accesses, before);
+      assert.match(said.join("\n"), /https:\/\/github\.com\/ana\/atril-copias\/settings\/keys/);
+      assert.ok(!existsSync(`${home.github}.new`));
+    });
+  }
+
+  for (const [what, after] of [
+    ["disconnecting", async ({ home, github, said }: Awaited<ReturnType<typeof world>>) => {
+      await disconnect(home, { gh: github.gh, say: (line) => said.push(line) });
+      assert.match(said.join("\n"), /a medias/);
+      assert.deepEqual(github.repositories.get("ana/atril-copias")?.accesses, []);
+    }],
+    ["connecting again", async ({ github, connectIt }: Awaited<ReturnType<typeof world>>) => {
+      await connectIt();
+      assert.deepEqual(github.repositories.get("ana/atril-copias")?.accesses, [2]);
+    }],
+  ] as const) {
+    it(`takes away, when ${what}, the key of a connection that was cut after GitHub got it`, async (t) => {
+      const all = await world(t);
+      const { home, github, root } = all;
+      const { gh } = github;
+      const [half, seen] = [`${home.github}.new`, join(root, "cut")];
+      github.gh = (...args) => {
+        const answer = gh(...args);
+        if (!args.includes("POST") || !args.some((arg) => arg.endsWith("/keys"))) return answer;
+        cpSync(half, seen, { recursive: true });
+        throw new Error("The computer turned off.");
+      };
+      await assert.rejects(all.connectIt());
+      github.gh = gh;
+      renameSync(seen, half);
+      assert.deepEqual(github.repositories.get("ana/atril-copias")?.accesses, [1]);
+      await after(all);
+      assert.ok(!existsSync(half));
+    });
+  }
 
   it("does nothing without a yes", async (t) => {
     const { home, github, connectIt } = await world(t);
@@ -216,8 +312,10 @@ describe("sending the newest copy", () => {
     await send(home);
     assert.ok(names().includes(good) && names().includes(poor));
     // The one with more study, and not the last one that was sent.
-    const { copy, isLatest } = await bring(home);
+    const { copy, isLatest, other } = await bring(home);
     assert.deepEqual([copy.changes, isLatest], [13, false]);
+    // There are two more: what was lost with the older copy, and the one that began from nothing. The one with more is said.
+    assert.deepEqual([other?.name, other?.changes], [good, 3]);
   });
 
   it("does not take away what another computer sent meanwhile", async (t) => {
@@ -308,9 +406,32 @@ describe("sending the newest copy", () => {
     assert.ok(connection);
     const compressed = randomBytes(41 * 1024 * 1024);
     const copy: ShelvedCopy = { name: "personal-2027-01-15T08-01-40-000Z.db", time: "2027-01-15T08:01:40.000Z", changes: 1, digest: "a", version: 1, sha256: "", bytes: 1 };
-    replaceThere(home, connection, () => ({ shelf: { latest: copy.name, copies: [copy] }, added: { name: copy.name, compressed } }));
+    await replaceThere(home, connection, () => ({ shelf: { latest: copy.name, copies: [copy] }, added: { name: copy.name, compressed } }));
     assert.deepEqual(git(remote.folder, "ls-tree", "--name-only", "copias").split("\n"), ["LEEME.md", "atril.json", `${copy.name}.gz.001`, `${copy.name}.gz.002`]);
     assert.ok(compressedOf(home, look(home, connection), copy.name).equals(compressed));
+  });
+
+  it("sends nothing if the repository turns public after the first look, just before the push", async (t) => {
+    const { home, github, study, remote } = await connected(t);
+    await study.write(0, "Uno");
+    github.afterAsking = () => { remote.isPrivate = false; };
+    await assert.rejects(send(home), /PÚBLICO/);
+    assert.equal(git(remote.folder, "for-each-ref"), "");
+    assert.equal(readSendState(home).isPublic, true);
+    assert.equal(readSendState(home).sent, null);
+  });
+
+  it("says it plainly if the repository turns public while it sends", async (t) => {
+    const { home, github, study, remote, names } = await connected(t);
+    await study.write(0, "Uno");
+    let asked = 0;
+    github.afterAsking = () => { asked += 1; if (asked === 2) remote.isPrivate = false; };
+    await assert.rejects(send(home), /mientras se enviaba[^]*pudo leer/);
+    assert.equal(names().length, 1);
+    const state = readSendState(home);
+    assert.deepEqual([state.isPublic, state.sent?.changes], [true, 1]);
+    assert.match(describeGithub(home, new Date()).join("\n"), /ATENCIÓN.*mientras se enviaba/);
+    assert.equal(isDue(state, "another", new Date()), false);
   });
 
   it("does not send a copy that is damaged", async (t) => {
@@ -443,7 +564,7 @@ describe("losing the computer", () => {
     assert.ok(copy);
     const connection = readConnection(home);
     assert.ok(connection);
-    replaceThere(home, connection, () => ({ shelf: { latest, copies: [{ ...copy, sha256: "0".repeat(64) }] }, added: undefined }));
+    await replaceThere(home, connection, () => ({ shelf: { latest, copies: [{ ...copy, sha256: "0".repeat(64) }] }, added: undefined }));
     assert.equal(git(remote.folder, "rev-list", "--count", "copias"), "1");
     await assert.rejects(bring(home), /llegó distinta/);
     assert.ok(!existsSync(filesOf(home).brought));
@@ -475,6 +596,8 @@ describe("losing the computer", () => {
     const run = (input: string) => spawnSync(process.execPath, [cli, "recuperar", "--github"], { encoding: "utf8", input, env: { ...process.env, ATRIL_HOME: newer.folder } });
     const refused = run("no\n");
     assert.match(refused.stdout, /tiene 4 cambios/, refused.stderr);
+    assert.match(refused.stdout, /En esta computadora todavía no hay un estudio/);
+    assert.doesNotMatch(refused.stdout, /no se puede leer|se perdería|Lo que hay ahora|[ap]\. m\./);
     assert.ok(!existsSync(join(there, "personal.db")));
     const { status, stdout, stderr } = run("sí\n");
     assert.equal(status, 0, stderr);

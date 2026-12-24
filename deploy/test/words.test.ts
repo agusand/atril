@@ -11,7 +11,7 @@ import { readConfig } from "../src/config.ts";
 import { alone, ask } from "../src/control.ts";
 import { homeFrom, writeJson, type Releases } from "../src/home.ts";
 import { menuOf, removeMenu, writeMenu } from "../src/menu.ts";
-import { inSpanish } from "../src/spanish.ts";
+import { dateInSpanish, inSpanish } from "../src/spanish.ts";
 import { describeCopies } from "../src/state.ts";
 import { supervise } from "../src/supervisor.ts";
 import { taskFor, taskName } from "../src/windows-task.ts";
@@ -73,6 +73,13 @@ describe("what the person reads", () => {
       assert.doesNotMatch(inSpanish(said), /\b(?:the|is|of|that|try|check|not)\b/i);
     });
   }
+
+  it("gives the hour of a copy always in the same way, and not in that of the service", () => {
+    const name = "personal-2027-01-15T16-02-40-000Z.db";
+    const same = dateInSpanish("2027-01-15T16:02:40.000Z");
+    assert.ok(inSpanish(`The copy to put back is of 15 de enero de 2027, 1:02 p. m. and has 3 changes: C:\\x\\${name}.`).includes(`es del ${same} y`));
+    assert.ok(inSpanish(`C:\\x\\${name} was made on 15 de enero de 2027, 1:02 p. m. by a newer version of Atril. It is not damaged, but this version cannot read it.`).includes(`es del ${same} y`));
+  });
 
   it("lists the commands without arguments, and refuses what it does not know with code 2", (t) => {
     const help = run(t);
@@ -192,6 +199,25 @@ it("says that it gave up, why, and how to go on", async (t) => {
   // Whoever stops it knows about it.
   spawnSync(process.execPath, [home.launcher, "parar"]);
   assert.match(state(), /^Atril está parado/);
+});
+
+it("does not say that it fell several times when an option was wrong once", async (t) => {
+  const { home } = await place(t);
+  pretend(home, "one", { falls: { code: 2, says: '"https://x" is not a public address such as https://name.example.ts.net:8443.' } });
+  activate(home, "one");
+  await supervise(home, { retryMs: 1 });
+  const { stdout } = spawnSync(process.execPath, [home.launcher, "estado"], { encoding: "utf8" });
+  assert.match(stdout, /^Atril no pudo arrancar el .*no es una dirección pública/);
+  assert.doesNotMatch(stdout, /varias veces|veces seguidas/);
+});
+
+it("says what to do after the first configuration, and not when it is installed", async (t) => {
+  const { home } = await place(t);
+  const configure = () => spawnSync(process.execPath, [cli, "configurar"], { encoding: "utf8", env: { ...process.env, ATRIL_HOME: home.folder } }).stdout;
+  assert.match(configure(), /Para instalarlo por primera vez: npm run deploy .*--primera-vez[^]*recuperar --github/);
+  pretend(home, "one");
+  activate(home, "one");
+  assert.doesNotMatch(configure(), /primera/);
 });
 
 it("says that Atril is there and does not answer, instead of that it is starting", async (t) => {

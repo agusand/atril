@@ -121,7 +121,12 @@ export async function whyNotServing(url: string, id: string): Promise<string | u
     const page = await (await get("")).text();
     const pieces = [...page.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].flatMap(([, path]) => path ?? []);
     if (pieces.length === 0) return "La página de Atril llegó vacía.";
-    for (const path of pieces) if (!(await get(path)).ok) return `A la página de Atril le falta ${path}.`;
+    for (const path of pieces) {
+      const piece = await get(path);
+      // Only whether it is there. One that is not read stays open until the limit, and the command waits for it.
+      await piece.body?.cancel();
+      if (!piece.ok) return `A la página de Atril le falta ${path}.`;
+    }
     const content = await get("api/1/content");
     const { contentFingerprint, programs } = content.ok ? fieldsOf(await content.json(), "content") : {};
     if (typeof contentFingerprint !== "string" || !Array.isArray(programs)) return "El servicio contesta, pero sin los programas de estudio.";

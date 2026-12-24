@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, renameSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -11,7 +11,7 @@ import { howTo, howToDeploy } from "./command.ts";
 import { alone, ask } from "./control.ts";
 import { forgetGivenUp } from "./errors.ts";
 import { bring, forgetBrought } from "./github/bring.ts";
-import { connect, disconnect } from "./github/connect.ts";
+import { connect, disconnect, hasAnyConnection } from "./github/connect.ts";
 import { readConnection, readSendState } from "./github/connection.ts";
 import { gh } from "./github/gh.ts";
 import { isDue, newestName } from "./github/due.ts";
@@ -22,7 +22,7 @@ import { folderOf, homeFrom, Problem, readReleases, type Home, type Releases } f
 import { findOlderCopy } from "./older-copy.ts";
 import { menuOf, OPEN, removeMenu } from "./menu.ts";
 import { copyStudy, runCommand } from "./service.ts";
-import { dateInSpanish, explain, inSpanish, remedyFor, sayChanges } from "./spanish.ts";
+import { dateInSpanish, explain, inSpanish, remedyFor, sayBytes, sayChanges } from "./spanish.ts";
 import { describeState, nameRelease, sayHowItStarts } from "./state.ts";
 import { update } from "./update.ts";
 import { deleteTask, hasTask, registerTask, runTask } from "./windows-task.ts";
@@ -135,6 +135,9 @@ async function configure(home: Home, { datos, puerto, publica, segunda, inicio }
   if (inicio !== undefined && readReleases(home) !== undefined) registerTask(home, config.startsWithWindows === true);
   const { dataDirectory, port, publicAddress, second } = config;
   console.log(`Tu estudio: ${dataDirectory}\nPuerto: ${port}\nDirección pública: ${publicAddress ?? "ninguna"}\nSegunda carpeta para las copias: ${second ?? "ninguna"}\n${sayHowItStarts(home, config)}\nGuardado en ${home.config}`);
+  if (readReleases(home) === undefined) {
+    console.log(`\nPara instalarlo por primera vez: ${howToDeploy("--primera-vez")}\nSi ya tenías un estudio en otra computadora, antes traelo de GitHub: ${howTo(home, "recuperar --github")}`);
+  }
   if (Object.keys(said).length > 0 && await ask(home, "status") !== undefined) console.log(`Para que valga, escribí esto, una línea y después la otra:\n  ${howTo(home, "parar")}\n  ${howTo(home, "arrancar")}`);
 }
 
@@ -225,13 +228,15 @@ async function recover(home: Home, copies?: string): Promise<void> {
   const second = copies ?? usual;
   const active = readReleases(home)?.active;
   const folder = active === undefined ? fileURLToPath(new URL("../..", import.meta.url)) : folderOf(home, active);
+  const isNew = !hadStudy(dataDirectory);
   const run = (answer = "") => {
     const result = runCommand(folder, ["recover", "--data", dataDirectory, ...(second === null ? [] : ["--second", second])], answer);
     // Without an answer it says that it did nothing. The question is asked here.
     return { ...result, stdout: result.stdout.replace(/Write yes to put this copy back: Nothing was changed\.\s*$/, "") };
   };
   const plan = run();
-  if (plan.stdout.trim() !== "") console.log(inSpanish(plan.stdout));
+  if (plan.stdout.trim() !== "") console.log(inSpanish(isNew ? withoutLoss(plan.stdout) : plan.stdout));
+  if (isNew && plan.isWell) console.log("En esta computadora todavía no hay un estudio, así que no se pierde nada.");
   if (!plan.isWell) throw new Problem(`${inSpanish(plan.stderr)}${remedyFor(home, plan.stderr)}`);
   if (!plan.stdout.includes("The copy to put back is")) return;
   if (!await isConfirmed()) return console.log("No cambié nada.");
@@ -255,6 +260,16 @@ async function recover(home: Home, copies?: string): Promise<void> {
   }
 }
 
+/** Whether there is a study in a folder, or signs that there was one. */
+function hadStudy(dataDirectory: string): boolean {
+  return existsSync(dataDirectory) && readdirSync(dataDirectory).some((name) => /^(?:personal\.db|content\.db|backups|restoring\.partial|replaced-)/.test(name));
+}
+
+/** Where there was no study, the service speaks of one that it could not read. */
+function withoutLoss(said: string): string {
+  return said.split(/\r?\n/).filter((line) => !/^The study cannot be read, so |^What is there now is not deleted/.test(line)).join("\n");
+}
+
 async function startRecovery(home: Home, values: Values): Promise<void> {
   if (values.repositorio !== undefined && !values.github) throw new UsageError('"--repositorio" va junto con --github.');
   await alone(home, () => (values.github ? recoverFromGithub(home, values) : recover(home)));
@@ -270,9 +285,12 @@ async function recoverFromGithub(home: Home, values: Values): Promise<void> {
   }
   if (connected === undefined && !await connectGithub(home, values, true)) return;
   try {
-    const { folder, copy, isLatest } = await bring(home);
+    const { folder, copy, isLatest, other } = await bring(home);
     console.log(`Traje de GitHub la copia del ${dateInSpanish(copy.time)}, con ${sayChanges(copy.changes)}. Llegó entera.`);
-    if (!isLatest) console.log("No es la última que se envió, pero es la que más cosas tiene. La otra sigue en GitHub.");
+    if (other !== undefined) {
+      console.log(`OJO: en GitHub hay además otra copia con cosas que esta no tiene, del ${dateInSpanish(other.time)}, con ${sayChanges(other.changes)} (${sayBytes(other.bytes)}). ` +
+        "No la traje, y sigue ahí. El archivo LEEME.md del repositorio dice cómo bajarla.");
+    } else if (!isLatest) console.log("No es la última que se envió, pero es la que más cosas tiene. La otra sigue en GitHub.");
     await recover(home, folder);
   } finally {
     forgetBrought(home);
@@ -309,7 +327,7 @@ function say(line: string): void {
 async function uninstall(home: Home): Promise<void> {
   await stop(home);
   // Before the rest: while a copy is being sent it refuses, and then the installation is still whole.
-  if (existsSync(home.github)) await disconnect(home, { gh, say });
+  if (hasAnyConnection(home)) await disconnect(home, { gh, say });
   deleteTask(home);
   removeMenu(menuOf(home));
   for (const path of [home.releases, home.rehearsal, home.state, home.errors, home.gaveUp, home.launcher, home.command]) {

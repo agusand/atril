@@ -8,6 +8,16 @@ import { ask } from "../src/control.ts";
 import { freePort } from "../src/free-port.ts";
 import { folderOf, homeFrom, readReleases, writeJson, type Home, type Release, type Releases } from "../src/home.ts";
 
+// The person uses Atril in this computer. The commands of a test that does not say where take these folders, and never theirs.
+const nowhere = mkdtempSync(join(tmpdir(), "atril-nowhere-"));
+for (const [name, folder] of [["LOCALAPPDATA", "local"], ["APPDATA", "roaming"], ["ATRIL_HOME", "program"], ["GH_CONFIG_DIR", "gh"]] as const) {
+  process.env[name] = join(nowhere, folder);
+  mkdirSync(join(nowhere, folder));
+}
+// Nor their account of GitHub.
+for (const name of ["GH_TOKEN", "GITHUB_TOKEN"]) delete process.env[name];
+process.once("exit", () => { rmSync(nowhere, { recursive: true, force: true }); });
+
 export const repository = fileURLToPath(new URL("../..", import.meta.url));
 
 export interface Place {

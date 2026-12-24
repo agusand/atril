@@ -36,13 +36,16 @@ class Outrun extends Error {}
 
 /**
  * Replaces what is there by what `decide` says of it, or leaves it when it says nothing. If another computer sent meanwhile, it
- * looks and decides again, so nobody deletes what they did not see.
+ * looks and decides again, so nobody deletes what they did not see. `beforePush` can still refuse, at the last moment.
  */
-export function replaceThere(home: Home, connection: Connection, decide: (there: There) => Next | undefined): void {
+export async function replaceThere(
+  home: Home, connection: Connection, decide: (there: There) => Next | undefined, beforePush: () => Promise<void> = () => Promise.resolve(),
+): Promise<void> {
   for (let time = 1; ; time += 1) {
     const there = look(home, connection);
     const next = decide(there);
     if (next === undefined) return;
+    await beforePush();
     try {
       return push(home, connection, there, next);
     } catch (error) {

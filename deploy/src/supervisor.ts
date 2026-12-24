@@ -71,7 +71,7 @@ export async function supervise(home: Home, patience: Partial<Patience> = {}): P
       status = { ...status, problem, failures: Date.now() - started >= stableMs ? 1 : status.failures + 1 };
       noteError(home, problem);
       if (code === WRONG_OPTION || status.failures >= limit) {
-        noteGivenUp(home, problem);
+        noteGivenUp(home, problem, status.failures);
         return 1;
       }
       await setTimeout(retryMs, undefined, { signal: stopping.signal }).catch(() => undefined);

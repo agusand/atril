@@ -32,13 +32,21 @@ export async function pretendGithub(t: TestContext, root: string) {
   const repositories = new Map<string, PretendedRepository>();
   const calls: string[] = [];
   const others: string[] = [];
-  const github = { repositories, calls, others, isLoggedIn: true, isOnline: true };
+  const github = {
+    repositories, calls, others, isLoggedIn: true, isOnline: true,
+    /** It does not answer to somebody without an account, who asked too many times. */
+    isLimited: false,
+    /** What happens after somebody without an account asks, to change something just then. */
+    afterAsking: (): void => undefined,
+  };
   let lastAccess = 0;
+  /** What each access opens with, as GitHub shows it: without the comment. */
+  const keys = new Map<number, string>();
   const server = createServer((request, response) => {
     if (!github.isOnline) return void request.socket.destroy();
     const found = repositories.get((request.url ?? "").replace("/repos/", ""));
-    response.statusCode = found === undefined || found.isPrivate ? 404 : 200;
-    response.end("{}");
+    response.statusCode = github.isLimited ? 403 : found === undefined || found.isPrivate ? 404 : 200;
+    response.end("{}", () => { github.afterAsking(); });
   }).listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(() => { server.closeAllConnections(); server.close(); });
@@ -81,9 +89,11 @@ export async function pretendGithub(t: TestContext, root: string) {
       const { status, stdout } = spawnSync("git", ["-C", found.folder, "show", "copias:atril.json"], { encoding: "utf8" });
       return status === 0 ? well(stdout) : missing;
     }
+    if (rest === "keys" && method === "GET") return well(found.accesses.map((id) => ({ id, key: keys.get(id) })));
     if (rest === "keys" && method === "POST") {
       lastAccess += 1;
       found.accesses.push(lastAccess);
+      keys.set(lastAccess, given("key").split(" ").slice(0, 2).join(" "));
       return well({ id: lastAccess });
     }
     if (rest.startsWith("keys/") && method === "DELETE") {

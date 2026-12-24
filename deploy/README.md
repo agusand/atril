@@ -96,10 +96,12 @@ The supervisor looks every 5 minutes whether there is a new copy of the study, a
 - **It does not grow for ever:** the branch is always one commit without history. Each sending replaces it with the last copy of each of 7 days and 12 months. What is no longer there is unreachable, and GitHub deletes it when it cleans. It does not say when.
 - **A better copy is never lost:** a copy that has some change that the present study does not is kept, whatever its date. So an older or empty study cannot push the good one out. If another computer sent meanwhile, Git refuses the push and it looks again.
 - **Only sound copies:** each one is read whole before it is sent. When it comes back, it has to be the same byte by byte.
-- **It stays private:** before each sending it asks GitHub about the repository without an account. If it answers, the repository is public: nothing more is sent, Windows tells the person, and it goes on only after `conectar`. If it cannot know, it does not send.
+- **It stays private:** when it starts to send, and again just before the push, it asks GitHub about the repository without an account. If it answers, the repository is public: nothing more is sent, Windows tells the person, and it goes on only after `conectar`. If it cannot know, it does not send. It asks once more after the push. A repository that turns public in that last moment cannot be avoided, but it is said.
+- **Two studies:** if what is there has two different ones, `recuperar --github` brings the one with more changes and says that there is another. `LEEME.md` says how to get it by hand.
+- **Leaving it:** disconnecting deletes nothing there. Deleting the repository does. Losing the account of GitHub loses this copy.
 - **If it stops working** it tries each hour. `estado` says why, and after 7 days Windows shows a notice each day.
 
-**The access** is a deploy key that the program makes: it opens only that repository and does not expire. The private part never leaves this computer, is not printed and has no password, because nobody is there to write it. `conectar` uses the `gh` of the person once, and nothing else uses that account. GitHub removes the key if the person takes away the permission of GitHub CLI from their account.
+**The access** is a deploy key that the program makes: it opens only that repository and does not expire. A connection that is cut in the middle leaves its key in `github.new` or `github.old`, and the next `conectar`, `desconectar` or `desinstalar` deletes it, here and in GitHub. The private part never leaves this computer, is not printed and has no password, because nobody is there to write it. `conectar` uses the `gh` of the person once, and nothing else uses that account. GitHub removes the key if the person takes away the permission of GitHub CLI from their account.
 
 A release with a token was the alternative. The person has to make the token by hand in the browser, and GitHub removes one that is not used for a year.
 
@@ -128,4 +130,4 @@ On the old one: `npm run atril -- desinstalar`. Do not go on studying in both: t
 
 ## Tests
 
-`npm run test:deploy` and `npm run typecheck:deploy`. They use temporary folders, free ports and processes of their own, and never create a scheduled task or touch the Start menu. `ATRIL_HOME` says another folder for the program; the task then has another name, so a trial never touches the real one.
+`npm run test:deploy` and `npm run typecheck:deploy`. They use temporary folders, free ports and processes of their own, and never create a scheduled task or touch the Start menu. `ATRIL_HOME` says another folder for the program; the task then has another name, so a trial never touches the real one. `test/fixtures.ts` moves the folders of the user and of `gh` to a temporary one, so a test that forgets to say where does not reach the real installation either.

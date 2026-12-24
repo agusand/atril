@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, cpSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { it } from "node:test";
+import { RELEASED, uncommittedIn } from "../src/assemble.ts";
 import { releasesIn } from "../src/home.ts";
 import { activate, place, pretend, repository } from "./fixtures.ts";
 
@@ -53,6 +54,17 @@ it("tests what was deployed without tests in the next update that does not skip 
   assert.deepEqual(update("--sin-pruebas"), []);
   assert.deepEqual(update(), [server, web, deploy]);
   assert.deepEqual(update(), []);
+
+  // What does not go into the release says nothing of it.
+  mkdirSync(join(project, "odd"));
+  writeFileSync(join(project, "odd", "nota.md"), "x");
+  mkdirSync(join(project, "packages/server/test"), { recursive: true });
+  writeFileSync(join(project, "packages/server/test/nota.test.ts"), "// x\n");
+  assert.deepEqual(uncommittedIn(project, RELEASED), []);
+  appendFileSync(join(project, "deploy/src/cli.ts"), "\n// Changed.\n");
+  // It says how the application is built.
+  appendFileSync(join(project, "package.json"), "\n");
+  assert.deepEqual(uncommittedIn(project, RELEASED), ["deploy/src/cli.ts", "package.json"]);
 
   // What an answer said when it was seen has to be in Git.
   writeFileSync(asked, "");

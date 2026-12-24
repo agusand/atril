@@ -54,7 +54,7 @@ function sayWhetherItRuns(home: Home, status: Status | undefined, why: string | 
   const gaveUp = readGivenUp(home);
   if (gaveUp === undefined) return [`Atril está parado. Para arrancarlo: ${howTo(home, "arrancar")}`];
   return [
-    `Atril dejó de intentar arrancar el ${dateInSpanish(gaveUp.time)}, porque se cayó varias veces seguidas. ${reasonIn(gaveUp.said)}${remedyFor(home, gaveUp.said)}`,
+    `${gaveUp.falls === 1 ? `Atril no pudo arrancar el ${dateInSpanish(gaveUp.time)}.` : `Atril dejó de intentar arrancar el ${dateInSpanish(gaveUp.time)}, porque se cayó varias veces seguidas.`} ${reasonIn(gaveUp.said)}${remedyFor(home, gaveUp.said)}`,
     `  Para probar otra vez: ${howTo(home, "arrancar")}`,
     ...(hasOther ? [`  Para usar la otra versión guardada: ${howTo(home, "volver")}`] : []),
   ];

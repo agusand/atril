@@ -11,15 +11,14 @@ import { Problem, type Home } from "../home.ts";
 import { explain, reasonIn } from "../spanish.ts";
 import { readConnection, readSendState, writeSendState, type Connection, type SendState } from "./connection.ts";
 import { newestName } from "./due.ts";
-import { NO_CONNECTION, replaceThere } from "./remote.ts";
+import { isPublic, PublicProblem } from "./privacy.ts";
+import { replaceThere, type Next, type There } from "./remote.ts";
 import { chooseKept, type ShelvedCopy } from "./shelf.ts";
 
 export type Sent =
   /** `apart` counts the copies that stay there because they have something that this study does not. */
   | { status: "sent" | "already-there"; changes: number; apart: number }
   | { status: "nothing-yet" };
-
-const ANSWER_MS = 20_000;
 
 /** Leaves the newest copy of the study in GitHub, and writes down how it went. The study does not know about it. */
 export async function send(home: Home, { now = new Date() }: { now?: Date } = {}): Promise<Sent> {
@@ -28,20 +27,43 @@ export async function send(home: Home, { now = new Date() }: { now?: Date } = {}
   return alone(home, async () => {
     const before = readSendState(home);
     const tried = { lastTry: now.toISOString(), seen: newestName(dataOf(home)) ?? null };
+    let after: SendState;
+    let sent: Sent;
     try {
-      if (before.isPublic || await isPublic(connection)) throw new PublicProblem(home, connection);
-      const { sent, copy } = sendNewest(home, connection);
-      writeSendState(home, {
+      if (before.isPublic) throw new PublicProblem(home, connection);
+      await refusePublic(home, connection);
+      const { copy, ...result } = await sendNewest(home, connection);
+      ({ sent } = result);
+      after = {
         ...before, ...tried, lastWell: tried.lastTry, problem: null, warnedAt: null,
         ...(sent.status === "nothing-yet" ? {} : { sent: copy ?? before.sent, apart: sent.apart }),
-      });
-      return sent;
+      };
+      writeSendState(home, after);
     } catch (error) {
       const said = explain(error);
       noteFailure(home, { ...before, ...tried, problem: said, isPublic: error instanceof PublicProblem });
       throw error instanceof Problem ? error : new Problem(said, { cause: error });
     }
+    if (sent.status === "sent") await lookAgain(home, connection, after);
+    return sent;
   }, "copies");
+}
+
+async function refusePublic(home: Home, connection: Connection): Promise<void> {
+  if (await isPublic(connection)) throw new PublicProblem(home, connection);
+}
+
+/** It can turn public between the last question and the push. That cannot be avoided, but it can be said. */
+async function lookAgain(home: Home, connection: Connection, state: SendState): Promise<void> {
+  let problem: Problem;
+  try {
+    if (!await isPublic(connection)) return;
+    problem = new PublicProblem(home, connection, true);
+  } catch (cause) {
+    problem = new Problem(`La copia se envió, pero después no pude confirmar que el repositorio siga siendo privado. ${explain(cause)}`, { cause });
+  }
+  noteFailure(home, { ...state, problem: problem.message, isPublic: problem instanceof PublicProblem });
+  throw problem;
 }
 
 /** With the disk full, for example, the reason is more useful than that it could not be written down. */
@@ -53,27 +75,7 @@ function noteFailure(home: Home, state: SendState): void {
   }
 }
 
-class PublicProblem extends Problem {
-  constructor(home: Home, { repository, page }: Connection) {
-    super(`El repositorio ${repository} es PÚBLICO: cualquiera puede leer tus textos. No envío nada más. ` +
-      `Hacelo privado en ${page}/settings (abajo de todo), y después: ${howTo(home, "conectar")}`);
-  }
-}
-
-/** Asks as somebody without an account, who only sees what is public. Without a clear answer nothing is sent. */
-async function isPublic({ api }: Connection): Promise<boolean> {
-  let status: number;
-  try {
-    ({ status } = await fetch(api, { headers: { accept: "application/vnd.github+json", "user-agent": "atril" }, signal: AbortSignal.timeout(ANSWER_MS) }));
-  } catch (cause) {
-    throw new Problem(NO_CONNECTION, { cause });
-  }
-  if (status === 404) return false;
-  if (status === 200) return true;
-  throw new Problem(`GitHub no me dejó confirmar que el repositorio sigue siendo privado (${status}), así que no envié nada. Se prueba de nuevo más tarde.`);
-}
-
-function sendNewest(home: Home, connection: Connection): { sent: Sent; copy?: ShelvedCopy } {
+async function sendNewest(home: Home, connection: Connection): Promise<{ sent: Sent; copy?: ShelvedCopy }> {
   const file = chooseCopy(home);
   if (file === undefined) return { sent: { status: "nothing-yet" } };
   // Apart, because the service can delete that one meanwhile, and what is checked has to be what is sent.
@@ -81,27 +83,26 @@ function sendNewest(home: Home, connection: Connection): { sent: Sent; copy?: Sh
   try {
     copyFileSync(file.path, apart);
     const copy = describe(apart, file);
-    return { copy, sent: withPersonal(apart, {}, (study): Sent => {
-      let sent: Sent = { status: "already-there", changes: copy.changes, apart: 0 };
-      replaceThere(home, connection, ({ shelf }) => {
-        const there = shelf?.copies ?? [];
-        // One is of this study when all that it has is in it. The others stay, whatever their date: they can have what is nowhere else.
-        const isOurs = ({ changes, digest }: ShelvedCopy) => contains(study, { seq: changes, digest });
-        const others = there.filter((one) => !isOurs(one));
-        const same = there.find((one) => one.digest === copy.digest && one.version === copy.version);
-        const ours = [...there.filter(isOurs), ...(same === undefined ? [copy] : [])];
-        const kept = chooseKept(ours);
-        const isNew = same === undefined;
-        sent = { status: isNew ? "sent" : "already-there", changes: copy.changes, apart: others.length };
-        const latest = same?.name ?? copy.name;
-        if (!isNew && ours.every(({ name }) => kept.has(name)) && shelf?.latest === latest) return undefined;
-        return {
-          shelf: { latest, copies: [...others, ...ours.filter(({ name }) => kept.has(name))] },
-          added: isNew ? { name: copy.name, compressed: gzipSync(readFileSync(apart)) } : undefined,
-        };
-      });
-      return sent;
-    }) };
+    let sent: Sent = { status: "already-there", changes: copy.changes, apart: 0 };
+    const decide = ({ shelf }: There): Next | undefined => {
+      const there = shelf?.copies ?? [];
+      // One is of this study when all that it has is in it. The others stay, whatever their date: they can have what is nowhere else.
+      const ofStudy = openPersonal(apart, {}, (study) => new Set(there.filter(({ changes, digest }) => contains(study, { seq: changes, digest }))));
+      const others = there.filter((one) => !ofStudy.has(one));
+      const same = there.find((one) => one.digest === copy.digest && one.version === copy.version);
+      const ours = [...ofStudy, ...(same === undefined ? [copy] : [])];
+      const kept = chooseKept(ours);
+      const isNew = same === undefined;
+      sent = { status: isNew ? "sent" : "already-there", changes: copy.changes, apart: others.length };
+      const latest = same?.name ?? copy.name;
+      if (!isNew && ours.every(({ name }) => kept.has(name)) && shelf?.latest === latest) return undefined;
+      return {
+        shelf: { latest, copies: [...others, ...ours.filter(({ name }) => kept.has(name))] },
+        added: isNew ? { name: copy.name, compressed: gzipSync(readFileSync(apart)) } : undefined,
+      };
+    };
+    await replaceThere(home, connection, decide, () => refusePublic(home, connection));
+    return { sent, copy };
   } catch (error) {
     if (!(error instanceof StorageError)) throw error;
     throw new Problem(`No envié la copia ${file.name}. ${reasonIn(error.message)}`, { cause: error });

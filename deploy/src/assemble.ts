@@ -26,6 +26,9 @@ const LEFT_OUT = new Set(["node_modules", "test", "dist"]);
 /** Node does not run TypeScript inside `node_modules`: there it is only for whoever writes code. */
 const ONLY_TO_COMPILE = /\.(?:[cm]?ts|map)$/;
 
+/** What goes into a release, or decides what goes. Changes in the rest say nothing of it. */
+export const RELEASED = ["deploy/src", "content", "docs/curriculum", "packages", "package.json", "package-lock.json", "tsconfig.base.json", ":(exclude,glob)packages/*/test/**", ":(exclude)packages/*/README.md"];
+
 export interface Assembly {
   repository: string;
   /** The built application. */
@@ -52,7 +55,7 @@ export function assemble(home: Home, { repository, web, now, tested }: Assembly)
   // For whoever asks which release is answering.
   writeJson(join(folder, "web", "release.json"), { id });
   const release: Release = {
-    id, builtAt: now.toISOString(), commit, hasUncommitted: git(repository, "status", "--porcelain").trim() !== "",
+    id, builtAt: now.toISOString(), commit, hasUncommitted: uncommittedIn(repository, RELEASED).length > 0,
     databaseVersion: MIGRATIONS.length, sources: sourcesOf(repository), tested, from: resolve(repository),
   };
   // The last one: without it, the release is half done.

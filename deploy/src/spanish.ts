@@ -8,6 +8,12 @@ type Said = readonly [pattern: RegExp, spanish: string | ((...found: string[]) =
 
 const changes = (count = "") => count === "1" ? "1 cambio" : `${count} cambios`;
 
+/** The service writes the date in its own way. The name of the copy has it too, in UTC. */
+function dateOfCopy(file = "", otherwise = ""): string {
+  const [, day, hour, minute, second, thousandth] = /personal-(\d{4}-\d\d-\d\d)T(\d\d)-(\d\d)-(\d\d)-(\d{3})Z/.exec(file) ?? [];
+  return day === undefined ? otherwise : dateInSpanish(`${day}T${hour}:${minute}:${second}.${thousandth}Z`);
+}
+
 /** How it is said that a release is older than what is in the study. */
 export const OF_A_NEWER_VERSION = "tiene algo de una versión más nueva de Atril, que esta no puede leer. No está dañado.";
 
@@ -47,7 +53,7 @@ const sentences: readonly Said[] = [
     (_all, folder, except) => `El estudio de ${folder} está bien y tiene todo lo que tienen las copias${except ? ", salvo lo que ya dijiste que no te hace falta" : ""}.`],
   [/^The study in (.*) is as it was written\.$/, "El estudio de $1 está bien."],
   [/^(.*) was made on (.*) by a newer version of Atril(?: and has (\d+) changes?)?\. It is not damaged.*$/,
-    (_all, file, date, count) => `La copia ${file} es del ${date}${count === undefined ? "" : `, tiene ${changes(count)}`} y es de una versión más nueva de Atril, que esta no puede leer. No está dañada.`],
+    (_all, file, date, count) => `La copia ${file} es del ${dateOfCopy(file, date)}${count === undefined ? "" : `, tiene ${changes(count)}`} y es de una versión más nueva de Atril, que esta no puede leer. No está dañada.`],
   [/^(.*) is of a newer version of Atril, so this version cannot tell .*$/, "La copia $1 es de una versión más nueva de Atril, así que esta no puede saber qué tiene que al estudio le falte. No cambié nada."],
   [/^Update Atril to use what a newer version wrote\..*$/, "Para usar lo que escribió una versión más nueva, actualizá Atril. No borres esas copias: pueden tener textos que no están en otro lado."],
   [/^There is no copy that this version can put back in (.*?)\. Nothing was changed\..*$/, "No hay ninguna copia que esta versión pueda poner en $1. No cambié nada. Para usar las de la versión más nueva, actualizá Atril."],
@@ -55,7 +61,7 @@ const sentences: readonly Said[] = [
   [/^(?:Write yes to put this copy back: )?Nothing was changed\.$/, "No cambié nada."],
   [/^(.*) is damaged too, so it is not used\.$/, "La copia $1 también está dañada, así que no la uso."],
   [/^There is no good copy to put back in (.*?)\. Nothing was changed\..*$/, "No hay ninguna copia buena para recuperar $1. No cambié nada."],
-  [/^The copy to put back is of (.*) and has (\d+) changes?: (.*)\.$/, (_all, date, count, file) => `La copia para recuperar es del ${date} y tiene ${changes(count)}: ${file}.`],
+  [/^The copy to put back is of (.*) and has (\d+) changes?: (.*)\.$/, (_all, date, count, file) => `La copia para recuperar es del ${dateOfCopy(file, date)} y tiene ${changes(count)}: ${file}.`],
   [/^The study cannot be read, so what was recorded after that copy would be missing\.$/, "El estudio no se puede leer, así que se perdería lo que anotaste después de esa copia."],
   [/^It has nothing that the study does not have\.$/, "No tiene nada que al estudio le falte."],
   [/^It has (\d+) changes? that the study does not have\. They would come back\.$/, (_all, count) => `Tiene ${changes(count)} que al estudio le faltan. Volverían.`],
@@ -102,6 +108,10 @@ export function explain(error: unknown): string {
 
 export function sayChanges(count: number): string {
   return changes(String(count));
+}
+
+export function sayBytes(bytes: number): string {
+  return bytes < 1_000_000 ? `${Math.ceil(bytes / 1000)} KB` : `${(bytes / 1_000_000).toLocaleString("es-AR", { maximumFractionDigits: 1 })} MB`;
 }
 
 /** In the clock and the words of the person. */
