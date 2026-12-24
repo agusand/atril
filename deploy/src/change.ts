@@ -1,0 +1,107 @@
+import { rmSync } from "node:fs";
+import { setTimeout } from "node:timers/promises";
+import { readConfig, type Config } from "./config.ts";
+import { ask } from "./control.ts";
+import { readErrors } from "./errors.ts";
+import { folderOf, Problem, readRelease, readReleases, writeJson, type Home, type Releases } from "./home.ts";
+import { copyStudy, runCommand, whyNotServing } from "./service.ts";
+import { reasonIn, remedyFor } from "./spanish.ts";
+
+export interface Change {
+  /** The release that takes the place of the active one. */
+  to: string;
+  /** Asks for a process that supervises the active release. It does not wait. */
+  start: () => void;
+  /** A copy of the study to put back before, because this release cannot read the present one. */
+  restore?: string;
+  /** How long the release has to answer. It makes a copy of the study first, which takes seconds. */
+  patienceMs?: number;
+}
+
+export type Changed =
+  | { status: "changed" }
+  /** `not-returned`: the previous one did not answer either. `newer-study`: it cannot read the study any more. */
+  | { status: "returned" | "not-returned" | "newer-study" | "nothing-before"; problem: string };
+
+const PATIENCE_MS = 120_000;
+/** How long the system can take to start the process that supervises. */
+const APPEAR_MS = 20_000;
+
+/**
+ * Stops the active release, copies the study, and starts another one. If that one does not answer well, the active one comes
+ * back, unless the study may have become newer than what it can read.
+ *
+ * The new release is written down as the active one before it starts. If the computer turns off in between, Windows starts the
+ * new one, which can read the study both before and after a migration. The old one could not.
+ */
+export async function changeRelease(home: Home, { to, start, restore, patienceMs = PATIENCE_MS }: Change): Promise<Changed> {
+  const config = readConfig(home);
+  if (config === undefined) throw new Problem("Atril no está configurado.");
+  const before = readReleases(home);
+  const wasRunning = await stop(home);
+  let copyBefore: string | null = null;
+  try {
+    // Without an active release, whoever asks already made one.
+    copyBefore = before === undefined ? null : copyStudy(home, before.active, config);
+    if (restore !== undefined) putBack(home, to, config, restore);
+    writeJson(home.state, { active: to, previous: before?.active ?? null, copyBefore } satisfies Releases);
+  } catch (error) {
+    // The reason that matters is the first one.
+    if (wasRunning && before !== undefined) await startAndWait(home, config, { id: before.active, start, patienceMs });
+    throw error;
+  }
+  const problem = await startAndWait(home, config, { id: to, start, patienceMs });
+  if (problem === undefined) return { status: "changed" };
+
+  if (before !== undefined && versionOf(home, to) > versionOf(home, before.active)) return { status: "newer-study", problem };
+  await stop(home);
+  if (before === undefined) {
+    rmSync(home.state);
+    return { status: "nothing-before", problem };
+  }
+  writeJson(home.state, before);
+  // The study goes back too, and after: if the computer turns off in between, the newer release is active and can read either one.
+  if (restore !== undefined && copyBefore !== null) putBack(home, before.active, config, copyBefore);
+  const again = await startAndWait(home, config, { id: before.active, start, patienceMs });
+  return { status: again === undefined ? "returned" : "not-returned", problem };
+}
+
+/** Whether there was something to stop. When it returns, nobody uses the study or the port. */
+export async function stop(home: Home): Promise<boolean> {
+  return await ask(home, "stop") !== undefined;
+}
+
+/** Why the release did not start well. Undefined when it answers. */
+export async function startAndWait(
+  home: Home, config: Config, { id, start, patienceMs = PATIENCE_MS }: { id: string; start: () => void; patienceMs?: number },
+): Promise<string | undefined> {
+  const begun = Date.now();
+  start();
+  let problem = "Windows no arrancó la tarea.";
+  while (Date.now() - begun < patienceMs) {
+    const status = await ask(home, "status");
+    // It may have fallen and gone between two looks.
+    const failure = status?.problem ?? readErrors(home).find(({ time }) => Date.parse(time) >= begun)?.said;
+    if (failure !== undefined && failure !== null) return `${reasonIn(failure)}${remedyFor(failure)}`;
+    if (status !== undefined) {
+      const why = await whyNotServing(urlOf(config), id);
+      if (why === undefined) return undefined;
+      problem = why;
+    } else if (Date.now() - begun > APPEAR_MS) return problem;
+    await setTimeout(200);
+  }
+  return problem;
+}
+
+export function urlOf({ port }: Config): string {
+  return `http://127.0.0.1:${port}/`;
+}
+
+export function versionOf(home: Home, id: string): number {
+  return readRelease(folderOf(home, id))?.databaseVersion ?? 0;
+}
+
+function putBack(home: Home, id: string, { dataDirectory }: Config, copy: string): void {
+  const { isWell, stderr } = runCommand(folderOf(home, id), ["restore", copy, "--data", dataDirectory, "--replace"]);
+  if (!isWell) throw new Problem(`No pude poner la copia del estudio. ${reasonIn(stderr)}`);
+}

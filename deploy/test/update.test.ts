@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { appendFileSync, cpSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { it } from "node:test";
+import { releasesIn } from "../src/home.ts";
+import { activate, place, pretend, repository } from "./fixtures.ts";
+
+it("tests what was deployed without tests in the next update that does not skip them", async (t) => {
+  const { home } = await place(t);
+  const project = join(home.folder, "..", "proyecto");
+  for (const path of ["deploy/src", "packages/server/src", "packages/server/package.json", "package.json", ".gitignore"]) {
+    cpSync(join(repository, path), join(project, path), { recursive: true });
+  }
+  for (const path of ["content", "packages/web/dist"]) mkdirSync(join(project, path), { recursive: true });
+  symlinkSync(join(repository, "node_modules"), join(project, "node_modules"), "junction");
+  // An npm that finds everything well, and writes down what it was asked.
+  const asked = join(project, "..", "asked.txt");
+  const npm = join(project, "..", "npm.cjs");
+  writeFileSync(npm, `require("node:fs").appendFileSync(${JSON.stringify(asked)}, process.argv.slice(4).join(" ") + "\\n");`);
+  const git = (...args: string[]) => {
+    const { status, stderr } = spawnSync("git", ["-C", project, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...args], { encoding: "utf8" });
+    assert.equal(status, 0, stderr);
+  };
+  /** Updates until it needs the study, which does not exist, so nothing is installed. Then uses the release as if it had been. */
+  const update = (...options: string[]): string[] => {
+    writeFileSync(asked, "");
+    git("add", "--all");
+    // The names of the releases have the commit, so there is one for each.
+    git("commit", "--quiet", "--allow-empty", "--message", "Change");
+    const { status, stderr } = spawnSync(process.execPath, [join(project, "deploy/src/cli.ts"), "actualizar", ...options], {
+      encoding: "utf8", env: { ...process.env, ATRIL_HOME: home.folder, npm_execpath: npm },
+    });
+    assert.equal(status, 1);
+    assert.match(stderr, /No pude hacer una copia del estudio/);
+    const made = releasesIn(home).find((id) => !known.has(id));
+    assert.ok(made, stderr);
+    known.add(made);
+    activate(home, made);
+    return readFileSync(asked, "utf8").split("\n").filter((line) => line.startsWith("run test"));
+  };
+  const known = new Set(["0"]);
+  git("init", "--quiet");
+  pretend(home, "0", { backupFails: true });
+  activate(home, "0");
+
+  const [content, server, web, deploy] = ["run test --workspace academic-content", "run test --workspace server", "run test --workspace web", "run test:deploy"];
+  assert.deepEqual(update(), [content, server, web, deploy]);
+  assert.deepEqual(update(), []);
+  appendFileSync(join(project, "packages/server/src/cli.ts"), "\n// Changed.\n");
+  assert.deepEqual(update("--sin-pruebas"), []);
+  assert.deepEqual(update("--sin-pruebas"), []);
+  assert.deepEqual(update(), [server, web, deploy]);
+  assert.deepEqual(update(), []);
+});

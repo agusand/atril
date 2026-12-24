@@ -11,7 +11,11 @@
   "scripts": {
     "dev": "npm run dev --workspace web",
     "build": "npm run build --workspace web",
+    "deploy": "node deploy/src/cli.ts actualizar",
+    "atril": "node deploy/src/cli.ts",
     "test": "npm run test --workspaces",
+    "test:deploy": "node --test \"deploy/test/**/*.test.ts\"",
+    "typecheck:deploy": "tsc --project deploy/tsconfig.json",
     "typecheck": "npm run typecheck --workspaces && tsc --project content/tsconfig.json",
     "check:solutions": "node --test \"content/programs/*/checks/*.check.ts\"",
     "check:content": "node --input-type=module -e \"import { loadContentDirectory } from 'academic-content'; for (const directory of process.argv.slice(1)) { const result = await loadContentDirectory(directory); console.log(directory + ':', result.ok ? 'valid' : result.problems); if (!result.ok) process.exitCode = 1; }\" content packages/academic-content/examples"

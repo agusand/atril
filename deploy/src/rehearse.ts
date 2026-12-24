@@ -1,0 +1,59 @@
+import { rmSync } from "node:fs";
+import { setTimeout } from "node:timers/promises";
+import type { Config } from "./config.ts";
+import { freePort } from "./free-port.ts";
+import { folderOf, Problem, type Home } from "./home.ts";
+import { launch, runCommand, startArguments, whyNotServing } from "./service.ts";
+import { reasonIn } from "./spanish.ts";
+
+const CANNOT_USE = "La versión nueva no pudo arrancar con el estudio, así que no la pongo en uso.";
+const PATIENCE_MS = 120_000;
+
+/**
+ * Starts a release with a copy of the study, in another folder and port, while the active one goes on. So a release that does not
+ * start, or that cannot bring the study to its tables, is found before it touches anything. Fails with the reason.
+ */
+export async function rehearse(home: Home, config: Config, id: string, copy: string | null): Promise<void> {
+  const folder = folderOf(home, id);
+  discardRehearsal(home);
+  try {
+    if (copy !== null) {
+      const { isWell, stderr } = runCommand(folder, ["restore", copy, "--data", home.rehearsal]);
+      if (!isWell) throw new Problem(`${CANNOT_USE} ${reasonIn(stderr)}`);
+    }
+    await startOnce(home, id, { ...config, dataDirectory: home.rehearsal, second: null }, copy === null);
+  } finally {
+    discardRehearsal(home);
+  }
+}
+
+/** The first time. The scheduled task never creates a study, because that would hide the loss of one. */
+export async function createStudy(home: Home, config: Config, id: string): Promise<void> {
+  await startOnce(home, id, config, true);
+}
+
+/** What an interrupted one left has a copy of the study. */
+export function discardRehearsal({ rehearsal }: Home): void {
+  rmSync(rehearsal, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+}
+
+/** Starts a release in a free port, waits until it answers well and stops it. */
+async function startOnce(home: Home, id: string, config: Config, isNew: boolean): Promise<void> {
+  const folder = folderOf(home, id);
+  const port = await freePort();
+  const service = launch(home, folder, [...startArguments(folder, { ...config, port }), ...(isNew ? ["--create"] : [])]);
+  try {
+    let fallen: string | undefined;
+    void service.ended.then(({ said }) => { fallen = said; });
+    const begun = Date.now();
+    for (;;) {
+      if (fallen !== undefined) throw new Problem(`${CANNOT_USE} ${reasonIn(fallen)}`);
+      const why = await whyNotServing(`http://127.0.0.1:${port}/`, id);
+      if (why === undefined) return;
+      if (Date.now() - begun > PATIENCE_MS) throw new Problem(`${CANNOT_USE} ${why}`);
+      await setTimeout(100);
+    }
+  } finally {
+    await service.stop();
+  }
+}

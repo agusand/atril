@@ -1,0 +1,94 @@
+import { createHash } from "node:crypto";
+import { once } from "node:events";
+import { connect, createServer, type Server } from "node:net";
+import { createInterface } from "node:readline";
+import { text } from "node:stream/consumers";
+import { fieldsOf, isStringOrNull, Problem, type Home } from "./home.ts";
+
+// How the commands speak with the process that keeps the service running: a named pipe of Windows. The system takes it away when
+// that process ends in any way, so nothing is left that says that it is running when it is not, and there is never a second one.
+
+export interface Status {
+  release: string;
+  /** When the service started the last time. */
+  since: string;
+  /** How many times in a row it fell. */
+  failures: number;
+  /** What the service said the last time that it fell. */
+  problem: string | null;
+}
+export type Order = "status" | "stop";
+
+const orders: readonly string[] = ["status", "stop"] satisfies Order[];
+
+/** Undefined when nobody is there. For `stop`, the answer comes when the service has ended. */
+export async function ask(home: Home, order: Order): Promise<Status | undefined> {
+  const socket = connect(pipeOf(home, "service"));
+  try {
+    await once(socket, "connect");
+  } catch (error) {
+    if (error instanceof Error && "code" in error && (error.code === "ENOENT" || error.code === "ECONNREFUSED")) return undefined;
+    throw error;
+  }
+  // Closing one side of a pipe of Windows closes both, so a line says that the order is whole.
+  socket.write(`${order}\n`);
+  let said: string;
+  try {
+    said = await text(socket);
+  } catch {
+    // It ended while it was asked.
+    return undefined;
+  }
+  return said === "" ? undefined : statusFrom(JSON.parse(said));
+}
+
+/** Undefined when another process is already there. */
+export async function answer(home: Home, reply: (order: Order) => Promise<Status>): Promise<Server | undefined> {
+  const server = createServer((socket) => {
+    // A client that goes away does not matter.
+    socket.on("error", () => undefined);
+    createInterface({ input: socket }).once("line", (order) => {
+      if (isOrder(order)) void reply(order).then((status) => socket.end(JSON.stringify(status)));
+      else socket.end();
+    });
+  });
+  return await take(server, pipeOf(home, "service")) ? server : undefined;
+}
+
+/** Only one command at a time can change what is installed. */
+export async function alone<T>(home: Home, work: () => Promise<T>): Promise<T> {
+  const lock = createServer();
+  if (!await take(lock, pipeOf(home, "change"))) throw new Problem("Hay otra actualización u otro cambio de Atril en marcha. Esperá a que termine y probá de nuevo.");
+  try {
+    return await work();
+  } finally {
+    lock.close();
+  }
+}
+
+async function take(server: Server, pipe: string): Promise<boolean> {
+  server.listen(pipe);
+  try {
+    await once(server, "listening");
+    return true;
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "EADDRINUSE") return false;
+    throw error;
+  }
+}
+
+function pipeOf({ folder }: Home, what: string): string {
+  return `\\\\.\\pipe\\atril-${what}-${createHash("sha256").update(folder.toLowerCase()).digest("hex").slice(0, 16)}`;
+}
+
+function isOrder(text: string): text is Order {
+  return orders.includes(text);
+}
+
+function statusFrom(value: unknown): Status {
+  const { release, since, failures, problem } = fieldsOf(value, "status");
+  if (typeof release !== "string" || typeof since !== "string" || typeof failures !== "number" || !isStringOrNull(problem)) {
+    throw new Problem("Atril contestó algo que no entiendo. Puede ser de otra versión.");
+  }
+  return { release, since, failures, problem };
+}
