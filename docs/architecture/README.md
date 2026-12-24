@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 54 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 55 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 50
+- adopted: 51
 - superseded: 1
 - revoked: 3
 - rejected: 0
@@ -92,3 +92,4 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0052: Read the stages, their reasons and readings, and the books of a career from docs/curriculum until the program lists them](adr/0052-read-the-stages-their-reasons-and-readings-and-the-books-of.md) - adopted
 - [ADR 0053: Keep the split of a problem's title into name and statement in both journal-rows.ts and export.ts](adr/0053-keep-the-split-of-a-problem-s-title-into-name-and-statement.md) - adopted
 - [ADR 0054: Keep the search of each title through the whole list in GET /programs/:program](adr/0054-keep-the-search-of-each-title-through-the-whole-list-in-get.md) - adopted
+- [ADR 0055: Keep the E01 and E02 tables of 01-05.md as they are while the reading plans carry the finer order](adr/0055-keep-the-e01-and-e02-tables-of-01-05-md-as-they-are-while-th.md) - adopted
