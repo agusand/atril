@@ -185,6 +185,16 @@ It assumes thousands of units and decades of changes. Measured on the developer'
 | Progress of the program | 0.3 s |
 | Record a change | 7 ms |
 
+Copies, at 50 changes a day with a text of 1,500 characters in one of every five:
+
+| | 5 years, 91,000 changes (171 MB) | 20 years, 365,000 changes (678 MB) |
+| --- | --- | --- |
+| A copy, with every check | 3 s | 13 s |
+| Longest read while one is made | 5 ms | 6 ms |
+| Longest change while one is made | 0.6 s | 2.3 s |
+
+SQLite stops the changes while it checks the structure of the file. After about 15 years that can be more than the 2 seconds that a change waits. It then fails with `locked` and stores nothing.
+
 ## Tests
 
 From this directory: `npm test` and `npm run typecheck`. Tests use folders of their own in the temporary directory of the system. `STUDY_SCENARIOS=400 node --test test/random.test.ts` checks more random histories than the usual 12.
@@ -207,6 +217,8 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 **A damaged database is never copied.** SQLite checks its own structure, but it does not notice a letter that changed on the disk. So each change of the journal carries a digest (SHA-256) of itself and of the digest before it. Before each copy, all of them are computed again, and what is shown is compared with what the journal says. If something is not as it was written, the copy fails with `damaged` and nothing is deleted. The last copy is read in the same way, and a new one is made if it is damaged. The journal does not say which titles there were, so titles that are gone are noticed only if a copy has them.
 
 These are kept: the last 10; the last one of each of 14 days, of 12 months and of every year that have any; and all those made before a migration. "Last" is the one with more changes, whatever its date, because a clock can be wrong. A copy with some change that the present study does not have, for example after restoring an old one, is never deleted and is counted in `apart`. One that cannot be deleted, because another program has it open, is noted in `notDeleted` and tried again the next time.
+
+**Daily copies** (`src/daily-copies.ts`) begin with one and then make one each day, in a process of their own. After a failure it is tried again each hour, and only the second folder if that is the one that failed.
 
 What an interrupted copy leaves is deleted by the next one. `copying.lock` tells it that no other process is writing there.
 

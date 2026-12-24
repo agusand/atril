@@ -62,6 +62,14 @@ export function makeBackups({ dataDirectory, second, now }: BackupFolders & { no
   });
 }
 
+/** Tries again only the second folder. While it is not there, nothing else is read. */
+export function makeSecondBackup({ dataDirectory, second, now }: Required<BackupFolders> & { now: () => number }): BackupOutcome | FailedCopy {
+  return orFailed(() => {
+    orCopyFailed(second, () => mkdirSync(second, { recursive: true }));
+    return withPersonal(join(dataDirectory, "personal.db"), { recover: true }, (database) => copyInto(database, second, now()));
+  });
+}
+
 /** Refuses a second folder that is the first one, or that would be lost with it. */
 export function checkSecond({ dataDirectory, second }: BackupFolders): void {
   if (second === undefined || !isInside(second, dataDirectory)) return;

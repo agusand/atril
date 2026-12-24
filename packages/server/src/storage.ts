@@ -2,23 +2,12 @@ import { DatabaseSync, type SQLOutputValue, type StatementSync } from "node:sqli
 
 // The only module that uses `node:sqlite`, which is still a release candidate.
 
-export type StorageErrorCode =
-  | "cannot-open"
-  | "read-only"
-  | "locked"
-  | "disk-full"
-  | "damaged"
-  | "missing-database"
-  | "lost-database"
-  | "already-exists"
-  | "wrong-database"
-  | "newer-database"
-  | "migration-failed"
-  | "copy-failed"
-  | "restore-interrupted"
-  | "same-folder"
-  | "in-use"
-  | "failed";
+export const storageErrorCodes = [
+  "cannot-open", "read-only", "locked", "disk-full", "damaged", "missing-database",
+  "lost-database", "already-exists", "wrong-database", "newer-database", "migration-failed", "copy-failed",
+  "restore-interrupted", "same-folder", "in-use", "failed",
+] as const;
+export type StorageErrorCode = (typeof storageErrorCodes)[number];
 
 /** The database could not do what was asked. Nothing of the operation was stored. */
 export class StorageError extends Error {
