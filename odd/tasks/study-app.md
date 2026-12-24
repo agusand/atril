@@ -25,6 +25,10 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - S17. L16: "una especie de sidekick donde yo pueda ir hablando y conversando y preguntando y que tenga el contexto de la pantalla."
 - S18. L16: "le falta un poquito de complejidad, de esta aburrida, la plataforma". The questions and the concepts are liked, but not as the way through. They are starting chapter 12 of Feynman I.
 - S19. L17: "quiero que hagas completo el programa, por más que yo haya avanzado". The programme begins at its beginning and covers every stage; it never starts at the place where the person is. Where they are, and what they had already read, is personal state and is marked in the application. They have Apostol I at hand, and think that also Simmons.
+- S20. L18: "Por que calculus of variations teniendo: [their thirteen books]". The programme is read first with the books that the person has. A book they do not have enters only where none of theirs gives what the stage needs, and the plan says so, says what it adds, and what to read of their own or free if they do not get it. A main reading never depends on a book bought for one chapter.
+- S21. L19, L20: the look is that of Linear: neutral dark, one vivid colour, current type, thin panels, fluid, usable with the keyboard. Never again "un html viejo". One must know how to use it at first sight ("no tengo claro como usarlo ni bien lo veo") and always where one is ("entro y no se donde estoy").
+- S22. L19, L20: the use is tracking, then evaluator, then tutor. The home shows the programmes that there are and some statistics, "algo mas completo". Inside a programme, the section "Estudio" has one big thing: what to read now. Statistics are counts of what was done; still no percentages, streaks, guilt or study time.
+- S23. L20: "capaz no se puede armar un tutor desde una plataforma web, porque siempre se va a quedar corto de info". It is a real doubt: it is answered with a trial of the tutor on hard questions of the programme, shown to the person, before building more of it.
 
 ## Critique of the parent (what must not come back)
 
@@ -56,6 +60,8 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - [ ] T17 (S15, S19) The reading order of every other stage, destination and branch, in phases, like stage 1: E02 to E20, then D1 to D7 and R1 to R7. Route: one worker for each stage, one at a time. Depends on T13.
 - [ ] T18 (S16, S19) The problem that closes each phase of those stages, in the order of study, each solved by an independent reader. Route: worker and verifier for each stage. Depends on T17 for that stage.
 - [ ] T16 (S17) The tutor at the side, with the context of the screen, on Gentle Shell (decision 1). Route: worker. Depends on T15.
+- [ ] T20 (S21, S22) A prototype that can be used, with the real programme, before touching the application. Route: worker. The person approves it before T15 takes its look.
+- [ ] T21 (S23) Trial of the tutor on Gentle Shell with hard questions of stages 1 to 4, judged by an independent reader. Route: verifier. Before T16.
 
 ## Log
 
@@ -104,3 +110,5 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - L16: in odd/brief.md. The way of studying is agreed: read in the order of the programme, note where one is, ask the one at the side, and close each phase with one integrating problem on paper. The session in six acts stays as an optional help.
 - L17: in odd/brief.md. The plan had begun at chapter 12 because the person is there. They want the complete programme. S19, T17 and T18 added, T13 reopened. The reading order of all the stages comes first, so that the whole way can be seen, and then the problems, always ahead of the person.
 - 2026-12-24: e58ef12 (format of phases), ce51ae3 (service) and 3f29e71 (installation) committed. Stage 1 complete and reviewed; stage 2 has its reading order (61 readings, nine phases), with ideas for its problems and nobody else has read it. Two directions for the main screen are being designed with the real data.
+- L18: in odd/brief.md. The list has thirteen books: the twelve known ones and a Física universitaria without author. S20 added; stages 2 to 4 are revised against it, and stage 5 is being written with it. What platform phase 1 still lacks is in odd/research/platform-phase-1-gaps.md. Backlog story 9 was marked done, but its criterion includes notes, which do not exist yet.
+- L19 and L20: in odd/brief.md. Neither direction of design/mesa was chosen. S21 to S23, T20 and T21 added. T19 is written in content/ (11 phases, 58 readings, 11 problems, 32 planned stages) and waits for the web to read phases: six web tests assume a single written stage.

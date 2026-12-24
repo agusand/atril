@@ -2330,3 +2330,38 @@ Mmm, y yo me siento y leo, no más, en realidad, pero no sé, lo que yo pensaba 
 <!-- L17 The programme is complete, whatever they have already read; the books at hand | 2026-12-24 -->
 
 Para, yo igual no quiero que sea que, o sea quiero que hagas completo el programa, por más que yo haya avanzado. ¿Se entienden, no? Eso. El apóstol 1, si lo tengo a mano, el simos, creo que también.
+
+<!-- L18 The books they have, and why a book on the calculus of variations is asked for. Written while the first screens of design/mesa were being shown | 2026-12-24 -->
+
+Aah ni cerramos la fase 1 todavia
+
+Te pase la lista de libros que tengo? La idea era que lo sepas. Por que calculus of variations teniendo:
+
+Matemática
+1. Calculus, Volumen I — Tom M. Apostol.
+2. Calculus, Volumen II — Tom M. Apostol.
+3. Cálculo vectorial — Jerrold Marsden y Anthony Tromba.
+4. Introducción al análisis complejo con aplicaciones — Dennis G. Zill y Patrick D. Shanahan.
+5. Ecuaciones diferenciales con aplicaciones y notas históricas — George F. Simmons.
+Física general, electromagnetismo y ondas
+6. Lecciones de Física, Volumen I — Richard Feynman, Robert Leighton y Matthew Sands.
+7. Vibrations and Waves — George C. King.
+8. Física, Volumen II, versión ampliada — David Halliday, Robert Resnick y Kenneth Krane.
+9. Física, Volumen II: Campos y ondas — Marcelo Alonso y Edward J. Finn.
+10. Física universitaria — No especificaste autor ni edición. Mencionaste que te quedaba chico para tus objetivos.
+Termodinámica y mecánica estadística
+11. Calor y termodinámica — Mark W. Zemansky.
+12. Termodinámica del equilibrio — Probablemente C. J. Adkins (mencionaste Atkins).
+13. Termodinámica, teoría cinética y termodinámica estadística — Probablemente Francis W. Sears y Gerhard L. Salinger (material impreso).
+
+<!-- L19 After seeing the two directions of design/mesa (Partitura and Índice abierto) | 2026-12-24 -->
+
+Con respecto a la pantalla nueva: No estoy seguro. Hay algo que no me cierra. Tienen mejora eh, pero siempre me pasa que no tengo claro como usarlo ni bien lo veo. Los colores no me atrapan, hay ciertcas cosas de diseño, como fuentes, o resaltados, y demas que son muy poco modernos. Me da la sensacion de estar en un html viejo y no en una plataforma complejo donde yo me pueda mover de manera fluida. Es cierto que tampoco tengo claro el alcance, la idea inicial era que me sirva de seguimiento, luego de evaluador, luego de tutor, asi que esta dificil, pero no me termina de gustar honestamente
+
+<!-- L20 Answers to three questions: which application it should resemble, whether the scope is tracking + evaluator + tutor with one big thing on opening, and the colours | 2026-12-24 -->
+
+(Which one should it resemble, in look and in how one moves:) Linear
+
+(Does that scope hold: tracking, evaluator and tutor, with a single big thing on opening:) Mas o menos, eso esta bien para cuando entro a la seccion "Estudio", pero tambien me gustaria ver los distintos programas que hay, alguna estadistica, no se, algo mas completo. Es como que entro y no se donde estoy. Despues creo que hay un problema con el contenido. Y capaz esa es una limitacion que no vi. Estamos tratando temas muy complejos, que capaz no se puede armar un tutor desde una plataforma web, porque siempre se va a quedar corto de info, se entiende?
+
+(Which colours:) Oscuro neutro con un solo color vivo

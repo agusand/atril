@@ -1,10 +1,30 @@
 # Etapa 3: qué leer, libro en mano
 
-La etapa empieza en **Marsden–Tromba, sección 4.3**, y termina en el **capítulo 7 de Olver**. Griffiths es el hilo. Los otros libros entran justo antes de que él use su matemática. Son 60 lecturas en nueve fases.
+La etapa empieza en **Marsden–Tromba, sección 4.3**, y termina en el **capítulo 10 de las notas de Skinner**. El electromagnetismo sigue a **Feynman II**, que se lee gratis; la matemática, a **Simmons**, que ya tenés. Son 61 lecturas en nueve fases, y no hay que comprar nada.
 
 Al terminar vas a poder pensar con campos: decir qué los produce, cómo los deciden los bordes y cómo responden a un golpe.
 
 Empezá por la [fase 1](#fase-1-lo-que-brota-y-lo-que-da-vueltas): es matemática, y se lee pensando en agua que corre.
+
+## Los libros de la etapa
+
+| Libro | ¿Lo tenés? | Qué hace acá | Si no lo tenés |
+|---|---|---|---|
+| Marsden–Tromba | Sí | Los teoremas de Green, Stokes y Gauss | — |
+| Simmons | Sí | Series de Fourier, calor, cuerda, Laplace, Legendre | — |
+| Halliday–Resnick–Krane II | Sí | Los fenómenos y los aparatos, antes de la teoría | Alonso–Finn II, por tema |
+| Apostol II | Sí | La ecuación de onda, resuelta en una línea | — |
+| Feynman II | **Gratis** en el [sitio de Caltech](https://www.feynmanlectures.caltech.edu/II_toc.html) | El hilo: del campo eléctrico a Maxwell | — |
+| Tong, [*Electromagnetism*](https://davidtong.org/teaching/electromagnetism/) | **Gratis** | Lo que Feynman cuenta, escrito como teoría: unicidad, potencial vector, campos en la materia | — |
+| Skinner, [*Mathematical Methods*](https://www.damtp.cam.ac.uk/user/dbs26/1Bmethods.html) | **Gratis** | Distribuciones, funciones de Green, transformada de Fourier | — |
+| Griffiths | No. No hace falta | Un solo libro ordenado, con ejemplos resueltos paso a paso | Feynman II y Tong |
+| Olver | No. No hace falta | Los choques, el principio del máximo y una teoría más cuidada | Simmons, Apostol II y Skinner |
+
+**Los tres gratuitos están en inglés y se leen en pantalla.** Es el precio de no comprar.
+
+**Qué se pierde sin Griffiths ni Olver.** El desarrollo pausado y los ejemplos resueltos de Griffiths. De Olver, los choques, el principio del máximo y la demostración de la desigualdad que en la etapa 6 será la de incertidumbre: ahí vuelve, con la cuántica. El nivel no baja: Feynman y Tong llegan a las mismas ecuaciones, y Tong va más lejos.
+
+**Si algún día querés uno en papel, que sea Griffiths,** y sólo si al terminar la fase 2 Feynman y Tong no te alcanzaron.
 
 ## Las nueve fases
 
@@ -13,17 +33,17 @@ Empezá por la [fase 1](#fase-1-lo-que-brota-y-lo-que-da-vueltas): es matemátic
 | 1. Lo que brota y lo que da vueltas | 8 | Saber qué pasa adentro de una región mirando sólo su borde | El aparato que mide un área recorriendo el borde |
 | 2. Cargas quietas | 8 | Encontrar un campo por simetría, por energía o con cargas imaginarias | La nube que se mide desde el suelo |
 | 3. Sumar senos | 7 | Escribir casi cualquier función como suma de ondas, y decir en qué sentido vale | Los fantasmas de una foto comprimida |
-| 4. El borde decide | 8 | Resolver una ecuación en derivadas parciales a partir de lo que pasa en el borde | El corazón visto desde la piel |
-| 5. El campo dentro de la materia | 5 | Separar lo que pone la fuente de lo que responde el material | La sal que el agua deshace |
-| 6. Corrientes quietas | 6 | Calcular campos magnéticos y entender para qué sirve el potencial vector | La partícula que no llega al ecuador |
-| 7. Imanes | 5 | Explicar qué hace un material cerca de un imán | La rana que flota |
-| 8. Lo que cambia con el tiempo | 6 | Llegar a las ecuaciones de Maxwell y saber qué agrega cada término | El cable cortado bajo la vereda |
+| 4. El borde decide | 9 | Resolver una ecuación en derivadas parciales a partir de lo que pasa en el borde | El corazón visto desde la piel |
+| 5. El campo dentro de la materia | 4 | Separar lo que pone la fuente de lo que responde el material | La sal que el agua deshace |
+| 6. Corrientes quietas | 7 | Calcular campos magnéticos y entender para qué sirve el potencial vector | La partícula que no llega al ecuador |
+| 7. Imanes | 4 | Explicar qué hace un material cerca de un imán | La rana que flota |
+| 8. Lo que cambia con el tiempo | 7 | Llegar a las ecuaciones de Maxwell y saber qué agrega cada término | El cable cortado bajo la vereda |
 | 9. La respuesta a un golpe | 7 | Resolver una ecuación para una fuente puntual y armar con eso cualquier otra | El telegrama que llega borroso |
 
 ## Cómo se usa
 
 - **Una lectura por vez, de arriba hacia abajo.** La última columna dice cuáles se saltean y cómo darte cuenta.
-- **Griffiths se lee con lápiz.** Rehacé los dibujos. Si una cuenta te frena, marcala, leé el resultado y seguí.
+- **Feynman se deja leer de corrido; Tong y Skinner, no.** Leelos con lápiz y rehacé los dibujos. Si una cuenta te frena, marcala, leé el resultado y seguí.
 - **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial. Acá figura nada más que la idea.
 
 ## Tus ediciones
@@ -31,18 +51,13 @@ Empezá por la [fase 1](#fase-1-lo-que-brota-y-lo-que-da-vueltas): es matemátic
 | Libro | A qué edición corresponden los números |
 |---|---|
 | Marsden y Tromba, *Cálculo vectorial* | 6.ª en inglés |
-| Griffiths, *Introduction to Electrodynamics* | 5.ª, de Cambridge (2023) |
-| Olver, *Introduction to Partial Differential Equations* | La de Springer (2014) |
+| Simmons, *Ecuaciones diferenciales* | 3.ª en inglés |
+| Halliday, Resnick y Krane, *Física* II | 5.ª. En ella la electricidad empieza en el capítulo 25. Si la tuya empieza en otro, guiate por el título |
+| Apostol, *Calculus* II | 2.ª |
 | Feynman II | El original en inglés |
-| Goldstein, Poole y Safko, *Classical Mechanics* | 3.ª en inglés |
+| Tong y Skinner | Los archivos que publican sus autores |
 
 Los títulos en castellano son traducción propia. Si algo no coincide con tu libro, buscá por tema.
-
-**Si no conseguís Griffiths,** David Tong publica gratis sus [notas de electromagnetismo](https://davidtong.org/teaching/electromagnetism/), en inglés. Son más cortas y no separan variables.
-
-**Si no conseguís Olver,** David Skinner publica gratis sus [notas de métodos matemáticos](https://www.damtp.cam.ac.uk/user/dbs26/1Bmethods.html), en inglés. Con los capítulos 6 y 7 de Simmons al lado, cubren casi todo el camino.
-
-**Feynman II** se lee gratis, en inglés, en el [sitio de Caltech](https://www.feynmanlectures.caltech.edu/II_toc.html).
 
 ## Antes de empezar
 
@@ -67,9 +82,9 @@ La etapa cuenta con las ondas y las ecuaciones diferenciales de la etapa 1, y co
 | 5 | Marsden–Tromba | 8.1 y 8.2: teoremas de Green y de Stokes | Lo que da vueltas en el borde es la suma de lo que gira adentro | No |
 | 6 | Marsden–Tromba | 8.3, campos conservativos | Cuándo un campo es el gradiente de algo. De ahí sale el potencial | No |
 | 7 | Marsden–Tromba | 8.4, teorema de Gauss | Lo que sale por el borde es la suma de lo que brota adentro | No |
-| 8 | Griffiths | 1.1–1.4, análisis vectorial | Lo mismo, con la notación de la física y en esféricas y cilíndricas | Las secciones que reconozcas, sí. Quedate con 1.3 y 1.4 |
+| 8 | Feynman II | 2, Cálculo diferencial de campos vectoriales (*Differential calculus of vector fields*); 3, Cálculo integral (*Vector integral calculus*) | Lo mismo, con la notación de la física y pensado con calor que corre | Sí, si la tabla de abajo te salió sola |
 
-**Por qué cambiás de libro.** Marsden–Tromba demuestra los teoremas; Griffiths los usa desde su segundo capítulo. Los leés seguidos porque los tres teoremas son el mismo, y se nota sólo si están juntos.
+**Por qué cambiás de libro.** Marsden–Tromba demuestra los teoremas; Feynman los da vuelta para mostrar qué dicen de un campo. Los leés seguidos porque los tres teoremas son el mismo, y se nota sólo si están juntos.
 
 ### Qué buscar
 
@@ -88,24 +103,24 @@ Junta las integrales sobre curvas, el teorema de Green y un brazo rígido como l
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 9 | Griffiths | 2.1, el campo eléctrico | De la fuerza entre dos cargas al campo de cualquier distribución | No |
-| 10 | Griffiths | 1.5, la delta de Dirac | Una carga puntual tiene densidad infinita en un punto y nula en los demás. Hace falta un modo de escribirlo | No |
-| 11 | Griffiths | 2.2, divergencia y rotor del campo | La ley de Gauss, en sus dos formas. Acá se cobra la fase 1 | No |
-| 12 | Griffiths | 1.6 y 2.3: campos y potenciales, el potencial eléctrico | Cambiar tres componentes por un solo número en cada punto | No |
-| 13 | Griffiths | 2.4, trabajo y energía | Dónde está la energía: en las cargas o en el campo | No |
-| 14 | Griffiths | 2.5, conductores | Cargas que se acomodan solas hasta anular el campo adentro | No |
-| 15 | Griffiths | 3.1, la ecuación de Laplace | Donde no hay cargas, el borde alcanza para saber todo | No. Es el corazón de la fase |
-| 16 | Griffiths | 3.2, el método de las imágenes | Inventar cargas que no existen y tener derecho a hacerlo | No |
+| 9 | Halliday–Resnick–Krane II | 25 a 27: carga, campo eléctrico, ley de Gauss | Poner en su lugar los fenómenos y los tamaños antes de la teoría | Sí, si podés deducir el campo de una esfera cargada, adentro y afuera |
+| 10 | Feynman II | 4, Electrostática (*Electrostatics*) | De la fuerza entre dos cargas al campo, y de ahí al potencial: un solo número en cada punto | No |
+| 11 | Feynman II | 5, Aplicaciones de la ley de Gauss (*Application of Gauss' law*) | Cuánto se puede saber sólo por simetría. Acá se cobra la fase 1 | No |
+| 12 | Tong | 2.2.1, el potencial de una carga puntual | Una carga puntual tiene densidad infinita en un punto y nula en los demás. La delta de Dirac es el modo de escribirlo | No. Es corta |
+| 13 | Feynman II | 6, El campo eléctrico en diversas circunstancias (*The electric field in various circumstances*) | El dipolo, los conductores y las cargas imaginarias | No |
+| 14 | Tong | 2.4, conductores, hasta 2.4.3 | Donde no hay cargas, el borde alcanza para saber todo. Por eso las cargas imaginarias están permitidas | No. Es el corazón de la fase |
+| 15 | Feynman II | 8, Energía electrostática (*Electrostatic energy*) | Dónde está la energía: en las cargas o en el campo | No |
+| 16 | Feynman II | 7, continuación del 6 | Más maneras de encontrar un campo, algunas muy ingeniosas | Sí |
 
-**Por qué no cambiás de libro.** La matemática ya la leíste. Sólo volvés dos veces al capítulo 1 de Griffiths, a buscar una herramienta justo cuando hace falta: por eso no está todo leído en la fase 1.
+**Por qué cambiás de libro.** Halliday trae los fenómenos, Feynman la idea y Tong el teorema. Con Tong volvés dos veces, por pocas páginas: una por la delta y otra por la unicidad.
 
 ### Qué buscar
 
-**Griffiths 1.5.** La delta sólo tiene sentido adentro de una integral. En cada fórmula, preguntate qué integral está esperando. Recién en la fase 9 vas a verla definida con cuidado.
+**Feynman II, 5.** La ley de Gauss vale siempre, pero sirve para calcular en pocos casos. Buscá qué tienen en común.
 
-**Griffiths 2.2.** La ley de Gauss vale siempre, pero sirve para calcular en pocos casos. Buscá qué tienen en común.
+**Tong 2.2.1.** La delta sólo tiene sentido adentro de una integral. En cada fórmula, preguntate qué integral está esperando. Recién en la fase 9 vas a verla definida con cuidado.
 
-**Griffiths 3.1.** Buscá el argumento de unicidad y fijate qué pide saber en el borde. El método de las imágenes no es un truco: se apoya entero en ese teorema.
+**Tong 2.4.2.** Buscá el argumento de unicidad y fijate qué pide saber en el borde. El método de las imágenes de Feynman 6 no es un truco: se apoya entero en ese teorema.
 
 ### Problema 2. La nube que se mide desde el suelo
 
@@ -116,23 +131,23 @@ Junta la superposición, el suelo como conductor, las cargas imagen y la energí
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 17 | Olver | Cap. 1, qué es una ecuación en derivadas parciales | Qué cuenta como solución, y qué hay que dar además de la ecuación | No, pero alcanza una lectura rápida |
-| 18 | Olver | 2.1 y 2.2: ondas quietas, transporte y ondas que viajan | El caso más simple: algo que se mueve sin cambiar de forma | No |
-| 19 | Olver | 2.3, transporte no lineal y choques | Qué pasa cuando lo de atrás alcanza a lo de adelante, como en un embotellamiento | Sí |
-| 20 | Olver | 2.4, la ecuación de onda y la fórmula de d'Alembert | Las ondas de la etapa 1, ahora con la solución entera en una línea | No |
-| 21 | Olver | 3.1 y 3.2: por qué aparecen los senos, series de Fourier | De un anillo que se enfría a la idea de sumar ondas | No |
-| 22 | Olver | 3.3 y 3.4: derivar, integrar y cambiar de escala | Qué operaciones se pueden hacer término a término y cuáles rompen la serie | No |
-| 23 | Olver | 3.5, convergencia | Tres maneras distintas de «dar lo mismo». Es la parte de matemática por sí misma | No, aunque las demostraciones más largas pueden esperar una segunda pasada |
+| 17 | Apostol II | Cap. 9, el comienzo: ecuaciones en derivadas parciales de primer orden y la ecuación de onda en una dimensión | Algo que se mueve sin cambiar de forma, y las ondas de la etapa 1 con la solución entera en una línea | No |
+| 18 | Simmons | § 33, los coeficientes de Fourier | De dónde sale cada coeficiente | No |
+| 19 | Simmons | § 34, el problema de la convergencia; apéndice A del cap. 6, un teorema de convergencia | Cuándo la suma da de verdad la función, y qué da en un salto | No. El apéndice puede esperar una segunda pasada |
+| 20 | Simmons | § 35 y 36: funciones pares e impares, otros intervalos | Elegir entre senos y cosenos. El problema vive de esto | No |
+| 21 | Simmons | § 37, funciones ortogonales | Los senos son perpendiculares entre sí, como flechas | No. Es el corazón de la fase |
+| 22 | Simmons | § 38, convergencia en media | Otra manera de «dar lo mismo», la que después usa la cuántica | No |
+| 23 | Skinner (gratis) | 1.4, una primera mirada a la convergencia | Qué pasa al derivar y al integrar término a término, y por qué los saltos dejan ecos | No |
 
-**Por qué cambiás de libro.** Griffiths planteó la ecuación de Laplace y en la sección que sigue la va a resolver sumando infinitos senos. Olver explica de dónde salen y cuándo esa suma está permitida. Griffiths vuelve en la fase 4.
+**Por qué cambiás de libro.** La fase 2 planteó la ecuación de Laplace, y la 4 la va a resolver sumando infinitos senos. Acá se ve de dónde salen y cuándo esa suma está permitida. Apostol abre con la ecuación de onda, Simmons hace todo el trabajo y Skinner agrega qué tan rápido se achican los coeficientes.
 
 ### Qué buscar
 
-**Olver 3.1.** Compará con los modos normales de la etapa 2. ¿Qué hace acá el papel de la matriz, y qué el de los autovectores?
+**Apostol II, 9.** La solución de d'Alembert son dos ondas que viajan. Buscá dónde entran la forma y la velocidad iniciales.
 
-**Olver 3.2.** Los coeficientes son productos interiores. Tené a mano Apostol II, capítulo 1: es la misma proyección, con funciones en vez de flechas.
+**Simmons, § 37.** Compará con los modos normales de la etapa 2. Los coeficientes son productos interiores: es la misma proyección de Apostol II, capítulo 1, con funciones en vez de flechas.
 
-**Olver 3.5.** Hacé una función con un salto y seguila en las tres convergencias. Anotá también cómo se achican los coeficientes según cuán suave sea la función.
+**Simmons, § 34 y 38.** Hacé una función con un salto y seguila en los dos sentidos de convergencia. En Skinner 1.4, anotá cómo se achican los coeficientes según cuán suave sea.
 
 ### Problema 3. Los fantasmas de una foto comprimida
 
@@ -143,26 +158,27 @@ Junta los coeficientes de una función con saltos, la extensión par y las disti
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 24 | Olver | 4.1, difusión y calor | El método de separar variables, en una barra que se enfría | No |
-| 25 | Olver | 4.2, la ecuación de onda en un intervalo | La cuerda de King, con condiciones iniciales cualesquiera | Sí, si podés escribir cómo se mueve una cuerda soltada con cualquier forma |
-| 26 | Olver | 4.3, las ecuaciones de Laplace y Poisson en el plano | La teoría de lo que Griffiths usa en la lectura 28 | No |
-| 27 | Olver | 4.4, clasificación | Por qué el calor, las ondas y el equilibrio se comportan tan distinto | No, pero alcanza con la idea de cada tipo |
-| 28 | Griffiths | 3.3.1, separación en coordenadas cartesianas | Volver a la física con la herramienta lista | No |
-| 29 | Griffiths | 3.3.2, separación en coordenadas esféricas | En una esfera, los polinomios de Legendre hacen el papel de los senos | No |
-| 30 | Griffiths | 3.4, desarrollo multipolar | De lejos, cualquier distribución es una carga, después un dipolo, después… | No |
-| 31 | Feynman II | 12, Análogos electrostáticos (*Electrostatic analogs*) | La misma ecuación con otros nombres: calor, membranas, fluidos | Sí, pero ayuda en el problema |
+| 24 | Simmons | § 39 y 40: introducción, autovalores, la cuerda que vibra | Separar variables, en la cuerda de King. Aparece la palabra autovalor, ahora para funciones | No |
+| 25 | Simmons | § 41, la ecuación del calor | El mismo método, en una barra que se enfría | No |
+| 26 | Simmons | § 42, el problema de Dirichlet en un círculo y la integral de Poisson | Lo que hay adentro, a partir de lo que pasa en el borde | No. Es el corazón de la fase |
+| 27 | Simmons | § 43, problemas de Sturm–Liouville | Por qué siempre aparecen funciones perpendiculares | No |
+| 28 | Skinner (gratis) | 9.2.1, clasificación; 4.2, el calor como algo que alisa, sin la 4.2.1 | Por qué el calor, las ondas y el equilibrio se comportan tan distinto | No, pero alcanza con la idea de cada tipo |
+| 29 | Simmons | § 44 y 45: los polinomios de Legendre y sus propiedades | En una esfera hacen el papel de los senos | No. Si el comienzo del § 44 pide series que no leíste, tomá los polinomios como dados |
+| 30 | Simmons | Cap. 8, apéndice A, polinomios de Legendre y teoría del potencial | Resolver a Laplace en una esfera | No |
+| 31 | Tong | 2.2.2 y 2.2.3: el dipolo, distribuciones generales de carga | De lejos, cualquier distribución es una carga, después un dipolo, después… | No |
+| 32 | Feynman II | 12, Análogos electrostáticos (*Electrostatic analogs*) | La misma ecuación con otros nombres: calor, membranas, fluidos | Sí, pero ayuda en el problema |
 
-**Por qué cambiás de libro.** Olver resuelve en general y Griffiths, enseguida, en un caso con cargas. Feynman cierra mostrando cuántas cosas distintas acabás de resolver.
+**Por qué cambiás de libro.** Simmons hace el camino completo, de la cuerda a la esfera. Tong lo usa enseguida con cargas. Feynman cierra mostrando cuántas cosas distintas acabás de resolver.
 
-**Una deuda.** Griffiths usa los polinomios de Legendre casi sin decir de dónde salen. La respuesta completa llega en la etapa 7, con Olver 12. Si no querés esperar, está en la sección 3.3.1 de las notas de Skinner.
+**Si los § 44 y 45 se te hacen cuesta arriba,** Skinner 3.3 cuenta lo mismo desde cero y en pocas páginas.
 
 ### Qué buscar
 
-**Olver 4.1.** Seguí un detalle fino y uno grueso de la temperatura inicial. ¿Cuál desaparece primero? Eso explica por qué el calor alisa y no tiene marcha atrás.
+**Simmons, § 41.** Seguí un detalle fino y uno grueso de la temperatura inicial. ¿Cuál desaparece primero? Eso explica por qué el calor alisa y no tiene marcha atrás.
 
-**Olver 4.3.** Buscá la propiedad del promedio y el principio del máximo. Después volvé a Griffiths 3.1: ahí ya los habías visto, sin esos nombres.
+**Simmons, § 42.** Poné el punto en el centro del círculo y mirá qué queda de la integral de Poisson. ¿Qué dice sobre el valor en el centro? ¿Puede haber un máximo adentro?
 
-**Griffiths 3.4.** Fijate qué cambia si movés el origen. Una propiedad que depende de dónde te parás merece desconfianza.
+**Tong 2.2.3.** Fijate qué cambia si movés el origen. Una propiedad que depende de dónde te parás merece desconfianza.
 
 ### Problema 4. El corazón visto desde la piel
 
@@ -173,19 +189,18 @@ Junta el dipolo, la separación en esféricas y un borde del que no sale corrien
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 32 | Griffiths | 4.1, polarización | Qué le hace un campo a un átomo, y a una molécula ya torcida | No |
-| 33 | Griffiths | 4.2, el campo de un objeto polarizado | Muchos dipolos chicos equivalen a cargas en la superficie y adentro | No |
-| 34 | Griffiths | 4.3, el desplazamiento eléctrico | Un campo que sólo mira las cargas que pusiste vos | No. La 4.3.4 se puede saltear |
-| 35 | Griffiths | 4.4.1 y 4.4.2: dieléctricos lineales y problemas de borde | El caso más común. Vuelve la ecuación de Laplace, con dos materiales | No |
-| 36 | Griffiths | 4.4.3 y 4.4.4: energía y fuerzas en dieléctricos | Cuánto cuesta poner una carga en un medio, y por qué el material es atraído | No |
+| 33 | Halliday–Resnick–Krane II | 29-6, un aislante en un campo; 30, capacitancia, sobre todo 30-5 y 30-6 | Qué se mide: metés un aislante entre dos placas y entra más carga | Sí, si podés decir qué cambia con la batería conectada y qué con la batería suelta |
+| 34 | Feynman II | 10, Dieléctricos (*Dielectrics*) | Muchos dipolos chicos equivalen a cargas en la superficie y adentro | No |
+| 35 | Tong | 7.1, campos eléctricos en la materia | El desplazamiento: un campo que sólo mira las cargas que pusiste vos | No |
+| 36 | Feynman II | 11, Dentro de los dieléctricos (*Inside dielectrics*) | Qué campo siente una molécula rodeada de otras | No. La parte sobre cristales, sí |
 
-**Por qué no cambiás de libro.** Es el dipolo de la lectura 30, repetido muchas veces, y la ecuación de Laplace con un borde más. Los otros libros descansan.
+**Por qué cambiás de libro.** Halliday muestra el efecto, Feynman lo explica desde los átomos y Tong lo deja escrito con las ecuaciones que vas a usar en la etapa 7.
 
 ### Qué buscar
 
-**Griffiths 4.2.** Las cargas ligadas no son un artificio. Dibujá una fila de dipolos y buscá dónde no se cancelan.
+**Feynman II, 10.** Las cargas ligadas no son un artificio. Dibujá una fila de dipolos y buscá dónde no se cancelan.
 
-**Griffiths 4.3.** El desplazamiento cumple una ley de Gauss, pero su rotor puede no ser nulo. Buscá la advertencia y pensá un caso en que confundirlo con el campo te haga equivocar.
+**Tong 7.1.2.** El desplazamiento cumple una ley de Gauss, pero su rotor puede no ser nulo. Pensá un caso en que confundirlo con el campo te haga equivocar.
 
 ### Problema 5. La sal que el agua deshace
 
@@ -196,20 +211,21 @@ Junta la polarización, el desplazamiento y la energía en un dieléctrico.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 37 | Griffiths | 5.1, la ley de fuerza de Lorentz | Una fuerza que dobla el camino y nunca hace trabajo | No |
-| 38 | Griffiths | 5.2, la ley de Biot–Savart | El campo de una corriente que no cambia | No |
-| 39 | Griffiths | 5.3, divergencia y rotor del campo magnético | La ley de Ampère. El campo eléctrico brota; éste da vueltas | No |
-| 40 | Griffiths | 5.4, el potencial vector | Como el campo magnético no brota de ningún lado, es el rotor de otro campo | No |
+| 37 | Halliday–Resnick–Krane II | 32 y 33: el campo magnético, el campo de una corriente | Una fuerza que dobla el camino y nunca hace trabajo | Sí, si sabés por qué una partícula da vueltas en un campo parejo y qué radio tiene |
+| 38 | Feynman II | 13, Magnetostática (*Magnetostatics*) | La ley de Ampère. El campo eléctrico brota; éste da vueltas | No |
+| 39 | Feynman II | 14, El campo magnético en diversas situaciones (*The magnetic field in various situations*) | Como el campo magnético no brota de ningún lado, es el rotor de otro campo | No |
+| 40 | Tong | 3.2 y 3.3: el potencial vector, dipolos magnéticos | Lo mismo con cuidado: cuánta libertad hay al elegir el potencial. El dipolo lo usa el problema | No. La 3.2.4, sí |
 | 41 | Feynman II | 15, El potencial vector (*The vector potential*) | Preguntarse si ese potencial es real o un truco de cálculo | No. Si nombra cuántica o campos que cambian, seguí de largo |
-| 42 | Feynman II y Goldstein | Feynman II, 19, El principio de mínima acción; después releé Goldstein 1.5 | La mínima acción de la etapa 2, contada con campos. En Goldstein, la fuerza magnética que habías tomado como dada | Goldstein, sí, si ya sabés qué lagrangiano da la fuerza de Lorentz |
+| 42 | Tong | 5.5.1, partículas no relativistas | Qué lagrangiano da la fuerza magnética. En la etapa 2 la habías tomado como dada | No. Son dos páginas |
+| 43 | Feynman II | 19, El principio de mínima acción (*Principle of least action*) | La mínima acción de la etapa 2, contada con campos | No |
 
-**Por qué cambiás de libro.** Griffiths presenta el potencial vector como herramienta. Feynman discute qué significa, con el formalismo fresco. Y Goldstein 1.5 había quedado a medias: recién con este potencial se entiende.
+**Por qué cambiás de libro.** Halliday y Feynman arman la ley. Tong ordena el potencial vector y muestra que entra en la mecánica de Lagrange. Si tenés Goldstein, releé la 1.5 junto con la lectura 42.
 
 ### Qué buscar
 
-**Griffiths 5.3.** Tené a mano Marsden–Tromba 8.2. Compará con la fase 2, renglón por renglón: qué ley habla de flujo, cuál de circulación, cuál es nula.
+**Feynman II, 13.** Tené a mano Marsden–Tromba 8.2. Compará con la fase 2, renglón por renglón: qué ley habla de flujo, cuál de circulación, cuál es nula.
 
-**Griffiths 5.4.** Muchos potenciales dan el mismo campo. Escribí dos distintos para un campo uniforme y encontrá qué los une.
+**Tong 3.2.2.** Muchos potenciales dan el mismo campo. Escribí dos distintos para un campo uniforme y encontrá qué los une.
 
 **Feynman II, 15.** Pensá en una bobina larguísima. Afuera el campo es nulo y el potencial no. Ahora volvé a la duda de la lectura 6, la región con un agujero.
 
@@ -222,19 +238,20 @@ Junta la fuerza de Lorentz, el potencial vector de un dipolo y una coordenada c�
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 43 | Griffiths | 6.1, magnetización | Tres maneras en que un material responde a un imán | No |
-| 44 | Griffiths | 6.2, el campo de un objeto magnetizado | Muchas corrientes chicas equivalen a una que corre por la superficie | No |
-| 45 | Griffiths | 6.3, el campo auxiliar H | El papel que hacía el desplazamiento, ahora con corrientes | No |
-| 46 | Griffiths | 6.4, medios lineales y no lineales | De un material que apenas responde a uno que recuerda lo que le pasó | No |
-| 47 | Goldstein | 5.9, cargas que giran en un campo magnético | Un imán atómico no se alinea: gira como un trompo. Vuelve con el espín, en la etapa 6 | Sí, si la leíste en la etapa 2 |
+| 44 | Halliday–Resnick–Krane II | 35, propiedades magnéticas de los materiales | Tres maneras de responder a un imán, y la fuerza sobre un dipolo cuando el campo no es parejo | No. El problema vive de la 35-2 |
+| 45 | Feynman II | 34, El magnetismo de la materia (*The magnetism of matter*) | Un imán atómico no se alinea: gira como un trompo. Y por qué la física clásica no alcanza para explicar un imán | No. Si aparece cuántica, seguí de largo |
+| 46 | Tong | 7.2, campos magnéticos en la materia | Muchas corrientes chicas equivalen a una que corre por la superficie. El campo H hace el papel que hacía el desplazamiento | No |
+| 47 | Feynman II | 36, Ferromagnetismo (*Ferromagnetism*) | De un material que apenas responde a uno que recuerda lo que le pasó | No. Lo cuántico del final, sí |
 
-**Por qué cambiás de libro.** Cambiás una sola vez, al final. El capítulo de Griffiths no pide nada nuevo: repite la forma de la fase 5. Goldstein cierra algo pendiente, porque la 5.9 usaba el campo magnético antes de que lo estudiaras.
+**Por qué cambiás de libro.** Es la misma escalera de la fase 5: lo que se mide, lo que hacen los átomos, las ecuaciones. Feynman tiene en el medio el capítulo 35: se saltea, porque necesita el espín, de la etapa 6.
 
 ### Qué buscar
 
-**Griffiths 6.1.** Buscá qué signo tiene la fuerza sobre cada tipo de material cuando el campo no es parejo. De ese signo depende todo el problema.
+**Halliday 35-2.** Buscá qué signo tiene la fuerza sobre cada tipo de material cuando el campo no es parejo. De ese signo depende todo el problema.
 
-**Griffiths 6.2 y 6.3.** Poné al lado tus notas de la fase 5 y armá un diccionario. Marcá dónde se rompe el parecido.
+**Feynman II, 34.** Compará el giro del imán atómico con el trompo de la etapa 2. ¿Qué hace el papel del peso?
+
+**Tong 7.2.** Poné al lado tus notas de la fase 5 y armá un diccionario. Marcá dónde se rompe el parecido.
 
 ### Problema 7. La rana que flota
 
@@ -245,22 +262,23 @@ Junta la fuerza sobre un material, la respuesta de cada tipo y lo que Laplace pr
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 48 | Griffiths | 7.1, fuerza electromotriz | Qué empuja a las cargas por un cable, y qué pasa si el cable se mueve | No |
-| 49 | Griffiths | 7.2.1 y 7.2.2: ley de Faraday, el campo eléctrico inducido | Un campo eléctrico que da vueltas. Se termina el potencial de la fase 2 | No |
-| 50 | Griffiths | 7.2.3 y 7.2.4: inductancia, energía del campo magnético | Por qué una corriente se resiste a cambiar, y dónde guarda su energía | No |
-| 51 | Griffiths | 7.3.1–7.3.3, las ecuaciones de Maxwell | El término que faltaba, y por qué la carga no se conservaba sin él. Es la cima de la etapa | No |
-| 52 | Griffiths | 7.3.4–7.3.6: carga magnética, Maxwell en la materia, condiciones de borde | Las mismas ecuaciones, listas para usar. La etapa 7 empieza a trabajar con ellas | La 7.3.4, sí |
-| 53 | Griffiths | 7.4, el campo de un imán que gira | Un caso para mirar entero | Sí |
+| 48 | Halliday–Resnick–Krane II | 31-1 y 31-2, corriente y fuerza electromotriz; 34, la ley de inducción de Faraday | Qué empuja a las cargas por un cable, y qué pasa si el cable se mueve | Sí, si podés decir para qué lado circula la corriente cuando acercás un imán a un anillo |
+| 49 | Feynman II | 16, Corrientes inducidas (*Induced currents*) | Un campo eléctrico que da vueltas. Se termina el potencial de la fase 2 | No |
+| 50 | Feynman II | 17, Las leyes de la inducción (*The laws of induction*) | Una sola ley para dos fenómenos distintos | No |
+| 51 | Halliday–Resnick–Krane II | 36-1 a 36-4: inductancia, energía del campo magnético | Por qué una corriente se resiste a cambiar, y dónde guarda su energía. El problema la usa | Sí, si podés deducir la inductancia de una bobina |
+| 52 | Feynman II | 18, Las ecuaciones de Maxwell (*The Maxwell equations*) | El término que faltaba, y por qué la carga no se conservaba sin él. Es la cima de la etapa | No |
+| 53 | Tong | 4.3 y 4.3.1, la luz; 7.3 hasta 7.3.1, Maxwell en la materia | De las ecuaciones a una onda, y las mismas ecuaciones listas para la etapa 7 | No |
+| 54 | Feynman II | 24, Guías de ondas (*Waveguides*), sólo el comienzo, sobre la línea de transmisión | Un cable largo como medio donde viaja una onda | Sí, pero es la mejor preparación para el problema |
 
-**Por qué no cambiás de libro.** La matemática son los teoremas de Stokes y de Gauss, otra vez. Los capítulos siguientes de Griffiths no se leen: esos temas llegan en las etapas 7 y 8, con Zangwill.
+**Por qué cambiás de libro.** La matemática son los teoremas de Stokes y de Gauss, otra vez. Halliday da los aparatos; Feynman, el argumento; Tong, la forma final. Las ondas y la radiación en serio llegan en las etapas 7 y 8, con Zangwill.
 
 ### Qué buscar
 
-**Griffiths 7.1 y 7.2.** Hay dos casos que dan el mismo número: se mueve el cable o cambia el campo. Preguntate en cada uno qué fuerza empuja a la carga.
+**Feynman II, 17.** Hay dos casos que dan el mismo número: se mueve el cable o cambia el campo. Preguntate en cada uno qué fuerza empuja a la carga.
 
-**Griffiths 7.3.2.** Tomá la divergencia de la ley de Ampère antes de leer cómo se corrige. Encontrá vos el problema.
+**Feynman II, 18.** Antes de leerlo, tomá la divergencia de la ley de Ampère. Encontrá vos el problema.
 
-**Griffiths 7.3.3.** Sin cargas ni corrientes, combiná las ecuaciones hasta que quede una sola para el campo eléctrico. Compará con Olver 2.4. ¿A qué velocidad viaja?
+**Tong 4.3.** Sin cargas ni corrientes, combiná las ecuaciones hasta que quede una sola para el campo eléctrico. Compará con Apostol II, 9. ¿A qué velocidad viaja?
 
 ### Problema 8. El cable cortado bajo la vereda
 
@@ -271,23 +289,25 @@ Junta la capacidad, la inductancia, un dieléctrico y la ecuación de onda.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 54 | Olver | 6.1, funciones generalizadas | La delta de la lectura 10, ahora definida como corresponde | No |
-| 55 | Olver | 6.2, funciones de Green en una dimensión | La respuesta a una fuente puntual sirve para armar cualquier otra | No |
-| 56 | Olver | 6.3, funciones de Green en el plano | El método de las imágenes vuelve, y se entiende qué calculaba | No |
-| 57 | Olver | 7.1, la transformada de Fourier | Qué queda de las series cuando no hay bordes ni períodos | No |
-| 58 | Olver | 7.2, derivadas e integrales | Una ecuación diferencial se vuelve una cuenta de álgebra | No |
-| 59 | Olver | 7.3, funciones de Green y convolución | Las dos ideas de la fase, juntas | No |
-| 60 | Olver | 7.4, la transformada en espacios de Hilbert | La energía repartida en frecuencias, y la desigualdad que en la etapa 6 será la de incertidumbre | No. Los detalles de Hilbert vuelven en la etapa 11 |
+| 55 | Simmons | Cap. 9, § 48–50, 52 y 53: transformada de Laplace, convolución, escalón e impulso | La respuesta a un golpe, en una ecuación con el tiempo. Con ella se arma la respuesta a cualquier empujón | No |
+| 56 | Skinner (gratis) | 6, funciones generalizadas | La delta de la lectura 12, ahora definida como corresponde | No. La 6.3, por arriba |
+| 57 | Skinner | 7.1 a 7.5, funciones de Green para ecuaciones ordinarias | Lo mismo en el espacio: dónde golpeás y dónde mirás | No |
+| 58 | Skinner | 8.1 y 8.2: transformada de Fourier, inversión, Parseval | Qué queda de las series cuando no hay bordes ni períodos. Una ecuación diferencial se vuelve una cuenta de álgebra | No |
+| 59 | Skinner | 8.3 y 8.4: la transformada de la delta, sistemas lineales | Las dos ideas de la fase, juntas | No. La 8.5 es para quien va a programar |
+| 60 | Skinner | 10.1, la ecuación del calor; 4.2.1, el cable transatlántico | Un golpe de calor que se desparrama | No, pero hacé el problema antes de leer la 4.2.1: cuenta el final |
+| 61 | Skinner | 10.3 y 10.4: la ecuación de Poisson, el método de las imágenes | El método de las imágenes vuelve, y se entiende qué calculaba | No. Es el cierre de la fase 2 |
 
-**Por qué cambiás de libro.** Griffiths usó tres cosas sin demostrarlas: la delta, las imágenes y la fuente puntual. Olver las ordena. Va último porque ya tenés los ejemplos; antes sería una lista de definiciones. El capítulo 5, sobre métodos numéricos, se saltea.
+**Por qué cambiás de libro.** La etapa usó tres cosas sin demostrarlas: la delta, las imágenes y la fuente puntual. Simmons abre con el caso más fácil, un golpe en el tiempo. Skinner lo lleva al espacio. Va último porque ya tenés los ejemplos.
 
 ### Qué buscar
 
-**Olver 6.1.** Seguí la derivada de una función con un salto. Después reconocé en Griffiths las cargas en una superficie, que hacían saltar el campo.
+**Simmons, § 52 y 53.** Leé la convolución como una suma de golpes atrasados. ¿Por qué el efecto de hoy depende sólo del tiempo que pasó desde cada uno?
 
-**Olver 6.2.** Buscá la simetría entre el punto donde golpeás y el punto donde mirás. Decila con palabras, sobre una cuerda.
+**Skinner 6.** Seguí la derivada de una función con un salto. Después reconocé las cargas en una superficie, que hacían saltar el campo.
 
-**Olver 7.4.** Un pulso corto necesita muchas frecuencias. Ya lo habías visto con King, en los grupos de ondas. Acá está el teorema.
+**Skinner 7.2.** Buscá la simetría entre el punto donde golpeás y el punto donde mirás. Decila con palabras, sobre una cuerda.
+
+**Skinner 8.1.** Hacé la transformada de un pulso cada vez más corto. Necesita cada vez más frecuencias. Ya lo habías visto con King, en los grupos de ondas.
 
 ### Problema 9. El telegrama que llega borroso
 
@@ -296,7 +316,7 @@ Junta la respuesta a un golpe, la transformada de Fourier y la convolución. La 
 
 ## Qué viene después
 
-La etapa 4 usa estas series para perturbar los movimientos de Goldstein, y sigue con el caos y el análisis real. Los libros de ésta no se cierran: Olver 11 y 12 abren la etapa 7, y ahí empieza también Zangwill, que lleva las ecuaciones de Maxwell hasta la luz.
+La etapa 4 usa estas series para perturbar los movimientos de la etapa 2, y sigue con el caos y el análisis real. En la 7 empieza Zangwill, que lleva las ecuaciones de Maxwell hasta la luz.
 
 ---
 

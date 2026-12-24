@@ -1,10 +1,32 @@
 # Etapa 2: qué leer, libro en mano
 
-La etapa empieza en **Goldstein, sección 1.1**, y termina en el **capítulo 4 de Gelfand y Fomin**. Goldstein es el hilo. Los otros libros entran justo antes de que él use su matemática. Son 61 lecturas en nueve fases.
+La etapa empieza en **Goldstein, sección 1.1**, y termina en su **capítulo 10**. Goldstein es el hilo, y es el único libro que no tenés. Marsden–Tromba, Apostol II, Simmons y Feynman I entran justo antes de que él use su matemática. Son 61 lecturas en nueve fases.
 
 Al terminar vas a poder mirar un mismo movimiento de tres maneras: con fuerzas, como una curva elegida entre todas y como un flujo en el espacio de fases.
 
 Empezá por la [fase 1](#fase-1-elegir-las-coordenadas): dos secciones de Goldstein sobre algo que ya conocés.
+
+## Los libros de la etapa
+
+| Libro | ¿Lo tenés? | Qué hace acá | Si no lo tenés |
+|---|---|---|---|
+| Marsden–Tromba | Sí | Varias variables, multiplicadores, integrales múltiples | — |
+| Apostol II | Sí | Matrices y autovalores | — |
+| Simmons | Sí | El cálculo de variaciones | — |
+| Feynman I | Sí | La luz que elige el camino más rápido | — |
+| **Goldstein** | No. **Es el que conviene comprar** | La mecánica entera, de Lagrange a Hamilton–Jacobi. Se usa en 44 de las 61 lecturas y vuelve en las etapas 4 y 8 | Cada fase dice qué leer gratis en su lugar |
+| Gelfand y Fomin | No. No hace falta | Para ir más a fondo: los lemas demostrados, los extremos libres, qué quiere decir que dos curvas estén cerca | Simmons alcanza para todo lo que sigue |
+
+**Por qué Goldstein sí.** Ninguno de tus libros llega a esta mecánica: Simmons le dedica un apéndice. Es además el que querías conservar, por su profundidad.
+
+**La etapa se puede hacer entera sin comprarlo,** con cuatro textos en inglés que sus autores o su editorial publican gratis:
+
+- **Tong:** [*Classical Dynamics*](https://davidtong.org/teaching/classical-dynamics/).
+- **Tong, primer curso:** [*Dynamics and Relativity*](https://davidtong.org/teaching/dynamics-and-relativity/).
+- **Stewart:** [notas de mecánica clásica del MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/). Llegan más lejos que Tong en las fases 8 y 9.
+- **Sussman y Wisdom:** [*Structure and Interpretation of Classical Mechanics*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/9579/sicm_edition_2.zip/toc.html). Tiene una notación propia y programas. Acá es sólo un apoyo.
+
+**Qué se pierde sin Goldstein.** Un solo libro, con una sola notación y el paso tranquilo. También algunos temas: el teorema del virial (3.4), el movimiento de Kepler según el reloj (3.8), las vibraciones forzadas con muchos modos (6.5) y la mínima acción de 8.6.
 
 ## Las nueve fases
 
@@ -16,9 +38,9 @@ Empezá por la [fase 1](#fase-1-elegir-las-coordenadas): dos secciones de Goldst
 | 4. Girar es una matriz | 8 | Componer giros y describir lo que se ve desde algo que gira | El telescopio que cambia de blanco |
 | 5. El cuerpo que gira | 8 | Prever cómo se mueve un cuerpo rígido, y cuándo es estable | El teléfono que da media vuelta de más |
 | 6. Todo vibra cerca del equilibrio | 6 | Encontrar los modos de cualquier sistema cerca del equilibrio | El rascacielos y la bola de acero |
-| 7. El espacio de fases | 5 | Pasar de Lagrange a Hamilton y leer un movimiento como un dibujo | El espejismo en la ruta |
+| 7. El espacio de fases | 6 | Pasar de Lagrange a Hamilton y leer un movimiento como un dibujo | El espejismo en la ruta |
 | 8. Cambiar de variables sin romper nada | 6 | Reconocer qué cambios conservan la mecánica, y qué dejan igual | El haz que no se deja apretar |
-| 9. Resolver sin seguir el movimiento | 7 | Obtener las frecuencias de un sistema sin calcular su trayectoria | La bolita en el tazón |
+| 9. Resolver sin seguir el movimiento | 6 | Obtener las frecuencias de un sistema sin calcular su trayectoria | La bolita en el tazón |
 
 ## Cómo se usa
 
@@ -31,15 +53,17 @@ Empezá por la [fase 1](#fase-1-elegir-las-coordenadas): dos secciones de Goldst
 | Libro | A qué edición corresponden los números |
 |---|---|
 | Goldstein, Poole y Safko, *Classical Mechanics* | 3.ª en inglés |
-| Gelfand y Fomin, *Calculus of Variations* | La inglesa, que publica Dover. Los § siguen de largo de un capítulo a otro |
 | Marsden y Tromba, *Cálculo vectorial* | 6.ª en inglés |
 | Apostol, *Calculus* II | 2.ª |
+| Simmons, *Ecuaciones diferenciales* | 3.ª en inglés |
+| Feynman I | El original en inglés |
+| Gelfand y Fomin, *Calculus of Variations*, optativo | La inglesa, que publica Dover. Los § siguen de largo de un capítulo a otro |
 
 Los títulos en castellano son traducción propia. Si algo no coincide con tu libro, buscá por tema.
 
-**Ojo con el Goldstein en castellano.** El de Reverté es de 1987, anterior a la 3.ª edición. Sirve, pero guiate por los temas y no por los números.
+**Si tu Simmons no llega al capítulo 12,** es una edición más vieja: buscá «cálculo de variaciones» en el índice.
 
-**Si no conseguís Goldstein,** David Tong publica gratis sus [notas de dinámica clásica](https://davidtong.org/teaching/classical-dynamics/), en inglés. Son más cortas y cubren casi todo el camino.
+**Ojo con el Goldstein en castellano.** El de Reverté es de 1987, anterior a la 3.ª edición. Sirve para esta etapa, pero guiate por los temas y no por los números. Si vas a comprar uno, que sea la 3.ª: la etapa 4 usa un capítulo que quizá no esté en la otra.
 
 ## Antes de empezar
 
@@ -64,6 +88,8 @@ La etapa cuenta con la mecánica, las ecuaciones diferenciales y los osciladores
 | 5 | Goldstein | 1.5, potenciales que dependen de la velocidad y función de disipación | Hasta dónde llega el método cuando hay rozamiento o magnetismo. La fuerza magnética tomala como dada: se estudia en la etapa 3 | No, pero alcanza una lectura rápida |
 | 6 | Goldstein | 1.6, aplicaciones sencillas | Ver la receta funcionando | No |
 
+**Sin Goldstein.** Lectura 1: Tong 1.2 y 1.3. Lectura 4: Tong 2.2 y 2.3, y Stewart 1.4, que sí parte de d'Alembert. Lectura 5: Tong 2.5.7 y el rozamiento de Stewart 1.4. Lectura 6: Tong 2.5.1 y 2.5.2.
+
 **Por qué cambiás de libro.** Empezás por la física, para saber qué falta. Marsden–Tromba entra después de 1.2 porque desde 1.3 las coordenadas dejan de ser $x$, $y$, $z$.
 
 ### Qué buscar
@@ -79,24 +105,30 @@ Junta un vínculo que se mueve, las ecuaciones de Lagrange y el oscilador forzad
 
 ## Fase 2. Elegir entre todas las curvas
 
-Esta fase tiene en la aplicación una [unidad propia](../../../../content/programs/physics-mathematics/program.yaml), con preguntas para antes y después de leer. El orden es el mismo; acá se agrega una sola lectura, la 9.
+La matemática sale de Simmons, que ya tenés. Goldstein vuelve cuando la ecuación de Euler está en la mano.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 7 | Gelfand–Fomin | Cap. 1, § 1–3: funcionales, espacios de funciones, primera variación | Derivar respecto de una curva entera | No. El lema 3 del § 3, sí |
-| 8 | Gelfand–Fomin | Cap. 1, § 4 y § 6–8: ecuación de Euler, extremos libres, derivada variacional, cambio de coordenadas | La ecuación que en mecánica se va a llamar de Lagrange, demostrada | No. El § 5 queda para la etapa 8 |
-| 9 | Marsden–Tromba | 3.4, extremos con condiciones y multiplicadores de Lagrange | El § 12 hace lo mismo con curvas. Conviene verlo antes con puntos | Sí, si podés decir por qué los dos gradientes quedan paralelos |
-| 10 | Gelfand–Fomin | Cap. 2, § 9 y § 12: varias funciones, condiciones | Un sistema tiene varias coordenadas, y a veces está atado | No. Los § 10 y 11, sí |
-| 11 | Goldstein | 2.1–2.3, principio de Hamilton | La mecánica entera en una frase. Volvés a las ecuaciones de la fase 1 por otro camino | No. La deducción del comienzo de 2.2, sí: ya la hiciste mejor |
+| 7 | Simmons | § 66 y 67: los problemas típicos, la ecuación de Euler para un extremo | Derivar respecto de una curva entera. La ecuación que sale es la que en mecánica se llama de Lagrange | No. Es el corazón de la fase |
+| 8 | Marsden–Tromba | 3.4, extremos con condiciones y multiplicadores de Lagrange | El § 68 hace lo mismo con curvas. Conviene verlo antes con puntos | Sí, si podés decir por qué los dos gradientes quedan paralelos |
+| 9 | Simmons | § 68, problemas isoperimétricos | Elegir la mejor curva cuando hay una condición que cumplir | No |
+| 10 | Simmons | Cap. 12, apéndice B, el principio de Hamilton y sus consecuencias | El puente: la ecuación de Euler, aplicada a un movimiento | No. Es corto |
+| 11 | Goldstein | 2.1–2.3, principio de Hamilton | La mecánica entera en una frase, ahora con varias coordenadas. Volvés a las ecuaciones de la fase 1 por otro camino | No. La deducción del comienzo de 2.2, sí: es la del § 67 |
 | 12 | Goldstein | 2.4, sistemas con vínculos | Los multiplicadores son las fuerzas de vínculo. **La segunda mitad tiene un error**: mirá abajo | No |
 | 13 | Goldstein | 2.5–2.7, ventajas del método, simetrías y energía | Leer lo que se conserva sin resolver el movimiento | No. Los circuitos de 2.5, sí |
-| 14 | Texto propio | [El teorema de Noether, con todas sus hipótesis](../../../../content/programs/physics-mathematics/activities/noether-theorem.yaml) | La versión completa. Goldstein la deja para el capítulo 13 y Gelfand–Fomin para el 4 | No |
+| 14 | Texto propio | [El teorema de Noether, con todas sus hipótesis](../../../../content/programs/physics-mathematics/activities/noether-theorem.yaml) | La versión completa. Goldstein la deja para el capítulo 13 | No |
 
-**Por qué cambiás de libro.** Goldstein necesita el cálculo de variaciones y lo explica rápido. Gelfand–Fomin lo demuestra. Por eso se leen sus dos primeros capítulos en el medio, y recién después vuelve la física.
+**Sin Goldstein.** Lectura 11: Tong 2.1. Lectura 12: Stewart 1.5, desde los multiplicadores. Lectura 13: Tong 2.4 y Stewart 1.3.
+
+**Por qué cambiás de libro.** Goldstein necesita el cálculo de variaciones y lo explica rápido. Simmons lo arma con calma y con problemas que se pueden dibujar. Marsden–Tromba se mete en el medio para que los multiplicadores no aparezcan de la nada.
+
+**Para ir más a fondo.** Si algún día tenés Gelfand y Fomin, los capítulos 1 y 2 tratan con todo el rigor el paso de una integral nula a un integrando nulo, y en qué sentido dos curvas están cerca. Agregan los extremos libres. La aplicación tiene tres pasos escritos sobre esos capítulos: [las curvas cercanas](../../../../content/programs/physics-mathematics/activities/functionals-and-first-variation.yaml), [la ecuación de Euler](../../../../content/programs/physics-mathematics/activities/euler-equation.yaml) y [varias funciones y condiciones](../../../../content/programs/physics-mathematics/activities/several-functions-and-constraints.yaml). Son optativos.
 
 ### Qué buscar
 
-**Gelfand–Fomin, § 1–4.** Preguntate qué quiere decir que dos curvas estén cerca: hay más de una respuesta y no dan lo mismo. En la ecuación de Euler, buscá el paso que va de una integral nula a un integrando nulo. Ahí está el teorema.
+**Simmons, § 67.** Buscá el paso que va de una integral nula a un integrando nulo. ¿Qué curvas de comparación hacen falta para que valga? Ahí está el teorema. Y una pregunta para guardar hasta la etapa 4: ¿qué quiere decir que dos curvas estén cerca, que se parezcan sus alturas o también sus pendientes?
+
+**Simmons, § 68.** El multiplicador es un número, no una función. Preguntate por qué, y comparalo con Goldstein 2.4.
 
 **Goldstein 2.1.** Fijate si dice «mínimo» o «estacionario». No es un detalle.
 
@@ -120,6 +152,8 @@ Junta una condición sobre toda la curva, el multiplicador leído como fuerza y 
 | 19 | Goldstein | 3.9, vector de Laplace–Runge–Lenz | Una cantidad conservada que no salta a la vista. Vuelve en la fase 8 y en la cuántica | No |
 | 20 | Goldstein | 3.10 y 3.11, dispersión | Tirar partículas y deducir la fuerza por cómo se desvían. Vuelve en las etapas 8 y 10 | No |
 | 21 | Goldstein | 3.12, el problema de tres cuerpos | Lo que cambia al agregar uno más. Anticipa el caos de la etapa 4 | Sí |
+
+**Sin Goldstein.** Lectura 15: Tong, primer curso, 5.1.5, 4.1 y 4.2; después, Tong 2.5.4. Lectura 17: Tong, primer curso, 4.3 y 4.3.3. Lectura 18: ahí mismo, 4.3.1 y 4.3.2, y Apostol I, 14.20. Lectura 19: Tong 4.3.1, aunque usa los corchetes de Poisson: dejala para la fase 8. Lectura 20: Tong, primer curso, 4.4. Lectura 21: Tong 2.5.5. La 16 se pierde.
 
 **Por qué no cambiás de libro.** La matemática que hace falta ya la leíste: derivadas parciales, la ecuación del oscilador y las cónicas. Los otros libros descansan.
 
@@ -146,6 +180,8 @@ Junta el potencial efectivo, la hipérbola, la sección eficaz y el movimiento d
 | 27 | Apostol II | Cap. 4, autovalores y autovectores | El eje de un giro es la dirección que el giro no mueve. Eso es un autovector | No |
 | 28 | Goldstein | 4.6–4.8: teorema de Euler, giros finitos e infinitesimales | Todo movimiento con un punto fijo es un giro, y los giros muy chicos se suman como vectores | No. La 4.5 se saltea: vuelve con el espín, en la etapa 6 |
 | 29 | Goldstein | 4.9 y 4.10: vectores que cambian, efecto Coriolis | Escribir a Newton arriba de una calesita, o de la Tierra | No |
+
+**Sin Goldstein.** Lecturas 24, 26 y 28: Stewart 2.1, en tres veces; además, Tong 3.1 y 3.5. Lectura 29: Tong, primer curso, capítulo 6. Está entre lo mejor de esas notas.
 
 **Por qué cambiás de libro.** Apostol da la herramienta y Goldstein la usa a la sección siguiente. Son cambios seguidos, pero cada uno cierra algo: matrices antes de girar, determinantes antes de separar giros de reflejos, autovalores antes de buscar el eje.
 
@@ -175,6 +211,8 @@ Junta matrices, autovectores, el orden de los giros y la velocidad en un sistema
 | 36 | Goldstein | 5.7, el trompo pesado | Un cuerpo de tres ángulos reducido a una sola dimensión, como en Kepler | No |
 | 37 | Goldstein | 5.8 y 5.9: equinoccios, satélites y cargas en un campo magnético | El trompo, en el cielo y en los átomos | Sí. Si salteás la 5.9, podés leerla después de la etapa 3 |
 
+**Sin Goldstein.** Lecturas 32 y 34: Tong 3.2 y Stewart 2.3. Lectura 35: Tong 3.3 y 3.4. Lectura 36: Tong 3.6. Lectura 37: Tong 3.6.4 y, para las cargas, Tong, primer curso, 6.4.4.
+
 **Por qué cambiás de libro.** Las integrales van antes de 5.1 porque el tensor de inercia es una integral de volumen. El capítulo 5 de Apostol va después de 5.3, cuando ya tenés una matriz simétrica en la mano y querés saber qué hacer con ella.
 
 ### Qué buscar
@@ -201,6 +239,8 @@ Junta las integrales de volumen, la diagonalización del tensor de inercia y la 
 | 42 | Goldstein | 6.5, vibraciones forzadas y disipación | La resonancia, ahora con muchos modos | No |
 | 43 | Goldstein | 6.6, más allá de las oscilaciones chicas | Qué pasa cuando los resortes dejan de ser resortes. Anticipa la etapa 4 | Sí |
 
+**Sin Goldstein.** Lecturas 39 y 40: Tong 2.6 y Stewart 3.1 y 3.2. Lectura 41: Tong 2.6.2. Lectura 42: no hay reemplazo directo; releé King 3 y 4 y escribí cada modo como un oscilador forzado. La 43 se saltea.
+
 **Por qué cambiás de libro.** Marsden–Tromba entra una vez, para justificar la aproximación con la que arranca todo el capítulo. La diagonalización ya la tenés de Apostol II, capítulo 5.
 
 ### Qué buscar
@@ -221,32 +261,41 @@ Junta los modos normales, la respuesta forzada y la disipación.
 | 44 | Goldstein | 8.1, transformación de Legendre y ecuaciones de Hamilton | Cambiar velocidades por momentos. Una ecuación de segundo orden se vuelve dos de primero | No |
 | 45 | Goldstein | 8.2 y 8.3: coordenadas cíclicas, método de Routh | Lo que se conserva sale del problema y lo achica | La 8.3, sí. Pero mirá el ejemplo |
 | 46 | Goldstein | 8.5, las ecuaciones de Hamilton desde un principio variacional | El principio de la fase 2, con el doble de variables. La fase 8 empieza en este punto | No. La 8.4 queda para la etapa 8, con la relatividad |
-| 47 | Gelfand–Fomin | Cap. 3, variación general de un funcional: extremos que se mueven y curvas con esquinas | Cuánto cambia la acción cuando se corre el punto de llegada | No |
-| 48 | Goldstein | 8.6, principio de mínima acción | Una variación donde también cambia el tiempo. Con el capítulo anterior fresco, se entiende qué queda fijo | No |
+| 47 | Tong (gratis) | *Classical Dynamics*, 4.7, sólo las dos primeras páginas, hasta la ecuación de Hamilton–Jacobi | Cuánto cambia la acción cuando se corre el punto de llegada, y cuándo se llega | No. Son dos páginas y sostienen la fase 9 |
+| 48 | Goldstein | 8.6, principio de mínima acción | Una variación donde también cambia el tiempo. Con lo anterior fresco, se entiende qué queda fijo | No |
+| 49 | Feynman I y Simmons | Feynman 26, Óptica: el principio del tiempo mínimo; después, Simmons § 6, la braquistócrona, Fermat y los Bernoulli | La luz también elige entre caminos. De ahí sacó Hamilton la idea de esta fase | Sí, si podés deducir la ley de la refracción buscando el camino más rápido |
 
-**Por qué cambiás de libro.** Hasta acá las curvas comparadas empezaban y terminaban en los mismos puntos. La 8.6 deja de pedirlo, y la fase 9 vive de eso. Gelfand–Fomin 3 lo hace con orden y una sola vez.
+**Sin Goldstein.** Lectura 44: Tong 4.1.1 a 4.1.3. Lectura 45: Tong 4.1.4. Lectura 46: Tong 4.1.5. La 48 se pierde; nada de la fase 9 depende de ella.
+
+**Por qué cambiás de libro.** Hasta acá las curvas comparadas empezaban y terminaban en los mismos puntos. La 8.6 deja de pedirlo, y la fase 9 vive de eso: Tong lo muestra en dos páginas. Feynman 26 se adelanta desde la etapa 7, porque es el mismo principio con luz en vez de masa.
+
+**Para ir más a fondo.** El capítulo 3 de Gelfand y Fomin hace la variación con extremos móviles para cualquier funcional, y estudia las curvas con esquinas.
 
 ### Qué buscar
 
 **Goldstein 8.1.** Escribí de qué variables depende cada función, en cada renglón. La mitad de los errores con Hamilton salen de derivar dejando fijo lo que no era.
 
-**Gelfand–Fomin, capítulo 3.** Al mover el extremo, aparecen dos cantidades multiplicando al corrimiento. Reconocelas: en mecánica son el momento y, con signo cambiado, la función de Hamilton.
+**Tong 4.7.** Al mover el punto de llegada aparece una cantidad; al mover la hora de llegada, otra. Reconocelas: son el momento y, con signo cambiado, la función de Hamilton.
+
+**Simmons, § 6.** Seguí cómo un problema de una bolita se resuelve con una ley de la luz. Fijate qué pasa cuando las capas de aire se hacen infinitas.
 
 ### Problema 7. El espejismo en la ruta
 
 **Por escribir.** En un día de calor el asfalto parece mojado. ¿Qué camino hace la luz, desde qué ángulo aparece y qué pasa si el aire cambia de golpe en vez de a poco?
-Junta la transformación de Legendre, una coordenada cíclica, las curvas con esquinas y el parentesco entre luz y mecánica.
+Junta la transformación de Legendre, una coordenada cíclica, la refracción como camino más rápido y el parentesco entre luz y mecánica.
 
 ## Fase 8. Cambiar de variables sin romper nada
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 49 | Goldstein | 9.1–9.3: transformaciones canónicas, ejemplos, el oscilador | Qué cambios de coordenadas y momentos dejan en pie las ecuaciones de Hamilton | No |
-| 50 | Goldstein | 9.4, el enfoque simpléctico | La misma condición escrita con una matriz. Es la que más lejos llega: vuelve en la etapa 15 | No |
-| 51 | Goldstein | 9.5, corchetes de Poisson | Una operación que no depende de las variables elegidas. En la etapa 6 se vuelve un conmutador | No |
-| 52 | Goldstein | 9.6 y 9.7: transformaciones infinitesimales, conservación, momento angular | Simetría y conservación, otra vez, en una línea. El momento angular genera los giros | No |
-| 53 | Goldstein | 9.8, grupos de simetría | Por qué el vector de la lectura 19 no era una casualidad | Sí. Los grupos vuelven con calma en la etapa 10 |
-| 54 | Goldstein | 9.9, teorema de Liouville | El volumen en el espacio de fases no cambia. Es la puerta a la mecánica estadística, en la etapa 5 | No |
+| 50 | Goldstein | 9.1–9.3: transformaciones canónicas, ejemplos, el oscilador | Qué cambios de coordenadas y momentos dejan en pie las ecuaciones de Hamilton | No |
+| 51 | Goldstein | 9.4, el enfoque simpléctico | La misma condición escrita con una matriz. Es la que más lejos llega: vuelve en la etapa 15 | No |
+| 52 | Goldstein | 9.5, corchetes de Poisson | Una operación que no depende de las variables elegidas. En la etapa 6 se vuelve un conmutador | No |
+| 53 | Goldstein | 9.6 y 9.7: transformaciones infinitesimales, conservación, momento angular | Simetría y conservación, otra vez, en una línea. El momento angular genera los giros | No |
+| 54 | Goldstein | 9.8, grupos de simetría | Por qué el vector de la lectura 19 no era una casualidad | Sí. Los grupos vuelven con calma en la etapa 10 |
+| 55 | Goldstein | 9.9, teorema de Liouville | El volumen en el espacio de fases no cambia. Es la puerta a la mecánica estadística, en la etapa 5 | No |
+
+**Sin Goldstein.** Lectura 50: Stewart 4.1 y Tong 4.4. Lectura 51: Stewart 4.2. Lectura 52: Tong 4.3. Lectura 53: Stewart 4.3 y Tong 4.4.1 y 4.4.2. Lectura 54: Tong 4.3.1. Lectura 55: Tong 4.2.
 
 **Por qué no cambiás de libro.** La matemática ya está: matrices de Apostol II y jacobianos de Marsden–Tromba 6.2. Tenelos a mano para 9.4 y 9.9.
 
@@ -267,23 +316,24 @@ Junta las matrices simplécticas, el teorema de Liouville y los autovalores.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 55 | Goldstein | 10.1 y 10.2: ecuación de Hamilton–Jacobi, el oscilador | Buscar las variables en las que no se mueve nada. La acción de la fase 7 resulta ser la respuesta | No |
-| 56 | Goldstein | 10.3 y 10.4: función característica, separación de variables | Cuándo una ecuación en derivadas parciales se parte en varias ordinarias | No |
-| 57 | Goldstein | 10.5, coordenadas ignorables y Kepler | Kepler otra vez, para probar el método donde ya sabés el resultado | No |
-| 58 | Goldstein | 10.6, variables acción-ángulo con un grado de libertad | Un área en el espacio de fases da la frecuencia | No |
-| 59 | Goldstein | 10.7, variables acción-ángulo en sistemas separables | Lo mismo con varias frecuencias. Es lo que la etapa 4 va a perturbar | No |
-| 60 | Goldstein | 10.8, Kepler con variables acción-ángulo | Por qué la órbita de Kepler se cierra: sus frecuencias coinciden | Las integrales, sí. Leé el planteo y el resultado |
-| 61 | Gelfand–Fomin | Cap. 4: forma canónica, Legendre, Noether, leyes de conservación, Hamilton–Jacobi | El recorrido de las fases 7 a 9, contado por matemáticos. Muestra qué era física y qué valía para cualquier funcional | Las partes que reconozcas, sí. Noether y el teorema de Jacobi, no |
+| 56 | Goldstein | 10.1 y 10.2: ecuación de Hamilton–Jacobi, el oscilador | Buscar las variables en las que no se mueve nada. La acción de la fase 7 resulta ser la respuesta | No |
+| 57 | Goldstein | 10.3 y 10.4: función característica, separación de variables | Cuándo una ecuación en derivadas parciales se parte en varias ordinarias | No |
+| 58 | Goldstein | 10.5, coordenadas ignorables y Kepler | Kepler otra vez, para probar el método donde ya sabés el resultado | No |
+| 59 | Goldstein | 10.6, variables acción-ángulo con un grado de libertad | Un área en el espacio de fases da la frecuencia | No |
+| 60 | Goldstein | 10.7, variables acción-ángulo en sistemas separables | Lo mismo con varias frecuencias. Es lo que la etapa 4 va a perturbar | No |
+| 61 | Goldstein | 10.8, Kepler con variables acción-ángulo | Por qué la órbita de Kepler se cierra: sus frecuencias coinciden | Las integrales, sí. Leé el planteo y el resultado |
 
-**Por qué cambiás de libro.** Gelfand–Fomin 4 va último a propósito. Antes sería una lista de definiciones; acá es un repaso con demostraciones de algo que ya usaste.
+**Sin Goldstein.** Lectura 56: Tong 4.7 completa y Stewart 4.4. Lectura 57: Stewart 4.4, desde la separación de variables. Lectura 58: Stewart 4.5. Lectura 59: Tong 4.5.1 a 4.5.3. Lecturas 60 y 61: Stewart 4.6 y Tong 4.5.4.
+
+**Por qué no cambiás de libro.** Es un solo argumento, de punta a punta, y toda su matemática ya apareció.
+
+**Para ir más a fondo.** El capítulo 4 de Gelfand y Fomin cuenta el recorrido de las fases 7 a 9 como matemática pura. Muestra qué era física y qué valía para cualquier funcional.
 
 ### Qué buscar
 
 **Goldstein 10.1.** La incógnita es una función de las coordenadas y del tiempo. Relacionala con la lectura 47: es la acción, vista como función del punto de llegada.
 
 **Goldstein 10.6.** Dibujá la curva cerrada en el espacio de fases y sombreá el área. Después seguí cómo una derivada de esa área da el período, sin resolver el movimiento.
-
-**Gelfand–Fomin, capítulo 4.** Armá una tabla de dos columnas con los nombres de cada libro. Al llegar a Noether, compará con el texto de la lectura 14.
 
 ### Problema 9. La bolita en el tazón
 
@@ -292,7 +342,7 @@ Junta la separación de variables, las variables acción-ángulo y las órbitas 
 
 ## Qué viene después
 
-La etapa 3 vuelve a Marsden–Tromba, en 4.3, y sigue con electricidad y magnetismo. Goldstein no se terminó: los capítulos 11 y 12 van en la etapa 4, y el 7 y el 13, en la 8.
+La etapa 3 vuelve a Marsden–Tromba, en 4.3, y sigue con electricidad y magnetismo. No pide comprar ningún libro. Goldstein no se terminó: los capítulos 11 y 12 van en la etapa 4, y el 7 y el 13, en la 8.
 
 ---
 
