@@ -5,7 +5,7 @@ import { fail, unknownProgram, type Status } from "./answers.ts";
 import type { DailyCopies } from "./daily-copies.ts";
 import type { RecordResult, RefusalCode } from "./personal-store.ts";
 import {
-  backupsAnswer, historyAnswer, historyQuery, keepRequest, progressAnswer, recordAnswer, suggestionsAnswer, writingsAnswer, writingsQuery,
+  backupsAnswer, historyAnswer, historyQuery, keepRequest, progressAnswer, recordAnswer, studyAnswer, suggestionsAnswer, writingsAnswer, writingsQuery,
 } from "./protocol.ts";
 import type { Study } from "./study.ts";
 
@@ -32,6 +32,11 @@ export function addStudyRoutes(api: Hono, study: Study, copies: Pick<DailyCopies
     const fingerprint = contentFingerprint();
     const progress = study.progressOf(c.req.param("program"));
     return progress === undefined ? unknownProgram(c) : c.json(progressAnswer.parse({ contentFingerprint: fingerprint, ...progress }));
+  });
+  api.get("/programs/:program/study", (c) => {
+    const fingerprint = contentFingerprint();
+    const all = study.studyOf(c.req.param("program"));
+    return all === undefined ? unknownProgram(c) : c.json(studyAnswer.parse({ contentFingerprint: fingerprint, ...all }));
   });
   api.get("/writings", (c) => {
     const query = writingsQuery.safeParse(c.req.query());

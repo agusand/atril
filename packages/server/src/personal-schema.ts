@@ -14,7 +14,7 @@ export const MIGRATIONS: readonly string[] = [`
     undoes INTEGER REFERENCES change (seq),
     field TEXT NOT NULL,
     reference TEXT NOT NULL,
-    item TEXT NOT NULL, -- the successor in a decision, the identifier in a text, and empty in the rest
+    item TEXT NOT NULL, -- the successor in a decision, the identifier in a text, the detail in a session, and empty in the rest
     old_value TEXT,
     new_value TEXT,
     -- The change that set each value: itself for a new value, an earlier one for a value that an undo brought back.
@@ -31,7 +31,7 @@ export const MIGRATIONS: readonly string[] = [`
     field TEXT NOT NULL,
     reference TEXT NOT NULL,
     item TEXT NOT NULL,
-    value TEXT, -- NULL when the learner deleted it
+    value TEXT, -- NULL when the learner deleted it or took it away
     source INTEGER NOT NULL REFERENCES change (seq),
     PRIMARY KEY (field, reference, item)
   ) STRICT, WITHOUT ROWID;

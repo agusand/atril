@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  activityValue, journalEntry, ownerReference, readingValue, recordableReference, studyState, suggestionReason, understandingValue, writingState,
+  activityValue, journalEntry, ownerReference, readingValue, recordableReference, sessionState, studyState, suggestionReason, understandingValue, writingState,
 } from "./study-state.ts";
 
 // What the service and its clients say to each other. A browser can import this module: it uses nothing of Node.
@@ -45,17 +45,36 @@ export const programOutline = z.strictObject({
 export type ProgramOutline = z.infer<typeof programOutline>;
 export const programAnswer = z.strictObject({ contentFingerprint, program: programOutline });
 
-function progress<Value extends z.ZodType>(value: Value) {
-  return z.array(z.strictObject({ reference, value: value.nullable(), carriedFrom: z.array(reference) }));
+function progressIn<Value extends z.ZodType>(value: Value) {
+  return z.strictObject({ reference, value: value.nullable(), carriedFrom: z.array(reference) });
 }
+const activityProgress = progressIn(activityValue);
+const parts = z.array(progressIn(readingValue));
+const concepts = z.array(progressIn(understandingValue));
 
-export const progressAnswer = z.strictObject({
-  contentFingerprint, activities: progress(activityValue), parts: progress(readingValue), concepts: progress(understandingValue),
-});
+export const progressAnswer = z.strictObject({ contentFingerprint, activities: z.array(activityProgress), parts, concepts });
 
 export const writingsQuery = z.strictObject({ about: ownerReference });
-export const writingsAnswer = z.strictObject({
-  contentFingerprint, writings: z.array(writingState.extend({ shownAt: reference, occurredAt: z.int() })),
+const writings = z.array(writingState.extend({ shownAt: reference, occurredAt: z.int() }));
+export const writingsAnswer = z.strictObject({ contentFingerprint, writings });
+
+const [actState, placeState, outcomeState, recallState, practiceState] = sessionState.options;
+const shown = { occurredAt: z.int(), carriedFrom: z.array(reference) };
+
+/** Everything of a program that the application needs to open. */
+export const studyAnswer = z.strictObject({
+  contentFingerprint,
+  /** The last change that is in this answer, or 0. If the history has a later one, ask for all this again. */
+  seq: z.int(),
+  /** `restartedAt` is when it was begun again for the last time, or null. What was done before belongs to another time. */
+  activities: z.array(activityProgress.extend({ restartedAt: z.int().nullable() })),
+  parts, concepts,
+  /** How each session goes: only the details that have a value. */
+  sessions: z.array(z.discriminatedUnion("detail", [
+    actState.extend(shown), placeState.extend(shown), outcomeState.extend(shown), recallState.extend(shown), practiceState.extend(shown),
+  ])),
+  /** Those of all its activities and their evaluations, in the order in which each was first written. */
+  writings,
 });
 
 const waiting = {
@@ -67,6 +86,9 @@ export const suggestionsAnswer = z.strictObject({
   contentFingerprint,
   suggestions: z.array(z.discriminatedUnion("field", [
     activityState.extend(waiting), readingState.extend(waiting), understandingState.extend(waiting), writingState.extend(waiting),
+    z.discriminatedUnion("detail", [
+      actState.extend(waiting), placeState.extend(waiting), outcomeState.extend(waiting), recallState.extend(waiting), practiceState.extend(waiting),
+    ]),
   ])),
 });
 

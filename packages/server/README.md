@@ -58,6 +58,7 @@ import { createStudy, openStudy } from "server";
 const study = openStudy({ dataDirectory, contentDirectory }); // createStudy, only the first time
 await study.content.refresh();          // validates and stores the files again if any changed
 study.progressOf("physics-example");    // what is recorded about everything the program covers, or undefined
+study.studyOf("physics-example");       // that, with its texts and when each activity was begun again
 const contentFingerprint = study.content.fingerprint(); // ask for it before what you show
 study.record({
   changeId, deviceId, occurredAt, contentFingerprint,
@@ -106,13 +107,29 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | --- | --- |
 | `GET /content` | The programs, and the fingerprint of the content in use |
 | `GET /programs/:program` | Its routes, stages, steps and areas, and the title of everything it covers, in order of study |
-| `GET /programs/:program/progress` | What is recorded about all of that |
+| `GET /programs/:program/study` | Everything that is recorded about it, to open the application with one request: see [below](#opening-a-program) |
+| `GET /programs/:program/progress` | Only the progress of all of that |
 | `GET /writings?about=activity:…` | What the learner wrote about an activity, or an `evaluation:`, and what they ask |
 | `GET /suggestions` | Old identifiers that wait for a decision |
 | `GET /history?reference=…&before=…&limit=…` | Changes, the newest first. 100, or up to 500 |
 | `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `second` is null when there is no second folder. Also `lastTry` |
 | `POST /backups/known` | `{ "branch" }`, of the copy that is `ahead`: the person knows and it was on purpose. Gives the same as `GET /backups`, or `404` with `unknown-branch` |
 | `POST /changes`, `POST /undos` | `201` with the stored change, or `200` with `applied: false` if it was already there |
+
+### Opening a program
+
+`GET /programs/:program/study` gives, all of the same moment:
+
+| Field | Has |
+| --- | --- |
+| `activities`, `parts`, `concepts` | The same as `progress`. Each activity also has `restartedAt` |
+| `sessions` | Each detail of a session that has a value: see [How a session goes](#how-a-session-goes) |
+| `writings` | The same as `GET /writings`, for all its activities and their evaluations |
+| `seq` | The last change that is in the answer. If `GET /history?limit=1` has a later one, something changed |
+
+**`restartedAt`** is when an activity was begun again for the last time: when it was recorded as `pending`, in the time of the learner. It is null if it never was. What has an earlier `occurredAt` belongs to another time, and nothing of it is deleted. If it is undone, `restartedAt` goes back too. When an identifier changes, it goes where the texts go.
+
+### Changes and errors
 
 Every answer about the content has its `contentFingerprint`. Send with each change the one of what was on screen.
 
@@ -160,6 +177,40 @@ Each thing has one current value, stored under its typed reference:
 - Any status can follow any other. Nothing is blocked.
 - `page` is text, as printed: `"xii"` is a page.
 
+### How a session goes
+
+A change with `field: "session"` records one detail of the session of an activity:
+
+```ts
+{ field: "session", reference: "activity:some.activity", detail: "outcome", value: { outcome: "needs-review" } }
+```
+
+| `detail` | About | `value` |
+| --- | --- | --- |
+| `act` | An `activity:` | `{ act }`, the moment in which one is: `begin`, `recall`, `try`, `read`, `rebuild`, `compare`, `discuss`, `later` or `finish` |
+| `place` | An `activity:` | `{ where, page?, passage? }`, where one is in what is read: see [Places](#places) |
+| `outcome` | An `activity:` | `{ outcome }`, how it went for the learner: `understood` or `needs-review` |
+| `recall` | A `prompt:` | `{ remembered }`, true or false |
+| `practice` | A `prompt:` | `{ way }`, how it was answered without writing it here: `aloud` or `on-paper` |
+
+- **How it went is the judgement of the learner.** It changes neither the `status` of the activity nor what is recorded about its concepts, and they do not change it.
+- **Each detail is a value of its own**, so two devices do not write over each other's, and each one can be undone.
+- `value: null` takes it away. It is also a statement: a value of an old identifier does not come back in its place.
+- What belongs only to the screen, such as the answers that are open or how a figure is set, is not recorded.
+- **A new detail** is a new schema in `src/study-state.ts`, its place in the two lists of details of `src/protocol.ts` (`studyAnswer` and `suggestionsAnswer`) and its words in the export. The tables do not change. A service from before it cannot read a study that already has it, and nothing tells it so: do not go back to one.
+
+### Places
+
+A text and the `place` of a session say where in the material with `where` and, if it helps, one thing more:
+
+| `where` | Also | Is |
+| --- | --- | --- |
+| `part:` or `edition:` | `page`, as printed | A page of a book, or its beginning |
+| `activity:` | `passage`, the title of a piece of its text as the author wrote it, in one line of at most 300 characters | A passage of a text of ours, or its beginning |
+| `prompt:` | | Something that is asked |
+
+`where` has to exist. Nothing checks that the edition has the page or that the text has the passage. A place is not translated when identifiers change: a page is always of the edition that it names.
+
 ### What the learner writes
 
 A text is a change with `field: "writing"`. The client makes its identifier, `writing`, so there can be many about the same thing:
@@ -176,7 +227,7 @@ A text is a change with `field: "writing"`. The client makes its identifier, `wr
 | `explanation` | A `prompt:`, or an `activity:` that does not ask for it |
 | `doubt` | An `activity:`. It is the only one that can be `resolved` |
 
-It is linked to the identifier of what was asked, never to its wording or position. `place` is optional and says where in the material. It is not translated: a page is always of the edition that it names. Text is Markdown, with at most 20,000 characters.
+It is linked to the identifier of what was asked, never to its wording or position. `place` is optional and says [where in the material](#places). Text is Markdown, with at most 20,000 characters.
 
 Sending the same `writing` again edits it. An edit keeps the original `reference`, also when the text is shown somewhere else (`shownAt`): with another one it is refused (`writing-id-reused`). `value: null` deletes it. The journal keeps every version, also of what was deleted, and all of it can be undone.
 
@@ -245,6 +296,8 @@ The learner decides with a change like any other, which can be undone, or record
 
 Whether an old value is shown depends on the equivalence that the author wrote. When to write `partial`, above all when something is absorbed by an identifier that already existed, is in the [guide of the content format](../academic-content/README.md#how-identifiers-evolve).
 
+**How a session went** follows these same rules, each detail apart, and what is asked follows its activity. One decision about two identifiers settles the state, the details and the texts.
+
 **Texts** follow the same ledger, with two differences, because a text says nothing about progress:
 
 - They never compete. An identifier shows its own texts and all those that reach it. `shownAt` says where each one is today, and `reference` where it was written.
@@ -281,6 +334,7 @@ It assumes thousands of units and decades of changes. Measured on the developer'
 | Refresh without changes (3,203 files) | 0.7 s |
 | Refresh with changes | 5 to 7 s, almost all in validation |
 | Progress of the program | 0.3 s |
+| Everything of the program to open it, with 3,000 texts of 1,500 characters and 15,000 details of sessions (7 MB) | 1.4 s |
 | Record a change | 7 ms |
 
 Copies, at 50 changes a day with a text of 1,500 characters in one of every five:
@@ -348,7 +402,7 @@ Still without a place to be recorded:
 
 - difficulties, study time and paused programs;
 - the state of exercises, stages and evaluations;
-- "needs review" for readings and activities;
+- "needs review" for readings;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
 Not here yet either: tutor, notes (Markdown files, which the copies will have to include) and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:

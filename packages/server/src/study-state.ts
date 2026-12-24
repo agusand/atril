@@ -30,8 +30,18 @@ export type ReadingValue = z.infer<typeof readingValue>;
 export const understandingValue = z.strictObject({ status: z.enum(["pending", "understood", "needs-review"]) });
 export type UnderstandingValue = z.infer<typeof understandingValue>;
 
-/** Where in the material. It stays a page of that edition, whatever takes its place. */
-const place = z.strictObject({ where: referenceTo("part", "edition"), page: page.optional() }).optional();
+/** The title of a piece of a text of ours, as its author wrote it. Nothing checks that the text has it, as with a page. */
+const passage = z.string().regex(/^\S(?:.{0,298}\S)?$/, "Write the title of the passage in one line, with at most 300 characters.");
+
+/**
+ * Where in the material: a page of a book, a passage of the text of an activity, or something that it asks. Without a page or a
+ * passage it is the beginning. It is not translated when identifiers change: a page is always of the edition that it names.
+ */
+export const placeValue = z.strictObject({ where: referenceTo("part", "edition", "activity", "prompt"), page: page.optional(), passage: passage.optional() })
+  .refine(({ where, page: at }) => at === undefined || /^(?:part|edition):/.test(where), { path: ["page"], error: 'Only a "part:" or an "edition:" has pages.' })
+  .refine(({ where, passage: at }) => at === undefined || where.startsWith("activity:"), { path: ["passage"], error: 'Only an "activity:" has passages.' });
+export type PlaceValue = z.infer<typeof placeValue>;
+const place = placeValue.optional();
 const text = z.string().max(20_000, "Write at most 20000 characters.").regex(/\S/, "Write something.");
 
 /** Something that the learner wrote. Only a doubt can be resolved. */
@@ -49,6 +59,38 @@ const subjects: Readonly<Record<WritingValue["kind"], readonly ReferencedKind[]>
 function hasRightSubject({ reference, value }: { reference: string; value: WritingValue | null }): boolean {
   return value === null || subjects[value.kind].some((kind) => reference.startsWith(`${kind}:`));
 }
+
+// How one goes through a session, a detail at a time, so that two devices do not write over each other and each one can be undone.
+// A new detail needs a schema here, its place in the two lists of protocol.ts and its words in the export, and no change in the tables.
+
+/** In which moment of the session one is, whatever the screens call it. */
+export const actValue = z.strictObject({ act: z.enum(["begin", "recall", "try", "read", "rebuild", "compare", "discuss", "later", "finish"]) });
+/** How it went, in the judgement of the learner. It says nothing about the status of the activity or about its concepts. */
+export const outcomeValue = z.strictObject({ outcome: z.enum(["understood", "needs-review"]) });
+/** Whether it came back from memory. */
+export const recallValue = z.strictObject({ remembered: z.boolean() });
+/** How something was answered without writing it here. */
+export const practiceValue = z.strictObject({ way: z.enum(["aloud", "on-paper"]) });
+
+const ofActivity = { field: z.literal("session"), reference: referenceTo("activity") };
+const ofPrompt = { field: z.literal("session"), reference: referenceTo("prompt") };
+const act = { ...ofActivity, detail: z.literal("act") };
+const sessionPlace = { ...ofActivity, detail: z.literal("place") };
+const outcome = { ...ofActivity, detail: z.literal("outcome") };
+const recall = { ...ofPrompt, detail: z.literal("recall") };
+const practice = { ...ofPrompt, detail: z.literal("practice") };
+
+/** The current value of a detail. Null when the learner took it away, which also hides one that comes from an old identifier. */
+export const sessionState = z.discriminatedUnion("detail", [
+  z.strictObject({ ...act, value: actValue.nullable() }),
+  z.strictObject({ ...sessionPlace, value: placeValue.nullable() }),
+  z.strictObject({ ...outcome, value: outcomeValue.nullable() }),
+  z.strictObject({ ...recall, value: recallValue.nullable() }),
+  z.strictObject({ ...practice, value: practiceValue.nullable() }),
+]);
+export type SessionState = z.infer<typeof sessionState>;
+export type SessionDetail = SessionState["detail"];
+export const sessionDetails: readonly SessionDetail[] = sessionState.options.map(({ shape }) => shape.detail.value);
 
 /** What the learner decides about an old identifier and one of its successors. */
 export const successionValue = z.strictObject({ decision: z.enum(["accepted", "declined"]) });
@@ -126,6 +168,13 @@ export const changeRequest = z.discriminatedUnion("field", [
   z.strictObject({ ...stamp, ...seen, ...reading, value: readingValue }),
   z.strictObject({ ...stamp, ...seen, ...understanding, value: understandingValue }),
   z.strictObject({ ...stamp, ...seen, ...succession, value: successionValue }),
+  z.discriminatedUnion("detail", [
+    z.strictObject({ ...stamp, ...seen, ...act, value: actValue.nullable() }),
+    z.strictObject({ ...stamp, ...seen, ...sessionPlace, value: placeValue.nullable() }),
+    z.strictObject({ ...stamp, ...seen, ...outcome, value: outcomeValue.nullable() }),
+    z.strictObject({ ...stamp, ...seen, ...recall, value: recallValue.nullable() }),
+    z.strictObject({ ...stamp, ...seen, ...practice, value: practiceValue.nullable() }),
+  ]),
   // Null deletes it. The journal keeps what it said.
   z.strictObject({ ...stamp, ...seen, ...writing, value: writingValue.nullable() }).refine(hasRightSubject, {
     path: ["reference"],
@@ -153,12 +202,19 @@ function values<Schema extends z.ZodType>(value: Schema) {
   return { oldValue: value.nullable(), newValue: value.nullable() };
 }
 
-/** A change as the journal keeps it. A value is null when nothing was recorded, or it was deleted. */
+/** A change as the journal keeps it. A value is null when nothing was recorded, or it was deleted or taken away. */
 export const journalEntry = z.discriminatedUnion("field", [
   z.strictObject({ ...recorded, ...activity, ...values(activityValue) }),
   z.strictObject({ ...recorded, ...reading, ...values(readingValue) }),
   z.strictObject({ ...recorded, ...understanding, ...values(understandingValue) }),
   z.strictObject({ ...recorded, ...succession, ...values(successionValue) }),
   z.strictObject({ ...recorded, ...writing, ...values(writingValue) }),
+  z.discriminatedUnion("detail", [
+    z.strictObject({ ...recorded, ...act, ...values(actValue) }),
+    z.strictObject({ ...recorded, ...sessionPlace, ...values(placeValue) }),
+    z.strictObject({ ...recorded, ...outcome, ...values(outcomeValue) }),
+    z.strictObject({ ...recorded, ...recall, ...values(recallValue) }),
+    z.strictObject({ ...recorded, ...practice, ...values(practiceValue) }),
+  ]),
 ]);
 export type JournalEntry = z.infer<typeof journalEntry>;

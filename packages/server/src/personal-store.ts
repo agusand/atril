@@ -7,8 +7,8 @@ import { digestOfChange, digestOfTitle } from "./journal-digest.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
-  decision, journalEntry, studyState, writingState,
-  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type StudyState, type UndoRequest, type WritingState,
+  decision, journalEntry, sessionState, studyState, writingState,
+  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type SessionDetail, type SessionState, type StudyState, type UndoRequest, type WritingState,
 } from "./study-state.ts";
 
 export type RefusalCode =
@@ -73,6 +73,14 @@ interface Preparation {
   titles?: ReadonlyMap<string, string>;
 }
 
+/** When an activity was begun again for the last time. */
+export interface Restart {
+  state: { reference: string };
+  /** The `seq` of the change that said it. */
+  firstSource: number;
+  occurredAt: number;
+}
+
 /** What identifies a row of the current state. */
 interface Key {
   field: string;
@@ -81,10 +89,11 @@ interface Key {
 }
 
 const stateRow = z.object({
-  field: z.string(), reference: z.string(), item: z.string(), value: z.string(), source: z.int(), occurred_at: z.int(), settles: z.string(),
+  field: z.string(), reference: z.string(), item: z.string(), value: z.string().nullable(), source: z.int(), occurred_at: z.int(), settles: z.string(),
 });
 const writingRow = stateRow.extend({ first_source: z.int() });
 const settlesSchema = z.array(z.string());
+const restartRow = z.object({ reference: z.string(), seq: z.int(), occurred_at: z.int() });
 const lastRow = z.object({ seq: z.int(), digest: z.string() });
 const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
 const changeRow = z.object({
@@ -100,9 +109,21 @@ const STATES =
   "SELECT state.field, state.reference, state.item, state.value, state.source, change.occurred_at, change.settles " +
   "FROM current_state AS state JOIN change ON change.seq = state.source";
 
-/** Rows of current_state that hold a state, not a text or a decision. */
-const IS_RECORDED = "state.field IN ('activity', 'reading', 'understanding')";
+/** Rows of current_state that hold a state, not a text, a decision or how a session goes. */
+const IS_STATE = "state.field IN ('activity', 'reading', 'understanding')";
 const IS_TEXT = "state.field = 'writing' AND state.value IS NOT NULL";
+
+/**
+ * From the current value of each activity, back through the values that it took the place of, until one that says that it was
+ * begun again. What was undone is not on that way.
+ */
+const RESTARTS = `
+  WITH RECURSIVE version (seq) AS (
+    SELECT source FROM current_state WHERE field = 'activity'
+    UNION ALL
+    SELECT change.old_source FROM version JOIN change USING (seq) WHERE change.old_source IS NOT NULL AND change.new_value ->> 'status' <> 'pending'
+  ) SELECT change.reference, change.seq, change.occurred_at FROM version JOIN change USING (seq) WHERE change.new_value ->> 'status' = 'pending'
+`;
 
 /** The personal state of the learner and the journal of its changes. It knows nothing about the content. */
 export class PersonalStore {
@@ -197,15 +218,25 @@ export class PersonalStore {
   statesOf(references: readonly string[]): Recorded<StudyState>[] {
     return this.#database.all(
       decodeState((state) => studyState.parse(state)),
-      `${STATES} WHERE ${IS_RECORDED} AND state.reference IN (SELECT value FROM json_each(?)) ORDER BY state.field, state.reference`,
+      `${STATES} WHERE ${IS_STATE} AND state.reference IN (SELECT value FROM json_each(?)) ORDER BY state.field, state.reference`,
       JSON.stringify(references),
     );
   }
 
-  /** The typed references that have something recorded. */
+  /** What is recorded about one detail of the sessions of these activities and what they ask. */
+  sessionsOf(references: readonly string[], detail: SessionDetail): Recorded<SessionState>[] {
+    return this.#database.all(
+      decodeState((state) => sessionState.parse(state)),
+      `${STATES} WHERE state.field = 'session' AND state.item = ? AND state.reference IN (SELECT value FROM json_each(?)) ORDER BY state.reference`,
+      detail, JSON.stringify(references),
+    );
+  }
+
+  /** The typed references that have a state or something of a session recorded. */
   references(): string[] {
     return this.#database.all(
-      (row) => z.string().parse(row["reference"]), `SELECT state.reference FROM current_state AS state WHERE ${IS_RECORDED}`,
+      (row) => z.string().parse(row["reference"]),
+      `SELECT DISTINCT state.reference FROM current_state AS state WHERE ${IS_STATE} OR state.field = 'session'`,
     );
   }
 
@@ -243,6 +274,13 @@ export class PersonalStore {
     );
   }
 
+  restarts(): Restart[] {
+    return this.#database.all((row) => {
+      const { reference, seq, occurred_at: occurredAt } = restartRow.parse(row);
+      return { state: { reference }, firstSource: seq, occurredAt };
+    }, RESTARTS);
+  }
+
   decisions(): Recorded<Decision>[] {
     return this.#database.all(
       decodeState((state) => decision.parse(state)),
@@ -276,7 +314,7 @@ export class PersonalStore {
    * change. `prepare` runs only for a new one, and nothing is stored if it refuses.
    */
   #once(
-    request: ChangeRequest | UndoRequest, expected: Partial<Record<keyof JournalEntry | "successor" | "writing", unknown>>,
+    request: ChangeRequest | UndoRequest, expected: Partial<Record<keyof JournalEntry | "successor" | "writing" | "detail", unknown>>,
     prepare: () => Refusal | Preparation,
   ): RecordResult {
     return this.#database.transaction(() => {
@@ -355,18 +393,20 @@ function refuseTime(occurredAt: number, receivedAt: number): Refusal | undefined
 /** What tells apart the rows with the same field and reference. A successor that is null is stored as empty text. */
 function itemOf(request: ChangeRequest): string {
   if (request.field === "succession") return request.successor ?? "";
+  if (request.field === "session") return request.detail;
   return request.field === "writing" ? request.writing : "";
 }
 
 function subjectOf({ field, reference, item }: Key): object {
   if (field === "succession") return { field, reference, successor: item === "" ? null : item };
+  if (field === "session") return { field, reference, detail: item };
   return field === "writing" ? { field, reference, writing: item } : { field, reference };
 }
 
 function decodeState<T>(parse: (state: unknown) => T): Decode<Recorded<T>> {
   return (row) => {
     const { value, source, occurred_at: occurredAt, settles, ...key } = stateRow.parse(row);
-    return { state: parse({ ...subjectOf(key), value: JSON.parse(value) }), source, occurredAt, settles: settlesSchema.parse(JSON.parse(settles)) };
+    return { state: parse({ ...subjectOf(key), value: value === null ? null : JSON.parse(value) }), source, occurredAt, settles: settlesSchema.parse(JSON.parse(settles)) };
   };
 }
 

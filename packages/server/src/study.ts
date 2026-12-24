@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describeReference } from "academic-content";
 import type { z } from "zod";
-import { arrivesAt, carryOver, Decisions, type CarryOver, type Suggestion } from "./carry-over.ts";
+import { arrivesAt, carryOver, Decisions, type Carried, type CarryOver, type Suggestion } from "./carry-over.ts";
 import { mainFolder } from "./copies.ts";
 import { ContentStore } from "./content-store.ts";
 import type { Lineage } from "./lineage.ts";
@@ -10,8 +10,9 @@ import { leftByRestore, orExplainRestore } from "./restore.ts";
 import { StorageError } from "./storage.ts";
 import { followText } from "./text-carry.ts";
 import {
-  changeRequest, undoRequest,
-  type ActivityValue, type ChangeRequest, type Decision, type JournalEntry, type ReadingValue, type StudyState, type UnderstandingValue, type WritingState,
+  changeRequest, sessionDetails, undoRequest,
+  type ActivityValue, type ChangeRequest, type Decision, type JournalEntry, type ReadingValue, type Recorded, type SessionState, type StudyState,
+  type UnderstandingValue, type WritingState,
 } from "./study-state.ts";
 
 export interface StudyOptions {
@@ -39,6 +40,25 @@ export interface ProgramProgress {
   /** Chapters and sections. An edition too, when the program lists no parts of it or something is recorded about it. */
   parts: readonly Progress<ReadingValue>[];
   concepts: readonly Progress<UnderstandingValue>[];
+}
+
+/** All that is recorded about a program and what it asks. */
+export interface ProgramStudy extends ProgramProgress {
+  /** The last change that it has, or 0. */
+  seq: number;
+  /** `restartedAt` is when it was begun again for the last time. */
+  activities: readonly (Progress<ActivityValue> & { restartedAt: number | null })[];
+  sessions: readonly SessionDetailShown[];
+  writings: readonly Writing[];
+}
+
+/** A detail of a session that has a value. */
+export type SessionDetailShown = SessionState & Pick<Progress<unknown>, "carriedFrom"> & { occurredAt: number };
+
+/** What is recorded for old identifiers. Each detail of the sessions is followed apart. */
+interface CarriedOver {
+  states: CarryOver<StudyState>;
+  sessions: readonly CarryOver<SessionState>[];
 }
 
 /** A text of the learner. `reference` is what it was written about, which can be an old identifier of `shownAt`. */
@@ -70,12 +90,33 @@ export class Study {
 
   /** What is recorded about everything that a program covers, or undefined if the content does not have the program. */
   progressOf(program: string): ProgramProgress | undefined {
-    return this.#snapshot(() => this.#progressOf(program));
+    return this.#snapshot(() => this.#progressOf(program, this.#carryOver().states));
+  }
+
+  /** What `progressOf` gives, with how each session goes, the texts and the times when each activity was begun again. */
+  studyOf(program: string): ProgramStudy | undefined {
+    return this.#snapshot(() => {
+      const old = this.#carryOver();
+      const progress = this.#progressOf(program, old.states);
+      if (progress === undefined) return undefined;
+      const owners = this.content.scopeOf(program).filter((reference) => /^(?:activity|evaluation):/.test(reference));
+      const restarts = this.#restarts();
+      return {
+        ...progress, seq: this.#personal.history({ limit: 1 })[0]?.seq ?? 0,
+        activities: progress.activities.map((activity) => ({ ...activity, restartedAt: restarts.get(activity.reference) ?? null })),
+        sessions: this.#sessionsIn(owners, old.sessions), writings: this.#writingsIn(owners),
+      };
+    });
   }
 
   /** What is recorded for old identifiers and needs a decision of the learner. */
   suggestions(): readonly Suggestion[] {
-    return this.#snapshot(() => [...this.#carryOver().suggestions, ...this.#textSuggestions()]);
+    return this.#snapshot(() => {
+      const { states, sessions } = this.#carryOver();
+      // About a detail that was taken away there is nothing to decide.
+      const details = sessions.flatMap(({ suggestions }) => suggestions).filter(({ value }) => value !== null);
+      return [...states.suggestions, ...details, ...this.#textSuggestions()];
+    });
   }
 
   /**
@@ -83,16 +124,7 @@ export class Study {
    * them, in the order in which it was first written.
    */
   writings(owner: string): Writing[] {
-    return this.#snapshot(() => {
-      const lineage = this.content.lineage();
-      const decisions = new Decisions(this.#personal.decisions());
-      const current = new Set([owner, ...this.content.askedIn(owner)].filter((reference) => lineage.isInUse(reference)));
-      const all = [...current].flatMap((reference) => [reference, ...lineage.ancestorsOf(reference)]);
-      return this.#personal.writingsOf([...new Set(all)]).flatMap(({ state, occurredAt, ...record }) => {
-        const places = current.has(state.reference) ? [state.reference] : followText({ state, occurredAt, ...record }, decisions, lineage).shown;
-        return places.filter((shownAt) => current.has(shownAt)).map((shownAt) => ({ ...state, shownAt, occurredAt }));
-      });
-    });
+    return this.#snapshot(() => (this.content.isDefined(owner) ? this.#writingsIn([owner]) : []));
   }
 
   /** Stores a `ChangeRequest`. Anything else is refused. */
@@ -120,16 +152,59 @@ export class Study {
     return this.content.snapshot(() => this.#personal.snapshot(work));
   }
 
-  #progressOf(program: string): ProgramProgress | undefined {
+  #sessionsIn(owners: readonly string[], old: CarriedOver["sessions"]): SessionDetailShown[] {
+    const current = this.#withWhatIsAsked(owners);
+    const recorded = this.#personal.references().filter((reference) => current.has(reference));
+    return sessionDetails.flatMap((detail, index) => {
+      const own = this.#personal.sessionsOf(recorded, detail).map((record): Carried<SessionState> => ({ record, from: [] }));
+      const shown = new Map([...(old[index]?.carried ?? []), ...own.map((each) => [each.record.state.reference, each] as const)]);
+      return [...shown].flatMap(([reference, { record: { state, occurredAt }, from }]) =>
+        (state.value === null || !current.has(reference) ? [] : [{ ...state, reference, occurredAt, carriedFrom: from }]));
+    });
+  }
+
+  #withWhatIsAsked(owners: readonly string[]): ReadonlySet<string> {
+    return new Set(owners.flatMap((owner) => [owner, ...this.content.askedIn(owner)]));
+  }
+
+  #writingsIn(owners: readonly string[]): Writing[] {
+    const current = this.#withWhatIsAsked(owners);
+    const written = this.#personal.referencesWithTexts();
+    const old = this.content.undefinedAmong(written);
+    const texts = this.#personal.writingsOf([...written.filter((reference) => current.has(reference)), ...old]);
+    const placesOf = this.#followerOf(old);
+    return texts.flatMap((text) => placesOf(text).filter((place) => current.has(place))
+      .map((shownAt) => ({ ...text.state, shownAt, occurredAt: text.occurredAt })));
+  }
+
+  /** The last time that each activity was begun again, or an old one whose texts it shows. */
+  #restarts(): ReadonlyMap<string, number> {
+    const restarts = this.#personal.restarts();
+    const placesOf = this.#followerOf(this.content.undefinedAmong(restarts.map(({ state }) => state.reference)));
+    const last = new Map<string, number>();
+    for (const restart of restarts) {
+      for (const place of placesOf(restart)) last.set(place, Math.max(restart.occurredAt, last.get(place) ?? 0));
+    }
+    return last;
+  }
+
+  /** Tells where something is shown today, when only these identifiers are old. */
+  #followerOf(old: readonly string[]): (text: { state: { reference: string }; firstSource: number }) => readonly string[] {
+    if (old.length === 0) return ({ state }) => [state.reference];
+    const decisions = new Decisions(this.#personal.decisions());
+    const lineage = this.content.lineage();
+    return (text) => (lineage.isInUse(text.state.reference) ? [text.state.reference] : followText(text, decisions, lineage).shown);
+  }
+
+  #progressOf(program: string, { carried }: CarryOver<StudyState>): ProgramProgress | undefined {
     if (!this.content.isDefined(`program:${program}`)) return undefined;
     const scope = this.content.scopeOf(program);
     const own = new Map(this.#personal.statesOf(scope).map(({ state }) => [state.reference, state]));
-    const { carried } = this.#carryOver();
     const list = <Value>(kind: RegExp, valueOf: (state: StudyState) => Value | null): Progress<Value>[] =>
       scope.filter((reference) => kind.test(reference)).map((reference) => {
         const recorded = own.get(reference);
         const old = recorded === undefined ? carried.get(reference) : undefined;
-        const state = recorded ?? old?.state;
+        const state = recorded ?? old?.record.state;
         return { reference, value: state === undefined ? null : valueOf(state), carriedFrom: old?.from ?? [] };
       });
     return {
@@ -139,13 +214,23 @@ export class Study {
     };
   }
 
-  #carryOver(): CarryOver {
+  #carryOver(): CarriedOver {
     const old = this.content.undefinedAmong(this.#personal.references());
-    if (old.length === 0) return { carried: new Map(), suggestions: [] };
-    return carryOver({
-      old: this.#personal.statesOf(old), decisions: new Decisions(this.#personal.decisions()), lineage: this.content.lineage(),
-      recordsOf: (references) => this.#personal.statesOf(references),
-    });
+    if (old.length === 0) return { states: { carried: new Map(), suggestions: [] }, sessions: [] };
+    const following = { decisions: new Decisions(this.#personal.decisions()), lineage: this.content.lineage() };
+    const follow = <State extends StudyState | SessionState>(recordsOf: RecordsOf<State>) => carryOver({ ...following, old: recordsOf(old), recordsOf });
+    return {
+      states: follow((references) => this.#personal.statesOf(references)),
+      sessions: sessionDetails.map((detail) => follow((references) => this.#personal.sessionsOf(references, detail))),
+    };
+  }
+
+  /** How to read each thing that a decision about an old identifier settles, apart from the texts. */
+  #records(): RecordsOf<StudyState | SessionState>[] {
+    return [
+      (references) => this.#personal.statesOf(references),
+      ...sessionDetails.map((detail) => (references: readonly string[]) => this.#personal.sessionsOf(references, detail)),
+    ];
   }
 
   #textSuggestions(): Suggestion[] {
@@ -171,7 +256,9 @@ export class Study {
     if (change.contentFingerprint !== this.content.fingerprint()) return { settles: [], titles };
     const subject = change.field === "succession" ? change.successor : reference;
     const ancestors = subject === null ? [] : lineage.ancestorsOf(subject);
-    return { settles: this.#personal.statesOf(ancestors).map(({ state }) => state.reference), titles };
+    const before: readonly Recorded<StudyState | SessionState>[] = change.field === "session" ? this.#personal.sessionsOf(ancestors, change.detail)
+      : change.field === "succession" ? this.#records().flatMap((recordsOf) => recordsOf(ancestors)) : this.#personal.statesOf(ancestors);
+    return { settles: [...new Set(before.map(({ state }) => state.reference))], titles };
   }
 
   #refuse(change: ChangeRequest, lineage: Lineage): Refusal | undefined {
@@ -208,28 +295,32 @@ export class Study {
       return { code: "unknown-successor", message: `The ${name} does not lead to ${wrong}. Its successors are: ${successors.join(", ")}.` };
     }
     const texts = this.#personal.writingsOf([reference]);
-    const hasState = this.#personal.statesOf([reference]).length > 0;
-    if (!hasState && texts.length === 0) {
+    const kinds = this.#records().filter((recordsOf) => recordsOf([reference]).some(({ state }) => state.value !== null));
+    if (kinds.length === 0 && texts.length === 0) {
       return { code: "nothing-recorded", message: `Nothing is recorded about the ${name} itself, so there is nothing to decide.` };
     }
     if (successor === null || value.decision === "declined") return undefined;
     // Without what was decided for this same successor, which this decision replaces.
     const others = new Decisions(this.#personal.decisions().filter(({ state }) => state.successor !== successor));
     if (texts.some((text) => followText(text, others, lineage).waits.includes(successor))) return undefined;
-    if (!hasState) {
+    if (kinds.length === 0) {
       return { code: "nothing-recorded", message: `Nothing recorded about the ${name} waits for a decision about the ${describeReference(successor)}.` };
     }
-    if (this.#personal.statesOf([successor]).length > 0) {
+    const open = kinds.filter((recordsOf) => recordsOf([successor]).length === 0);
+    if (open.length === 0) {
       const message = `The ${describeReference(successor)} has a value of its own, which is the one shown. To change it, record the value you want.`;
       return { code: "already-recorded", message };
     }
-    const old = this.#personal.statesOf(lineage.ancestorsOf(successor));
-    if (arrivesAt(successor, reference, { old, decisions: new Decisions(this.#personal.decisions()), lineage })) return undefined;
+    const ancestors = lineage.ancestorsOf(successor);
+    const decisions = new Decisions(this.#personal.decisions());
+    if (open.some((recordsOf) => arrivesAt(successor, reference, { old: recordsOf(ancestors), decisions, lineage }))) return undefined;
     const message = `What is recorded for the ${name} does not reach the ${describeReference(successor)}: on the way, something was recorded later or it was ` +
       "declined. Record the value you want for the new one.";
     return { code: "superseded", message };
   }
 }
+
+type RecordsOf<State> = (references: readonly string[]) => readonly Recorded<State>[];
 
 export interface CreateOptions extends StudyOptions {
   /** Confirms that a database that seems to have existed is lost, and that the learner begins again without it. */
@@ -257,8 +348,8 @@ function withoutEmptyEditions<Value>(items: readonly Progress<Value>[]): Progres
 /** What a change speaks of. */
 function referencesIn(change: ChangeRequest): string[] {
   if (change.field === "succession") return change.successor === null ? [change.reference] : [change.reference, change.successor];
-  if (change.field !== "writing") return [change.reference];
-  return [change.reference, change.value?.place?.where].filter((reference) => reference !== undefined);
+  const place = change.field === "writing" ? change.value?.place : change.field === "session" && change.detail === "place" ? change.value : undefined;
+  return place == null ? [change.reference] : [change.reference, place.where];
 }
 
 function refuseReference(reference: string, lineage: Lineage): Refusal | undefined {

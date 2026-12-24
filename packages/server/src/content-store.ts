@@ -22,7 +22,7 @@ const TABLES_VERSION = 2;
  * Raise it when something else changes in what is stored, or when academic-content starts to reject what it accepted, unless
  * its schemas show it. The content is then built again, and the one stored before is served until that succeeds.
  */
-const RULES_VERSION = 1;
+const RULES_VERSION = 2;
 
 const HOW_TO_REPLACE = "It only holds a copy of the content files: close the application and delete it.";
 

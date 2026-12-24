@@ -1,4 +1,4 @@
-export { createStudy, openStudy, type ProgramProgress, type Progress, type Study, type CreateOptions, type StudyOptions, type Writing } from "./study.ts";
+export { createStudy, openStudy, type ProgramProgress, type ProgramStudy, type Progress, type Study, type CreateOptions, type StudyOptions, type Writing } from "./study.ts";
 export { backupState, keepStudy, makeBackups, type BackupFolders, type BackupOutcome, type BackupReport, type FailedCopy } from "./backup.ts";
 export type { Ahead, Comparison, CopiesState } from "./copies.ts";
 export { holdData } from "./data-lock.ts";
@@ -10,5 +10,5 @@ export type { ContentStore, RefreshResult } from "./content-store.ts";
 export type { HistoryQuery, RecordResult, Refusal, RefusalCode } from "./personal-store.ts";
 export { StorageError, type StorageErrorCode } from "./storage.ts";
 export type {
-  ActivityValue, ChangeRequest, Decision, JournalEntry, ReadingValue, StudyState, UnderstandingValue, UndoRequest, WritingState, WritingValue,
+  ActivityValue, ChangeRequest, Decision, JournalEntry, ReadingValue, SessionState, StudyState, UnderstandingValue, UndoRequest, WritingState, WritingValue,
 } from "./study-state.ts";

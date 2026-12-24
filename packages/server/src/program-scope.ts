@@ -1,8 +1,8 @@
 import type { Activity, Area, Content, Part, Program, Resource, Stage } from "academic-content";
 
 /**
- * The activities of a program, the editions and parts they use and the concepts they treat or need, as typed references and in order
- * of study. What an activity only connects with is not included: it belongs to other moments or programs.
+ * The activities of a program and their evaluations, the editions and parts they use and the concepts they treat or need, as typed
+ * references and in order of study. What an activity only connects with is not included: it belongs to other moments or programs.
  */
 export function scopeOf(program: Program, content: Content): string[] {
   const scope = new Set<string>();
@@ -28,6 +28,7 @@ export function scopeOf(program: Program, content: Content): string[] {
       needs(content.exercises.get(exercise)?.prerequisites);
     }
     for (const evaluation of found.evaluations ?? []) {
+      scope.add(`evaluation:${evaluation}`);
       concepts(content.evaluations.get(evaluation)?.concepts);
       for (const question of content.evaluations.get(evaluation)?.questions ?? []) concepts(question.concepts);
     }

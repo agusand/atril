@@ -2,44 +2,51 @@ import { isDeepStrictEqual } from "node:util";
 import type { Successor } from "academic-content";
 import type { z } from "zod";
 import type { Lineage } from "./lineage.ts";
-import type { Decision, Recorded, StudyState, suggestionReason, WritingState } from "./study-state.ts";
+import type { Decision, Recorded, SessionState, StudyState, suggestionReason, WritingState } from "./study-state.ts";
 
 // Follows each old value through the changes of the content, one step at a time, as if the learner had looked at every
 // step. The rules are in "Identifiers that changed" in the guide.
 
 /** Something recorded for an identifier that is no longer in use, for the learner to decide about. */
-export type Suggestion = (StudyState | WritingState) & {
+export type Undecided<State> = State & {
   reason: SuggestionReason;
   /** Those still to be decided. */
   successors: readonly Successor[];
 };
+export type Suggestion = Undecided<StudyState> | Undecided<WritingState> | Undecided<SessionState>;
 
 export type SuggestionReason = z.infer<typeof suggestionReason>;
 
-export interface Carried {
-  state: StudyState;
+/** A state, or a detail of a session. Each identifier has only one of those that are followed together. */
+interface Statement {
+  reference: string;
+  value: unknown;
+}
+
+export interface Carried<State> {
+  record: Recorded<State>;
   /** The identifiers that it was recorded for. */
   from: readonly string[];
 }
 
-export interface CarryOver {
+export interface CarryOver<State> {
   /** What each identifier that an old one leads to shows. One with something recorded of its own shows that. */
-  carried: ReadonlyMap<string, Carried>;
-  suggestions: readonly Suggestion[];
+  carried: ReadonlyMap<string, Carried<State>>;
+  suggestions: readonly Undecided<State>[];
 }
 
-export interface CarryOverInput {
+export interface CarryOverInput<State> {
   /** What is recorded for identifiers that are no longer in use. */
-  old: readonly Recorded<StudyState>[];
+  old: readonly Recorded<State>[];
   decisions: Decisions;
   lineage: Lineage;
   /** What is recorded for these identifiers. */
-  recordsOf: (references: readonly string[]) => readonly Recorded<StudyState>[];
+  recordsOf: (references: readonly string[]) => readonly Recorded<State>[];
 }
 
 /** A value that reached an identifier. */
-interface Arrival {
-  record: Recorded<StudyState>;
+interface Arrival<State> {
+  record: Recorded<State>;
   /** Why the learner has to judge it. Undefined when it is what the identifier shows. */
   pending: SuggestionReason | undefined;
 }
@@ -53,7 +60,7 @@ export class Decisions {
   }
 
   /** What was decided about something recorded. A decision says nothing about what was recorded after it. */
-  about({ state, source }: Recorded<{ reference: string }>, successor: string | null): Recorded<Decision> | undefined {
+  about({ state, source }: Pick<Recorded<{ reference: string }>, "state" | "source">, successor: string | null): Recorded<Decision> | undefined {
     const found = this.#byPair.get(decisionKey(state.reference, successor));
     return found !== undefined && found.source > source ? found : undefined;
   }
@@ -66,29 +73,31 @@ export function obstacleOf(successors: readonly Successor[], to: string): "split
 }
 
 /** Decides what each old value means today. It only reads: what is stored keeps its old identifier. */
-export function carryOver({ old, decisions, lineage, recordsOf }: CarryOverInput): CarryOver {
+export function carryOver<State extends Statement>({ old, decisions, lineage, recordsOf }: CarryOverInput<State>): CarryOver<State> {
   const endsOf = new Map(old.map(({ state }) => [state.reference, lineage.endsOf(state.reference)]));
   const ends = [...new Set([...endsOf.values()].flat())];
   const arrivals = new Arrivals([...old, ...recordsOf(ends.filter((end) => lineage.isInUse(end)))], decisions, lineage);
 
-  const carried = new Map<string, Carried>();
+  const carried = new Map<string, Carried<State>>();
   for (const end of ends) {
     const shown = arrivals.at(end).filter(({ pending }) => pending === undefined);
     const [first] = shown;
-    if (first !== undefined) carried.set(end, { state: first.record.state, from: shown.map(({ record }) => record.state.reference) });
+    if (first !== undefined) carried.set(end, { record: first.record, from: shown.map(({ record }) => record.state.reference) });
   }
   const suggestions = old.flatMap((record) => suggestionsAbout(record, endsOf.get(record.state.reference) ?? [], arrivals, decisions, lineage));
   return { carried, suggestions };
 }
 
 /** Whether what is recorded for an old identifier gets to a successor, so that accepting it there has an effect. */
-export function arrivesAt(successor: string, reference: string, { old, decisions, lineage }: Omit<CarryOverInput, "recordsOf">): boolean {
+export function arrivesAt<State extends Statement>(
+  successor: string, reference: string, { old, decisions, lineage }: Omit<CarryOverInput<State>, "recordsOf">,
+): boolean {
   return new Arrivals(old, decisions, lineage).waysTo(successor).flat().some(({ record }) => record.state.reference === reference);
 }
 
-function suggestionsAbout(
-  record: Recorded<StudyState>, ends: readonly string[], arrivals: Arrivals, decisions: Decisions, lineage: Lineage,
-): Suggestion[] {
+function suggestionsAbout<State extends Statement>(
+  record: Recorded<State>, ends: readonly string[], arrivals: Arrivals<State>, decisions: Decisions, lineage: Lineage,
+): Undecided<State>[] {
   const { state } = record;
   const resolution = lineage.resolve(state.reference);
   if (resolution === undefined || resolution.successors.length === 0) {
@@ -106,24 +115,24 @@ function suggestionsAbout(
   }));
 }
 
-class Arrivals {
-  readonly #records: ReadonlyMap<string, Recorded<StudyState>>;
+class Arrivals<State extends Statement> {
+  readonly #records: ReadonlyMap<string, Recorded<State>>;
   readonly #decisions: Decisions;
   readonly #lineage: Lineage;
-  readonly #found = new Map<string, readonly Arrival[]>();
+  readonly #found = new Map<string, readonly Arrival<State>[]>();
 
-  constructor(records: readonly Recorded<StudyState>[], decisions: Decisions, lineage: Lineage) {
+  constructor(records: readonly Recorded<State>[], decisions: Decisions, lineage: Lineage) {
     this.#records = new Map(records.map((record) => [record.state.reference, record]));
     this.#decisions = decisions;
     this.#lineage = lineage;
   }
 
-  about(reference: string, at: string): Arrival | undefined {
+  about(reference: string, at: string): Arrival<State> | undefined {
     return this.at(at).find(({ record }) => record.state.reference === reference);
   }
 
   /** The values that reach an identifier, its own included. */
-  at(reference: string): readonly Arrival[] {
+  at(reference: string): readonly Arrival<State>[] {
     const known = this.#found.get(reference);
     if (known !== undefined) return known;
     const found = this.#arriveAt(reference);
@@ -132,12 +141,12 @@ class Arrivals {
   }
 
   /** The values that come from each previous identifier, before what the learner decided or recorded for this one. */
-  waysTo(reference: string): Arrival[][] {
+  waysTo(reference: string): Arrival<State>[][] {
     return this.#lineage.previous(reference).map((previous) => this.#follow(previous, reference));
   }
 
-  #arriveAt(reference: string): readonly Arrival[] {
-    const isDeclined = ({ record }: Arrival) => this.#decisions.about(record, reference)?.state.value.decision === "declined";
+  #arriveAt(reference: string): readonly Arrival<State>[] {
+    const isDeclined = ({ record }: Arrival<State>) => this.#decisions.about(record, reference)?.state.value.decision === "declined";
     const sources = this.waysTo(reference)
       // One whose values were all declined says nothing more. One without values is different: it was not done.
       .filter((source) => source.length === 0 || !source.every(isDeclined))
@@ -147,7 +156,7 @@ class Arrivals {
   }
 
   /** Takes one step. Only what an identifier shows can become what the next one shows. */
-  #follow(from: string, to: string): Arrival[] {
+  #follow(from: string, to: string): Arrival<State>[] {
     const successors = this.#lineage.next(from) ?? [];
     const obstacle = obstacleOf(successors, to);
     return this.at(from).map(({ record, pending }) => ({ record, pending: pending ?? obstacle }));
@@ -157,7 +166,7 @@ class Arrivals {
    * When the learner recorded a value here or, failing that, accepted one, that settles it. The rest are suggested only if
    * they were not there to be seen at that moment and say something else.
    */
-  #chosenAt(reference: string, all: readonly Arrival[]): readonly Arrival[] | undefined {
+  #chosenAt(reference: string, all: readonly Arrival<State>[]): readonly Arrival<State>[] | undefined {
     const own = this.#records.get(reference);
     const accepted = all
       .flatMap(({ record }) => {
@@ -175,20 +184,20 @@ class Arrivals {
 }
 
 /** Without a choice of the learner, a value is shown only if everything that led here shows that same value. */
-function merge(sources: readonly (readonly Arrival[])[], all: readonly Arrival[]): readonly Arrival[] {
+function merge<State extends Statement>(sources: readonly (readonly Arrival<State>[])[], all: readonly Arrival<State>[]): readonly Arrival<State>[] {
   const isComplete = sources.every((source) => source.some(({ pending }) => pending === undefined));
   if (isComplete && haveSameValue(all.filter(({ pending }) => pending === undefined))) return all;
   const reason = haveSameValue(all) ? "merged-partly-recorded" : "merged-values-differ";
   return all.map(({ record, pending }) => ({ record, pending: pending ?? reason }));
 }
 
-function haveSameValue([first, ...rest]: readonly Arrival[]): boolean {
+function haveSameValue<State extends Statement>([first, ...rest]: readonly Arrival<State>[]): boolean {
   return rest.every(({ record }) => isDeepStrictEqual(record.state.value, first?.record.state.value));
 }
 
 /** A value can arrive by several ways. It is shown if one of them allows it, and otherwise the first one gives the reason. */
-function distinct(all: readonly Arrival[]): Arrival[] {
-  const found = new Map<string, Arrival>();
+function distinct<State extends Statement>(all: readonly Arrival<State>[]): Arrival<State>[] {
+  const found = new Map<string, Arrival<State>>();
   for (const arrival of all) {
     const { reference } = arrival.record.state;
     if (found.get(reference) === undefined || arrival.pending === undefined) found.set(reference, arrival);
