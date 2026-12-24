@@ -1,6 +1,6 @@
 # Sistema de diseño de Atril
 
-**Estado.** Estos son los tokens iniciales aprobados: salen de la dirección visual que eligió el desarrollador (Margen, con el nombre Atril) y de `design/atril/`. **Todavía no existe código de la aplicación.** Cuando exista, la fuente pasa a ser el código y este documento se sincroniza con él. La columna «Origen» nombra el artboard donde se ve cada valor.
+**Estado.** Este documento registra los tokens iniciales de la primera dirección visual (Margen, con el nombre Atril) y de `design/atril/`. **Ya existe código de la aplicación: la fuente de color, letra, espacio y movimiento es `packages/web/src/styles/tokens.css`, y donde difieren vale el código.** Los valores de abajo no se sincronizaron con él: describen los artboards. La columna «Origen» nombra el artboard donde se ve cada valor.
 
 Los valores de color usan `light-dark(claro, oscuro)`; el modo lo fija `color-scheme`. Los nombres están en inglés porque van al código.
 

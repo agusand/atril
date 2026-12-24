@@ -1,0 +1,126 @@
+/*
+ * Atril is a lectern. Things rest on a ledge in a room, and light says what to look at.
+ *
+ * One colour has one meaning: --mine is the hand of the person. What they predicted, bent or wrote, how far they
+ * went and what they can do next are in that colour. Everything printed is in ink. The warm slip is only for
+ * warnings left between the pages.
+ */
+:root {
+  --font-text: "Alegreya Variable", Georgia, serif;
+  --font-ui: "Alegreya Sans", "Segoe UI", sans-serif;
+
+  --text-small: 1.0625rem;
+  --text-body: 1.25rem;
+  --text-lead: 1.5rem;
+  --text-asked: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+  --text-title: clamp(2.4rem, 1.6rem + 2.6vw, 3.9rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+
+  --target: 2.75rem;
+  --slide: 420ms;
+  --settle: 260ms;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  /* Words of the person, and what is asked, when they have the sheet for themselves. */
+  --text-large: clamp(1.5rem, 1rem + 1.7vw, 2.25rem);
+  --text-huge: clamp(1.9rem, 1.1rem + 2.7vw, 3.6rem);
+
+  --cover: #6d1f2b;
+  --cover-dark: #4a121c;
+  --on-cover: #f6e9dc;
+  --leaf: #e9e2cf;
+  --on-slip: #2a2108;
+  --slip-warning: #8f1d14;
+  --on-slip-warning: #ffffff;
+  --on-ledge-mine-ink: #2a1202;
+  --reading-backdrop: #0b1713;
+}
+
+/* Morning: a pale green room, a white sheet, a dark wooden ledge. */
+:root[data-mood="day"] {
+  color-scheme: light;
+  --room: #aebfb3;
+  --room-ink: #13231c;
+  --sheet: #fcfdfb;
+  --sheet-edge: #ffffff;
+  --well: #e9efea;
+  --ink: #13231c;
+  --ink-soft: #465a50;
+  --line: #cdd8d0;
+  --control: #6b7f74;
+  --mine: #a93b07;
+  --mine-strong: #8a2e03;
+  --on-mine: #ffffff;
+  --mine-wash: #fbe6da;
+  --ledge: #1e3f34;
+  --ledge-lip: #3c6655;
+  --on-ledge: #eef4ef;
+  --on-ledge-soft: #b9cdc2;
+  --on-ledge-mine: #ffab6b;
+  --slip: #ffe28a;
+  --shadow: 13 34 26;
+  --shadow-strength: 0.28;
+}
+
+/* Night: the room goes out and the sheet is what the lamp reaches. */
+:root[data-mood="night"] {
+  color-scheme: dark;
+  --room: #08110e;
+  --room-ink: #dfe8e2;
+  --sheet: #182620;
+  --sheet-edge: #35493f;
+  --well: #0f1a16;
+  --ink: #ecf1ec;
+  --ink-soft: #a9bab0;
+  --line: #31443b;
+  --control: #7d9186;
+  --mine: #ffa564;
+  --mine-strong: #ffbd8c;
+  --on-mine: #2a1202;
+  --mine-wash: #35261b;
+  --ledge: #21352c;
+  --ledge-lip: #4a6a5b;
+  --on-ledge: #ecf1ec;
+  --on-ledge-soft: #a9bab0;
+  --on-ledge-mine: #ffa564;
+  --slip: #d9bd68;
+  --shadow: 0 0 0;
+  --shadow-strength: 0.6;
+}
+
+/* With the book open the sheet is taken away and the desk goes dark, also in the morning: the light is for the book. */
+:root .app[data-act="leer"] {
+  color-scheme: dark;
+  --room-ink: #e6eee8;
+  --ink: #e6eee8;
+  --ink-soft: #aebfb4;
+  --control: #83998c;
+  --mine: #ffa564;
+  --mine-strong: #ffbd8c;
+  --on-mine: #2a1202;
+}
+:root[data-mood="day"] .app[data-act="leer"] {
+  --room: #1b382e;
+  --well: #142c24;
+  --line: #3a5a4d;
+  --ledge: #122820;
+  --ledge-lip: #35574a;
+}
+:root[data-mood="night"] .app[data-act="leer"] {
+  --room: #060c0a;
+  --well: #0e1714;
+  --line: #26362f;
+  --ledge: #121e19;
+  --ledge-lip: #2c4238;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --slide: 1ms; --settle: 1ms; }
+}

@@ -1,0 +1,57 @@
+.action-figure { display: flex; flex-direction: column; gap: var(--space-3); min-inline-size: 0; font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.35; }
+.setup { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+
+.switch { display: flex; border: 1.5px solid var(--control); border-radius: 5px; overflow: clip; }
+.switch label { position: relative; display: block; cursor: pointer; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch span { display: grid; place-items: center; min-block-size: var(--target); padding-inline: 1rem; font-weight: 700; }
+.switch input:checked + span { background: var(--ink); color: var(--sheet); }
+.switch label:has(:focus-visible) { outline: 3px solid var(--mine); outline-offset: -3px; }
+
+.duration { flex: 1 1 15rem; display: grid; grid-template-columns: auto 1fr 3.2rem; align-items: center; gap: var(--space-3); font-weight: 700; }
+.duration-track { position: relative; display: block; }
+.duration input { display: block; inline-size: 100%; block-size: var(--target); margin: 0; cursor: ew-resize; }
+.duration small { position: absolute; inset-block-start: 2.1rem; translate: -50% 0; white-space: nowrap; font-weight: 500; font-size: 1rem; color: var(--ink-soft); }
+.duration output { font-variant-numeric: tabular-nums; text-align: end; }
+
+.instrument { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; min-block-size: var(--instrument, clamp(17rem, 44vh, 27rem)); background: var(--well); border-radius: 4px; box-shadow: inset 0 2px 7px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.55)); }
+.path-plot, .meter { display: block; inline-size: 100%; block-size: 100%; min-block-size: inherit; overflow: visible; user-select: none; -webkit-user-select: none; }
+.instrument text { font-variant-numeric: lining-nums; fill: var(--ink-soft); font: 500 16px var(--font-ui); }
+.instrument .hint { fill: var(--mine); font: italic 500 20px var(--font-text); }
+.instrument .unknown { fill: var(--mine); font: 700 34px var(--font-text); }
+.axis { stroke: var(--line); stroke-width: 1.5; }
+.track { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+.path-plot path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.path-plot .real { stroke: var(--ink-soft); stroke-width: 2.5; stroke-dasharray: 1 8; }
+.path-plot .mine { stroke: var(--mine); stroke-width: 5; }
+.reach { stroke: var(--mine); stroke-width: 1.5; opacity: 0.6; }
+.pin { fill: var(--ink); }
+.moving.real circle { fill: var(--sheet); stroke: var(--ink-soft); stroke-width: 3; }
+.moving.mine circle { fill: var(--mine); stroke: var(--sheet); stroke-width: 2; }
+
+.handle { cursor: ns-resize; outline: none; }
+.grip { fill: transparent; }
+.ring { fill: var(--mine); opacity: 0.2; transition: opacity var(--settle); }
+.knob { fill: var(--sheet); stroke: var(--mine); stroke-width: 5; }
+.handle:hover .ring { opacity: 0.4; }
+.handle:focus-visible .ring { opacity: 1; fill: none; stroke: var(--mine); stroke-width: 3; }
+
+.well { fill: none; stroke: var(--control); stroke-width: 1.5; }
+.explored { fill: var(--mine); opacity: 0.35; }
+.level { stroke: var(--ink-soft); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+.needle { fill: var(--mine); }
+.meter[data-veiled] .well { stroke-dasharray: 4 4; }
+
+.readout { min-block-size: var(--target); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); font-size: 1.1875rem; }
+.readout .plain { padding-inline: 0; }
+.readout b { font: 800 1.75rem / 1.1 var(--font-text); color: var(--mine); font-variant-numeric: lining-nums tabular-nums; }
+.next-try { font: 600 1.25rem / 1.25 var(--font-text); color: var(--ink); }
+.doing { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.assumptions summary { cursor: pointer; min-block-size: var(--target); display: flex; align-items: center; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.assumptions p { color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .instrument { min-block-size: 15rem; grid-template-columns: minmax(0, 1fr) 5.2rem; }
+  .switch { inline-size: 100%; }
+  .switch label { flex: 1; }
+  .switch span { padding-inline: 0.5rem; }
+}

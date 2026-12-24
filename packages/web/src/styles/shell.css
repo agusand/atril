@@ -1,0 +1,169 @@
+/* What takes the focus or is scrolled to never stays under the ledge. */
+:root { --ledge-height: 5.5rem; scroll-padding-block-end: calc(var(--ledge-height) + 1rem); }
+.app {
+  min-block-size: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
+  background: var(--room); color: var(--ink);
+  transition: background-color var(--slide) var(--ease);
+}
+
+/* Header: where I am, and nothing else that asks for attention. */
+.lintel { display: flex; align-items: center; gap: var(--space-4); padding: 0.6rem clamp(1rem, 3vw, 2.5rem); color: var(--room-ink); font: 500 var(--text-small) / 1.2 var(--font-ui); }
+.brand { display: flex; align-items: center; gap: 0.6rem; font: 800 1.375rem / 1 var(--font-text); }
+.mark { inline-size: 1.85rem; block-size: 1.7rem; }
+.where { margin: 0; padding-inline-start: var(--space-4); border-inline-start: 1px solid currentColor; }
+.where-title { margin-inline-end: 0.75rem; font-weight: 700; }
+.unsaved { margin: 0 0 0 auto; font-style: normal; }
+.app[data-act="leer"] .lintel { color: var(--ink-soft); }
+
+.stage { display: grid; align-items: end; padding: var(--space-3) clamp(1rem, 3vw, 2.5rem) 0; view-transition-name: none; }
+
+/* The ledge has a lit lip and a dark front. What stands on it throws a shadow over the lip. */
+.ledge {
+  position: sticky; inset-block-end: 0; z-index: 2;
+  display: flex; align-items: center; gap: var(--space-5);
+  min-block-size: var(--ledge-height); padding: 0.9rem clamp(1rem, 3vw, 2.5rem) calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--ledge); color: var(--on-ledge);
+  border-block-start: 9px solid var(--ledge-lip);
+  box-shadow: 0 -1px 0 rgb(var(--shadow) / 0.5);
+  view-transition-name: ledge;
+  transition: background-color var(--slide) var(--ease);
+}
+.ledge nav { flex: 1; }
+.ledge :focus-visible { outline-color: var(--on-ledge-mine); }
+
+/* The thread of the session: it takes colour up to where the person is. */
+.thread { display: flex; list-style: none; max-inline-size: 54rem; }
+.thread li { flex: 1; position: relative; }
+.thread li + li::before {
+  content: ""; position: absolute; inset-block-start: 0.85rem; inset-inline: calc(-50% + 0.6rem) calc(50% + 0.6rem);
+  block-size: 3px; background: var(--ledge-lip);
+}
+.thread li[data-reached]::before { background: var(--on-ledge-mine); }
+.thread a {
+  display: grid; justify-items: center; gap: 0.3rem; min-block-size: var(--target); padding-block-start: 0.45rem;
+  color: var(--on-ledge-soft); text-decoration: none; font: 500 var(--text-small) / 1.1 var(--font-ui);
+}
+.thread a:hover { color: var(--on-ledge); }
+.knot { inline-size: 0.9rem; block-size: 0.9rem; border: 3px solid var(--on-ledge-soft); border-radius: 50%; background: var(--ledge); }
+.thread a[data-done] .knot { background: var(--on-ledge-mine); border-color: var(--on-ledge-mine); }
+.thread a[aria-current] { color: var(--on-ledge); font-weight: 700; }
+.thread a[aria-current] .knot { border-color: var(--on-ledge-mine); outline: 3px solid color-mix(in srgb, var(--on-ledge-mine) 35%, transparent); outline-offset: 2px; }
+
+.go {
+  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 15rem; min-block-size: 3.25rem; padding: 0.4rem 1.5rem;
+  border: 2px solid var(--on-ledge-soft); border-radius: 5px; color: var(--on-ledge); text-decoration: none; font: 700 1.1875rem / 1.15 var(--font-ui);
+  transition: background-color var(--settle) var(--ease), color var(--settle) var(--ease);
+}
+.go:hover { border-color: var(--on-ledge); }
+.go[data-ready] { background: var(--on-ledge-mine); border-color: var(--on-ledge-mine); color: var(--on-ledge-mine-ink); }
+
+/* Sheets stand on the ledge; the ones still to come show behind, to the right. */
+.sheet {
+  position: relative; inline-size: 100%; max-inline-size: 78rem; margin-inline: auto;
+  min-block-size: calc(100dvh - var(--ledge-height) - 5.25rem);
+  padding: clamp(1.5rem, 3.4vw, 3.25rem) clamp(1.25rem, 4vw, 4rem) clamp(1.75rem, 3.4vw, 3rem);
+  background: var(--sheet); border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 1px 0 var(--sheet-edge), 0 -2px 6px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.4)), 0 10px 44px rgb(var(--shadow) / var(--shadow-strength));
+}
+
+/* The book: spine, cover and pages, turned towards the reader. */
+.with-book { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); align-items: end; gap: clamp(1.5rem, 3.5vw, 3.5rem); max-inline-size: 86rem; inline-size: 100%; margin-inline: auto; }
+/* It stays on the ledge when the sheet beside it is taller than the window. */
+.book-place { position: sticky; inset-block-end: var(--ledge-height); perspective: 1100px; display: grid; justify-items: center; }
+.book-place figcaption { order: -1; margin-block-end: var(--space-4); color: var(--room-ink); font: 500 var(--text-small) / 1.3 var(--font-ui); text-align: center; text-wrap: balance; }
+.book { --w: 13.5rem; --h: 19.5rem; --d: 2.6rem; position: relative; inline-size: var(--w); block-size: var(--h); transform-style: preserve-3d; transform: rotateY(24deg); transform-origin: 50% 100%; }
+.book-cover, .book-spine, .book-pages { position: absolute; inset-block: 0; }
+.book-cover {
+  inset-inline: 0; transform: translateZ(calc(var(--d) / 2)); display: flex; flex-direction: column; padding: 1.4rem 1.2rem 1.2rem 1.6rem;
+  background: var(--cover); color: var(--on-cover); border-radius: 0 3px 3px 0; box-shadow: inset 7px 0 0 var(--cover-dark), inset 9px 0 0 rgb(255 255 255 / 0.12);
+}
+.book-spine { inset-inline-start: calc(var(--d) / -2); inline-size: var(--d); background: var(--cover-dark); transform: rotateY(-90deg); }
+.book-pages { inset-inline: 2px 4px; transform: translateZ(calc(var(--d) / -2)); background: var(--leaf); box-shadow: 14px 0 34px 4px rgb(var(--shadow) / 0.5); }
+.book-title { font: 800 2rem / 0.98 var(--font-text); letter-spacing: -0.01em; }
+.book-authors { margin-block-start: 1rem; font: 500 1rem / 1.25 var(--font-ui); }
+.ribbon { position: absolute; inset-block-end: -0.4rem; inset-inline-end: 2.4rem; inline-size: 2.7rem; block-size: 7.5rem; transform: translateZ(calc(var(--d) / 2 + 2px)); display: grid; place-items: center; background: var(--on-ledge-mine); color: var(--on-ledge-mine-ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); font: 700 1.5rem / 1 var(--font-text); animation: drop var(--slide) var(--ease); transform-origin: top; }
+@keyframes drop { from { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0); } }
+
+/* What is at hand, one gesture away. */
+.hand { position: fixed; inset: 0 0 0 auto; margin: 0; inline-size: min(34rem, 100vw); block-size: 100dvh; max-block-size: none; max-inline-size: none; padding: 0; border: 0; background: var(--sheet); color: var(--ink); box-shadow: -20px 0 60px rgb(0 0 0 / 0.45); }
+.hand::backdrop { background: rgb(4 12 9 / 0.55); }
+.hand[open] { animation: from-side var(--settle) var(--ease); }
+@keyframes from-side { from { transform: translateX(3rem); opacity: 0; } }
+.hand-inside { min-block-size: 100%; padding: 0.6rem clamp(1.25rem, 4vw, 2rem) 2rem; font-size: 1.125rem; }
+.hand-inside > header { display: flex; justify-content: space-between; align-items: center; }
+.hand h2 { font: 800 1.75rem / 1 var(--font-text); color: var(--ink); }
+.hand h3 { font: 700 1.125rem / 1.3 var(--font-text); }
+.hand details { border-block-start: 1px solid var(--line); }
+.hand summary { display: flex; align-items: center; min-block-size: 3.25rem; cursor: pointer; font: 700 1.125rem / 1.2 var(--font-ui); }
+.hand summary::-webkit-details-marker { display: none; }
+.hand summary::after { content: "+"; margin-inline-start: auto; font-size: 1.5rem; font-weight: 400; }
+.hand details[open] > summary::after { content: "−"; }
+.hand summary:hover { color: var(--mine); }
+.drawer { padding-block-end: var(--space-5); overflow-x: auto; }
+.drawer :is(ul, ol) { padding-inline-start: 1.3rem; }
+.drawer li + li { margin-block-start: var(--space-2); }
+.drawer li[aria-current] { color: var(--mine); font-weight: 700; }
+.drawer section + section { margin-block-start: var(--space-5); }
+.drawer :is(a, li) { overflow-wrap: anywhere; }
+.aside { color: var(--ink-soft); font-family: var(--font-ui); }
+table { border-collapse: collapse; margin-block-start: var(--space-3); }
+:is(td, th) { padding: 0.45rem 0.8rem 0.45rem 0; text-align: start; border-block-end: 1px solid var(--line); font-weight: 400; }
+
+/* Movement: the sheets pass along the ledge in the direction of the session. The ledge stays. */
+@keyframes leave-left { to { transform: translateX(-7vw); opacity: 0; } }
+@keyframes leave-right { to { transform: translateX(7vw); opacity: 0; } }
+@keyframes enter-right { from { transform: translateX(16vw); opacity: 0; } }
+@keyframes enter-left { from { transform: translateX(-16vw); opacity: 0; } }
+::view-transition-old(.to-left) { animation: leave-left var(--slide) var(--ease) both; }
+::view-transition-old(.to-right) { animation: leave-right var(--slide) var(--ease) both; }
+::view-transition-new(.from-right) { animation: enter-right var(--slide) var(--ease) both; }
+::view-transition-new(.from-left) { animation: enter-left var(--slide) var(--ease) both; }
+::view-transition-group(ledge) { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@media (max-width: 1100px) {
+  .with-book { grid-template-columns: minmax(0, 1fr); }
+  .book-place { display: none; }
+}
+/* The word gives way to the place where one is. */
+@media (max-width: 900px) {
+  .brand span { display: none; }
+  .where, .unsaved { white-space: nowrap; }
+  .lintel { gap: var(--space-3); }
+}
+@media (max-width: 720px) {
+  :root { --ledge-height: 8.4rem; }
+  /* One row: the mark, where I am with the notice under it, and the two gestures. */
+  .lintel { display: grid; grid-template: "brand where mood hand" auto "brand unsaved mood hand" auto / auto 1fr auto auto; gap: 0 0.6rem; padding-block: 0.4rem 0; }
+  .brand { grid-area: brand; }
+  .where-title { display: none; }
+  .where { grid-area: where; align-self: end; padding: 0; border: 0; font-weight: 700; }
+  .unsaved { grid-area: unsaved; margin: 0; }
+  .unsaved { font-size: 1rem; white-space: normal; }
+  .consult { max-inline-size: 5.5rem; }
+  .lintel > .plain { padding-inline: 0.25rem; grid-row: 1 / 3; align-self: center; }
+  .ledge { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-block-start: 0.5rem; }
+  .ledge nav { flex: none; }
+  .stop-name { display: none; }
+  .thread a[aria-current] .stop-name { display: block; position: absolute; inset-block-start: 1.75rem; }
+  .thread a { min-block-size: 2.9rem; }
+  .stage { padding-inline: 0.5rem; }
+}
+/* A window with little height: the ledge stays in one row, with the knots, the name of where one is and the way on. */
+@media (max-height: 520px) {
+  :root { --ledge-height: 3.75rem; }
+  .lintel { padding-block: 0; }
+  .stage { padding-block-start: 0.25rem; }
+  .ledge { flex-direction: row; align-items: center; gap: var(--space-2); border-block-start-width: 5px; padding: 0.2rem 0.5rem calc(0.2rem + env(safe-area-inset-bottom)); }
+  .ledge nav { flex: 1; }
+  .thread li { flex: 0 0 2.75rem; }
+  .thread li:has([aria-current]) { flex: 0 0 auto; }
+  .thread li + li::before { display: none; }
+  .thread a { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-block-size: var(--target); min-inline-size: 2.75rem; padding: 0 0.4rem; }
+  .stop-name { display: none; }
+  .thread a[aria-current] .stop-name { display: block; position: static; }
+  .go { min-inline-size: 0; min-block-size: var(--target); padding: 0.2rem 0.9rem; font-size: 1.0625rem; line-height: 1.05; text-align: center; }
+}
+@media (min-width: 500px) { .consult { max-inline-size: none; } }

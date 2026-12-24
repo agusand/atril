@@ -2270,3 +2270,11 @@ Adelante con el guardado y la implementación.
 <!-- L4 Feedback on the model unit and the look | 2026-12-23 -->
 
 Y la verdad no se, parece que si. Yo que se. Tengo criticas al desarrollo en si igual. El look and fill no me termina de gustar, quiero que vos lo evalues visualmente tambien. Es muy chato, solo se diferencian por cambios en las fonts, la ux es pesima. No se por que usaste html, siendo 2026 deberiamos hacer solo SPAs, son mucho mas optimas, para algo tanto framework.
+
+<!-- L5 Direction of the React application | 2026-12-23 -->
+
+Supongo que si, ya sabes que necesito jajaja encara eso
+
+<!-- L6 Local deployment, always up to date, reachable through Tailscale | 2026-12-23 -->
+
+Che, ¿sabes qué me gustaría? Esto es Augusto Personal. A medida que vas avanzando en el desarrollo, podés ir actualizando un deployment local, observir, digamos, lo que va quedando, y eso mismo a su vez, lo podés exponer vía tailscale.
