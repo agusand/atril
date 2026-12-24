@@ -2266,3 +2266,7 @@ Te dejo algunas precisiones adicionales para que incorpores durante el refinamie
 No hace falta otra ronda de aprobación por estas precisiones. Incorporalas al refinamiento de los resultados correspondientes.
 
 Adelante con el guardado y la implementación.
+
+<!-- L4 Feedback on the model unit and the look | 2026-12-23 -->
+
+Y la verdad no se, parece que si. Yo que se. Tengo criticas al desarrollo en si igual. El look and fill no me termina de gustar, quiero que vos lo evalues visualmente tambien. Es muy chato, solo se diferencian por cambios en las fonts, la ux es pesima. No se por que usaste html, siendo 2026 deberiamos hacer solo SPAs, son mucho mas optimas, para algo tanto framework.

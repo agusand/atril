@@ -1,0 +1,329 @@
+import { existsSync, renameSync, statSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
+import { z } from "zod";
+import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
+import { Database, migrate, StorageError, type Decode } from "./storage.ts";
+import {
+  decision, journalEntry, studyState,
+  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type StudyState, type UndoRequest,
+} from "./study-state.ts";
+
+export type RefusalCode =
+  | "invalid-request"
+  | "unknown-reference"
+  | "unknown-successor"
+  | "nothing-recorded"
+  | "superseded"
+  | "already-recorded"
+  | "content-unavailable"
+  | "implausible-time"
+  | "unknown-change"
+  | "changed-later"
+  | "change-id-reused";
+
+/** Why a change was not stored. */
+export interface Refusal {
+  code: RefusalCode;
+  message: string;
+}
+
+export type RecordResult =
+  /** `applied` is false when the same change was already stored: `change` is the one stored then. */
+  | { ok: true; applied: boolean; change: JournalEntry }
+  | { ok: false; refusal: Refusal };
+
+export interface HistoryQuery {
+  /** Only the changes of this typed reference. */
+  reference?: string;
+  /** Only changes with a lower `seq`, to ask for the next page. */
+  before?: number;
+  /** 100 when absent. */
+  limit?: number;
+}
+
+/** What a new change settles besides its own value. */
+export interface Admission {
+  settles: readonly string[];
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Enough for a clock that is set wrong by some hours. It bounds how far in the future a date can be, not how wrong it is. */
+const MOST_AHEAD_MS = DAY_MS;
+/** A device may be offline for a long time, but a clock that was reset says 1970 or the year it was made. */
+const MOST_BEHIND_MS = 730 * DAY_MS;
+
+/** A value and the change that set it. */
+interface Sourced {
+  value: string | null;
+  source: number | null;
+}
+
+/** A change that can be stored. */
+interface Preparation {
+  key: Key;
+  /** The `seq` of the change that it undoes. */
+  undoes: number | null;
+  next: Sourced | { value: string; source: "itself" };
+  settles: readonly string[];
+}
+
+/** What identifies a row of the current state. */
+interface Key {
+  field: string;
+  reference: string;
+  successor: string;
+}
+
+const stateRow = z.object({
+  field: z.string(), reference: z.string(), successor: z.string(), value: z.string(), source: z.int(), settles: z.string(),
+});
+const settlesSchema = z.array(z.string());
+const sourcedRow = z.object({ value: z.string(), source: z.int() });
+const changeRow = z.object({
+  seq: z.int(), change_id: z.string(), device_id: z.string(), occurred_at: z.int(), received_at: z.int(), content_fingerprint: z.string().nullable(), undone_id: z.string().nullable(),
+  field: z.string(), reference: z.string(), successor: z.string(), old_value: z.string().nullable(), new_value: z.string().nullable(),
+  old_source: z.int().nullable(), new_source: z.int().nullable(),
+});
+type ChangeRow = z.infer<typeof changeRow>;
+
+const CHANGES = "SELECT change.*, undone.change_id AS undone_id FROM change LEFT JOIN change AS undone ON undone.seq = change.undoes";
+
+const STATES =
+  "SELECT state.field, state.reference, state.successor, state.value, state.source, change.settles " +
+  "FROM current_state AS state JOIN change ON change.seq = state.source";
+
+/** Rows of current_state that hold something recorded, not a decision about it. */
+const IS_RECORDED = "state.field IN ('activity', 'reading', 'understanding')";
+
+/** The personal state of the learner and the journal of its changes. It knows nothing about the content. */
+export class PersonalStore {
+  readonly #database: Database;
+  readonly #now: () => number;
+
+  private constructor(database: Database, now: () => number) {
+    this.#database = database;
+    this.#now = now;
+  }
+
+  /**
+   * The first run. It never replaces something that is already there. `companions` are files that appear only after a first
+   * run: one of them, or a journal, without a database means that it was lost, unless `startOver` says that it is known.
+   */
+  static create(file: string, now: () => number, companions: readonly string[], startOver: boolean): PersonalStore {
+    const refuseIfAny = (traces: readonly string[]) => {
+      const found = traces.filter((trace) => existsSync(trace));
+      if (found.length === 0 || startOver) return;
+      throw new StorageError(
+        "lost-database",
+        `${file} has nothing, but it seems that it existed, because this is still there: ${found.join(", ")}. Restore a backup, and keep those ` +
+          "files until then. To begin again without what was recorded, confirm it with startOver.",
+      );
+    };
+    if (isMissingOrEmpty(file)) {
+      const journal = `${file}-journal`;
+      refuseIfAny([...companions, journal]);
+      // SQLite would delete it when it opens an empty database, and it could help to recover the old one.
+      if (existsSync(journal)) renameSync(journal, `${journal}.kept-${now()}`);
+    }
+    return PersonalStore.#start(file, now, (database) => {
+      if (!database.isEmpty()) throw new StorageError("already-exists", `${file} already exists. Open it instead of creating it.`);
+      refuseIfAny(companions);
+    });
+  }
+
+  static open(file: string, now: () => number): PersonalStore {
+    const missing = (what: string) => new StorageError(
+      "missing-database", `${file} ${what}. If you had recorded something, restore a backup. Create it only the first time.`,
+    );
+    if (!existsSync(file)) throw missing("does not exist");
+    // Before SQLite opens it, because it would delete a journal that could help to recover it.
+    if (isMissingOrEmpty(file)) throw missing("is empty");
+    return PersonalStore.#start(file, now, (database) => {
+      if (database.isEmpty()) throw missing("has no tables");
+    });
+  }
+
+  static #start(file: string, now: () => number, check: (database: Database) => void): PersonalStore {
+    const database = Database.open(file);
+    try {
+      database.checkApplication(APPLICATION_ID);
+      check(database);
+      migrate(database, MIGRATIONS, APPLICATION_ID);
+      return new PersonalStore(database, now);
+    } catch (error) {
+      database.close();
+      throw error;
+    }
+  }
+
+  /** `admit` judges a change that was not stored yet. */
+  record(request: ChangeRequest, admit: (request: ChangeRequest) => Refusal | Admission): RecordResult {
+    const { changeId, deviceId, occurredAt, contentFingerprint = null, value, ...subject } = request;
+    const text = JSON.stringify(value);
+    const newValue: unknown = JSON.parse(text);
+    return this.#once(request, { changeId, deviceId, occurredAt, contentFingerprint, undoes: null, ...subject, newValue }, () => {
+      const admission = admit(request);
+      if ("code" in admission) return admission;
+      const key = { field: request.field, reference: request.reference, successor: ("successor" in request && request.successor) || "" };
+      return { key, undoes: null, next: { value: text, source: "itself" }, settles: admission.settles };
+    });
+  }
+
+  /** A change can be undone while the value it left is still the current one. */
+  undo(request: UndoRequest): RecordResult {
+    return this.#once(request, { ...request, contentFingerprint: request.contentFingerprint ?? null }, () => {
+      const target = this.#change(request.undoes);
+      if (target === undefined) return { code: "unknown-change", message: `There is no change ${request.undoes} to undo.` };
+      if (this.#current(target).source !== target.new_source) {
+        return {
+          code: "changed-later",
+          message: `The change ${request.undoes} was already undone, or the same thing changed again later. Undo the later change first, or record the value you want.`,
+        };
+      }
+      return { key: target, undoes: target.seq, next: { value: target.old_value, source: target.old_source }, settles: [] };
+    });
+  }
+
+  /** What is recorded about these typed references. */
+  statesOf(references: readonly string[]): Recorded<StudyState>[] {
+    return this.#database.all(
+      decodeState((state) => studyState.parse(state)),
+      `${STATES} WHERE ${IS_RECORDED} AND state.reference IN (SELECT value FROM json_each(?)) ORDER BY state.field, state.reference`,
+      JSON.stringify(references),
+    );
+  }
+
+  /** The typed references that have something recorded. */
+  references(): string[] {
+    return this.#database.all(
+      (row) => z.string().parse(row["reference"]), `SELECT state.reference FROM current_state AS state WHERE ${IS_RECORDED}`,
+    );
+  }
+
+  decisions(): Recorded<Decision>[] {
+    return this.#database.all(
+      decodeState((state) => decision.parse(state)),
+      `${STATES} WHERE state.field = 'succession' ORDER BY state.reference, state.successor`,
+    );
+  }
+
+  /** The newest changes first. */
+  history(query: HistoryQuery = {}): JournalEntry[] {
+    if (query === null || typeof query !== "object") throw new TypeError("Ask for the history with an object such as { limit: 50 }, or with nothing.");
+    const { reference, before = Number.MAX_SAFE_INTEGER, limit = 100 } = query;
+    if (!Number.isSafeInteger(limit) || limit < 1) throw new RangeError(`The limit of the history is ${limit}: use a whole number from 1.`);
+    if (!Number.isSafeInteger(before) || before < 1) throw new RangeError(`The history before ${before} does not exist: use the seq of a change.`);
+    const page = "change.seq < ? ORDER BY change.seq DESC LIMIT ?";
+    return reference === undefined
+      ? this.#database.all((row) => toEntry(changeRow.parse(row)), `${CHANGES} WHERE ${page}`, before, limit)
+      : this.#database.all((row) => toEntry(changeRow.parse(row)), `${CHANGES} WHERE change.reference = ? AND ${page}`, reference, before, limit);
+  }
+
+  /** Runs `work`, which only reads, as if nothing changed in the meantime. */
+  snapshot<T>(work: () => T): T {
+    return this.#database.snapshot(work);
+  }
+
+  close(): void {
+    this.#database.close();
+  }
+
+  /**
+   * Stores a change unless its identifier is already stored. `expected` is what the stored one must have to be the same
+   * change. `prepare` runs only for a new one, and nothing is stored if it refuses.
+   */
+  #once(
+    request: ChangeRequest | UndoRequest, expected: Partial<Record<keyof JournalEntry | "successor", unknown>>,
+    prepare: () => Refusal | Preparation,
+  ): RecordResult {
+    return this.#database.transaction(() => {
+      // Another process may have brought the database up to date after this one opened it.
+      this.#database.checkVersion(MIGRATIONS.length);
+      const stored = this.#change(request.changeId);
+      if (stored !== undefined) {
+        const change = toEntry(stored);
+        if (isDeepStrictEqual({ ...change, ...expected }, change)) return { ok: true, applied: false, change };
+        const message = `The identifier ${request.changeId} already belongs to another change. Give each change a new one.`;
+        return { ok: false, refusal: { code: "change-id-reused", message } };
+      }
+      const receivedAt = this.#now();
+      const prepared = refuseTime(request.occurredAt, receivedAt) ?? prepare();
+      if ("code" in prepared) return { ok: false, refusal: prepared };
+      this.#append(request, receivedAt, prepared);
+      const change = this.#change(request.changeId);
+      if (change === undefined) throw new Error(`The change ${request.changeId} was not stored.`);
+      return { ok: true, applied: true, change: toEntry(change) };
+    });
+  }
+
+  /** Writes the journal and the current state. Always in the transaction of `#once`. */
+  #append(
+    { changeId, deviceId, occurredAt, contentFingerprint }: ChangeRequest | UndoRequest, receivedAt: number,
+    { key: { field, reference, successor }, undoes, next, settles }: Preparation,
+  ): void {
+    const previous = this.#current({ field, reference, successor });
+    const seq = 1 + (this.#database.first((row) => z.int().parse(row["last"]), "SELECT coalesce(max(seq), 0) AS last FROM change") ?? 0);
+    const source = next.source === "itself" ? seq : next.source;
+    this.#database.run(
+      `INSERT INTO change (
+         seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, successor,
+         old_value, new_value, old_source, new_source, settles
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      seq, changeId, deviceId, occurredAt, receivedAt, contentFingerprint ?? null, undoes, field, reference, successor,
+      previous.value, next.value, previous.source, source,
+      JSON.stringify(settles),
+    );
+    if (next.value === null) {
+      this.#database.run("DELETE FROM current_state WHERE field = ? AND reference = ? AND successor = ?", field, reference, successor);
+    } else {
+      this.#database.run(
+        "INSERT OR REPLACE INTO current_state (field, reference, successor, value, source) VALUES (?, ?, ?, ?, ?)",
+        field, reference, successor, next.value, source,
+      );
+    }
+  }
+
+  #current({ field, reference, successor }: Key): Sourced {
+    return this.#database.first(
+      (row) => sourcedRow.parse(row),
+      "SELECT value, source FROM current_state WHERE field = ? AND reference = ? AND successor = ?", field, reference, successor,
+    ) ?? { value: null, source: null };
+  }
+
+  #change(changeId: string): ChangeRow | undefined {
+    return this.#database.first((row) => changeRow.parse(row), `${CHANGES} WHERE change.change_id = ?`, changeId);
+  }
+}
+
+function isMissingOrEmpty(file: string): boolean {
+  return (statSync(file, { throwIfNoEntry: false })?.size ?? 0) === 0;
+}
+
+function refuseTime(occurredAt: number, receivedAt: number): Refusal | undefined {
+  if (occurredAt <= receivedAt + MOST_AHEAD_MS && occurredAt >= receivedAt - MOST_BEHIND_MS) return undefined;
+  const [made, received] = [occurredAt, receivedAt].map((time) => new Date(time).toISOString());
+  return {
+    code: "implausible-time",
+    message: `The change says it was made on ${made}, and it arrived on ${received}. Check the clock of both devices and send it with the right time.`,
+  };
+}
+
+/** The successor is stored as empty text because it is part of the key. */
+function subjectOf({ field, reference, successor }: Key): object {
+  return field === "succession" ? { field, reference, successor: successor === "" ? null : successor } : { field, reference };
+}
+
+function decodeState<T>(parse: (state: unknown) => T): Decode<Recorded<T>> {
+  return (row) => {
+    const { value, source, settles, ...key } = stateRow.parse(row);
+    return { state: parse({ ...subjectOf(key), value: JSON.parse(value) }), source, settles: settlesSchema.parse(JSON.parse(settles)) };
+  };
+}
+
+function toEntry(row: ChangeRow): JournalEntry {
+  const value = (text: string | null): unknown => (text === null ? null : JSON.parse(text));
+  return journalEntry.parse({
+    seq: row.seq, changeId: row.change_id, deviceId: row.device_id, occurredAt: row.occurred_at, receivedAt: row.received_at,
+    contentFingerprint: row.content_fingerprint, undoes: row.undone_id, ...subjectOf(row), oldValue: value(row.old_value), newValue: value(row.new_value),
+  });
+}

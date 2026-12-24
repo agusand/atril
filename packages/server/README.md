@@ -1,0 +1,183 @@
+# Study server
+
+The base that every program shares: the validated content and the personal state of the learner, kept apart. It has no interface, no HTTP and no tutor yet.
+
+**Do not record real progress yet:** see [Before real use](#before-real-use).
+
+```ts
+import { createStudy, openStudy } from "server";
+
+const study = openStudy({ dataDirectory, contentDirectory }); // createStudy, only the first time
+await study.content.refresh();          // validates and stores the files again if any changed
+study.progressOf("physics-example");    // what is recorded about everything the program covers, or undefined
+const contentFingerprint = study.content.fingerprint(); // ask for it before what you show
+study.record({
+  changeId, deviceId, occurredAt, contentFingerprint,
+  field: "reading", reference: "part:some-book/first/ch7", value: { status: "in-progress", page: "112" },
+});
+study.undo({ changeId: another, deviceId, occurredAt, undoes: changeId });
+study.suggestions();                    // old identifiers that need a decision
+study.history({ reference, limit: 50 });
+study.close();
+```
+
+`record` and `undo` accept anything and validate it. They return the stored change, or a `refusal` with its `code` and `message`; a refused change stores nothing. Problems with the databases themselves are thrown as `StorageError`, also with a `code`.
+
+## Where data lives
+
+`createStudy` creates `personal.db` and fails if there is one. `openStudy` never creates it: if the file is missing or empty it fails with `missing-database`, because starting again in silence would hide a loss.
+
+`createStudy` also refuses, with `lost-database`, when there is no `personal.db` but there are signs that there was one: `content.db`, or the journal that SQLite leaves when it is interrupted (`personal.db-journal`). Restore a backup. If there is nothing to restore, or the interrupted one was the first run, `createStudy({ ..., startOver: true })` begins again. That journal is never deleted: it is renamed to `personal.db-journal.kept-<time>`, in case it helps to recover something. `startOver` never replaces a database that has something.
+
+`dataDirectory` has no default and must exist. Keep it outside the repository and outside folders that another program synchronizes.
+
+| File | Holds | If it is lost |
+| --- | --- | --- |
+| `personal.db` | Current state and journal | Only a backup brings it back |
+| `content.db` | A copy of the last valid content | Delete it at will: it is built again from the files |
+
+Opening uses the content already stored and does not look at the files. `refresh` compares the bytes of the files with those of the last build and does nothing if they are the same. If the new files are not valid, it returns the problems, and `serving` says what is left:
+
+- `last-valid`: the content from before stays in use. This also holds when the rules of validation changed since then.
+- `nothing`: there is no content that this version can read. That happens if `content.db` is missing or its tables have another format, and the files are not valid either. `progressOf` returns undefined, `suggestions` is empty and `record` is refused with `content-unavailable`. The history and undo still work. A store with another format is not deleted until there is a valid one to replace it.
+
+A program covers the activities of its routes and areas, the editions and parts those activities and its stages use (with the sections inside them), and the concepts they treat or need. Adding a program is adding files.
+
+## What is recorded
+
+Each thing has one current value, stored under its typed reference:
+
+| `field` | About | `status` |
+| --- | --- | --- |
+| `activity` | An activity | `pending`, `in-progress`, `partially-completed`, `completed`, `skipped` |
+| `reading` | A chapter, a section or a whole edition | `pending`, `in-progress`, `partially-read`, `read`; with a `page` when in progress or partially read |
+| `understanding` | A concept | `pending`, `understood`, `needs-review` |
+
+- **Read is not understood.** These are three separate records, and none changes another. Only the learner says that a concept is understood.
+- **Shared or not.** Parts and concepts belong to the catalogue, so every program shows the same record. Activities belong to a program. If two programs list the same activity, it is one activity and has one status.
+- **Only an activity can be skipped.** Skipping is a decision about one program, and a chapter belongs to all of them: skipping it in one would show it as skipped in the others.
+- **A whole edition** can be recorded, for example a paper without listed chapters. A program shows the edition when it lists no parts of it, or when something is recorded about it. If the edition gets chapters later, its record stays and is shown next to them. The chapters start with nothing: having read the whole does not mark them.
+- **Nothing recorded is `null`.** `pending` is a statement: "I take this as not done".
+- Any status can follow any other. Nothing is blocked.
+- `page` is text, as printed: `"xii"` is a page.
+
+## The journal
+
+Every change adds a row to `change` with the old and the new value and updates `current_state`, in one transaction. Journal rows are never edited or deleted.
+
+A client gives each change a UUID (`changeId`), a `deviceId` and `occurredAt`, in UTC milliseconds. The server adds `seq`, the order in which it stored them, and `receivedAt`, the time of its own clock.
+
+**`contentFingerprint` says which content the client was showing** when the learner made the change. It is optional. The service uses it for one thing: a new value also settles the old ones that lead to it only if the learner could see that they did (see [Identifiers that changed](#identifiers-that-changed)). If it is absent, or is not that of the content in use when the change arrives, the change is stored and settles nothing else. The worst outcome is a question too many. Ask for it before you ask for what you show: if the content changes in between, it will not match, which is the safe side.
+
+All that is part of the change. Sending the same change again returns the stored one with `applied: false`. Using its identifier for another change is refused.
+
+A change is refused with `implausible-time` if it says it was made **more than 1 day after or 2 years before** it arrives. This keeps out dates that are absurd, such as those of a clock set to the wrong year, and accepts a device that was offline for months. **It does not prove that a date is right:** a device that is 60 days ahead and sends its changes 60 days later is accepted, with dates that are 60 days late. Synchronization will need each device to send its present clock too, to measure the difference.
+
+**To correct**, record the right value. **To undo**, name the change. One rule decides:
+
+> A change can be undone while the value it left is still the current one. Otherwise it is refused with `changed-later`.
+
+An undo is another change, so it can be undone too. Undoing the last change and then the one before goes back step by step. Recording the same value again counts as a later change.
+
+## Identifiers that changed
+
+Stored references are never rewritten. When one is no longer in the content, reading follows it through the ledger of changes, **one step at a time, as if the learner had looked at every step**. What each identifier shows is what can pass to the next one.
+
+| At each step | The new identifier |
+| --- | --- |
+| It has a value of its own | Shows it, always |
+| It has none, and the learner accepted an old value for it | Shows that one; the last acceptance counts |
+| One old identifier became it, whole and with `full` equivalence | Shows the old value, with `carriedFrom` |
+| Several became it, and **all** show the same value | Shows that value |
+| Several became it, and they differ or some have nothing recorded or decided | Shows nothing. Each old value is a suggestion |
+| The old one was split, or its equivalence is `partial` or `none` | Shows nothing. The old value is a suggestion |
+
+An old value stops there, without a suggestion, when:
+
+- the learner declined it for that identifier. It does not come back through later changes of the content;
+- the learner recorded or accepted something for that identifier **with the old value already leading to it in the content in view**. Undoing that brings it back;
+- it says the same as the value shown.
+
+**A decision is about the value that there was.** If the old identifier gets another value later, for example from a device that was offline, what was accepted, declined or dismissed before does not count for it. The rules above apply again, so it is asked about again when they would ask. Undoing the new value brings the decision back.
+
+`suggestions()` gives the values to judge, each with a `reason`:
+
+| Reason | Meaning |
+| --- | --- |
+| `not-equivalent`, `split` | What the ledger says |
+| `merged-values-differ` | Several became one and say different things |
+| `merged-partly-recorded` | Several became one, and another has nothing recorded or is not decided yet |
+| `already-recorded` | The new one had its own value before this one led to it, and shows it |
+| `retired` | Nothing took its place |
+| `unknown` | Neither the content nor the ledger know it. There is nothing to decide, because the files may be incomplete |
+
+A value can arrive by two ways, when a split comes together again. If both are in doubt, the reason is that of the way whose last step comes first in the ledger: files in order of name, and entries in the order of the file.
+
+The learner decides with a change like any other, which can be undone, or records a value for the new identifier:
+
+```ts
+{ field: "succession", reference: "activity:old", successor: "activity:new", value: { decision: "accepted" } }
+```
+
+- For something retired, `successor` is `null` and only `declined` is possible.
+- A decision about something without a record of its own is refused (`nothing-recorded`). So is accepting what would have no effect: over the value of the new identifier (`already-recorded`), or when something recorded later or a decline stopped the old value on the way (`superseded`). A decision about an edition is about the record of the whole edition, not about its chapters.
+- A page carried over is a page of the old edition: `carriedFrom` says which.
+- When two editions become one, their chapters with the same identifier are a merge too.
+
+Whether an old value is shown depends on the equivalence that the author wrote. When to write `partial`, above all when something is absorbed by an identifier that already existed, is in the [guide of the content format](../academic-content/README.md#how-identifiers-evolve).
+
+## When something fails
+
+| Failure | Result |
+| --- | --- |
+| Crash or power cut while writing | The transaction is undone when the database is opened again |
+| Another process is writing | It waits up to 2 seconds, then `locked` |
+| Disk full | `disk-full`, and the change is not stored |
+| `personal.db` is missing or empty | `missing-database`. Nothing is created |
+| `personal.db` is missing in a first run, with signs that there was one | `lost-database`. Nothing is created or deleted |
+| Another database is in its place | `wrong-database`, and the file is not touched. Each database carries its own `application_id` |
+| `personal.db` is newer than the code | `newer-database`, and the file is not touched. It is also checked in each write, in case a newer process changed it meanwhile |
+| A migration fails | `migration-failed`. That migration is undone |
+| A file or folder is read-only | `read-only` |
+| A file is damaged | `damaged`. Nothing is repaired or deleted automatically |
+
+Migrations of `personal.db` are the list in `src/personal-schema.ts`, numbered by position and tracked with `user_version`. Add new ones at the end and never edit one that was released. A migration can rebuild a table that others refer to: references are checked when it ends.
+
+## Size
+
+It assumes thousands of units and decades of changes. Measured on the developer's computer with one program of 3,000 activities, 6,000 parts and 3,000 concepts, 1,600 values recorded for old identifiers and 500,000 changes (120 MB):
+
+| Operation | Time |
+| --- | --- |
+| Open | 2 ms |
+| Refresh without changes (3,203 files) | 0.7 s |
+| Refresh with changes | 5 to 7 s, almost all in validation |
+| Progress of the program | 0.3 s |
+| Record a change | 7 ms |
+
+## Tests
+
+From this directory: `npm test` and `npm run typecheck`. Tests use folders of their own in the temporary directory of the system. `STUDY_SCENARIOS=400 node --test test/random.test.ts` checks more random histories than the usual 12.
+
+`src/storage.ts` is the only module that uses `node:sqlite`.
+
+## Before real use
+
+`personal.db` has no second copy. These must exist first:
+
+- **Backup**, with an integrity check of the database before each one, so that a damaged file never replaces a good copy. Opening does not notice every damaged page. Also before each migration.
+- **Restore**, tested on another folder.
+- **Export** that can be read without this application.
+
+Still without a place to be recorded:
+
+- difficulties, study time and paused programs;
+- exercises, stages and evaluations;
+- "needs review" for readings and activities;
+- how deeply a concept was studied (intuitive, formal, applied...).
+
+Not here yet either: HTTP, interface, tutor, notes and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+
+- the present clock of each device, to correct its dates;
+- to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;
+- each device to keep the changes that are refused, because they are not stored here.

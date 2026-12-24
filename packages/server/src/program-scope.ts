@@ -1,0 +1,57 @@
+import type { Activity, Area, Content, Part, Program, Resource, Stage } from "academic-content";
+
+/**
+ * The activities of a program, the editions and parts they use and the concepts they treat or need, as typed references and in order
+ * of study. What an activity only connects with is not included: it belongs to other moments or programs.
+ */
+export function scopeOf(program: Program, content: Content): string[] {
+  const scope = new Set<string>();
+  const concepts = (ids: readonly string[] = []) => ids.forEach((id) => scope.add(`concept:${id}`));
+  const needs = (list: Activity["prerequisites"] = []) =>
+    list.filter(({ target }) => target.startsWith("concept:")).forEach(({ target }) => scope.add(target));
+  const parts = (list: readonly Resource[] = []) =>
+    list.flatMap((resource) => partsOf(resource, content)).forEach((reference) => scope.add(reference));
+
+  const activity = (id: string) => {
+    const found = content.activities.get(id);
+    if (found === undefined || scope.has(`activity:${id}`)) return;
+    scope.add(`activity:${id}`);
+    parts(found.resources);
+    concepts(found.concepts?.map(({ concept }) => concept));
+    needs(found.prerequisites);
+    for (const exercise of found.exercises ?? []) {
+      concepts(content.exercises.get(exercise)?.concepts?.map(({ concept }) => concept));
+      needs(content.exercises.get(exercise)?.prerequisites);
+    }
+    for (const evaluation of found.evaluations ?? []) {
+      concepts(content.evaluations.get(evaluation)?.concepts);
+      for (const question of content.evaluations.get(evaluation)?.questions ?? []) concepts(question.concepts);
+    }
+  };
+  const stage = ({ resources, prerequisites, steps = [] }: Stage) => {
+    parts(resources);
+    needs(prerequisites);
+    for (const step of steps) activity(step.activity);
+  };
+  const area = ({ activities = [], areas = [] }: Area) => {
+    activities.forEach(activity);
+    areas.forEach(area);
+  };
+
+  program.route?.stages.forEach(stage);
+  for (const route of program.alternativeRoutes ?? []) route.stages.forEach(stage);
+  program.areas?.forEach(area);
+  return [...scope];
+}
+
+/** The edition of a resource and the parts it names, or all of them if it names none, with everything inside them. */
+function partsOf({ edition: path, parts: named }: Resource, content: Content): string[] {
+  const [work = "", id] = path.split("/");
+  const contents = content.works.get(work)?.editions.find((edition) => edition.id === id)?.contents ?? [];
+  const chosen = named === undefined ? contents : withDescendants(contents).filter((part) => named.includes(part.id));
+  return [`edition:${path}`, ...withDescendants(chosen).map((part) => `part:${path}/${part.id}`)];
+}
+
+function withDescendants(parts: readonly Part[]): Part[] {
+  return parts.flatMap((part) => [part, ...withDescendants(part.parts ?? [])]);
+}

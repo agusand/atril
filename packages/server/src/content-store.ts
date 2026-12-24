@@ -1,0 +1,261 @@
+import { createHash } from "node:crypto";
+import { readdir, readFile } from "node:fs/promises";
+import { join, relative, sep } from "node:path";
+import {
+  buildJsonSchemas, definitionsOf, documentSchemas, loadContentDirectory,
+  type Activity, type Concept, type Content, type ContentDocument, type Dimension, type Evaluation, type Exercise, type Problem,
+  type Program, type Work,
+} from "academic-content";
+import { z } from "zod";
+import { Lineage } from "./lineage.ts";
+import { scopeOf } from "./program-scope.ts";
+import { Database, StorageError, type Decode } from "./storage.ts";
+
+/** Marks the file as this kind of database. It is "SCON" in ASCII. */
+const APPLICATION_ID = 0x53434f4e;
+
+/** Raise it when this code can no longer read tables written before. Content stored before is then not served. */
+const TABLES_VERSION = 1;
+
+/**
+ * Raise it when something else changes in what is stored, or when academic-content starts to reject what it accepted, unless
+ * its schemas show it. The content is then built again, and the one stored before is served until that succeeds.
+ */
+const RULES_VERSION = 1;
+
+const HOW_TO_REPLACE = "It only holds a copy of the content files: close the application and delete it.";
+
+/** Files open at the same time. Opening them one by one takes five times longer on Windows. */
+const FILES_AT_ONCE = 32;
+
+const TABLES = `
+  DROP TABLE IF EXISTS build;
+  DROP TABLE IF EXISTS entity;
+  DROP TABLE IF EXISTS definition;
+  DROP TABLE IF EXISTS program_scope;
+  DROP TABLE IF EXISTS ledger;
+  -- One row: the files that the rest comes from.
+  CREATE TABLE build (fingerprint TEXT NOT NULL) STRICT;
+  -- Everything with a body of its own, as JSON.
+  CREATE TABLE entity (reference TEXT PRIMARY KEY, body TEXT NOT NULL) STRICT, WITHOUT ROWID;
+  -- Every identifier in use, nested ones included.
+  CREATE TABLE definition (reference TEXT PRIMARY KEY) STRICT, WITHOUT ROWID;
+  CREATE TABLE program_scope (
+    program TEXT NOT NULL, position INTEGER NOT NULL, reference TEXT NOT NULL, PRIMARY KEY (program, position)
+  ) STRICT, WITHOUT ROWID;
+  -- What became of old identifiers, as JSON.
+  CREATE TABLE ledger (position INTEGER PRIMARY KEY, body TEXT NOT NULL) STRICT;
+`;
+
+export type RefreshResult =
+  | { status: "unchanged" }
+  | { status: "rebuilt" }
+  /** The files are not valid. `serving` says whether there is content from before to go on with. */
+  | { status: "rejected"; problems: readonly Problem[]; serving: "last-valid" | "nothing" };
+
+const conceptSchema = documentSchemas.concepts.shape.concepts.element;
+const dimensionSchema = documentSchemas.dimensions.shape.dimensions.element;
+const changeSchema = documentSchemas.changes.shape.changes.element;
+const referenceRow = z.object({ reference: z.string() });
+const bodyRow = z.object({ body: z.string() });
+const fingerprintRow = z.object({ fingerprint: z.string() });
+
+/** The last valid content, in a database that can be deleted at any time because it comes from the files. */
+export class ContentStore {
+  readonly #database: Database;
+  readonly #directory: string;
+
+  private constructor(database: Database, directory: string) {
+    this.#database = database;
+    this.#directory = directory;
+  }
+
+  /** Uses the content already stored. It does not look at the files: see `refresh`. */
+  static open(file: string, directory: string): ContentStore {
+    const database = Database.open(file, HOW_TO_REPLACE);
+    try {
+      // Before they had a mark, only these databases had this table.
+      if (database.applicationId() === 0 && database.first(() => true, "SELECT 1 FROM sqlite_master WHERE name = 'program_scope'")) {
+        throw new StorageError("wrong-database", `${file} was made by an earlier version of the application. ${HOW_TO_REPLACE}`);
+      }
+      database.checkApplication(APPLICATION_ID);
+      return new ContentStore(database, directory);
+    } catch (error) {
+      database.close();
+      throw error;
+    }
+  }
+
+  /** Validates and stores the content again if any file changed. */
+  async refresh(): Promise<RefreshResult> {
+    try {
+      // Taken before the files are read: if one changes in between, the next refresh sees a different fingerprint.
+      const fingerprint = await fingerprintOf(this.#directory);
+      if (this.fingerprint() === fingerprint) return { status: "unchanged" };
+      const loaded = await loadContentDirectory(this.#directory);
+      if (!loaded.ok) return this.#rejected(loaded.problems);
+      this.#store(loaded.content, fingerprint);
+      return { status: "rebuilt" };
+    } catch (error) {
+      if (!(error instanceof Error && "syscall" in error)) throw error;
+      return this.#rejected([{
+        code: "unreadable-file", file: "", path: "", message: `The content directory could not be read: ${error.message}`,
+        remedy: "Check that it exists and that it can be opened.",
+      }]);
+    }
+  }
+
+  /** Whether there is valid content that this version of the code can read. */
+  isAvailable(): boolean {
+    return this.fingerprint() !== undefined;
+  }
+
+  /**
+   * Identifies the content in use, or undefined when there is none. A client asks for it before it asks for what it shows, and
+   * sends it with each change.
+   */
+  fingerprint(): string | undefined {
+    return this.#first((row) => fingerprintRow.parse(row).fingerprint, "SELECT fingerprint FROM build");
+  }
+
+  programs(): Program[] {
+    // Every reference to a program, since ";" is the character that follows ":".
+    return this.#all(
+      (row) => documentSchemas.program.parse(bodyOf(row)),
+      "SELECT body FROM entity WHERE reference > 'program:' AND reference < 'program;' ORDER BY reference",
+    );
+  }
+
+  program(id: string): Program | undefined { return this.#entity(documentSchemas.program, `program:${id}`); }
+  work(id: string): Work | undefined { return this.#entity(documentSchemas.work, `work:${id}`); }
+  concept(id: string): Concept | undefined { return this.#entity(conceptSchema, `concept:${id}`); }
+  dimension(id: string): Dimension | undefined { return this.#entity(dimensionSchema, `dimension:${id}`); }
+  activity(id: string): Activity | undefined { return this.#entity(documentSchemas.activity, `activity:${id}`); }
+  exercise(id: string): Exercise | undefined { return this.#entity(documentSchemas.exercise, `exercise:${id}`); }
+  evaluation(id: string): Evaluation | undefined { return this.#entity(documentSchemas.evaluation, `evaluation:${id}`); }
+
+  /** Whether a typed reference names something in the content. */
+  isDefined(reference: string): boolean {
+    return this.#first(() => true, "SELECT 1 FROM definition WHERE reference = ?", reference) ?? false;
+  }
+
+  /** The typed references of this list that name nothing in the content. None when there is no content to compare with. */
+  undefinedAmong(references: readonly string[]): string[] {
+    return this.#all(
+      (row) => referenceRow.parse(row).reference,
+      "SELECT value AS reference FROM json_each(?) WHERE value NOT IN (SELECT reference FROM definition)", JSON.stringify(references),
+    );
+  }
+
+  /** The typed references that a program covers, in order of study. */
+  scopeOf(program: string): string[] {
+    return this.#all(
+      (row) => referenceRow.parse(row).reference, "SELECT reference FROM program_scope WHERE program = ? ORDER BY position", program,
+    );
+  }
+
+  /** What became of old identifiers. It is read each time because another process may have stored newer content. */
+  lineage(): Lineage {
+    const changes = this.#all((row) => changeSchema.parse(bodyOf(row)), "SELECT body FROM ledger ORDER BY position");
+    return new Lineage(changes, (reference) => this.isDefined(reference));
+  }
+
+  /** Runs `work`, which only reads, as if nothing changed in the meantime. */
+  snapshot<T>(work: () => T): T {
+    return this.#database.snapshot(work);
+  }
+
+  close(): void {
+    this.#database.close();
+  }
+
+  #rejected(problems: readonly Problem[]): RefreshResult {
+    return { status: "rejected", problems, serving: this.isAvailable() ? "last-valid" : "nothing" };
+  }
+
+  /** Finds nothing in tables written for another version of the code, or before the first build. */
+  #all<T>(decode: Decode<T>, sql: string, ...values: readonly string[]): T[] {
+    return this.#database.version() === TABLES_VERSION ? this.#database.all(decode, sql, ...values) : [];
+  }
+
+  #first<T>(decode: Decode<T>, sql: string, ...values: readonly string[]): T | undefined {
+    return this.#all(decode, sql, ...values)[0];
+  }
+
+  #entity<Schema extends z.ZodType>(schema: Schema, reference: string): z.output<Schema> | undefined {
+    return this.#first((row) => schema.parse(bodyOf(row)), "SELECT body FROM entity WHERE reference = ?", reference);
+  }
+
+  /** In one transaction, so that a failure or a crash leaves the previous content in place. */
+  #store(content: Content, fingerprint: string): void {
+    const database = this.#database;
+    database.transaction(() => {
+      database.changeTables(TABLES, TABLES_VERSION, APPLICATION_ID);
+      for (const [reference, body] of entitiesOf(content)) {
+        database.run("INSERT INTO entity (reference, body) VALUES (?, ?)", reference, JSON.stringify(body));
+      }
+      for (const document of documentsOf(content)) {
+        for (const { kind, id } of definitionsOf(document)) database.run("INSERT INTO definition (reference) VALUES (?)", `${kind}:${id}`);
+      }
+      for (const program of content.programs.values()) {
+        for (const [position, reference] of scopeOf(program, content).entries()) {
+          database.run("INSERT INTO program_scope (program, position, reference) VALUES (?, ?, ?)", program.id, position, reference);
+        }
+      }
+      for (const [position, change] of content.changes.entries()) {
+        database.run("INSERT INTO ledger (position, body) VALUES (?, ?)", position, JSON.stringify(change));
+      }
+      database.run("INSERT INTO build (fingerprint) VALUES (?)", fingerprint);
+    });
+  }
+}
+
+function bodyOf(row: unknown): unknown {
+  return JSON.parse(bodyRow.parse(row).body);
+}
+
+function* entitiesOf(content: Content): Generator<[reference: string, body: object]> {
+  const { works, concepts, dimensions, programs, activities, exercises, evaluations } = content;
+  const kinds = {
+    work: works, concept: concepts, dimension: dimensions, program: programs, activity: activities, exercise: exercises, evaluation: evaluations,
+  };
+  for (const [kind, entities] of Object.entries(kinds)) {
+    for (const [id, body] of entities) yield [`${kind}:${id}`, body];
+  }
+}
+
+function documentsOf(content: Content): ContentDocument[] {
+  return [
+    ...content.works.values(), ...content.programs.values(), ...content.activities.values(), ...content.exercises.values(),
+    ...content.evaluations.values(),
+    { format: 1, kind: "concepts", concepts: [...content.concepts.values()] },
+    { format: 1, kind: "dimensions", dimensions: [...content.dimensions.values()] },
+  ];
+}
+
+/**
+ * Summary of what the content depends on: the name and the bytes of every file, whatever its type, because the loader
+ * decides which ones it reads, and the rules that validated them.
+ */
+async function fingerprintOf(directory: string): Promise<string> {
+  const entries = await readdir(directory, { recursive: true, withFileTypes: true });
+  const paths = entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name)).sort();
+  const summary = createHash("sha256").update(`${RULES_VERSION} ${JSON.stringify(buildJsonSchemas())}`);
+  for (let start = 0; start < paths.length; start += FILES_AT_ONCE) {
+    const batch = paths.slice(start, start + FILES_AT_ONCE);
+    const digests = await Promise.all(batch.map(digestOf));
+    for (const [index, path] of batch.entries()) {
+      summary.update(`\n${JSON.stringify(relative(directory, path).split(sep).join("/"))} ${digests[index]}`);
+    }
+  }
+  return summary.digest("hex");
+}
+
+async function digestOf(path: string): Promise<string> {
+  try {
+    return createHash("sha256").update(await readFile(path)).digest("hex");
+  } catch {
+    // If the loader needs this file, it reports the problem.
+    return "unreadable";
+  }
+}

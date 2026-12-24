@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 4 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 5 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 4
+- adopted: 5
 - superseded: 0
 - revoked: 0
 - rejected: 0
@@ -42,3 +42,4 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0002: Write academic programs as versioned YAML files with a shared catalogue](adr/0002-write-academic-programs-as-versioned-yaml-files-with-a-share.md) - adopted
 - [ADR 0003: Local-first application: React and Vite, a small Hono service, SQLite for personal state and Markdown notes](adr/0003-local-first-application-react-and-vite-a-small-hono-service.md) - adopted
 - [ADR 0004: Atril artboards keep their own inline copy of tokens, base CSS and demo script](adr/0004-atril-artboards-keep-their-own-inline-copy-of-tokens-base-cs.md) - adopted
+- [ADR 0005: Keep personal-store.ts as one file of 327 lines](adr/0005-keep-personal-store-ts-as-one-file-of-327-lines.md) - adopted
