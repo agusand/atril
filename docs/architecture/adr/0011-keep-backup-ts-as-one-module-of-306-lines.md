@@ -1,12 +1,13 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:11@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:11@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0011: Keep backup.ts as one module of 306 lines
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: revoked
+- Reason: Replaced by decision 16, see decision 23
+- Revision: 2
 
 ## Context
 
@@ -56,7 +57,7 @@ Readers find the whole policy of copies in one place. Restore and export must go
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent review-architect-my11nsyj-30-89kg
+- Recorded by: agent el-gentleman
 - Source: manual
 
 ## Reconsideration

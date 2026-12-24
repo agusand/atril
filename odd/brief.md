@@ -2292,3 +2292,21 @@ Ademas de eso que te mencione, metele una review con criterio de designer ux/ui.
 Hay otra pregunta que te tengo y tiene que ver con lo de que te dije de la página que se muestra al principio de Hamilton. ¿Qué es lo que pasa? ¿No está todavía completo el programa de estudio? ¿Es la única vista que tenemos? ¿Cuáles son los siguientes pasos? ¿Cuándo se va a poder usar?
 
 (About the place of the second copy of the personal data:) Github, que se yo
+
+<!-- L10 Answers about the second copy: (1) a disk that can stay plugged in; (2) GitHub may hold the texts without a key of their own | 2026-12-24 -->
+
+1. No 2. Si
+
+<!-- L11 The server stays off for now | 2026-12-24 -->
+
+Te interrumpi, continua
+
+Por ahora mantengamos apagado el servidor. Olvidate de eso que ocupa capacidad de la compu
+
+REtoma el trabajo
+
+<!-- L12 Answer to: install when the verification passes (by hand, as recommended), connect the copy on GitHub together, study time, retire decision 7 | 2026-12-24 -->
+
+Si dale a todo
+
+(About recording study time, asked apart:) No registrarlo (recomendado)

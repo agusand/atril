@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 12 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 50 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,9 +33,9 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 12
-- superseded: 0
-- revoked: 0
+- adopted: 47
+- superseded: 1
+- revoked: 2
 - rejected: 0
 
 - [ADR 0001: Run Gentle Shell as the tutor engine, over RPC, behind a local service](adr/0001-run-gentle-shell-as-the-tutor-engine-over-rpc-behind-a-local.md) - adopted
@@ -43,10 +43,48 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0003: Local-first application: React and Vite, a small Hono service, SQLite for personal state and Markdown notes](adr/0003-local-first-application-react-and-vite-a-small-hono-service.md) - adopted
 - [ADR 0004: Atril artboards keep their own inline copy of tokens, base CSS and demo script](adr/0004-atril-artboards-keep-their-own-inline-copy-of-tokens-base-cs.md) - adopted
 - [ADR 0005: Keep personal-store.ts as one file of 327 lines](adr/0005-keep-personal-store-ts-as-one-file-of-327-lines.md) - adopted
-- [ADR 0006: Keep acts.css as one file of about 300 lines](adr/0006-keep-acts-css-as-one-file-of-about-300-lines.md) - adopted
-- [ADR 0007: The session plan holds facts about the academic activity inside the application code: the pages of each section, which question goes with which page, which concept helps with each question to recall,](adr/0007-the-session-plan-holds-facts-about-the-academic-activity-ins.md) - adopted
+- [ADR 0006: Keep acts.css as one file of about 300 lines](adr/0006-keep-acts-css-as-one-file-of-about-300-lines.md) - revoked
+- [ADR 0007: The session plan holds facts about the academic activity inside the application code: the pages of each section, which question goes with which page, which concept helps with each question to recall,](adr/0007-the-session-plan-holds-facts-about-the-academic-activity-ins.md) - superseded by [ADR 0050](adr/0050-retire-the-session-plan-written-in-the-application-code.md)
 - [ADR 0008: Keep the Goldstein 2.2 errata in both hamilton-principle and the catalogue until that activity moves to prompts](adr/0008-keep-the-goldstein-2-2-errata-in-both-hamilton-principle-and.md) - adopted
 - [ADR 0009: Should the service refuse a `writing` identifier that already belongs to a text about another reference? The guide says that sending the same `writing` again edits it, but the key of current_state is](adr/0009-should-the-service-refuse-a-writing-identifier-that-already.md) - adopted
 - [ADR 0010: Keep the suggestion rules of texts and of states as two short functions](adr/0010-keep-the-suggestion-rules-of-texts-and-of-states-as-two-shor.md) - adopted
-- [ADR 0011: Keep backup.ts as one module of 306 lines](adr/0011-keep-backup-ts-as-one-module-of-306-lines.md) - adopted
+- [ADR 0011: Keep backup.ts as one module of 306 lines](adr/0011-keep-backup-ts-as-one-module-of-306-lines.md) - revoked
 - [ADR 0012: Keep the read of the last journal row in both the writer and the backup module](adr/0012-keep-the-read-of-the-last-journal-row-in-both-the-writer-and.md) - adopted
+- [ADR 0013: Split acts.css into one stylesheet for each act, with sheet.css for what they share](adr/0013-split-acts-css-into-one-stylesheet-for-each-act-with-sheet-c.md) - adopted
+- [ADR 0014: Build every study session from the academic content and drop the session plan in code](adr/0014-build-every-study-session-from-the-academic-content-and-drop.md) - adopted
+- [ADR 0015: Give the browser every session in one module built with the application](adr/0015-give-the-browser-every-session-in-one-module-built-with-the.md) - adopted
+- [ADR 0016: Split backup.ts into copies.ts (read and compare), files.ts (shared file helpers) and known-branches.ts (the kept answers)](adr/0016-split-backup-ts-into-copies-ts-read-and-compare-files-ts-sha.md) - adopted
+- [ADR 0017: Read the stage titles of the career from the curriculum map until the program lists its planned stages](adr/0017-read-the-stage-titles-of-the-career-from-the-curriculum-map.md) - adopted
+- [ADR 0018: Leave the home without a state for a program that has no written steps](adr/0018-leave-the-home-without-a-state-for-a-program-that-has-no-wri.md) - adopted
+- [ADR 0019: Keep restoreBackup as one function with nested cleanup blocks](adr/0019-keep-restorebackup-as-one-function-with-nested-cleanup-block.md) - adopted
+- [ADR 0020: Keep the wording of invalid requests in both study.ts and study-api.ts](adr/0020-keep-the-wording-of-invalid-requests-in-both-study-ts-and-st.md) - adopted
+- [ADR 0021: Keep the equivalence levels written out in the HTTP protocol](adr/0021-keep-the-equivalence-levels-written-out-in-the-http-protocol.md) - adopted
+- [ADR 0022: Keep the order of the copy that is ahead in protocol.ts apart from byWhatIsSaved](adr/0022-keep-the-order-of-the-copy-that-is-ahead-in-protocol-ts-apar.md) - adopted
+- [ADR 0023: ADRs 0013, 0014 and 0016 say in their text that they take the place of decisions 6, 7 and 11. The published register still shows both sides as adopted, with 'superseded: 0' and 'Superseded by: none'.](adr/0023-adrs-0013-0014-and-0016-say-in-their-text-that-they-take-the.md) - adopted
+- [ADR 0024: Start Atril with a per-user scheduled task and a supervisor of its own](adr/0024-start-atril-with-a-per-user-scheduled-task-and-a-supervisor.md) - adopted
+- [ADR 0025: Translate what the service says with a table of sentences in deploy](adr/0025-translate-what-the-service-says-with-a-table-of-sentences-in.md) - adopted
+- [ADR 0026: Write the five session details out in each schema list instead of generating the lists](adr/0026-write-the-five-session-details-out-in-each-schema-list-inste.md) - adopted
+- [ADR 0027: Keep the rule that chooses the version of a text inside personal-store.ts](adr/0027-keep-the-rule-that-chooses-the-version-of-a-text-inside-pers.md) - adopted
+- [ADR 0028: Keep the walk over texts of old identifiers in both #unplacedIn and #textSuggestions](adr/0028-keep-the-walk-over-texts-of-old-identifiers-in-both-unplaced.md) - adopted
+- [ADR 0029: Keep the small record helper in both session-state.ts and records.ts](adr/0029-keep-the-small-record-helper-in-both-session-state-ts-and-re.md) - adopted
+- [ADR 0030: When a question was split into several, and the person moves an old text to one of its successors, should the browser keep offering that text for the other successors? `apply` removes it from `unplace](adr/0030-when-a-question-was-split-into-several-and-the-person-moves.md) - adopted
+- [ADR 0031: Keep the limit of a passage title in translate.ts as well as in the schema of the service](adr/0031-keep-the-limit-of-a-passage-title-in-translate-ts-as-well-as.md) - adopted
+- [ADR 0032: Keep translate.ts as one file of 303 lines](adr/0032-keep-translate-ts-as-one-file-of-303-lines.md) - adopted
+- [ADR 0033: keeper.ts begins with 594 lines, about twice the size at which this project looks at a file, and no reason is recorded as there was for translate.ts (303) and personal-store.ts (327). Its class sends](adr/0033-keeper-ts-begins-with-594-lines-about-twice-the-size-at-whic.md) - adopted
+- [ADR 0034: When an older study took the place of the one there was, and the person goes on working and only later presses 'bring back', should the old marks (state of the step, how far one read, page, judgement)](adr/0034-when-an-older-study-took-the-place-of-the-one-there-was-and.md) - adopted
+- [ADR 0035: Keep the page size of the history in keeper.ts as well as in the schema of the service](adr/0035-keep-the-page-size-of-the-history-in-keeper-ts-as-well-as-in.md) - adopted
+- [ADR 0036: Check the digests of a copy with unknown values each time that the state of the copies is read](adr/0036-check-the-digests-of-a-copy-with-unknown-values-each-time-th.md) - adopted
+- [ADR 0037: Keep the walk over the wordings of a text inside personal-store.ts](adr/0037-keep-the-walk-over-the-wordings-of-a-text-inside-personal-st.md) - adopted
+- [ADR 0038: Keep the rule of the first opening of an answer inside study.ts](adr/0038-keep-the-rule-of-the-first-opening-of-an-answer-inside-study.md) - adopted
+- [ADR 0039: Keep the order between a text and its answer inside export.ts](adr/0039-keep-the-order-between-a-text-and-its-answer-inside-export-t.md) - adopted
+- [ADR 0040: Keep every interface text in texts.ts, with those of the saving and the copies](adr/0040-keep-every-interface-text-in-texts-ts-with-those-of-the-savi.md) - adopted
+- [ADR 0041: Keep App as one component of about 90 lines](adr/0041-keep-app-as-one-component-of-about-90-lines.md) - adopted
+- [ADR 0042: Keep one walk over the versions of a text, with a flag for going past deletions](adr/0042-keep-one-walk-over-the-versions-of-a-text-with-a-flag-for-go.md) - adopted
+- [ADR 0043: Keep the rule of where an attempt's answer can be opened in both Attempt.tsx and study/home.ts](adr/0043-keep-the-rule-of-where-an-attempt-s-answer-can-be-opened-in.md) - adopted
+- [ADR 0044: Keep the rule of a public name in deploy/src/config.ts as well as in the service](adr/0044-keep-the-rule-of-a-public-name-in-deploy-src-config-ts-as-we.md) - adopted
+- [ADR 0045: Recognise that a release is older than the study by its shared sentence](adr/0045-recognise-that-a-release-is-older-than-the-study-by-its-shar.md) - adopted
+- [ADR 0046: Let the person choose whether the scheduled task of Atril has a logon trigger](adr/0046-let-the-person-choose-whether-the-scheduled-task-of-atril-ha.md) - adopted
+- [ADR 0047: Keep the path of the Windows system folder written where each program is run](adr/0047-keep-the-path-of-the-windows-system-folder-written-where-eac.md) - adopted
+- [ADR 0048: Keep the GitHub commands of the person inside deploy/src/cli.ts](adr/0048-keep-the-github-commands-of-the-person-inside-deploy-src-cli.md) - adopted
+- [ADR 0049: Let recuperar --github look in GitHub and the main folder of copies, and not in the configured second folder](adr/0049-let-recuperar-github-look-in-github-and-the-main-folder-of-c.md) - adopted
+- [ADR 0050: Retire the session plan written in the application code](adr/0050-retire-the-session-plan-written-in-the-application-code.md) - adopted

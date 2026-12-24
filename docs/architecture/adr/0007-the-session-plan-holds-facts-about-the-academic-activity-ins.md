@@ -1,12 +1,12 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:7@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:7@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0007: The session plan holds facts about the academic activity inside the application code: the pages of each section, which question goes with which page, which concept helps with each question to recall,
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: superseded by [ADR 0050](0050-retire-the-session-plan-written-in-the-application-code.md)
+- Revision: 2
 
 ## Context
 
@@ -51,7 +51,7 @@ Nothing changes now. The format is not extended from a single example, and the b
 ## Supersession chain
 
 - Supersedes: none
-- Superseded by: none
+- Superseded by: [ADR 0050](0050-retire-the-session-plan-written-in-the-application-code.md)
 
 ## Provenance
 
