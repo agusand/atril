@@ -184,6 +184,24 @@ describe("the content that was on the screen", () => {
     assert.deepEqual(journal(place, free).map(({ contentFingerprint, isTitleSure }) => [contentFingerprint, isTitleSure]), [[fingerprint, true]]);
   });
 
+  it("does not say that a question was another one to who is still seeing it, also after saying that one knows", async (t) => {
+    const place = await desk(t, programs);
+    const old = await place.tab(browser(), { contentFingerprint: fingerprint });
+    old.record(hamilton, write(free, "con lo que veo"));
+    await saved(old);
+    const now = await reworded(t);
+    await place.stop();
+    await place.start(now.directory);
+    await old.wake();
+    assert.deepEqual([old.view.isOutdated, of(old).askedBefore], [true, {}]);
+    old.willReload();
+    old.record(hamilton, { type: "start-again" });
+    await saved(old);
+    assert.deepEqual(of(old).earlier.map(({ askedAs }) => askedAs), [[]]);
+    const loaded = await place.tab(browser(), { programs: now.programs, contentFingerprint: now.fingerprint });
+    assert.deepEqual(of(loaded).earlier.map(({ askedAs }) => askedAs.length), [1]);
+  });
+
   it("is not said of what was done with nobody knows which: a text that is brought back, and what an older application kept", async (t) => {
     const place = await desk(t, programs);
     const mine = browser();
@@ -323,6 +341,7 @@ describe("the first time that an answer was seen", () => {
     await saved(one);
     await two.wake();
     assert.deepEqual([of(one).opened, of(two).opened], [[free], []]);
+    assert.deepEqual([of(one).seen, of(two).seen], [[free], [free]]);
     two.record(hamilton, { type: "open", about: free });
     await saved(two);
     assert.deepEqual([of(two).opened, said(place, free)], [[free], ["(seen)"]]);

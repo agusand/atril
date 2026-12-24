@@ -5,7 +5,7 @@ import type { Lasts } from "./desk-memory.ts";
 /** What is true about what the person did, for them to see. */
 export type Saving = "none" | "saved" | "saving" | "offline" | "attention";
 /** Something that changed somewhere else and was worked out without losing anything. */
-export type Notice = "kept-both" | "came-back" | "went-on-elsewhere" | "begun-again";
+export type Notice = "kept-both" | "came-back" | "went-on-elsewhere" | "mark-elsewhere" | "begun-again";
 /** A change that waits. `text` is what was written, if it is a text. `problem` is why it was not accepted, or that it cannot be read. */
 export interface Waiting { id: string; activity: string | null; about: string; text: string | null; problem: string | null }
 /** A text that was in view and is not in the study that took the place of the one there was. */

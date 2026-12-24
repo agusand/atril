@@ -343,6 +343,7 @@ export const texts = {
       "kept-both": "Un texto tenía además otros cambios, hechos en otra pestaña, en otro dispositivo o antes de un cierre inesperado. Guardé las dos versiones: la otra está debajo de lo que escribiste.",
       "came-back": "Borraste un texto que había cambiado en otro lugar. Lo dejé, por si lo querés.",
       "begun-again": "En otro dispositivo empezaste un paso de nuevo. Lo que habías escrito en él está, dentro de ese paso, en «Lo que escribiste antes», junto a la notación y las fuentes.",
+      "mark-elsewhere": "Algo que marcaste sin conexión no quedó: en otro dispositivo lo cambiaste o lo sacaste, con una hora posterior.",
       "went-on-elsewhere": "En otro dispositivo seguiste más adelante. Te dejé ahí.",
     } as const satisfies Record<Notice, string>,
   },

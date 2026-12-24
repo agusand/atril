@@ -340,7 +340,7 @@ export class Keeper {
   }
 
   #rebuild(change: Partial<View> = {}): void {
-    const records = this.#overlay();
+    const records = this.#isOtherContent() ? withoutWordings(this.#overlay()) : this.#overlay();
     const studies: Record<string, Studies[string]> = {};
     for (const session of this.#sessions) {
       const [desk, state] = [this.#desk.of(session), records.activities[referenceOf(session)]];
@@ -406,7 +406,7 @@ export class Keeper {
   // What comes from the service.
 
   async #load(): Promise<"ok" | "none" | "lost"> {
-    const { service, programs, shelf, contentFingerprint } = this.#options;
+    const { service, programs, shelf } = this.#options;
     for (let tries = 0; tries < 3; tries++) {
       const confirmed = this.#confirmed;
       const loaded = await loadStudy(service, programs);
@@ -426,11 +426,17 @@ export class Keeper {
       this.#mark = last;
       this.#isStale = false;
       this.#serviceContent = loaded.contentFingerprint;
-      const isOutdated = contentFingerprint !== null && this.#serviceContent !== null && this.#serviceContent !== contentFingerprint && shelf.get(RELOADED) !== this.#serviceContent;
+      const isOutdated = this.#isOtherContent() && shelf.get(RELOADED) !== this.#serviceContent;
       if (isOutdated !== this.#view.isOutdated) this.#show({ isOutdated });
       return (await this.#yieldToNewer()) ? "ok" : "lost";
     }
     return "ok";
+  }
+
+  /** Whether this page was made from another content than the one of the service. */
+  #isOtherContent(): boolean {
+    const { contentFingerprint } = this.#options;
+    return contentFingerprint !== null && this.#serviceContent !== null && this.#serviceContent !== contentFingerprint;
   }
 
   /** What was missing and the study has by now is not offered again, although it changes later. */
@@ -473,7 +479,10 @@ export class Keeper {
       const now = this.#outbox.find(id);
       if (now === null || time <= now.occurredAt) continue;
       this.#take(id);
-      if (fact.field === "reading" || (fact.field === "session" && fact.detail === "place")) this.#show({ notice: "went-on-elsewhere" });
+      // There is a single notice, and a mark that was lost matters more than the page.
+      if ((fact.field === "reading" || (fact.field === "session" && fact.detail === "place")) && this.#view.notice !== "mark-elsewhere") this.#show({ notice: "went-on-elsewhere" });
+      // What the person said of themselves. It is not said that the other one is later: the clock of either can be wrong.
+      if (fact.field === "session" && (fact.detail === "outcome" || fact.detail === "recall" || fact.detail === "practice")) this.#show({ notice: "mark-elsewhere" });
     }
     return true;
   }
@@ -629,6 +638,11 @@ export class Keeper {
     this.#lastAt = Math.max((this.#options.now ?? Date.now)(), this.#lastAt + 1);
     return { at: this.#lastAt, utcOffset: utcOffsetAt(this.#lastAt) };
   }
+}
+
+/** Without what each question said before: a page that still has the old one would say that it was another. */
+function withoutWordings({ texts, unplaced, ...records }: Records): Records {
+  return { ...records, texts: texts.map((text) => ({ ...text, askedAs: [] })), unplaced: unplaced.map((text) => ({ ...text, askedAs: [] })) };
 }
 
 /** Whether something is recorded as it was. A text can have another name: it was brought back next to the one that there was. */

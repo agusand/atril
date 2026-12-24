@@ -29,6 +29,8 @@ export interface SessionState {
   doubts: readonly Doubt[];
   /** What the person asked to see: the reference of a prompt or a question, or a fold of the activity. */
   opened: readonly string[];
+  /** The questions whose answer was seen since the step was begun, in any device. It does not open them here. */
+  seen: readonly string[];
   judgement: Judgement | null;
   /** Whether the session was ended, and if it was at the end of the reading. Halfway, the step stays open. */
   closed: "whole" | "halfway" | null;
@@ -88,7 +90,7 @@ export function startSession(session: StudySession): SessionState {
     figure === null ? [] : [[reference, { experiment: figure.start, tried: nothingTried, measuring: false }] as const]);
   return {
     act: null, begun: false, place: placesOf(session)[0] ?? null, recalled: {}, written: {}, writtenAt: {}, askedBefore: {}, confirmed: [], spoken: [],
-    figures: Object.fromEntries(withFigure), doubts: [], opened: [], judgement: null, closed: null, earlier: [], others: [], erased: [], unplaced: [],
+    figures: Object.fromEntries(withFigure), doubts: [], opened: [], seen: [], judgement: null, closed: null, earlier: [], others: [], erased: [], unplaced: [],
   };
 }
 

@@ -3,6 +3,7 @@ import type { Link } from "../navigation.ts";
 import { Cover, type CoverProps } from "../shell/Book.tsx";
 import { materialOf, nameOfPlace } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
+import { isReadingLeft } from "../study/home.ts";
 import { progressOf, sessionOf, type Studies } from "../study/studies.ts";
 import type { Program, Stage, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
@@ -37,8 +38,8 @@ export function Route({ program, current, studies, linkToStep, title }: Props): 
 
 function Step({ step, number, isCurrent, studies, link }: { step: StudySession; number: number; isCurrent: boolean; studies: Studies; link: Link }): JSX.Element {
   const progress = progressOf(step, studies);
-  const { closed, place } = sessionOf(step, studies);
-  const stopped = closed === "halfway" ? nameOfPlace(step, place) : null;
+  const state = sessionOf(step, studies);
+  const stopped = progress === "started" && isReadingLeft(step, state) ? nameOfPlace(step, state.place) : null;
   return (
     <li data-progress={progress}>
       <a {...link} aria-current={isCurrent ? "step" : undefined}>

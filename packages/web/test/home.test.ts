@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { stagesOfPlan } from "../build/career.ts";
 import { locate, placeOf, stepsOf } from "../src/study/address.ts";
-import { actToResume, comingAfter, pendingOf, standingOf, threadToPickUp } from "../src/study/home.ts";
+import type { Act } from "../src/study/acts.ts";
+import { actToResume, comingAfter, isReadingLeft, pendingOf, standingOf, threadToPickUp } from "../src/study/home.ts";
 import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
 import { advanceStudies, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Program, StudySession } from "../src/study/study-session.ts";
@@ -11,11 +12,13 @@ import { contentOf, get, sessionsOf } from "./repository.ts";
 let programs: Program[];
 let steps: StudySession[];
 let hamilton: StudySession;
+let noether: StudySession;
 before(async () => {
   const built = sessionsOf(await contentOf("content"), new Map([["physics-mathematics", ["Antes", "Mecánica analítica", "Después"]]]));
   programs = built.programs;
   steps = stepsOf(programs);
   hamilton = get(built.sessions, "variational.hamilton-principle");
+  noether = get(built.sessions, "variational.noether-theorem");
 });
 const doing = (session: StudySession, ...events: readonly SessionEvent[]): Studies =>
   events.reduce<Studies>((studies, event, i) => advanceStudies(session, studies, event, i + 1), {});
@@ -46,10 +49,38 @@ describe("the home", () => {
     assert.equal(actToResume(hamilton, studies), "leer");
     assert.equal(sessionOf(hamilton, studies).place, place);
     assert.deepEqual(pendingOf(hamilton, studies), ["leer", "reconstruir", "comparar"]);
-    // What one did afterwards is where one is.
-    assert.equal(actToResume(hamilton, advanceStudies(hamilton, studies, { type: "enter", act: "reconstruir" })), "reconstruir");
     assert.equal(actToResume(hamilton, advanceStudies(hamilton, finish(hamilton), { type: "enter", act: "terminar" })), "terminar");
     assert.equal(actToResume(hamilton, {}), "retomar");
+  });
+
+  it("says that the reading is missing until its last page, whatever was opened later, and goes back to it unless something was done there", () => {
+    const [close = "", place = ""] = [hamilton.prompts.close[0]?.reference, placesOf(hamilton)[3]];
+    const reading = doing(hamilton, { type: "enter", act: "leer" }, { type: "go-to", place });
+    const then = (from: Studies, ...events: readonly SessionEvent[]): Studies => events.reduce((now, event, i) => advanceStudies(hamilton, now, event, i + 10), from);
+    const enter = (act: Act): SessionEvent => ({ type: "enter", act });
+    for (const from of [reading, then(reading, enter("terminar"), { type: "close" })]) {
+      for (const act of ["reconstruir", "comparar", "terminar"] as const) {
+        const only = then(from, enter(act));
+        assert.deepEqual([actToResume(hamilton, only), pendingOf(hamilton, only)], ["leer", ["leer", "reconstruir", "comparar"]], act);
+        assert.equal(isReadingLeft(hamilton, sessionOf(hamilton, only)), true);
+      }
+      // Nothing is locked: whoever did something there goes on there, and the reading is still missing.
+      for (const did of [{ type: "write", about: close, text: "a" }, { type: "spoke", about: close }, { type: "confirm", about: close, onPaper: true }] as const) {
+        const there = then(from, enter("reconstruir"), did);
+        assert.deepEqual([actToResume(hamilton, there), pendingOf(hamilton, there)], ["reconstruir", ["leer", "comparar"]], did.type);
+      }
+      const seen = then(from, enter("comparar"), { type: "open", about: close });
+      assert.equal(actToResume(hamilton, seen), "comparar");
+      assert.ok(pendingOf(hamilton, seen).includes("leer"));
+    }
+    // What was opened while reading a text of ours was not done where one compares.
+    const guide = noether.prompts.guide[0]?.reference ?? "";
+    const text = [enter("leer"), { type: "go-to", place: guide }, { type: "open", about: guide }, enter("comparar")] as const;
+    assert.equal(actToResume(noether, doing(noether, ...text)), "leer");
+    // At the last page nothing of this holds, nor before opening the book.
+    const read = then(reading, { type: "go-to", place: placesOf(hamilton).at(-1) ?? "" }, enter("reconstruir"));
+    assert.deepEqual([actToResume(hamilton, read), pendingOf(hamilton, read)], ["reconstruir", ["reconstruir", "comparar"]]);
+    assert.equal(isReadingLeft(hamilton, sessionOf(hamilton, doing(hamilton, enter("intentar")))), false);
   });
 
   it("after closing a step proposes the next one, or goes back to it if it was already started", () => {

@@ -4,9 +4,9 @@ import { Cover } from "../shell/Book.tsx";
 import { Icon } from "../shell/Icon.tsx";
 import { indexOfPlace, materialOf, nameOfPlace, toRead } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
-import { actsOf, allActs } from "../study/acts.ts";
+import { actsOf } from "../study/acts.ts";
 import { stepsOf } from "../study/address.ts";
-import { actToResume, comingAfter, pendingOf, standingOf, threadToPickUp, type Standing, type Thread } from "../study/home.ts";
+import { actToResume, comingAfter, hasRead, pendingOf, standingOf, threadToPickUp, type Standing, type Thread } from "../study/home.ts";
 import { placesOf } from "../study/session-state.ts";
 import { progressOf, sessionOf, type Studies } from "../study/studies.ts";
 import type { Program, StudySession } from "../study/study-session.ts";
@@ -64,19 +64,13 @@ export function Home({ program, studies, last, linkToStep, toSteps, isOnOneDisk,
 function OnTheLedge({ step, studies }: { step: StudySession; studies: Studies }): JSX.Element | null {
   const { reading } = step;
   if (reading?.kind !== "book") return null;
-  const leaf = hasRead(step, studies) ? reading.leaves[indexOfPlace(step, sessionOf(step, studies).place)] : undefined;
+  const leaf = hasRead(step, sessionOf(step, studies)) ? reading.leaves[indexOfPlace(step, sessionOf(step, studies).place)] : undefined;
   const open = leaf === undefined ? undefined : reading.sections[leaf.section]?.book;
   return (
     <div className="books">{reading.books.map(({ title, authors, cover }, i) => (
       <Cover key={title} title={title} authors={authors} cover={cover} caption={toRead(reading, i)} marker={open === i ? leaf?.page ?? null : null} />
     ))}</div>
   );
-}
-
-/** Whether the reading was opened, or a place of it was chosen. */
-function hasRead(step: StudySession, studies: Studies): boolean {
-  const { act, place } = sessionOf(step, studies);
-  return place !== null && (place !== placesOf(step)[0] || (act !== null && allActs.indexOf(act) >= allActs.indexOf("leer")));
 }
 
 /** What the step is about, or how far one went and what it still has. */
@@ -94,7 +88,7 @@ function Where({ standing: { kind, step }, studies }: { standing: Standing; stud
   const { place } = sessionOf(step, studies);
   const end = placesOf(step).at(-1);
   const [name, last] = [nameOfPlace(step, place), nameOfPlace(step, end ?? null)];
-  const read = name === null || last === null ? "" : !hasRead(step, studies) ? "" : place === end ? words.readAll(last) : words.readUntil(name, last);
+  const read = name === null || last === null ? "" : !hasRead(step, sessionOf(step, studies)) ? "" : place === end ? words.readAll(last) : words.readUntil(name, last);
   const pending = pendingOf(step, studies);
   // A list of everything would be a debt: at the beginning it is enough to say that.
   if (read === "" && pending.length > 3) return <><Rich as="p" className="lead" html={step.summary} /><p className="quiet">{words.justBegun}</p></>;

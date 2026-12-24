@@ -1,6 +1,7 @@
-import { actsOf, allActs, isDone, type Act } from "./acts.ts";
+import { actsOf, allActs, isDone, questionsOf, wasAnswered, type Act } from "./acts.ts";
+import { placesOf, type SessionState } from "./session-state.ts";
 import { nextStep, progressOf, sessionOf, type Studies } from "./studies.ts";
-import type { StudySession } from "./study-session.ts";
+import type { Prompt, StudySession } from "./study-session.ts";
 
 /**
  * Where the person is in a program: about to begin it, in the middle of a step, between two, or at the end of what is
@@ -19,17 +20,48 @@ export function standingOf(steps: readonly StudySession[], studies: Studies, las
   return { kind: going.started ? "resume" : closed === null ? "first" : "next", step: going.step, closed };
 }
 
-/** Where a step opens. After stopping halfway it is the reading: the session was ended, and what is left is to go on. */
-export function actToResume(session: StudySession, studies: Studies): Act {
-  const { act, closed } = sessionOf(session, studies);
-  return act === "terminar" && closed === "halfway" ? "leer" : act ?? actsOf(session)[0] ?? "terminar";
+/** Whether the reading was opened, or a place of it was chosen. */
+export function hasRead(session: StudySession, { act, place }: SessionState): boolean {
+  return place !== null && (place !== placesOf(session)[0] || (act !== null && allActs.indexOf(act) >= allActs.indexOf("leer")));
 }
 
-/** What a step still has from the act where the person was. What was left out before is not brought up. */
+/** Whether a reading was begun and is not at its last place. */
+export function isReadingLeft(session: StudySession, state: SessionState): boolean {
+  return hasRead(session, state) && state.place !== placesOf(session).at(-1);
+}
+
+/** Where a step opens. If a reading was left before its end and one only looked at a later act, it is the reading. */
+export function actToResume(session: StudySession, studies: Studies): Act {
+  const state = sessionOf(session, studies);
+  const act = state.act ?? actsOf(session)[0] ?? "terminar";
+  const isLater = allActs.indexOf(act) > allActs.indexOf("leer");
+  return isLater && isReadingLeft(session, state) && !didSomethingIn(session, state, act) ? "leer" : act;
+}
+
+/** Whether one wrote, spoke, worked on paper or opened an answer in an act that comes after the reading. Ending the session is not to go on from it. */
+function didSomethingIn({ prompts, evaluations, reading }: StudySession, state: SessionState, act: Act): boolean {
+  const saw = ({ reference }: Prompt): boolean => state.opened.includes(reference) || state.seen.includes(reference);
+  const did = (prompt: Prompt): boolean => wasAnswered(state, prompt) || saw(prompt);
+  switch (act) {
+    case "reconstruir": return prompts.close.some((prompt) => wasAnswered(state, prompt));
+    case "comparar": {
+      // The answers of the other questions can also be opened where they are asked, unless that is a book.
+      const asked = reading?.kind === "book" ? reading.asked.map(({ prompt }) => prompt) : [];
+      return prompts.close.some(saw) || ["criteria", "debrief"].some((fold) => state.opened.includes(fold)) ||
+        [...prompts.try, ...prompts.guide].some((prompt) => asked.includes(prompt.reference) && saw(prompt));
+    }
+    case "conversar": return questionsOf({ evaluations }, false).some(did);
+    case "despues": return questionsOf({ evaluations }, true).some(did);
+    default: return false;
+  }
+}
+
+/** What a step still has from the act where the person was, and its reading if it was left before the end. The rest that was left out before is not brought up. */
 export function pendingOf(session: StudySession, studies: Studies): Act[] {
   const state = sessionOf(session, studies);
   const from = state.act === null ? 0 : allActs.indexOf(actToResume(session, studies));
-  return actsOf(session).filter((act) => act !== "empezar" && act !== "despues" && act !== "terminar" && allActs.indexOf(act) >= from && !isDone(session, state, act));
+  const isLeft = (act: Act): boolean => allActs.indexOf(act) >= from || (act === "leer" && isReadingLeft(session, state));
+  return actsOf(session).filter((act) => act !== "empezar" && act !== "despues" && act !== "terminar" && isLeft(act) && !isDone(session, state, act));
 }
 
 /** Something that the person wrote. `place` is where the doubt came up, or null when it is not a doubt. */

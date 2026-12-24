@@ -84,6 +84,6 @@ export function isDone(session: StudySession, state: SessionState, act: Act): bo
 }
 
 /** The questions of its evaluations: those of now, or those for some weeks later. */
-export function questionsOf({ evaluations }: StudySession, later: boolean): Prompt[] {
+export function questionsOf({ evaluations }: Pick<StudySession, "evaluations">, later: boolean): Prompt[] {
   return evaluations.filter((evaluation) => evaluation.later === later).flatMap(({ questions }) => questions);
 }

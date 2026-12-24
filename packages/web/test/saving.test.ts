@@ -720,6 +720,35 @@ describe("two places at once", () => {
     assert.deepEqual([one, two].map((tab) => [of(tab).judgement, of(tab).written[guide]]), [["understood", "del otro"], ["understood", "del otro"]]);
   });
 
+  it("says it when a mark made without connection does not stay, because the clock was behind", async (t) => {
+    const place = await desk(t, programs);
+    let cut = false;
+    const phone = await place.tab(browser(), { isCut: () => cut, now: () => Date.now() - 20 * 60 * 60 * 1000 });
+    const computer = await place.tab(browser());
+    cut = true;
+    computer.record(hamilton, { type: "judge", judgement: "review" });
+    await saved(computer);
+    phone.record(hamilton, { type: "judge", judgement: "understood" });
+    await until("offline", () => phone.view.saving === "offline");
+    cut = false;
+    await saved(phone);
+    assert.deepEqual([of(phone).judgement, phone.view.notice], ["review", "mark-elsewhere"]);
+  });
+
+  it("says that a mark did not stay also when a page that was turned after it does not stay either", async (t) => {
+    const place = await desk(t, programs);
+    let cut = false;
+    const [phone, computer] = [await place.tab(browser(), { isCut: () => cut }), await place.tab(browser())];
+    cut = true;
+    all(phone, hamilton, { type: "judge", judgement: "understood" }, goTo(page(38)));
+    await until("offline", () => phone.view.saving === "offline");
+    all(computer, hamilton, { type: "judge", judgement: "review" }, goTo(page(41)));
+    await saved(computer);
+    cut = false;
+    await saved(phone);
+    assert.deepEqual([of(phone).judgement, of(phone).place, phone.view.notice], ["review", page(41), "mark-elsewhere"]);
+  });
+
   it("a text deleted here while it was edited there comes back", async (t) => {
     const place = await desk(t, programs);
     const [one, two] = [await place.tab(browser()), await place.tab(browser())];

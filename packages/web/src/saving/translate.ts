@@ -76,7 +76,7 @@ export function sessionFrom(session: StudySession, records: Records, desk: OnThi
     confirmed: [...tried, ...practised("on-paper").filter((prompt) => written[prompt] === undefined)],
     recalled: Object.fromEntries(recalled), spoken: practised("aloud"),
     judgement: outcome === undefined ? null : outcome === "understood" ? "understood" : "review",
-    opened: mine?.opened ?? [], figures: { ...fresh.figures, ...mine?.figures },
+    opened: mine?.opened ?? [], seen: asked.filter((prompt) => isNow(detailOf(records, "answer", prompt)) !== undefined), figures: { ...fresh.figures, ...mine?.figures },
     doubts: doubts.sort((a, b) => places.indexOf(a.place) - places.indexOf(b.place)),
     earlier: texts.filter(({ at }) => at <= round).map(({ about, value, at, utcOffset, askedAs }) => ({ about, text: value.text, at, utcOffset, askedAs })),
     others: now.filter((text) => !main.includes(text)).map(({ about, value, at, utcOffset, askedAs, writing }): OtherText => ({ about, text: value.text, at, utcOffset, askedAs, id: writing, isDoubt: value.kind === "doubt" })),
