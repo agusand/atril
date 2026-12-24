@@ -4,17 +4,14 @@ kind: activity
 id: variational.noether-theorem
 type: proof
 title: El teorema de Noether, con todas sus hipótesis
-summary: El enunciado y la demostración que las lecturas de esta unidad dejan afuera, y en qué se diferencian de las versiones de los dos libros.
+summary: El enunciado y la demostración que las lecturas de esta unidad dejan afuera.
 objectives:
   - Enunciar el teorema sin omitir hipótesis y demostrarlo en una página.
   - Encontrar la cantidad conservada que le corresponde a una simetría.
   - Decir qué versión dan Gelfand–Fomin 20 y Goldstein 2.6, y qué deja afuera cada una.
-motivation: |
-  Goldstein 2.6 remite a 13.7, un capítulo sobre campos, y Gelfand–Fomin demuestra el teorema en el capítulo 4. No hace falta
-  esperar: con la ecuación de Euler y la regla de la cadena alcanza. Este texto ocupa el lugar de esa sección.
+motivation: Goldstein lo deja para el capítulo de campos y Gelfand–Fomin para el 4. No hace falta esperar, porque con la ecuación de Euler y la regla de la cadena alcanza.
 instructions: |
-  **Antes de leer.** Una partícula libre se ve igual desde un tren con velocidad constante. ¿Es invariante su lagrangiano al pasar de un
-  sistema al otro? Hacé la cuenta y fijate qué clase de cambio aparece.
+  Hoy no hay libro: el texto es este. Si querés dos sesiones, pará al terminar la demostración.
 
   ### Las definiciones
 
@@ -38,48 +35,65 @@ instructions: |
 
   > Si $h_s$ es una simetría salvo derivada total de $L$ y $q(t)$ cumple las ecuaciones de Euler–Lagrange, entonces
   > $I = p\cdot\xi - G$ es constante a lo largo de $q(t)$.
+prompts:
+  - id: total-derivative-again
+    role: recall
+    text: A $L$ le sumás $\frac{d}{dt}F(q, t)$. ¿Qué cambia en las ecuaciones de movimiento?
+    revisit: [part:gelfand-fomin-calculus-of-variations/revised-english/s09, concept:lagrangian]
+  - id: missing-coordinate
+    role: recall
+    text: ¿Qué se conserva si una coordenada no aparece en $L$?
+    revisit: [concept:conjugate-momentum]
+  - id: train
+    role: try
+    text: |
+      Desde un tren, la velocidad de una partícula libre pasa de $\dot x$ a $\dot x + s$. El cambio de $L = \tfrac12 m\dot x^2$ es la derivada
+      total de una función de $x$ y $t$. ¿De cuál?
+    answer: |
+      De $msx + \tfrac12 ms^2t$, salvo una constante: $\tfrac12 m(\dot x + s)^2 - \tfrac12 m\dot x^2 = ms\dot x + \tfrac12 ms^2$. Por eso las
+      ecuaciones de movimiento son las mismas.
+  - id: prove-it
+    role: guide
+    text: |
+      Supongamos $L(h_s, \dot q_s, t) = L(q, \dot q, t) + \frac{d}{dt}F_s(q, t)$. Demostrá que $p\cdot\xi - G$ es constante en cada movimiento, con $\xi = \partial_s h_s$ y $G = \partial_s F_s$ en $s = 0$.
+    length: { amount: 10, unit: lines }
+    answer: |
+      Derivamos (1) en $s = 0$. Como $h_s$ es $C^2$, las derivadas en $s$ conmutan con las de $q$ y $t$, y para todos los $q$, $\dot q$, $t$
 
-  **Demostralo antes de seguir.** Derivá (1) respecto de $s$ en $s = 0$ y, recién al final, usá las ecuaciones de movimiento. Son menos
-  de diez renglones. Mientras lo hacés:
+      $$\frac{\partial L}{\partial q}\cdot\xi + p\cdot\left(\frac{\partial\xi}{\partial q}\,\dot q + \frac{\partial\xi}{\partial t}\right)
+      = \frac{\partial G}{\partial q}\cdot\dot q + \frac{\partial G}{\partial t}. \tag{2}$$
 
-  1. ¿Por qué hace falta que $h_0$ sea la identidad? ¿Qué pasa con una reflexión?
-  2. ¿En qué único renglón usaste las ecuaciones de movimiento?
-  3. ¿Qué $\xi$, qué $G$ y qué $I$ da el tren?
+      Ahora elegimos un camino que cumple las ecuaciones. Sobre él $\partial L/\partial q = \dot p$, el paréntesis es la derivada de
+      $\xi(q(t), t)$ y el segundo miembro, la de $G(q(t), t)$. Entonces
 
-  Con la prueba hecha, o cuando te trabes, abrí la explicación. Buen lugar para parar: al terminar la demostración. La energía y la
-  comparación con los libros pueden ser otra sesión.
+      $$\dot p\cdot\xi + p\cdot\frac{d\xi}{dt} = \frac{dG}{dt}, \qquad\text{o sea}\qquad \frac{d}{dt}\left(p\cdot\xi - G\right) = 0.
+      \qquad\blacksquare$$
 
-  **Al cerrar.** Tapá todo y reconstruí el enunciado con sus hipótesis.
+      Sólo se usó (2): alcanza con que la simetría valga a primer orden en $s$.
+  - id: train-charge
+    role: guide
+    text: Una partícula libre cumple las mismas ecuaciones vista desde un tren a velocidad constante. ¿Qué cantidad conservada le corresponde a esa simetría?
+    answer: |
+      Con $h_s = x + st$ resulta $\xi = t$, $G = mx$ e $I = pt - mx$. Que $I$ sea constante significa que $x = x_0 + (p/m)\,t$.
+  - id: reflection
+    role: guide
+    text: Reflejar todo en un espejo también puede dejar igual a $L$. ¿Da una cantidad conservada?
+    answer: No por este camino. El teorema deriva respecto de $s$, y una reflexión no se alcanza de a poco desde la identidad.
+  - id: every-hypothesis
+    role: close
+    text: Enunciá el teorema de Noether y decí para qué sirve cada una de sus hipótesis.
+    length: { amount: 3, unit: minutes }
+    answer: |
+      - *La familia pasa por la identidad y es diferenciable:* para derivar en $s = 0$. Una reflexión no da nada por este camino.
+      - *Vale para todo $q$, $\dot q$, $t$, y $F_s$ no depende de $\dot q$:* trabajan juntas. Si pidiéramos la igualdad sólo sobre las
+        soluciones y además dejáramos que $F_s$ dependiera de $\dot q$, no diría nada: sobre las soluciones, una transformación cualquiera
+        cambia $L$, a primer orden, en $\frac{d}{dt}(p\cdot\xi)$. La «cantidad conservada» sería $p\cdot\xi - p\cdot\xi = 0$.
+      - *Euler–Lagrange:* sólo en $\partial L/\partial q = \dot p$. Con un vínculo no holónomo, $\dot p = \partial L/\partial q + \lambda a$, y
+        queda $\dot I = \lambda\,a\cdot\xi$. $I$ se conserva si $\xi$ es un desplazamiento permitido, $a\cdot\xi = 0$; si no, el argumento no
+        alcanza.
 debrief: |
-  ### La demostración
+  ### Dos ejemplos más
 
-  Derivamos (1) en $s = 0$. Como $h_s$ es $C^2$, las derivadas en $s$ conmutan con las de $q$ y $t$, y para todos los $q$, $\dot q$, $t$
-
-  $$\frac{\partial L}{\partial q}\cdot\xi + p\cdot\left(\frac{\partial\xi}{\partial q}\,\dot q + \frac{\partial\xi}{\partial t}\right)
-  = \frac{\partial G}{\partial q}\cdot\dot q + \frac{\partial G}{\partial t}. \tag{2}$$
-
-  Ahora elegimos un camino que cumple las ecuaciones. Sobre él $\partial L/\partial q = \dot p$, el paréntesis es la derivada de
-  $\xi(q(t), t)$ y el segundo miembro, la de $G(q(t), t)$. Entonces
-
-  $$\dot p\cdot\xi + p\cdot\frac{d\xi}{dt} = \frac{dG}{dt}, \qquad\text{o sea}\qquad \frac{d}{dt}\left(p\cdot\xi - G\right) = 0.
-  \qquad\blacksquare$$
-
-  Sólo se usó (2): alcanza con que la simetría valga a primer orden en $s$.
-
-  ### Dónde entró cada hipótesis
-
-  - *La familia pasa por la identidad y es diferenciable:* para derivar en $s = 0$. Una reflexión no da nada por este camino.
-  - *Vale para todo $q$, $\dot q$, $t$, y $F_s$ no depende de $\dot q$:* trabajan juntas. Si pidiéramos la igualdad sólo sobre las
-    soluciones y además dejáramos que $F_s$ dependiera de $\dot q$, no diría nada: sobre las soluciones, una transformación cualquiera
-    cambia $L$, a primer orden, en $\frac{d}{dt}(p\cdot\xi)$. La «cantidad conservada» sería $p\cdot\xi - p\cdot\xi = 0$.
-  - *Euler–Lagrange:* sólo en $\partial L/\partial q = \dot p$. Con un vínculo no holónomo, $\dot p = \partial L/\partial q + \lambda a$, y
-    queda $\dot I = \lambda\,a\cdot\xi$. $I$ se conserva si $\xi$ es un desplazamiento permitido, $a\cdot\xi = 0$; si no, el argumento no
-    alcanza.
-
-  ### Tres ejemplos
-
-  - **El tren.** Con $L = \tfrac12 m\dot x^2$ y $h_s = x + st$, resulta $L(\dot x + s) = L + \frac{d}{dt}\left(msx + \tfrac12 ms^2t\right)$. Entonces
-    $\xi = t$, $G = mx$ e $I = pt - mx$. Que $I$ sea constante significa que $x = x_0 + (p/m)\,t$.
   - **Coordenada cíclica.** Si $q_j$ no aparece en $L$, sumarle $s$ da $G = 0$ e $I = p_j$.
   - **Rotación.** Si $V$ es invariante, girar alrededor de $\hat e$ da $\xi_a = \hat e\times\mathbf r_a$ e
     $I = \hat e\cdot\sum_a \mathbf r_a\times\mathbf p_a$. No hizo falta un ángulo entre las coordenadas.
@@ -119,8 +133,7 @@ resources:
     parts: [s20]
     role: supplementary
     note: |
-      Optativo ahora; se lee más adelante en esta misma etapa. La demostración usa una fórmula de la sección 13, así que tomala como
-      dada o esperá al capítulo 3.
+      Optativo ahora; se lee más adelante. La demostración usa una fórmula de la sección 13.
     verification: &versions
       status: verified
       checkedOn: "2026-12-23"
@@ -138,10 +151,10 @@ resources:
 prerequisites:
   - target: activity:variational.symmetries-and-energy
     relation: strict
-    note: Juicio de quien escribe. La prueba necesita sólo $p$ y las ecuaciones de Lagrange; lo demás le da sentido.
+    note: La prueba necesita sólo $p$ y las ecuaciones de Lagrange; lo demás le da sentido.
   - target: part:gelfand-fomin-calculus-of-variations/revised-english/s09
     relation: strict
-    note: Juicio de quien escribe. La observación 1 trata de integrandos equivalentes.
+    note: La observación 1 trata de integrandos equivalentes.
   - target: part:gelfand-fomin-calculus-of-variations/revised-english/s20
     relation: deepened-later
 concepts:
@@ -167,6 +180,5 @@ verification:
     - citation: Revisión independiente de física y matemática
       locator: odd/research/review-unit-physics-and-mathematics.md
   note: |
-    El teorema y su prueba coinciden con el 3.14, con regularidad algo más débil: acá la familia es $C^2$ y allá $C^3$. Alcanza con $C^2$,
-    porque sólo se intercambian dos derivadas. La versión (3) y el caso con vínculo no holónomo no están en esa fuente: se dedujeron
-    acá, y la revisión rehízo la primera por su cuenta y propuso la segunda.
+    El teorema y su prueba coinciden con el 3.14, con una regularidad algo más débil: acá la familia es $C^2$ y allá $C^3$. La versión (3) y
+    el comentario sobre vínculos no holónomos no están en esa fuente. Se dedujeron acá y los rehízo una revisión independiente.

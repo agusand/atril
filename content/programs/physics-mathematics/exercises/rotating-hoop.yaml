@@ -113,9 +113,7 @@ solution:
     note: |
       Los puntos 2 y 4 coinciden con las notas, salvo una constante en el potencial. Los puntos 3 y 5 se dedujeron acá, y una revisión
       independiente los rehízo. El programa usa $m = 1{,}3$, $a = 0{,}7$, $g = 9{,}8$ y $\Omega = 1{,}6\,\Omega_c$, con $\theta(0) = 0{,}4$ y
-      $\dot\theta(0) = 0{,}9$, durante 4 s, en unidades SI. Comprueba la ley de Newton en el laboratorio; que $h$ no cambia mientras $T + V$ va
-      de −7,1 a 13,1 J; el trabajo del motor; las dos frecuencias; y, con el aro libre, las cantidades conservadas y que la diferencia con el
-      punto 2 baja como $1/I$.
+      $\dot\theta(0) = 0{,}9$, en unidades SI. Comprueba la ley de Newton en el laboratorio y cada resultado de los puntos 2 a 5.
 frequentMistakes:
   - Decir que $h$ es la energía porque se conserva, o que no se conserva porque no es la energía.
   - Decir que el vínculo no hace trabajo porque es liso. No hace trabajo virtual, a tiempo fijo; el trabajo real no es cero.

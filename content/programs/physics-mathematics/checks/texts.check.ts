@@ -2,10 +2,102 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  at, derivative, energyFunction, eulerDefect, integral, integrate, near, triples, type Lagrangian, type Moment, type State,
+  at, derivative, energyFunction, eulerDefect, integral, integrate, near, solveIncreasing, triples, type Lagrangian, type Moment, type State,
 } from "./numerics.ts";
 
 const { sin, cos, PI } = Math;
+
+test("euler-equation: two catenaries between equal rings, then none, and the narrower one is no minimum", () => {
+  // Rings of radius 1 at x = ±d/2. The catenary y = c cosh(x/c) reaches them when c cosh(d/2c) = 1.
+  const distance = (u: number): number => (2 * u) / Math.cosh(u);
+  const widest = solveIncreasing((u) => u * Math.tanh(u), 1, 0.5, 2);
+  near(distance(widest), 1.33, 5e-3, "largest distance");
+  for (const u of [widest - 0.3, widest + 0.3]) assert.ok(distance(u) < distance(widest), "no catenary beyond it");
+
+  const d = 1;
+  const wide = solveIncreasing(distance, d, 0, widest);
+  const narrow = solveIncreasing((u) => -distance(u), -d, widest, 10);
+  const area = (u: number, bulge: number): number => {
+    const c = 1 / Math.cosh(u);
+    return integral((x) => {
+      const [y, slope] = [c * Math.cosh(x / c) + bulge * cos((PI * x) / d), Math.sinh(x / c) - (bulge * PI * sin((PI * x) / d)) / d];
+      return 2 * PI * y * Math.hypot(1, slope);
+    }, -d / 2, d / 2);
+  };
+  for (const u of [wide, narrow]) near(derivative((b) => area(u, b), 0, 1e-4), 0, 1e-5, "both are stationary");
+  assert.ok(narrow > wide && area(wide, 0) < area(narrow, 0), "the wide one has less area");
+  for (const bulge of [-0.02, 0.02]) {
+    assert.ok(area(wide, bulge) > area(wide, 0), "the wide one is not improved by this variation");
+    assert.ok(area(narrow, bulge) < area(narrow, 0), "the narrow one is");
+  }
+});
+
+test("euler-equation: two discs beat the wide catenary before it stops existing, and it stays a minimum among its neighbours", () => {
+  const distance = (u: number): number => (2 * u) / Math.cosh(u);
+  const widest = solveIncreasing((u) => u * Math.tanh(u), 1, 0.5, 2);
+  // Area of the catenoid between rings of radius 1, by integration.
+  const area = (u: number): number => {
+    const c = 1 / Math.cosh(u);
+    return integral((x) => 2 * PI * c * Math.cosh(x / c) ** 2, -c * u, c * u);
+  };
+  const even = solveIncreasing(area, 2 * PI, 0.1, widest);
+  near(distance(even), 1.055, 1e-3, "distance at which two discs have the same area");
+  assert.ok(area(even - 0.05) < 2 * PI && area(even + 0.05) > 2 * PI, "the catenoid wins before it and the discs after it");
+
+  // Neighbouring catenaries through the first ring: y = c cosh((x - b)/c). The first one to meet again marks where a minimum ends.
+  const meetsAgain = (u: number): boolean => {
+    const c = 1 / Math.cosh(u);
+    const byC = (z: number): number => derivative((k) => k * Math.cosh((z * c) / k), c);
+    const byB = (z: number): number => derivative((b) => c * Math.cosh(z - b / c), 0);
+    const field = (z: number): number => byC(z) * byB(-u) - byB(z) * byC(-u);
+    const start = Math.sign(field(-u + 1e-3));
+    return Array.from({ length: 400 }, (_, i) => -u + 1e-3 + ((2 * u - 1e-3) * i) / 399).some((z) => Math.sign(field(z)) !== start);
+  };
+  for (const u of [0.3, even, widest - 0.02]) assert.ok(!meetsAgain(u), `wide, u = ${u}`);
+  for (const u of [widest + 0.02, 2]) assert.ok(meetsAgain(u), `narrow, u = ${u}`);
+});
+
+test("several-functions-and-constraints: at the cusp there is a minimum and no multiplier", () => {
+  const g = (x: number, y: number): number => y ** 2 - x ** 3;
+  for (const s of [-1.2, -0.1, 0.1, 1.2]) {
+    near(g(s ** 2, s ** 3), 0, 1e-12, "on the curve");
+    assert.ok(s ** 2 > 0, "f = x is larger than at the origin");
+  }
+  for (const x of [-1, -0.01]) assert.ok(g(x, 0) > 0 && g(x, 1) > 0, "no point of the curve has x < 0");
+  near(Math.hypot(derivative((x) => g(x, 0), 0), derivative((y) => g(0, y), 0)), 0, 1e-8, "∇g at the origin, while ∇f = (1, 0)");
+});
+
+test("goldstein-constraints: the positions of a circling skate, shifted forwards, slide sideways", () => {
+  const [radius, v, shift] = [2, 1.5, 0.3];
+  const w = v / radius;
+  const blade = (t: number): State => [cos(w * t), sin(w * t)];
+  const place = (t: number): State => [radius * sin(w * t) + shift * cos(w * t), radius * (1 - cos(w * t)) + shift * sin(w * t)];
+  for (const t of [0, 0.7, 2.9]) {
+    const velocity = [0, 1].map((c) => derivative((s) => at(place(s), c), t));
+    const [bx, by] = [at(blade(t), 0), at(blade(t), 1)];
+    near(Math.hypot(at(place(t), 0), at(place(t), 1) - radius), Math.hypot(radius, shift), 1e-12, "a larger circle");
+    near(at(velocity, 1) * bx - at(velocity, 0) * by, shift * w, 1e-8, "sideways speed");
+  }
+});
+
+test("symmetries-and-energy: on the turning wire h is conserved and the energy differs from it by mΩ²r²", () => {
+  const [m, W, r0, v0] = [1.3, 2, 0.5, -0.6];
+  const r = (t: number): number => r0 * Math.cosh(W * t) + (v0 / W) * Math.sinh(W * t);
+  // L is the kinetic energy of the position on the plane.
+  const L: Lagrangian = (q, u, t) => {
+    const place = (e: number): State => [(at(q, 0) + at(u, 0) * e) * cos(W * (t + e)), (at(q, 0) + at(u, 0) * e) * sin(W * (t + e))];
+    const velocity = [0, 1].map((c) => derivative((e) => at(place(e), c), 0, 1e-4));
+    return 0.5 * m * (at(velocity, 0) ** 2 + at(velocity, 1) ** 2);
+  };
+  const moment = (t: number): Moment => ({ q: [r(t)], v: [derivative(r, t)], t });
+  for (const t of [0, 0.2, 0.8, 1.5]) {
+    const { q, v } = moment(t);
+    near(eulerDefect(L, [moment(t - 1e-3), moment(t), moment(t + 1e-3)], 0), 0, 1e-3, "motion");
+    near(energyFunction(L, moment(t)), 0.5 * m * (at(v, 0) ** 2 - (W * at(q, 0)) ** 2), 1e-5, "h");
+    near(energyFunction(L, moment(t)), 0.5 * m * (v0 ** 2 - (W * r0) ** 2), 1e-5, "h is conserved");
+    near(L(q, v, t) - energyFunction(L, moment(t)), m * (W * at(q, 0)) ** 2, 1e-5, "energy - h");
+  }
+});
 
 test("hamilton-principle: the oscillator's action after half a period is neither a minimum nor a maximum", () => {
   const change = (duration: number, k: number): number => {

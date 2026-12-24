@@ -32,7 +32,7 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - [x] T2 (S1-S7) Independent look at the experience by using it, and corrections. Route: verifier, then the same worker. Depends on T1. Evidence: the parent used it and found eight points; corrected, 40 tests, eight window sizes in both modes (writer); screens looked at again by the parent.
 - [x] T3 (S1) The developer uses it and decides. Answer in L5: "Supongo que si, ya sabes que necesito jajaja encara eso". The direction goes on; details are the parent's.
 - [ ] T4 (S8) The study service: HTTP on the loopback address, the learner's writing, backup, restore and export. Route: worker.
-- [ ] T5 (S9) Structure in the content format for what a session needs, instead of a plan written by hand. Route: worker.
+- [x] T5 (S9) Structure in the content format for what a session needs, instead of a plan written by hand. Route: worker. Evidence: d52c56d, 209 tests, approved by the architect as the second judgement that decision 7 asks for.
 - [ ] T6 (S6, S9) Move the unit to that structure and let every activity open as a session. Route: worker. Depends on T2, T5.
 - [ ] T7 (S8) Connect the session to the service: what one does is saved. Route: worker. Depends on T2, T4.
 - [ ] T8 (S2, S6) Home, program route and library on this look. Route: worker. Depends on T6, T7.
@@ -48,3 +48,4 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - 2026-12-23: T2 found that the first figure taught the opposite of what it should: with the oscillator the action never went down, because each point mixed a broad and a fine bend. The middle point now bends the whole path. Nobody new to it has tried it yet.
 - L6: in `odd/brief.md`. 2026-12-23: published with `tailscale serve --bg --https=8443 http://127.0.0.1:4187`; answers at https://agustin.tail86a4d0.ts.net:8443/ with a valid certificate, and the other application still answers. To remove it: `tailscale serve --https=8443 off`. The static copy depends on a job of the current session until T9.
 - Decision 7 (developer): the plan stays in TypeScript for one activity, and the format is judged again before a second one gets a session. That moment is T6, with the eight activities of the unit written in the proposed structure as evidence.
+- 2026-12-24: the unit was written again as sessions. An independent AI reviewer derived the new answers and found two false statements, one answer given away and errata with printings that the source does not support; all corrected, with two new checks (30 in total) and every erratum compared with the authors' lists. Four figures are proposed for later: surface-between-rings, shifted-skate, turning-wire, zigzag.

@@ -60,7 +60,7 @@ questions:
           locator: observación sobre el momento bajo un cambio de L en una derivada total, después de la proposición 3.10
         - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
           locator: § 9, observación 1
-      note: Que la función energía no cambie en este caso se dedujo acá. Si la función sumada depende del tiempo, sí cambia.
+      note: Lo que se dice de la función energía se dedujo acá.
   - id: two-questions-about-h
     type: case-analysis
     prompt: |

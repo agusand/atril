@@ -114,10 +114,9 @@ solution:
       - citation: Comprobación numérica propia
         locator: content/programs/physics-mathematics/checks/symmetries-with-a-catch.check.ts
     note: |
-      El punto 1 coincide con Baez en la cantidad conservada, y el punto 2 con las notas de Theoretical Mechanics. El punto 3 se dedujo acá
-      y una revisión independiente lo rehízo. El programa comprueba las identidades de los puntos 1 (con una partícula) y 2 en 1000 valores
-      al azar, y la cantidad del punto 1 con dos cuerpos que interactúan. Para el punto 3 integra una órbita de semieje 1 y excentricidad
-      0,6, con $m = k = 1$: la agrandada con $\lambda = 2{,}5$, el cociente de acciones y la relación del virial coinciden con lo escrito.
+      El punto 1 coincide con Baez y el 2, con las notas de Theoretical Mechanics. El 3 se dedujo acá, y una revisión independiente lo rehízo. El
+      programa comprueba los puntos 1 y 2 en 1000 valores al azar y el 1, además, con dos cuerpos que interactúan. Para el 3 integra una órbita
+      de semieje 1 y excentricidad 0,6, con $m = k = 1$ y $\lambda = 2{,}5$.
 frequentMistakes:
   - Concluir que no hay simetría porque $L$ cambió, sin mirar cómo cambió.
   - Olvidar $G$ y anunciar que se conserva $p\cdot\xi$.

@@ -9,67 +9,81 @@ objectives:
   - Leer cantidades conservadas en un lagrangiano sin resolver el movimiento.
   - Decidir por separado si $h$ se conserva y si $h$ es la energía.
   - Justificar cómo una coordenada cíclica de traslación o de rotación conserva el momento lineal o el angular.
-motivation: |
-  Es la recompensa física del capítulo. También marca hasta dónde se llega mirando coordenadas: la sección 2.6 funciona cuando la
-  simetría ya está escrita como una coordenada que falta. La actividad siguiente levanta esa restricción.
-instructions: |
-  **Antes de leer.** Una cuenta corre sin rozamiento por un alambre recto que un motor hace girar en un plano horizontal, con
-  velocidad angular constante $\Omega$. No hay potencial. ¿Se conserva su energía cinética? ¿Se conserva otra cosa? Escribí el
-  lagrangiano con la distancia $r$ al eje y guardá tu respuesta.
-
-  **Mientras leés.**
-
-  1. En 2.6, el ángulo de un aro que rueda no aparece en el lagrangiano y, aun así, su momento conjugado no se conserva. ¿Qué
-     hipótesis falta?
-  2. En 2.7 hay dos condiciones distintas. Buscá un ejemplo para cada una de las cuatro combinaciones.
-  3. ¿Dónde viste ya la deducción de (2.54)?
-
-  **Dónde parar.** Al final de 2.6. La sección 2.7 es corta y merece una sesión propia; con ella termina el capítulo.
-
-  **Al cerrar el libro.** Volvé a la cuenta del alambre: calculá $h$, decidí si se conserva y si es la energía, y explicá con palabras
-  quién paga la diferencia.
+motivation: Es la recompensa física del capítulo. También marca hasta dónde se llega mirando coordenadas.
+prompts:
+  - id: newton-momentum
+    role: recall
+    text: Según Newton, ¿cuándo se conserva el momento lineal?
+    revisit: [concept:newtons-second-law]
+  - id: first-integral
+    role: recall
+    text: Si $F(y, y')$ no contiene a $x$, ¿qué expresión es constante a lo largo de una extremal?
+    revisit: [part:gelfand-fomin-calculus-of-variations/revised-english/s04]
+  - id: turning-wire
+    role: try
+    text: |
+      Un motor hace girar un alambre recto en un plano horizontal, con velocidad angular constante. Una cuenta corre por él sin
+      rozamiento. ¿Se conserva la energía de la cuenta?
+    where: part:goldstein-classical-mechanics/third/ch02-s7
+    pages: { from: 61, to: 62 }
+    figure: { name: turning-wire, values: { position: 0.5, speed: -0.6 } }
+    answer: |
+      No. Para que la cuenta acompañe el giro, el alambre la empuja de costado, y en esa dirección la cuenta se mueve: esa fuerza trabaja.
+      La energía la da o la recibe el motor. Que el alambre sea liso anula el trabajo *virtual*, a tiempo fijo; no el real.
+  - id: rolling-angle
+    role: guide
+    text: Un aro baja rodando por un plano inclinado. Su ángulo no aparece en $L$ y, aun así, el momento conjugado no se conserva. ¿Qué hipótesis falta?
+    where: part:goldstein-classical-mechanics/third/ch02-s6
+    pages: { from: 56, to: 56 }
+    answer: Que las coordenadas sean independientes. Ahí el vínculo de rodadura todavía las ata.
+  - id: energy-not-conserved
+    role: guide
+    text: Buscá un sistema donde $h$ sea la energía y no se conserve.
+    where: part:goldstein-classical-mechanics/third/ch02-s7
+    pages: { from: 63, to: 63 }
+    answer: |
+      Una partícula en un potencial que cambia con el tiempo, $V(x, t)$. Las coordenadas no dependen del tiempo, así que $h = T + V$; pero
+      $L$ sí, y $\dot h = \partial V/\partial t$. También sirve un péndulo con rozamiento: ahí $h$ es la energía, y baja.
+  - id: energy-of-the-wire
+    role: close
+    text: |
+      Una cuenta corre sin rozamiento por un alambre recto que un motor hace girar, en un plano horizontal, con velocidad angular $\Omega$.
+      Calculá su función energía $h$. ¿Se conserva? ¿Es la energía?
+    length: { amount: 6, unit: lines }
+    answer: |
+      $L = \tfrac12m(\dot r^2 + \Omega^2r^2)$ no contiene $t$, así que $h = \tfrac12m(\dot r^2 - \Omega^2r^2)$ se conserva. No es la energía,
+      que tiene el otro signo: la supera en $m\Omega^2r^2$. Cuando $r$ cambia, el motor entrega o recibe lo que cambia esa diferencia.
 debrief: |
-  **El alambre.** $L = \tfrac12m(\dot r^2 + \Omega^2r^2)$ no contiene $t$, así que se conserva $h = \tfrac12m(\dot r^2 - \Omega^2r^2)$. La energía cinética
-  tiene el otro signo y no se conserva. La diferencia la pone el motor: para que la cuenta acompañe el giro, el alambre la empuja de
-  costado, y en esa dirección la cuenta se mueve. Que el alambre sea liso anula el trabajo *virtual*, a tiempo fijo; no el real.
+  **Dos preguntas, cuatro respuestas.**
 
-  **Las preguntas.** (1) Que las coordenadas sean independientes; ahí el vínculo de rodadura seguía sin resolver.
-  (2) *Se conserva y es la energía:* un péndulo común. *Se conserva y no lo es:* el alambre. *Lo es y no se conserva:* una partícula
-  en un potencial $V(x, t)$. *Ninguna:* el alambre, si el motor cambia de velocidad. (3) En el caso 2 de Gelfand–Fomin 4,
-  con $x$ en lugar de $t$.
+  | | $h$ se conserva | $h$ no se conserva |
+  | --- | --- | --- |
+  | **$h$ es la energía** | un péndulo común | una partícula en $V(x, t)$; un péndulo con rozamiento |
+  | **$h$ no es la energía** | la cuenta en el alambre | la misma, si el motor cambia de velocidad |
 resources:
   - edition: goldstein-classical-mechanics/third
     parts: [ch02-s5, ch02-s6, ch02-s7]
     attention:
       - parts: [ch02-s6]
-        note: Cíclica significa ausente de $L$, y eso depende de las coordenadas elegidas. Una simetría puede existir sin que se note en ellas.
+        pages: { from: 56, to: 56 }
+        note: Cíclica significa ausente de $L$, y eso depende de las coordenadas elegidas.
       - parts: [ch02-s7]
-        note: El párrafo que sigue a (2.58). Dice que las dos condiciones son independientes y que $h$ depende de las coordenadas.
-      - note: |
-          **Erratas, según tu impresión.** *De la 1 a la 5:* pág. 52, falta el punto sobre $y$ en $F_f$; págs. 57 a 59, falta el índice $i$
-          en tres sumatorias; cambian los ejercicios 10, 16 y 23. *Sexta y posteriores:* pág. 54, arriba, el último término lleva $E$;
-          pág. 63, falta un signo menos en la ecuación anterior a (2.59); cambian los ejercicios 7, 21 y 26, y un exponente en la pág. 67,
-          en el ejercicio 16.
+        pages: { from: 63, to: 63 }
+        note: El párrafo que sigue a (2.58) es lo más importante de la sección.
     skippable:
       - parts: [ch02-s5]
-        note: |
-          Los circuitos. Perdés la analogía entre inductancia y masa. Leé igual el primer párrafo y la última página, que explican por
-          qué el método pasa a la teoría de campos.
+        pages: { from: 52, to: 53 }
+        note: Los circuitos, que siguen hasta arriba de la pág. 54. Perdés la analogía entre inductancia y masa.
+    stops:
+      - { parts: [ch02-s6], note: La sección 2.7 es corta y merece una sesión propia. }
+      - { parts: [ch02-s7], note: Fin del capítulo. }
     verification:
       status: verified
       checkedOn: "2026-12-23"
       sources:
         - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
           locator: §§ 2.5 a 2.7, págs. 51–63
-        - citation: Lista de erratas para la sexta impresión y posteriores, copia archivada
-          url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/6-on.html
-          locator: págs. 54 a 69
-        - citation: Lista para pasar de la 4.ª y 5.ª impresión a la sexta, copia archivada
-          url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/4-5To6.html
-          locator: págs. 52 a 68
-      note: |
-        Se cotejaron contenido y erratas. La lista dice «pág. 67» sin nombrar el ejercicio; que es el 16 se ve en el texto. La selección es
-        un juicio.
+      note: Se cotejó lo que se dice del contenido. La selección es un juicio.
 prerequisites:
   - target: activity:variational.hamilton-principle
     relation: strict
@@ -89,16 +103,14 @@ prerequisites:
     verification: *s26
   - target: activity:variational.goldstein-constraints
     relation: recommended
-    note: Juicio de quien escribe. Ayuda con el aro que rueda.
+    note: Ayuda con el aro que rueda.
 concepts:
   - { concept: conjugate-momentum, treatments: [formal, proof] }
   - { concept: energy-function, treatments: [formal, applied] }
 connections:
   earlier:
     - target: concept:newtons-second-law
-      note: |
-        La conservación del momento lineal reaparece como falta de dependencia en la posición. Con fuerzas magnéticas, lo que se conserva
-        es el momento conjugado, que incluye el término $qA$, y no la suma de los $m\mathbf v$.
+      note: La conservación del momento lineal reaparece como falta de dependencia en la posición.
   later:
     - target: part:goldstein-classical-mechanics/third/ch03
       note: El ángulo cíclico y la energía constante reducen la fuerza central a una dimensión.
@@ -115,4 +127,8 @@ verification:
   sources:
     - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
       locator: § 2.6, pág. 56, y § 2.7, págs. 61–63
-  note: Las dos condiciones están en el texto. Los ejemplos de la explicación se dedujeron acá con ellas.
+    - citation: Comprobación propia, del alambre
+      locator: content/programs/physics-mathematics/checks/texts.check.ts
+  note: |
+    Cubre las respuestas. Las condiciones para $h$ y el caso con rozamiento están en el texto. El aro está en la pág. 56, con un error que
+    figura entre las erratas. Los demás ejemplos se dedujeron acá.

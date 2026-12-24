@@ -8,49 +8,73 @@ summary: Qué es un funcional, qué significa que dos curvas estén cerca y por 
 objectives:
   - Explicar por qué la noción de curvas cercanas hay que elegirla, y qué cambia según la elección.
   - Demostrar que en un extremo se anula la primera variación.
-motivation: |
-  Goldstein 2 presenta el cálculo de variaciones en pocas páginas y deja el lema central en manos de la intuición. Acá lo ves
-  construido como matemática, con el mismo plan que el cálculo de una variable.
+motivation: Goldstein deja el lema central del cálculo de variaciones en manos de la intuición. Acá lo ves demostrado, con el mismo plan que el cálculo de una variable.
 instructions: |
-  **Antes de empezar la unidad.** Esta unidad supone Goldstein 1.3 y 1.4: vínculos, d'Alembert y ecuaciones de Lagrange. Si no los
-  leíste hace poco, empezá por ahí. Las tres primeras lecturas, de Gelfand–Fomin, todavía no los usan.
-
-  **Antes de leer.** Imaginá un segmento y una línea en zigzag pegada a él, con dientes cada vez más chicos y siempre a 45°. ¿A
-  qué valor tiende la distancia entre las dos curvas? ¿Y la diferencia entre sus longitudes?
-
-  **Mientras leés.**
-
-  1. En la definición de diferencial, el resto es $\varepsilon\|h\|$ con $\varepsilon \to 0$. ¿Dónde se usa eso en la demostración
-     del teorema 2 de la sección 3?
-  2. Esa demostración compara $h_0$ con $-h_0$. ¿Qué tiene que cumplir el conjunto de incrementos admisibles?
-  3. ¿Qué concluye el lema 4 sobre $\beta$ que no estaba entre sus hipótesis?
-
-  **Dónde parar.** Al final de la sección 3. Todavía no apareció ninguna ecuación diferencial, y está bien.
-
-  **Al cerrar el libro.** Escribí de memoria el enunciado del lema 4 y el esqueleto de su prueba, en cuatro renglones.
-debrief: |
-  **El zigzag.** La distancia tiende a cero y las longitudes no se acercan: la del zigzag es siempre $\sqrt2$ veces la del
-  segmento. Con la norma que mira sólo los valores, la longitud no es continua. Con la que mira también la derivada, el zigzag nunca
-  estuvo cerca. (Sus esquinas son un detalle: se pueden redondear.)
-
-  **Las preguntas.** (1) Para que, con $h$ chico, el signo del incremento lo decida la parte lineal. (2) Tiene que contener a
-  $-h_0$ y a sus múltiplos chicos; por eso se trabaja con incrementos que se anulan en los extremos. (3) Que $\beta$ es derivable. Se
-  suponía sólo continua, y ese regalo evita pedirle derivada segunda a la solución.
+  La unidad supone Goldstein 1.3 y 1.4: vínculos, d'Alembert y ecuaciones de Lagrange. Hacen falta recién en la cuarta lectura.
+prompts:
+  - id: differential
+    role: recall
+    text: ¿Qué aproxima el diferencial de una función de varias variables?
+    revisit: [concept:multivariable-differentiation]
+  - id: by-parts
+    role: recall
+    text: Integrá por partes $\int_a^b u\,v'\,dx$. ¿Qué término queda en los bordes?
+    revisit: [concept:integration-by-parts]
+  - id: zigzag
+    role: try
+    text: |
+      Un zigzag une los extremos de un segmento, con todos sus tramos a 45°. Hacé los dientes cada vez más chicos. ¿Su longitud se acerca
+      a la del segmento?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s02
+    pages: { from: 7, to: 8 }
+    figure: { name: zigzag, values: { teeth: 2, angle: 45 } }
+    answer: |
+      No. Vale siempre $\sqrt2$ veces la del segmento, aunque las dos curvas terminen pegadas. Si «cerca» mira sólo los valores, la
+      longitud no es continua. Si mira también las pendientes, el zigzag nunca estuvo cerca.
+  - id: polygon
+    role: guide
+    text: Cambiá la curva por una poligonal con $n$ vértices intermedios. ¿En qué se convierte el funcional?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s01
+    pages: { from: 4, to: 4 }
+    answer: |
+      En una función de $n$ números, las alturas de los vértices. Por eso un funcional se puede pensar como una función de infinitas
+      variables.
+  - id: lemma-four
+    role: guide
+    text: ¿Qué concluye el lema 4 sobre $\beta$ que no estaba entre sus hipótesis?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s03
+    pages: { from: 11, to: 11 }
+    answer: Que es derivable. Se suponía sólo continua, y eso evita pedirle derivada segunda a la solución.
+  - id: opposite-increment
+    role: guide
+    text: Para probar que en un mínimo $\delta J = 0$ se usan $h_0$ y $-h_0$. ¿Qué quedaría si $-h_0$ no estuviera permitido?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s03
+    pages: { from: 13, to: 13 }
+    answer: |
+      Sólo que $\delta J[h_0] \ge 0$. La igualdad sale de poder moverse en los dos sentidos, como en un punto interior y no
+      en el borde de un intervalo.
+  - id: rebuild-lemma-four
+    role: close
+    text: Escribí de memoria qué dice el lema 4 y el esqueleto de su prueba.
+    length: { amount: 4, unit: lines }
+    answer: |
+      Si $\int_a^b (\alpha h + \beta h')\,dx = 0$ para toda $h$ de clase $C^1$ nula en los extremos, entonces $\beta$ es derivable y
+      $\beta' = \alpha$. Se toma una primitiva $A$ de $\alpha$, se integra por partes el primer término y queda
+      $\int_a^b (\beta - A)\,h'\,dx = 0$. Por el lema 2, $\beta - A$ es constante.
 resources:
   - edition: gelfand-fomin-calculus-of-variations/revised-english
     parts: [s01, s02, s03]
     attention:
-      - parts: [s02]
-        note: La observación 2 y su nota al pie, sobre la longitud de arco.
       - parts: [s03]
-        note: La diferencia entre extremo débil y fuerte, y el lema 4.
-      - parts: [s03]
-        note: |
-          **Errata.** Pág. 12, en la prueba del teorema 1: donde dice $\varphi_1[h] - \varphi_2[h] = \varepsilon_2\|h\|$ corresponde
-          $(\varepsilon_2 - \varepsilon_1)\|h\|$. El argumento sigue igual.
+        pages: { from: 13, to: 13 }
+        note: La diferencia entre extremo débil y fuerte.
     skippable:
       - parts: [s03]
-        note: El lema 3, que se usa recién en el capítulo 8 del libro. En esta unidad no perdés nada.
+        pages: { from: 10, to: 11 }
+        note: El lema 3. Se usa recién en el capítulo 8 del libro.
+    stops:
+      - { parts: [s02], note: Si querés dos sesiones. }
+      - { parts: [s03], note: Todavía no apareció ninguna ecuación diferencial. Está bien. }
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -58,8 +82,7 @@ resources:
         - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
           locator: §§ 1 a 3, págs. 1–14
       note: |
-        Se cotejó lo que se dice del contenido, y la errata sobre la imagen de la pág. 12. Qué es esencial y qué se puede saltear es un
-        juicio.
+        Se cotejó lo que se dice del contenido, y con él las respuestas. Qué es esencial y qué se puede saltear es un juicio.
 prerequisites:
   - target: concept:integration-by-parts
     relation: strict
@@ -72,13 +95,13 @@ prerequisites:
           locator: § 3, prueba del lema 4, pág. 11
   - target: concept:multivariable-differentiation
     relation: review
-    note: Juicio de quien escribe. Ayuda recordar el diferencial como mejor aproximación lineal, porque el libro lo imita.
+    note: El libro imita su definición.
   - target: concept:function-space
     relation: acquired-during
     note: La sección 2 lo define desde cero.
   - target: concept:second-variation
     relation: deepened-later
-    note: Acá sólo hay condiciones necesarias. Las suficientes son el tema del capítulo 5 del libro.
+    note: Las condiciones suficientes son el tema del capítulo 5 del libro.
 concepts:
   - { concept: functional, treatments: [formal] }
   - { concept: function-space, treatments: [formal] }

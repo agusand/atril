@@ -202,6 +202,9 @@ questions:
         **Parcial.** Hace bien una de las dos coordenadas y no explica por qué la otra da algo distinto, o llama energía a $h_\alpha$.
 
         **Superficial.** «No hay potencial ni rozamiento, así que la energía se conserva», o «la energía no puede depender de la coordenada».
+
+        **Repreguntas.** Quieta hacia afuera ($\alpha = 0$, estable) o hacia adentro ($\alpha = \pi$, inestable). Con el soporte libre se conserva la
+        energía cinética total. Una partícula en un potencial $V(x, t)$, o un sistema con rozamiento.
       criteria:
         - { description: Mira si L contiene el tiempo en cada coordenada., dimension: application }
         - { description: Separa que h se conserve de que sea la energía., dimension: reasoning }
@@ -222,9 +225,7 @@ questions:
         - citation: Comprobación numérica propia
           locator: content/programs/physics-mathematics/checks/texts.check.ts
       note: |
-        El sistema se resolvió acá y no aparece en ninguna otra parte de la unidad. Para las repreguntas: queda quieta alineada hacia afuera
-        ($\alpha = 0$, estable) o hacia adentro (inestable); con el soporte libre, la energía cinética total se conserva; y una partícula en
-        un potencial $V(x, t)$.
+        El sistema se resolvió acá, no aparece en ninguna otra parte de la unidad y no se cotejó con una resolución publicada.
   - id: noether-hypotheses
     type: proof-reconstruction
     prompt: Enunciá el teorema de Noether con sus hipótesis y demostralo. Después decime en qué renglón usaste las ecuaciones de movimiento.
@@ -239,6 +240,9 @@ questions:
         **Parcial.** Demuestra el caso estricto y olvida la derivada total, o la incluye sin que aparezca $G$ en el resultado.
 
         **Superficial.** «A cada simetría le corresponde una cantidad conservada», sin decir simetría de qué.
+
+        **Repreguntas.** El tren da $pt - mx$. Con un vínculo no holónomo, $\dot I = \lambda\,a\cdot\xi$, que se anula si $\xi$ es un desplazamiento
+        permitido. El cambio de escala no da ninguna cantidad conservada: está en el ejercicio de las tres simetrías.
       criteria:
         - { description: Enuncia qué es lo que permanece invariante y salvo qué., dimension: formal-understanding }
         - { description: Ubica el uso de las ecuaciones de movimiento., dimension: reasoning }
@@ -257,8 +261,7 @@ questions:
           url: https://matfiz.github.io/mechanika/en/lectures/3/
           locator: definición 3.13 y teorema 3.14
       note: |
-        Con un vínculo no holónomo $\dot I = \lambda\,a\cdot\xi$, que se anula si $\xi$ es un desplazamiento permitido. Eso y el cambio de escala se
-        dedujeron acá; el segundo está resuelto y comprobado en el ejercicio de las tres simetrías.
+        La fuente cubre el enunciado y la prueba. Las respuestas a la segunda y la tercera repregunta se dedujeron acá.
   - id: what-would-refute-it
     type: argument-defence
     prompt: ¿Qué experimento podría refutar el principio de Hamilton? ¿Y el teorema de Noether? Defendé tu respuesta.
@@ -283,8 +286,7 @@ questions:
     verification:
       status: unverified
       note: |
-        Es una posición razonada a partir de la equivalencia demostrada en Goldstein 2.1 y 2.3. No se cotejó con bibliografía de
-        filosofía de la física, y admite otras defensas serias.
+        Es una posición razonada. No se cotejó con bibliografía de filosofía de la física, y admite otras defensas serias.
 oralGuide:
   conduct: |
     **Preparación.** Elegí cuatro o cinco preguntas. Un buen recorrido es empezar por `what-the-principle-says`, seguir con una

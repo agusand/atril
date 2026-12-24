@@ -43,21 +43,35 @@ editions:
         type: chapter
         number: "1"
         title: Survey of the Elementary Principles
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - citation: Índice de la reimpresión india de 2011, en una copia digital consultada sólo para cotejar
+          note: |
+            El índice da la página donde empieza cada sección. La última se infiere: es aquella donde empieza la siguiente.
         parts:
-          - { id: ch01-s3, type: section, number: "1.3", title: Constraints }
-          - { id: ch01-s4, type: section, number: "1.4", title: "D'Alembert's Principle and Lagrange's Equations" }
+          - { id: ch01-s3, type: section, number: "1.3", pages: { from: 12, to: 16 }, title: Constraints }
+          - { id: ch01-s4, type: section, number: "1.4", pages: { from: 16, to: 21 }, title: "D'Alembert's Principle and Lagrange's Equations" }
       - id: ch02
         type: chapter
         number: "2"
         title: "Variational Principles and Lagrange's Equations"
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - citation: Texto del capítulo 2 en la reimpresión india de 2011, en una copia digital consultada sólo para cotejar
+              locator: págs. 34 a 63
+          note: Comienzo y final de cada sección, vistos en el texto.
         parts:
-          - { id: ch02-s1, type: section, number: "2.1", title: "Hamilton's Principle" }
-          - { id: ch02-s2, type: section, number: "2.2", title: Some Techniques of the Calculus of Variations }
-          - { id: ch02-s3, type: section, number: "2.3", title: "Derivation of Lagrange's Equations from Hamilton's Principle" }
-          - { id: ch02-s4, type: section, number: "2.4", title: "Extending Hamilton's Principle to Systems with Constraints" }
-          - { id: ch02-s5, type: section, number: "2.5", title: Advantages of a Variational Principle Formulation }
-          - { id: ch02-s6, type: section, number: "2.6", title: Conservation Theorems and Symmetry Properties }
-          - { id: ch02-s7, type: section, number: "2.7", title: Energy Function and the Conservation of Energy }
+          - { id: ch02-s1, type: section, number: "2.1", pages: { from: 34, to: 36 }, title: "Hamilton's Principle" }
+          - { id: ch02-s2, type: section, number: "2.2", pages: { from: 36, to: 44 }, title: Some Techniques of the Calculus of Variations }
+          - { id: ch02-s3, type: section, number: "2.3", pages: { from: 44, to: 45 }, title: "Derivation of Lagrange's Equations from Hamilton's Principle" }
+          - { id: ch02-s4, type: section, number: "2.4", pages: { from: 45, to: 51 }, title: "Extending Hamilton's Principle to Systems with Constraints" }
+          - { id: ch02-s5, type: section, number: "2.5", pages: { from: 51, to: 54 }, title: Advantages of a Variational Principle Formulation }
+          - { id: ch02-s6, type: section, number: "2.6", pages: { from: 55, to: 61 }, title: Conservation Theorems and Symmetry Properties }
+          - { id: ch02-s7, type: section, number: "2.7", pages: { from: 61, to: 63 }, title: Energy Function and the Conservation of Energy }
       - { id: ch03, type: chapter, number: "3", title: The Central Force Problem }
       - id: ch13
         type: chapter
@@ -65,3 +79,172 @@ editions:
         title: Formulations for Continuous Systems and Fields
         parts:
           - { id: ch13-s7, type: section, number: "13.7", title: "Noether's Theorem" }
+    errata:
+      - parts: [ch02-s2]
+        pages: { from: 36, to: 36 }
+        correction: La ecuación (2.3) supone que $x$ avanza siempre en el mismo sentido.
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - &list45
+              citation: Lista de erratas de J. Safko para pasar de la 4.ª y 5.ª impresión a la sexta, copia archivada
+              url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/4-5To6.html
+              locator: capítulo 2, por número de página
+            - &list123
+              citation: Lista para pasar de la 1.ª, 2.ª y 3.ª impresión a la sexta, copia archivada
+              url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/1-2-3To6.html
+              locator: capítulo 2, por número de página
+            - &list6
+              citation: Lista para la sexta impresión y posteriores, revisión de abril de 2010, copia archivada
+              url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/6-on.html
+              locator: capítulo 2, por número de página
+      - parts: [ch02-s2]
+        pages: { from: 40, to: 40 }
+        printings: { from: 1, to: 5 }
+        correction: |
+          En el quinto renglón del ejemplo 2 hay que intercambiar $x$ e $y$, para integrar en una variable que avance siempre en el mismo sentido.
+        verification: &early
+          status: verified
+          checkedOn: "2026-12-23"
+          sources: [*list45, *list123]
+      - parts: [ch02-s2]
+        pages: { from: 43, to: 43 }
+        printings: { from: 1, to: 5 }
+        correction: |
+          La cicloide es $x = a(\varphi - \mathrm{sen}\,\varphi)$, $y = a(1 - \cos\varphi)$, y cerca del origen $(y/a)^3 = \tfrac92\,(x/a)^2$.
+        verification: *early
+      - parts: [ch02-s3]
+        pages: { from: 44, to: 44 }
+        printings: { from: 1, to: 3 }
+        correction: En (2.15), dos de las letras $a$ son el parámetro $\alpha$.
+        verification: &earliest
+          status: verified
+          checkedOn: "2026-12-23"
+          sources: [*list123]
+      - parts: [ch02-s4]
+        pages: { from: 46, to: 46 }
+        correction: |
+          Si tu (2.20) es una integral: de ella sale el signo opuesto delante de $\lambda$ en (2.21), (2.22) y (2.23). Además, el método da la
+          fuerza de vínculo con su signo, y no sólo su magnitud.
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - &seen
+              citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
+              locator: págs. 46 a 48, sobre la imagen
+            - citation: Comprobación propia
+              locator: content/programs/physics-mathematics/checks/texts.check.ts
+          note: |
+            Lo impreso se vio en esa reimpresión, y la corrección se dedujo acá. No figura en las listas de los autores. No se sabe desde qué
+            impresión está: por eso se indica cómo reconocer el texto y no un número.
+      - parts: [ch02-s4]
+        pages: { from: 47, to: 47 }
+        printings: { from: 1, to: 5 }
+        correction: |
+          La ecuación (2.25) pasa a ser $Q_k = \sum_\beta\lambda_\beta\,\partial f_\beta/\partial\dot q_k$. En (2.28), los términos segundo y
+          tercero se reemplazan por $-\lambda\dot y$; en (2.29), por $-\lambda\dot x$.
+        verification: *early
+      - parts: [ch02-s4]
+        pages: { from: 47, to: 47 }
+        printings: { from: 6 }
+        correction: |
+          En la semiesfera la masa es siempre $M$, corresponde $x/r = \mathrm{sen}\,\theta$, y la segunda ecuación de Lagrange es
+          $Ma^2\ddot\theta - Mga\,\mathrm{sen}\,\theta = 0$.
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources: [*list6, *seen]
+          note: |
+            La lista da la masa, $x/r$ y que cambia un signo; la ecuación escrita se dedujo acá. También pide dividir por $a$ el segundo miembro
+            de la segunda fórmula destacada, y eso no se recoge: en la reimpresión vista esa línea ya trae $2g/a$, y $\lambda$ es una fuerza, que
+            no lleva la división. Las listas para las impresiones 1 a 5 muestran que en ellas la pág. 47 tiene otro texto.
+      - parts: [ch02-s4]
+        pages: { from: 48, to: 48 }
+        correction: |
+          Si tu (2.30) son tres ecuaciones de movimiento con $\mu$: el término con $V$ lleva signo $+$ en las tres.
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources: [*seen]
+          note: |
+            Lo impreso se vio en esa reimpresión. La corrección sale de derivar (2.28). No figura en las listas, y no se sabe desde qué impresión
+            está.
+      - parts: [ch02-s4]
+        pages: { from: 50, to: 50 }
+        correction: |
+          A (2.36) le falta el término $-\lambda(r\dot\theta - \dot x)$. Escrito así, lo que en (2.37) y (2.38) figura como $\lambda$ es
+          $\dot\lambda$.
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources: [*list6]
+          note: El término es de la lista. La segunda oración se dedujo acá.
+      - parts: [ch02-s5]
+        pages: { from: 52, to: 52 }
+        printings: { from: 1, to: 5 }
+        correction: En la ecuación de $F_f$, en el quinto renglón, va $\dot y$ y no $y$.
+        verification: *early
+      - parts: [ch02-s5]
+        pages: { from: 52, to: 52 }
+        printings: { from: 1, to: 3 }
+        correction: En el renglón 11, la expresión que se da es la de $\tau^{-1}$ y no la de $\tau$.
+        verification: *earliest
+      - parts: [ch02-s5]
+        pages: { from: 54, to: 54 }
+        correction: En la ecuación de arriba, el último término lleva $E$ y no $e$.
+        verification: &late
+          status: verified
+          checkedOn: "2026-12-23"
+          sources: [*list6]
+          note: La lista es para la sexta impresión y las posteriores. No dice si las anteriores tienen el mismo error.
+      - parts: [ch02-s6]
+        pages: { from: 56, to: 56 }
+        correction: |
+          Donde dice que el aro rueda en un plano horizontal, leé «en el plano inclinado de 2.4». En uno horizontal rueda con velocidad angular
+          constante, y el momento conjugado a su ángulo sí se conserva.
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
+              locator: pág. 56, comentario sobre la ecuación (2.46)
+          note: Lo impreso se leyó en esa reimpresión y la corrección se dedujo acá. No figura en las listas de los autores.
+      - parts: [ch02-s6]
+        pages: { from: 57, to: 59 }
+        printings: { from: 1, to: 5 }
+        correction: |
+          Falta el índice $i$ bajo tres sumatorias: la que sigue a (2.49), la de arriba de la pág. 58 y la última de la 59.
+        verification: *early
+      - parts: [ch02-s7]
+        pages: { from: 63, to: 63 }
+        correction: En la ecuación anterior a (2.59) falta un signo menos en el segundo miembro.
+        verification: *late
+      - pages: { from: 65, to: 65 }
+        correction: |
+          Ejercicio 7, enunciado nuevo: mostrar que hay un valor $\beta_0$ con un solo $k$ posible, un intervalo de $\beta$ con dos soluciones y
+          otros sin ninguna.
+        verification: *late
+      - pages: { from: 66, to: 66 }
+        printings: { from: 1, to: 5 }
+        correction: "Ejercicio 16: la transformación es $s = e^{\\gamma t/2}q$."
+        verification: *early
+      - pages: { from: 67, to: 67 }
+        correction: "Ejercicio 16, si está en esta página: comprobá que el exponente de la transformación sea $\\gamma t/2$."
+        verification:
+          status: unverified
+          sources: [*list6]
+          note: |
+            La lista para la sexta escribe para la pág. 67 el exponente «2(Gamma)t/2», sin nombrar el ejercicio. No coincide con las otras dos
+            listas. Se da $\gamma t/2$ porque es el que elimina el rozamiento cuando $L$ lleva el factor $e^{\gamma t}$.
+      - pages: { from: 68, to: 68 }
+        correction: "Ejercicio 21, segunda línea: la constante de ese resorte es $K$."
+        verification: *late
+      - pages: { from: 68, to: 68 }
+        printings: { from: 1, to: 5 }
+        correction: "Ejercicio 23, segunda línea: la masa que se mueve en el otro círculo es $m_2$."
+        verification: *early
+      - pages: { from: 69, to: 69 }
+        correction: "Ejercicio 26: la partícula cuelga de un hilo sin masa, no de un resorte."
+        verification: *late

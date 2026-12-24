@@ -136,10 +136,9 @@ solution:
       - citation: Comprobación numérica propia
         locator: content/programs/physics-mathematics/checks/brachistochrone-minimum.check.ts
     note: |
-      La extremal, el tiempo y que sea mínima coinciden con Carlen, que usa otra demostración y admite curvas más generales. La prueba por
-      convexidad es de acá, y una revisión independiente la rehízo. El programa usa $g = 9{,}8$ y $(A, B)$ = (1; 1), (1; 0,3) y (4; 1):
-      comprueba la ecuación de Euler, el tiempo por cuadratura, que 20 curvas perturbadas al azar en cada caso tardan más, la desigualdad del
-      punto 3 en 20 000 puntos al azar y, en la esfera, el cambio de longitud con $\epsilon = 0{,}1$.
+      Los puntos 1 y 3 coinciden con Carlen, que usa otra demostración y admite curvas más generales. La prueba del 3 es de acá, y una revisión
+      independiente la rehízo. El programa usa $g = 9{,}8$ y $(A, B)$ = (1; 1), (1; 0,3) y (4; 1): comprueba el punto 1, compara el tiempo con el de
+      20 curvas al azar en cada caso, prueba la desigualdad del punto 3 en 20 000 puntos al azar y calcula el punto 4 con $\epsilon = 0{,}1$.
 frequentMistakes:
   - Dar por terminado el problema al encontrar la cicloide.
   - Aceptar $y = 2r$ como extremal porque cumple la integral primera.

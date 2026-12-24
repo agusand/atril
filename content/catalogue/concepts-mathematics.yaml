@@ -4,7 +4,9 @@ kind: concepts
 concepts:
   - id: integration-by-parts
     name: Integración por partes
-    description: Pasar una derivada de un factor al otro dentro de una integral, a cambio de un término de borde.
+    description: |
+      Pasar una derivada de un factor al otro dentro de una integral, a cambio de un término de borde:
+      $\int_a^b u\,v'\,dx = u(b)v(b) - u(a)v(a) - \int_a^b u'\,v\,dx$.
   - id: multivariable-differentiation
     name: Diferenciación en varias variables
     description: Derivadas parciales, regla de la cadena y aproximación lineal de una función de varias variables.
@@ -14,8 +16,8 @@ concepts:
   - id: constrained-extrema
     name: Extremos condicionados y multiplicadores de Lagrange
     description: |
-      Extremos de una función de varias variables sujetos a condiciones: en el extremo, el gradiente de la función es
-      combinación de los gradientes de las condiciones.
+      Extremos de una función de varias variables sujetos a condiciones. Si las condiciones cumplen una hipótesis de regularidad, en el
+      extremo el gradiente de la función es combinación de los gradientes de las condiciones.
     dependsOn: [multivariable-differentiation]
   - id: cauchy-schwarz-inequality
     name: Desigualdad de Cauchy–Schwarz

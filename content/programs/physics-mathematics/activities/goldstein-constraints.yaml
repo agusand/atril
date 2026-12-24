@@ -7,53 +7,65 @@ title: Leer con cuidado Goldstein 2.4
 summary: Una sección corta con un error instructivo. Dónde está y qué método corresponde a cada clase de vínculo.
 objectives:
   - Usar multiplicadores para vínculos holónomos y leer en ellos la fuerza de vínculo.
-  - Encontrar el paso en que la deducción para vínculos no holónomos deja de valer.
+  - Encontrar el paso en que la deducción del libro deja de valer.
   - Escribir las ecuaciones correctas para un vínculo lineal en las velocidades.
-motivation: |
-  Es la única sección del capítulo que no podés leer confiando en el texto. Vale la pena: ubicar el error obliga a precisar qué es
-  una variación. El resto del capítulo no está afectado.
+motivation: Es la única sección del capítulo que no podés leer confiando en el texto. Vale la pena, porque ubicar el error obliga a precisar qué es una variación.
 instructions: |
-  **Primero, mirá tu ejemplar.** El texto cambió entre impresiones. Si tu ecuación (2.20) es una integral con
-  $\sum_\alpha \lambda_\alpha f_\alpha$, tenés el texto reescrito, que es el que sigue esta guía. Si ya es una condición
-  $f_\alpha(q, \dot q) = 0$, tenés uno anterior: cambian los números de ecuación, no el problema.
+  **Mirá tu ejemplar: el texto cambió entre impresiones.** Si (2.20) es una integral con $\sum_\alpha \lambda_\alpha f_\alpha$, tenés el
+  texto reescrito, que es el que sigue esta sesión. Si es una condición $f_\alpha(q, \dot q) = 0$, tenés uno anterior: cambian los números
+  de las ecuaciones, no el problema.
+prompts:
+  - id: velocities-but-holonomic
+    role: recall
+    text: Un vínculo tiene velocidades. ¿Puede ser holónomo igual?
+    revisit: [concept:holonomic-constraint, part:goldstein-classical-mechanics/third/ch01-s3]
+  - id: remark-one
+    role: recall
+    text: Un funcional se minimiza con una condición que contiene derivadas. ¿Entre qué curvas se busca el mínimo?
+    revisit:
+      - part:gelfand-fomin-calculus-of-variations/revised-english/s12
+      - activity:variational.several-functions-and-constraints
+  - id: shifted-skate
+    role: try
+    text: |
+      Un patín recorre un círculo sin resbalar de costado. Corré cada posición un poco en línea recta, hacia donde apunta el filo, sin
+      girarlo. ¿Podría un patín recorrer así las posiciones nuevas?
+    figure: { name: shifted-skate, values: { shift: 0.3 } }
+    answer: |
+      No. Las posiciones nuevas forman un círculo más grande, y el filo ya no apunta a lo largo de él: tendría que resbalar de costado. En
+      cada instante el corrimiento estaba permitido; el recorrido entero, no. Son dos maneras distintas de comparar, y con vínculos de
+      posición no se nota la diferencia.
+  - id: missing-term
+    role: guide
+    text: |
+      Tomá un solo vínculo, $f = \sum_j a_j(q)\,\dot q_j$, y un multiplicador $\mu(t)$. ¿Sale (2.27) de (2.26)?
+    where: part:goldstein-classical-mechanics/third/ch02-s4
+    pages: { from: 47, to: 47 }
+    answer: |
+      No. La ecuación de Euler de $L + \mu f$ es
 
-  **Antes de leer.** Hay dos maneras de comparar el movimiento real con otros cuando existe un vínculo $f(q, \dot q) = 0$. Una:
-  caminos vecinos que también lo cumplen. Otra: desplazamientos que el vínculo permite en cada instante. ¿Coinciden siempre?
+      $$\frac{d}{dt}\frac{\partial L}{\partial \dot q_k} - \frac{\partial L}{\partial q_k}
+      = -\dot\mu\,a_k + \mu\sum_j\left(\frac{\partial a_j}{\partial q_k} - \frac{\partial a_k}{\partial q_j}\right)\dot q_j .$$
 
-  **Mientras leés.**
-
-  1. Deducí (2.22) a partir de (2.20). ¿Te da el mismo signo delante de $\lambda$?
-  2. Al llegar a (2.26), cerrá el libro. Tomá un solo vínculo $f = \sum_j a_j(q)\,\dot q_j$ y escribí la ecuación de Euler de
-     $L + \mu f$, con $\mu(t)$. Compará con (2.27): ¿qué término falta en el libro?
-  3. ¿Qué tienen que cumplir las $a_j$ para que ese término desaparezca?
-
-  **Dónde parar.** Después de la semiesfera (pág. 47) termina la parte holónoma. El resto es otra sesión, hasta el final de 2.4.
-
-  **Al cerrar el libro.** Escribí en tres renglones qué se compara en cada método. Recién entonces abrí la explicación.
+      El primer término es el del libro, con $\dot\mu$ en lugar de $\mu$: sólo cambia el nombre de una incógnita. **El segundo falta.**
+  - id: rolling-hoop
+    role: guide
+    text: El aro que baja rodando tiene un vínculo con velocidades. ¿Por qué con él se puede usar el multiplicador en la acción?
+    where: part:goldstein-classical-mechanics/third/ch02-s4
+    pages: { from: 49, to: 50 }
+    answer: |
+      Porque $r\dot\theta = \dot x$ se integra: es $r\theta - x = \text{cte}$, un vínculo holónomo. Si $a_k = \partial\Phi/\partial q_k$, el
+      término que falta en (2.27) vale cero. Con un factor integrante no se anula, pero queda proporcional a $a_k$ y lo absorbe el
+      multiplicador.
+  - id: what-is-compared
+    role: close
+    text: Un vínculo no holónomo se puede meter en la acción con un multiplicador, o tratar con d'Alembert. ¿Qué compara cada método, y con cuál se queda la mecánica?
+    length: { amount: 2, unit: minutes }
+    answer: |
+      Meter el vínculo en la acción compara caminos que lo cumplen de punta a punta. D'Alembert mira los desplazamientos permitidos en cada
+      instante, aunque el camino corrido ya no lo cumpla. La hipótesis física es sobre esos desplazamientos: en ellos, las fuerzas de
+      vínculo no hacen trabajo. La mecánica se queda con d'Alembert.
 debrief: |
-  ### Qué falla
-
-  La ecuación de Euler de $L + \mu\sum_j a_j\dot q_j$ es
-
-  $$\frac{d}{dt}\frac{\partial L}{\partial \dot q_k} - \frac{\partial L}{\partial q_k}
-  = -\dot\mu\,a_k + \mu\sum_j\left(\frac{\partial a_j}{\partial q_k} - \frac{\partial a_k}{\partial q_j}\right)\dot q_j .$$
-
-  El primer término es el de (2.27), con $\dot\mu$ en lugar de $\mu$: sólo cambia el nombre de una incógnita. **El segundo falta en el
-  libro.** Se anula si $a_k = \partial\Phi/\partial q_k$, o sea, si el vínculo era $\dot\Phi = 0$. Si hace falta un factor integrante,
-  $a_k = g\,\partial\Phi/\partial q_k$, no se anula, pero sobre el vínculo vale $-\mu\,(\dot g/g)\,a_k$: es proporcional a $a_k$ y se absorbe
-  en el multiplicador. Con vínculos integrables los dos métodos dan los mismos movimientos; con los demás, en general no. Las listas para las impresiones 1
-  a 5 lo reconocen: con velocidades en $f$, $L + \sum\lambda f$ no se puede tratar como un lagrangiano.
-
-  ### Por qué
-
-  Desplazá el movimiento real con $\sum_k a_k\,\delta q_k = 0$ en cada instante. El camino nuevo se aparta del vínculo en
-
-  $$\delta f = \sum_{j,k}\left(\frac{\partial a_j}{\partial q_k} - \frac{\partial a_k}{\partial q_j}\right)\dot q_j\,\delta q_k ,$$
-
-  el mismo paréntesis. Los desplazamientos permitidos llevan, en general, a caminos que violan el vínculo. Exigir caminos que lo
-  cumplan es otro problema, legítimo como matemática: el de la observación 1 de Gelfand–Fomin 12. La hipótesis física
-  es sobre los desplazamientos: en ellos, las fuerzas de vínculo no hacen trabajo.
-
   ### Lo correcto
 
   Para $\sum_k a_{\alpha k}(q, t)\,\dot q_k + a_{\alpha 0}(q, t) = 0$, d'Alembert da
@@ -62,14 +74,16 @@ debrief: |
 
   más los vínculos, que se imponen **sólo al movimiento real**. Es (2.27) con otro nombre para el multiplicador.
 
+  **Leer la fuerza.** En la semiesfera, con $f = r - a$, la fuerza hacia afuera es $\lambda = Mg(3\cos\theta - 2)$. En cero, la masa se despega.
+
   | Vínculo | ¿Multiplicador dentro de la acción? |
   | --- | --- |
   | $f(q, t) = 0$, aunque se mueva | Sí |
-  | Con velocidades pero integrable, como un aro que baja rodando derecho | Sí |
+  | Con velocidades pero integrable | Sí |
   | Lineal en las velocidades y no integrable | No: d'Alembert |
   | Desigualdades; no lineal en las velocidades | Fuera de esta unidad |
 
-  ### Un caso: el disco
+  ### Un caso que separa los métodos: el disco
 
   Un disco vertical de radio $R$ rueda sin deslizar en un plano y puede girar: $\dot x = R\dot\theta\cos\varphi$,
   $\dot y = R\dot\theta\,\mathrm{sen}\,\varphi$. Inclinemos el plano, con $x$ hacia abajo y $g'$ la gravedad a lo largo de la pendiente. Con
@@ -84,33 +98,22 @@ debrief: |
   Con $\varphi = \varphi_0 + \omega t$ y $\omega \neq 0$, las funciones $\mathrm{sen}\,\varphi$, $t\,\mathrm{sen}\,\varphi$ y $\cos\varphi$ son
   linealmente independientes, y la igualdad exige $mg' = 0$. **El disco que rueda y gira en una pendiente no cumple las ecuaciones
   variacionales.** En un plano horizontal cumple las cuatro, con $P = Q = 0$, aunque el vínculo no sea integrable: la de $\theta$
-  pide que $(I + mR^2)\,\dot\theta$ sea constante, y lo es ($I$ es el momento de inercia respecto del eje). Pero ahí el problema variacional
-  admite además otras soluciones, que no son movimientos del disco.
+  pide que $(I + mR^2)\,\dot\theta$ sea constante, y lo es ($I$, momento de inercia respecto del eje). Pero ahí hay además otras soluciones,
+  que ningún disco sigue.
 
-  ### El signo de $\lambda$
-
-  De (2.20) sale $\frac{d}{dt}L_{\dot q_k} - L_{q_k} = +\sum\lambda_\alpha\,\partial f_\alpha/\partial q_k$. El texto cotejado tiene el signo opuesto desde (2.21) y
-  después dice que el método da sólo la magnitud de la fuerza. No es así: cambiar $L + \lambda f$ por $L - \lambda f$ cambia $\lambda$, no
-  la fuerza. En la semiesfera, con $f = r - a$, sale $\lambda = Mg(3\cos\theta - 2)$, positiva mientras la superficie empuja hacia afuera.
-
-  **Qué experimento lo sostiene.** Los dos métodos predicen movimientos distintos: se puede medir. Lewis y Murray usaron
-  una bola sobre una mesa giratoria. Según su resumen, que es lo único que leímos, las ecuaciones no holónomas concuerdan
-  razonablemente si se agrega una fricción adecuada.
+  **Qué experimento lo sostiene.** Los dos métodos predicen movimientos distintos: se puede medir. Lewis y Murray usaron una bola sobre
+  una mesa giratoria. Según su resumen, que es lo que leímos, las ecuaciones no holónomas concuerdan razonablemente con una fricción
+  adecuada.
 resources:
   - edition: goldstein-classical-mechanics/third
     parts: [ch02-s4]
-    attention:
-      - parts: [ch02-s4]
-        note: |
-          **Erratas, según tu impresión** (el número está en la página enfrentada al índice).
-
-          - *De la 1 a la 5:* (2.25) pasa a ser $Q_k = \sum_\beta\lambda_\beta\,\partial f_\beta/\partial\dot q_k$.
-          - *Texto reescrito:* en la semiesfera (pág. 47) la masa es siempre $M$ y la segunda ecuación es
-            $Ma^2\ddot\theta - Mga\,\mathrm{sen}\,\theta = 0$.
-          - *Fuera de las listas, deducida acá:* en (2.30) los tres términos con $V$ deberían llevar $+$.
     skippable:
       - parts: [ch02-s4]
+        pages: { from: 49, to: 49 }
         note: De (2.32) a (2.34). Reescribe el principio con el mismo problema, y nada posterior lo usa.
+    stops:
+      - { parts: [ch02-s4], pages: { from: 47, to: 47 }, note: Después de la semiesfera termina la parte holónoma. El resto es otra sesión. }
+      - { parts: [ch02-s4], note: Antes de «Advantages of a Variational Principle Formulation». }
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -124,13 +127,13 @@ resources:
           url: https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/1-2-3To6.html
           locator: págs. 45 a 47; las mismas en 4-5To6.html
       note: |
-        Se cotejaron el texto reescrito, en una reimpresión que no declara de qué impresión proviene, y las listas de erratas. Se resumen
-        las que cambian la comprensión. En la semiesfera, la lista sólo dice que cambia un signo; la ecuación se dedujo acá. Cómo reconocer un texto anterior se infirió de las erratas: no se vio una primera impresión.
+        Se cotejó el texto reescrito, en una reimpresión que no declara de qué impresión proviene. Cómo reconocer un texto anterior se infirió
+        de las erratas: no se vio una primera impresión.
   - edition: cronstrom-raita-nonholonomic-systems/arxiv
     parts: [s2, s3]
     role: supplementary
     note: |
-      Optativo. La sección 2 pone las dos deducciones una después de la otra. La 3 compara sus soluciones.
+      Optativo. Las dos deducciones, una después de la otra, y después sus soluciones.
     verification: &cr
       status: verified
       checkedOn: "2026-12-23"
@@ -139,8 +142,7 @@ resources:
           url: https://arxiv.org/pdf/0810.3611
           locator: sección 2, ecuaciones (3) a (22), y sección 3
       note: |
-        La sección 3 demuestra que las soluciones generales no coinciden para un vínculo lineal y homogéneo no integrable, con tres o más
-        coordenadas.
+        La sección 3 trata un solo vínculo, lineal y homogéneo, con tres o más coordenadas.
 prerequisites:
   - target: activity:variational.hamilton-principle
     relation: strict
@@ -157,7 +159,7 @@ prerequisites:
     verification: *s24
   - target: part:gelfand-fomin-calculus-of-variations/revised-english/s12
     relation: strict
-    note: Juicio de quien escribe. El teorema 2 y la observación 1 permiten ver qué parte de 2.4 es un teorema.
+    note: El teorema 2 y la observación 1 permiten ver qué parte de 2.4 es un teorema.
 concepts:
   - { concept: holonomic-constraint, treatments: [formal, applied] }
   - { concept: nonholonomic-constraint, treatments: [formal, applied] }
@@ -165,9 +167,9 @@ concepts:
 connections:
   later:
     - target: activity:variational.noether-theorem
-      note: Noether usa las ecuaciones de Euler–Lagrange. Con un vínculo no holónomo hay que mirar una condición más.
+      note: Con un vínculo no holónomo, el teorema de Noether pide mirar una condición más.
 understandingCriteria:
-  - Podés mostrar, con la cuenta delante, qué término falta entre (2.26) y (2.27).
+  - Podés mostrar, con la cuenta delante, dónde se rompe la deducción del libro.
   - Dado un vínculo, decidís si es seguro ponerlo dentro de la acción y das el motivo.
 difficulty: challenging
 exercises: [variational.two-equations-for-a-skate]
@@ -186,7 +188,6 @@ verification:
     - citation: 'M. R. Flannery, The enigma of nonholonomic constraints, Am. J. Phys. 73, 265 (2005)'
       url: https://doi.org/10.1119/1.1830501
   note: |
-    Cubre la explicación. **Con respaldo:** las ecuaciones correctas y el término que falta, en Cronström y Raita, para vínculos
-    lineales y homogéneos; una revisión independiente rehízo las cuentas. **Deducido y comprobado acá:** el disco y el signo de $\lambda$.
-    **Sin verificar:** el experimento, del que se leyó sólo el resumen; el artículo de Flannery, citado por las erratas y no leído; y por
-    qué los vínculos no lineales necesitan otro tratamiento.
+    Cubre las respuestas y la explicación. **Con respaldo:** la cuenta principal y las ecuaciones de d'Alembert, en Cronström y Raita, para
+    vínculos lineales y homogéneos. **Deducido y comprobado acá:** el patín, la semiesfera y el disco. **Sin verificar:** el experimento,
+    del que se leyó sólo el resumen; el artículo de Flannery, citado por las erratas y no leído; y qué pasa con los vínculos no lineales.

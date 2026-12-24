@@ -4,58 +4,95 @@ kind: activity
 id: variational.euler-equation
 type: reading
 title: La ecuación de Euler y lo que no dice
-summary: De la primera variación a una ecuación diferencial, con extremos fijos y libres, y con una condición que es sólo necesaria.
+summary: De la primera variación a una ecuación diferencial, con extremos fijos y con extremos libres.
 objectives:
   - Deducir la ecuación de Euler e indicar qué hipótesis entra en cada paso.
   - Usar una integral primera sin inventar soluciones.
   - Explicar de dónde salen las condiciones naturales cuando un extremo queda libre.
-motivation: |
-  Es la ecuación que en mecánica va a llevar el nombre de Lagrange. Conviene conocerla primero sin física, para distinguir lo que
-  se demuestra de lo que la naturaleza parece hacer.
-instructions: |
-  **Antes de leer.** Con los lemas de la lectura anterior ya tenés todo. Intentá deducir la ecuación para
-  $J[y] = \int_a^b F(x, y, y')\,dx$ con $y(a)$ e $y(b)$ fijos. Si te trabás, anotá el paso exacto y buscalo en el texto.
+motivation: En mecánica va a llevar el nombre de Lagrange. Conviene conocerla primero sin física, para distinguir lo que se demuestra de lo que la naturaleza parece hacer.
+prompts:
+  - id: at-an-extremum
+    role: recall
+    text: ¿Qué le pasa a la primera variación de un funcional en un extremo?
+    revisit: [concept:first-variation]
+  - id: lemma-four-again
+    role: recall
+    text: Si $\int_a^b (\alpha h + \beta h')\,dx = 0$ para toda $h$ que se anula en los extremos, ¿qué relación hay entre $\alpha$ y $\beta$?
+    revisit:
+      - part:gelfand-fomin-calculus-of-variations/revised-english/s03
+      - activity:variational.functionals-and-first-variation
+  - id: derive
+    role: try
+    text: |
+      Una curva $y(x)$ con extremos fijos hace extremo a $J[y] = \int_a^b F(x, y, y')\,dx$. ¿Qué ecuación tiene que cumplir?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s04
+    pages: { from: 14, to: 14 }
+    length: { amount: 8, unit: lines }
+    answer: |
+      $$F_y - \frac{d}{dx}F_{y'} = 0 .$$
 
-  **Mientras leés.**
-
-  1. La nota 7 (pág. 15) dice que la existencia de $\frac{d}{dx}F_{y'}$ no se supone. Muchos libros integran por partes
-     $F_{y'}h'$. ¿Qué están suponiendo?
-  2. En el caso 2, para llegar a $F - y'F_{y'} = C$ se multiplica la ecuación por $y'$. ¿Qué soluciones de más puede agregar ese
-     paso?
-  3. El autor dice que muchas veces la existencia de un extremo es clara por el sentido físico o geométrico. ¿Qué parte de una
-     demostración está reemplazando esa frase?
-
-  **Dónde parar.** Al final del capítulo 1.
-
-  **Al cerrar el libro.** Rehacé la deducción completa sin mirar. Si vas a retener una sola, que sea esta: casi todo lo demás son
-  variaciones suyas.
+      Sumá a $y$ un incremento $h$ nulo en los extremos. La parte lineal del cambio es $\int_a^b (F_y h + F_{y'}h')\,dx$, que tiene que
+      anularse para toda $h$; el lema 4 hace el resto. Si pasaste de «la integral vale cero» a «el integrando vale cero» sin decir que
+      $h$ es cualquiera, ahí está el hueco.
+  - id: two-rings
+    role: try
+    text: |
+      Imaginá la superficie de área mínima entre dos aros iguales y enfrentados, como una película de jabón. ¿Qué le pasa si separás los
+      aros cada vez más?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s04
+    pages: { from: 20, to: 21 }
+    figure: { name: surface-between-rings, values: { distance: 0.6 } }
+    answer: |
+      Se afina, y con aros de radio $R$ pasan dos cosas. Desde una distancia de unos $1{,}06\,R$, dos discos separados tienen menos área: la
+      superficie sigue siendo mínima, pero sólo entre sus vecinas. A unos $1{,}33\,R$ deja de existir. La ecuación de Euler no avisa de lo
+      primero y, hasta el final, ofrece otra más angosta que nunca es un mínimo.
+  - id: hidden-derivative
+    role: guide
+    text: Muchos libros integran por partes $F_{y'}h'$ para llegar a la ecuación de Euler. ¿Qué suponen sin decirlo?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s04
+    pages: { from: 15, to: 15 }
+    answer: Que $F_{y'}$ se puede derivar a lo largo de la curva. El lema 4 lo demuestra en lugar de pedirlo.
+  - id: spurious-solutions
+    role: guide
+    text: En el caso 2 se multiplica la ecuación de Euler por $y'$. ¿Qué soluciones de más pueden aparecer?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s04
+    pages: { from: 18, to: 19 }
+    answer: |
+      Las constantes, y también curvas con algún tramo constante. Donde $y' = 0$, la ecuación multiplicada se cumple sola. Hay que probarlas en
+      la original.
+  - id: free-end
+    role: guide
+    text: Un extremo de la curva puede subir y bajar sobre una recta vertical. Falta un dato. ¿De dónde sale?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s06
+    pages: { from: 25, to: 26 }
+    answer: De la misma condición $\delta J = 0$. El término de borde ya no se anula solo, y obliga a que $F_{y'} = 0$ ahí.
+  - id: rebuild-euler
+    role: close
+    text: Rehacé la deducción de la ecuación de Euler. Si vas a retener una sola de toda la unidad, que sea esta.
+    length: { amount: 8, unit: lines }
 debrief: |
-  **Las preguntas.** (1) Que $F_{y'}$ se puede derivar a lo largo de la curva, algo que se cumple si $y$ tiene derivada segunda.
-  El lema 4 lo demuestra en lugar de pedirlo. (2) Las constantes: si $y' = 0$, la ecuación multiplicada por $y'$ se cumple sola. Hay
-  que volver y probarlas en la ecuación original. (3) Que el mínimo existe y está entre las curvas suaves. La superficie de
-  revolución muestra que puede no estar.
-
-  **Dónde suele estar el hueco de tu deducción.** En pasar de «la integral vale cero» a «el integrando vale cero». Sólo está
-  permitido porque $h$ es cualquiera, y eso es el lema.
+  **Lo que la ecuación no dice.** Es una condición necesaria. No dice si la curva es un mínimo, ni si hay un mínimo. Tampoco cuántas
+  soluciones hay: los datos están en los dos extremos, y puede haber una, varias o ninguna.
 resources:
   - edition: gelfand-fomin-calculus-of-variations/revised-english
     parts: [s04, s06, s07, s08]
     attention:
       - parts: [s04]
-        note: |
-          El ejemplo 2, la superficie de revolución: según dónde estén los puntos hay una catenaria, dos o ninguna. Resolver la
-          ecuación no es resolver el problema.
-      - parts: [s06]
-        note: Con un extremo libre, la propia condición $\delta J = 0$ fija el dato que falta, $F_{y'} = 0$.
+        pages: { from: 20, to: 21 }
+        note: El ejemplo 2, la superficie de revolución. Es el más instructivo del capítulo.
       - parts: [s07]
-        note: Leela aunque parezca un desvío. La derivada variacional se usa en las pruebas de las secciones 8 y 12.
+        pages: { from: 27, to: 29 }
+        note: Leela aunque parezca un desvío. Se usa en las pruebas de las secciones 8 y 12.
     skippable:
-      - parts: [s05]
-        note: |
-          Varias variables independientes. Perdés las superficies mínimas y el primer contacto con las ecuaciones de campo, que
-          vuelven en la etapa de relatividad y campos.
       - parts: [s04]
-        note: La fórmula del caso 4 y el teorema de Bernstein. Ninguno se usa en esta unidad.
+        pages: { from: 16, to: 16 }
+        note: El teorema de Bernstein. No se usa en esta unidad.
+      - parts: [s05]
+        pages: { from: 22, to: 25 }
+        note: Varias variables independientes. Perdés el primer contacto con las ecuaciones de campo, que vuelven más adelante.
+    stops:
+      - { parts: [s04], note: Si querés dos sesiones. La próxima salta a la sección 6. }
+      - { parts: [s08], note: Fin del capítulo 1. }
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -80,23 +117,29 @@ prerequisites:
     verification: *s04
   - target: concept:second-variation
     relation: deepened-later
-    note: Allí se decide si una extremal es de verdad un mínimo.
+    note: Allí se clasifican las soluciones de esta ecuación.
 concepts:
   - { concept: euler-lagrange-equation, treatments: [formal, proof, applied] }
   - { concept: first-variation, treatments: [formal] }
 connections:
-  earlier:
-    - target: concept:differential-equations
-      note: |
-        Un problema de valores iniciales suele tener una solución. Acá los datos están en los dos extremos, y puede haber una, varias
-        o ninguna.
   later:
     - target: activity:variational.symmetries-and-energy
       note: La integral primera $F - y'F_{y'} = C$ es, salvo el signo, la función energía de Goldstein.
 understandingCriteria:
   - Podés deducir la ecuación y decir cuánta regularidad le pediste a la curva.
-  - Podés explicar por qué una extremal puede no ser un mínimo y por qué puede no haber mínimo.
+  - Podés decir, con un ejemplo, qué falta saber después de resolver la ecuación.
 difficulty: moderate
 exercises: [variational.brachistochrone-minimum]
 elaboration:
   [designed, researched, bibliography-selected, chapters-verified, prerequisites-reviewed, exercises-included, solutions-verified]
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+      locator: § 4, págs. 14 a 21, y § 6, págs. 25 y 26
+    - citation: Comprobación propia
+      locator: content/programs/physics-mathematics/checks/texts.check.ts
+  note: |
+    Cubre las respuestas. La deducción y el ejemplo 2 están en el libro. Las distancias entre los aros se calcularon acá. La imagen de la
+    película de jabón es la habitual, y no se cotejó con una fuente.

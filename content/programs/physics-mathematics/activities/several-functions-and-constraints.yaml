@@ -7,60 +7,82 @@ title: Varias funciones y condiciones
 summary: Lo último que falta antes de volver a la física. Una ecuación por función, integrandos equivalentes y multiplicadores.
 objectives:
   - Escribir el sistema de Euler para varias funciones y justificar por qué se separa.
-  - Demostrar que sumar una derivada total al integrando no cambia las ecuaciones.
+  - Reconocer integrandos distintos que dan las mismas ecuaciones.
   - Distinguir una condición integral de una condición punto a punto por la clase de multiplicador que llevan.
-motivation: |
-  Un sistema mecánico tiene varias coordenadas y a veces está atado a una superficie o a un riel. Estas dos secciones son esa
-  matemática.
-instructions: |
-  **Antes de leer.** Recordá los multiplicadores de Lagrange para una función $f(x, y)$ con la condición $g(x, y) = 0$. ¿Por qué
-  hace falta $\nabla g \neq 0$? Intentá adivinar qué ocupará ese lugar cuando $f$ y $g$ sean funcionales.
-
-  **Mientras leés.**
-
-  1. En la sección 9 los incrementos $h_i$ se eligen de a uno. ¿Qué deja de valer si las $y_i$ están atadas por una condición?
-  2. ¿Por qué en el problema isoperimétrico el multiplicador es un número y en el teorema 2 es una función de $x$?
-  3. La observación 1 de la sección 12 (pág. 48) admite condiciones con derivadas. ¿Entre qué curvas compara ese enunciado? Anotá
-     la respuesta: la vas a necesitar en Goldstein 2.4.
-
-  **Dónde parar.** Al final del capítulo 2. Acá se cierra Gelfand–Fomin por ahora; el próximo libro es Goldstein.
-
-  **Al cerrar el libro.** Escribí por qué $\int \frac{d\Phi}{dx}\,dx$ vale lo mismo para todas las curvas con los mismos extremos, y
-  qué consecuencia tiene para las ecuaciones de Euler.
+motivation: Un sistema mecánico tiene varias coordenadas, y a veces está atado a una superficie o a un riel. Estas dos secciones son esa matemática.
+prompts:
+  - id: multipliers
+    role: recall
+    text: ¿Cómo buscás un extremo de $f(x, y)$ entre los puntos que cumplen $g(x, y) = 0$?
+    revisit: [concept:constrained-extrema]
+  - id: arbitrary-increment
+    role: recall
+    text: En la deducción de la ecuación de Euler, ¿por qué se puede pasar de la integral al integrando?
+    revisit: [activity:variational.euler-equation]
+  - id: zero-gradient
+    role: try
+    text: |
+      Buscá el mínimo de $f = x$ sobre la curva $y^2 = x^3$. ¿Lo encuentra el método de los multiplicadores?
+    answer: |
+      No. Como $x^3 = y^2 \ge 0$, el mínimo está en el origen. Con $g = y^2 - x^3$, ahí $\nabla g = 0$ y $\nabla f = (1, 0)$: no hay
+      ningún $\lambda$ con $\nabla f = \lambda\nabla g$. La curva tiene una punta. Por eso el método exige $\nabla g \neq 0$.
+  - id: tied-functions
+    role: guide
+    text: Para obtener una ecuación por función se mueve una sola por vez. ¿Qué pasa si las funciones están atadas por una condición?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s09
+    pages: { from: 35, to: 35 }
+    answer: No se puede mover una y dejar quietas las otras, así que las ecuaciones no se separan. Para eso está la sección 12.
+  - id: number-or-function
+    role: guide
+    text: ¿Por qué el multiplicador es un número en el teorema 1 y una función de $x$ en el teorema 2?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s12
+    pages: { from: 43, to: 47 }
+    answer: |
+      Fijar el valor de una integral es una sola condición. Pedir $g(x, y, z) = 0$ es una por cada $x$, y cada una trae su multiplicador.
+  - id: compared-curves
+    role: guide
+    text: La observación 1 admite condiciones con derivadas. ¿Entre qué curvas busca el extremo?
+    where: part:gelfand-fomin-calculus-of-variations/revised-english/s12
+    pages: { from: 48, to: 48 }
+    answer: Entre las que cumplen la condición en todo punto. Guardá esta respuesta para Goldstein 2.4.
+  - id: total-derivative
+    role: close
+    text: Explicá por qué $F$ y $F + \frac{d}{dx}\Phi(x, y)$ dan la misma ecuación de Euler.
+    length: { amount: 1, unit: minutes }
+    answer: |
+      La integral de $\frac{d\Phi}{dx}$ depende sólo de los extremos, que están fijos. Los dos funcionales difieren en una constante y
+      tienen la misma variación.
 debrief: |
-  **La hipótesis que reemplaza a $\nabla g \neq 0$.** En el problema isoperimétrico, que la curva no sea extremal de $K$. En el
-  teorema 2, que $g_y$ y $g_z$ no se anulen a la vez.
-
-  **Las preguntas.** (1) No se puede mover una función y dejar quietas las otras, así que las ecuaciones no se separan. (2) Una
-  condición integral es una sola ecuación; una condición punto a punto es una por cada $x$, y cada una trae su multiplicador.
-  (3) Entre curvas que cumplen la condición en todo punto.
+  **Lo que piden los teoremas.** El 1, que la curva no sea extremal de la condición integral. El 2, que $g_y$ y $g_z$ no se anulen a la
+  vez. Ocupan el lugar de $\nabla g \neq 0$.
 
   **Un reparo a la observación 1.** El libro la enuncia sin demostrarla, y le falta una salvedad. Tomá $J = \int_0^1 y\,dx$ con la
-  condición $z' = y'^2$ y con $y$ y $z$ iguales a cero en los dos extremos. Entonces $\int_0^1 y'^2\,dx = 0$, y la única curva admitida
-  es $y = z = 0$: es un mínimo porque está sola. Pero la ecuación de Euler en $y$ de $y + \lambda(z' - y'^2)$ da ahí $1 = 0$, con
-  cualquier $\lambda$. Estas curvas excepcionales se llaman *anormales*. Fuera de ellas, el enunciado sirve.
+  condición $z' = y'^2$, y con $y$ y $z$ nulas en los dos extremos. Entonces $\int_0^1 y'^2\,dx = 0$, y la única curva admitida es
+  $y = z = 0$: es un mínimo porque está sola. Pero la ecuación de Euler en $y$ de $y + \lambda(z' - y'^2)$ da ahí $1 = 0$, con cualquier
+  $\lambda$. Esas curvas excepcionales se llaman *anormales*. Fuera de ellas, el enunciado sirve.
 resources:
   - edition: gelfand-fomin-calculus-of-variations/revised-english
     parts: [s09, s12]
     attention:
       - parts: [s09]
-        note: |
-          La observación 1: $F$ y $F + \frac{d\Phi}{dx}$ dan las mismas ecuaciones. Va a ser media clave del teorema de Noether.
+        pages: { from: 36, to: 36 }
+        note: La observación 1, sobre integrandos equivalentes. Vuelve con el teorema de Noether.
       - parts: [s12]
-        note: |
-          La observación 1 y su nota al pie, que llama no holónomas a las condiciones con derivadas. Habla de extremos. **No** dice que
-          un sistema mecánico con ese vínculo se mueva por una de esas curvas.
+        pages: { from: 48, to: 48 }
+        note: La nota al pie, que dice cómo se llaman en mecánica estas condiciones.
     skippable:
-      - parts: [s10]
-        note: |
-          Problemas en forma paramétrica. Perdés por qué la longitud no depende de cómo se recorre la curva, idea que vuelve con la
-          partícula relativista.
-      - parts: [s11]
-        note: Derivadas de orden superior. Perdés la herramienta del ejercicio 12 de Goldstein 2.
       - parts: [s09]
-        note: |
-          El ejemplo 2, si no tenés presente la primera forma fundamental de una superficie. Seguí directamente las geodésicas del
-          cilindro.
+        pages: { from: 37, to: 37 }
+        note: La fórmula general del ejemplo 2, si no conocés la primera forma fundamental. Seguí con el cilindro.
+      - parts: [s10]
+        pages: { from: 38, to: 40 }
+        note: Forma paramétrica. Perdés por qué la longitud no depende de cómo se recorre la curva, idea que vuelve con la relatividad.
+      - parts: [s11]
+        pages: { from: 40, to: 42 }
+        note: Derivadas de orden superior. Perdés la herramienta del ejercicio 12 de Goldstein 2.
+    stops:
+      - { parts: [s09], note: Si querés dos sesiones. La próxima salta a la sección 12. }
+      - { parts: [s12], note: Acá se cierra Gelfand–Fomin por ahora. El próximo libro es Goldstein. }
     verification:
       status: verified
       checkedOn: "2026-12-23"
@@ -68,9 +90,7 @@ resources:
         - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
           locator: §§ 9 a 12, págs. 34–50
       note: |
-        Se cotejó lo que se dice del contenido, y sobre la imagen de la pág. 48 que la observación 1 no trae demostración ni salvedad
-        para curvas anormales; pide sólo que $g_{y'}$ y $g_{z'}$ no se anulen a la vez. El contraejemplo se dedujo acá. La selección es un
-        juicio.
+        Se cotejó lo que se dice del contenido; la pág. 48, sobre la imagen. La selección es un juicio.
 prerequisites:
   - target: activity:variational.euler-equation
     relation: strict
@@ -92,7 +112,7 @@ concepts:
 connections:
   later:
     - target: activity:variational.goldstein-constraints
-      note: El teorema 2 vuelve como la forma correcta de tratar vínculos holónomos. La observación 1, como un malentendido.
+      note: El teorema 2 y la observación 1 vuelven, ahora con física.
     - target: activity:variational.noether-theorem
       note: La derivada total que acá parece inofensiva deja allá una marca en la cantidad conservada.
 understandingCriteria:
@@ -100,3 +120,14 @@ understandingCriteria:
   - Podés decir entre qué curvas compara un extremo condicionado.
 difficulty: moderate
 elaboration: [designed, researched, bibliography-selected, chapters-verified, prerequisites-reviewed]
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+      locator: § 9, págs. 35 y 36, y § 12, págs. 43 a 48
+    - citation: Comprobación propia
+      locator: content/programs/physics-mathematics/checks/texts.check.ts
+  note: |
+    Cubre las respuestas y la explicación final. El problema de antes de leer y el ejemplo de la explicación se dedujeron acá; no están en el
+    libro. El programa comprueba el primero.

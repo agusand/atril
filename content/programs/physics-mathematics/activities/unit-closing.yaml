@@ -5,16 +5,14 @@ id: variational.unit-closing
 type: assessment
 title: Cierre de la unidad
 summary: Una conversación para ver qué quedó firme y cuatro preguntas para dentro de unas semanas.
-motivation: |
-  Terminar de leer deja una sensación de claridad que no siempre coincide con lo que podés reconstruir. Este cierre sirve para
-  averiguarlo. Es optativo, no se aprueba ni se desaprueba, y nada de lo que sigue queda bloqueado si preferís continuar leyendo.
+motivation: Terminar de leer deja una sensación de claridad que no siempre coincide con lo que podés reconstruir. Esto sirve para averiguarlo.
 instructions: |
-  1. **Hoy o mañana, la conversación oral.** Libro cerrado, papel y lápiz permitidos. Cuatro o cinco preguntas alcanzan; no hace
-     falta agotar la guía.
-  2. **Dentro de unas semanas, las preguntas diferidas.** Contestalas antes de repasar. Si algo no sale, releé sólo esa parte. Un
-     buen momento es antes de volver a Goldstein, si entre medio leíste otro libro.
+  Es optativo, y no bloquea nada.
 
-  Si no hiciste ningún ejercicio, la conversación muestra si entendés las ideas. No muestra si podés resolver un problema nuevo.
+  1. **Hoy o mañana, la conversación oral.** Libro cerrado, lápiz y papel. Con cuatro o cinco preguntas alcanza.
+  2. **Dentro de unas semanas, las preguntas diferidas.** Contestalas antes de repasar, y después releé sólo lo que no salió.
+
+  La conversación muestra si entendés las ideas. Si podés resolver un problema nuevo, lo muestran los ejercicios.
 prerequisites:
   - { target: activity:variational.noether-theorem, relation: recommended }
 evaluations: [variational.unit-oral, variational.unit-retention]

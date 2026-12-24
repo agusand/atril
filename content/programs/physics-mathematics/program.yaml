@@ -2,7 +2,7 @@
 format: 1
 kind: program
 id: physics-mathematics
-version: 0.1.0
+version: 0.2.0
 title: Física y Matemática
 description: |
   Un recorrido de lectura por la física teórica y la matemática que la sostiene. Por ahora contiene una sola unidad, la de
