@@ -7,8 +7,9 @@ import { digestOfChange, digestOfTitle } from "./journal-digest.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
-  decision, journalEntry, sessionState, studyState, writingState,
+  decision, journalEntry, sessionState, studyState, writingState, writingValue,
   type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type SessionDetail, type SessionState, type StudyState, type UndoRequest, type WritingState,
+  type WritingValue,
 } from "./study-state.ts";
 
 export type RefusalCode =
@@ -68,6 +69,9 @@ interface Preparation {
   key: Key;
   /** The `seq` of the change that it undoes. */
   undoes: number | null;
+  /** Only in a text. */
+  basedOn?: string | null;
+  apartFrom?: string | null;
   next: Sourced | { value: string | null; source: "itself" };
   settles: readonly string[];
   titles?: ReadonlyMap<string, string>;
@@ -91,14 +95,15 @@ interface Key {
 const stateRow = z.object({
   field: z.string(), reference: z.string(), item: z.string(), value: z.string().nullable(), source: z.int(), occurred_at: z.int(), settles: z.string(),
 });
-const writingRow = stateRow.extend({ first_source: z.int() });
+const writingRow = stateRow.extend({ first_source: z.int(), change_id: z.string(), apart_from: z.string().nullable() });
 const settlesSchema = z.array(z.string());
 const restartRow = z.object({ reference: z.string(), seq: z.int(), occurred_at: z.int() });
 const lastRow = z.object({ seq: z.int(), digest: z.string() });
 const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
 const changeRow = z.object({
   seq: z.int(), change_id: z.string(), device_id: z.string(), occurred_at: z.int(), received_at: z.int(), content_fingerprint: z.string().nullable(), undone_id: z.string().nullable(),
-  field: z.string(), reference: z.string(), item: z.string(), old_value: z.string().nullable(), new_value: z.string().nullable(),
+  field: z.string(), reference: z.string(), item: z.string(),
+  based_on: z.string().nullable(), apart_from: z.string().nullable(), old_value: z.string().nullable(), new_value: z.string().nullable(),
   old_source: z.int().nullable(), new_source: z.int().nullable(),
 });
 type ChangeRow = z.infer<typeof changeRow>;
@@ -106,7 +111,7 @@ type ChangeRow = z.infer<typeof changeRow>;
 const CHANGES = "SELECT change.*, undone.change_id AS undone_id FROM change LEFT JOIN change AS undone ON undone.seq = change.undoes";
 
 const STATES =
-  "SELECT state.field, state.reference, state.item, state.value, state.source, change.occurred_at, change.settles " +
+  "SELECT state.field, state.reference, state.item, state.value, state.source, change.occurred_at, change.settles, change.change_id " +
   "FROM current_state AS state JOIN change ON change.seq = state.source";
 
 /** Rows of current_state that hold a state, not a text, a decision or how a session goes. */
@@ -194,9 +199,30 @@ export class PersonalStore {
     return this.#once(request, { changeId, deviceId, occurredAt, contentFingerprint, undoes: null, ...subject, newValue }, () => {
       const admission = admit(request);
       if ("code" in admission) return admission;
-      const key = { field: request.field, reference: request.reference, item: itemOf(request) };
-      return { key, undoes: null, next: { value: text, source: "itself" }, ...admission };
+      const change = { undoes: null, next: { value: text, source: "itself" as const }, ...admission };
+      if (request.field !== "writing") return { key: { field: request.field, reference: request.reference, item: itemOf(request) }, ...change };
+      const item = this.#versionFor(request);
+      if (typeof item !== "string") return item;
+      const apartFrom = item === request.writing ? null : request.writing;
+      return { key: { field: "writing", reference: request.reference, item }, basedOn: request.basedOn, apartFrom, ...change };
     });
+  }
+
+  /**
+   * In which text a change goes, so that nothing that the learner did not have in view is lost, and everything ends the same whatever
+   * arrives first. Another version gets the identifier of its first change, which is always the same when it is sent again.
+   */
+  #versionFor({ changeId, reference, writing, basedOn, value }: Extract<ChangeRequest, { field: "writing" }>): string | Refusal {
+    const seen = basedOn === null ? undefined : this.#change(basedOn);
+    // The client may not know yet that its last change was kept in another version. Then this one goes after it.
+    const follows = seen?.field === "writing" && seen.reference === reference && (seen.item === writing || this.#apartFrom(seen.item) === writing);
+    const item = follows ? seen.item : writing;
+    const current = this.#current({ field: "writing", reference, item });
+    if (value === null && current.value === null) return { code: "nothing-recorded", message: "That text is not there, so there is nothing to delete." };
+    if (current.value === null || (follows && current.source === seen.new_source)) return item;
+    return value !== null ? changeId : {
+      code: "changed-later", message: "That text changed after what was in view, so it was not deleted. Look at it again, and delete it if you still want to.",
+    };
   }
 
   /** A change can be undone while the value it left is still the current one. */
@@ -244,11 +270,19 @@ export class PersonalStore {
   writingsOf(references: readonly string[]): RecordedWriting[] {
     const decode = decodeState((state) => writingState.parse(state));
     return this.#database.all(
-      (row) => ({ ...decode(row), firstSource: writingRow.parse(row).first_source }),
-      `SELECT text.*, (
-         SELECT min(first.seq) FROM change AS first WHERE first.field = 'writing' AND first.item = text.item
+      (row) => {
+        const { first_source: firstSource, change_id: changeId, apart_from: apartFrom } = writingRow.parse(row);
+        return { ...decode(row), firstSource, changeId, apartFrom };
+      },
+      // Another version of a text began with it.
+      `SELECT text.*, first.apart_from, (
+         WITH RECURSIVE version (item) AS (
+           SELECT text.item UNION
+           SELECT change.apart_from FROM version JOIN change ON change.field = 'writing' AND change.item = version.item WHERE change.apart_from IS NOT NULL
+         ) SELECT min(seq) FROM change WHERE field = 'writing' AND item IN (SELECT item FROM version)
        ) AS first_source
-       FROM (${STATES} WHERE ${IS_TEXT} AND state.reference IN (SELECT value FROM json_each(?))) AS text ORDER BY first_source`,
+       FROM (${STATES} WHERE ${IS_TEXT} AND state.reference IN (SELECT value FROM json_each(?))) AS text
+       JOIN change AS first ON first.seq = (SELECT min(seq) FROM change WHERE field = 'writing' AND item = text.item) ORDER BY first.seq`,
       JSON.stringify(references),
     );
   }
@@ -258,6 +292,13 @@ export class PersonalStore {
     return this.#database.first(
       decodeState((state) => writingState.parse(state)), `${STATES} WHERE ${IS_TEXT} AND state.reference = ? AND state.item = ?`, reference, writing,
     )?.state;
+  }
+
+  /** What a change left written about this reference, also if the text changed or was deleted later. */
+  writingLeftBy(changeId: string, reference: string): WritingValue | undefined {
+    const change = this.#change(changeId);
+    if (change?.field !== "writing" || change.reference !== reference || change.new_value === null) return undefined;
+    return writingValue.parse(JSON.parse(change.new_value));
   }
 
   /** What a text was written about, also if it was deleted or undone. */
@@ -323,7 +364,8 @@ export class PersonalStore {
       const stored = this.#change(request.changeId);
       if (stored !== undefined) {
         const change = toEntry(stored);
-        if (isDeepStrictEqual({ ...change, ...expected }, change)) return { ok: true, applied: false, change };
+        const sent = change.field === "writing" && change.apartFrom !== null ? { ...change, writing: change.apartFrom } : change;
+        if (isDeepStrictEqual({ ...sent, ...expected }, sent)) return { ok: true, applied: false, change };
         const message = `The identifier ${request.changeId} already belongs to another change. Give each change a new one.`;
         return { ok: false, refusal: { code: "change-id-reused", message } };
       }
@@ -340,7 +382,7 @@ export class PersonalStore {
   /** Writes the journal and the current state. Always in the transaction of `#once`. */
   #append(
     { changeId, deviceId, occurredAt, contentFingerprint }: ChangeRequest | UndoRequest, receivedAt: number,
-    { key: { field, reference, item }, undoes, next, settles, titles = new Map() }: Preparation,
+    { key: { field, reference, item }, undoes, next, settles, titles = new Map(), basedOn = null, apartFrom = null }: Preparation,
   ): void {
     const previous = this.#current({ field, reference, item });
     const last = this.#database.first((row) => lastRow.parse(row), "SELECT seq, digest FROM change ORDER BY seq DESC LIMIT 1") ?? { seq: 0, digest: "" };
@@ -348,7 +390,7 @@ export class PersonalStore {
     const source = next.source === "itself" ? seq : next.source;
     const change = {
       seq, change_id: changeId, device_id: deviceId, occurred_at: occurredAt, received_at: receivedAt, content_fingerprint: contentFingerprint ?? null,
-      undoes, field, reference, item, old_value: previous.value, new_value: next.value, old_source: previous.source, new_source: source,
+      undoes, field, reference, item, based_on: basedOn, apart_from: apartFrom, old_value: previous.value, new_value: next.value, old_source: previous.source, new_source: source,
       settles: JSON.stringify(settles),
     };
     this.#database.insert("change", { ...change, digest: digestOfChange(last.digest, change) });
@@ -363,6 +405,13 @@ export class PersonalStore {
     for (const [subject, title] of titles) {
       this.#database.run("INSERT OR REPLACE INTO title (reference, title, digest) VALUES (?, ?, ?)", subject, title, digestOfTitle(subject, title));
     }
+  }
+
+  /** The text of which this one is another version. */
+  #apartFrom(writing: string): string | null {
+    return this.#database.first(
+      (row) => z.string().nullable().parse(row["apart_from"]), "SELECT apart_from FROM change WHERE field = 'writing' AND item = ? ORDER BY seq LIMIT 1", writing,
+    ) ?? null;
   }
 
   #current({ field, reference, item }: Key): Sourced {
@@ -414,6 +463,7 @@ function toEntry(row: ChangeRow): JournalEntry {
   const value = (text: string | null): unknown => (text === null ? null : JSON.parse(text));
   return journalEntry.parse({
     seq: row.seq, changeId: row.change_id, deviceId: row.device_id, occurredAt: row.occurred_at, receivedAt: row.received_at,
-    contentFingerprint: row.content_fingerprint, undoes: row.undone_id, ...subjectOf(row), oldValue: value(row.old_value), newValue: value(row.new_value),
+    contentFingerprint: row.content_fingerprint, undoes: row.undone_id, ...subjectOf(row),
+    ...(row.field === "writing" ? { basedOn: row.based_on, apartFrom: row.apart_from } : {}), oldValue: value(row.old_value), newValue: value(row.new_value),
   });
 }

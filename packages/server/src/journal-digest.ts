@@ -7,8 +7,8 @@ import { StorageError, type Database, type Row } from "./storage.ts";
 // stands for the whole history. A migration that rewrites changes has to write their digests again.
 
 const COLUMNS = [
-  "seq", "change_id", "device_id", "occurred_at", "received_at", "content_fingerprint", "undoes", "field", "reference", "item", "old_value",
-  "new_value", "old_source", "new_source", "settles",
+  "seq", "change_id", "device_id", "occurred_at", "received_at", "content_fingerprint", "undoes", "field", "reference", "item", "based_on",
+  "apart_from", "old_value", "new_value", "old_source", "new_source", "settles",
 ] as const;
 type Column = (typeof COLUMNS)[number];
 
@@ -64,10 +64,10 @@ function changesAfter(database: Database, seq: number): Row[] {
 
 function pick(row: Row): Record<Column, unknown> {
   const { seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, item } = row;
-  const { old_value, new_value, old_source, new_source, settles } = row;
+  const { based_on, apart_from, old_value, new_value, old_source, new_source, settles } = row;
   return {
-    seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, item, old_value, new_value, old_source,
-    new_source, settles,
+    seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, item, based_on, apart_from, old_value,
+    new_value, old_source, new_source, settles,
   };
 }
 

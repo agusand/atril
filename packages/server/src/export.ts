@@ -169,6 +169,7 @@ que anoté algo sobre eso.
 | \`field\` | De qué es: \`activity\`, \`reading\`, \`understanding\` (concepto), \`session\` (cómo fue una sesión), \`writing\` (texto) o \`succession\` (decisión sobre un identificador viejo) |
 | \`reference\`, \`title\` | Sobre qué es |
 | \`successor\`, \`writing\`, \`detail\` | El identificador nuevo, en una decisión; el del texto, en un escrito; qué se anota, en una sesión |
+| \`basedOn\`, \`apartFrom\` | En un escrito: el cambio que lo había dejado como yo lo veía, y de qué texto es otra versión, si se guardó aparte |
 | \`oldValue\`, \`newValue\` | Qué decía antes y qué dice después. \`null\` es que no había nada, o que lo borré o lo quité |
 `;
 }

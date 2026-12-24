@@ -133,10 +133,17 @@ export function refused(result: RecordResult, code: string, says: RegExp): void 
   assert.match(result.refusal.message, says);
 }
 
+/** The version of a text that a client has in view when it knows everything. */
+export const inView = (study: Study, { field, reference, writing }: Fields): Fields => (field !== "writing" ? {} : {
+  basedOn: study.history({ limit: 10_000, reference: String(reference) }).find((entry) => entry.field === "writing" && entry.writing === writing)?.changeId ?? null,
+});
+
 /** Records statements in order, numbered from `first`, as a client that shows the content in use. */
 export function record(study: Study, first: number, ...statements: readonly Fields[]): void {
   const contentFingerprint = study.content.fingerprint();
-  for (const [index, statement] of statements.entries()) accepted(study.record({ ...stamp(first + index), contentFingerprint, ...statement }));
+  for (const [index, statement] of statements.entries()) {
+    accepted(study.record({ ...stamp(first + index), contentFingerprint, ...inView(study, statement), ...statement }));
+  }
 }
 
 export const part = (id: string, value: Fields): Fields => ({ field: "reading", reference: `part:${id}`, value });

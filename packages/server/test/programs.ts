@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { studyAnswer } from "../src/protocol.ts";
-import { base, changeId, changes, contentOf, secondProgram, stamp, type Files, type Outcome } from "./fixtures.ts";
+import { base, changeId, changes, contentOf, inView, secondProgram, stamp, type Files, type Outcome } from "./fixtures.ts";
 import type { Served } from "./served.ts";
 
 export type Fields = Record<string, unknown>;
@@ -25,7 +25,7 @@ export const text = (reference: string, id: number, value: Fields): Fields =>
 export async function send({ post, service }: Served, first: number, ...statements: readonly Fields[]): Promise<void> {
   const contentFingerprint = service.study.content.fingerprint();
   for (const [index, statement] of statements.entries()) {
-    const answer = await post("/api/1/changes", { ...stamp(first + index), contentFingerprint, ...statement });
+    const answer = await post("/api/1/changes", { ...stamp(first + index), contentFingerprint, ...inView(service.study, statement), ...statement });
     assert.equal(answer.status, 201, await answer.text());
   }
 }

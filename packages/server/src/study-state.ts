@@ -148,7 +148,15 @@ export interface Recorded<State> {
 }
 
 /** A text. An edit gives it another `source`, but it is still the same one since `firstSource`, the change that began it. */
-export type RecordedWriting = Recorded<WritingState> & { firstSource: number };
+export type RecordedWriting = Recorded<WritingState> & VersionOfText & { firstSource: number };
+
+/** What tells apart the versions of a text that was changed in two places at once. */
+export interface VersionOfText {
+  /** The change that left it as it is. The next change of the text says that it is `basedOn` this one. */
+  changeId: string;
+  /** The text of which this one is another version, kept apart because that one had already changed. */
+  apartFrom: string | null;
+}
 
 /** Made by the client, so that a change can be sent again without a second effect. */
 const stamp = {
@@ -175,8 +183,9 @@ export const changeRequest = z.discriminatedUnion("field", [
     z.strictObject({ ...stamp, ...seen, ...recall, value: recallValue.nullable() }),
     z.strictObject({ ...stamp, ...seen, ...practice, value: practiceValue.nullable() }),
   ]),
-  // Null deletes it. The journal keeps what it said.
-  z.strictObject({ ...stamp, ...seen, ...writing, value: writingValue.nullable() }).refine(hasRightSubject, {
+  // Null deletes it. The journal keeps what it said. `basedOn` is the change that left the text as the learner had it in view, or null
+  // when it is a new one.
+  z.strictObject({ ...stamp, ...seen, ...writing, basedOn: z.uuid().toLowerCase().nullable(), value: writingValue.nullable() }).refine(hasRightSubject, {
     path: ["reference"],
     error: 'A prediction is about a "prompt:", an answer about a "prompt:" or a "question:", an explanation about a "prompt:" or an "activity:", and a doubt about an "activity:".',
   }),
@@ -208,7 +217,12 @@ export const journalEntry = z.discriminatedUnion("field", [
   z.strictObject({ ...recorded, ...reading, ...values(readingValue) }),
   z.strictObject({ ...recorded, ...understanding, ...values(understandingValue) }),
   z.strictObject({ ...recorded, ...succession, ...values(successionValue) }),
-  z.strictObject({ ...recorded, ...writing, ...values(writingValue) }),
+  z.strictObject({
+    ...recorded, ...writing, ...values(writingValue),
+    basedOn: z.uuid().nullable(),
+    /** The text that the client named, when this change was kept in `writing`, another version of it. */
+    apartFrom: z.uuid().nullable(),
+  }),
   z.discriminatedUnion("detail", [
     z.strictObject({ ...recorded, ...act, ...values(actValue) }),
     z.strictObject({ ...recorded, ...sessionPlace, ...values(placeValue) }),

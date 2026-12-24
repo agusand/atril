@@ -17,6 +17,7 @@ describe("the export", () => {
     const { "LEEME.md": guide = "", "progreso.md": progress = "", "escritos.md": writings = "", "historial.jsonl": history = "", ...others } = files(folder);
     assert.deepEqual(others, {});
     assert.match(guide, /6 cambios/);
+    assert.match(guide, /`apartFrom`/);
     assert.match(progress, /## Actividades\n\n- \*\*physics\.read\*\*: completada \(2027-01-15\)\. `activity:physics\.read`/);
     assert.match(progress, /- \*\*Book \(first\): One\*\*: en curso, página 39 \(2027-01-15\)/);
     assert.doesNotMatch(progress, /Force/);

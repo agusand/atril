@@ -15,6 +15,8 @@ export const MIGRATIONS: readonly string[] = [`
     field TEXT NOT NULL,
     reference TEXT NOT NULL,
     item TEXT NOT NULL, -- the successor in a decision, the identifier in a text, the detail in a session, and empty in the rest
+    based_on TEXT, -- in a text, the change that left it as the learner had it in view, which may not be here; NULL for a new one
+    apart_from TEXT, -- in a text, the one that the client named, when this change was kept in another version of it
     old_value TEXT,
     new_value TEXT,
     -- The change that set each value: itself for a new value, an earlier one for a value that an undo brought back.

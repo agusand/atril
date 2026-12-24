@@ -26,6 +26,12 @@ const asking = { ...base, "programs/physics/read.yaml": asks("physics.read"), "e
 const texts = (study: Study, activity: string) =>
   study.writings(`activity:${activity}`).map(({ reference, writing, value }) => ({ reference, id: Number(writing.slice(-3)), text: value.text }));
 
+/** The book without the chapter of `place`, and nothing that says what became of it. */
+const withoutFirstChapter = {
+  "catalogue/book.yaml": { format: 1, kind: "work", id: "book", type: "book", title: "Book", editions: [{ id: "first", contents: [{ id: "ch2", type: "chapter" }] }] },
+  "programs/physics/read.yaml": contentOf.activity("physics.read", { resources: [{ edition: "book/first" }] }),
+};
+
 describe("what the learner writes", () => {
   it("is kept for its activity with what it answers and its place, in the order in which it was first written", async (t) => {
     const { study, open } = await ready(t, asking);
@@ -41,7 +47,7 @@ describe("what the learner writes", () => {
     study.close();
     const reopened = open();
     assert.deepEqual(reopened.writings(activity), written.with(1, edited).map((text, index) => ({
-      ...text, shownAt: text.reference, occurredAt: stamp(index === 1 ? 6 : index + 1).occurredAt,
+      ...text, shownAt: text.reference, occurredAt: stamp(index === 1 ? 6 : index + 1).occurredAt, changeId: changeId(index === 1 ? 6 : index + 1), apartFrom: null,
     })));
     assert.deepEqual(reopened.writings("evaluation:exam").map(({ value }) => value.text), ["Porque sí."]);
     assert.deepEqual(reopened.writings("activity:other"), []);
@@ -56,7 +62,7 @@ describe("what the learner writes", () => {
     assert.deepEqual(study.history().map((entry) => [entry.oldValue, entry.newValue]), [[steps[1], null], [first, steps[1]], [null, first]]);
     assert.deepEqual(accepted(study.undo({ ...stamp(4), undoes: changeId(3) })), {
       ...stamp(4), seq: 4, receivedAt: RECEIVED, contentFingerprint: null, undoes: changeId(3),
-      field: "writing", reference: "activity:physics.read", writing: textId(1), oldValue: null, newValue: steps[1],
+      field: "writing", reference: "activity:physics.read", writing: textId(1), basedOn: null, apartFrom: null, oldValue: null, newValue: steps[1],
     });
     assert.deepEqual(study.writings("activity:physics.read").map(({ value }) => value), [steps[1]]);
     accepted(study.undo({ ...stamp(5), undoes: changeId(2) }));
@@ -84,28 +90,46 @@ describe("what the learner writes", () => {
     const { study, write: files } = await ready(t);
     const { place: gone } = place("39");
     record(study, 1, here(1, doubt("a", { place: gone })));
-    files({
-      "catalogue/book.yaml": { format: 1, kind: "work", id: "book", type: "book", title: "Book", editions: [{ id: "first", contents: [{ id: "ch2", type: "chapter" }] }] },
-      "programs/physics/read.yaml": contentOf.activity("physics.read", { resources: [{ edition: "book/first" }] }),
-    });
+    files(withoutFirstChapter);
     assert.deepEqual(await study.content.refresh(), { status: "rebuilt" });
     record(study, 2, here(1, doubt("a", { resolved: true, place: gone })));
     assert.deepEqual(study.writings("activity:physics.read").map(({ value }) => value), [doubt("a", { resolved: true, place: gone })]);
     const elsewhere = here(1, doubt("a", { place: { where: "part:book/first/ch9" } }));
-    refused(study.record({ ...stamp(3), ...elsewhere }), "unknown-reference", /ch9/);
+    refused(study.record({ ...stamp(3), basedOn: null, ...elsewhere }), "unknown-reference", /ch9/);
     assert.equal(study.history().length, 2);
   });
+
+  const elsewhere = [
+    { name: "it was deleted elsewhere", second: null, kept: ["c"] },
+    { name: "another version no longer has that place", second: doubt("b"), kept: ["b", "c"] },
+  ];
+  for (const { name, second, kept } of elsewhere) {
+    it(`can be edited with the place that was in view, which is no longer in the content, when ${name}`, async (t) => {
+      const { study, write: files } = await ready(t);
+      record(study, 1, here(1, doubt("a", place("39"))), here(1, second));
+      files(withoutFirstChapter);
+      assert.deepEqual(await study.content.refresh(), { status: "rebuilt" });
+      record(study, 3, { ...here(1, doubt("c", place("39"))), basedOn: changeId(1) });
+      assert.deepEqual(texts(study, "physics.read").map(({ text }) => text), kept);
+      // The device did not read where that was kept, and goes on.
+      record(study, 4, { ...here(1, doubt("c, sigue", place("39"))), basedOn: changeId(3) });
+      assert.deepEqual(texts(study, "physics.read").map(({ text }) => text), kept.with(-1, "c, sigue"));
+      const other = here(1, doubt("d", { place: { where: "part:book/first/ch9" } }));
+      refused(study.record({ ...stamp(5), ...other, basedOn: changeId(4) }), "unknown-reference", /ch9/);
+      assert.equal(study.history().length, 4);
+    });
+  }
 
   it("cannot be written again about something else, even after deleting it", async (t) => {
     const { study } = await ready(t, asking);
     const explanation = { kind: "explanation", text: "a" };
     const elsewhere = write("prompt:physics.read/tell", 1, explanation);
     record(study, 1, here(1, explanation));
-    refused(study.record({ ...stamp(2), ...elsewhere }), "writing-id-reused", /activity "physics\.read"/);
-    refused(study.record({ ...stamp(2), ...elsewhere, value: null }), "writing-id-reused", /activity "physics\.read"/);
+    refused(study.record({ ...stamp(2), basedOn: null, ...elsewhere }), "writing-id-reused", /activity "physics\.read"/);
+    refused(study.record({ ...stamp(2), basedOn: null, ...elsewhere, value: null }), "writing-id-reused", /activity "physics\.read"/);
     assert.deepEqual(texts(study, "physics.read"), [{ reference: "activity:physics.read", id: 1, text: "a" }]);
     record(study, 2, here(1, null));
-    refused(study.record({ ...stamp(3), ...elsewhere }), "writing-id-reused", /activity "physics\.read"/);
+    refused(study.record({ ...stamp(3), basedOn: null, ...elsewhere }), "writing-id-reused", /activity "physics\.read"/);
     assert.equal(study.history().length, 2);
     record(study, 3, here(1, explanation));
   });
@@ -115,7 +139,7 @@ describe("what the learner writes", () => {
     const explanation = { kind: "explanation", text: "a" };
     record(study, 1, here(1, explanation));
     accepted(study.undo({ ...stamp(2), undoes: changeId(1) }));
-    refused(study.record({ ...stamp(3), ...write("prompt:physics.read/tell", 1, explanation) }), "writing-id-reused", /activity "physics\.read"/);
+    refused(study.record({ ...stamp(3), basedOn: null, ...write("prompt:physics.read/tell", 1, explanation) }), "writing-id-reused", /activity "physics\.read"/);
     accepted(study.undo({ ...stamp(3), undoes: changeId(2) }));
     assert.deepEqual(texts(study, "physics.read"), [{ reference: "activity:physics.read", id: 1, text: "a" }]);
   });
@@ -129,7 +153,7 @@ describe("what the learner writes", () => {
       PRAGMA foreign_keys = OFF;
       WITH RECURSIVE n(i) AS (SELECT 2 UNION ALL SELECT i + 1 FROM n WHERE i < 4000)
       INSERT INTO change SELECT i, printf('00000000-0000-4000-8000-%012d', i), device_id, occurred_at, received_at, content_fingerprint, NULL, field, reference,
-        printf('00000000-0000-4000-9000-%012d', i), NULL, new_value, NULL, i, settles, digest FROM n JOIN change ON seq = 1;
+        printf('00000000-0000-4000-9000-%012d', i), NULL, NULL, NULL, new_value, NULL, i, settles, digest FROM n JOIN change ON seq = 1;
       INSERT INTO current_state SELECT field, reference, item, new_value, seq FROM change WHERE seq > 1;
     `);
     database.close();
@@ -142,7 +166,7 @@ describe("what the learner writes", () => {
 
   it("is stored once when the same change is sent twice", async (t) => {
     const { study } = await ready(t);
-    const change = { ...stamp(1), ...here(1, doubt("a")) };
+    const change = { ...stamp(1), basedOn: null, ...here(1, doubt("a")) };
     const original = study.record(change);
     assert.deepEqual(study.record(change), { ...original, applied: false });
     refused(study.record({ ...change, writing: textId(2) }), "change-id-reused", /000000000001/);
@@ -168,7 +192,7 @@ describe("what the learner writes", () => {
   for (const { name, request, code = "invalid-request", says } of invalid) {
     it(`is refused with ${name}, and nothing is stored`, async (t) => {
       const { study } = await ready(t, asking);
-      refused(study.record({ ...stamp(1), ...request }), code, says);
+      refused(study.record({ ...stamp(1), basedOn: null, ...request }), code, says);
       assert.deepEqual(study.history(), []);
     });
   }
@@ -216,6 +240,16 @@ describe("texts of an activity whose identifier changed", () => {
     record(study, 6, write("activity:a", 1, doubt("texto", { resolved: true })), write("activity:x", 2, doubt("corregido")));
     assert.deepEqual(study.writings("activity:b").map(({ value }) => value), [doubt("texto", { resolved: true })]);
     assert.deepEqual(texts(study, "c"), []);
+    assert.deepEqual(study.suggestions(), []);
+  });
+
+  it("stay where they were decided to be also in another version, from a device that did not know", async (t) => {
+    const { study, evolve } = await start(t, "a");
+    record(study, 1, write("activity:a", 1, doubt("texto")));
+    await evolve(["b"], became("a", ["b", "partial"]));
+    record(study, 2, decide("a", "b", "accepted"), write("activity:a", 1, doubt("editado")));
+    record(study, 4, { ...write("activity:a", 1, doubt("de otro aparato")), basedOn: changeId(1) });
+    assert.deepEqual(texts(study, "b").map(({ text }) => text), ["editado", "de otro aparato"]);
     assert.deepEqual(study.suggestions(), []);
   });
 

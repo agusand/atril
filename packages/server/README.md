@@ -216,7 +216,7 @@ A text and the `place` of a session say where in the material with `where` and, 
 A text is a change with `field: "writing"`. The client makes its identifier, `writing`, so there can be many about the same thing:
 
 ```ts
-{ field: "writing", reference: "activity:some.activity", writing: "<uuid>", value: {
+{ field: "writing", reference: "activity:some.activity", writing: "<uuid>", basedOn: null, value: {
   kind: "doubt", text: "¿Por qué se anulan?", resolved: false, place: { where: "part:some-book/first/ch7", page: "112" } } }
 ```
 
@@ -229,7 +229,20 @@ A text is a change with `field: "writing"`. The client makes its identifier, `wr
 
 It is linked to the identifier of what was asked, never to its wording or position. `place` is optional and says [where in the material](#places). Text is Markdown, with at most 20,000 characters.
 
-Sending the same `writing` again edits it. An edit keeps the original `reference`, also when the text is shown somewhere else (`shownAt`): with another one it is refused (`writing-id-reused`). `value: null` deletes it. The journal keeps every version, also of what was deleted, and all of it can be undone.
+**Every change of a text says what the learner had in view.** `basedOn` is the `changeId` that came with the text, or that of the last change that the client made to it, whether it was answered or not. It is `null` for a new one. The service decides in one transaction:
+
+| The version in view | An edit | A deletion |
+| --- | --- | --- |
+| Is still the current one | Changes the text | Deletes it |
+| Is not: the text changed elsewhere | **Both stay.** The new one becomes a text of its own | Is refused with `changed-later`: the edited text stays |
+| Is not: the text was deleted elsewhere | Brings it back with the new words | Is refused with `nothing-recorded`: it is already done |
+| Is not in the study, as after putting back an older copy | Is kept in the text if it has nothing, and otherwise as a text of its own | Is refused, as above |
+
+- **The answer says where it was kept.** In `change`, `writing` is the text that has it. `apartFrom` is the one that was sent, if they are not the same. From then on the client uses `writing`. Until it knows, it can go on sending the old one: a change goes after the one that it is `basedOn`.
+- **Each text says of which one it is another version** (`apartFrom`), to show them together. The person keeps both, or deletes one.
+- **It ends the same whatever arrives first**, also when changes are sent again. Only which of the two keeps the first identifier depends on the order. Two devices that write exactly the same without knowing of each other leave it twice.
+
+An edit keeps the original `reference`, also when the text is shown somewhere else (`shownAt`): with another one it is refused (`writing-id-reused`). `value: null` deletes it. The journal keeps every version, also of what was deleted, and all of it can be undone.
 
 ## The journal
 

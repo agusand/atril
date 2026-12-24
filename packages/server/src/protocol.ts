@@ -55,7 +55,8 @@ const concepts = z.array(progressIn(understandingValue));
 export const progressAnswer = z.strictObject({ contentFingerprint, activities: z.array(activityProgress), parts, concepts });
 
 export const writingsQuery = z.strictObject({ about: ownerReference });
-const writings = z.array(writingState.extend({ shownAt: reference, occurredAt: z.int() }));
+const version = { changeId: z.uuid(), apartFrom: z.uuid().nullable() };
+const writings = z.array(writingState.extend({ shownAt: reference, occurredAt: z.int(), ...version }));
 export const writingsAnswer = z.strictObject({ contentFingerprint, writings });
 
 const [actState, placeState, outcomeState, recallState, practiceState] = sessionState.options;

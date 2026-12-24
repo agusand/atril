@@ -18,7 +18,7 @@ describe("the study through the API", () => {
     const { get, post, service, write } = await served(t);
     const contentFingerprint = service.study.content.fingerprint();
     const writing = {
-      field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001", value: { kind: "doubt", text: "¿Por qué?", resolved: false },
+      field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001", basedOn: null, value: { kind: "doubt", text: "¿Por qué?", resolved: false },
     };
     const sent = { ...stamp(1), contentFingerprint, ...task("physics.read", "completed") };
     const first = await post("/api/1/changes", sent);
@@ -33,7 +33,8 @@ describe("the study through the API", () => {
     const progress = progressAnswer.parse(await (await get("/api/1/programs/physics/progress")).json());
     assert.deepEqual(progress.activities, [{ reference: "activity:physics.read", value: { status: "completed" }, carriedFrom: [] }]);
     const writings = async () => writingsAnswer.parse(await (await get("/api/1/writings?about=activity:physics.read")).json()).writings;
-    assert.deepEqual(await writings(), [{ ...writing, shownAt: writing.reference, occurredAt: stamp(2).occurredAt }]);
+    const { basedOn: _new, ...current } = writing;
+    assert.deepEqual(await writings(), [{ ...current, shownAt: writing.reference, occurredAt: stamp(2).occurredAt, changeId: changeId(2), apartFrom: null }]);
     await failure(await get("/api/1/writings?about=activity:other"), 404, "unknown-reference");
     await failure(await get("/api/1/writings"), 400, "invalid-request");
     await failure(await get("/api/1/programs/other/progress"), 404, "unknown-program");
@@ -96,7 +97,7 @@ describe("the study through the API", () => {
 describe("a change that is not accepted", () => {
   const change = { ...stamp(1), ...task("physics.read", "completed") };
   const text = {
-    field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001", value: { kind: "doubt", text: "escrito", resolved: false },
+    field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001", basedOn: null, value: { kind: "doubt", text: "escrito", resolved: false },
   };
   const cases: { name: string; body: unknown; status: number; code: string; path?: string; headers?: Record<string, string> }[] = [
     { name: "is not JSON", body: "{", status: 400, code: "invalid-request" },
@@ -125,7 +126,7 @@ describe("a change that is not accepted", () => {
   it("because a row is damaged, does not put what the learner wrote in the log (M1)", async (t) => {
     const { get, post, log, dataDirectory } = await served(t);
     await post("/api/1/changes", {
-      ...stamp(1), field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001",
+      ...stamp(1), field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001", basedOn: null,
       value: { kind: "doubt", text: "secreto", resolved: false },
     });
     const database = new DatabaseSync(join(dataDirectory, "personal.db"));
@@ -164,7 +165,7 @@ describe("a client that asks and never reads", () => {
     const { service, get } = await served(t, base, { idleMs: 300 });
     const long = { kind: "doubt", text: "x".repeat(20_000), resolved: false };
     for (let number = 1; number <= 400; number += 1) {
-      const text = { field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001", value: long };
+      const text = { field: "writing", reference: "activity:physics.read", writing: "00000000-0000-4000-9000-000000000001", basedOn: number === 1 ? null : changeId(number - 1), value: long };
       assert.ok(service.study.record({ ...stamp(number), ...text }).ok);
     }
     const { port, host } = new URL(service.url);

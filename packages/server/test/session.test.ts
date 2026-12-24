@@ -91,7 +91,7 @@ describe("a doubt about a text of ours", () => {
     const { writings } = writingsAnswer.parse(await (await service.get(`/api/1/writings?about=${read}`)).json());
     assert.deepEqual(writings.map(({ value }) => value), doubts.map(({ value }) => value));
     const elsewhere = { where: "prompt:physics.read/other" };
-    await failure(await service.post("/api/1/changes", { ...stamp(9), ...text(read, 9, { kind: "doubt", text: "a", resolved: false, place: elsewhere }) }), 404, "unknown-reference");
+    await failure(await service.post("/api/1/changes", { ...stamp(9), basedOn: null, ...text(read, 9, { kind: "doubt", text: "a", resolved: false, place: elsewhere }) }), 404, "unknown-reference");
   });
 });
 
