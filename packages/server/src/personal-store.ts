@@ -4,8 +4,8 @@ import { z } from "zod";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
-  decision, journalEntry, studyState,
-  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type StudyState, type UndoRequest,
+  decision, journalEntry, studyState, writingState,
+  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type StudyState, type UndoRequest,
 } from "./study-state.ts";
 
 export type RefusalCode =
@@ -19,7 +19,8 @@ export type RefusalCode =
   | "implausible-time"
   | "unknown-change"
   | "changed-later"
-  | "change-id-reused";
+  | "change-id-reused"
+  | "writing-id-reused";
 
 /** Why a change was not stored. */
 export interface Refusal {
@@ -41,9 +42,10 @@ export interface HistoryQuery {
   limit?: number;
 }
 
-/** What a new change settles besides its own value. */
+/** What a new change settles besides its own value, and what the things it speaks of are called. */
 export interface Admission {
   settles: readonly string[];
+  titles: ReadonlyMap<string, string>;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -63,25 +65,27 @@ interface Preparation {
   key: Key;
   /** The `seq` of the change that it undoes. */
   undoes: number | null;
-  next: Sourced | { value: string; source: "itself" };
+  next: Sourced | { value: string | null; source: "itself" };
   settles: readonly string[];
+  titles?: ReadonlyMap<string, string>;
 }
 
 /** What identifies a row of the current state. */
 interface Key {
   field: string;
   reference: string;
-  successor: string;
+  item: string;
 }
 
 const stateRow = z.object({
-  field: z.string(), reference: z.string(), successor: z.string(), value: z.string(), source: z.int(), settles: z.string(),
+  field: z.string(), reference: z.string(), item: z.string(), value: z.string(), source: z.int(), occurred_at: z.int(), settles: z.string(),
 });
+const writingRow = stateRow.extend({ first_source: z.int() });
 const settlesSchema = z.array(z.string());
-const sourcedRow = z.object({ value: z.string(), source: z.int() });
+const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
 const changeRow = z.object({
   seq: z.int(), change_id: z.string(), device_id: z.string(), occurred_at: z.int(), received_at: z.int(), content_fingerprint: z.string().nullable(), undone_id: z.string().nullable(),
-  field: z.string(), reference: z.string(), successor: z.string(), old_value: z.string().nullable(), new_value: z.string().nullable(),
+  field: z.string(), reference: z.string(), item: z.string(), old_value: z.string().nullable(), new_value: z.string().nullable(),
   old_source: z.int().nullable(), new_source: z.int().nullable(),
 });
 type ChangeRow = z.infer<typeof changeRow>;
@@ -89,11 +93,12 @@ type ChangeRow = z.infer<typeof changeRow>;
 const CHANGES = "SELECT change.*, undone.change_id AS undone_id FROM change LEFT JOIN change AS undone ON undone.seq = change.undoes";
 
 const STATES =
-  "SELECT state.field, state.reference, state.successor, state.value, state.source, change.settles " +
+  "SELECT state.field, state.reference, state.item, state.value, state.source, change.occurred_at, change.settles " +
   "FROM current_state AS state JOIN change ON change.seq = state.source";
 
-/** Rows of current_state that hold something recorded, not a decision about it. */
+/** Rows of current_state that hold a state, not a text or a decision. */
 const IS_RECORDED = "state.field IN ('activity', 'reading', 'understanding')";
+const IS_TEXT = "state.field = 'writing' AND state.value IS NOT NULL";
 
 /** The personal state of the learner and the journal of its changes. It knows nothing about the content. */
 export class PersonalStore {
@@ -159,13 +164,13 @@ export class PersonalStore {
   /** `admit` judges a change that was not stored yet. */
   record(request: ChangeRequest, admit: (request: ChangeRequest) => Refusal | Admission): RecordResult {
     const { changeId, deviceId, occurredAt, contentFingerprint = null, value, ...subject } = request;
-    const text = JSON.stringify(value);
-    const newValue: unknown = JSON.parse(text);
+    const text = value === null ? null : JSON.stringify(value);
+    const newValue: unknown = text === null ? null : JSON.parse(text);
     return this.#once(request, { changeId, deviceId, occurredAt, contentFingerprint, undoes: null, ...subject, newValue }, () => {
       const admission = admit(request);
       if ("code" in admission) return admission;
-      const key = { field: request.field, reference: request.reference, successor: ("successor" in request && request.successor) || "" };
-      return { key, undoes: null, next: { value: text, source: "itself" }, settles: admission.settles };
+      const key = { field: request.field, reference: request.reference, item: itemOf(request) };
+      return { key, undoes: null, next: { value: text, source: "itself" }, ...admission };
     });
   }
 
@@ -200,10 +205,37 @@ export class PersonalStore {
     );
   }
 
+  /** The texts about these typed references, in the order in which each was first written. */
+  writingsOf(references: readonly string[]): RecordedWriting[] {
+    const decode = decodeState((state) => writingState.parse(state));
+    return this.#database.all(
+      (row) => ({ ...decode(row), firstSource: writingRow.parse(row).first_source }),
+      `SELECT text.*, (
+         SELECT min(first.seq) FROM change AS first WHERE first.reference = text.reference AND first.item = text.item
+       ) AS first_source
+       FROM (${STATES} WHERE ${IS_TEXT} AND state.reference IN (SELECT value FROM json_each(?))) AS text ORDER BY first_source`,
+      JSON.stringify(references),
+    );
+  }
+
+  /** What a text was written about, also if it was deleted or undone. */
+  referenceOfWriting(writing: string): string | undefined {
+    return this.#database.first(
+      (row) => z.string().parse(row["reference"]), "SELECT reference FROM change WHERE field = 'writing' AND item = ? LIMIT 1", writing,
+    );
+  }
+
+  /** What has some text. */
+  referencesWithTexts(): string[] {
+    return this.#database.all(
+      (row) => z.string().parse(row["reference"]), `SELECT DISTINCT state.reference FROM current_state AS state WHERE ${IS_TEXT} ORDER BY state.reference`,
+    );
+  }
+
   decisions(): Recorded<Decision>[] {
     return this.#database.all(
       decodeState((state) => decision.parse(state)),
-      `${STATES} WHERE state.field = 'succession' ORDER BY state.reference, state.successor`,
+      `${STATES} WHERE state.field = 'succession' ORDER BY state.reference, state.item`,
     );
   }
 
@@ -233,7 +265,7 @@ export class PersonalStore {
    * change. `prepare` runs only for a new one, and nothing is stored if it refuses.
    */
   #once(
-    request: ChangeRequest | UndoRequest, expected: Partial<Record<keyof JournalEntry | "successor", unknown>>,
+    request: ChangeRequest | UndoRequest, expected: Partial<Record<keyof JournalEntry | "successor" | "writing", unknown>>,
     prepare: () => Refusal | Preparation,
   ): RecordResult {
     return this.#database.transaction(() => {
@@ -259,34 +291,35 @@ export class PersonalStore {
   /** Writes the journal and the current state. Always in the transaction of `#once`. */
   #append(
     { changeId, deviceId, occurredAt, contentFingerprint }: ChangeRequest | UndoRequest, receivedAt: number,
-    { key: { field, reference, successor }, undoes, next, settles }: Preparation,
+    { key: { field, reference, item }, undoes, next, settles, titles = new Map() }: Preparation,
   ): void {
-    const previous = this.#current({ field, reference, successor });
+    const previous = this.#current({ field, reference, item });
     const seq = 1 + (this.#database.first((row) => z.int().parse(row["last"]), "SELECT coalesce(max(seq), 0) AS last FROM change") ?? 0);
     const source = next.source === "itself" ? seq : next.source;
     this.#database.run(
       `INSERT INTO change (
-         seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, successor,
+         seq, change_id, device_id, occurred_at, received_at, content_fingerprint, undoes, field, reference, item,
          old_value, new_value, old_source, new_source, settles
        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      seq, changeId, deviceId, occurredAt, receivedAt, contentFingerprint ?? null, undoes, field, reference, successor,
+      seq, changeId, deviceId, occurredAt, receivedAt, contentFingerprint ?? null, undoes, field, reference, item,
       previous.value, next.value, previous.source, source,
       JSON.stringify(settles),
     );
-    if (next.value === null) {
-      this.#database.run("DELETE FROM current_state WHERE field = ? AND reference = ? AND successor = ?", field, reference, successor);
+    if (source === null) {
+      this.#database.run("DELETE FROM current_state WHERE field = ? AND reference = ? AND item = ?", field, reference, item);
     } else {
       this.#database.run(
-        "INSERT OR REPLACE INTO current_state (field, reference, successor, value, source) VALUES (?, ?, ?, ?, ?)",
-        field, reference, successor, next.value, source,
+        "INSERT OR REPLACE INTO current_state (field, reference, item, value, source) VALUES (?, ?, ?, ?, ?)",
+        field, reference, item, next.value, source,
       );
     }
+    for (const [subject, title] of titles) this.#database.run("INSERT OR REPLACE INTO title (reference, title) VALUES (?, ?)", subject, title);
   }
 
-  #current({ field, reference, successor }: Key): Sourced {
+  #current({ field, reference, item }: Key): Sourced {
     return this.#database.first(
       (row) => sourcedRow.parse(row),
-      "SELECT value, source FROM current_state WHERE field = ? AND reference = ? AND successor = ?", field, reference, successor,
+      "SELECT value, source FROM current_state WHERE field = ? AND reference = ? AND item = ?", field, reference, item,
     ) ?? { value: null, source: null };
   }
 
@@ -308,15 +341,21 @@ function refuseTime(occurredAt: number, receivedAt: number): Refusal | undefined
   };
 }
 
-/** The successor is stored as empty text because it is part of the key. */
-function subjectOf({ field, reference, successor }: Key): object {
-  return field === "succession" ? { field, reference, successor: successor === "" ? null : successor } : { field, reference };
+/** What tells apart the rows with the same field and reference. A successor that is null is stored as empty text. */
+function itemOf(request: ChangeRequest): string {
+  if (request.field === "succession") return request.successor ?? "";
+  return request.field === "writing" ? request.writing : "";
+}
+
+function subjectOf({ field, reference, item }: Key): object {
+  if (field === "succession") return { field, reference, successor: item === "" ? null : item };
+  return field === "writing" ? { field, reference, writing: item } : { field, reference };
 }
 
 function decodeState<T>(parse: (state: unknown) => T): Decode<Recorded<T>> {
   return (row) => {
-    const { value, source, settles, ...key } = stateRow.parse(row);
-    return { state: parse({ ...subjectOf(key), value: JSON.parse(value) }), source, settles: settlesSchema.parse(JSON.parse(settles)) };
+    const { value, source, occurred_at: occurredAt, settles, ...key } = stateRow.parse(row);
+    return { state: parse({ ...subjectOf(key), value: JSON.parse(value) }), source, occurredAt, settles: settlesSchema.parse(JSON.parse(settles)) };
   };
 }
 

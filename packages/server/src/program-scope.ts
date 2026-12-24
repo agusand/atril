@@ -17,6 +17,10 @@ export function scopeOf(program: Program, content: Content): string[] {
     if (found === undefined || scope.has(`activity:${id}`)) return;
     scope.add(`activity:${id}`);
     parts(found.resources);
+    for (const { where, revisit = [] } of found.prompts ?? []) {
+      // What an activity asks to go back to can be another activity or a stage, which belong where the route puts them.
+      for (const target of [where, ...revisit]) if (target !== undefined && /^(?:concept|part|edition):/.test(target)) scope.add(target);
+    }
     concepts(found.concepts?.map(({ concept }) => concept));
     needs(found.prerequisites);
     for (const exercise of found.exercises ?? []) {

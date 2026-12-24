@@ -89,11 +89,15 @@ describe("what a program covers", () => {
     const { study } = await ready(t, {
       ...base,
       "more.yaml": {
-        format: 1, kind: "concepts", concepts: ["needed", "practised", "examined", "asked", "later", "staged"].map((id) => ({ id, name: id })),
+        format: 1, kind: "concepts", concepts: ["asked-again", "needed", "practised", "examined", "asked", "later", "staged"].map((id) => ({ id, name: id })),
+      },
+      "other.yaml": {
+        format: 1, kind: "work", id: "other", type: "paper", title: "Other", editions: [{ id: "only", contents: [{ id: "s1", type: "section" }] }],
       },
       "whole.yaml": contentOf.activity("physics.whole", {
         resources: [{ edition: "book/first" }], prerequisites: [{ target: "concept:needed", relation: "strict" }],
-        exercises: ["derive"], evaluations: ["exam"], connections: { later: [{ target: "concept:later", note: "Comes back." }] },
+        exercises: ["derive"], evaluations: ["exam"],
+        prompts: [{ id: "keep", role: "guide", text: "?", where: "part:book/first/ch2", revisit: ["concept:asked-again", "activity:physics.read", "part:other/only/s1"] }], connections: { later: [{ target: "concept:later", note: "Comes back." }] },
       }),
       "area.yaml": contentOf.activity("physics.aside", { resources: undefined, type: "essay", concepts: undefined }),
       "exercise.yaml": {
@@ -116,9 +120,9 @@ describe("what a program covers", () => {
     const progress = study.progressOf("physics");
     const references = (items: readonly { reference: string }[] = []) => items.map(({ reference }) => reference);
     assert.deepEqual(references(progress?.activities), ["activity:physics.read", "activity:physics.whole", "activity:physics.aside"]);
-    assert.deepEqual(references(progress?.parts), ["part:book/first/ch1", "part:book/first/ch1-s1", "part:book/first/ch2"]);
+    assert.deepEqual(references(progress?.parts), ["part:book/first/ch1", "part:book/first/ch1-s1", "part:book/first/ch2", "part:other/only/s1"]);
     assert.deepEqual(references(progress?.concepts), [
-      "concept:force", "concept:staged", "concept:needed", "concept:practised", "concept:examined", "concept:asked",
+      "concept:force", "concept:staged", "concept:asked-again", "concept:needed", "concept:practised", "concept:examined", "concept:asked",
     ]);
   });
 });

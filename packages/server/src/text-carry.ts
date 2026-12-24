@@ -1,0 +1,54 @@
+import type { Successor } from "academic-content";
+import { obstacleOf, type Decisions, type Suggestion, type SuggestionReason } from "./carry-over.ts";
+import type { Lineage } from "./lineage.ts";
+import type { RecordedWriting } from "./study-state.ts";
+
+// A text says nothing about progress, so it never competes with others: an activity shows its own and all that reach it.
+// It goes along with a whole and equivalent successor. Anywhere else it waits for the decision that its state waits for.
+
+interface Followed {
+  /** Where it is shown. */
+  shown: readonly string[];
+  suggestions: readonly Suggestion[];
+  /** Where it waits for a decision. */
+  waits: readonly string[];
+}
+
+/** Follows a text of an old activity through the changes of the content. What is stored keeps its old identifier. */
+export function followText(text: RecordedWriting, decisions: Decisions, lineage: Lineage): Followed {
+  const { state } = text;
+  // A state that changes says something new. A text that is edited is still the one that the learner decided about.
+  /** Each identifier it reaches, with why it waits there. Undefined when it is shown. */
+  const reached = new Map<string, SuggestionReason | undefined>([[state.reference, undefined]]);
+  const pending = [state.reference];
+  // The list grows while it is read. It ends because an identifier is only visited again when the text no longer waits there.
+  for (const current of pending) {
+    const successors = lineage.next(current) ?? [];
+    for (const { reference } of successors) {
+      let doubt = reached.get(current) ?? obstacleOf(successors, reference);
+      const decision = doubt === undefined ? undefined : decisions.about({ ...text, source: text.firstSource }, reference)?.state.value.decision;
+      if (decision === "declined") continue;
+      if (decision === "accepted") doubt = undefined;
+      if (reached.has(reference) && (doubt !== undefined || reached.get(reference) === undefined)) continue;
+      reached.set(reference, doubt);
+      pending.push(reference);
+    }
+  }
+
+  const resolution = lineage.resolve(state.reference);
+  if (resolution === undefined || resolution.successors.length === 0) {
+    const remains = [...reached.keys()].some((reference) => (lineage.next(reference) ?? []).length === 0);
+    if (!remains || decisions.about({ ...text, source: text.firstSource }, null) !== undefined) return { shown: [], suggestions: [], waits: [] };
+    return { shown: [], suggestions: [{ ...state, reason: resolution === undefined ? "unknown" : "retired", successors: [] }], waits: [] };
+  }
+  const waiting = resolution.successors.flatMap((successor): { reason: SuggestionReason; successor: Successor }[] => {
+    const reason = reached.get(successor.reference);
+    return reason === undefined ? [] : [{ reason, successor }];
+  });
+  return {
+    shown: [...reached].filter(([reference, doubt]) => doubt === undefined && lineage.isInUse(reference)).map(([reference]) => reference),
+    suggestions: [...Map.groupBy(waiting, ({ reason }) => reason)].map(([reason, items]) =>
+      ({ ...state, reason, successors: items.map(({ successor }) => successor) })),
+    waits: waiting.map(({ successor }) => successor.reference),
+  };
+}

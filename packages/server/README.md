@@ -16,6 +16,7 @@ study.record({
   field: "reading", reference: "part:some-book/first/ch7", value: { status: "in-progress", page: "112" },
 });
 study.undo({ changeId: another, deviceId, occurredAt, undoes: changeId });
+study.writings("activity:some.activity"); // what the learner wrote about it and what it asks
 study.suggestions();                    // old identifiers that need a decision
 study.history({ reference, limit: 50 });
 study.close();
@@ -33,7 +34,7 @@ study.close();
 
 | File | Holds | If it is lost |
 | --- | --- | --- |
-| `personal.db` | Current state and journal | Only a backup brings it back |
+| `personal.db` | Current state, texts, journal, and what each thing was called when something was last recorded about it | Only a backup brings it back |
 | `content.db` | A copy of the last valid content | Delete it at will: it is built again from the files |
 
 Opening uses the content already stored and does not look at the files. `refresh` compares the bytes of the files with those of the last build and does nothing if they are the same. If the new files are not valid, it returns the problems, and `serving` says what is left:
@@ -41,7 +42,7 @@ Opening uses the content already stored and does not look at the files. `refresh
 - `last-valid`: the content from before stays in use. This also holds when the rules of validation changed since then.
 - `nothing`: there is no content that this version can read. That happens if `content.db` is missing or its tables have another format, and the files are not valid either. `progressOf` returns undefined, `suggestions` is empty and `record` is refused with `content-unavailable`. The history and undo still work. A store with another format is not deleted until there is a valid one to replace it.
 
-A program covers the activities of its routes and areas, the editions and parts those activities and its stages use (with the sections inside them), and the concepts they treat or need. Adding a program is adding files.
+A program covers the activities of its routes and areas, the editions and parts those activities and its stages use (with the sections inside them), the concepts they treat or need, and the parts and concepts that their prompts point to. Adding a program is adding files.
 
 ## What is recorded
 
@@ -60,6 +61,26 @@ Each thing has one current value, stored under its typed reference:
 - **Nothing recorded is `null`.** `pending` is a statement: "I take this as not done".
 - Any status can follow any other. Nothing is blocked.
 - `page` is text, as printed: `"xii"` is a page.
+
+### What the learner writes
+
+A text is a change with `field: "writing"`. The client makes its identifier, `writing`, so there can be many about the same thing:
+
+```ts
+{ field: "writing", reference: "activity:some.activity", writing: "<uuid>", value: {
+  kind: "doubt", text: "¿Por qué se anulan?", resolved: false, place: { where: "part:some-book/first/ch7", page: "112" } } }
+```
+
+| `kind` | Is about |
+| --- | --- |
+| `prediction` | A `prompt:` |
+| `answer` | A `prompt:`, or a `question:` of an evaluation |
+| `explanation` | A `prompt:`, or an `activity:` that does not ask for it |
+| `doubt` | An `activity:`. It is the only one that can be `resolved` |
+
+It is linked to the identifier of what was asked, never to its wording or position. `place` is optional and says where in the material. It is not translated: a page is always of the edition that it names. Text is Markdown, with at most 20,000 characters.
+
+Sending the same `writing` again edits it. An edit keeps the original `reference`, also when the text is shown somewhere else (`shownAt`): with another one it is refused (`writing-id-reused`). `value: null` deletes it. The journal keeps every version, also of what was deleted, and all of it can be undone.
 
 ## The journal
 
@@ -126,6 +147,13 @@ The learner decides with a change like any other, which can be undone, or record
 
 Whether an old value is shown depends on the equivalence that the author wrote. When to write `partial`, above all when something is absorbed by an identifier that already existed, is in the [guide of the content format](../academic-content/README.md#how-identifiers-evolve).
 
+**Texts** follow the same ledger, with two differences, because a text says nothing about progress:
+
+- They never compete. An identifier shows its own texts and all those that reach it. `shownAt` says where each one is today, and `reference` where it was written.
+- They go along with a whole successor with `full` equivalence, whatever was decided about its state. Anywhere else they are suggestions, and wait for the same decision about those two identifiers. That decision holds when the text is edited later, because it is still the same one. A new text is asked about again.
+
+What a prompt or a question became follows from its activity or evaluation, as a chapter follows its edition.
+
 ## When something fails
 
 | Failure | Result |
@@ -172,7 +200,7 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 Still without a place to be recorded:
 
 - difficulties, study time and paused programs;
-- exercises, stages and evaluations;
+- the state of exercises, stages and evaluations;
 - "needs review" for readings and activities;
 - how deeply a concept was studied (intuitive, formal, applied...).
 

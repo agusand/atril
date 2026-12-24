@@ -10,12 +10,13 @@ import { z } from "zod";
 import { Lineage } from "./lineage.ts";
 import { scopeOf } from "./program-scope.ts";
 import { Database, StorageError, type Decode } from "./storage.ts";
+import { titlesOf } from "./titles.ts";
 
 /** Marks the file as this kind of database. It is "SCON" in ASCII. */
 const APPLICATION_ID = 0x53434f4e;
 
 /** Raise it when this code can no longer read tables written before. Content stored before is then not served. */
-const TABLES_VERSION = 1;
+const TABLES_VERSION = 2;
 
 /**
  * Raise it when something else changes in what is stored, or when academic-content starts to reject what it accepted, unless
@@ -38,8 +39,8 @@ const TABLES = `
   CREATE TABLE build (fingerprint TEXT NOT NULL) STRICT;
   -- Everything with a body of its own, as JSON.
   CREATE TABLE entity (reference TEXT PRIMARY KEY, body TEXT NOT NULL) STRICT, WITHOUT ROWID;
-  -- Every identifier in use, nested ones included.
-  CREATE TABLE definition (reference TEXT PRIMARY KEY) STRICT, WITHOUT ROWID;
+  -- Every identifier in use, nested ones included, with what it is called if something can be recorded about it.
+  CREATE TABLE definition (reference TEXT PRIMARY KEY, title TEXT) STRICT, WITHOUT ROWID;
   CREATE TABLE program_scope (
     program TEXT NOT NULL, position INTEGER NOT NULL, reference TEXT NOT NULL, PRIMARY KEY (program, position)
   ) STRICT, WITHOUT ROWID;
@@ -57,6 +58,7 @@ const conceptSchema = documentSchemas.concepts.shape.concepts.element;
 const dimensionSchema = documentSchemas.dimensions.shape.dimensions.element;
 const changeSchema = documentSchemas.changes.shape.changes.element;
 const referenceRow = z.object({ reference: z.string() });
+const titleRow = z.object({ reference: z.string(), title: z.string() });
 const bodyRow = z.object({ body: z.string() });
 const fingerprintRow = z.object({ fingerprint: z.string() });
 
@@ -139,6 +141,24 @@ export class ContentStore {
     return this.#first(() => true, "SELECT 1 FROM definition WHERE reference = ?", reference) ?? false;
   }
 
+  /** What an activity asks, or the questions of an evaluation, as typed references. */
+  askedIn(owner: string): string[] {
+    const [kind, id] = owner.split(":");
+    const nested = kind === "activity" ? `prompt:${id}/` : `question:${id}/`;
+    // Every reference that starts like that, since "0" is the character that follows "/".
+    return this.#all(
+      (row) => referenceRow.parse(row).reference, "SELECT reference FROM definition WHERE reference > ? AND reference < ?", nested, nested.replace(/\/$/, "0"),
+    );
+  }
+
+  /** What these typed references are called, if the content has them. */
+  titlesOf(references: readonly string[]): Map<string, string> {
+    return new Map(this.#all(
+      (row) => titleRow.parse(row), "SELECT reference, title FROM definition WHERE title IS NOT NULL AND reference IN (SELECT value FROM json_each(?))",
+      JSON.stringify(references),
+    ).map(({ reference, title }) => [reference, title]));
+  }
+
   /** The typed references of this list that name nothing in the content. None when there is no content to compare with. */
   undefinedAmong(references: readonly string[]): string[] {
     return this.#all(
@@ -194,8 +214,10 @@ export class ContentStore {
       for (const [reference, body] of entitiesOf(content)) {
         database.run("INSERT INTO entity (reference, body) VALUES (?, ?)", reference, JSON.stringify(body));
       }
-      for (const document of documentsOf(content)) {
-        for (const { kind, id } of definitionsOf(document)) database.run("INSERT INTO definition (reference) VALUES (?)", `${kind}:${id}`);
+      const titles = titlesOf(content);
+      for (const { kind, id } of documentsOf(content).flatMap(definitionsOf)) {
+        const reference = `${kind}:${id}`;
+        database.run("INSERT INTO definition (reference, title) VALUES (?, ?)", reference, titles.get(reference) ?? null);
       }
       for (const program of content.programs.values()) {
         for (const [position, reference] of scopeOf(program, content).entries()) {

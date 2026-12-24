@@ -3,7 +3,7 @@ export const APPLICATION_ID = 0x53504552;
 
 /** Number n takes the database from version n - 1 to n. Never edit one that was released: add another. */
 export const MIGRATIONS: readonly string[] = [`
-  -- Journal: every change, never edited or deleted. Values are JSON, or NULL when nothing was recorded.
+  -- Journal: every change, never edited or deleted. Values are JSON, or NULL when nothing was recorded or it was deleted.
   CREATE TABLE change (
     seq INTEGER PRIMARY KEY,
     change_id TEXT NOT NULL UNIQUE,
@@ -14,7 +14,7 @@ export const MIGRATIONS: readonly string[] = [`
     undoes INTEGER REFERENCES change (seq),
     field TEXT NOT NULL,
     reference TEXT NOT NULL,
-    successor TEXT NOT NULL, -- empty except in decisions about a successor
+    item TEXT NOT NULL, -- the successor in a decision, the identifier in a text, and empty in the rest
     old_value TEXT,
     new_value TEXT,
     -- The change that set each value: itself for a new value, an earlier one for a value that an undo brought back.
@@ -24,13 +24,16 @@ export const MIGRATIONS: readonly string[] = [`
     settles TEXT NOT NULL
   ) STRICT;
   CREATE INDEX change_by_reference ON change (reference, seq);
+  CREATE INDEX change_by_writing ON change (item) WHERE field = 'writing';
   -- The result of the journal: the last value of each thing, if it has one.
   CREATE TABLE current_state (
     field TEXT NOT NULL,
     reference TEXT NOT NULL,
-    successor TEXT NOT NULL,
-    value TEXT NOT NULL,
+    item TEXT NOT NULL,
+    value TEXT, -- NULL when the learner deleted it
     source INTEGER NOT NULL REFERENCES change (seq),
-    PRIMARY KEY (field, reference, successor)
+    PRIMARY KEY (field, reference, item)
   ) STRICT, WITHOUT ROWID;
+  -- What each identifier was called when something was last recorded about it, to read all this without the content.
+  CREATE TABLE title (reference TEXT PRIMARY KEY, title TEXT NOT NULL) STRICT, WITHOUT ROWID;
 `];

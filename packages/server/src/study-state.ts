@@ -1,11 +1,14 @@
-import { entityReference } from "academic-content";
+import contract from "academic-content/schemas/changes.schema.json" with { type: "json" };
 import { z } from "zod";
 
 // What the learner can state, and the shape of each change. See "What is recorded" in the guide.
 
-type RecordedKind = "activity" | "part" | "edition" | "concept";
+type ReferencedKind = "activity" | "part" | "edition" | "concept" | "prompt" | "question";
 
-function referenceTo(...kinds: readonly RecordedKind[]) {
+/** From the published schema, because the code of academic-content reads files and a browser cannot import it. */
+const entityReference = z.string().regex(new RegExp(contract.$defs.EntityReference.pattern), "Write a complete reference, such as \"part:book/first/ch1\".");
+
+function referenceTo(...kinds: readonly ReferencedKind[]) {
   return entityReference.regex(new RegExp(`^(?:${kinds.join("|")}):`), `Write a reference that starts with "${kinds.join(':" or "')}:".`);
 }
 
@@ -27,13 +30,35 @@ export type ReadingValue = z.infer<typeof readingValue>;
 export const understandingValue = z.strictObject({ status: z.enum(["pending", "understood", "needs-review"]) });
 export type UnderstandingValue = z.infer<typeof understandingValue>;
 
+/** Where in the material. It stays a page of that edition, whatever takes its place. */
+const place = z.strictObject({ where: referenceTo("part", "edition"), page: page.optional() }).optional();
+const text = z.string().max(20_000, "Write at most 20000 characters.").regex(/\S/, "Write something.");
+
+/** Something that the learner wrote. Only a doubt can be resolved. */
+export const writingValue = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.enum(["prediction", "explanation", "answer"]), text, place }),
+  z.strictObject({ kind: z.literal("doubt"), text, resolved: z.boolean(), place }),
+]);
+export type WritingValue = z.infer<typeof writingValue>;
+
+/** What each kind of text can be about. An explanation or a doubt fits an activity that asks nothing. */
+const subjects: Readonly<Record<WritingValue["kind"], readonly ReferencedKind[]>> = {
+  prediction: ["prompt"], answer: ["prompt", "question"], explanation: ["prompt", "activity"], doubt: ["activity"],
+};
+
+function hasRightSubject({ reference, value }: { reference: string; value: WritingValue | null }): boolean {
+  return value === null || subjects[value.kind].some((kind) => reference.startsWith(`${kind}:`));
+}
+
 /** What the learner decides about an old identifier and one of its successors. */
 export const successionValue = z.strictObject({ decision: z.enum(["accepted", "declined"]) });
 
 const activity = { field: z.literal("activity"), reference: referenceTo("activity") };
 const reading = { field: z.literal("reading"), reference: referenceTo("part", "edition") };
 const understanding = { field: z.literal("understanding"), reference: referenceTo("concept") };
-const recordedReference = referenceTo("activity", "part", "edition", "concept");
+/** `writing` is an identifier made by the client, because there can be many texts about the same thing. */
+const writing = { field: z.literal("writing"), reference: referenceTo("activity", "prompt", "question"), writing: z.uuid().toLowerCase() };
+const recordedReference = referenceTo("activity", "part", "edition", "concept", "prompt", "question");
 /** `successor` is null when nothing took the place of the old identifier. */
 const succession = { field: z.literal("succession"), reference: recordedReference, successor: recordedReference.nullable() };
 
@@ -45,6 +70,9 @@ export const studyState = z.discriminatedUnion("field", [
 ]);
 export type StudyState = z.infer<typeof studyState>;
 
+export const writingState = z.strictObject({ ...writing, value: writingValue });
+export type WritingState = z.infer<typeof writingState>;
+
 export const decision = z.strictObject({ ...succession, value: successionValue });
 export type Decision = z.infer<typeof decision>;
 
@@ -53,9 +81,14 @@ export interface Recorded<State> {
   state: State;
   /** The `seq` of the change that set the value. */
   source: number;
+  /** When the learner made that change. */
+  occurredAt: number;
   /** The old identifiers with something recorded that led here in the content that the learner had in view. */
   settles: readonly string[];
 }
+
+/** A text. An edit gives it another `source`, but it is still the same one since `firstSource`, the change that began it. */
+export type RecordedWriting = Recorded<WritingState> & { firstSource: number };
 
 /** Made by the client, so that a change can be sent again without a second effect. */
 const stamp = {
@@ -75,6 +108,11 @@ export const changeRequest = z.discriminatedUnion("field", [
   z.strictObject({ ...stamp, ...seen, ...reading, value: readingValue }),
   z.strictObject({ ...stamp, ...seen, ...understanding, value: understandingValue }),
   z.strictObject({ ...stamp, ...seen, ...succession, value: successionValue }),
+  // Null deletes it. The journal keeps what it said.
+  z.strictObject({ ...stamp, ...seen, ...writing, value: writingValue.nullable() }).refine(hasRightSubject, {
+    path: ["reference"],
+    error: 'A prediction is about a "prompt:", an answer about a "prompt:" or a "question:", an explanation about a "prompt:" or an "activity:", and a doubt about an "activity:".',
+  }),
 ]);
 export type ChangeRequest = z.infer<typeof changeRequest>;
 
@@ -97,11 +135,12 @@ function values<Schema extends z.ZodType>(value: Schema) {
   return { oldValue: value.nullable(), newValue: value.nullable() };
 }
 
-/** A change as the journal keeps it. A value is null when nothing was recorded. */
+/** A change as the journal keeps it. A value is null when nothing was recorded, or it was deleted. */
 export const journalEntry = z.discriminatedUnion("field", [
   z.strictObject({ ...recorded, ...activity, ...values(activityValue) }),
   z.strictObject({ ...recorded, ...reading, ...values(readingValue) }),
   z.strictObject({ ...recorded, ...understanding, ...values(understandingValue) }),
   z.strictObject({ ...recorded, ...succession, ...values(successionValue) }),
+  z.strictObject({ ...recorded, ...writing, ...values(writingValue) }),
 ]);
 export type JournalEntry = z.infer<typeof journalEntry>;

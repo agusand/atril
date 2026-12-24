@@ -1,13 +1,13 @@
 import { isDeepStrictEqual } from "node:util";
 import type { Successor } from "academic-content";
 import type { Lineage } from "./lineage.ts";
-import type { Decision, Recorded, StudyState } from "./study-state.ts";
+import type { Decision, Recorded, StudyState, WritingState } from "./study-state.ts";
 
 // Follows each old value through the changes of the content, one step at a time, as if the learner had looked at every
 // step. The rules are in "Identifiers that changed" in the guide.
 
 /** Something recorded for an identifier that is no longer in use, for the learner to decide about. */
-export type Suggestion = StudyState & {
+export type Suggestion = (StudyState | WritingState) & {
   reason: SuggestionReason;
   /** Those still to be decided. */
   successors: readonly Successor[];
@@ -41,7 +41,7 @@ export interface CarryOver {
 export interface CarryOverInput {
   /** What is recorded for identifiers that are no longer in use. */
   old: readonly Recorded<StudyState>[];
-  decisions: readonly Recorded<Decision>[];
+  decisions: Decisions;
   lineage: Lineage;
   /** What is recorded for these identifiers. */
   recordsOf: (references: readonly string[]) => readonly Recorded<StudyState>[];
@@ -52,6 +52,27 @@ interface Arrival {
   record: Recorded<StudyState>;
   /** Why the learner has to judge it. Undefined when it is what the identifier shows. */
   pending: SuggestionReason | undefined;
+}
+
+/** What the learner decided about old identifiers. */
+export class Decisions {
+  readonly #byPair: ReadonlyMap<string, Recorded<Decision>>;
+
+  constructor(decisions: readonly Recorded<Decision>[]) {
+    this.#byPair = new Map(decisions.map((decision) => [decisionKey(decision.state.reference, decision.state.successor), decision]));
+  }
+
+  /** What was decided about something recorded. A decision says nothing about what was recorded after it. */
+  about({ state, source }: Recorded<{ reference: string }>, successor: string | null): Recorded<Decision> | undefined {
+    const found = this.#byPair.get(decisionKey(state.reference, successor));
+    return found !== undefined && found.source > source ? found : undefined;
+  }
+}
+
+/** Why a step to one of these successors needs the judgement of the learner. Undefined when it does not. */
+export function obstacleOf(successors: readonly Successor[], to: string): "split" | "not-equivalent" | undefined {
+  if (successors.length > 1) return "split";
+  return successors.find((successor) => successor.reference === to)?.equivalence === "full" ? undefined : "not-equivalent";
 }
 
 /** Decides what each old value means today. It only reads: what is stored keeps its old identifier. */
@@ -66,7 +87,7 @@ export function carryOver({ old, decisions, lineage, recordsOf }: CarryOverInput
     const [first] = shown;
     if (first !== undefined) carried.set(end, { state: first.record.state, from: shown.map(({ record }) => record.state.reference) });
   }
-  const suggestions = old.flatMap((record) => suggestionsAbout(record, endsOf.get(record.state.reference) ?? [], arrivals, lineage));
+  const suggestions = old.flatMap((record) => suggestionsAbout(record, endsOf.get(record.state.reference) ?? [], arrivals, decisions, lineage));
   return { carried, suggestions };
 }
 
@@ -75,13 +96,15 @@ export function arrivesAt(successor: string, reference: string, { old, decisions
   return new Arrivals(old, decisions, lineage).waysTo(successor).flat().some(({ record }) => record.state.reference === reference);
 }
 
-function suggestionsAbout(record: Recorded<StudyState>, ends: readonly string[], arrivals: Arrivals, lineage: Lineage): Suggestion[] {
+function suggestionsAbout(
+  record: Recorded<StudyState>, ends: readonly string[], arrivals: Arrivals, decisions: Decisions, lineage: Lineage,
+): Suggestion[] {
   const { state } = record;
   const resolution = lineage.resolve(state.reference);
   if (resolution === undefined || resolution.successors.length === 0) {
     // It may have been dropped on the way, because the learner declined it or recorded something later.
     const remains = ends.some((end) => arrivals.about(state.reference, end) !== undefined);
-    if (!remains || arrivals.decision(record, null) !== undefined) return [];
+    if (!remains || decisions.about(record, null) !== undefined) return [];
     return [{ ...state, reason: resolution === undefined ? "unknown" : "retired", successors: [] }];
   }
   const pending = resolution.successors.flatMap((successor) => {
@@ -95,20 +118,14 @@ function suggestionsAbout(record: Recorded<StudyState>, ends: readonly string[],
 
 class Arrivals {
   readonly #records: ReadonlyMap<string, Recorded<StudyState>>;
-  readonly #decisions: ReadonlyMap<string, Recorded<Decision>>;
+  readonly #decisions: Decisions;
   readonly #lineage: Lineage;
   readonly #found = new Map<string, readonly Arrival[]>();
 
-  constructor(records: readonly Recorded<StudyState>[], decisions: readonly Recorded<Decision>[], lineage: Lineage) {
+  constructor(records: readonly Recorded<StudyState>[], decisions: Decisions, lineage: Lineage) {
     this.#records = new Map(records.map((record) => [record.state.reference, record]));
-    this.#decisions = new Map(decisions.map((decision) => [decisionKey(decision.state.reference, decision.state.successor), decision]));
+    this.#decisions = decisions;
     this.#lineage = lineage;
-  }
-
-  /** What was decided about a value. A decision says nothing about a value that was recorded after it. */
-  decision({ state, source }: Recorded<StudyState>, successor: string | null): Recorded<Decision> | undefined {
-    const found = this.#decisions.get(decisionKey(state.reference, successor));
-    return found !== undefined && found.source > source ? found : undefined;
   }
 
   about(reference: string, at: string): Arrival | undefined {
@@ -130,7 +147,7 @@ class Arrivals {
   }
 
   #arriveAt(reference: string): readonly Arrival[] {
-    const isDeclined = ({ record }: Arrival) => this.decision(record, reference)?.state.value.decision === "declined";
+    const isDeclined = ({ record }: Arrival) => this.#decisions.about(record, reference)?.state.value.decision === "declined";
     const sources = this.waysTo(reference)
       // One whose values were all declined says nothing more. One without values is different: it was not done.
       .filter((source) => source.length === 0 || !source.every(isDeclined))
@@ -142,8 +159,7 @@ class Arrivals {
   /** Takes one step. Only what an identifier shows can become what the next one shows. */
   #follow(from: string, to: string): Arrival[] {
     const successors = this.#lineage.next(from) ?? [];
-    const step = successors.find((successor) => successor.reference === to);
-    const obstacle = successors.length > 1 ? "split" : step?.equivalence === "full" ? undefined : "not-equivalent";
+    const obstacle = obstacleOf(successors, to);
     return this.at(from).map(({ record, pending }) => ({ record, pending: pending ?? obstacle }));
   }
 
@@ -155,7 +171,7 @@ class Arrivals {
     const own = this.#records.get(reference);
     const accepted = all
       .flatMap(({ record }) => {
-        const decision = this.decision(record, reference);
+        const decision = this.#decisions.about(record, reference);
         return decision === undefined ? [] : [{ record, choice: decision }];
       })
       .sort((one, other) => other.choice.source - one.choice.source)[0];
