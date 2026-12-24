@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: variational.two-equations-for-a-skate
+title: Un patín y dos mecánicas
+origin: original
+motivation: |
+  Es fácil leer «el método no es válido para vínculos no holónomos» y pasar de largo. Acá los dos métodos se resuelven hasta el
+  final en el mismo sistema, y podés comparar lo que predicen.
+objective: Comparar, en un movimiento concreto, dos maneras de tratar un vínculo no holónomo.
+statement: |
+  Un patín se apoya en un solo punto de su cuchilla sobre hielo horizontal. Puede deslizar sin rozamiento a lo largo del filo y girar
+  alrededor de la vertical, pero no puede moverse de costado. Su centro de masa está sobre el punto de apoyo $(x, y)$, el filo forma
+  un ángulo $\varphi$ con el eje $x$, la masa es $m$ y el momento de inercia respecto de la vertical es $J$. El vínculo es
+
+  $$\dot x\,\mathrm{sen}\,\varphi - \dot y\cos\varphi = 0 .$$
+
+  En $t = 0$ está en el origen con $\varphi = 0$, avanza con velocidad $v_0 > 0$ y gira con $\dot\varphi = \omega_0 \neq 0$.
+
+  1. Convencete de que el vínculo no es holónomo.
+  2. Hallá el movimiento con d'Alembert.
+  3. Escribí las ecuaciones que hacen estacionaria $\int (L + \mu f)\,dt$, con $f$ el vínculo. ¿El movimiento del punto 2 las cumple para
+     alguna $\mu(t)$?
+  4. ¿Cuántas soluciones tiene el problema del punto 3 con esos datos iniciales? ¿Con cuál de los dos métodos te quedás, y por qué?
+  5. Ahora inclinás la pista un ángulo $\gamma$, con $x$ hacia abajo por la pendiente. Soltás el patín en el origen, sin velocidad, con el
+     filo apuntando hacia abajo ($\varphi = 0$) y girando con $\omega_0$. Con el método correcto, ¿hasta dónde baja?
+source:
+  edition: goldstein-classical-mechanics/third
+  part: ch02-s4
+  locator: El problema se construyó para ilustrar esta sección. El enunciado es propio y no figura en el libro
+concepts:
+  - { concept: nonholonomic-constraint, treatments: [applied] }
+  - { concept: dalembert-principle, treatments: [applied] }
+  - { concept: variational-constraints, treatments: [applied] }
+prerequisites:
+  - { target: activity:variational.goldstein-constraints, relation: strict }
+difficulty: challenging
+hints:
+  - |
+    Para el punto 1, imaginá maniobras: avanzar, girar, avanzar, girar. ¿Hay alguna posición con algún ángulo a la que no puedas
+    llegar?
+  - |
+    Conviene usar la velocidad $v$ a lo largo del filo, de modo que $\dot x = v\cos\varphi$ y $\dot y = v\,\mathrm{sen}\,\varphi$. ¿Qué le
+    hace a $v$ una fuerza perpendicular al filo?
+  - |
+    En el punto 3, $x$ e $y$ son cíclicas en $L + \mu f$. Llamá $P$ y $Q$ a sus dos constantes y despejá $mv$ y $\mu$ como función de
+    $\varphi$.
+  - |
+    Mirá la ecuación de $\varphi$ en los dos métodos. En uno hay algo que hace girar el patín. Preguntate qué objeto ejercería ese torque.
+  - En el punto 5, ¿la gravedad ejerce torque respecto de la vertical del patín? Con esa respuesta, integrá primero la velocidad a lo largo del filo.
+solution:
+  answer: |
+    El patín ideal recorre un círculo de radio $v_0/|\omega_0|$ con rapidez y giro constantes. El problema variacional nunca da ese
+    movimiento, y en su lugar da una familia de soluciones que depende de un número sin significado físico. En la pendiente, el patín
+    baja a lo sumo $g\,\mathrm{sen}\,\gamma/(2\omega_0^2)$ y avanza de costado siguiendo una cicloide.
+  reasoning: |
+    **1. No es holónomo.** Avanzando y girando se llega a cualquier $(x, y, \varphi)$. Si el vínculo equivaliera a
+    $\Phi(x, y, \varphi, t) = 0$, las posiciones alcanzables en cada instante estarían atadas por una relación, y no lo están. Si
+    conocés el rotor y el criterio de Frobenius (es un adelanto), hay una prueba corta: para $a = (\mathrm{sen}\,\varphi, -\cos\varphi, 0)$ en
+    las variables $(x, y, \varphi)$ resulta $a\cdot\mathrm{rot}\,a = -1$, y si existiera un factor integrante sería cero.
+
+    **2. D'Alembert.** Sin fuerzas aplicadas, $L = \tfrac12m(\dot x^2 + \dot y^2) + \tfrac12J\dot\varphi^2$. Los desplazamientos
+    permitidos cumplen $\delta x\,\mathrm{sen}\,\varphi - \delta y\cos\varphi = 0$, sin restricción sobre $\delta\varphi$. Entonces
+
+    $$m\ddot x = \lambda\,\mathrm{sen}\,\varphi, \qquad m\ddot y = -\lambda\cos\varphi, \qquad J\ddot\varphi = 0 .$$
+
+    La fuerza es perpendicular al filo, así que $\dot v = \ddot x\cos\varphi + \ddot y\,\mathrm{sen}\,\varphi = 0$. Resulta $v = v_0$,
+    $\varphi = \omega_0t$ y
+
+    $$x = \frac{v_0}{\omega_0}\,\mathrm{sen}\,\omega_0t, \qquad y = \frac{v_0}{\omega_0}\,(1 - \cos\omega_0t),$$
+
+    un círculo de radio $v_0/|\omega_0|$. El multiplicador es $\lambda = -mv_0\omega_0$, la fuerza centrípeta que hace el hielo.
+
+    **3. El problema variacional.** Con $L + \mu(\dot x\,\mathrm{sen}\,\varphi - \dot y\cos\varphi)$, las coordenadas $x$ e $y$ son
+    cíclicas:
+
+    $$m\dot x + \mu\,\mathrm{sen}\,\varphi = P, \qquad m\dot y - \mu\cos\varphi = Q, \qquad
+    J\ddot\varphi = \mu\,(\dot x\cos\varphi + \dot y\,\mathrm{sen}\,\varphi) = \mu v .$$
+
+    Usando el vínculo se despeja
+
+    $$mv = P\cos\varphi + Q\,\mathrm{sen}\,\varphi, \qquad \mu = P\,\mathrm{sen}\,\varphi - Q\cos\varphi .$$
+
+    Supongamos que el círculo es solución. Tiene $\ddot\varphi = 0$ y $v = v_0 \neq 0$, y eso obliga a que $\mu = 0$ siempre. Pero
+    $\varphi$ recorre todo un intervalo, así que $P\,\mathrm{sen}\,\varphi = Q\cos\varphi$ en él sólo si $P = Q = 0$, y entonces $v = 0$.
+    Contradicción. **El movimiento real no cumple estas ecuaciones con ninguna $\mu(t)$.**
+
+    La diferencia está en la tercera ecuación. El torque $\mu v$ es el término que falta entre (2.26) y (2.27) en Goldstein. Un contacto
+    ideal en el centro de masa no puede ejercerlo.
+
+    *Otra manera de verlo, sin multiplicadores.* Dejá girar al patín una vuelta completa, $T = 2\pi/|\omega_0|$, con $\varphi = \omega_0t$ y
+    cualquier rapidez constante $v$. Todos esos círculos cumplen el vínculo, y empiezan y terminan en el origen con el mismo ángulo. Su
+    acción es $\tfrac12(mv^2 + J\omega_0^2)\,T$, que cambia a primer orden con $v$. El círculo real no la hace estacionaria.
+
+    **4. Cuántas soluciones.** Los datos iniciales dan $P = mv_0$ y $Q = -\mu(0)$, y a $\mu(0)$ no lo fija ninguno. Hay un movimiento
+    distinto para cada valor. Si $P = C\cos\beta$ y $Q = C\,\mathrm{sen}\,\beta$, todos cumplen
+
+    $$J\ddot\varphi = \frac{C^2}{2m}\,\mathrm{sen}\,2(\varphi - \beta),$$
+
+    la ecuación de un péndulo en el ángulo $2(\varphi - \beta)$.
+
+    Me quedo con d'Alembert. Su hipótesis habla de fuerzas: el hielo empuja de costado y
+    no hace trabajo en los desplazamientos permitidos. La otra supone que la naturaleza compara caminos que cumplen el vínculo, y eso
+    pide un dato inicial que ningún aparato mide. En última instancia decide un experimento.
+
+    **5. La pendiente.** La componente de la gravedad a lo largo del filo da $\dot v = g'\cos\omega_0t$, con
+    $g' = g\,\mathrm{sen}\,\gamma$. Entonces $v = \dfrac{g'}{\omega_0}\,\mathrm{sen}\,\omega_0t$ y, con $R = \dfrac{g'}{4\omega_0^2}$,
+
+    $$x = R\,(1 - \cos2\omega_0t), \qquad y = R\,(2\omega_0t - \mathrm{sen}\,2\omega_0t) .$$
+
+    Es una cicloide. El patín baja como mucho $2R$, vuelve a su altura inicial y se corre de costado, sin caer nunca por la pendiente. No
+    hay ninguna razón profunda para que reaparezca la curva de la braquistócrona; igual, vale la sonrisa.
+
+    **Control por casos límite.** Si $\omega_0 = 0$, en la pista plana el círculo se vuelve una recta. La recta cumple también las ecuaciones
+    variacionales, con $\mu = 0$. Pero siguen existiendo las otras soluciones, con $\mu(0) \neq 0$, en las que el patín empieza a girar solo.
+    En la pendiente, si $\omega_0 \to 0$, $x \to \tfrac12g't^2$, la caída de un bloque. Dimensiones: $v_0/\omega_0$ y $g'/\omega_0^2$
+    son longitudes; $\mu$ es un momento lineal, y por eso $\mu v$ es un torque y $\dot\mu$ una fuerza.
+  verification:
+    status: verified
+    checkedOn: "2026-12-23"
+    sources:
+      - citation: Comprobación numérica propia
+        locator: content/programs/physics-mathematics/checks/two-equations-for-a-skate.check.ts
+      - citation: "C. Cronström y T. Raita, On non-holonomic systems and variational principles, arXiv:0810.3611"
+        url: https://arxiv.org/pdf/0810.3611
+        locator: ecuaciones generales (12) y (17), de las que estas son un caso
+    note: |
+      La solución no se cotejó con una resolución publicada; una revisión independiente la rehízo. El programa usa $m = 1{,}5$, $J = 0{,}4$,
+      $v_0 = 2$ y $\omega_0 = 1{,}3$. Integra las dos formulaciones sin reducir y comprueba el círculo; las expresiones de $mv$ y $\mu$ y el
+      apartamiento del círculo para $\mu(0)$ = −3, 0 y 3; el cambio de la acción entre círculos; la cicloide, con $g' = 9{,}8\,\mathrm{sen}\,0{,}3$;
+      y el caso $\omega_0 = 0$.
+frequentMistakes:
+  - Usar el vínculo para eliminar una velocidad en $L$ antes de derivar. Es otra forma de meterlo en la acción.
+  - Concluir que d'Alembert falla porque no sale de un principio variacional de esta forma. No tiene por qué.
+  - Decir que el patín del punto 5 baja despacio. No baja despacio; oscila entre dos alturas.
+elaboration: [designed, researched, solutions-verified]

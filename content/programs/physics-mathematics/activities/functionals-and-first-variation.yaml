@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: variational.functionals-and-first-variation
+type: reading
+title: Derivar respecto de una curva
+summary: Qué es un funcional, qué significa que dos curvas estén cerca y por qué en un extremo se anula la primera variación.
+objectives:
+  - Explicar por qué la noción de curvas cercanas hay que elegirla, y qué cambia según la elección.
+  - Demostrar que en un extremo se anula la primera variación.
+motivation: |
+  Goldstein 2 presenta el cálculo de variaciones en pocas páginas y deja el lema central en manos de la intuición. Acá lo ves
+  construido como matemática, con el mismo plan que el cálculo de una variable.
+instructions: |
+  **Antes de empezar la unidad.** Esta unidad supone Goldstein 1.3 y 1.4: vínculos, d'Alembert y ecuaciones de Lagrange. Si no los
+  leíste hace poco, empezá por ahí. Las tres primeras lecturas, de Gelfand–Fomin, todavía no los usan.
+
+  **Antes de leer.** Imaginá un segmento y una línea en zigzag pegada a él, con dientes cada vez más chicos y siempre a 45°. ¿A
+  qué valor tiende la distancia entre las dos curvas? ¿Y la diferencia entre sus longitudes?
+
+  **Mientras leés.**
+
+  1. En la definición de diferencial, el resto es $\varepsilon\|h\|$ con $\varepsilon \to 0$. ¿Dónde se usa eso en la demostración
+     del teorema 2 de la sección 3?
+  2. Esa demostración compara $h_0$ con $-h_0$. ¿Qué tiene que cumplir el conjunto de incrementos admisibles?
+  3. ¿Qué concluye el lema 4 sobre $\beta$ que no estaba entre sus hipótesis?
+
+  **Dónde parar.** Al final de la sección 3. Todavía no apareció ninguna ecuación diferencial, y está bien.
+
+  **Al cerrar el libro.** Escribí de memoria el enunciado del lema 4 y el esqueleto de su prueba, en cuatro renglones.
+debrief: |
+  **El zigzag.** La distancia tiende a cero y las longitudes no se acercan: la del zigzag es siempre $\sqrt2$ veces la del
+  segmento. Con la norma que mira sólo los valores, la longitud no es continua. Con la que mira también la derivada, el zigzag nunca
+  estuvo cerca. (Sus esquinas son un detalle: se pueden redondear.)
+
+  **Las preguntas.** (1) Para que, con $h$ chico, el signo del incremento lo decida la parte lineal. (2) Tiene que contener a
+  $-h_0$ y a sus múltiplos chicos; por eso se trabaja con incrementos que se anulan en los extremos. (3) Que $\beta$ es derivable. Se
+  suponía sólo continua, y ese regalo evita pedirle derivada segunda a la solución.
+resources:
+  - edition: gelfand-fomin-calculus-of-variations/revised-english
+    parts: [s01, s02, s03]
+    attention:
+      - parts: [s02]
+        note: La observación 2 y su nota al pie, sobre la longitud de arco.
+      - parts: [s03]
+        note: La diferencia entre extremo débil y fuerte, y el lema 4.
+      - parts: [s03]
+        note: |
+          **Errata.** Pág. 12, en la prueba del teorema 1: donde dice $\varphi_1[h] - \varphi_2[h] = \varepsilon_2\|h\|$ corresponde
+          $(\varepsilon_2 - \varepsilon_1)\|h\|$. El argumento sigue igual.
+    skippable:
+      - parts: [s03]
+        note: El lema 3, que se usa recién en el capítulo 8 del libro. En esta unidad no perdés nada.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+          locator: §§ 1 a 3, págs. 1–14
+      note: |
+        Se cotejó lo que se dice del contenido, y la errata sobre la imagen de la pág. 12. Qué es esencial y qué se puede saltear es un
+        juicio.
+prerequisites:
+  - target: concept:integration-by-parts
+    relation: strict
+    note: La prueba del lema 4 integra por partes.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+          locator: § 3, prueba del lema 4, pág. 11
+  - target: concept:multivariable-differentiation
+    relation: review
+    note: Juicio de quien escribe. Ayuda recordar el diferencial como mejor aproximación lineal, porque el libro lo imita.
+  - target: concept:function-space
+    relation: acquired-during
+    note: La sección 2 lo define desde cero.
+  - target: concept:second-variation
+    relation: deepened-later
+    note: Acá sólo hay condiciones necesarias. Las suficientes son el tema del capítulo 5 del libro.
+concepts:
+  - { concept: functional, treatments: [formal] }
+  - { concept: function-space, treatments: [formal] }
+  - { concept: first-variation, treatments: [formal, proof] }
+connections:
+  later:
+    - target: activity:variational.hamilton-principle
+      note: La acción de la mecánica es un funcional de este tipo, con el tiempo en el lugar de $x$.
+understandingCriteria:
+  - Podés decir por qué $\delta J = 0$ es necesaria y por qué, con lo leído, no sabés si es suficiente.
+  - Podés reconstruir el lema 4 a partir del lema 2.
+difficulty: moderate
+elaboration: [designed, researched, bibliography-selected, chapters-verified, prerequisites-reviewed]

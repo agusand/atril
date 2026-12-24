@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: variational.symmetries-with-a-catch
+title: Tres simetrías con trampa
+origin: original
+motivation: |
+  «A cada simetría, una cantidad conservada» es una frase pegadiza y le faltan hipótesis. Estos tres casos la ponen a prueba. En cada
+  uno, decidí primero si hay simetría y después si hay algo que se conserve.
+objective: Usar el teorema de Noether con sus hipótesis exactas.
+statement: |
+  1. **Un tren que pasa.** Varias partículas interactúan de a pares con potenciales $V(|\mathbf r_i - \mathbf r_j|)$. Aplicá
+     $\mathbf r_i \to \mathbf r_i + s\,\mathbf u\,t$, con $\mathbf u$ fijo. ¿Es invariante $L$? ¿Se conserva algo? Decí con palabras
+     qué significa.
+  2. **Un piso más arriba.** Una partícula se mueve en la vertical con gravedad uniforme, $L = \tfrac12m\dot z^2 - mgz$. Aplicá
+     $z \to z + s$. El momento no se conserva. ¿Quiere decir que esta no es una simetría?
+  3. **Un sistema solar más grande.** Para $L = \tfrac12m\dot{\mathbf r}^2 + \dfrac{k}{r}$, agrandá las órbitas por un factor $\lambda$ y
+     cambiá los tiempos por $\lambda^\alpha$. ¿Con qué $\alpha$ se obtienen soluciones a partir de soluciones? ¿Qué le pasa a la acción? ¿Hay una
+     cantidad conservada asociada? Si no la hay, ¿qué hay en su lugar?
+  4. Escribí en una oración qué distingue al tercer caso de los otros dos.
+source:
+  citation: |
+    Problemas compuestos para esta unidad. El primero y el segundo tratan situaciones clásicas; las fuentes con que se cotejaron están en
+    la solución
+concepts:
+  - { concept: noether-theorem, treatments: [applied, formal] }
+  - { concept: keplers-laws, treatments: [applied] }
+prerequisites:
+  - { target: activity:variational.noether-theorem, relation: strict }
+  - target: concept:keplers-laws
+    relation: recommended
+    note: Alcanza con recordar el enunciado de la tercera ley.
+difficulty: challenging
+hints:
+  - En los tres casos calculá primero cuánto cambia $L$. Después preguntate si ese cambio es la derivada total de algo que dependa sólo de posiciones y tiempo.
+  - Para el primero, sumá los términos lineales en $s$ y reconocé el centro de masa.
+  - En el segundo, el cambio es una constante. Una constante también es la derivada de algo.
+  - |
+    En el tercero, exigí que $T$ y $V$ se multipliquen por el mismo factor. Para la acción no olvides el factor de $dt$.
+  - |
+    Como la transformación también cambia el tiempo, usá la condición (3) de la actividad con $\xi = \mathbf r$ y $\tau = \alpha t$. Calculá la
+    derivada de $\mathbf p\cdot\mathbf r - \alpha\,h\,t$ aunque no dé cero.
+solution:
+  answer: |
+    1. $L$ cambia en una derivada total. Se conserva $\mathbf P\,t - M\mathbf R$: el centro de masa se mueve en línea recta con velocidad
+       constante.
+    2. Es una simetría salvo derivada total. Se conserva $m\dot z + mgt$.
+    3. $\alpha = 3/2$, que es la tercera ley de Kepler. La acción se multiplica por $\sqrt\lambda$, el teorema no se aplica y, en lugar de una
+       cantidad conservada, sale la relación $2\langle T\rangle = -\langle V\rangle$ para órbitas cerradas.
+    4. Los dos primeros cambian $L$ en una derivada total; el tercero lo multiplica por un factor.
+  reasoning: |
+    **1. El tren.** Las distancias $|\mathbf r_i - \mathbf r_j|$ no cambian, así que $V$ tampoco. La energía cinética sí:
+
+    $$\sum_i\tfrac12m_i|\dot{\mathbf r}_i + s\mathbf u|^2 - \sum_i\tfrac12m_i|\dot{\mathbf r}_i|^2
+    = \frac{d}{dt}\left(s\,\mathbf u\cdot\sum_im_i\mathbf r_i + \tfrac12Ms^2u^2t\right),$$
+
+    con $M = \sum_i m_i$. No es una simetría estricta, pero sí salvo derivada total, con
+    $G = \mathbf u\cdot\sum_i m_i\mathbf r_i = M\,\mathbf u\cdot\mathbf R$. El generador es $\xi_i = \mathbf u\,t$. Entonces
+
+    $$I = \mathbf u\cdot\left(\mathbf P\,t - M\mathbf R\right)$$
+
+    es constante. Como $\mathbf u$ es cualquiera, $M\mathbf R - \mathbf P\,t$ es constante: es $M$ por la posición que tenía el centro de
+    masa en $t = 0$.
+
+    **2. El piso de arriba.** $L(z + s, \dot z) - L(z, \dot z) = -mgs = \frac{d}{dt}(-mgst)$. Entonces $\xi = 1$, $G = -mgt$ e
+
+    $$I = m\dot z + mgt .$$
+
+    La simetría existe: en un campo uniforme, un experimento sale igual en el piso de arriba. Lo que pasa es que la cantidad conservada no
+    es el momento. Que $I$ sea constante dice $\dot z = \dot z_0 - gt$, o sea, la ecuación de movimiento ya integrada una vez.
+
+    Que la simetría exista **no** significa que se conserve el momento. Esa conclusión pide simetría estricta.
+
+    **3. Kepler.** Si $\mathbf r' = \lambda\mathbf r$ y $t' = \lambda^\alpha t$, las velocidades se multiplican por $\lambda^{1-\alpha}$. Entonces
+    $T$ se multiplica por $\lambda^{2-2\alpha}$ y $V$ por $\lambda^{-1}$. Los dos factores coinciden si $\alpha = 3/2$. En ese caso $L$
+    se multiplica por una constante y las soluciones van a soluciones. Una órbita de tamaño $\lambda$ veces mayor tarda $\lambda^{3/2}$
+    veces más: $T_\text{órb}^2 \propto a^3$ dentro de cada familia de órbitas de la misma forma.
+
+    La acción se multiplica por $\lambda^{-1}\cdot\lambda^{3/2} = \lambda^{1/2}$. No queda invariante.
+
+    *¿Se aplica Noether?* Con $\lambda = e^s$, los generadores son $\xi = \mathbf r$ y $\tau = \tfrac32t$. El primer miembro de la
+    condición (3) es la derivada en $s = 0$ de $\lambda^{1/2}L$, o sea $\tfrac12L$. Para que hubiera una cantidad conservada haría falta
+    que $\tfrac12L = \frac{d}{dt}G(\mathbf r, t)$ para todo $\mathbf r$, $\dot{\mathbf r}$, $t$. Es imposible: el segundo miembro es de primer
+    grado en $\dot{\mathbf r}$, y $L$ es cuadrático.
+
+    *Qué hay en su lugar.* La misma cuenta que demuestra el teorema da, sobre las soluciones,
+
+    $$\frac{d}{dt}\left(\mathbf p\cdot\mathbf r - \tfrac32\,h\,t\right) = \tfrac12L .$$
+
+    Como $h = T + V$ es constante, queda $\frac{d}{dt}(\mathbf p\cdot\mathbf r) = \tfrac32(T + V) + \tfrac12(T - V) = 2T + V$. En una
+    órbita cerrada $\mathbf p\cdot\mathbf r$ vuelve a su valor inicial, y el promedio del segundo miembro es cero:
+
+    $$2\langle T\rangle + \langle V\rangle = 0 .$$
+
+    Es el teorema del virial. Una simetría de las ecuaciones que no lo es de la acción no da una constante, pero tampoco se va con las
+    manos vacías.
+
+    **4. La diferencia.** Las dos primeras transformaciones cambian $L\,dt$ en una diferencial total, y por eso la acción sólo cambia en
+    términos de borde. La tercera la multiplica por un número, que alcanza para conservar las ecuaciones y no alcanza para Noether.
+
+    **Control por casos límite.** En el punto 2, con $g \to 0$ se recupera la conservación del momento. En el punto 1, para una sola
+    partícula, $pt - mx$. En el punto 3, para una órbita circular $mv^2/r = k/r^2$ da $2T = k/r = -V$ en todo momento. Dimensiones: en
+    los puntos 1 y 2, $Mx$ y $pt$ son masa por longitud, y $mgt$ es un momento.
+  verification:
+    status: verified
+    checkedOn: "2026-12-23"
+    sources:
+      - citation: "Theoretical Mechanics, notas de curso, Lecture 3: Hamilton's principle and Noether's theorem"
+        url: https://matfiz.github.io/mechanika/en/lectures/3/
+        locator: ejemplo de gravedad uniforme, después del teorema 3.14
+      - citation: "John Baez, Classical Mechanics, Lecture 6, notas de Alex Hoffnung, 2008"
+        url: https://math.ucr.edu/home/baez/classical/classical6.pdf
+        locator: sección 1, simetría de Galileo
+      - citation: Comprobación numérica propia
+        locator: content/programs/physics-mathematics/checks/symmetries-with-a-catch.check.ts
+    note: |
+      El punto 1 coincide con Baez en la cantidad conservada, y el punto 2 con las notas de Theoretical Mechanics. El punto 3 se dedujo acá
+      y una revisión independiente lo rehízo. El programa comprueba las identidades de los puntos 1 (con una partícula) y 2 en 1000 valores
+      al azar, y la cantidad del punto 1 con dos cuerpos que interactúan. Para el punto 3 integra una órbita de semieje 1 y excentricidad
+      0,6, con $m = k = 1$: la agrandada con $\lambda = 2{,}5$, el cociente de acciones y la relación del virial coinciden con lo escrito.
+frequentMistakes:
+  - Concluir que no hay simetría porque $L$ cambió, sin mirar cómo cambió.
+  - Olvidar $G$ y anunciar que se conserva $p\cdot\xi$.
+  - Admitir una $G$ que depende de las velocidades y comprobar la igualdad sólo sobre las soluciones. Así cualquier transformación pasaría
+    la prueba.
+  - Atribuir una ley de conservación a la tercera ley de Kepler.
+elaboration: [designed, researched, solutions-verified]

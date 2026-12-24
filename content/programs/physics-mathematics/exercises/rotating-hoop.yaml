@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: variational.rotating-hoop
+title: La cuenta en el aro que gira
+origin: original
+motivation: |
+  Un sistema de un solo grado de libertad que obliga a hacer por separado dos preguntas que suelen confundirse: qué se conserva y qué es
+  la energía.
+objective: Separar conservación y energía, y entender qué mide la función energía cuando un agente externo sostiene un vínculo.
+statement: |
+  Una cuenta de masa $m$ corre sin rozamiento por un aro de radio $a$. El aro está en un plano vertical y un motor lo hace girar
+  alrededor de su diámetro vertical con velocidad angular constante $\Omega$. Medí el ángulo $\theta$ desde el punto más bajo.
+
+  1. Antes de calcular: ¿la energía $T + V$ de la cuenta, medida en el laboratorio, se conserva? Arriesgá una respuesta con un
+     argumento.
+  2. Escribí el lagrangiano y la función energía $h$. ¿Se conserva? ¿Es $T + V$?
+  3. Expresá $T + V - h$ con el momento angular de la cuenta respecto del eje y mostrá que su derivada es la potencia que entrega el
+     motor.
+  4. Hallá las posiciones de equilibrio respecto del aro, decidí cuáles son estables y qué pasa al aumentar $\Omega$.
+  5. Desenchufá el motor: el aro gira libre, con momento de inercia $I$ respecto del eje. Contestá de nuevo el punto 2. ¿Cómo se
+     recupera la situación anterior cuando $I$ es enorme?
+source:
+  edition: goldstein-classical-mechanics/third
+  part: ch02
+  locator: Sistema clásico, el del ejercicio 18. Enunciado propio, con otras preguntas. El ejercicio 21 también contrasta dos funciones energía
+concepts:
+  - { concept: energy-function, treatments: [applied, formal] }
+  - { concept: conjugate-momentum, treatments: [applied] }
+  - { concept: holonomic-constraint, treatments: [applied] }
+prerequisites:
+  - { target: activity:variational.symmetries-and-energy, relation: strict }
+difficulty: moderate
+hints:
+  - El aro empuja a la cuenta también en la dirección perpendicular a su plano. ¿La cuenta se mueve en esa dirección?
+  - |
+    Usá coordenadas esféricas con el azimut dado, $\phi = \Omega t$. La energía cinética tiene un término sin $\dot\theta$. ¿Con qué signo
+    entra en $h$?
+  - "En el punto 3 usá la rapidez de variación del momento angular: torque por velocidad angular es potencia."
+  - Para el equilibrio, escribí $h$ como energía de un problema en una dimensión, con un potencial efectivo que incluya a $\Omega$.
+  - En el punto 5, $\phi$ pasa a ser coordenada, y además es cíclica. Despejá $\dot\phi$ y desarrollá en potencias de $1/I$.
+solution:
+  answer: |
+    $h = \tfrac12ma^2\dot\theta^2 - \tfrac12ma^2\Omega^2\mathrm{sen}^2\theta - mga\cos\theta$ se conserva, pero no es la energía: con
+    $\ell_z$ el momento angular respecto del eje, $T + V = h + \Omega\,\ell_z$, y el motor entrega la potencia $\Omega\,\dot\ell_z$. Si
+    $\Omega^2 > g/a$, el fondo se vuelve inestable y aparece un equilibrio estable en $\cos\theta_0 = g/(a\Omega^2)$. Con el aro libre, la
+    función energía es la energía total y se conserva.
+  reasoning: |
+    **1. Un argumento previo.** Cuando la cuenta se aleja del eje, el aro tiene que acelerarla de costado para que acompañe el giro.
+    Como la cuenta se mueve en esa dirección, esa fuerza hace trabajo. No hay motivo para que $T + V$ se conserve.
+
+    **2. La función energía.** La posición es $(a\,\mathrm{sen}\,\theta\cos\Omega t,\ a\,\mathrm{sen}\,\theta\,\mathrm{sen}\,\Omega t,\
+    -a\cos\theta)$, y entonces
+
+    $$L = \tfrac12ma^2\dot\theta^2 + \tfrac12ma^2\Omega^2\,\mathrm{sen}^2\theta + mga\cos\theta .$$
+
+    Como $h = \dot\theta\,\partial L/\partial\dot\theta - L$,
+
+    $$h = \tfrac12ma^2\dot\theta^2 - \tfrac12ma^2\Omega^2\,\mathrm{sen}^2\theta - mga\cos\theta .$$
+
+    $L$ no contiene $t$, así que $h$ **se conserva**. **No es** $T + V$: el término en $\Omega^2$ tiene el signo cambiado. La razón es que
+    el cambio de coordenadas depende del tiempo, y $T$ deja de ser puramente cuadrática en $\dot\theta$. Que el tiempo haya desaparecido
+    de $L$ no significa que no estuviera en el vínculo.
+
+    **3. La cuenta del motor.** El momento angular respecto del eje es $\ell_z = ma^2\Omega\,\mathrm{sen}^2\theta$, y entonces
+
+    $$T + V - h = ma^2\Omega^2\,\mathrm{sen}^2\theta = \Omega\,\ell_z .$$
+
+    Derivando, con $h$ y $\Omega$ constantes, $\frac{d}{dt}(T + V) = \Omega\,\dot\ell_z$. La gravedad no tiene torque respecto del eje
+    vertical, así que $\dot\ell_z$ es el torque del aro sobre la cuenta. Por $\Omega$, es la potencia que llega desde el motor. Cuando la
+    cuenta se acerca al eje, la potencia es negativa: devuelve energía al motor.
+
+    **4. Equilibrios.** $h$ es la energía de un problema en una dimensión con
+
+    $$U(\theta) = -mga\cos\theta - \tfrac12ma^2\Omega^2\,\mathrm{sen}^2\theta, \qquad
+    U'(\theta) = ma\,\mathrm{sen}\,\theta\left(g - a\Omega^2\cos\theta\right).$$
+
+    Es el potencial que vería alguien montado en el aro, con el término centrífugo. Con $\Omega_c = \sqrt{g/a}$:
+
+    - $\theta = \pi$ es siempre inestable.
+    - $\theta = 0$ es estable si $\Omega < \Omega_c$, con frecuencia $\sqrt{\Omega_c^2 - \Omega^2}$, e inestable si $\Omega > \Omega_c$.
+    - Si $\Omega > \Omega_c$ aparecen $\pm\theta_0$, con $\cos\theta_0 = \Omega_c^2/\Omega^2$. Como
+      $U''(\theta_0) = ma^2\Omega^2\,\mathrm{sen}^2\theta_0 > 0$, son estables, y la frecuencia es $\Omega\,\mathrm{sen}\,\theta_0$.
+
+    En $\Omega = \Omega_c$ se anula $U''(0)$, pero el fondo sigue siendo un mínimo, muy chato: ahí $U$ crece como $\theta^4$.
+
+    **5. Sin motor.** Ahora $\phi$ es una coordenada:
+
+    $$L = \tfrac12ma^2\dot\theta^2 + \tfrac12\left(I + ma^2\,\mathrm{sen}^2\theta\right)\dot\phi^2 + mga\cos\theta .$$
+
+    Las coordenadas ya no dependen del tiempo, $T$ es cuadrática en las velocidades y $h = T + V$, que se conserva. También se
+    conserva $p_\phi = (I + ma^2\,\mathrm{sen}^2\theta)\,\dot\phi$, y por eso $\dot\phi$ cambia cuando la cuenta se mueve.
+
+    Reemplazando $\dot\phi$, la energía es
+    $E = \tfrac12ma^2\dot\theta^2 - mga\cos\theta + \dfrac{p_\phi^2}{2(I + ma^2\mathrm{sen}^2\theta)}$. Con $\Omega = p_\phi/I$ e $I \gg ma^2$,
+
+    $$E = \tfrac12I\Omega^2 + \left[\tfrac12ma^2\dot\theta^2 - mga\cos\theta - \tfrac12ma^2\Omega^2\,\mathrm{sen}^2\theta\right] + O(1/I) .$$
+
+    El corchete es el $h$ del punto 2. O sea: $h$ es lo que queda de la energía total cuando se descuenta la enorme energía constante del
+    volante. El motor hacía ese papel.
+
+    **Control por casos límite.** Con $\Omega \to 0$, $h$ es la energía de un péndulo. Con $\Omega \to \infty$, $\theta_0 \to \pi/2$: la
+    cuenta va al ecuador del aro. Dimensiones: $\sqrt{g/a}$ es una frecuencia y $ma^2\Omega^2$ una energía.
+  verification:
+    status: verified
+    checkedOn: "2026-12-23"
+    sources:
+      - citation: "Physics 110A, Universidad de California en San Diego, notas de curso, capítulo 7: Noether's Theorem"
+        url: https://courses.physics.ucsd.edu/2010/Fall/physics110a/LECTURES/CH07.pdf
+        locator: § 7.3.3, ecuaciones (7.61) a (7.68)
+      - citation: Comprobación numérica propia
+        locator: content/programs/physics-mathematics/checks/rotating-hoop.check.ts
+    note: |
+      Los puntos 2 y 4 coinciden con las notas, salvo una constante en el potencial. Los puntos 3 y 5 se dedujeron acá, y una revisión
+      independiente los rehízo. El programa usa $m = 1{,}3$, $a = 0{,}7$, $g = 9{,}8$ y $\Omega = 1{,}6\,\Omega_c$, con $\theta(0) = 0{,}4$ y
+      $\dot\theta(0) = 0{,}9$, durante 4 s, en unidades SI. Comprueba la ley de Newton en el laboratorio; que $h$ no cambia mientras $T + V$ va
+      de −7,1 a 13,1 J; el trabajo del motor; las dos frecuencias; y, con el aro libre, las cantidades conservadas y que la diferencia con el
+      punto 2 baja como $1/I$.
+frequentMistakes:
+  - Decir que $h$ es la energía porque se conserva, o que no se conserva porque no es la energía.
+  - Decir que el vínculo no hace trabajo porque es liso. No hace trabajo virtual, a tiempo fijo; el trabajo real no es cero.
+  - Poner $+\tfrac12ma^2\Omega^2\mathrm{sen}^2\theta$ en el potencial efectivo.
+  - Olvidar que las posiciones $\pm\theta_0$ existen sólo por encima de $\Omega_c$.
+elaboration: [designed, researched, solutions-verified]

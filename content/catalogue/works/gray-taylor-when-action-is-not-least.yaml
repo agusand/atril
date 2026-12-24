@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: gray-taylor-when-action-is-not-least
+type: paper
+title: When action is not least
+authors: [C. G. Gray, Edwin F. Taylor]
+year: 2007
+verification: &checked
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Primera página del artículo, en el sitio de uno de los autores
+      url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
+editions:
+  - id: ajp
+    designation: American Journal of Physics 75, mayo de 2007
+    language: en
+    url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
+    access: { cost: free, terms: Copia ofrecida en el sitio de Edwin F. Taylor. }
+    note: DOI 10.1119/1.2710480.
+    verification: *checked

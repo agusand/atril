@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: variational.brachistochrone-minimum
+title: La curva más rápida, ¿es de verdad la más rápida?
+origin: original
+motivation: |
+  Johann Bernoulli planteó este problema en 1696, y casi todos los libros lo terminan cuando aparece la cicloide. Acá seguimos desde
+  ahí, y lo que sigue es lo más lindo.
+objective: Separar «cumple la ecuación de Euler» de «es un mínimo», con una demostración completa y una pregunta sobre hasta dónde llega.
+statement: |
+  Una cuenta parte del reposo en $O = (0, 0)$ y desliza sin rozamiento por una curva $y(x)$ hasta $Q = (A, B)$, con $A, B > 0$ y el
+  eje $y$ hacia abajo.
+
+  1. Escribí el tiempo de recorrido como un funcional y hallá su extremal. ¿Hay una y sólo una cicloide del tipo buscado que
+     llegue a $Q$?
+  2. ¿Qué demostraste hasta acá y qué no?
+  3. Demostrá que esa cicloide tarda estrictamente menos que cualquier otra curva $y(x)$ continua, de clase $C^1$ a trozos en
+     $(0, A]$, positiva en $(0, A]$ y con los mismos extremos.
+  4. La longitud de un arco de ecuador, en una esfera de radio 1, también es estacionaria. Si el arco mide $\ell > \pi$, ¿puede haber una
+     prueba como la anterior?
+source:
+  edition: gelfand-fomin-calculus-of-variations/revised-english
+  part: s01
+  locator: segundo ejemplo de problema variacional, pág. 3. Enunciado propio; también es la derivación 1 de Goldstein 2
+concepts:
+  - { concept: euler-lagrange-equation, treatments: [applied, proof] }
+  - { concept: first-variation, treatments: [formal] }
+prerequisites:
+  - { target: activity:variational.euler-equation, relation: strict }
+  - target: concept:cauchy-schwarz-inequality
+    relation: recommended
+    note: En el punto 3, para vectores del plano.
+  - target: concept:convex-function
+    relation: recommended
+    note: En el punto 3. Alcanza con saber que una función convexa queda por encima de sus tangentes.
+difficulty: challenging
+hints:
+  - "Para el punto 1: el integrando no depende de $x$. ¿Qué cantidad es constante?"
+  - "Con la integral primera escrita, parametrizá la curva con $y' = \\cot(\\theta/2)$."
+  - |
+    Para ver que una sola cicloide llega a $Q$, estudiá cómo varía el cociente $x/y$ a lo largo de una; no depende de su tamaño.
+  - |
+    Para el punto 3, la ecuación de Euler no alcanza: hace falta una propiedad del funcional que valga lejos de la extremal. El del tiempo
+    no parece convexo en $y$. Probá con otra función incógnita, $y = z^2/2$, y mirá el integrando como la longitud de un vector del plano.
+  - |
+    Último empujón para el punto 3, y ya es casi toda la prueba: Cauchy–Schwarz para los vectores $(1/z, z')$ y $(1/z_0, z_0')$, y
+    $\frac1z \ge \frac{2}{z_0} - \frac{z}{z_0^2}$. Encadenalas y usá la ecuación de Euler de $z_0$.
+  - |
+    Para el punto 4, describí una curva vecina por su latitud, $\psi = \epsilon\,\mathrm{sen}(k\pi s/\ell)$, y desarrollá la longitud a segundo
+    orden en $\epsilon$.
+solution:
+  answer: |
+    La extremal es la cicloide $x = r(\theta - \mathrm{sen}\,\theta)$, $y = r(1 - \cos\theta)$, única para cada $Q$, con tiempo
+    $\sqrt{r/g}\;\theta_Q$. Es el mínimo absoluto entre las curvas admitidas, porque con $y = z^2/2$ el integrando es una función
+    convexa. En la esfera una prueba así es imposible: pasada media vuelta, el arco sigue siendo estacionario y hay curvas vecinas más cortas.
+  reasoning: |
+    **1. La extremal.** La energía da $v = \sqrt{2gy}$, y entonces
+
+    $$T[y] = \frac{1}{\sqrt{2g}}\int_0^A \sqrt{\frac{1 + y'^2}{y}}\;dx .$$
+
+    El integrando no depende de $x$. La integral primera $F - y'F_{y'} = C$ queda $y\,(1 + y'^2) = 2r$, con $r > 0$ constante.
+    Poniendo $y' = \cot(\theta/2)$ resulta $y = 2r\,\mathrm{sen}^2(\theta/2) = r(1 - \cos\theta)$, y de $dx = dy/y'$ sale
+    $dx = r(1 - \cos\theta)\,d\theta$. Con $x = 0$ en $\theta = 0$,
+
+    $$x = r(\theta - \mathrm{sen}\,\theta), \qquad y = r(1 - \cos\theta), \qquad 0 < \theta < 2\pi .$$
+
+    La recta $y = 2r$ también cumple la integral primera, pero no la ecuación de Euler: apareció al multiplicar por $y'$.
+
+    *Una sola llega a $Q$.* El cociente $R(\theta) = \dfrac{\theta - \mathrm{sen}\,\theta}{1 - \cos\theta}$ no depende de $r$. Su
+    derivada tiene el signo de
+
+    $$(1 - \cos\theta)^2 - (\theta - \mathrm{sen}\,\theta)\,\mathrm{sen}\,\theta
+    = 4\,\mathrm{sen}\tfrac\theta2\left(\mathrm{sen}\tfrac\theta2 - \tfrac\theta2\cos\tfrac\theta2\right) > 0,$$
+
+    porque $\mathrm{sen}\,u - u\cos u$ vale 0 en $u = 0$ y su derivada, $u\,\mathrm{sen}\,u$, es positiva en $(0, \pi)$. Así, $R$ crece de
+    0 a $\infty$ y toma el valor $A/B$ una sola vez, en $\theta_Q$. Después, $r = B/(1 - \cos\theta_Q)$.
+
+    *El tiempo.* Como $ds = 2r\,\mathrm{sen}(\theta/2)\,d\theta$ y $v = 2\sqrt{gr}\,\mathrm{sen}(\theta/2)$, queda
+    $dt = \sqrt{r/g}\,d\theta$ y $T = \sqrt{r/g}\;\theta_Q$.
+
+    **2. Qué está demostrado.** Que *si* hay un mínimo entre las curvas suaves, tiene que ser esa cicloide. No que exista un mínimo,
+    ni que la cicloide lo sea.
+
+    **3. Es el mínimo.** Sea $y = z^2/2$, con $z > 0$. Como $y' = zz'$,
+
+    $$\sqrt{2g}\;T = \sqrt2\int_0^A N\,dx, \qquad N = \sqrt{\frac{1}{z^2} + z'^2}\,.$$
+
+    $N$ es la longitud del vector $(1/z, z')$. Llamamos $z_0$ y $N_0$ a los de la cicloide. Por Cauchy–Schwarz,
+
+    $$N\,N_0 \ge \frac{1}{z}\,\frac{1}{z_0} + z'z_0' .$$
+
+    Además, $\dfrac1z \ge \dfrac{2}{z_0} - \dfrac{z}{z_0^2}$, porque equivale a $(z - z_0)^2 \ge 0$. Con $\eta = z - z_0$, las dos juntas
+    dan
+
+    $$N \ge N_0 - \frac{\eta}{z_0^3N_0} + \frac{z_0'\,\eta'}{N_0}
+    = N_0 + \frac{\partial N_0}{\partial z_0}\,\eta + \frac{\partial N_0}{\partial z_0'}\,\eta' .$$
+
+    La cicloide cumple la ecuación de Euler también en la variable $z$, así que los dos últimos términos suman
+    $\frac{d}{dx}\!\left(\frac{z_0'}{N_0}\,\eta\right)$. Integrando entre $\varepsilon$ y $A$ y usando $\eta(A) = 0$,
+
+    $$\int_\varepsilon^A N\,dx \ge \int_\varepsilon^A N_0\,dx - \frac{z_0'(\varepsilon)}{N_0(\varepsilon)}\,\eta(\varepsilon) .$$
+
+    Como $|z_0'/N_0| \le 1$ y $\eta(\varepsilon) \to 0$, al hacer $\varepsilon \to 0$ queda $T[y] \ge T[y_0]$. Integramos desde
+    $\varepsilon$ porque en el origen el integrando no está acotado.
+
+    Si hay igualdad, tiene que haberla en casi todo punto en $\frac1z \ge \frac2{z_0} - \frac z{z_0^2}$, o sea $z = z_0$. Por
+    continuidad, es la misma curva. $\blacksquare$
+
+    Fijate qué se usó: la ecuación de Euler y que $N$ es convexa en $(z, z')$. Con convexidad, estacionario **sí** implica mínimo, y
+    de paso queda probado que el mínimo existe.
+
+    **4. La esfera.** No puede haberla, porque el arco no es un mínimo. Una curva cercana al ecuador, con latitud $\psi(s)$, mide
+
+    $$\int_0^\ell\sqrt{\psi'^2 + \cos^2\psi}\;ds = \ell + \tfrac12\int_0^\ell\left(\psi'^2 - \psi^2\right)ds + \cdots$$
+
+    Con $\psi = \epsilon\,\mathrm{sen}(k\pi s/\ell)$ el término cuadrático vale $\tfrac14\epsilon^2\ell\left(k^2\pi^2/\ell^2 - 1\right)$. Si
+    $\ell > \pi$, es negativo para $k = 1$ y positivo para $k > \ell/\pi$: hay curvas vecinas más cortas y otras más largas.
+
+    Que el integrando no sea convexo en $\psi$ no alcanza como explicación: tampoco lo era el del tiempo en $y$. Lo que dice el cálculo es
+    más fuerte: ninguna otra variable lo va a volver convexo. En la mecánica, la misma cuenta aparece con el oscilador.
+
+    **Control por casos límite.** Si $A \to 0$, entonces $\theta_Q \to 0$, $B \approx r\theta_Q^2/2$ y $T \to \sqrt{2B/g}$, la caída libre. Si
+    $A \gg B$, entonces $\theta_Q \to 2\pi$: la curva baja muy por debajo de $Q$ y vuelve a subir. Con $A = B = 1$ m y
+    $g = 9{,}8$ m/s², la cicloide tarda 0,583 s y la recta 0,639 s. Dimensiones: $\sqrt{r/g}$ es un tiempo.
+  verification:
+    status: verified
+    checkedOn: "2026-12-23"
+    sources:
+      - citation: "Eric A. Carlen, Note on the Brachistochrone Problem, Rutgers University, 2013"
+        url: https://sites.math.rutgers.edu/~carlen/292S13/brach.pdf
+        locator: ecuaciones (2.1) a (2.6) y teorema 3.1
+      - citation: "C. G. Gray y E. F. Taylor, When action is not least, 2007"
+        url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
+        locator: sección II, círculos máximos
+      - citation: Comprobación numérica propia
+        locator: content/programs/physics-mathematics/checks/brachistochrone-minimum.check.ts
+    note: |
+      La extremal, el tiempo y que sea mínima coinciden con Carlen, que usa otra demostración y admite curvas más generales. La prueba por
+      convexidad es de acá, y una revisión independiente la rehízo. El programa usa $g = 9{,}8$ y $(A, B)$ = (1; 1), (1; 0,3) y (4; 1):
+      comprueba la ecuación de Euler, el tiempo por cuadratura, que 20 curvas perturbadas al azar en cada caso tardan más, la desigualdad del
+      punto 3 en 20 000 puntos al azar y, en la esfera, el cambio de longitud con $\epsilon = 0{,}1$.
+frequentMistakes:
+  - Dar por terminado el problema al encontrar la cicloide.
+  - Aceptar $y = 2r$ como extremal porque cumple la integral primera.
+  - Integrar por partes hasta $x = 0$ sin mirar que ahí el integrando no está acotado.
+  - Creer que en la esfera el arco largo es un máximo. Con una variación bien ondulada la longitud aumenta.
+elaboration: [designed, researched, solutions-verified]

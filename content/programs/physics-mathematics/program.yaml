@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/program.schema.json
+format: 1
+kind: program
+id: physics-mathematics
+version: 0.1.0
+title: Física y Matemática
+description: |
+  Un recorrido de lectura por la física teórica y la matemática que la sostiene. Por ahora contiene una sola unidad, la de
+  principios variacionales, dentro de la etapa de mecánica analítica.
+disciplines: [Física, Matemática]
+pedagogy:
+  generalObjectives:
+    - Comprender las teorías físicas con su formalismo completo, y no sólo sus resultados.
+    - Estudiar la matemática también por sí misma, con definiciones y demostraciones.
+  entryProfile: |
+    Alguien que cursó los primeros años de física o matemática, los recuerda con óxido y puede leer textos universitarios en
+    español y en inglés.
+  priorKnowledge:
+    - Cálculo en una y varias variables, álgebra lineal y ecuaciones diferenciales, aunque haya que refrescarlos.
+    - Mecánica, electromagnetismo y termodinámica de los primeros años.
+  competencies:
+    - Seguir y reconstruir demostraciones y derivaciones.
+    - Reconocer hipótesis, aproximaciones y límites de validez.
+    - Relacionar teorías y formulaciones distintas de un mismo sistema.
+  modality: |
+    Lectura de libros con lápiz y papel. Cada lectura propone algo para intentar antes, pocas preguntas para tener presentes y una
+    reconstrucción al cerrar el libro. Los ejercicios son pocos, integradores y optativos.
+  studyLanguages: [es, en]
+  emphasis: { theory: central, practice: optional }
+  bibliographicPreferences: Libros completos y rigurosos, aunque sean difíciles. Un solo recorrido principal, sin listas de alternativas.
+  selectionCriteria: |
+    Un tema se lee dos veces sólo si la segunda aporta profundidad, otra formulación o conocimientos nuevos. Los ejercicios se eligen
+    por lo que revelan, no por cantidad.
+  constraints:
+    - Un solo libro activo por vez. Se cambia de libro al terminar un bloque, nunca en medio de un argumento.
+    - Todo dato bibliográfico lleva su estado de verificación.
+  scope: |
+    De la mecánica clásica a las teorías contemporáneas. No se propone entrenar la resolución rápida de problemas: quien sólo lee
+    aprende a seguir y juzgar soluciones mejor que a producirlas.
+  tutorInstructions: |
+    Una pregunta por vez. Dejá que el estudiante intente antes de mostrar una pista o una respuesta. No felicites una respuesta
+    vaga: pedí el paso que falta. No uses formalismos que la ruta todavía no presentó, salvo que te los pidan, y en ese caso avisá
+    que son un adelanto. Decí qué parte de tu evaluación es segura y cuál no.
+evidence:
+  evaluationStrategy: |
+    Conversaciones parecidas a un buen examen oral y preguntas diferidas. Se registran observaciones con fecha: qué se mostró, con
+    qué ayuda y cuánto tiempo después de leer. No se usan porcentajes.
+  progressionRules: Quien estudia decide cuándo avanzar. Las evaluaciones informan; no bloquean ni generan deuda.
+  dimensions:
+    - dimension: conceptual-understanding
+      expectations: Dice qué afirma una teoría y qué no, sin apoyarse en la fórmula.
+    - dimension: formal-understanding
+      expectations: Reconstruye una demostración y señala dónde entra cada hipótesis.
+    - { dimension: explanation }
+    - { dimension: application }
+    - dimension: connection
+      expectations: Reconoce la misma estructura en dos libros o en dos teorías.
+    - dimension: reasoning
+      expectations: Distingue lo que se demuestra de lo que se supone y de lo que se mide.
+    - { dimension: long-term-retention }
+areas:
+  - id: physics
+    level: Disciplina
+    title: Física
+    areas:
+      - id: analytical-mechanics
+        level: Materia
+        title: Mecánica analítica
+        areas:
+          - id: variational-principles
+            level: Unidad
+            title: Principios variacionales
+            activities:
+              - variational.hamilton-principle
+              - variational.goldstein-constraints
+              - variational.symmetries-and-energy
+              - variational.noether-theorem
+              - variational.unit-closing
+  - id: mathematics
+    level: Disciplina
+    title: Matemática
+    areas:
+      - id: calculus-of-variations
+        level: Materia
+        title: Cálculo de variaciones
+        activities:
+          - variational.functionals-and-first-variation
+          - variational.euler-equation
+          - variational.several-functions-and-constraints
+          - variational.noether-theorem
+route:
+  stages:
+    - id: analytical-mechanics
+      title: Mecánica analítica
+      purpose: |
+        Reformular la mecánica con principios variacionales, simetrías y espacio de fases. Es el lenguaje de casi todo lo que sigue:
+        cuántica, mecánica estadística, campos y relatividad general.
+      prerequisites:
+        - { target: concept:newtons-second-law, relation: strict, treatments: [applied] }
+        - { target: concept:differential-equations, relation: strict, treatments: [applied] }
+        - target: part:goldstein-classical-mechanics/third/ch01-s3
+          relation: strict
+          note: Vínculos. Es parte de esta etapa y todavía no está escrito como actividad.
+        - target: part:goldstein-classical-mechanics/third/ch01-s4
+          relation: strict
+          note: D'Alembert y las ecuaciones de Lagrange. Mismo caso.
+      steps:
+        - activity: variational.functionals-and-first-variation
+          note: |
+            La unidad supone leídas las secciones 1.3 y 1.4 de Goldstein, que este programa todavía no tiene como paso. Se empieza por
+            Gelfand–Fomin para que la matemática llegue antes que la física.
+        - activity: variational.euler-equation
+        - activity: variational.several-functions-and-constraints
+          note: Último tramo de Gelfand–Fomin por ahora. Recién al terminarlo se abre Goldstein.
+        - activity: variational.hamilton-principle
+        - activity: variational.goldstein-constraints
+        - activity: variational.symmetries-and-energy
+        - activity: variational.noether-theorem
+          note: Texto propio. Cubre lo que las dos lecturas dejan para más adelante.
+        - activity: variational.unit-closing
+          optional: true
+      elaboration: [designed, researched, bibliography-selected]
+      reviews:
+        - reviewer: Agente revisor de física y matemática
+          reviewedOn: "2026-12-23"
+          note: Unidad de principios variacionales, antes de la ronda de correcciones. No tuvo acceso a los libros.
+        - reviewer: Agente revisor de física y matemática
+          reviewedOn: "2026-12-23"
+          note: Segunda lectura, sólo de las cinco deducciones agregadas en las correcciones.
+        - reviewer: Agente revisor de fuentes y enseñanza
+          reviewedOn: "2026-12-23"
+          note: La misma unidad, antes de las correcciones. No rehízo las cuentas ni vio los libros.
+      verification:
+        status: unverified
+        note: |
+          Sólo están escritos los pasos de la unidad de principios variacionales, que corresponden a los bloques 3 y 4 de la etapa, y del
+          bloque 4 sólo el capítulo 2 de Goldstein. El orden es un criterio de diseño, contrastado con el contenido de los dos libros.
+elaboration: [designed]

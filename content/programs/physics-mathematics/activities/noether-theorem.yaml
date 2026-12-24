@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: variational.noether-theorem
+type: proof
+title: El teorema de Noether, con todas sus hipótesis
+summary: El enunciado y la demostración que las lecturas de esta unidad dejan afuera, y en qué se diferencian de las versiones de los dos libros.
+objectives:
+  - Enunciar el teorema sin omitir hipótesis y demostrarlo en una página.
+  - Encontrar la cantidad conservada que le corresponde a una simetría.
+  - Decir qué versión dan Gelfand–Fomin 20 y Goldstein 2.6, y qué deja afuera cada una.
+motivation: |
+  Goldstein 2.6 remite a 13.7, un capítulo sobre campos, y Gelfand–Fomin demuestra el teorema en el capítulo 4. No hace falta
+  esperar: con la ecuación de Euler y la regla de la cadena alcanza. Este texto ocupa el lugar de esa sección.
+instructions: |
+  **Antes de leer.** Una partícula libre se ve igual desde un tren con velocidad constante. ¿Es invariante su lagrangiano al pasar de un
+  sistema al otro? Hacé la cuenta y fijate qué clase de cambio aparece.
+
+  ### Las definiciones
+
+  Sea $L(q, \dot q, t)$ de clase $C^2$, con coordenadas independientes $q = (q_1, \dots, q_n)$ y $p_i = \partial L/\partial\dot q_i$.
+  Los productos como $p\cdot\xi$ son sumas en $i$.
+
+  Una **familia diferenciable de transformaciones** es una función $h_s(q, t)$ de clase $C^2$ en $(s, q, t)$, para $|s|$ chico, con
+  $h_0(q, t) = q$. Lleva el camino $q(t)$ a $q_s(t) = h_s(q(t), t)$, con velocidad
+
+  $$\dot q_s = \frac{\partial h_s}{\partial q}\,\dot q + \frac{\partial h_s}{\partial t}.$$
+
+  Su **generador** es $\xi(q, t) = \left.\partial_s h_s(q, t)\right|_{s=0}$. La familia es una **simetría salvo derivada total** si existe
+  $F_s(q, t)$, de clase $C^2$ en $(s, q, t)$, tal que
+
+  $$L(h_s(q, t), \dot q_s, t) = L(q, \dot q, t) + \frac{\partial F_s}{\partial q}\cdot\dot q + \frac{\partial F_s}{\partial t}
+  \tag{1}$$
+
+  para todos los $q$, $\dot q$, $t$ y cada $s$. Si $F_s = 0$, es estricta. Llamamos $G = \left.\partial_s F_s\right|_{s=0}$.
+
+  ### El teorema
+
+  > Si $h_s$ es una simetría salvo derivada total de $L$ y $q(t)$ cumple las ecuaciones de Euler–Lagrange, entonces
+  > $I = p\cdot\xi - G$ es constante a lo largo de $q(t)$.
+
+  **Demostralo antes de seguir.** Derivá (1) respecto de $s$ en $s = 0$ y, recién al final, usá las ecuaciones de movimiento. Son menos
+  de diez renglones. Mientras lo hacés:
+
+  1. ¿Por qué hace falta que $h_0$ sea la identidad? ¿Qué pasa con una reflexión?
+  2. ¿En qué único renglón usaste las ecuaciones de movimiento?
+  3. ¿Qué $\xi$, qué $G$ y qué $I$ da el tren?
+
+  Con la prueba hecha, o cuando te trabes, abrí la explicación. Buen lugar para parar: al terminar la demostración. La energía y la
+  comparación con los libros pueden ser otra sesión.
+
+  **Al cerrar.** Tapá todo y reconstruí el enunciado con sus hipótesis.
+debrief: |
+  ### La demostración
+
+  Derivamos (1) en $s = 0$. Como $h_s$ es $C^2$, las derivadas en $s$ conmutan con las de $q$ y $t$, y para todos los $q$, $\dot q$, $t$
+
+  $$\frac{\partial L}{\partial q}\cdot\xi + p\cdot\left(\frac{\partial\xi}{\partial q}\,\dot q + \frac{\partial\xi}{\partial t}\right)
+  = \frac{\partial G}{\partial q}\cdot\dot q + \frac{\partial G}{\partial t}. \tag{2}$$
+
+  Ahora elegimos un camino que cumple las ecuaciones. Sobre él $\partial L/\partial q = \dot p$, el paréntesis es la derivada de
+  $\xi(q(t), t)$ y el segundo miembro, la de $G(q(t), t)$. Entonces
+
+  $$\dot p\cdot\xi + p\cdot\frac{d\xi}{dt} = \frac{dG}{dt}, \qquad\text{o sea}\qquad \frac{d}{dt}\left(p\cdot\xi - G\right) = 0.
+  \qquad\blacksquare$$
+
+  Sólo se usó (2): alcanza con que la simetría valga a primer orden en $s$.
+
+  ### Dónde entró cada hipótesis
+
+  - *La familia pasa por la identidad y es diferenciable:* para derivar en $s = 0$. Una reflexión no da nada por este camino.
+  - *Vale para todo $q$, $\dot q$, $t$, y $F_s$ no depende de $\dot q$:* trabajan juntas. Si pidiéramos la igualdad sólo sobre las
+    soluciones y además dejáramos que $F_s$ dependiera de $\dot q$, no diría nada: sobre las soluciones, una transformación cualquiera
+    cambia $L$, a primer orden, en $\frac{d}{dt}(p\cdot\xi)$. La «cantidad conservada» sería $p\cdot\xi - p\cdot\xi = 0$.
+  - *Euler–Lagrange:* sólo en $\partial L/\partial q = \dot p$. Con un vínculo no holónomo, $\dot p = \partial L/\partial q + \lambda a$, y
+    queda $\dot I = \lambda\,a\cdot\xi$. $I$ se conserva si $\xi$ es un desplazamiento permitido, $a\cdot\xi = 0$; si no, el argumento no
+    alcanza.
+
+  ### Tres ejemplos
+
+  - **El tren.** Con $L = \tfrac12 m\dot x^2$ y $h_s = x + st$, resulta $L(\dot x + s) = L + \frac{d}{dt}\left(msx + \tfrac12 ms^2t\right)$. Entonces
+    $\xi = t$, $G = mx$ e $I = pt - mx$. Que $I$ sea constante significa que $x = x_0 + (p/m)\,t$.
+  - **Coordenada cíclica.** Si $q_j$ no aparece en $L$, sumarle $s$ da $G = 0$ e $I = p_j$.
+  - **Rotación.** Si $V$ es invariante, girar alrededor de $\hat e$ da $\xi_a = \hat e\times\mathbf r_a$ e
+    $I = \hat e\cdot\sum_a \mathbf r_a\times\mathbf p_a$. No hizo falta un ángulo entre las coordenadas.
+
+  ### ¿Y la energía?
+
+  Correr el tiempo no es una $h_s(q, t)$. La salida corta es la de Goldstein 2.7: $\dot h = -\partial L/\partial t$, con
+  $h = p\cdot\dot q - L$. La general admite también $t \to t + s\,\tau(q, t)$ a primer orden y pide que $L\,dt$ cambie en una diferencial
+  total. Para todos los $q$, $\dot q$, $t$,
+
+  $$\frac{\partial L}{\partial t}\,\tau + \frac{\partial L}{\partial q}\cdot\xi
+  + p\cdot\left(\dot\xi - \dot q\,\dot\tau\right) + L\,\dot\tau = \dot G, \tag{3}$$
+
+  donde $\dot\xi$ abrevia $\frac{\partial\xi}{\partial q}\dot q + \frac{\partial\xi}{\partial t}$, y lo mismo $\dot\tau$ y $\dot G$. Sobre una
+  solución, $\partial L/\partial q = \dot p$ y $\partial L/\partial t = -\dot h$, y (3) dice que se conserva
+
+  $$I = p\cdot\xi - h\,\tau - G .$$
+
+  Con $\xi = 0$, $\tau = 1$ y $L$ sin tiempo explícito sale $-h$, y por lo tanto se conserva $h$.
+
+  ### Los dos libros
+
+  | | Transformaciones | Qué pide | Qué deja afuera |
+  | --- | --- | --- | --- |
+  | Este texto | de $q$ y $t$, sin $\dot q$ | $L\,dt$ invariante salvo diferencial total | las que dependen de $\dot q$ |
+  | Gelfand–Fomin 20 | de $x$ e $y$; pueden depender de $y'$ | invariancia estricta en todo intervalo | el cambio de sistema inercial en su forma habitual |
+  | Goldstein 2.6 | correr una coordenada | que no aparezca en $L$ | simetrías que ninguna de tus coordenadas muestra |
+  | Goldstein 13.7 | de campos, espacio y tiempo | invariancia de forma y de la integral | la divergencia: la menciona y no la incluye |
+
+  ### Lo que el teorema no dice
+
+  Que toda simetría de las *ecuaciones* dé una cantidad conservada, ni que esa cantidad sea independiente del tiempo: $pt - mx$ no lo es.
+
+  **Qué experimento lo sostiene.** Ninguno: es un teorema. Lo que se mide es si un sistema tiene la simetría.
+resources:
+  - edition: gelfand-fomin-calculus-of-variations/revised-english
+    parts: [s20]
+    role: supplementary
+    note: |
+      Optativo ahora; se lee más adelante en esta misma etapa. La demostración usa una fórmula de la sección 13, así que tomala como
+      dada o esperá al capítulo 3.
+    verification: &versions
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+          locator: § 20, págs. 79–83
+        - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
+          locator: § 2.6, págs. 55–61, y § 13.7, págs. 589–596
+      note: Se cotejaron los enunciados y sus hipótesis.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch13-s7]
+    role: supplementary
+    note: Optativo, sólo para espiar. Está escrito para campos y vuelve en la etapa de relatividad y campos.
+    verification: *versions
+prerequisites:
+  - target: activity:variational.symmetries-and-energy
+    relation: strict
+    note: Juicio de quien escribe. La prueba necesita sólo $p$ y las ecuaciones de Lagrange; lo demás le da sentido.
+  - target: part:gelfand-fomin-calculus-of-variations/revised-english/s09
+    relation: strict
+    note: Juicio de quien escribe. La observación 1 trata de integrandos equivalentes.
+  - target: part:gelfand-fomin-calculus-of-variations/revised-english/s20
+    relation: deepened-later
+concepts:
+  - { concept: noether-theorem, treatments: [formal, proof, applied] }
+  - { concept: conjugate-momentum, treatments: [formal] }
+connections:
+  later:
+    - target: part:goldstein-classical-mechanics/third/ch13-s7
+      note: En teoría de campos, cada simetría continua da una corriente conservada en lugar de un número.
+understandingCriteria:
+  - Podés demostrar el teorema y decir dónde entra cada hipótesis.
+  - Podés distinguir una simetría de las ecuaciones de una simetría del lagrangiano.
+difficulty: challenging
+exercises: [variational.symmetries-with-a-catch]
+elaboration: [designed, researched, bibliography-selected, chapters-verified, exercises-included, solutions-verified]
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: "Theoretical Mechanics, notas de curso, Lecture 3: Hamilton's principle and Noether's theorem"
+      url: https://matfiz.github.io/mechanika/en/lectures/3/
+      locator: definiciones 3.12 y 3.13, teorema 3.14 y ejemplos
+    - citation: Revisión independiente de física y matemática
+      locator: odd/research/review-unit-physics-and-mathematics.md
+  note: |
+    El teorema y su prueba coinciden con el 3.14, con regularidad algo más débil: acá la familia es $C^2$ y allá $C^3$. Alcanza con $C^2$,
+    porque sólo se intercambian dos derivadas. La versión (3) y el caso con vínculo no holónomo no están en esa fuente: se dedujeron
+    acá, y la revisión rehízo la primera por su cuenta y propuso la segunda.

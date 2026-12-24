@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: variational.euler-equation
+type: reading
+title: La ecuación de Euler y lo que no dice
+summary: De la primera variación a una ecuación diferencial, con extremos fijos y libres, y con una condición que es sólo necesaria.
+objectives:
+  - Deducir la ecuación de Euler e indicar qué hipótesis entra en cada paso.
+  - Usar una integral primera sin inventar soluciones.
+  - Explicar de dónde salen las condiciones naturales cuando un extremo queda libre.
+motivation: |
+  Es la ecuación que en mecánica va a llevar el nombre de Lagrange. Conviene conocerla primero sin física, para distinguir lo que
+  se demuestra de lo que la naturaleza parece hacer.
+instructions: |
+  **Antes de leer.** Con los lemas de la lectura anterior ya tenés todo. Intentá deducir la ecuación para
+  $J[y] = \int_a^b F(x, y, y')\,dx$ con $y(a)$ e $y(b)$ fijos. Si te trabás, anotá el paso exacto y buscalo en el texto.
+
+  **Mientras leés.**
+
+  1. La nota 7 (pág. 15) dice que la existencia de $\frac{d}{dx}F_{y'}$ no se supone. Muchos libros integran por partes
+     $F_{y'}h'$. ¿Qué están suponiendo?
+  2. En el caso 2, para llegar a $F - y'F_{y'} = C$ se multiplica la ecuación por $y'$. ¿Qué soluciones de más puede agregar ese
+     paso?
+  3. El autor dice que muchas veces la existencia de un extremo es clara por el sentido físico o geométrico. ¿Qué parte de una
+     demostración está reemplazando esa frase?
+
+  **Dónde parar.** Al final del capítulo 1.
+
+  **Al cerrar el libro.** Rehacé la deducción completa sin mirar. Si vas a retener una sola, que sea esta: casi todo lo demás son
+  variaciones suyas.
+debrief: |
+  **Las preguntas.** (1) Que $F_{y'}$ se puede derivar a lo largo de la curva, algo que se cumple si $y$ tiene derivada segunda.
+  El lema 4 lo demuestra en lugar de pedirlo. (2) Las constantes: si $y' = 0$, la ecuación multiplicada por $y'$ se cumple sola. Hay
+  que volver y probarlas en la ecuación original. (3) Que el mínimo existe y está entre las curvas suaves. La superficie de
+  revolución muestra que puede no estar.
+
+  **Dónde suele estar el hueco de tu deducción.** En pasar de «la integral vale cero» a «el integrando vale cero». Sólo está
+  permitido porque $h$ es cualquiera, y eso es el lema.
+resources:
+  - edition: gelfand-fomin-calculus-of-variations/revised-english
+    parts: [s04, s06, s07, s08]
+    attention:
+      - parts: [s04]
+        note: |
+          El ejemplo 2, la superficie de revolución: según dónde estén los puntos hay una catenaria, dos o ninguna. Resolver la
+          ecuación no es resolver el problema.
+      - parts: [s06]
+        note: Con un extremo libre, la propia condición $\delta J = 0$ fija el dato que falta, $F_{y'} = 0$.
+      - parts: [s07]
+        note: Leela aunque parezca un desvío. La derivada variacional se usa en las pruebas de las secciones 8 y 12.
+    skippable:
+      - parts: [s05]
+        note: |
+          Varias variables independientes. Perdés las superficies mínimas y el primer contacto con las ecuaciones de campo, que
+          vuelven en la etapa de relatividad y campos.
+      - parts: [s04]
+        note: La fórmula del caso 4 y el teorema de Bernstein. Ninguno se usa en esta unidad.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+          locator: §§ 4 a 8, págs. 14–31, y § 12 para el uso de la derivada variacional
+      note: Se cotejó lo que se dice del contenido. La selección es un juicio.
+prerequisites:
+  - target: activity:variational.functionals-and-first-variation
+    relation: strict
+    note: La deducción usa el teorema 2 y el lema 4 de la sección 3.
+    verification: &s04
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+          locator: § 4.1, pág. 15, para los resultados previos, y § 4.2, págs. 18–21, para las ecuaciones que se integran
+  - target: concept:differential-equations
+    relation: strict
+    treatments: [applied]
+    note: Los ejemplos separan variables y ajustan constantes con datos en dos puntos.
+    verification: *s04
+  - target: concept:second-variation
+    relation: deepened-later
+    note: Allí se decide si una extremal es de verdad un mínimo.
+concepts:
+  - { concept: euler-lagrange-equation, treatments: [formal, proof, applied] }
+  - { concept: first-variation, treatments: [formal] }
+connections:
+  earlier:
+    - target: concept:differential-equations
+      note: |
+        Un problema de valores iniciales suele tener una solución. Acá los datos están en los dos extremos, y puede haber una, varias
+        o ninguna.
+  later:
+    - target: activity:variational.symmetries-and-energy
+      note: La integral primera $F - y'F_{y'} = C$ es, salvo el signo, la función energía de Goldstein.
+understandingCriteria:
+  - Podés deducir la ecuación y decir cuánta regularidad le pediste a la curva.
+  - Podés explicar por qué una extremal puede no ser un mínimo y por qué puede no haber mínimo.
+difficulty: moderate
+exercises: [variational.brachistochrone-minimum]
+elaboration:
+  [designed, researched, bibliography-selected, chapters-verified, prerequisites-reviewed, exercises-included, solutions-verified]

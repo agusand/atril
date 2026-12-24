@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../packages/academic-content/schemas/concepts.schema.json
+format: 1
+kind: concepts
+concepts:
+  - id: integration-by-parts
+    name: Integración por partes
+    description: Pasar una derivada de un factor al otro dentro de una integral, a cambio de un término de borde.
+  - id: multivariable-differentiation
+    name: Diferenciación en varias variables
+    description: Derivadas parciales, regla de la cadena y aproximación lineal de una función de varias variables.
+  - id: differential-equations
+    name: Ecuaciones diferenciales ordinarias
+    description: Qué es resolver una ecuación diferencial, con qué datos queda determinada la solución y cómo se separan variables.
+  - id: constrained-extrema
+    name: Extremos condicionados y multiplicadores de Lagrange
+    description: |
+      Extremos de una función de varias variables sujetos a condiciones: en el extremo, el gradiente de la función es
+      combinación de los gradientes de las condiciones.
+    dependsOn: [multivariable-differentiation]
+  - id: cauchy-schwarz-inequality
+    name: Desigualdad de Cauchy–Schwarz
+    description: El producto escalar de dos vectores no supera al producto de sus longitudes, con igualdad sólo si son paralelos.
+  - id: convex-function
+    name: Función convexa
+    description: Función cuyo gráfico queda por encima de todos sus planos tangentes, y donde por eso todo punto estacionario es un mínimo.
+  - id: functional
+    name: Funcional
+    description: Regla que asigna un número a cada función o curva de una clase dada, por ejemplo su longitud.
+    verification: &gf
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "I. M. Gelfand y S. V. Fomin, Calculus of Variations, Revised English Edition, Prentice-Hall, 1963"
+          locator: capítulos 1 y 2
+  - id: function-space
+    name: Espacio normado de funciones
+    description: |
+      Espacio cuyos puntos son funciones, con una norma que dice cuándo dos de ellas están cerca. Según la norma mire o no
+      las derivadas, cambia qué funcionales son continuos y qué significa ser un extremo.
+    verification: *gf
+  - id: first-variation
+    name: Primera variación
+    description: Parte lineal principal del incremento de un funcional. Se anula en todo extremo.
+    dependsOn: [functional, function-space]
+    verification: *gf
+  - id: euler-lagrange-equation
+    name: Ecuación de Euler–Lagrange
+    aliases: [Ecuación de Euler, "Euler's equation"]
+    description: |
+      Condición diferencial $F_y - \frac{d}{dx}F_{y'} = 0$ que cumple toda curva donde la primera variación de
+      $\int F(x, y, y')\,dx$ se anula con extremos fijos. Es necesaria para un extremo, no suficiente.
+    dependsOn: [first-variation]
+    verification: *gf
+  - id: variational-constraints
+    name: Problemas variacionales con condiciones
+    description: |
+      Extremos de un funcional entre curvas que cumplen una condición: integral, con un multiplicador constante, o punto a
+      punto, con un multiplicador que es función.
+    dependsOn: [euler-lagrange-equation, constrained-extrema]
+    verification: *gf
+  - id: second-variation
+    name: Segunda variación y condiciones suficientes
+    description: Parte cuadrática del incremento de un funcional, con la que se decide si una curva estacionaria es un mínimo.
+    dependsOn: [first-variation]

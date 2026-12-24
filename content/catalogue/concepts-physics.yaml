@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../packages/academic-content/schemas/concepts.schema.json
+format: 1
+kind: concepts
+concepts:
+  - id: newtons-second-law
+    name: Segunda ley de Newton
+    description: La fuerza neta sobre un cuerpo es la variación de su momento por unidad de tiempo, en un sistema inercial.
+  - id: keplers-laws
+    name: Leyes de Kepler
+    description: |
+      Tres regularidades del movimiento planetario: órbitas elípticas con el Sol en un foco, áreas iguales en tiempos
+      iguales, y $T^2$ proporcional a $a^3$.
+  - id: generalized-coordinates
+    name: Coordenadas generalizadas
+    description: Parámetros independientes que fijan la configuración de un sistema una vez descontados sus vínculos holónomos.
+  - id: holonomic-constraint
+    name: Vínculo holónomo
+    description: |
+      Condición que se puede escribir como $f(q, t) = 0$, sin velocidades. Una condición con velocidades también es
+      holónoma si se puede integrar hasta esa forma.
+    verification: &gps
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "H. Goldstein, C. Poole y J. Safko, Classical Mechanics, 3.ª ed., en su reimpresión india de 2011"
+          locator: secciones 1.3 y 2.1 a 2.7
+  - id: nonholonomic-constraint
+    name: Vínculo no holónomo
+    description: |
+      Condición sobre el movimiento que no se puede llevar a la forma $f(q, t) = 0$, como la de un disco que rueda sin
+      deslizar en un plano. Limita las velocidades sin limitar las configuraciones a las que se puede llegar.
+    verification: *gps
+  - id: dalembert-principle
+    name: Principio de d'Alembert
+    description: |
+      En todo desplazamiento virtual compatible con los vínculos en ese instante, el trabajo de las fuerzas aplicadas menos
+      el de $\dot{\mathbf p}$ es cero. Supone que las fuerzas de vínculo no hacen trabajo virtual en total.
+    dependsOn: [newtons-second-law]
+    verification: *gps
+  - id: lagrangian
+    name: Lagrangiano
+    description: |
+      Función $L(q, \dot q, t)$ de la que salen las ecuaciones de movimiento; en muchos sistemas, $L = T - V$. No es única:
+      sumarle la derivada total de una función $F(q, t)$ no cambia las ecuaciones.
+    dependsOn: [generalized-coordinates]
+    verification: *gps
+  - id: hamiltons-principle
+    name: Principio de Hamilton
+    aliases: [Principio de acción estacionaria, "Hamilton's principle"]
+    description: |
+      El movimiento real entre dos configuraciones en tiempos dados hace estacionaria la acción $S = \int L\,dt$, frente a
+      caminos vecinos con los mismos extremos y los mismos tiempos.
+    dependsOn: [lagrangian, euler-lagrange-equation]
+    epistemicStatus:
+      status: effective-model
+      note: |
+        Con vínculos holónomos y fuerzas que derivan de un potencial, equivale a las ecuaciones de Lagrange. No agrega una
+        predicción propia: vale donde vale la mecánica clásica que reformula.
+    verification: *gps
+  - id: conjugate-momentum
+    name: Momento conjugado
+    aliases: [Momento generalizado, Momento canónico]
+    description: |
+      $p_j = \partial L/\partial \dot q_j$. Se conserva cuando la coordenada $q_j$ no aparece en $L$. Depende del
+      lagrangiano elegido, no sólo del movimiento.
+    dependsOn: [lagrangian]
+    verification: *gps
+  - id: energy-function
+    name: Función energía
+    aliases: [Integral de Jacobi, "Energy function"]
+    description: |
+      $h = \sum_j \dot q_j\,\partial L/\partial \dot q_j - L$. Que se conserve y que sea la energía $T + V$ son dos
+      preguntas distintas.
+    dependsOn: [conjugate-momentum]
+    verification: *gps
+  - id: noether-theorem
+    name: Teorema de Noether
+    description: |
+      A cada familia diferenciable de transformaciones que cambia el lagrangiano a lo sumo en una derivada total le corresponde
+      una cantidad constante a lo largo de los movimientos.
+    dependsOn: [hamiltons-principle, conjugate-momentum]
+    epistemicStatus:
+      status: mathematical-framework
+      note: Es un teorema. Lo que se pone a prueba en un experimento es si un sistema real tiene la simetría.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Theoretical Mechanics, notas de curso, Lecture 3: Hamilton's principle and Noether's theorem"
+          url: https://matfiz.github.io/mechanika/en/lectures/3/
+          locator: definición 3.13 y teorema 3.14

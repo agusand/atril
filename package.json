@@ -10,7 +10,9 @@
   ],
   "scripts": {
     "test": "npm run test --workspaces",
-    "typecheck": "npm run typecheck --workspaces"
+    "typecheck": "npm run typecheck --workspaces && tsc --project content/tsconfig.json",
+    "check:solutions": "node --test \"content/programs/*/checks/*.check.ts\"",
+    "check:content": "node --input-type=module -e \"import { loadContentDirectory } from 'academic-content'; for (const directory of process.argv.slice(1)) { const result = await loadContentDirectory(directory); console.log(directory + ':', result.ok ? 'valid' : result.problems); if (!result.ok) process.exitCode = 1; }\" content packages/academic-content/examples"
   },
   "devDependencies": {
     "typescript": "^7.1.2"

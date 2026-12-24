@@ -13,11 +13,12 @@ Lo no verificado, ordenado por lo pronto que lo vas a encontrar. Lo primero se r
 
 ## Antes o durante E02
 
-1. **Goldstein 2.4.** Lo que se sabe y lo que no:
-   - Los datos del pasaje (págs. 46–48) vienen del [informe de revisión](research/review-stages-01-10.md).
-   - Flannery, [«The enigma of nonholonomic constraints»](https://doi.org/10.1119/1.1830501), *Am. J. Phys.* 73, 265 (2005): se cita su referencia. El informe no dice que se haya leído el artículo completo.
-   - [Cronström y Raita](https://arxiv.org/html/0711.3997) afirman que los autores se retractaron y remiten al sitio de erratas.
-   - El sitio de erratas ya no responde. Hay una [copia archivada](https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/): se vio sólo su página de inicio. **El texto de la corrección no se leyó.**
+1. **Goldstein 2.4.** Lo que se sabe y lo que no. El detalle está en el [informe de la unidad](../../../odd/research/unit-variational-principles.md).
+   - **El texto cambió entre impresiones.** Lo muestran las listas de erratas de los autores, leídas en su [copia archivada](https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/): una para las [impresiones 1 a 3](https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/1-2-3To6.html), otra para la [4 y la 5](https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/4-5To6.html) y otra para la [sexta y posteriores](https://web.archive.org/web/2015/http://astro.physics.sc.edu/goldstein/6-on.html). El sitio original ya no responde.
+   - **Qué dicen las erratas.** Las dos primeras listas agregan que, con vínculos no holónomos, integrar la variación del lagrangiano y variar la integral dan resultados distintos, y que lo correcto es lo primero. La tercera suma la referencia a Flannery y sigue citando las ecuaciones (2.26) y (2.27). No usan la palabra «retractación».
+   - **Qué se vio del libro.** La reimpresión india de 2011 trae la sección reescrita y mantiene la deducción incorrecta. Tiene además un signo cambiado en (2.21) a (2.23), y los de (2.30), que las listas no mencionan. No se vio una primera impresión ni la edición de Pearson de 2014. Falta ver cuál tenés vos.
+   - **La retractación.** Cronström y Raita dicen en [arXiv:0711.3997](https://arxiv.org/abs/0711.3997), pág. 1, que el uso del principio para sistemas no holónomos «was later retracted». Remiten al sitio de erratas y agregan que Flannery ya lo había señalado. Es su lectura: lo que se encontró en el sitio es una corrección. Su otro artículo, [arXiv:0810.3611](https://arxiv.org/abs/0810.3611), que demuestra que las soluciones no coinciden en general (sección 3, un vínculo no integrable y tres o más coordenadas), no menciona ninguna retractación.
+   - Flannery, [«The enigma of nonholonomic constraints»](https://doi.org/10.1119/1.1830501), *Am. J. Phys.* 73, 265 (2005): se vio sólo el resumen.
 2. **Marsden–Tromba, bloque diferencial.** Sin números confirmados. Los capítulos 4–8 vienen de una lista de curso, no de tu edición.
 3. **Kleppner–Kolenkow.** Verificados 7 a 10. Faltan los números de leyes de Newton, momento y energía: están en el índice enlazado en la bibliografía.
 4. **Goldstein.** Índice verificado; prerrequisitos declarados no encontrados.

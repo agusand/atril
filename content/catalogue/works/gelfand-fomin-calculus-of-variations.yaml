@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: gelfand-fomin-calculus-of-variations
+type: book
+title: Calculus of Variations
+authors: [I. M. Gelfand, S. V. Fomin]
+verification: &checked
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Portada, página legal, índice y texto de la edición inglesa de 1963, en una copia digital consultada sólo para cotejar
+  note: No se encontró una fe de erratas de este libro.
+editions:
+  - id: revised-english
+    designation: Revised English Edition, traducida y editada por Richard A. Silverman
+    language: en
+    publisher: Prentice-Hall
+    year: 1963
+    translators: [Richard A. Silverman]
+    note: |
+      El programa recomienda la reimpresión de Dover. Los números de página de esta unidad son los de Prentice-Hall, y no se
+      cotejaron con los de Dover. Si no coinciden, guiate por el número de sección.
+    verification: *checked
+    contentsVerification: *checked
+    contents:
+      - id: ch01
+        type: chapter
+        number: "1"
+        title: Elements of the Theory
+        parts:
+          - { id: s01, type: section, number: "1", title: Functionals. Some Simple Variational Problems }
+          - { id: s02, type: section, number: "2", title: Function Spaces }
+          - { id: s03, type: section, number: "3", title: The Variation of a Functional. A Necessary Condition for an Extremum }
+          - { id: s04, type: section, number: "4", title: "The Simplest Variational Problem. Euler's Equation" }
+          - { id: s05, type: section, number: "5", title: The Case of Several Variables }
+          - { id: s06, type: section, number: "6", title: A Simple Variable End Point Problem }
+          - { id: s07, type: section, number: "7", title: The Variational Derivative }
+          - { id: s08, type: section, number: "8", title: "Invariance of Euler's Equation" }
+      - id: ch02
+        type: chapter
+        number: "2"
+        title: Further Generalizations
+        parts:
+          - { id: s09, type: section, number: "9", title: The Fixed End Point Problem for n Unknown Functions }
+          - { id: s10, type: section, number: "10", title: Variational Problems in Parametric Form }
+          - { id: s11, type: section, number: "11", title: Functionals Depending on Higher-Order Derivatives }
+          - { id: s12, type: section, number: "12", title: Variational Problems with Subsidiary Conditions }
+      - id: ch04
+        type: chapter
+        number: "4"
+        title: The Canonical Form of the Euler Equations and Related Topics
+        parts:
+          - { id: s20, type: section, number: "20", title: "Noether's Theorem" }
+          - { id: s21, type: section, number: "21", title: The Principle of Least Action }
+      - id: ch05
+        type: chapter
+        number: "5"
+        title: The Second Variation. Sufficient Conditions for a Weak Extremum
+      - id: ch07
+        type: chapter
+        number: "7"
+        title: Variational Problems Involving Multiple Integrals

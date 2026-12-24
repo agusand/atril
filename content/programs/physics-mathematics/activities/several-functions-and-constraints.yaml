@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: variational.several-functions-and-constraints
+type: reading
+title: Varias funciones y condiciones
+summary: Lo último que falta antes de volver a la física. Una ecuación por función, integrandos equivalentes y multiplicadores.
+objectives:
+  - Escribir el sistema de Euler para varias funciones y justificar por qué se separa.
+  - Demostrar que sumar una derivada total al integrando no cambia las ecuaciones.
+  - Distinguir una condición integral de una condición punto a punto por la clase de multiplicador que llevan.
+motivation: |
+  Un sistema mecánico tiene varias coordenadas y a veces está atado a una superficie o a un riel. Estas dos secciones son esa
+  matemática.
+instructions: |
+  **Antes de leer.** Recordá los multiplicadores de Lagrange para una función $f(x, y)$ con la condición $g(x, y) = 0$. ¿Por qué
+  hace falta $\nabla g \neq 0$? Intentá adivinar qué ocupará ese lugar cuando $f$ y $g$ sean funcionales.
+
+  **Mientras leés.**
+
+  1. En la sección 9 los incrementos $h_i$ se eligen de a uno. ¿Qué deja de valer si las $y_i$ están atadas por una condición?
+  2. ¿Por qué en el problema isoperimétrico el multiplicador es un número y en el teorema 2 es una función de $x$?
+  3. La observación 1 de la sección 12 (pág. 48) admite condiciones con derivadas. ¿Entre qué curvas compara ese enunciado? Anotá
+     la respuesta: la vas a necesitar en Goldstein 2.4.
+
+  **Dónde parar.** Al final del capítulo 2. Acá se cierra Gelfand–Fomin por ahora; el próximo libro es Goldstein.
+
+  **Al cerrar el libro.** Escribí por qué $\int \frac{d\Phi}{dx}\,dx$ vale lo mismo para todas las curvas con los mismos extremos, y
+  qué consecuencia tiene para las ecuaciones de Euler.
+debrief: |
+  **La hipótesis que reemplaza a $\nabla g \neq 0$.** En el problema isoperimétrico, que la curva no sea extremal de $K$. En el
+  teorema 2, que $g_y$ y $g_z$ no se anulen a la vez.
+
+  **Las preguntas.** (1) No se puede mover una función y dejar quietas las otras, así que las ecuaciones no se separan. (2) Una
+  condición integral es una sola ecuación; una condición punto a punto es una por cada $x$, y cada una trae su multiplicador.
+  (3) Entre curvas que cumplen la condición en todo punto.
+
+  **Un reparo a la observación 1.** El libro la enuncia sin demostrarla, y le falta una salvedad. Tomá $J = \int_0^1 y\,dx$ con la
+  condición $z' = y'^2$ y con $y$ y $z$ iguales a cero en los dos extremos. Entonces $\int_0^1 y'^2\,dx = 0$, y la única curva admitida
+  es $y = z = 0$: es un mínimo porque está sola. Pero la ecuación de Euler en $y$ de $y + \lambda(z' - y'^2)$ da ahí $1 = 0$, con
+  cualquier $\lambda$. Estas curvas excepcionales se llaman *anormales*. Fuera de ellas, el enunciado sirve.
+resources:
+  - edition: gelfand-fomin-calculus-of-variations/revised-english
+    parts: [s09, s12]
+    attention:
+      - parts: [s09]
+        note: |
+          La observación 1: $F$ y $F + \frac{d\Phi}{dx}$ dan las mismas ecuaciones. Va a ser media clave del teorema de Noether.
+      - parts: [s12]
+        note: |
+          La observación 1 y su nota al pie, que llama no holónomas a las condiciones con derivadas. Habla de extremos. **No** dice que
+          un sistema mecánico con ese vínculo se mueva por una de esas curvas.
+    skippable:
+      - parts: [s10]
+        note: |
+          Problemas en forma paramétrica. Perdés por qué la longitud no depende de cómo se recorre la curva, idea que vuelve con la
+          partícula relativista.
+      - parts: [s11]
+        note: Derivadas de orden superior. Perdés la herramienta del ejercicio 12 de Goldstein 2.
+      - parts: [s09]
+        note: |
+          El ejemplo 2, si no tenés presente la primera forma fundamental de una superficie. Seguí directamente las geodésicas del
+          cilindro.
+    verification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+          locator: §§ 9 a 12, págs. 34–50
+      note: |
+        Se cotejó lo que se dice del contenido, y sobre la imagen de la pág. 48 que la observación 1 no trae demostración ni salvedad
+        para curvas anormales; pide sólo que $g_{y'}$ y $g_{z'}$ no se anulen a la vez. El contraejemplo se dedujo acá. La selección es un
+        juicio.
+prerequisites:
+  - target: activity:variational.euler-equation
+    relation: strict
+    note: La sección 9 repite la deducción para cada función, y la 12 usa la derivada variacional de la 7.
+    verification: &s09
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: "Gelfand y Fomin, Calculus of Variations, Revised English Edition, 1963"
+          locator: § 9, pág. 35, y § 12, págs. 43–48
+  - target: concept:constrained-extrema
+    relation: strict
+    neededFor: [part:gelfand-fomin-calculus-of-variations/revised-english/s12]
+    note: El libro supone que reconocés el método de los multiplicadores (nota 7 de la pág. 43).
+    verification: *s09
+concepts:
+  - { concept: euler-lagrange-equation, treatments: [formal, proof] }
+  - { concept: variational-constraints, treatments: [formal, proof] }
+connections:
+  later:
+    - target: activity:variational.goldstein-constraints
+      note: El teorema 2 vuelve como la forma correcta de tratar vínculos holónomos. La observación 1, como un malentendido.
+    - target: activity:variational.noether-theorem
+      note: La derivada total que acá parece inofensiva deja allá una marca en la cantidad conservada.
+understandingCriteria:
+  - Podés justificar la separación en $n$ ecuaciones y decir cuándo falla.
+  - Podés decir entre qué curvas compara un extremo condicionado.
+difficulty: moderate
+elaboration: [designed, researched, bibliography-selected, chapters-verified, prerequisites-reviewed]

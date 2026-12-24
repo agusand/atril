@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: cronstrom-raita-nonholonomic-systems
+type: paper
+title: On non-holonomic systems and variational principles
+authors: [Christofer Cronström, Tommi Raita]
+year: 2008
+verification: &checked
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Primera página y secciones 2 y 3 del artículo en arXiv
+      url: https://arxiv.org/pdf/0810.3611
+editions:
+  - id: arxiv
+    designation: arXiv:0810.3611, versión 1
+    language: en
+    url: https://arxiv.org/abs/0810.3611
+    access: { cost: free, terms: Lectura gratuita en arXiv. }
+    verification: *checked
+    contents:
+      - { id: s2, type: section, number: "2", title: Lagrange equations with constraints, verification: *checked }
+      - id: s3
+        type: section
+        number: "3"
+        title: "Nonequivalence of the principle of d'Alembert and the variational action principle"
+        verification: *checked

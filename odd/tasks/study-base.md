@@ -36,7 +36,7 @@ The full verbatim requirements are in `odd/brief.md`; a section number below mak
 
 - [x] T1 (S1-S3) Section-level facts and exercise sources for the model unit. Route: explorer. Evidence: `odd/research/unit-variational-principles.md`.
 - [x] T2 (S1-S5) Model unit written in the content format. Route: worker. Depends on T1. Evidence: `npm run check:content` valid (parent rerun); solution checks reported by the writer; academic review pending in T3.
-- [ ] T3 (S1-S3) Independent academic review of the model unit and corrections. Route: explorer with web access, then the same worker. Depends on T2.
+- [x] T3 (S1-S3) Independent academic review of the model unit and corrections. Route: explorer with web access, then the same worker. Depends on T2. Evidence: two independent AI reviews and a second look at the new material, reports in `odd/research/`; `check:content` valid and `check:solutions` 25 of 25 (parent rerun). S5, the developer's approval, is open.
 - [ ] T4 (S6, S7) Proposed split of the rest of the program. Route: explorer. Depends on nothing. Draft: `odd/content-split-draft.md`; waits for the model unit and the developer's approval.
 - [x] T5 (S8-S10) Stack and personal state options. Route: explorer. Evidence: `docs/research/stack-and-personal-state.md`; decision 3 adopted by the developer.
 - [ ] T6 (S8-S10) Independent programs and separate personal state built. Route: worker. Depends on T5 and the developer's decision.
@@ -61,3 +61,5 @@ The full verbatim requirements are in `odd/brief.md`; a section number below mak
 - 2026-12-23: identity unified in `design/atril/`, with tokens in `design/system.md`. To check when the reading screen is built: KaTeX formulas next to TeX Gyre Pagella, real phones and tablets, Safari, screen readers, and whether converting Pagella to a web font is a derived work under its licence.
 - 2026-12-23, developer's answers on the identity (verbatim options): icon, "Sí, dejalo así"; launch screen, "Oscura siempre". The launch screen is being changed. Decision 4, recorded by the architect: artboards keep their own inline styles, and the application will define the tokens once.
 - 2026-12-23: launch screen dark in both modes (`#15171c`); how each phone draws it is to be seen on real devices.
+- 2026-12-23: model unit corrected after both reviews: words on screen down from about 6,000 to 3,700, answers hidden in `debrief`, four solutions backed by scripts in the repository (`npm run check:solutions`, 22 of 22 on the parent's rerun), and the standard for later units in `content/README.md`. The reviewer of the physics takes a second look at the new material. A readable preview is being built for the developer in `.local/preview/`, outside version control.
+- 2026-12-23: second look of the physics reviewer: the theory needs no further correction. Last small round: one ambiguous follow-up, texts that give answers away, and three checks that passed with a wrong formula.
