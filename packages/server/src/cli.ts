@@ -3,8 +3,8 @@ import { basename, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { adviceFor, dateOf, sayAhead, sayApart, sayChanges } from "./advice.ts";
-import { backupState, keepStudy, makeBackups, type BackupFolders, type BackupReport } from "./backup.ts";
+import { adviceFor, dateOf, sayAhead, sayApart, sayChanges, type Places } from "./advice.ts";
+import { backupState, keepStudy, makeBackups, type BackupReport } from "./backup.ts";
 import { defaultDataDirectory, whyInRepository, whyUnsafe } from "./data-folder.ts";
 import { exportStudy } from "./export.ts";
 import { aheadOf } from "./protocol.ts";
@@ -27,6 +27,7 @@ const options = {
   public: { type: "string", value: "<address>", says: "The only other address that leads here, such as https://name.example.ts.net:8443" },
   content: { type: "string", value: "<folder>", says: "The content files (content, in the repository)" },
   web: { type: "string", value: "<folder>", says: "The built application (packages/web/dist)" },
+  "recover-command": { type: "string", value: "<text>", says: "What to tell the person to write to recover, instead of the command of this program" },
   unattended: { type: "boolean", says: `Writes what it says in ${LOG}, in the data folder, instead of the screen` },
   replace: { type: "boolean", says: "Puts aside the database that is there. It is renamed, not deleted" },
 } as const;
@@ -50,7 +51,7 @@ interface Command {
 const commands: Readonly<Record<string, Command>> = {
   start: {
     says: "Starts the study service on this computer, and makes a copy each day",
-    options: ["data", "create", "start-over", "second", "port", "public", "content", "web", "unattended"], run: start,
+    options: ["data", "create", "start-over", "second", "port", "public", "content", "web", "recover-command", "unattended"], run: start,
   },
   backup: { says: "Makes a copy now. The service can be running", options: ["data", "second"], run: backUp },
   recover: {
@@ -128,7 +129,7 @@ async function start(values: Values): Promise<void> {
   }
 }
 
-function describeStart(service: Service, folders: BackupFolders, values: Values, say: (line: string) => void): void {
+function describeStart(service: Service, folders: Places, values: Values, say: (line: string) => void): void {
   const { dataDirectory } = folders;
   if (values.create) say(`Created the study in ${dataDirectory}.`);
   if (service.content.status === "rejected") {
@@ -145,7 +146,7 @@ function describeStart(service: Service, folders: BackupFolders, values: Values,
   say(`Open ${service.url}. Ctrl+C stops it.`);
 }
 
-function describeCopies(service: Service, folders: BackupFolders, say: (line: string) => void): void {
+function describeCopies(service: Service, folders: Places, say: (line: string) => void): void {
   const state = service.backups();
   const ahead = aheadOf(state);
   const { second } = state;
@@ -164,7 +165,7 @@ function backUp(values: Values): void {
   if (backupState(folders).second?.sameVolume) console.log(SAME_VOLUME);
 }
 
-function sayCopy(name: string, outcome: BackupReport["main"], folders: BackupFolders): string {
+function sayCopy(name: string, outcome: BackupReport["main"], folders: Places): string {
   const { status, apart, ahead } = outcome;
   const lines = [
     status === "nothing-recorded" ? `${name}: nothing is recorded yet.`
@@ -244,9 +245,13 @@ function dataFolder({ data }: Values): string {
   return refuseIf(folder, (path) => whyUnsafe(path, process.env));
 }
 
-function foldersOf(values: Values): BackupFolders {
-  const { second } = values;
-  return { dataDirectory: dataFolder(values), ...(second === undefined ? {} : { second: refuseIf(pathOf(second), whyInRepository) }) };
+function foldersOf(values: Values): Places {
+  const { second, "recover-command": recoverCommand } = values;
+  if (recoverCommand?.trim() === "") throw new UsageError("--recover-command is empty.");
+  return {
+    dataDirectory: dataFolder(values), ...(second === undefined ? {} : { second: refuseIf(pathOf(second), whyInRepository) }),
+    ...(recoverCommand === undefined ? {} : { recoverCommand }),
+  };
 }
 
 function refuseIf(folder: string, reason: (folder: string) => string | undefined): string {
@@ -274,7 +279,7 @@ function generalHelp(): string {
 function helpOf(name: string, { says, argument, options: own }: Command): string {
   const lines = own.map((option) => {
     const { says: meaning, ...rest } = options[option];
-    return `  ${`--${option} ${"value" in rest ? rest.value : ""}`.padEnd(20)} ${meaning}`;
+    return `  ${`--${option} ${"value" in rest ? rest.value : ""}`.padEnd(24)} ${meaning}`;
   });
   return `${says}.\n\natril ${name}${argument === undefined ? "" : ` <${argument}>`} [options]\n\n${lines.join("\n")}`;
 }

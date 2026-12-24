@@ -22,6 +22,8 @@ export interface ServiceOptions {
   publicAddress?: string;
   /** Another folder for the copies. */
   second?: string;
+  /** What to write to recover, if it is not the command of this program. */
+  recoverCommand?: string;
   /** The first run: creates the folder and the database. */
   create?: boolean;
   startOver?: boolean;
@@ -64,7 +66,10 @@ export async function startService(options: ServiceOptions): Promise<Service> {
     const study = create ? createStudy({ ...folders, startOver }) : openStudy(folders);
     undo.push(() => study.close());
 
-    const copies = await DailyCopies.start({ dataDirectory, now, log, ...(options.second === undefined ? {} : { second: options.second }) });
+    const { second, recoverCommand } = options;
+    const copies = await DailyCopies.start({
+      dataDirectory, now, log, ...(second === undefined ? {} : { second }), ...(recoverCommand === undefined ? {} : { recoverCommand }),
+    });
     undo.push(() => copies.stop());
 
     const content = await study.content.refresh();

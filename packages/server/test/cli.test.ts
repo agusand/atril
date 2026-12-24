@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { adviceFor } from "../src/advice.ts";
 import { StorageError, type BackupFolders } from "../src/index.ts";
 import { defaultDataDirectory, whyUnsafe } from "../src/data-folder.ts";
-import { historyAnswer } from "../src/protocol.ts";
+import { backupsAnswer, historyAnswer } from "../src/protocol.ts";
 import { changeLetter } from "./copies.ts";
 import { record, stamp, task, workspace, type Workspace } from "./fixtures.ts";
 
@@ -84,6 +84,25 @@ describe("the service as a process", () => {
     for (const line of lines) assert.match(line, /^\d{4}-\d\d-\d\dT[\d:.]+Z /);
     assert.match(lines.join("\n"), /Created[^]*It did not start\. .*in use[^]*Stopped\.$/);
     assert.equal(readFileSync(`${log}.before`, "utf8").length, 1024 * 1024 + 1);
+  });
+
+  it("says the command to recover that whoever starts it gives, in the API and in its warnings", async (t) => {
+    const place = workspace(t);
+    const own = 'atril recuperar';
+    const { url, child } = await launch(place, "--create", "--recover-command", own);
+    const command = async (address: string) => backupsAnswer.parse(await (await fetch(`${address}/api/1/backups`)).json()).recoverCommand;
+    assert.equal(await command(url), own);
+    child.kill("SIGKILL");
+    await once(child, "exit");
+    const missing = run("start", "--data", join(place.dataDirectory, "none"), "--content", place.contentDirectory, "--port", "0", "--recover-command", own);
+    assert.match(missing.stderr, /add --create/);
+    const personal = join(place.dataDirectory, "personal.db");
+    writeFileSync(personal, readFileSync(personal).fill(0, 4096, 4096 * 3));
+    const damaged = run("start", "--data", place.dataDirectory, "--content", place.contentDirectory, "--port", "0", "--recover-command", own);
+    assert.equal(damaged.status, 1);
+    assert.match(damaged.stderr, /\n  atril recuperar\n?$/);
+    assert.doesNotMatch(damaged.stderr, /cli\.ts/);
+    assert.equal(run("start", "--data", place.dataDirectory, "--recover-command", " ").status, 2);
   });
 
   it("starts and stops well when its log cannot be written, and says it in the error output (G1)", async (t) => {

@@ -60,9 +60,11 @@ describe("the study through the API", () => {
     }]);
   });
 
-  it("says how the copies are, where, and that there is no second folder", async (t) => {
+  it("says how the copies are, where, that there is no second folder, and how to put one back", async (t) => {
     const { get, dataDirectory } = await served(t);
-    assert.deepEqual(backupsAnswer.parse(await (await get("/api/1/backups")).json()), {
+    const { recoverCommand, ...state } = backupsAnswer.parse(await (await get("/api/1/backups")).json());
+    assert.match(recoverCommand, /^node ".*cli\.ts" recover --data ".*data"$/);
+    assert.deepEqual(state, {
       main: { folder: join(dataDirectory, "backups"), last: null, copies: 0, sameVolume: true, failure: null, notDeleted: 0, apart: 0, ahead: null }, second: null,
       lastTry: new Date(RECEIVED).toISOString(),
     });
@@ -182,6 +184,18 @@ describe("a client that asks and never reads", () => {
 });
 
 describe("the protocol", () => {
+  it("does not try to make code in a browser, which the pages forbid, and does not change how the service works", () => {
+    const check = `let made = 0;
+      globalThis.Function = new Proxy(Function, { construct(target, given) { made += 1; return Reflect.construct(target, given); } });
+      const { changeRequest } = await import("server/protocol");
+      changeRequest.safeParse({ field: "activity" });
+      console.log(made > 0);`;
+    const triesIn = (...conditions: string[]) => spawnSync(process.execPath, [...conditions, "--input-type=module", "-e", check], {
+      encoding: "utf8", cwd: fileURLToPath(new URL("..", import.meta.url)),
+    }).stdout.trim();
+    assert.deepEqual([triesIn("--conditions=browser"), triesIn()], ["false", "true"]);
+  });
+
   it("speaks of the copy that recovering would choose when both folders have one ahead", () => {
     const folder = { folder: "", last: null, copies: 1, sameVolume: false, failure: null, notDeleted: 0, apart: 1 };
     const ahead = (later: number, missing: number) => ({ ...folder, ahead: { file: `${later}-${missing}`, time: "", changes: 9, later, missing, branch: "" } });
@@ -202,8 +216,10 @@ describe("the protocol", () => {
       } });
       const { changeRequest } = await import("server/protocol");
       console.log(changeRequest.safeParse({}).success);`;
-    const { stdout, stderr } = spawnSync(process.execPath, ["--input-type=module", "-e", check], { encoding: "utf8", cwd: fileURLToPath(new URL("..", import.meta.url)) });
-    assert.equal(stdout.trim(), "false", stderr);
+    for (const conditions of [[], ["--conditions=browser"]]) {
+      const { stdout, stderr } = spawnSync(process.execPath, [...conditions, "--input-type=module", "-e", check], { encoding: "utf8", cwd: fileURLToPath(new URL("..", import.meta.url)) });
+      assert.equal(stdout.trim(), "false", stderr);
+    }
   });
 });
 

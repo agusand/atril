@@ -9,7 +9,11 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./protocol": "./src/protocol.ts"
+    "./content-fingerprint": "./src/content-fingerprint.ts",
+    "./protocol": {
+      "browser": "./src/protocol-in-browser.ts",
+      "default": "./src/protocol.ts"
+    }
   },
   "scripts": {
     "atril": "node src/cli.ts",

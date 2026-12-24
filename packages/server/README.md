@@ -29,7 +29,7 @@ Then open <http://127.0.0.1:5287>. Ctrl+C stops it.
 
 **If it says that a copy has changes that the study does not have**, an older or empty study took the place of the last one. It says so each time that it starts, also after you record something new. `recover` says what each one has that the other does not, and asks. If you put the older one there on purpose, `keep` ends the warning. A yes to `recover` also ends it for what it said would be missing. `restore` asks nothing, so the warning comes after it.
 
-**A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB.
+**A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB. If the person has another command to recover, say it with `--recover-command`: the messages of `start` and `GET /backups` then give that text, as it is.
 
 ### As a scheduled start
 
@@ -101,7 +101,7 @@ A program covers the activities of its routes and areas, the editions and parts 
 
 `startService(options)` starts it. The commands use it too.
 
-Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request and answer, and a browser can import it.
+Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request and answer, and a browser can import it. There (the `browser` condition of `package.json`) it tells Zod not to make code, because the pages forbid it (`z.config({ jitless: true })`, for all the schemas of the page).
 
 | Request | Gives |
 | --- | --- |
@@ -112,7 +112,7 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | `GET /writings?about=activity:…` | What the learner wrote about an activity, or an `evaluation:`, and what they ask |
 | `GET /suggestions` | Old identifiers that wait for a decision |
 | `GET /history?reference=…&before=…&limit=…` | Changes, the newest first. 100, or up to 500 |
-| `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `second` is null when there is no second folder. Also `lastTry` |
+| `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `second` is null when there is no second folder. Also `lastTry`, and `recoverCommand`: what to write in that computer to put back the last good copy |
 | `POST /backups/known` | `{ "branch" }`, of the copy that is `ahead`: the person knows and it was on purpose. Gives the same as `GET /backups`, or `404` with `unknown-branch` |
 | `POST /changes`, `POST /undos` | `201` with the stored change, or `200` with `applied: false` if it was already there |
 
@@ -125,13 +125,29 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | `activities`, `parts`, `concepts` | The same as `progress`. Each activity also has `restartedAt` |
 | `sessions` | Each detail of a session that has a value: see [How a session goes](#how-a-session-goes) |
 | `writings` | The same as `GET /writings`, for all its activities and their evaluations |
+| `unplaced` | The texts about something that its activities no longer have: see below |
 | `seq` | The last change that is in the answer. If `GET /history?limit=1` has a later one, something changed |
 
 **`restartedAt`** is when an activity was begun again for the last time: when it was recorded as `pending`, in the time of the learner. It is null if it never was. What has an earlier `occurredAt` belongs to another time, and nothing of it is deleted. If it is undone, `restartedAt` goes back too. When an identifier changes, it goes where the texts go.
 
+**`unplaced`** has the texts whose prompt or question was replaced by something that is not the same, was retired or is gone. They are not in `writings`. Besides what a text has, each one says:
+
+- `owners`: the activities and evaluations of the program in which to show it;
+- `title`: what it was about, as it was called when it was written;
+- `reason` and `successors`: why it waits and what the learner can decide, as in `GET /suggestions`. See [Identifiers that changed](#identifiers-that-changed).
+
+It leaves this list when the learner accepts it for a successor, and then it is in `writings`, or declines it. It can be edited and deleted meanwhile. The texts of an activity that was retired have no step in which to show them: they are only in `GET /suggestions`.
+
 ### Changes and errors
 
-Every answer about the content has its `contentFingerprint`. Send with each change the one of what was on screen.
+Every answer about the content has its `contentFingerprint`. Send with each change the one of what was on screen. An application that carries the content inside gets it when it is built, from the same files and before it reads them:
+
+```ts
+import { fingerprintOf } from "server/content-fingerprint";
+const contentFingerprint = await fingerprintOf(contentDirectory);
+```
+
+It depends on every byte of the files and on the rules of this version, so another version of the code or other line endings give another one.
 
 An error is `{ "error": { "code", "message" } }`. The codes of a refused change are those of `record`. An error never names folders or shows internal details: those go to the log of the service, which never has what the learner wrote. Only `GET /backups` says where the copies are.
 

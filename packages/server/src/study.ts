@@ -1,13 +1,13 @@
 import { join } from "node:path";
 import type { z } from "zod";
 import { admit } from "./admission.ts";
-import { carryOver, Decisions, type Carried, type CarryOver, type Suggestion } from "./carry-over.ts";
+import { carryOver, Decisions, type Carried, type CarryOver, type Suggestion, type Undecided } from "./carry-over.ts";
 import { mainFolder } from "./copies.ts";
 import { ContentStore } from "./content-store.ts";
 import { PersonalStore, type HistoryQuery, type RecordResult } from "./personal-store.ts";
 import { leftByRestore, orExplainRestore } from "./restore.ts";
 import { StorageError } from "./storage.ts";
-import { followText } from "./text-carry.ts";
+import { followText, homesOf } from "./text-carry.ts";
 import {
   changeRequest, sessionDetails, undoRequest,
   type ActivityValue, type JournalEntry, type ReadingValue, type Recorded, type SessionState, type StudyState,
@@ -49,6 +49,16 @@ export interface ProgramStudy extends ProgramProgress {
   activities: readonly (Progress<ActivityValue> & { restartedAt: number | null })[];
   sessions: readonly SessionDetailShown[];
   writings: readonly Writing[];
+  /** The texts about something that its activities no longer have, until the learner decides about them. */
+  unplaced: readonly UnplacedWriting[];
+}
+
+export type UnplacedWriting = Undecided<WritingState> & VersionOfText & {
+  occurredAt: number;
+  /** The activities and evaluations of the program in which to show it. */
+  owners: readonly string[];
+  /** What it was about, as it was called when it was written. */
+  title: string | null;
 }
 
 /** A detail of a session that has a value. */
@@ -103,7 +113,7 @@ export class Study {
       return {
         ...progress, seq: this.#personal.history({ limit: 1 })[0]?.seq ?? 0,
         activities: progress.activities.map((activity) => ({ ...activity, restartedAt: restarts.get(activity.reference) ?? null })),
-        sessions: this.#sessionsIn(owners, old.sessions), writings: this.#writingsIn(owners),
+        sessions: this.#sessionsIn(owners, old.sessions), writings: this.#writingsIn(owners), unplaced: this.#unplacedIn(owners),
       };
     });
   }
@@ -174,6 +184,19 @@ export class Study {
     const placesOf = this.#followerOf(old);
     return texts.flatMap((text) => placesOf(text).filter((place) => current.has(place))
       .map((shownAt) => ({ ...text.state, shownAt, occurredAt: text.occurredAt, changeId: text.changeId, apartFrom: text.apartFrom })));
+  }
+
+  #unplacedIn(owners: readonly string[]): UnplacedWriting[] {
+    const old = this.content.undefinedAmong(this.#personal.referencesWithTexts());
+    if (old.length === 0) return [];
+    const lineage = this.content.lineage();
+    const decisions = new Decisions(this.#personal.decisions());
+    const titles = this.#personal.titlesOf(old);
+    return this.#personal.writingsOf(old).flatMap((text) => followText(text, decisions, lineage).suggestions.flatMap((suggestion) => {
+      const homes = homesOf(text, suggestion.successors, decisions, lineage).filter((home) => owners.includes(home));
+      const { occurredAt, changeId, apartFrom } = text;
+      return homes.length === 0 ? [] : [{ ...suggestion, occurredAt, changeId, apartFrom, owners: homes, title: titles.get(suggestion.reference) ?? null }];
+    }));
   }
 
   /** The last time that each activity was begun again, or an old one whose texts it shows. */

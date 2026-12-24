@@ -2,6 +2,7 @@ import { fork, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { commandToRecover, type Places } from "./advice.ts";
 import { backupState, keepStudy, type BackupFolders } from "./backup.ts";
 import { aheadCopy, type BackupsAnswer } from "./protocol.ts";
 import { StorageError, storageErrorCodes } from "./storage.ts";
@@ -34,7 +35,7 @@ interface Result {
 }
 const WELL: Result = { failure: null, notDeleted: 0 };
 
-export interface DailyCopiesOptions extends BackupFolders {
+export interface DailyCopiesOptions extends Places {
   now: () => number;
   log: (line: string) => void;
 }
@@ -42,6 +43,7 @@ export interface DailyCopiesOptions extends BackupFolders {
 /** Makes the copies when it starts and then every day. It looks each hour, because the computer can sleep in between. */
 export class DailyCopies {
   readonly #folders: BackupFolders;
+  readonly #recoverCommand: string;
   readonly #now: () => number;
   readonly #log: (line: string) => void;
   readonly #timer: NodeJS.Timeout;
@@ -50,8 +52,10 @@ export class DailyCopies {
   #lastTry = 0;
   #results: { main: Result; second: Result } = { main: WELL, second: WELL };
 
-  private constructor({ dataDirectory, second, now, log }: DailyCopiesOptions) {
+  private constructor({ now, log, ...places }: DailyCopiesOptions) {
+    const { dataDirectory, second } = places;
     this.#folders = { dataDirectory, ...(second === undefined ? {} : { second }) };
+    this.#recoverCommand = commandToRecover(places);
     this.#now = now;
     this.#log = log;
     this.#timer = setInterval(() => void this.#makeIfDue(), HOUR_MS);
@@ -70,7 +74,7 @@ export class DailyCopies {
     const { main, second } = backupState(this.#folders);
     return {
       main: { ...main, ...this.#results.main }, second: second === null ? null : { ...second, ...this.#results.second },
-      lastTry: new Date(this.#lastTry).toISOString(),
+      lastTry: new Date(this.#lastTry).toISOString(), recoverCommand: this.#recoverCommand,
     };
   }
 

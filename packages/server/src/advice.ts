@@ -6,8 +6,13 @@ import type { StorageError } from "./storage.ts";
 
 // What the commands say to do next. A command to recover or to keep is whole, to copy and paste as it is.
 
+export interface Places extends BackupFolders {
+  /** What to write to recover, if whoever starts the service gives another command for it. */
+  recoverCommand?: string;
+}
+
 /** What to add to an error, for the command that found it. */
-export function adviceFor({ code }: StorageError, command: string, folders: BackupFolders): string {
+export function adviceFor({ code }: StorageError, command: string, folders: Places): string {
   switch (code) {
     case "lost-database":
       return `${unlessNoCopy(folders)}\nTo begin again without what there was, add --start-over.`;
@@ -30,12 +35,12 @@ export function adviceFor({ code }: StorageError, command: string, folders: Back
 }
 
 /** Warns that an older or empty study may have taken the place of the last one, and says what to do in each case. */
-export function sayAhead({ file, time, changes, missing, later }: Ahead, folders: BackupFolders): string {
+export function sayAhead({ file, time, changes, missing, later }: Ahead, folders: Places): string {
   const both = later === 0 ? "" : ` The study has ${later} that the copy does not have.`;
   return `Attention: a copy of ${dateOf(time)}, with ${sayChanges(changes)}, has ${missing} that this study does not have.${both}\n` +
     `If you put an older study back on purpose, run this and it is not said again:\n  ${commandLine(`keep ${file}`, folders)}\n` +
     "If you did not, those changes were lost. To put them back, stop the service and run this. It says what would change, and asks first:\n" +
-    `  ${commandLine("recover", folders)}`;
+    `  ${commandToRecover(folders)}`;
 }
 
 export function sayApart(apart: number): string {
@@ -52,14 +57,14 @@ export function dateOf(time: string): string {
 }
 
 /** Nothing if it is known that there is no copy to put back. */
-function unlessNoCopy(folders: BackupFolders): string {
+function unlessNoCopy(folders: Places): string {
   const plan = planOrNone(folders);
   return plan === undefined || plan.status === "ready" ? howToRecover(folders, plan) : "";
 }
 
-function howToRecover(folders: BackupFolders, plan: Recovery | undefined): string {
+function howToRecover(folders: Places, plan: Recovery | undefined): string {
   const which = plan?.status === "ready" ? ` The last good one is of ${dateOf(plan.copy.time)} and has ${sayChanges(plan.copy.changes)}.` : "";
-  return `\nTo put back the last good copy, stop the service and run this. It asks before it changes anything.${which}\n  ${commandLine("recover", folders)}`;
+  return `\nTo put back the last good copy, stop the service and run this. It asks before it changes anything.${which}\n  ${commandToRecover(folders)}`;
 }
 
 /** Looking for a copy can fail too, and advice never hides the error that it explains. */
@@ -69,6 +74,10 @@ function planOrNone(folders: BackupFolders): Recovery | undefined {
   } catch {
     return undefined;
   }
+}
+
+export function commandToRecover(places: Places): string {
+  return places.recoverCommand ?? commandLine("recover", places);
 }
 
 /** Works in any folder, in the repository and in a deployed copy. */

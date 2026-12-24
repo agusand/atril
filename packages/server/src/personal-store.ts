@@ -98,6 +98,7 @@ const stateRow = z.object({
 const writingRow = stateRow.extend({ first_source: z.int(), change_id: z.string(), apart_from: z.string().nullable() });
 const settlesSchema = z.array(z.string());
 const restartRow = z.object({ reference: z.string(), seq: z.int(), occurred_at: z.int() });
+const titleRow = z.object({ reference: z.string(), title: z.string() });
 const lastRow = z.object({ seq: z.int(), digest: z.string() });
 const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
 const changeRow = z.object({
@@ -306,6 +307,13 @@ export class PersonalStore {
     return this.#database.first(
       (row) => z.string().parse(row["reference"]), "SELECT reference FROM change WHERE field = 'writing' AND item = ? LIMIT 1", writing,
     );
+  }
+
+  /** What these typed references were called when something was last recorded about them. */
+  titlesOf(references: readonly string[]): Map<string, string> {
+    return new Map(this.#database.all(
+      (row) => titleRow.parse(row), "SELECT reference, title FROM title WHERE reference IN (SELECT value FROM json_each(?))", JSON.stringify(references),
+    ).map(({ reference, title }) => [reference, title]));
   }
 
   /** What has some text. */

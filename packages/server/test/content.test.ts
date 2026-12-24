@@ -3,6 +3,7 @@ import { copyFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, it } from "node:test";
+import { fingerprintOf } from "server/content-fingerprint";
 import { base, contentOf, part, ready, record, refused, secondProgram, shown, stamp, workspace } from "./fixtures.ts";
 
 const bookFile = "catalogue/book.yaml";
@@ -23,6 +24,17 @@ describe("content store", () => {
     write({ "programs/software/program.yaml": undefined });
     assert.deepEqual(await study.content.refresh(), { status: "rebuilt" });
     assert.deepEqual(study.content.programs().map(({ id }) => id), ["physics"]);
+  });
+
+  it("has the fingerprint that anyone gets from the same files, such as what builds the application", async (t) => {
+    const { study, write, contentDirectory } = await ready(t);
+    assert.equal(await fingerprintOf(contentDirectory), study.content.fingerprint());
+    write({ "programs/physics/read.yaml": contentOf.activity("physics.read", { title: "New title" }) });
+    const changed = await fingerprintOf(contentDirectory);
+    assert.notEqual(changed, study.content.fingerprint());
+    await study.content.refresh();
+    assert.equal(changed, study.content.fingerprint());
+    await assert.rejects(fingerprintOf(join(contentDirectory, "none")), { code: "ENOENT" });
   });
 
   it("works at once when it is opened again, without reading the files", async (t) => {

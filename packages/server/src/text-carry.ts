@@ -1,4 +1,4 @@
-import type { Successor } from "academic-content";
+import { ownerOf, type Successor } from "academic-content";
 import { obstacleOf, type Decisions, type SuggestionReason, type Undecided } from "./carry-over.ts";
 import type { Lineage } from "./lineage.ts";
 
@@ -58,4 +58,19 @@ export function followText<State extends { reference: string }>(
       ({ ...state, reason, successors: items.map(({ successor }) => successor) })),
     waits: waiting.map(({ successor }) => successor.reference),
   };
+}
+
+/**
+ * The activities and evaluations in which to show a text that waits: those of what could take the place of what it was about or, if
+ * nothing can, what its own activity is today.
+ */
+export function homesOf<State extends { reference: string }>(
+  { state, firstSource }: Followable<State>, successors: readonly Successor[], decisions: Decisions, lineage: Lineage,
+): string[] {
+  if (successors.length > 0) return [...new Set(successors.map(({ reference }) => ownerOf(reference)?.owner ?? reference))];
+  const owner = ownerOf(state.reference)?.owner;
+  if (owner === undefined) return [];
+  if (lineage.isInUse(owner)) return [owner];
+  const { shown, waits } = followText({ state: { reference: owner }, firstSource }, decisions, lineage);
+  return [...shown, ...waits];
 }

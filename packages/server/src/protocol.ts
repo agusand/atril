@@ -62,6 +62,11 @@ export const writingsAnswer = z.strictObject({ contentFingerprint, writings });
 const [actState, placeState, outcomeState, recallState, practiceState] = sessionState.options;
 const shown = { occurredAt: z.int(), carriedFrom: z.array(reference) };
 
+const waiting = {
+  reason: suggestionReason,
+  successors: z.array(z.strictObject({ reference, equivalence: z.enum(["full", "partial", "none"]) })),
+};
+
 /** Everything of a program that the application needs to open. */
 export const studyAnswer = z.strictObject({
   contentFingerprint,
@@ -76,12 +81,16 @@ export const studyAnswer = z.strictObject({
   ])),
   /** Those of all its activities and their evaluations, in the order in which each was first written. */
   writings,
+  /** Those about something that is no longer in its activities, until the learner decides about them. */
+  unplaced: z.array(writingState.extend({
+    ...waiting, occurredAt: z.int(), ...version,
+    /** The activities and evaluations of the program in which to show it. */
+    owners: z.array(reference),
+    /** What it was about, as it was called when it was written. Null if nothing says it. */
+    title: z.string().nullable(),
+  })),
 });
 
-const waiting = {
-  reason: suggestionReason,
-  successors: z.array(z.strictObject({ reference, equivalence: z.enum(["full", "partial", "none"]) })),
-};
 const [activityState, readingState, understandingState] = studyState.options;
 export const suggestionsAnswer = z.strictObject({
   contentFingerprint,
@@ -138,6 +147,8 @@ export const backupsAnswer = z.strictObject({
   main: copies, second: copies.nullable(),
   /** When the service last tried, in UTC. */
   lastTry: z.string(),
+  /** What to write in a terminal of the computer of the service to put back the last good copy, as it is. */
+  recoverCommand: z.string(),
 });
 export type BackupsAnswer = z.infer<typeof backupsAnswer>;
 
