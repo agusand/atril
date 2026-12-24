@@ -4,6 +4,10 @@ kind: activity
 id: math.integral
 type: reading
 title: La integral
+objectives:
+  - Definir la integral encerrando un área entre escalones por debajo y por encima, sin nombrar una primitiva.
+  - Decir qué tienen que cumplir esos dos encierros para que la integral exista, y dar una función que no lo cumpla.
+  - Explicar con dibujos por qué se puede partir el intervalo y por qué la integral de una suma se reparte.
 motivation: El camino de vuelta, con cuidado. Apostol la define antes de unirla con la derivada; esa unión llega en la fase 5.
 skipIf: podés explicar una integral sin nombrar una primitiva.
 resources:

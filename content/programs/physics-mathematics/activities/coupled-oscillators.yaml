@@ -4,6 +4,10 @@ kind: activity
 id: physics.coupled-oscillators
 type: reading
 title: Osciladores acoplados
+objectives:
+  - Decir qué es un modo normal, y encontrar por simetría los de dos péndulos iguales unidos por un resorte.
+  - Explicar por qué la energía va y viene entre dos péndulos, si la de cada modo no cambia.
+  - Explicar por qué cualquier movimiento pequeño del sistema es una suma de modos, y qué decide cuánto hay de cada uno.
 motivation: Dos cosas que oscilan juntas, y los modos normales.
 resources:
   - edition: king-vibrations-and-waves/first

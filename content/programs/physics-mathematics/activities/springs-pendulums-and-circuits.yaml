@@ -4,9 +4,13 @@ kind: activity
 id: physics.springs-pendulums-and-circuits
 type: reading
 title: El oscilador en resortes, péndulos y circuitos
+objectives:
+  - Explicar por qué sistemas tan distintos oscilan igual cerca de un equilibrio estable, y cuándo dejan de hacerlo.
+  - Hallar el ritmo de un sistema a partir de su energía, sin dibujar las fuerzas.
+  - Decir qué hace de masa y qué hace de resorte en un circuito de bobina y capacitor, y dónde está la energía en cada momento.
 motivation: El mismo oscilador en resortes, péndulos y circuitos. Es la parte paciente que Feynman no hace.
 resources:
   - edition: king-vibrations-and-waves/first
     parts: [ch01]
     skippable:
-      - { parts: [ch01-s2, ch01-s3], note: Si Feynman 21 te alcanzó. }
+      - { parts: [ch01-s2, ch01-s3], note: Si Feynman 21 te alcanzó y ya podés con los puntos sobre el equilibrio y la energía. }

@@ -424,8 +424,15 @@
           "$ref": "#/$defs/Prose"
         },
         "outcome": {
-          "description": "What the learner can do afterwards.",
+          "description": "What the learner can do afterwards, in one sentence.",
           "$ref": "#/$defs/Prose"
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prose"
+          },
+          "description": "What the learner must know at the end: what they can say, do or decide with the book closed. Shown before starting and again at the end."
         },
         "steps": {
           "type": "array",

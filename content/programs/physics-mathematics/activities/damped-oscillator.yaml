@@ -4,6 +4,10 @@ kind: activity
 id: physics.damped-oscillator
 type: reading
 title: Oscilador amortiguado
+objectives:
+  - Decir si un sistema con rozamiento proporcional a la velocidad va a oscilar o no, y qué dos ritmos hay que comparar.
+  - 'Decir qué mide $Q$ de dos maneras: por la energía que se pierde y por cuánto dura la oscilación.'
+  - Decir cómo se apagan la amplitud y la energía cuando el rozamiento es débil, y por qué no lo hacen al mismo paso.
 motivation: Poner a trabajar los § 14–17 de Simmons; el factor $Q$.
 resources:
   - edition: king-vibrations-and-waves/first

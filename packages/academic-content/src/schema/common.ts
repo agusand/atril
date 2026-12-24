@@ -13,6 +13,10 @@ export const prose = z
 
 export const proseList = z.array(prose);
 
+export const objectives = proseList.describe(
+  "What the learner must know at the end: what they can say, do or decide with the book closed. Shown before starting and again at the end.",
+);
+
 /** Long enough for a descriptive name, short enough for file names and addresses. */
 const MAX_ID_LENGTH = 64;
 const ID = `(?![a-z0-9.-]{${MAX_ID_LENGTH + 1}})[a-z0-9]+(?:[.-][a-z0-9]+)*`;

@@ -4,6 +4,10 @@ kind: activity
 id: physics.harmonic-oscillator
 type: reading
 title: El oscilador armónico
+objectives:
+  - Explicar por qué un oscilador ideal tarda lo mismo aunque lo apartes más.
+  - Mostrar que un movimiento circular visto de costado oscila, y usarlo para resolver la ecuación.
+  - Decir qué parte del movimiento fija la ecuación y qué parte fija el comienzo.
 motivation: El fenómeno, y la ecuación resuelta de dos maneras.
 resources:
   - edition: feynman-lectures-1/english

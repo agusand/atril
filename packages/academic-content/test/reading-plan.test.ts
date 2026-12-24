@@ -77,6 +77,17 @@ describe("phases", () => {
     assertProblem(reject(withPhases({ id: "forces" })), { code: "invalid-shape", path: "route.stages[0].phases[0].title", says: /missing/i, remedy: /add/i });
   });
 
+  it("say what the learner must know at the end in the same field as an activity, and it may be left out", () => {
+    const objectives = ["Explain why $F = ma$ is not only a definition."];
+    const content = accept(library, { ...reading, objectives }, withPhases({ ...phase, outcome: "Choose between forces and energy.", objectives }, { id: "energy", title: "Energy" }));
+    const phases = content.programs.get("program")?.route?.stages[0]?.phases;
+    assert.deepEqual(phases?.map((each) => each.objectives), [objectives, undefined]);
+    assert.deepEqual(content.activities.get("read")?.objectives, objectives);
+    assertProblem(reject(withPhases({ ...phase, objectives: [" "] })), {
+      code: "invalid-shape", path: "route.stages[0].phases[0].objectives[0]", says: /not valid/, remedy: /write some text/i,
+    });
+  });
+
   it("are the only place for the steps of a stage that has them", () => {
     assertProblem(reject(inRoute({ id: "one", title: "One", steps: [{ activity: "task" }], phases: [phase] }), minimal.activity), {
       code: "invalid-shape", path: "route.stages[0]", says: /do not fit together/, remedy: /steps.*phases/,

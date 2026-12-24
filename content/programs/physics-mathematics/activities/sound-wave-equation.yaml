@@ -4,6 +4,10 @@ kind: activity
 id: physics.sound-wave-equation
 type: reading
 title: Sonido. La ecuación de onda
+objectives:
+  - Decir qué tres hechos se juntan para deducir la ecuación del sonido, y cuál de ellos depende del gas.
+  - Explicar por qué comprimir el aire en un lugar termina moviendo el aire de al lado.
+  - Decir por qué la velocidad del sonido en el aire cambia con la temperatura, y no con la presión si la temperatura es la misma.
 motivation: La misma ecuación, deducida en el aire.
 instructions: 'Si usa resultados de gases que todavía no leíste, aceptalos: llegan en la etapa 5.'
 resources:

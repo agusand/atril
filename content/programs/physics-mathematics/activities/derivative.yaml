@@ -4,6 +4,11 @@ kind: activity
 id: math.derivative
 type: reading
 title: La derivada
+objectives:
+  - Explicar por qué la derivada no es un cociente entre dos ceros, y qué es entonces.
+  - Deducir la regla del producto desde la definición, y decir dónde se usa que una función derivable es continua.
+  - Explicar qué mide cada factor de la regla de la cadena cuando un cambio depende de otro.
+  - Dar una función continua que no tenga derivada en un punto, y decir qué se ve en el dibujo.
 motivation: La herramienta que el capítulo que sigue inventa para hablar de velocidad.
 skipIf: derivás $\sin(x^2)$ sin dudar y sabés qué significa.
 resources:

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  conceptUse, difficulty, envelope, id, knowledgeReference, prerequisite, prose, proseList, verification, workRecord,
+  conceptUse, difficulty, envelope, id, knowledgeReference, objectives, prerequisite, prose, proseList, verification, workRecord,
 } from "./common.ts";
 import { prompt } from "./prompt.ts";
 import { resource } from "./resource.ts";
@@ -12,7 +12,7 @@ const fields = {
   id,
   title: prose,
   summary: prose.optional(),
-  objectives: proseList.optional(),
+  objectives: objectives.optional(),
   motivation: prose.optional().describe("Why this is worth doing, and why now."),
   skipIf: prose
     .optional()

@@ -4,6 +4,10 @@ kind: activity
 id: math.complex-numbers
 type: reading
 title: Números complejos
+objectives:
+  - Construir los complejos como pares de números reales, y decir qué se gana al no dar por supuesta $\sqrt{-1}$.
+  - Escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$, y decir qué guardan el módulo y el argumento de $A$.
+  - Explicar por qué no se puede decir qué complejo es mayor sin romper alguna regla del orden de los reales.
 motivation: La versión con demostraciones de donde te dejó Feynman.
 skipIf: te resulta natural escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$.
 resources:

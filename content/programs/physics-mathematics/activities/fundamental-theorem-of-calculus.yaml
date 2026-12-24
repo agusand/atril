@@ -4,6 +4,11 @@ kind: activity
 id: math.fundamental-theorem-of-calculus
 type: reading
 title: El teorema fundamental del cálculo
+objectives:
+  - Explicar por qué, si la función es continua, hallar un área y hallar una pendiente se deshacen una a la otra, con un dibujo y con la demostración.
+  - Demostrar que si la derivada es nula en todo un intervalo la función es constante, y decir por qué hace falta que sea un intervalo.
+  - Enunciar el teorema del valor medio y decir cómo pasa de un dato en cada punto a uno sobre todo el tramo.
+  - Justificar por qué el trabajo de una fuerza que cambia con la posición es una integral.
 motivation: Lo que acabás de leer, visto como teorema. La energía se conserva porque una derivada nula obliga a que la función sea constante, y eso se demuestra. Buen lugar para volver a leer una prueba.
 skipIf: podés demostrar el teorema fundamental del cálculo.
 instructions: Si 5.1 se te hace cuesta arriba, volvé a las lecturas de Apostol de la fase 3.

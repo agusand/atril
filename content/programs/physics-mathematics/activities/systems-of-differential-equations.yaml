@@ -4,6 +4,10 @@ kind: activity
 id: math.systems-of-differential-equations
 type: reading
 title: Sistemas de ecuaciones diferenciales
+objectives:
+  - Explicar por qué, en un sistema lineal homogéneo de coeficientes constantes, buscar soluciones proporcionales a $e^{mt}$ lleva a un problema de álgebra.
+  - Convertir una ecuación de segundo orden en un sistema de primero, y decir qué representa cada incógnita.
+  - Decir qué movimiento anuncian las raíces reales, las complejas y las repetidas.
 motivation: El mismo problema como sistema de ecuaciones. Los modos son sus soluciones simples.
 resources:
   - edition: simmons-differential-equations/third-english

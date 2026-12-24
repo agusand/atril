@@ -4,6 +4,11 @@ kind: activity
 id: physics.harmonics
 type: reading
 title: Armónicos
+objectives:
+  - Explicar cómo se averigua cuánto hay de cada armónico en un sonido periódico, y por qué los demás no molestan.
+  - Decir qué distingue la misma nota tocada en dos instrumentos.
+  - Explicar por qué la energía de una onda es la suma de las de sus armónicos.
+  - Decir qué ritmos nuevos aparecen cuando un aparato no responde en proporción a lo que recibe.
 motivation: Timbre, series de Fourier y su energía.
 resources:
   - edition: feynman-lectures-1/english

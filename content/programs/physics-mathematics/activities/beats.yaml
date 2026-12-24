@@ -4,6 +4,10 @@ kind: activity
 id: physics.beats
 type: reading
 title: Pulsaciones
+objectives:
+  - Explicar por qué una onda cuya intensidad cambia no tiene una sola frecuencia, y qué le hace eso a una radio.
+  - Explicar por qué dos tonos casi iguales se oyen como uno que crece y baja, y qué fija ese vaivén.
+  - Mostrar, sumando dos ondas, que el conjunto puede avanzar a una velocidad distinta de la de las crestas.
 motivation: Sumar dos frecuencias apenas distintas.
 instructions: 'Si nombra óptica o cuántica que no leíste, seguí de largo: llegan en las etapas 6 y 7.'
 resources:

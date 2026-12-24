@@ -4,6 +4,10 @@ kind: activity
 id: physics.center-of-mass-and-inertia
 type: reading
 title: Centro de masa; momento de inercia
+objectives:
+  - Explicar por qué un cuerpo grande se traslada como si fuera un punto, y qué se deja afuera al tratarlo así.
+  - Explicar por qué una patinadora gira más rápido al cerrar los brazos, y de dónde sale la energía que gana.
+  - Decir qué mide el momento de inercia, por qué depende del eje, y cuál es el menor entre ejes paralelos.
 motivation: Tratar un cuerpo grande como si fuera simple.
 resources:
   - edition: feynman-lectures-1/english

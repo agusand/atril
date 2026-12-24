@@ -4,6 +4,10 @@ kind: activity
 id: physics.rotation-in-space
 type: reading
 title: Rotación en el espacio
+objectives:
+  - Explicar por qué un trompo inclinado que gira rápido se mueve de costado en vez de caerse, siguiendo hacia dónde cambia su momento angular.
+  - Explicar por qué un giro, que ocurre en un plano, se puede representar con una flecha.
+  - Dar un caso en que el momento angular no apunte a lo largo del eje de giro, y decir qué hace falta para que el eje se quede quieto.
 motivation: El momento angular como vector y las cosas raras que hace.
 resources:
   - edition: feynman-lectures-1/english

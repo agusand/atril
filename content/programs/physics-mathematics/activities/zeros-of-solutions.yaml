@@ -4,6 +4,10 @@ kind: activity
 id: math.zeros-of-solutions
 type: reading
 title: Los ceros de las soluciones
+objectives:
+  - Explicar, sin resolver $y''+Py'+Qy=0$, con $P$ y $Q$ continuas, por qué se alternan los ceros de dos soluciones independientes.
+  - Decir qué hacen, si $q_1>q_2$ en todos lados, las soluciones de $u''+q_1u=0$ entre dos ceros seguidos de una de $u''+q_2u=0$, y por qué.
+  - Relacionar esos ceros con los nodos de una cuerda, y decir por qué los modos más agudos tienen más.
 motivation: Por qué los ceros de las soluciones se intercalan, sin resolver la ecuación. Mirá de nuevo los nodos de los modos.
 resources:
   - edition: simmons-differential-equations/third-english

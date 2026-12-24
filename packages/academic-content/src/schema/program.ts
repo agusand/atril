@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { envelope, id, prerequisite, prose, proseList, verification, workRecord } from "./common.ts";
+import { envelope, id, objectives, prerequisite, prose, proseList, verification, workRecord } from "./common.ts";
 import { resource } from "./resource.ts";
 
 const importance = z.enum(["central", "supporting", "optional"]);
@@ -62,7 +62,8 @@ const phase = z
   .strictObject({
     id: id.describe("Unique in the program, across all its stages and routes."),
     title: prose,
-    outcome: prose.optional().describe("What the learner can do afterwards."),
+    outcome: prose.optional().describe("What the learner can do afterwards, in one sentence."),
+    objectives: objectives.optional(),
     steps: steps.optional(),
     closing: id.optional().describe("The exercise that closes it: one problem that brings together what was read. Without it, it is not written yet."),
   })

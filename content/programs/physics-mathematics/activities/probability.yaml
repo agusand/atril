@@ -4,6 +4,11 @@ kind: activity
 id: physics.probability
 type: reading
 title: Probabilidad
+objectives:
+  - Explicar por qué, al tirar más veces una moneda, las caras suelen alejarse más de la mitad en cantidad y menos en proporción.
+  - Decir qué afirma una probabilidad sobre un caso solo y qué afirma sobre muchos.
+  - Estimar cuánto se aparta de la mitad, sólo por azar, la cantidad de caras en $N$ tiradas, y decidir si hay motivo para sospechar de la moneda.
+  - Explicar por qué, cuando el resultado puede ser cualquier número, se habla de la probabilidad de un intervalo y no de un valor exacto.
 motivation: Qué se puede afirmar cuando el resultado cambia cada vez.
 instructions: 'Si aparece un signo de integral, leelo como un área: llega en la fase 3.'
 resources:

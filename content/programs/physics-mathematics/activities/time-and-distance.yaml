@@ -4,6 +4,10 @@ kind: activity
 id: physics.time-and-distance
 type: reading
 title: Tiempo y distancia
+objectives:
+  - Explicar cómo se mide un tiempo o una distancia que ningún reloj ni ninguna regla alcanza, y qué se supone en cada paso.
+  - Decir qué hace bueno a un reloj, si no hay un tiempo perfecto con que compararlo.
+  - Explicar cómo un material radiactivo da una edad, y qué hay que suponer sobre el comienzo.
 motivation: Cómo se mide lo que ningún reloj ni ninguna regla alcanza.
 resources:
   - edition: feynman-lectures-1/english

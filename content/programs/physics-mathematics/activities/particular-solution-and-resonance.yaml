@@ -4,6 +4,10 @@ kind: activity
 id: math.particular-solution-and-resonance
 type: reading
 title: La solución particular y la resonancia
+objectives:
+  - Explicar por qué toda solución de una ecuación lineal es una particular más una de la ecuación sin empuje.
+  - Proponer la forma de una solución particular mirando el empuje, y decir qué cambia si el empuje ya es una solución libre.
+  - Decir qué predice la ecuación sin rozamiento en resonancia exacta, y por qué nada real lo cumple para siempre.
 motivation: La solución particular, y la resonancia vista por un matemático.
 resources:
   - edition: simmons-differential-equations/third-english

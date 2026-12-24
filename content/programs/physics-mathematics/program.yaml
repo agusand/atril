@@ -113,6 +113,11 @@ route:
         - id: what-everything-is-made-of
           title: De qué está hecho todo
           outcome: Pasar de lo que se ve a lo que hacen los átomos, con números.
+          objectives:
+            - Explicar un mismo cambio de la materia dos veces, por lo que hacen los átomos y por la cuenta de la energía, sin que se contradigan.
+            - Pasar de una medición hecha en la cocina a algo sobre una sola molécula, y decir qué modelo pusiste en el medio.
+            - Decir cuánto confiás en un resultado aproximado, y qué suposición tiene la culpa de lo que falta.
+            - Decir qué te permite afirmar una ley general de algo que no sabés cómo funciona por dentro.
           steps:
             - activity: physics.atoms-in-motion
             - activity: physics.basic-physics
@@ -124,6 +129,12 @@ route:
         - id: measuring-the-unseen
           title: Medir lo que no se ve
           outcome: Dar un resultado junto con cuánto se le puede creer.
+          objectives:
+            - Dar un resultado con su margen, y decir de dónde sale ese margen.
+            - Decir, de cada error de una medición, si medir más tiempo lo achica, y por qué.
+            - Decidir si dos resultados distintos muestran cosas distintas, y decir con qué seguridad.
+            - Decir hasta dónde sirve un método para medir, y qué lo frena ahí.
+            - Nombrar lo que hay que suponer para pasar de lo que cuenta el aparato a lo que querés saber.
           steps:
             - activity: physics.time-and-distance
             - activity: math.induction-and-sums
@@ -132,6 +143,12 @@ route:
         - id: describing-motion
           title: Describir un movimiento
           outcome: Predecir un movimiento a partir de una ley, aunque no haya fórmula.
+          objectives:
+            - 'Pasar de una ley de fuerza a un movimiento cuando no hay fórmula: qué datos pedís al comienzo y cómo avanzás.'
+            - Mostrar con números que una piedra y la Luna obedecen la misma ley.
+            - Ir de la posición a la aceleración y volver, y decir qué límite se toma en cada paso.
+            - Encontrar, antes de calcular, un tiempo que seguro es demasiado grande o demasiado chico.
+            - Decir en qué parte de una cuenta por pasos confiás, y comprobar el resultado por otro camino.
           steps:
             - activity: physics.law-of-gravitation
             - activity: math.limits-and-continuity
@@ -143,6 +160,12 @@ route:
         - id: what-a-collision-keeps
           title: Lo que no cambia en un choque
           outcome: Usar el momento y los vectores para saltear los detalles.
+          objectives:
+            - Decir qué se sabe del final de un encuentro sin saber qué pasó en el medio, y qué dato falta para saberlo todo.
+            - Contar el mismo choque desde dos observadores, y decir en qué difieren y en qué tienen que coincidir.
+            - Decidir si en un choque se puede usar la energía además del momento, y justificarlo.
+            - Decir quién pagó la energía que otro ganó, y comprobarlo con la cuenta del que la perdió.
+            - Pasar de un dibujo con flechas a una cuenta con productos escalares, y volver.
           steps:
             - activity: physics.momentum-conservation
             - activity: math.vectors-and-dot-product
@@ -151,6 +174,12 @@ route:
         - id: what-a-force-does
           title: Qué hace una fuerza
           outcome: Elegir entre fuerzas y energía, y decir qué se pierde y dónde.
+          objectives:
+            - Decidir si un problema conviene por fuerzas o por energía, y decir qué no te dice cada camino.
+            - Decir de cada fuerza de un sistema real si es una ley o un ajuste, si hace trabajo y si tiene energía potencial.
+            - Calcular la energía que se disipó por dos caminos distintos, y decir dónde quedó.
+            - Decidir con un número si una fuerza se puede ignorar.
+            - Encontrar de qué depende un resultado, y de qué no, antes de poner los números.
           steps:
             - activity: physics.characteristics-of-force
             - activity: math.first-order-equations
@@ -162,6 +191,12 @@ route:
         - id: space-and-time-together
           title: El espacio y el tiempo juntos
           outcome: Calcular viajes y energías cerca de la velocidad de la luz sin caer en paradojas.
+          objectives:
+            - Decir qué reloj mide cada tiempo y qué regla cada distancia, y desarmar con eso una paradoja.
+            - Contar un viaje casi a la velocidad de la luz desde la Tierra y desde la nave, sin que los dos relatos se contradigan.
+            - Decidir hasta qué velocidad alcanza Newton, para un error que elegiste vos.
+            - Decir qué se mantiene y qué cambia del momento y de la energía que ya conocías.
+            - Dibujar en el espacio-tiempo qué señales pueden llegarle a alguien que se mueve.
           steps:
             - activity: math.taylor-polynomials
             - activity: physics.special-relativity
@@ -172,6 +207,12 @@ route:
         - id: what-turns
           title: Lo que gira
           outcome: Usar el momento angular para saber cómo termina un sistema.
+          objectives:
+            - Usar el momento angular para saber cómo termina un sistema, sin seguir lo que pasa en el medio.
+            - Decidir qué cantidades de un sistema que gira se conservan y cuáles no, y justificarlo.
+            - Decir qué les pasa a la distancia y a la rapidez de algo en órbita circular cuando recibe energía de a poco.
+            - Decidir cuándo podés sumar momentos angulares como números y cuándo tenés que sumarlos como flechas.
+            - Decidir si un estado final es estable, mirando qué pasa si algo lo aparta un poco.
           steps:
             - activity: physics.rotation-in-two-dimensions
             - activity: physics.center-of-mass-and-inertia
@@ -182,6 +223,12 @@ route:
         - id: what-returns-by-itself
           title: Lo que vuelve solo
           outcome: Decir qué fija el ritmo de algo que oscila, y qué lo cambia.
+          objectives:
+            - Decir qué fija el ritmo de algo que oscila, y separar uno por uno los efectos que lo cambian.
+            - Averiguar cuánto roza algo mirando sólo cómo se apaga, y decir qué hace falta para mantenerlo andando.
+            - Decir dónde deja de valer la ecuación del oscilador ideal, y estimar cuánto le errás por usarla igual.
+            - Escribir una oscilación con complejos, y decir qué se lee ahí de un vistazo que con senos y cosenos hay que calcular.
+            - Decidir, entre varios efectos que cambian la marcha de un reloj, cuál hay que cuidar más, y defenderlo.
           steps:
             - activity: physics.harmonic-oscillator
             - activity: physics.springs-pendulums-and-circuits
@@ -194,6 +241,12 @@ route:
         - id: what-is-driven
           title: Lo que se empuja
           outcome: Prever la respuesta de un sistema a una fuerza que se repite.
+          objectives:
+            - Sacar de dos pruebas sencillas el ritmo propio y las pérdidas de algo real, y prever cómo va a responder a un empuje.
+            - Decir cuánto hay que esperar para que la respuesta se instale, y qué se ve mientras tanto.
+            - Decidir si conviene más o menos amortiguación, y defenderlo con números.
+            - Simplificar un sistema de varias partes, y comprobar después con números que era lícito.
+            - Decir cuándo deja de valer un modelo lineal, y qué te dijo hasta ese momento.
           steps:
             - activity: physics.resonance
             - activity: math.particular-solution-and-resonance
@@ -207,6 +260,12 @@ route:
         - id: two-things-oscillating-together
           title: Dos cosas que oscilan juntas
           outcome: Encontrar los movimientos simples de un sistema acoplado.
+          objectives:
+            - Encontrar los movimientos simples de un sistema acoplado, y decir qué ritmo tiene cada uno.
+            - Decir qué le hace una unión débil a dos ritmos casi iguales, y por qué.
+            - Prever qué modos despierta un comienzo dado, y cómo va a ir y venir la energía.
+            - Prever qué hace la suma de dos movimientos, si sabés cómo se mueve cada parte.
+            - Contar cómo se llega de dos osciladores acoplados a una onda, y qué queda de los modos en el camino.
           steps:
             - activity: physics.coupled-oscillators
             - activity: math.systems-of-differential-equations
@@ -217,6 +276,12 @@ route:
         - id: from-string-to-sound
           title: De la cuerda al sonido
           outcome: Leer un sonido como suma de modos y un pulso como grupo de ondas.
+          objectives:
+            - 'Leer un sonido como suma de modos: qué ritmos tiene, cuánta energía lleva cada uno y qué lo decidió.'
+            - Encontrar qué par de frecuencias produce un latido, y decir qué habría que cambiar para callarlo.
+            - Explicar un mismo efecto de una cuerda con modos y con ondas que viajan, y decir qué velocidad usás para saber cuándo llega un golpe.
+            - Decir de dónde salen los modos de una cuerda, y cómo los buscarías si la ecuación fuera otra.
+            - 'Justificar una suma de infinitos modos: decir si converge y si se puede derivar término a término.'
           steps:
             - activity: physics.modes
             - activity: math.zeros-of-solutions

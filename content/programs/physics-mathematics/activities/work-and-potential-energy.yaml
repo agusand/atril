@@ -4,6 +4,11 @@ kind: activity
 id: physics.work-and-potential-energy
 type: reading
 title: Trabajo y energía potencial, A
+objectives:
+  - Obtener de la ley de Newton la conservación de la energía de un cuerpo que cae sin aire, pasando de una igualdad entre derivadas a una entre totales.
+  - Decir qué fuerzas no hacen trabajo aunque sean enormes, y por qué.
+  - Decir cuánto atrae una cáscara esférica pareja a algo que está afuera y a algo que está adentro, y dónde se usa que la fuerza va como $1/r^2$.
+  - Contar la energía de muchos cuerpos que se atraen sin repetir ni olvidar ningún par.
 motivation: Ver nacer la energía de la ley de Newton.
 resources:
   - edition: feynman-lectures-1/english

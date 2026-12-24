@@ -10,7 +10,8 @@ For agents that write in `content/`. The file format is in [`packages/academic-c
 
 ## Light readings
 
-- **Only what helps to decide and to read:** `title`, `motivation`, `skipIf`, the exact parts and, for a few, what to look for in `attention`. No prompts, no objectives. A field with nothing to say is left out.
+- **Only what helps to decide and to read:** `title`, `motivation`, `skipIf`, the exact parts and, for a few, what to look for in `attention`. No prompts. A field with nothing to say is left out.
+- **`objectives` says what one must know at the end.** See [below](#what-one-must-know-at-the-end).
 - **`title` names the subject.** Whoever has another edition finds the reading by it, so it never says only a number.
 - **`motivation` is one or two sentences** about why it comes now. How to read it goes in `instructions`; why it is at that point of the route, in the `note` of the step.
 - **`skipIf` is a test that the person can do,** and completes "Podés saltearla si…". If nothing depends on the reading, use `optional` in the step.
@@ -18,6 +19,21 @@ For agents that write in `content/`. The file format is in [`packages/academic-c
 - **Do not number other readings.** Name them: "la lectura sobre la integral". Their number changes.
 - **A chapter number belongs to one edition** and has its verification in the catalogue. What nobody checked says so.
 - **One work for each book.** Look for it in `catalogue/works/` first. The application recognises the books of the person by title and first author, so give a book they have the title that they know.
+
+## What one must know at the end
+
+The list `objectives`: 2 to 4 points in a reading, 3 to 5 in a phase. The person reads it before starting, comes back to it at the end, and finds out honestly whether they know each point.
+
+- **One line that begins with a verb,** and is something to say, do or decide with the book closed. Never "entender", "conocer" or "familiarizarse".
+- **At least one point is the idea for which the chapter is worth reading.** No drill.
+- **A phase joins its readings.** Its points need several of them, and cover what its closing problem asks.
+- **It names the question, not the answer,** when the reading, a hint or the problem is about to ask it.
+- **It says when it holds.** Constant coefficients, a stable equilibrium, no air. Look for a counterexample to every "siempre", "nunca", "todo" and "cualquier". Do not ask why a law holds: nobody may know.
+- **It must be true without the book.** If nobody opened the chapter, write physics or mathematics that belongs to its subject.
+
+Good: "Decir qué le pasa a la energía cuando hay rozamiento, y por qué entre átomos la cuenta vuelve a cerrar."
+
+Bad: "Entender la energía potencial." It is the title again, and anyone can say yes to it.
 
 ## Closing problems
 

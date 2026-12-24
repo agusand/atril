@@ -4,6 +4,11 @@ kind: activity
 id: physics.space-time
 type: reading
 title: Espacio-tiempo
+objectives:
+  - Decir qué mide el intervalo, y por qué los observadores que no aceleran coinciden en él aunque no coincidan en tiempos ni en distancias.
+  - Dibujar un cono de luz y decidir qué puede influir en qué, y por qué eso no depende de quién mira.
+  - Decir en qué se parece cambiar de observador a girar los ejes, y en qué no.
+  - Explicar por qué la energía y el momento van juntos, como el tiempo y el espacio.
 motivation: La geometría que ordena los dos capítulos anteriores.
 resources:
   - edition: feynman-lectures-1/english

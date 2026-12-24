@@ -4,6 +4,11 @@ kind: activity
 id: physics.waves
 type: reading
 title: Ondas
+objectives:
+  - Explicar por qué un sonido muy intenso tiende a formar un frente abrupto, y qué suposición de la ecuación simple falla.
+  - Explicar cómo se forma el frente en punta de algo que va más rápido que el sonido, y qué dice su ángulo.
+  - Decir qué ondas lleva un sólido y no un líquido, y qué se supo del interior de la Tierra con eso.
+  - Decir cómo cambia la velocidad de una ola en agua profunda con su largo, y por qué las ondulaciones muy cortas hacen lo contrario.
 motivation: Ondas en el mundo real, donde la ecuación simple ya no alcanza.
 resources:
   - edition: feynman-lectures-1/english

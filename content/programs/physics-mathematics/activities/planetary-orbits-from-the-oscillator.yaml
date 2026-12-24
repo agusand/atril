@@ -4,6 +4,10 @@ kind: activity
 id: math.planetary-orbits-from-the-oscillator
 type: reading
 title: Gravitación y movimiento de los planetas
+objectives:
+  - Mostrar qué cambio de variable convierte la ecuación de una órbita en la de un oscilador con un empuje constante.
+  - Explicar por qué, con una atracción como $1/r^2$, una órbita que no escapa se cierra, comparando el ritmo de acercarse y alejarse con el de girar.
+  - Comparar esta deducción de las elipses con la de los vectores, y decir qué se ve mejor en cada una.
 motivation: 'Volver a Kepler: la órbita sale de la ecuación del oscilador.'
 resources:
   - edition: simmons-differential-equations/third-english

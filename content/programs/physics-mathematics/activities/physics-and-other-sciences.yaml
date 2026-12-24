@@ -4,6 +4,10 @@ kind: activity
 id: physics.physics-and-other-sciences
 type: reading
 title: La relación de la física con otras ciencias
+objectives:
+  - Distinguir preguntar qué leyes obedece algo de preguntar cómo llegó a ser así, con un ejemplo de otra ciencia.
+  - Dar una pregunta que la física todavía no contesta, aunque todo lo que interviene esté hecho de átomos.
+  - Contar cómo se sabe de qué está hecha una estrella sin haber ido.
 motivation: Dónde termina la física y dónde sigue.
 resources:
   - edition: feynman-lectures-1/english

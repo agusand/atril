@@ -4,6 +4,10 @@ kind: activity
 id: physics.forced-oscillations
 type: reading
 title: Oscilaciones forzadas
+objectives:
+  - Explicar por qué un sistema de $Q$ alto responde a pocos ritmos y tarda en llegar a su respuesta.
+  - Decir adónde va la potencia que entrega el empuje cuando la oscilación ya no crece.
+  - Decir por qué la amplitud y la potencia no son máximas exactamente al mismo ritmo.
 motivation: Potencia, ancho de la resonancia y transitorios, con todo el detalle.
 resources:
   - edition: king-vibrations-and-waves/first

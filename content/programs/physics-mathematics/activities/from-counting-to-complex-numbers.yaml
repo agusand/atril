@@ -4,6 +4,10 @@ kind: activity
 id: math.from-counting-to-complex-numbers
 type: reading
 title: Álgebra
+objectives:
+  - Decir qué significa $e^{i\theta}$, y por qué multiplicar por él es girar.
+  - Contar cómo cada operación al revés obligó a agrandar los números, y en qué sentido el camino termina en los complejos.
+  - Explicar cómo calcularías un logaritmo si sólo supieras sacar raíces cuadradas.
 motivation: 'Lectura de placer: de contar a los números complejos.'
 resources:
   - edition: feynman-lectures-1/english

@@ -4,6 +4,11 @@ kind: activity
 id: math.series
 type: reading
 title: Series y series de funciones
+objectives:
+  - Decir qué agrega la convergencia uniforme, y mostrar qué se puede romper sin ella.
+  - Decir qué significa sumar infinitos términos, y dar una serie que no converge aunque sus términos se achiquen hasta cero.
+  - Decidir si una serie converge eligiendo con qué compararla, y justificar la elección.
+  - Distinguir una serie que converge por el tamaño de sus términos de una que converge sólo gracias a los signos.
 motivation: Feynman va a sumar infinitas oscilaciones. ¿Cuándo está permitido?
 skipIf: podés explicar qué es la convergencia uniforme.
 resources:

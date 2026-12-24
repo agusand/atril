@@ -4,6 +4,11 @@ kind: activity
 id: physics.atoms-in-motion
 type: reading
 title: Átomos en movimiento
+objectives:
+  - 'Defender la hipótesis atómica: decir qué fenómenos, sin relación aparente, explica de una sola vez.'
+  - Contar qué hacen las moléculas cuando el agua se congela, se evapora o disuelve sal, y qué cambia en una reacción química.
+  - Explicar por qué un líquido que se evapora se enfría aunque nada frío lo toque.
+  - Explicar por qué un gas se calienta al comprimirlo de golpe, mirando cómo rebotan las moléculas en el pistón.
 motivation: Aprender a mirar un vaso de agua y ver qué hacen sus moléculas.
 resources:
   - edition: feynman-lectures-1/english

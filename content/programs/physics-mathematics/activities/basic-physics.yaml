@@ -4,6 +4,11 @@ kind: activity
 id: physics.basic-physics
 type: reading
 title: Física básica
+objectives:
+  - Explicar por qué saber todas las reglas no alcanza para predecir la partida, y qué quiere decir entonces entender la naturaleza.
+  - Explicar por qué las cosas no se notan cargadas aunque las sostengan fuerzas eléctricas, y qué queda de esas fuerzas de cerca.
+  - Decir qué agrega hablar de un campo entre dos cargas, con el caso de una que se sacude.
+  - Usar el principio de incertidumbre para decir por qué un átomo no se aplasta.
 motivation: El mapa de todo lo que viene. No hace falta retener los nombres.
 resources:
   - edition: feynman-lectures-1/english

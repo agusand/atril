@@ -4,6 +4,10 @@ kind: activity
 id: math.induction-and-sums
 type: reading
 title: Inducción y sumatorias
+objectives:
+  - Explicar por qué la inducción prueba infinitos casos sin revisarlos, y por qué no dice de dónde salió la fórmula.
+  - Demostrar por inducción cuánto vale una suma, y mostrar qué falla si se saltea el primer caso.
+  - Leer una sumatoria, correr su índice y pasarla a una suma con puntos suspensivos, y al revés.
 motivation: El capítulo que sigue suma muchos casos iguales. De paso, la primera demostración.
 skipIf: podés demostrar cuánto suman los primeros $n$ números.
 resources:

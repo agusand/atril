@@ -4,6 +4,11 @@ kind: activity
 id: physics.vectors-in-physics
 type: reading
 title: Vectores
+objectives:
+  - Explicar por qué una ley escrita con vectores no depende de cómo pusiste los ejes.
+  - Decidir si tres números forman un vector, mirando qué les pasa al girar los ejes.
+  - Explicar cómo puede no importarles a las leyes hacia dónde está girado un aparato, si un reloj de péndulo acostado no anda.
+  - Separar una aceleración en la parte que cambia la rapidez y la que cambia la dirección.
 motivation: Por qué las leyes físicas se escriben con flechas.
 resources:
   - edition: feynman-lectures-1/english

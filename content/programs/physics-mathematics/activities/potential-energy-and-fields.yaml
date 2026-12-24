@@ -4,6 +4,11 @@ kind: activity
 id: physics.potential-energy-and-fields
 type: reading
 title: Trabajo y energía potencial, conclusión
+objectives:
+  - Decidir si una fuerza tiene energía potencial, y decir qué falla con el rozamiento.
+  - Decir qué le pasa a la energía cuando hay rozamiento, y por qué entre átomos la cuenta vuelve a cerrar.
+  - Explicar qué se gana al hablar de un campo en un punto donde no hay nada.
+  - Pasar de un potencial a la fuerza y volver, y explicar el signo menos y por qué el cero se puede elegir.
 motivation: Cuándo existe una energía potencial y qué es un campo.
 resources:
   - edition: feynman-lectures-1/english

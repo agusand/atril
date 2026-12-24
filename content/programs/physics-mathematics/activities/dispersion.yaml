@@ -4,6 +4,10 @@ kind: activity
 id: physics.dispersion
 type: reading
 title: Dispersión
+objectives:
+  - Explicar por qué un golpe seco se deforma al viajar por algunos medios y por otros no.
+  - Sacar la velocidad de fase y la de grupo de la relación entre frecuencia y número de onda, y decir qué pregunta contesta cada una.
+  - Explicar por qué un pulso más corto necesita un rango más ancho de frecuencias.
 motivation: Velocidad de fase y de grupo, con cuentas.
 resources:
   - edition: king-vibrations-and-waves/first

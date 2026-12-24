@@ -256,7 +256,7 @@ These are the fields for a reading unit. The other types use the same ones:
 | --- | --- |
 | Book and edition | `resources[].edition` |
 | Chapters and sections | `resources[].parts` |
-| Objectives | `objectives` |
+| What one must know at the end | `objectives` |
 | Pedagogical motivation | `motivation` |
 | Prerequisites | `prerequisites` |
 | Central concepts | `concepts` |
@@ -365,7 +365,8 @@ What is produced (the essay, the program) goes in `deliverables`, with its lengt
 | What an activity is for | `motivation` | `note` of the step, which says why it comes at that point of this route |
 | Where to stop | `stops`, or `instructions` if there is no material to point to | |
 | An error in a book | `errata` of the edition | `attention` |
-| What the learner can do at the end | `understandingCriteria` | `prompts` |
+| What one must know at the end, of an activity or a phase | `objectives` | `motivation`, `outcome` |
+| What shows that it was understood, when it would give an answer away before | `understandingCriteria` | `objectives` |
 | What the learner produces | `deliverables` | `prompts` |
 
 `instructions` is always visible, so never answer there something that is asked. `debrief`, like every `answer`, stays hidden until the learner asks. If the learner needs an explanation to go on, it is not a debrief: put it in `instructions`. For a problem with hints and a full solution, write an exercise. An activity that has `prompts` keeps no questions in `instructions`: they would appear twice.
@@ -387,6 +388,21 @@ The `target` can be a concept, an activity, an edition, a part or a stage (`stag
 **Treatments** say how a concept is dealt with: `overview`, `intuitive`, `formal`, `proof`, `applied`. They are not a scale, so list all that apply. They let the application see that linear algebra "applied" in one program is not linear algebra "proof" in another.
 
 To return to a subject at another depth, write another activity. It has different objectives, and progress on each one is separate.
+
+### What one must know at the end
+
+`objectives`, in an activity and in a phase, is the list that the learner sees before starting and comes back to at the end. The tutor and the evaluations use the same one. Each point is one line that begins with a verb, and is something to say, do or decide with the book closed.
+
+```yaml
+objectives:
+  - Explicar por qué $F = ma$ no es sólo una definición, y qué hay que agregarle para que prediga algo.
+```
+
+Wrong: `Entender las leyes de Newton.` It is the title in other words, and nobody can find out whether they know it.
+
+- The list is visible from the start: name the question and not its answer when a prompt or a problem asks for it.
+- It informs. It locks nothing and gives no percentage.
+- **Points have no identifier, so nothing may be recorded by their position:** they can be reordered and rewritten. When something has to be recorded for one point, a point will also be able to be `{ id, text }`, with its identifier in the ledger. Lists of plain text will stay valid.
 
 ## Exercises
 
@@ -467,11 +483,12 @@ A stage can be a list of `steps`, or have `phases`, which have the steps. It can
 | Field | Says |
 | --- | --- |
 | `id`, `title` | The only ones required |
-| `outcome` | What the learner can do afterwards |
+| `outcome` | What the learner can do afterwards, in one sentence |
+| `objectives` | [What one must know at the end](#what-one-must-know-at-the-end), point by point. It joins the readings and does not repeat their lists |
 | `steps` | Its readings, in order. They can go to another book and come back |
 | `closing` | The exercise that closes it: one problem that brings together what was read, not a list of drills |
 
-**A reading is an activity, and it can be this short.** Someone who sits down and reads needs nothing to answer. Of these fields, only `motivation` and `skipIf` are optional:
+**A reading is an activity, and it can be this short.** Someone who sits down and reads needs nothing to answer. Of these fields, only `objectives`, `motivation` and `skipIf` are optional:
 
 ```yaml
 format: 1
@@ -479,6 +496,8 @@ kind: activity
 id: my-physics.partial-derivatives
 type: reading
 title: Derivadas parciales
+objectives:
+  - Decir qué dice una derivada parcial sobre lo que pasa en las otras direcciones.
 motivation: Herramienta mínima para obtener una fuerza a partir de un potencial.
 skipIf: ya te suenan familiares.
 resources: [{ edition: apostol-calculus-1/second, parts: [s4-22] }]
@@ -502,6 +521,8 @@ route:
         - id: forces
           title: Qué hace una fuerza
           outcome: Elegir entre fuerzas y energía, y decir qué se pierde y dónde.
+          objectives:
+            - Decidir si un problema conviene por fuerzas o por energía, y qué no te dice cada camino.
           steps:
             - activity: my-physics.partial-derivatives
             - activity: my-physics.gravitation

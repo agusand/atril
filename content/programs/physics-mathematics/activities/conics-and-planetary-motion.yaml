@@ -4,6 +4,10 @@ kind: activity
 id: math.conics-and-planetary-motion
 type: reading
 title: Cónicas y movimiento planetario
+objectives:
+  - Deducir las tres leyes de Kepler de una fuerza hacia el Sol que va como $1/r^2$, y decir cuál vale para cualquier fuerza central.
+  - Definir las cónicas con un foco, una recta y la excentricidad, y decir cómo se sabe si una órbita se cierra o se escapa.
+  - Separar la aceleración en una parte hacia el Sol y otra de costado, y decir qué cuenta la segunda sobre las áreas.
 motivation: Las órbitas deducidas con cálculo vectorial. Cierra lo que Feynman 7 contó sin toda la cuenta.
 skipIf: podés deducir las tres leyes de Kepler.
 resources:
