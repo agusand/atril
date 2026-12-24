@@ -29,6 +29,7 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - S21. L19, L20: the look is that of Linear: neutral dark, one vivid colour, current type, thin panels, fluid, usable with the keyboard. Never again "un html viejo". One must know how to use it at first sight ("no tengo claro como usarlo ni bien lo veo") and always where one is ("entro y no se donde estoy").
 - S22. L19, L20: the use is tracking, then evaluator, then tutor. The home shows the programmes that there are and some statistics, "algo mas completo". Inside a programme, the section "Estudio" has one big thing: what to read now. Statistics are counts of what was done; still no percentages, streaks, guilt or study time.
 - S23. L20: "capaz no se puede armar un tutor desde una plataforma web, porque siempre se va a quedar corto de info". It is a real doubt: it is answered with a trial of the tutor on hard questions of the programme, shown to the person, before building more of it.
+- S24. L21: "Lo que tenes que saber al terminar", for a phase and also for each item. Concrete things that one can say, do or decide with the book closed, never a percentage nor a lock; the person sees them before reading and comes back to them on finishing, and the tutor and the evaluation use the same list.
 
 ## Critique of the parent (what must not come back)
 
@@ -56,12 +57,13 @@ Test runner: `node --test` for logic and a real browser for the experience. No C
 - [x] T13 (S15, S19) Stage 1 complete, from Feynman I 1: the order of chapters with Apostol, Simmons and King, checked against the tables of contents. The document does not say "today": that belongs to the application. Route: worker. Written: 58 readings in eleven phases.
 - [x] T14 (S16) One integrating problem to close each phase, solved on paper, as a small exam. Route: worker, with an independent reviewer. Eleven problems, each solved by an AI reader that did not write it (odd/research/review-stage-1-problems.md, -2 and -3). No human expert has reviewed them.
 - [ ] T15 (S15, S18) The reading plan as the centre of the application, for any stage. Route: worker. Depends on T12, T13. It includes marking at once what was already read before Atril.
-- [ ] T19 (S15, S16, S19) Stage 1 written in content/ with the format of phases, from its reading plan. Route: worker. Depends on T13, T14. It is published together with T15.
+- [x] T19 (S15, S16, S19) Stage 1 written in content/ with the format of phases, from its reading plan. Route: worker. Depends on T13, T14. It is published together with T15.
 - [ ] T17 (S15, S19) The reading order of every other stage, destination and branch, in phases, like stage 1: E02 to E20, then D1 to D7 and R1 to R7. Route: one worker for each stage, one at a time. Depends on T13.
 - [ ] T18 (S16, S19) The problem that closes each phase of those stages, in the order of study, each solved by an independent reader. Route: worker and verifier for each stage. Depends on T17 for that stage.
 - [ ] T16 (S17) The tutor at the side, with the context of the screen, on Gentle Shell (decision 1). Route: worker. Depends on T15.
-- [ ] T20 (S21, S22) A prototype that can be used, with the real programme, before touching the application. Route: worker. The person approves it before T15 takes its look.
+- [x] T20 (S21, S22) A prototype that can be used, with the real programme, before touching the application. Route: worker. The person approves it before T15 takes its look. Built in design/prototipo; L21: "mejoro mucho, se ve lindo, creo que vamos por bunen camino". Its look goes to the application in T15.
 - [x] T21 (S23) Trial of the tutor on Gentle Shell with hard questions of stages 1 to 4, judged by an independent reader. Route: verifier. Before T16. Done: odd/research/tutor-trial.md and tutor-trial-conversations.md. 20 turns, no wrong result found; it was judged by the same model.
+- [ ] T22 (S24) What one must know on finishing each phase and each reading of stage 1, in content/, with an independent reader. The next stages are written with it. Route: worker, then verifier. The screens take it in T15.
 
 ## Log
 

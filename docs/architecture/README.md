@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 64 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 67 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 57
+- adopted: 60
 - superseded: 1
 - revoked: 6
 - rejected: 0
@@ -102,3 +102,6 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0062: Keep the list of the person's own books in packages/web/build/own-books.ts until the study service has a place for it](adr/0062-keep-the-list-of-the-person-s-own-books-in-packages-web-buil.md) - adopted
 - [ADR 0063: Keep the styles of the phases, the light reading and the whole library in problem.css until the new look](adr/0063-keep-the-styles-of-the-phases-the-light-reading-and-the-whol.md) - adopted
 - [ADR 0064: Keep the branch of the problem screen inside App, with its body in OnPaper](adr/0064-keep-the-branch-of-the-problem-screen-inside-app-with-its-bo.md) - adopted
+- [ADR 0065: Keep translate.ts as one file now that it also records marks, hints and problems](adr/0065-keep-translate-ts-as-one-file-now-that-it-also-records-marks.md) - adopted
+- [ADR 0066: Keep the E07 table of 06-10.md and the related map documents as they are while the stage 7 reading plan carries the choice and order of readings](adr/0066-keep-the-e07-table-of-06-10-md-and-the-related-map-documents.md) - adopted
+- [ADR 0067: The mandatory policy 'Strong typing' forbids escape hatches that silence the type checker. The prototype has three: `parse(...) as T` in construir.ts, over five hand-written interfaces that repeat the](adr/0067-the-mandatory-policy-strong-typing-forbids-escape-hatches-th.md) - adopted

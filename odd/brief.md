@@ -2365,3 +2365,7 @@ Con respecto a la pantalla nueva: No estoy seguro. Hay algo que no me cierra. Ti
 (Does that scope hold: tracking, evaluator and tutor, with a single big thing on opening:) Mas o menos, eso esta bien para cuando entro a la seccion "Estudio", pero tambien me gustaria ver los distintos programas que hay, alguna estadistica, no se, algo mas completo. Es como que entro y no se donde estoy. Despues creo que hay un problema con el contenido. Y capaz esa es una limitacion que no vi. Estamos tratando temas muy complejos, que capaz no se puede armar un tutor desde una plataforma web, porque siempre se va a quedar corto de info, se entiende?
 
 (Which colours:) Oscuro neutro con un solo color vivo
+
+<!-- L21 After using the prototype (design/prototipo) | 2026-12-24 -->
+
+Ok, mejoro mucho, se ve lindo, creo que vamos por bunen camino. No se si hay, pero me gustaria algo tipo: "Lo que tenes que saber al terminar", para una fase o incluso poara cada item

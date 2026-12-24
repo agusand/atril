@@ -1,0 +1,14 @@
+{
+  "title": "Atril: prototipo que se usa",
+  "brief": "T20: un prototipo con el programa real, en la línea de Linear: oscuro neutro y un solo color vivo. Se abre con doble clic en 01-atril.html. ES EJEMPLO: el progreso (16 lecturas, 3 problemas con resultado, fechas, notas y dudas) y las conversaciones del tutor, que todavía no existe. Son reales las etapas, las fases, las lecturas, los problemas, las pistas, las soluciones y los libros. En Ctrl K, el grupo «Prototipo» muestra el primer día vacío y el tutor cuando no está disponible.",
+  "feature": "odd/tasks/study-app.md",
+  "artboards": [
+    {
+      "file": "01-atril.html",
+      "title": "Atril",
+      "tradeoff": "Una sola dirección que se recorre entera. La barra y los paneles son los de una herramienta de trabajo: se aprende rápido, a cambio de menos carácter de biblioteca.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
