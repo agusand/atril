@@ -1,142 +1,142 @@
 import { useId, type Dispatch, type JSX, type RefObject } from "react";
 import { Writing } from "../acts/Writing.tsx";
-import type { Link } from "../navigation.ts";
+import { NotesOf } from "../notes/NotesOf.tsx";
 import { Reworded } from "../saving/Reworded.tsx";
-import { Unplaced } from "../saving/Unplaced.tsx";
+import { useBench } from "../shell/bench.ts";
+import { Fold } from "../shell/Fold.tsx";
 import { Icon } from "../shell/Icon.tsx";
+import { Objectives } from "../shell/Objectives.tsx";
+import { nameOf } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
-import { Screen } from "../shell/Screen.tsx";
-import { Tool } from "../shell/Tool.tsx";
-import { standingOfProblem } from "../study/route.ts";
-import type { Judgement, SessionEvent, SessionState } from "../study/session-state.ts";
+import { Button } from "../shell/Tool.tsx";
+import { STUDY } from "../study/address.ts";
+import { closedBy, followingOf, isBehind, isPhaseClosed, numberOfPhase, standingOfProblem } from "../study/route.ts";
+import { hasWork, type Judgement, type SessionEvent, type SessionState } from "../study/session-state.ts";
 import { referenceOf } from "../study/studies.ts";
-import type { WholeProblem } from "../study/study-session.ts";
+import type { Problem, WholeProblem } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 
-const words = texts.problema;
+const words = texts.problemas;
 const judgements: readonly Judgement[] = ["understood", "review"];
 /** The fold of the last question, which belongs to the screen. */
 const FURTHER = "further";
 
 interface Props {
-  problem: WholeProblem;
+  /** As the route has it, and with its words. */
+  problem: Problem;
+  whole: WholeProblem;
   state: SessionState;
   dispatch: Dispatch<SessionEvent>;
-  /** The name of the phase that it closes, or null when it belongs to a session. */
-  closes: string | null;
-  toRoute: Link;
-  linkToStep: (activity: string) => Link;
   title: RefObject<HTMLHeadingElement | null>;
 }
 
-/** A problem that is solved on paper: its statement, and what one asks for or writes about it. */
+/** A problem that is solved on paper: its statement, what one asks for, and what one writes about it. */
 export function OnPaper(props: Props): JSX.Element {
-  const { problem, state, dispatch, closes, title } = props;
-  const { statement, source, materials, time } = problem;
+  const { problem, whole: { statement, source }, state, dispatch, title } = props;
+  const { program } = useBench();
+  const closed = closedBy(program, problem);
   return (
-    <>
-      <Unplaced unplaced={state.unplaced} dispatch={dispatch} />
-      <Screen id={problem.exercise}>
-        <article className="sheet folded on-paper-problem">
-          <div>
-            <p className="eyebrow">{closes === null ? words.loose : words.closes(closes)}</p>
-            <h1 ref={title} tabIndex={-1}>{problem.title}</h1>
-            {statement !== "" ? <Rich className="prose" html={statement} /> : <p>{words.where} <Rich as="span" html={source} /></p>}
-            {materials.length > 0 && <section><h2>{words.materials}</h2><ul>{materials.map((html) => <Rich key={html} as="li" html={html} />)}</ul></section>}
-            {time !== "" && <section><h2>{words.time}</h2><Rich as="p" html={time} /></section>}
-          </div>
-          <div>
-            <Hints {...props} />
-            <section className="came-out">
-              <Writing prompt={{ reference: referenceOf(problem) }} label={words.label} placeholder={words.placeholder} state={state} dispatch={dispatch} />
-            </section>
-            <Solution {...props} />
-            <How state={state} dispatch={dispatch} />
-            <Further problem={problem} state={state} dispatch={dispatch} />
-            {state.earlier.length > 0 && <details><summary className="tool"><Icon name="notes" /><span>{words.earlier}</span></summary>{state.earlier.map(({ about, text, at, utcOffset, askedAs }) => (
-              <section key={about + at}><p className="my-words">{text}</p><p className="aside">{texts.hand.writtenOn(at, utcOffset)}</p><Reworded askedAs={askedAs} open /></section>
-            ))}</details>}
-          </div>
-        </article>
-      </Screen>
-      <ProblemLedge {...props} />
-    </>
+    <div className="sheet-page on-paper-page">
+      <article>
+        <p className="label">{closed === null ? words.loose : words.closes(numberOfPhase(program, closed.phase), closed.phase.title)}</p>
+        <h1 ref={title} tabIndex={-1}>{problem.title}</h1>
+        {statement !== "" ? <Rich className="prose statement" html={statement} /> : <p>{words.where} <Rich as="span" html={source} /></p>}
+        <section className="block came-out">
+          <Writing prompt={{ reference: referenceOf(problem) }} label={words.label} placeholder={words.placeholder} state={state} dispatch={dispatch} />
+          {state.earlier.length > 0 && <Fold name={words.earlier}>{state.earlier.map(({ about, text, at, utcOffset, askedAs }) => (
+            <section key={about + at}><p className="my-words">{text}</p><p className="faint">{texts.hand.writtenOn(at, utcOffset)}</p><Reworded askedAs={askedAs} open /></section>
+          ))}</Fold>}
+        </section>
+        <Solution {...props} />
+        <Ending {...props} />
+        <NotesOf subject={problem} />
+      </article>
+      <Beside {...props} />
+    </div>
   );
 }
 
-/** One at a time, from the lightest. Those that were opened stay. */
-function Hints({ problem: { clues }, state: { hints }, dispatch }: Props): JSX.Element | null {
-  if (clues.length === 0) return null;
+/** What helps, one hint at a time from the lightest, and what one needs. */
+function Beside({ problem, whole: { clues, materials, time }, state: { hints }, dispatch }: Props): JSX.Element {
+  const { program, view: { studies }, toSubject } = useBench();
+  const closed = closedBy(program, problem);
+  const before = closed?.phase.steps.filter((step) => !isBehind(step, studies)) ?? [];
+  const [first] = before;
   return (
-    <section>
-      <h2>{words.hints}</h2>
-      <ol className="hints">{clues.slice(0, hints).map((html, i) => <li key={i} aria-label={words.hintNumber(i + 1)}><Rich html={html} /></li>)}</ol>
-      {hints < clues.length && <Tool icon="hint" className="surface" onClick={() => dispatch({ type: "hint" })}>{words.hint(hints + 1, clues.length)}</Tool>}
-    </section>
+    <aside className="beside" aria-label={words.forIt}>
+      {clues.length > 0 && <section>
+        <h2>{words.hints} <span className="faint">{words.hintsSeen(hints, clues.length)}</span></h2>
+        <ol className="hints" aria-live="polite">{clues.slice(0, hints).map((html, i) => <Rich key={i} as="li" className="arriving" html={html} />)}</ol>
+        {hints < clues.length ? <Button icon="hint" onClick={() => dispatch({ type: "hint" })}>{words.hint(hints + 1)}</Button> : <p className="faint">{words.allHints}</p>}
+      </section>}
+      <dl>
+        {materials.length > 0 && <div><dt>{words.materials}</dt><dd>{materials.map((html, i) => <Rich key={html} as="span" html={i === 0 ? html : `, ${html}`} />)}</dd></div>}
+        {time !== "" && <div><dt>{words.time}</dt><Rich as="dd" html={time} /></div>}
+        {first !== undefined && <div><dt>{words.before}</dt><dd><a {...toSubject(first)}>{words.beforeWhat(before.length)}</a></dd></div>}
+      </dl>
+    </aside>
   );
 }
 
-function Solution({ problem, state, dispatch, linkToStep }: Props): JSX.Element {
-  const { solution, criteria, mistakes, prerequisites } = problem;
+/** It is nowhere until it is asked for. */
+function Solution({ problem, whole: { solution, criteria, mistakes, prerequisites }, state, dispatch }: Props): JSX.Element {
+  const { program, toSubject } = useBench();
   const about = referenceOf(problem);
-  if (solution === null) return <section><h2>{words.solution}</h2><p className="quiet">{words.none}</p></section>;
+  if (solution === null) return <section className="block"><h2>{words.solution}</h2><p className="help">{words.none}</p></section>;
   if (!state.opened.includes(about)) {
-    return <section><h2>{words.solution}</h2><p className="quiet">{words.sealed}</p><button type="button" className="outlined" onClick={() => dispatch({ type: "open", about })}>{words.open}</button></section>;
+    return <section className="block"><p className="actions"><Button kind={state.closed === "whole" ? "plain" : "main"} icon="eye" onClick={() => dispatch({ type: "open", about })}>{words.open}</Button></p><p className="help">{words.sealed}</p></section>;
   }
   const { answer, reasoning, check } = solution;
+  const list = (name: string, items: readonly string[]): JSX.Element | false => items.length > 0 && <Fold name={name}><ul>{items.map((html) => <Rich key={html} as="li" html={html} />)}</ul></Fold>;
   return (
-    <section className="answer unfolded">
+    <section className="block arriving">
       <h2>{words.solution}</h2>
-      <Rich html={answer} />
-      {criteria.length > 0 && <><h3>{words.criteria}</h3><ul>{criteria.map((html) => <Rich key={html} as="li" html={html} />)}</ul></>}
-      {reasoning !== "" && <details><summary>{words.reasoning}</summary><Rich html={reasoning} /></details>}
-      {mistakes.length > 0 && <details><summary>{words.mistakes}</summary><ul>{mistakes.map((html) => <Rich key={html} as="li" html={html} />)}</ul></details>}
-      {prerequisites.length > 0 && <details><summary>{words.brings}</summary><ul>{prerequisites.map(({ name, note, step }) => (
-        <li key={name}>{step === null ? <Rich as="span" html={name} /> : <a {...linkToStep(step)}><Rich as="span" html={name} /></a>}{note !== "" && <>. <Rich as="span" html={note} /></>}</li>
-      ))}</ul></details>}
-      <details><summary>{words.check}</summary><p>{check.checkedOn === null ? texts.hand.unverified : texts.hand.verified(check.checkedOn)}. <Rich as="span" html={check.note} /></p></details>
+      <Rich className="prose" html={answer} />
+      <div className="folds">
+        {list(words.criteria, criteria)}
+        {reasoning !== "" && <Fold name={words.whole}><Rich className="prose" html={reasoning} /></Fold>}
+        {list(words.mistakes, mistakes)}
+        {prerequisites.length > 0 && <Fold name={words.brings}><ul>{prerequisites.map(({ name, note, step }) => {
+          const target = program.stages.flatMap(({ phases }) => phases.flatMap(({ steps }) => steps)).find(({ activity }) => activity === step);
+          return <li key={name}>{target === undefined ? <Rich as="span" html={name} /> : <a {...toSubject(target)}><Rich as="span" html={name} /></a>}{note !== "" && <>. <Rich as="span" html={note} /></>}</li>;
+        })}</ul></Fold>}
+        <Fold name={words.check}><p>{check.checkedOn === null ? texts.hand.unverified : texts.hand.verified(check.checkedOn)}. <Rich as="span" html={check.note} /></p></Fold>
+      </div>
     </section>
   );
 }
 
-/** How it went is what the person says. It changes nothing else. */
-function How({ state: { judgement }, dispatch }: Pick<Props, "state" | "dispatch">): JSX.Element {
-  const name = useId();
-  return (
-    <section role="group" aria-labelledby={name}>
-      <h2 id={name}>{words.judge}</h2>
-      <div className="choices">{judgements.map((each) => (
-        <button key={each} type="button" className="choice" aria-pressed={judgement === each} onClick={() => dispatch({ type: "judge", judgement: each })}>{words.judgements[each]}</button>
-      ))}</div>
-    </section>
-  );
-}
-
-function Further({ problem: { further }, state, dispatch }: Pick<Props, "problem" | "state" | "dispatch">): JSX.Element | null {
-  if (further === null) return null;
-  return (
-    <section>
-      <h2>{words.further}</h2>
-      <Rich html={further.question} />
-      {further.answer === "" ? <p className="quiet">{words.openQuestion}</p>
-        : state.opened.includes(FURTHER) ? <Rich className="unfolded" html={further.answer} />
-        : <button type="button" className="outlined" onClick={() => dispatch({ type: "open", about: FURTHER })}>{words.openFurther}</button>}
-    </section>
-  );
-}
-
-function ProblemLedge({ state, dispatch, toRoute }: Props): JSX.Element {
+/** How it went, whether it is done, and what the phase asked to know. The first says nothing of the others. */
+function Ending({ problem, whole: { further }, state, dispatch }: Props): JSX.Element {
+  const { program, view: { studies }, say, to, toSubject } = useBench();
+  const id = useId();
   const standing = standingOfProblem(state);
-  const isOver = standing === "done" || standing === "postponed";
+  const phase = closedBy(program, problem)?.phase ?? null;
+  const following = followingOf(program, studies, problem);
+  const mark = (what: string, event: SessionEvent): void => say(what, [{ subject: problem, event }]);
+  const isDone = standing === "done";
   return (
-    <footer className="ledge light">
-      <p role="status">{words.standing[standing]}</p>
-      <span className="marks">
-        {standing !== "untouched" && <Tool icon="again" onClick={() => dispatch({ type: "start-again" })}>{isOver ? words.pending : words.again}</Tool>}
-        {!isOver && <Tool icon="forward" onClick={() => dispatch({ type: "mark", closed: "halfway" })}>{words.postpone}</Tool>}
-      </span>
-      {standing === "done" ? <a className="go" data-lead {...toRoute}>{texts.toRoute}</a>
-        : <button type="button" className="go" data-ready onClick={() => dispatch({ type: "mark", closed: "whole" })}>{words.done}</button>}
-    </footer>
+    <>
+      {(isDone || state.opened.includes(referenceOf(problem))) && <section className="block" role="group" aria-labelledby={id}>
+        <h2 id={id}>{words.judge}</h2>
+        <div className="choices-row">{judgements.map((each) => <button key={each} type="button" aria-pressed={state.judgement === each} onClick={() => dispatch({ type: "judge", judgement: each })}>{words.judgements[each]}</button>)}</div>
+        <p className="help">{words.judgeWhy}</p>
+      </section>}
+      {isDone && phase !== null && isPhaseClosed(program, phase, studies) && <><h2 className="closed-phase">{texts.objectives.closed(numberOfPhase(program, phase))}</h2><Objectives points={phase.objectives} phase={numberOfPhase(program, phase)} isOver /></>}
+      {isDone && further !== null && <section className="block">
+        <h2>{words.further}</h2>
+        <Rich className="prose" html={further.question} />
+        {further.answer === "" ? <p className="help">{words.openQuestion}</p>
+          : state.opened.includes(FURTHER) ? <Rich className="prose arriving" html={further.answer} />
+          : <p className="actions"><Button onClick={() => dispatch({ type: "open", about: FURTHER })}>{words.openFurther}</Button></p>}
+      </section>}
+      <div className="block actions">
+        {isDone ? <a className="button main" {...(following === null ? to(STUDY) : toSubject(following))}>{following === null ? words.goOn : texts.estudio.goOn(nameOf(following))}<Icon name="forward" /></a>
+          : <Button kind={state.opened.includes(referenceOf(problem)) ? "main" : "plain"} icon="check" onClick={() => mark(words.markedDone(problem.title), { type: "mark", closed: "whole" })}>{words.done}</Button>}
+        {(standing === "untouched" || standing === "started") && <Button icon="later" onClick={() => mark(texts.estudio.leftForLater, { type: "mark", closed: "halfway" })}>{words.postpone}</Button>}
+        {(isDone || standing === "postponed") && <Button icon="undo" onClick={() => mark(words.backToPending(problem.title), hasWork(state) ? { type: "reopen" } : { type: "start-again" })}>{words.pending}</Button>}
+        {standing === "started" && <Button kind="quiet" icon="again" onClick={() => dispatch({ type: "start-again" })}>{words.again}</Button>}
+      </div>
+    </>
   );
 }

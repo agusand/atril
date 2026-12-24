@@ -39,7 +39,7 @@ export function Jotting({ icon, open, change, label, placeholder, text, onWrite 
   return (
     <div className="jotting" data-written={text !== "" || undefined}>
       {text !== "" && <><h2>{label}</h2><p className="my-words">{text}</p></>}
-      <Tool icon={text === "" ? icon : "pencil"} ref={opener} onClick={() => setWriting(true)}>{text === "" ? open : change}</Tool>
+      <Tool icon={text === "" ? icon : "note"} ref={opener} onClick={() => setWriting(true)}>{text === "" ? open : change}</Tool>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type JSX } from "react";
 import { Icon, type IconName } from "../shell/Icon.tsx";
 import { Tool } from "../shell/Tool.tsx";
 import { keyOf } from "../study/studies.ts";
-import type { Subject } from "../study/study-session.ts";
+import type { Notebook } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { Copies } from "./Copies.tsx";
 import type { Keeper } from "./keeper.ts";
@@ -13,7 +13,7 @@ const icons = { none: "unsaved", saved: "saved", saving: "saving", offline: "uns
 /** How long it goes on saying that it is saving after it was saved, so that the word does not blink. */
 const REST_MS = 900;
 
-interface Props { keeper: Keeper; view: View; subjects: readonly Subject[] }
+interface Props { keeper: Keeper; view: View; subjects: readonly Notebook[] }
 
 /** Whether what one does is saved, without asking for attention while all goes well, and what there is to know about it. */
 export function Saved({ keeper, view, subjects }: Props): JSX.Element {
@@ -36,7 +36,7 @@ export function Saved({ keeper, view, subjects }: Props): JSX.Element {
         <div className="hand-inside">
           <header>
             <h2 id="keeping-title">{words.title}</h2>
-            <Tool icon="close" tip={texts.hand.close} className="icon-only" onClick={() => drawer.current?.close()} />
+            <Tool icon="close" tip={texts.hand.close} onClick={() => drawer.current?.close()} />
           </header>
           <p className="lead">{words.explained[state]}</p>
           <Problems keeper={keeper} view={view} subjects={subjects} />

@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { BesideBooks } from "../shell/Book.tsx";
+import { Objectives } from "../shell/Objectives.tsx";
 import { Rich } from "../shell/Rich.tsx";
 import type { StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
@@ -10,12 +10,13 @@ const words = texts.empezar;
 /** The opening of an activity that has nothing to recall: what it is, what it needs and how it goes. */
 export function Begin({ session, linkTo, linkToStep, title }: ActProps): JSX.Element {
   const needed = session.reference.prerequisites.filter(({ relation }) => relation === "strict" || relation === "recommended");
-  const sheet = (
+  return (
     <article className="sheet folded beginning">
       <header>
         <h1 ref={title} tabIndex={-1}>{session.title}</h1>
         <Rich as="p" className="lead" html={session.summary} />
         <Rich className="quiet" html={session.motivation} />
+        <Objectives points={session.reference.objectives} />
         {needed.length > 0 && <section>
           <h2>{words.needed}</h2>
           <ul className="needed">{needed.map(({ name, step }) => <li key={name}>{step === null ? <Rich as="span" html={name} /> : <a {...linkToStep(step)}><Rich as="span" html={name} /></a>}</li>)}</ul>
@@ -27,7 +28,6 @@ export function Begin({ session, linkTo, linkToStep, title }: ActProps): JSX.Ele
       </div>
     </article>
   );
-  return <BesideBooks session={session}>{sheet}</BesideBooks>;
 }
 
 /** The conversations that an activity offers, each with its door. */

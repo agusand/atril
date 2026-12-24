@@ -3,8 +3,8 @@ import { before, describe, it } from "node:test";
 import type { Content } from "academic-content";
 import { renderBlock, renderInline } from "../build/markdown.ts";
 import { sayParts } from "../src/study/parts.ts";
-import { booksInOrder, MARKS, isLight, phaseOf, problemsOf, stepsOf, stepsOfStage, marksFor } from "../src/study/route.ts";
-import { advanceStudies, type Studies } from "../src/study/studies.ts";
+import { booksInOrder, eventOfMark, MARKS, isLight, marksFor, phaseOf, problemsOf, stepsOf, stepsOfStage } from "../src/study/route.ts";
+import { advanceStudies, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Phase, Program, Stage, Step } from "../src/study/study-session.ts";
 import { contentOf, get, sessionsOf, withActivity } from "./repository.ts";
 
@@ -52,6 +52,22 @@ describe("the route of a program", () => {
     assert.deepEqual(unit.phases.map(({ id, title, steps, closing }) => [id, title, steps.length, closing]), [[null, "", 8, null]]);
     assert.deepEqual(stepsOfStage(first).map(({ place }) => place.position), stepsOfStage(first).map((_, i) => i + 1));
     assert.equal(phaseOf(program, step("math.derivative"))?.id, "describing-motion");
+  });
+
+  it("says what one must know at the end of a phase, and of a reading only when it is opened", () => {
+    const [source] = content.programs.get(PROGRAM)?.route?.stages ?? [];
+    assert.deepEqual(first.phases.map(({ objectives }) => objectives), (source?.phases ?? []).map(({ objectives = [] }) => objectives.map(renderInline)));
+    assert.ok(first.phases.every(({ objectives }) => objectives.length > 0));
+    const asked = content.activities.get("math.derivative")?.objectives ?? [];
+    const whole = sessionsOf(content).sessions.get("math.derivative");
+    assert.deepEqual(whole?.reference.objectives, asked.map(renderInline));
+    assert.ok(asked.length > 0 && !JSON.stringify(program).includes(JSON.stringify(renderInline(asked[0] ?? "")).slice(1, -1)));
+  });
+
+  it("calls each book as one says it, and tells apart those of the same author", () => {
+    const names = new Map(program.stages.flatMap(({ works }) => works.map(({ book, short }) => [book, short] as const)));
+    assert.deepEqual(["feynman-lectures-2_english", "olver-pdes_springer-2014", "lee-smooth-manifolds_second", "review-of-particle-physics_reviews-2026"].map((id) => names.get(id)), ["Feynman II", "Olver", "Lee, Introduction to Smooth Manifolds", "Particle Data Group"]);
+    assert.equal(new Set(names.values()).size, names.size);
   });
 
   it("says of each reading what for, why there, and when it can be skipped", () => {
@@ -118,12 +134,16 @@ describe("the marks of a reading", () => {
     }
   });
 
-  it("are not taken away in one gesture from a session with something written, which would go to what was written before", () => {
+  it("taken away from a reading with something written only open it again, with its words in their place", () => {
     const hamilton = step("variational.hamilton-principle");
     const about = hamilton.prompts.try[0]?.reference ?? "";
     const written = advanceStudies(hamilton, {}, { type: "write", about, text: "algo" });
-    assert.deepEqual(marksFor(hamilton, mark(hamilton, written, "read")), []);
-    assert.deepEqual(marksFor(hamilton, mark(hamilton, {}, "read")), ["pending"]);
+    const read = mark(hamilton, written, "read");
+    const event = eventOfMark("pending", hamilton, read);
+    assert.deepEqual([marksFor(hamilton, read), event], [["pending"], { type: "reopen" }]);
+    const { closed, written: words, earlier } = sessionOf(hamilton, advanceStudies(hamilton, read, event));
+    assert.deepEqual([closed, words, earlier], [null, { [about]: "algo" }, []]);
+    assert.deepEqual(eventOfMark("pending", hamilton, mark(hamilton, {}, "read")), MARKS.pending);
   });
 });
 

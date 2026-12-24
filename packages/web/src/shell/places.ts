@@ -1,5 +1,5 @@
-import { sayParts, surnameOf } from "../study/parts.ts";
-import type { BookLayout, Span, Step } from "../study/study-session.ts";
+import { sayParts } from "../study/parts.ts";
+import type { Book, BookLayout, Notebook, Section, Span, Step } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 
 /** What a place of the reading is called: its page, its section, or the piece of the text. */
@@ -31,18 +31,20 @@ export function pagesOf({ leaves, sections }: BookLayout, { from, to }: Span): s
   return first.page === last.page ? texts.page(first.page) : texts.pages(first.page, last.page);
 }
 
-/** What is read of one of the books, and its pages if it has them: "secciones 4 y 6 a 8, págs. 14 a 31". */
-export function toRead(reading: BookLayout, book: number): string {
-  const sections = reading.sections.filter((section) => section.book === book);
-  const [first, last] = [sections[0], sections.at(-1)];
-  if (first === undefined || last === undefined) return "";
-  const what = sayParts(sections);
-  return reading.leaves[first.from]?.page == null ? what : `${what}, ${pagesOf(reading, { from: first.from, to: last.to })}`;
+/** What one goes to read, as one says it: "Feynman I, capítulo 12". What has no book is called by its title. */
+export function nameOfReading({ reading, title }: Pick<Step, "reading" | "title">): string {
+  return reading?.kind === "book" ? reading.books.map(({ short }, i) => `${short}, ${sayParts(partsOf(reading, i))}`).join("; ") : title;
 }
 
-/** What a step has to read, in one line: "Goldstein secciones 2.1 a 2.3, págs. 34 a 45." */
-export function materialOf({ reading, optional }: Pick<Step, "reading" | "optional">): string {
-  if (reading?.kind === "book") return reading.books.map(({ authors, title }, i) => `${authors[0] === undefined ? title : surnameOf(authors[0])}, ${toRead(reading, i)}.`).join(" ");
-  if (reading?.kind === "text") return texts.ruta.text;
-  return optional ? texts.ruta.optional : "";
+/** Of a reading, a problem or a phase. */
+export function nameOf(subject: Notebook): string {
+  return "activity" in subject ? nameOfReading(subject) : subject.title;
 }
+
+/** The book with which a step begins, and what is read of it. Null when there is nothing to take from the shelf. */
+export function mainBookOf({ reading }: Pick<Step, "reading">): { book: Book; where: string } | null {
+  const book = reading?.kind === "book" ? reading.books[0] : undefined;
+  return reading?.kind !== "book" || book === undefined ? null : { book, where: sayParts(partsOf(reading, 0)) };
+}
+
+const partsOf = ({ sections }: BookLayout, book: number): readonly Section[] => sections.filter((section) => section.book === book);

@@ -1,116 +1,132 @@
 *, *::before, *::after { box-sizing: border-box; }
-
-html { background: var(--room); -webkit-text-size-adjust: 100%; }
-html:has(.app[data-act="leer"]) { background: var(--reading-backdrop); }
-
-body {
-  margin: 0;
-  color: var(--ink);
-  font: 400 var(--text-body) / 1.45 var(--font-text);
-  font-optical-sizing: auto;
-  text-rendering: optimizeLegibility;
-}
-
-h1, h2, h3, p, ul, ol, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
-h1, h2, h3 { text-wrap: balance; }
-h1 { font-size: var(--text-title); font-weight: 800; line-height: 1.04; letter-spacing: -0.015em; }
-h1.minor { font: 700 var(--text-small) / 1.3 var(--font-ui); letter-spacing: 0; color: var(--ink-soft); }
-h2 { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
-h1:focus-visible, .deck:focus-visible { outline: none; }
-p { text-wrap: pretty; }
-p + p { margin-block-start: var(--space-3); }
-strong, b { font-weight: 700; }
-
+html, body, #root { block-size: 100%; }
+body, h1, h2, h3, h4, p, ol, ul, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
+ol, ul { list-style: none; }
+body { background: var(--back); color: var(--ink); font: 400 var(--text-body) / 1.45 var(--font); font-feature-settings: "tnum"; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow: hidden; }
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
+h2, h3 { font-size: var(--text-body); line-height: 1.45; }
+b, strong { font-weight: 600; }
+a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; touch-action: manipulation; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: var(--round-sheet); }
+button { padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+a, button, label, summary { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgb(255 106 61 / 0.35); }
+:focus-visible { outline: 2px solid var(--mine); outline-offset: 2px; }
+:is(h1, [tabindex="-1"]):focus-visible { outline: none; }
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 
-a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-
-/* The words of the program that ask for something. */
-.asked { font-size: var(--text-asked); font-weight: 500; line-height: 1.16; letter-spacing: -0.008em; text-wrap: balance; }
-.asked p + p { margin-block-start: 0.45em; }
-.asked.long { font-size: var(--text-lead); line-height: 1.25; }
+.faint { font-size: var(--text-small); line-height: 1.4; color: var(--ink-faint); font-weight: 400; }
+.soft, .quiet { color: var(--ink-soft); }
+.strong { font-weight: 600; }
+.empty { max-inline-size: 58ch; padding-block: var(--space-3); color: var(--ink-soft); }
+.lead { font-size: var(--text-lead); line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+.first-capital { display: inline-block; }
 .first-capital::first-letter { text-transform: uppercase; }
-.lead { font-size: var(--text-lead); line-height: 1.3; }
-.quiet { color: var(--ink-soft); }
-.strong { font-weight: 700; }
-
+.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.on-phone { display: none; }
 /* The words of the person. */
-.my-words { color: var(--mine); font-style: italic; font-size: var(--text-own); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.my-words { font-size: 0.9375rem; line-height: 1.5; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: pretty; }
+/* A link inside a text. */
+/* Almost without weight, so that any link of a list or of a button can have its own look. */
+:where(p, dd, .prose) > a, .more-link { color: var(--mine); }
+@media (hover: hover) { :where(p, dd, .prose) > a:where(:not(.button)):hover, .more-link:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
 
-.solid, .outlined, .choice {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.35em;
-  min-block-size: var(--target); padding: 0.4rem 1.15rem;
-  border: 1.5px solid transparent; border-radius: var(--round-press); background: none;
-  font: 700 var(--text-small) / 1.2 var(--font-ui); text-decoration: none; text-align: center;
+.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.button, .solid, .outlined, .choice {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-block-size: var(--target); padding: 0.25rem 0.75rem;
+  border-radius: var(--round); color: var(--ink); font-weight: 500; text-align: center; transition: background var(--quick), color var(--quick);
 }
-.solid { background: var(--ink); color: var(--sheet); }
-.solid:active { translate: 0 1px; }
-/* The one button that commits what the person did has their colour. */
-.solid.commit { background: var(--mine); color: var(--on-mine); }
-.outlined { border-color: var(--control); color: var(--ink); }
-.choice { flex: 1 1 10rem; border-color: var(--control); min-block-size: 3.5rem; font-size: var(--text-body); }
+:is(.button, .solid, .outlined, .choice):active:not(:disabled) { scale: 0.98; }
+.button.main, .solid { background: var(--vivid); color: var(--on-vivid); font-weight: 600; }
+.button.plain, .outlined, .choice { background: var(--well); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.button.quiet { padding-inline: var(--space-2); color: var(--ink-soft); }
+.button:disabled { background: var(--well); color: var(--ink-faint); box-shadow: inset 0 0 0 1px var(--line); }
+:is(.button.plain, .choice)[aria-pressed="true"] { background: var(--veil); color: var(--mine); }
 @media (hover: hover) {
-  .solid:hover { background: color-mix(in srgb, var(--ink) 86%, var(--sheet)); }
-  .solid.commit:hover { background: var(--mine-strong); }
-  .outlined:hover, .choice:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  :is(.button.main, .solid):hover:not(:disabled) { background: var(--vivid-over); }
+  :is(.button.plain, .button.quiet, .outlined, .choice):hover:not(:disabled) { background: var(--raised); color: var(--ink); }
 }
-.choice[aria-pressed="true"], .choice[aria-pressed="true"]:hover { border-color: var(--mine); background: var(--mine-wash); color: var(--mine); box-shadow: inset 0 -4px 0 var(--mine); }
 
-/*
- * Secondary actions: an icon and its words, never underlined. The surface appears under the pointer; at most one of an
- * area has it always (`surface`), or they would become a row of grey pills. It takes its colour from the text around it,
- * so the same control works on a sheet, on the dark desk, on a slip of paper and in the header. It is never in the
- * colour of the person: that one is for what they did.
- * Underlining is left for links inside a text.
- */
-.tool {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; inline-size: fit-content;
-  min-block-size: var(--target); padding: 0.35rem 0.95rem 0.35rem 0.75rem; border: 0; border-radius: var(--round-press);
-  background: none; color: inherit; cursor: pointer; list-style: none;
-  font: 700 var(--text-small) / 1.15 var(--font-ui); text-align: start; text-decoration: none;
-  transition: background-color 140ms var(--ease), color 140ms var(--ease);
-}
+/* An icon and its words, or an icon alone. */
+.tool { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); inline-size: fit-content; min-block-size: var(--target); padding: 0.25rem var(--space-2); border-radius: var(--round); color: var(--ink-soft); font-weight: 500; cursor: pointer; list-style: none; transition: background var(--quick), color var(--quick); }
 .tool::-webkit-details-marker { display: none; }
-@media (hover: hover) { .tool:hover, .tool.surface:hover { background: color-mix(in srgb, currentColor 15%, transparent); } }
-.tool:active, .tool.surface:active { background: color-mix(in srgb, currentColor 24%, transparent); }
-.tool:is([aria-expanded="true"], [aria-pressed="true"]), details[open] > .tool { background: color-mix(in srgb, currentColor 20%, transparent); }
-.tool:focus-visible { border-radius: var(--round-press); }
-.tool.surface { background: color-mix(in srgb, currentColor 7%, transparent); }
-/* Without a surface, its icon lines up with the text above it. */
-main .tool:not(.surface, .icon-only) { padding-inline-start: 0.5rem; margin-inline-start: -0.5rem; }
-.icon-only { inline-size: var(--target); padding: 0; }
-.icon { flex: none; inline-size: 1.3rem; block-size: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tool:not(:has(> span)) { inline-size: var(--target); padding: 0; flex: none; }
+.tool.surface { background: var(--well); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.tool:disabled { color: var(--line-strong); }
+@media (hover: hover) { .tool:hover:not(:disabled) { background: var(--raised); color: var(--ink); } }
 
-/* What an icon alone does, in words, for whoever points at it or reaches it with the keyboard. */
-[data-tip]::after {
-  content: attr(data-tip); position: absolute; z-index: 5; inset-block-start: calc(100% + 0.5rem); inset-inline-end: 0; inline-size: max-content;
-  padding: 0.4rem 0.7rem; border-radius: var(--round-press); background: var(--ink); color: var(--sheet); font: 500 var(--text-small) / 1.2 var(--font-ui);
-  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); pointer-events: none;
-}
-@media (hover: hover) { [data-tip]:hover::after { opacity: 1; visibility: visible; transform: none; transition-delay: 350ms; } }
-[data-tip]:focus-visible::after { opacity: 1; visibility: visible; transform: none; }
+.keys { display: inline-flex; gap: 3px; margin-inline-start: 2px; }
+kbd { min-inline-size: 18px; padding-inline: 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-faint); font: 500 0.6875rem / 1rem var(--font); text-align: center; }
+.main kbd { color: inherit; box-shadow: inset 0 0 0 1px rgb(28 8 0 / 0.4); }
 
-textarea {
-  display: block; inline-size: 100%; resize: vertical;
-  padding: 0.7rem 0.9rem; border: 1.5px solid var(--control); border-radius: var(--round-sheet);
-  background: var(--well); color: var(--mine);
-  font: italic 400 var(--text-own) / 1.4 var(--font-text);
-}
-textarea::placeholder { color: var(--ink-soft); opacity: 1; }
-textarea:focus-visible { outline-color: var(--mine); outline-offset: 0; }
+/* What an icon alone does, in words. */
+[data-tip] { position: relative; }
+[data-tip]::after { content: attr(data-tip); position: absolute; z-index: 9; inset-block-start: calc(100% + 6px); inset-inline-start: 50%; translate: -50% 0; padding: 4px 8px; border-radius: var(--round); background: var(--raised); box-shadow: var(--shadow); color: var(--ink); font: 400 var(--text-tiny) / 1rem var(--font); white-space: pre; pointer-events: none; opacity: 0; transition: opacity var(--quick); }
+[data-side="up"]::after { inset-block: auto calc(100% + 6px); inset-inline-start: 0; translate: none; }
+[data-side="left"]::after { inset-block-start: 4px; inset-inline: auto calc(100% + 6px); translate: none; }
+[data-tip]:focus-visible::after { opacity: 1; transition-delay: 350ms; }
+@media (hover: hover) { [data-tip]:hover::after { opacity: 1; transition-delay: 350ms; } }
+@media (hover: none) { [data-tip]::after { display: none; } }
 
-input[type="range"] { accent-color: var(--mine); }
+/* One of a few. */
+.choices-row { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+.choices-row button { min-block-size: calc(var(--target) - 4px); padding-inline: 0.625rem; border-radius: var(--round); color: var(--ink-soft); font-size: var(--text-small); font-weight: 500; transition: background var(--quick), color var(--quick); }
+.choices-row button:hover { color: var(--ink); }
+.choices-row [aria-pressed="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
+
+textarea { display: block; inline-size: 100%; padding: var(--space-3); border: 0; border-radius: 8px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 1rem; line-height: 1.45; resize: none; field-sizing: content; min-block-size: 4.5rem; max-block-size: 24rem; transition: box-shadow var(--quick); }
+textarea:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--mine); }
+::placeholder { color: var(--ink-faint); opacity: 1; }
+input[type="range"] { accent-color: var(--vivid); }
+input[type="checkbox"] { appearance: none; flex: none; display: grid; place-items: center; inline-size: 16px; block-size: 16px; margin: 0; border: 1px solid var(--control); border-radius: 4px; cursor: pointer; }
+input[type="checkbox"]:hover { border-color: var(--ink-soft); }
+input[type="checkbox"]:is(:checked, :indeterminate) { background: var(--ink); border-color: var(--ink); }
+input[type="checkbox"]::before { content: ""; inline-size: 9px; block-size: 5px; border: solid var(--sheet); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -1px; opacity: 0; }
+input[type="checkbox"]:checked::before { opacity: 1; }
+input[type="checkbox"]:indeterminate::before { opacity: 1; block-size: 0; border-width: 0 0 2px; rotate: 0deg; translate: 0; }
+input[type="checkbox"]:disabled { background: var(--raised); border-color: var(--line-strong); cursor: default; }
+input[type="checkbox"]:disabled::before { border-color: var(--ink-faint); }
+
+/* It unfolds in its place. */
+.opener { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--target); border-radius: var(--round); color: var(--ink-soft); font-weight: 500; }
+.opener:hover { color: var(--ink); }
+[aria-expanded] > .icon:first-child { transition: rotate var(--step) var(--ease); }
+:is(.row, .opener)[aria-expanded="true"] > .icon:first-child { rotate: 90deg; }
+.folding { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows var(--step) var(--ease), opacity var(--step), visibility var(--step); }
+.folding[data-open] { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.folding > div { min-block-size: 0; overflow: hidden; }
+.folded-text { padding: var(--space-1) 0 var(--space-4) 1.5rem; max-inline-size: 66ch; color: var(--ink-soft); line-height: 1.55; overflow-wrap: anywhere; }
+.folded-text > * + *, .folded-text section > * + * { margin-block-start: var(--space-2); }
+.folded-text :is(ul, ol) { padding-inline-start: 1.25rem; list-style: disc; }
+.folded-text ol { list-style: decimal; }
+.folded-text li + li { margin-block-start: var(--space-2); }
+.folded-text .prose { font-size: var(--text-read); color: var(--ink); }
+
+/* How a reading or a problem is. */
+.sign { flex: none; fill: none; stroke: var(--ink-faint); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sign:is([data-status="read"], [data-status="done"]) .outline { fill: var(--ink-soft); stroke: var(--ink-soft); }
+.sign .tick { stroke: var(--sheet); stroke-width: 1.75; stroke-dasharray: 9; animation: tick 220ms var(--ease); }
+@keyframes tick { from { stroke-dashoffset: 9; } }
+.sign[data-status="skipped"] .outline { stroke-dasharray: 2.2 2.4; }
+.sign[data-status="now"] { stroke: var(--mine); }
+.sign .dot { fill: var(--ink-faint); stroke: none; }
+.sign[data-status="now"] .dot { fill: var(--mine); }
 
 .formula { white-space: nowrap; }
-.formula-block { overflow-x: auto; overflow-y: hidden; padding-block: var(--space-2); }
-.katex { font-size: 1.1em; }
+.formula-block { overflow-x: auto; overflow-y: hidden; padding-block: var(--space-1); }
+.katex { font-size: 1.08em; }
 .katex-display { margin: 0; }
+/* The number of an equation has its own room: without it, it would fall on the formula. */
+.formula-block:has(.katex-tag) .katex-html { min-inline-size: max-content; padding-inline-end: 3rem; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+:is(td, th) { padding: 0.5rem 1.25rem 0.5rem 0; border-block-end: 1px solid var(--line); text-align: start; vertical-align: top; }
+th { font-weight: 500; color: var(--ink-soft); }
 
-.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
-@keyframes unfold { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-.arriving { animation: arrive var(--settle) var(--ease); }
-.unfolded { animation: unfold var(--slide) var(--ease); }
+@keyframes enter { from { opacity: 0; translate: 0 6px; } }
+@keyframes enter-side { from { opacity: 0; translate: 20px 0; } }
+.arriving, .entering { animation: enter var(--step) var(--ease); }
+.unfolded { animation: enter var(--step) var(--ease); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition: none !important; } .clock { animation-duration: 7s !important; } }
+@media (max-width: 767px) { .keys { display: none; } .on-phone { display: inline; } }

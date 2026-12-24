@@ -1,6 +1,7 @@
 import type { Content } from "academic-content";
+import { editionOfBook } from "../src/study/shelves.ts";
 import type { Erratum, LibraryBook, Program } from "../src/study/study-session.ts";
-import { coverOf, editionOf, editionOfBook, partOf, printingsOf, type Edition } from "./catalogue.ts";
+import { editionOf, partOf, printingsOf, shortNameOf, type Edition } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 import type { OwnBook } from "./own-books.ts";
 
@@ -17,12 +18,12 @@ export function buildLibrary(content: Content, programs: readonly Program[], own
   return [
     ...read.map(({ id, work, edition }): LibraryBook => ({
       id, title: edition.title ?? work.title, isTitleUnsure: work.titleToConfirm ?? false, authors: work.authors ?? [],
-      edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""), cover: coverOf(editionOfBook(id)),
+      edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""), short: shortNameOf(content, work),
       isWritten: written.has(id), own: ownOf(own.find((book) => book.work === work.id)), errata: errataOf(edition),
     })),
     ...toConsult.map((book): LibraryBook => {
       const id = idOf(book);
-      return { id, title: book.title, isTitleUnsure: false, authors: book.authors, edition: "", note: "", cover: coverOf(id), isWritten: false, own: ownOf(book), errata: [] };
+      return { id, title: book.title, isTitleUnsure: false, authors: book.authors, edition: "", note: "", short: book.authors[0] ?? book.title, isWritten: false, own: ownOf(book), errata: [] };
     }),
   ];
 }

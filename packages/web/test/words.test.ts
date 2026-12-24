@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { before, it } from "node:test";
 import type { Content } from "academic-content";
-import { labelOfPlace, nameOfPlace, toRead } from "../src/shell/places.ts";
+import { labelOfPlace, mainBookOf, nameOfPlace } from "../src/shell/places.ts";
 import { placesOf } from "../src/study/session-state.ts";
 import { texts } from "../src/texts.ts";
 import { contentOf, get, sessionsOf, withActivity } from "./repository.ts";
@@ -57,14 +57,10 @@ it("a piece of a text is called as its author wrote it, not as it is drawn", () 
   assert.match(session.reading?.kind === "text" ? session.reading.passages[1]?.title ?? "" : "", /class="katex"/);
 });
 
-it("what there is to read names its pages only when it has them", async () => {
-  const say = (sessions: ReturnType<typeof sessionsOf>["sessions"], id: string): string => {
-    const { reading } = get(sessions, id);
-    assert.ok(reading?.kind === "book");
-    return toRead(reading, 0);
-  };
+it("the parts of a book are called as what they are, and those that follow each other are shortened", async () => {
+  const say = (sessions: ReturnType<typeof sessionsOf>["sessions"], id: string): string | undefined => mainBookOf(get(sessions, id))?.where;
   const { sessions } = sessionsOf(content);
-  assert.equal(say(sessions, "variational.euler-equation"), "secciones 4 y 6 a 8, págs. 14 a 31");
+  assert.equal(say(sessions, "variational.euler-equation"), "secciones 4 y 6 a 8");
   const { sessions: others } = sessionsOf(await contentOf("packages/academic-content/examples"));
   // It is a chapter, and it is called so.
   assert.equal(say(others, "physics.gravitation-reading"), "capítulo 7");

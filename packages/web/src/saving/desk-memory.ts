@@ -1,13 +1,13 @@
 import { stepsOf } from "../study/route.ts";
 import { keyOf } from "../study/studies.ts";
-import type { Program, Subject } from "../study/study-session.ts";
+import type { Notebook, Program } from "../study/study-session.ts";
 import type { Records } from "./records.ts";
 import { isRecord, PREFIX, readFrom, type Shelf } from "./shelf.ts";
 import { subjectOfReference, type OnThisDesk } from "./translate.ts";
 
 const DEVICE = `${PREFIX}device`;
 const LASTS = `${PREFIX}last`;
-export const deskKey = (subject: Subject): string => `${PREFIX}desk/${keyOf(subject)}`;
+export const deskKey = (subject: Notebook): string => `${PREFIX}desk/${keyOf(subject)}`;
 
 /** The last activity of each program. */
 export type Lasts = Readonly<Record<string, string>>;
@@ -24,11 +24,11 @@ export class DeskMemory {
     this.#programs = programs;
   }
 
-  of(subject: Subject): OnThisDesk | null {
+  of(subject: Notebook): OnThisDesk | null {
     return readFrom(this.#shelf, deskKey(subject), isDesk) ?? this.#desks.get(keyOf(subject)) ?? null;
   }
 
-  keep(subject: Subject, desk: OnThisDesk): void {
+  keep(subject: Notebook, desk: OnThisDesk): void {
     this.#desks.set(keyOf(subject), desk);
     this.#shelf.set(deskKey(subject), JSON.stringify(desk));
   }

@@ -1,66 +1,128 @@
-/* What the sheets of several acts share. Rules that only one act needs are in its own file. */
-/* Two pages of an open folder. */
-.folded { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); }
-.folded > :last-child { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.5rem, 3.5vw, 3.5rem); }
+/* What a screen is made of: its title, what one does on it, and blocks one under another. */
+.sheet-page { max-inline-size: 760px; margin-inline: auto; padding: 40px 40px 96px; }
+.sheet-page:is(.wide, .home) { max-inline-size: 1040px; }
+.page-title { font-size: var(--text-page-title); line-height: 2rem; letter-spacing: -0.015em; }
+.page-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-block-end: 24px; }
+.page-heading .soft { max-inline-size: 64ch; margin-block-start: 4px; }
+.section-title { margin-block: 48px 16px; font-size: 1rem; line-height: 1.5rem; }
+.block { margin-block-start: 40px; }
+.block > h2 { margin-block-end: 12px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.empty + .actions, .soft + .actions { margin-block-start: 12px; }
+.block > h2 + .field + *, .field + .erased { margin-block-start: 8px; }
+.block .fold:first-child { margin-block-start: -6px; }
+.prose + .actions { margin-block-start: 16px; }
+.help { max-inline-size: 64ch; margin-block-start: 12px; color: var(--ink-soft); }
 
-/* The parts of a long text, at its side. */
-.index { list-style: none; display: grid; gap: 0.1rem; }
-.index button { display: flex; align-items: center; inline-size: 100%; min-block-size: var(--target); padding: 0.35rem 0.9rem; border: 0; border-inline-start: 4px solid var(--line); background: none; color: var(--ink-soft); text-align: start; font: 500 var(--text-small) / 1.2 var(--font-ui); }
-.index button:hover { color: var(--ink); }
-.index button[data-turned] { border-color: color-mix(in srgb, var(--mine) 55%, var(--sheet)); }
-.index button[aria-current] { border-color: var(--mine); color: var(--ink); font-weight: 700; }
+/* One thing large, and beside it what follows or what helps: a reading, and a problem on paper. */
+.sheet-page.study { max-inline-size: 1040px; display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 64px; align-items: start; }
+.sheet-page.on-paper-page { max-inline-size: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 64px; align-items: start; }
+.label { margin-block-end: 8px; color: var(--ink-soft); font-weight: 500; }
+.label[data-now] { color: var(--mine); }
+:is(.now-heading, .on-paper-page article) h1 { font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.025em; }
+.following, .beside { position: sticky; inset-block-start: 40px; }
 
-/* Long text: a measure to read, and formulas and tables that scroll by themselves. */
-.prose { max-inline-size: 40rem; line-height: 1.5; }
-.prose > :is(ul, ol) { padding-inline-start: 1.4rem; }
-.prose li + li { margin-block-start: var(--space-2); }
-.prose > * + * { margin-block-start: var(--space-3); }
-.prose blockquote { margin-inline: 0; padding: var(--space-4) var(--space-5); background: var(--well); border-inline-start: 5px solid var(--ink); font-size: var(--text-lead); line-height: 1.35; font-weight: 500; }
-.prose table, .answer table { display: block; overflow-x: auto; }
-.prose :is(td, th) { padding: 0.55rem 1.1rem 0.55rem 0; min-inline-size: 8rem; vertical-align: top; }
-.piece h2, .piece h1:not(.minor) { font: 800 var(--text-h2) / 1.1 var(--font-text); color: var(--ink); letter-spacing: -0.01em; }
-.piece > * + * { margin-block-start: var(--space-4); }
-.piece footer { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-5); margin-block-start: var(--space-5); }
+/* What one must know at the end: one line for each thing, in sight before and after. */
+.objectives { max-inline-size: 68ch; margin-block-start: 32px; padding-inline-start: 16px; border-inline-start: 2px solid var(--line-strong); }
+.objectives[data-over] { border-color: var(--vivid); }
+.objectives h2 { font-size: 0.9375rem; }
+.objectives .faint { margin-block-start: 2px; }
+.objectives ul { margin-block-start: 8px; }
+.objectives li { padding-block: 6px; font-size: 0.9375rem; line-height: 1.55; text-wrap: pretty; }
+.objectives + .actions { margin-block-start: 24px; }
+.objectives + .objectives { margin-block-start: 24px; }
+
+/* Text to read. */
+.prose { max-inline-size: 66ch; font-size: var(--text-read); line-height: 1.625; text-wrap: pretty; }
+.prose > * + * { margin-block-start: 16px; }
+.prose ol { padding-inline-start: 28px; list-style: decimal; }
+.prose ul { padding-inline-start: 28px; list-style: disc; }
+.prose li + li { margin-block-start: 12px; }
+.prose li::marker { color: var(--ink-faint); }
+.prose blockquote { margin: 0; padding: 12px 16px; border-inline-start: 2px solid var(--vivid); background: var(--well); }
+
+/* The notes about something: each one with its formulas, or being written. */
+.own-notes > li { padding-block: 12px; border-block-end: 1px solid var(--line); scroll-margin-block: 24px; }
+.own-notes > li:first-child { padding-block-start: 0; }
+.own-notes + .button { margin-block-start: 12px; }
+.own-notes:empty + .button { margin-block-start: 0; }
+.own-notes .actions { margin-block-start: 8px; }
+.own-notes .tool { margin-inline-start: -8px; font-size: var(--text-small); }
+.preview { margin-block-start: 8px; padding: 10px 12px; border-inline-start: 2px solid var(--line-strong); }
+.formula-block:is(span) { display: block; }
+
+/* Lists by parts, whose rows say what something is and how it is, and some unfold. */
+.part + .part { margin-block-start: 48px; }
+.part > h2 { padding-block-end: 8px; border-block-end: 1px solid var(--line); }
+.part > h2 .faint { margin-inline-start: 8px; }
+.rows > li { border-block-end: 1px solid var(--line); scroll-margin-block-start: 16px; }
+.row { display: flex; align-items: center; gap: 10px; inline-size: 100%; min-inline-size: 0; min-block-size: 44px; padding: 6px 8px; border-radius: var(--round); color: inherit; outline-offset: -2px; transition: background var(--quick); }
+.row:hover:not(:disabled) { background: var(--well); }
+.row > .icon:first-child { color: var(--ink-faint); }
+.row-title { flex: none; display: flex; font-weight: 550; }
+.row-about { flex: 1; min-inline-size: 0; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-datum { flex: none; display: flex; gap: 12px; margin-inline-start: auto; color: var(--ink-faint); font-size: var(--text-small); }
+.row.reading { min-block-size: 36px; }
+.row-book { flex: none; inline-size: 260px; color: var(--ink-soft); }
+.row-book b { color: var(--ink); font-weight: 500; }
+.inside { max-inline-size: 820px; padding: 4px 8px 24px 34px; }
+.inside > * + * { margin-block-start: 12px; }
+.inside :is(div, p) > p + p { margin-block-start: 8px; }
+.inside h3 { margin-block-start: 20px; font-size: var(--text-small); }
+.inside .readings { margin-inline-start: -8px; }
+.works li, .uses > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding-block: 8px; border-block-start: 1px solid var(--line); }
+
+/* The acts of a session. Each one is a sheet of the same width: what is asked on one side and, on the other, where to try it or write it. */
+.session { display: grid; min-block-size: 100%; }
+.sheet { inline-size: 100%; max-inline-size: 1080px; margin-inline: auto; padding: 40px 40px 64px; }
+.sheet h1 { font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.025em; }
+.sheet h1.minor { color: var(--mine); font-size: var(--text-body); font-weight: 500; line-height: 1.45; letter-spacing: 0; }
+.asked { font-size: var(--text-asked); font-weight: 550; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+.asked.long { font-size: var(--text-lead); line-height: 1.5; }
+.halves, .writing, .folded { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; align-items: start; }
+/* What the person said, when it is not being written. */
+.sheet :is(.wager, .yours, .stayed, .answers, .on-paper, .jotting, .doubts) .my-words { padding-inline-start: 12px; border-inline-start: 2px solid var(--vivid); font-size: var(--text-read); }
 
 /* What was asked for: the answer, and how to judge it. */
-.answer { min-inline-size: 0; }
-.answer :is(ul, ol) { padding-inline-start: 1.3rem; }
-.answer li + li { margin-block-start: var(--space-2); }
-.answer > * + * { margin-block-start: var(--space-3); }
-.answer > div > * + * { margin-block-start: var(--space-3); }
-.answer h3 { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); margin-block-start: var(--space-5); }
+.answer { min-inline-size: 0; font-size: var(--text-read); line-height: 1.6; }
+.answer > * + *, .answer > div > * + * { margin-block-start: 12px; }
+.answer :is(ul, ol), .explained ul { padding-inline-start: 1.25rem; list-style: disc; }
+.answer ol { list-style: decimal; }
+.answer li + li, .explained li + li { margin-block-start: 8px; }
+.answer h3 { margin-block-start: 24px; color: var(--ink-soft); font-size: var(--text-small); }
 
-.app:is([data-act="inicio"], [data-act="ruta"]) .stage { display: flex; flex-direction: column; }
-.eyebrow { color: var(--ink-soft); font: 700 var(--text-small) / 1.3 var(--font-ui); }
-.eyebrow span { margin-inline-start: var(--space-3); font-weight: 500; }
+/* The parts of a long text, at its side. */
+.index { display: grid; gap: 2px; }
+.index button { inline-size: 100%; min-block-size: var(--target); padding: 6px 10px; border-radius: var(--round); color: var(--ink-soft); font-size: var(--text-small); line-height: 1.4; }
+.index button:hover { background: var(--well); color: var(--ink); }
+.index button[data-turned] { color: var(--ink-faint); }
+.index button[aria-current] { background: var(--raised); color: var(--ink); font-weight: 500; }
+.piece { display: grid; gap: 20px; align-content: start; min-inline-size: 0; }
+.piece > h2 { font-size: var(--text-lead); }
+.piece footer { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
 
-/* With more than one program, their names over everything that belongs to the one that is open. */
-.programs { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); inline-size: 100%; max-inline-size: var(--frame); margin: 0 auto var(--space-3); color: var(--room-ink); }
-.programs button { min-block-size: var(--target); padding: 0; border: 0; border-block-end: 3px solid transparent; background: none; font: 500 var(--text-small) / 1.2 var(--font-ui); }
-.programs button[aria-current] { border-color: currentColor; font-weight: 700; }
-
-@media (max-height: 910px) and (min-width: 901px) {
-  .sheet:not(.recalling, .writing, .text-of-ours) { padding-block: 1.4rem 1.1rem; }
+@container page (max-width: 860px) {
+  .sheet-page { padding-inline: 32px; }
+  .sheet-page:is(.study, .on-paper-page) { grid-template-columns: minmax(0, 1fr) 232px; gap: 32px; }
+  .row-book { inline-size: 210px; }
 }
-@media (max-width: 900px) {
-  .folded, .halves { grid-template-columns: minmax(0, 1fr); }
-  .folded { gap: var(--space-5); }
-  .folded > :last-child { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: var(--space-5); }
-  .index { display: flex; gap: 0; overflow-x: auto; }
-  .index button { inline-size: auto; white-space: nowrap; padding: 0.35rem 0.8rem; border-inline-start: 0; border-block-end: 4px solid var(--line); }
+@container page (max-width: 820px) {
+  .halves, .writing, .folded { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 720px) {
-  .asked.long .katex { font-size: 0.93em; }
-  .prose :is(td, th) { min-inline-size: 6.5rem; padding-inline-end: 0.8rem; font-size: var(--text-small); line-height: 1.35; }
-  .prose blockquote { padding: var(--space-3) var(--space-4); font-size: var(--text-body); }
-  .prose .katex-display > .katex, .answer .katex-display > .katex { font-size: 0.98em; }
-  .programs { flex-wrap: nowrap; overflow-x: auto; padding-inline: 0.75rem; }
-  .programs button { flex: none; }
+@container page (max-width: 720px) {
+  .sheet-page:is(.study, .on-paper-page) { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .following, .beside { position: static; }
+  .row { flex-wrap: wrap; gap: 0 10px; }
+  .row-about { order: 3; flex: 1 0 calc(100% - 26px); margin-inline-start: 26px; font-size: var(--text-small); line-height: 1.4; white-space: normal; }
+  .row-about:empty { display: none; }
+  .row-title, .row-book { flex: 1; inline-size: auto; min-inline-size: 0; }
 }
-@media (max-height: 520px) {
-  .sheet:not(.recalling, .writing, .text-of-ours) { padding-block: 0.8rem 1rem; }
-}
-@media (max-height: 520px) and (min-width: 701px) {
-  .folded { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .folded > :last-child { border-block-start: 0; padding-block-start: 0; border-inline-start: 1px solid var(--line); padding-inline-start: 1.5rem; }
+@media (max-width: 767px) {
+  .sheet-page { padding: 24px 16px 96px; }
+  .page-heading > .button { inline-size: 100%; }
+  .row, .row.reading { min-block-size: 52px; }
+  .row-datum { flex-direction: column; align-items: flex-end; gap: 0; }
+  .inside { padding: 4px 8px 20px; }
+  .works li, .uses > div { grid-template-columns: 1fr; gap: 0; }
+  .sheet { padding: 24px 16px 48px; }
 }

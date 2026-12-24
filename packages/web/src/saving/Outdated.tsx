@@ -13,7 +13,7 @@ export function Outdated({ keeper }: { keeper: Keeper }): JSX.Element {
     location.reload();
   };
   return (
-    <aside className="slip note" role="status">
+    <aside className="note" role="status">
       <div className="ahead">
         <p>{words.what}</p>
         <Tool icon="again" className="surface" onClick={load}>{words.load}</Tool>

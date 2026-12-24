@@ -1,7 +1,7 @@
-import { problemsOf, stepsOf } from "../study/route.ts";
-import type { SessionEvent } from "../study/session-state.ts";
+import { everyNotebookOf, stepsOf } from "../study/route.ts";
+import type { ChapterBefore, SessionEvent } from "../study/session-state.ts";
 import { advanceStudies, keyOf, referenceOf, sessionOf, type Studies } from "../study/studies.ts";
-import type { Program, Step, Subject } from "../study/study-session.ts";
+import type { Notebook, Program, Step } from "../study/study-session.ts";
 import { bringOver } from "./bring-over.ts";
 import { DeskMemory, type Lasts } from "./desk-memory.ts";
 import { isAnotherStudy, lastChange, loadStudy, NO_MARK, type Mark } from "./load.ts";
@@ -41,7 +41,7 @@ export class Keeper {
   readonly #options: KeeperOptions;
   readonly #steps: readonly Step[];
   /** Everything that one can do something in. */
-  readonly #subjects: readonly Subject[];
+  readonly #subjects: readonly Notebook[];
   readonly #pauses: Pauses;
   readonly #turns: Turns;
   readonly #outbox: Outbox;
@@ -69,7 +69,7 @@ export class Keeper {
   constructor(options: KeeperOptions) {
     this.#options = options;
     this.#steps = stepsOf(options.programs);
-    this.#subjects = [...this.#steps, ...problemsOf(options.programs)];
+    this.#subjects = everyNotebookOf(options.programs);
     this.#pauses = options.pauses ?? PAUSES;
     this.#turns = new Turns(this.#pauses);
     this.#outbox = new Outbox(options.shelf);
@@ -127,7 +127,7 @@ export class Keeper {
   }
 
   /** Something that the person did. */
-  record(session: Subject, event: SessionEvent): void {
+  record(session: Notebook, event: SessionEvent): void {
     const { studies } = this.#view;
     // Later than everything that the service has of the step, also if the clock of the other device was ahead. What only waits
     // does not count: it can have the time of a clock that was wrong, which the service refuses. What this tab did is in #lastAt.
@@ -158,6 +158,17 @@ export class Keeper {
     if (event.type === "settle" || event.type === "restore" || event.type === "start-again" || facts.some(({ field, value }) => field === "writing" && value === null)) this.#rebuild();
     else this.#show({ studies: next, lasts, ...this.#situation() });
     this.#schedule();
+  }
+
+  /** The chapters of its book that nobody said to have read, and how each one is. Asked before a mark, to take back only what it records. */
+  unreadChaptersOf({ reading }: Notebook): ChapterBefore[] {
+    if (reading?.kind !== "book") return [];
+    const { readings } = this.#overlay();
+    return reading.sections.flatMap(({ reference }): ChapterBefore[] => {
+      const value = readings[reference];
+      if (value?.status === "in-progress" || value?.status === "partially-read") return [{ reference, status: value.status, ...(value.page === undefined ? {} : { page: value.page }) }];
+      return value?.status === "read" ? [] : [{ reference, status: "pending" }];
+    });
   }
 
   /** Another tab of this browser did something. */
@@ -348,7 +359,7 @@ export class Keeper {
     for (const session of this.#subjects) {
       const [desk, state] = [this.#desk.of(session), records.activities[referenceOf(session)] ?? records.problems[referenceOf(session)]];
       const shown = sessionFrom(session, records, desk);
-      const hasTexts = shown.begun || shown.hints > 0 || shown.unplaced.length + shown.earlier.length > 0;
+      const hasTexts = shown.begun || shown.hints > 0 || shown.notes.length > 0 || shown.unplaced.length + shown.earlier.length > 0;
       if (state !== undefined || desk !== null || hasTexts || shown.act !== null) studies[keyOf(session)] = { ...shown, erased: this.#erased.of(session, records) };
     }
     this.#show({ studies, lasts: this.#desk.lasts(records), ...this.#situation(), ...change });

@@ -1,0 +1,12 @@
+/* Everything that was written: what looks for it, and each thing with where it was. */
+.note-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.search-field { flex: 1 1 16rem; display: flex; align-items: center; gap: 8px; min-block-size: 36px; padding-inline: 10px; border-radius: 8px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-faint); }
+.search-field:focus-within { box-shadow: inset 0 0 0 1px var(--mine); }
+.search-field input { flex: 1; min-inline-size: 0; padding: 0; border: 0; outline: none; background: none; color: var(--ink); font-size: 1rem; }
+
+.notes { margin-block-start: 16px; }
+.notes > li { display: flex; gap: 12px; padding-block: 14px; border-block-end: 1px solid var(--line); }
+.notes > li > .icon { margin-block-start: 3px; color: var(--ink-faint); }
+.notes .faint { margin-block-start: 2px; }
+.notes .faint a { color: var(--ink-soft); }
+.notes .faint a:hover { color: var(--mine); }

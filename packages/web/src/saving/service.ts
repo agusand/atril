@@ -51,7 +51,7 @@ export function serviceAt(ask: Ask): StudyService {
   };
 }
 
-async function request<Value>(ask: Ask, path: string, body: unknown, read: (body: unknown) => Value): Promise<Reply<Value>> {
+export async function request<Value>(ask: Ask, path: string, body: unknown, read: (body: unknown) => Value): Promise<Reply<Value>> {
   const text = body === undefined ? undefined : JSON.stringify(body);
   try {
     const response = await ask(API + path, {

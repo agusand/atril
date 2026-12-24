@@ -1,12 +1,13 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:63@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:63@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0063: Keep the styles of the phases, the light reading and the whole library in problem.css until the new look
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: revoked
+- Reason: The new look is here and each screen has its own stylesheet again, as decision 13 says.
+- Revision: 2
 
 ## Context
 
@@ -55,7 +56,7 @@ No policy applies: No active policy sets how stylesheets are divided. The guidel
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent review-architect-my1z043v-54-5c6z
+- Recorded by: agent el-gentleman
 - Source: manual
 
 ## Reconsideration

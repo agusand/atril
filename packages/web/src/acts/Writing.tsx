@@ -22,7 +22,7 @@ export function Writing({ prompt, label, placeholder, state, dispatch }: Props):
     return (
       <div className="on-paper arriving">
         <p className="my-words">{words.onPaper}</p>
-        <Tool icon="pencil" onClick={() => dispatch({ type: "revise", about: reference })}>{words.writeHere}</Tool>
+        <Tool icon="note" onClick={() => dispatch({ type: "revise", about: reference })}>{words.writeHere}</Tool>
       </div>
     );
   }

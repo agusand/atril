@@ -1,6 +1,7 @@
 import type { Activity, Content, Part, Prompt, Resource } from "academic-content";
+import { bookIdOf } from "../src/study/shelves.ts";
 import type { BookInHand, BookReading, Leaf, Remark, RemarkKind, Section, Span } from "../src/study/study-session.ts";
-import { bookIdOf, coverOf, editionOf, nameOfPart, partOf, printingsOf, promptReference, titleOf, wayTo, type Edition } from "./catalogue.ts";
+import { editionOf, nameOfPart, partOf, printingsOf, promptReference, shortNameOf, titleOf, wayTo, type Edition } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 
 interface Pages { from: number; to: number }
@@ -20,7 +21,7 @@ export function bookReading(content: Content, activity: Activity, resources: rea
   const laid = resources.map((resource): Laid => {
     const { work, edition } = editionOf(content, resource.edition);
     const title = edition.title ?? work.title;
-    books.push({ id: bookIdOf(resource.edition), title, authors: work.authors ?? [], cover: coverOf(resource.edition), edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""), use: renderInline(resource.note ?? "") });
+    books.push({ id: bookIdOf(resource.edition), title, short: shortNameOf(content, work), authors: work.authors ?? [], edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""), use: renderInline(resource.note ?? "") });
     const from = leaves.length;
     const parts = resource.parts?.map((id) => partOf(edition, id)) ?? [{ id: edition.id, type: "other", title } satisfies Part];
     const own = parts.map((part) => {

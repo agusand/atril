@@ -12,7 +12,7 @@ const words = texts.saving.unplaced;
 export function Unplaced({ unplaced, dispatch }: { unplaced: readonly UnplacedText[]; dispatch: Dispatch<SessionEvent> }): JSX.Element | null {
   if (unplaced.length === 0) return null;
   return (
-    <details className="slip note unplaced">
+    <details className="note unplaced">
       <summary><Icon name="paper" /><span>{words.what(unplaced.length)}</span></summary>
       <ul>{unplaced.map(({ id, title, text, askedAs, canMove, canDecide }) => (
         <li key={id}>

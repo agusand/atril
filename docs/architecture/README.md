@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 69 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 76 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,9 +33,9 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 60
+- adopted: 66
 - superseded: 2
-- revoked: 7
+- revoked: 8
 - rejected: 0
 
 - [ADR 0001: Run Gentle Shell as the tutor engine, over RPC, behind a local service](adr/0001-run-gentle-shell-as-the-tutor-engine-over-rpc-behind-a-local.md) - adopted
@@ -100,10 +100,17 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0060: Stages 3 to 6 enter content/ with the works of the old map tables (Griffiths and Olver; Pugh; Callen, Kardar, Blitzstein–Hwang and Wasserman; Shankar, Kardar and Norsen). Their newer reading plans say](adr/0060-stages-3-to-6-enter-content-with-the-works-of-the-old-map-ta.md) - adopted
 - [ADR 0061: Give the browser a light index and load each session and each problem as a module of its own](adr/0061-give-the-browser-a-light-index-and-load-each-session-and-eac.md) - adopted
 - [ADR 0062: Keep the list of the person's own books in packages/web/build/own-books.ts until the study service has a place for it](adr/0062-keep-the-list-of-the-person-s-own-books-in-packages-web-buil.md) - adopted
-- [ADR 0063: Keep the styles of the phases, the light reading and the whole library in problem.css until the new look](adr/0063-keep-the-styles-of-the-phases-the-light-reading-and-the-whol.md) - adopted
+- [ADR 0063: Keep the styles of the phases, the light reading and the whole library in problem.css until the new look](adr/0063-keep-the-styles-of-the-phases-the-light-reading-and-the-whol.md) - revoked
 - [ADR 0064: Keep the branch of the problem screen inside App, with its body in OnPaper](adr/0064-keep-the-branch-of-the-problem-screen-inside-app-with-its-bo.md) - adopted
 - [ADR 0065: Keep translate.ts as one file now that it also records marks, hints and problems](adr/0065-keep-translate-ts-as-one-file-now-that-it-also-records-marks.md) - adopted
 - [ADR 0066: Keep the E07 table of 06-10.md and the related map documents as they are while the stage 7 reading plan carries the choice and order of readings](adr/0066-keep-the-e07-table-of-06-10-md-and-the-related-map-documents.md) - adopted
 - [ADR 0067: The mandatory policy 'Strong typing' forbids escape hatches that silence the type checker. The prototype has three: `parse(...) as T` in construir.ts, over five hand-written interfaces that repeat the](adr/0067-the-mandatory-policy-strong-typing-forbids-escape-hatches-th.md) - adopted
 - [ADR 0068: Local-first application: React and Vite, a small Hono service, and SQLite for the personal state and the notes](adr/0068-local-first-application-react-and-vite-a-small-hono-service.md) - adopted
 - [ADR 0069: Keep the listing of a program's phases in both titles.ts and summary.ts](adr/0069-keep-the-listing-of-a-program-s-phases-in-both-titles-ts-and.md) - adopted
+- [ADR 0070: Keep translate.ts whole with the notes of a phase as a third kind of subject](adr/0070-keep-translate-ts-whole-with-the-notes-of-a-phase-as-a-third.md) - adopted
+- [ADR 0071: Keep the rule of a closed phase in both study/route.ts and the summary of the service](adr/0071-keep-the-rule-of-a-closed-phase-in-both-study-route-ts-and-t.md) - adopted
+- [ADR 0072: Keep App as the one component from an address to a screen, now with a single frame in Shell](adr/0072-keep-app-as-the-one-component-from-an-address-to-a-screen-no.md) - adopted
+- [ADR 0073: Marking a session with a book as read also records all its chapters as read. Undoing that mark opens the session again, but its chapters stay read in the study for ever, because chaptersTakenBack only](adr/0073-marking-a-session-with-a-book-as-read-also-records-all-its-c.md) - adopted
+- [ADR 0074: In Notas, the link of a doubt written in a session with questions records `go-to` at its page. In a session that is already finished, `go-to` sets `closed: null`, so only looking at where a doubt was](adr/0074-in-notas-the-link-of-a-doubt-written-in-a-session-with-quest.md) - adopted
+- [ADR 0075: The bar and the home both say 'dudas abiertas' but count them by different rules. The home uses openDoubts of the service, which has every unresolved doubt. The bar counts the doubts of notesOf, which](adr/0075-the-bar-and-the-home-both-say-dudas-abiertas-but-count-them.md) - adopted
+- [ADR 0076: Keep the markup of the texts from before beginning again in each of the three screens that show them](adr/0076-keep-the-markup-of-the-texts-from-before-beginning-again-in.md) - adopted

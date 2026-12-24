@@ -1,33 +1,11 @@
 import { allActs, isDone, questionsOf, wasAnswered, type Act } from "./acts.ts";
 import { placesOf, type SessionState } from "./session-state.ts";
-import { isOpen, progressOf, sessionOf, type Studies } from "./studies.ts";
-import type { Asked, Step } from "./study-session.ts";
+import { progressOf, sessionOf, type Studies } from "./studies.ts";
+import type { Asked, Step, Subject } from "./study-session.ts";
 
-/**
- * Where the person is in a program: about to begin it, in the middle of a step, between two, at the end of what is written, or
- * in one where nothing is written yet. `closed` is the step that was just finished, if that is where one comes from.
- */
-export type Standing =
-  | { kind: "first" | "resume" | "next"; step: Step; closed: Step | null }
-  | { kind: "done" | "unwritten"; step: null; closed: Step | null };
-
-/**
- * What to read now is always the first step of the route that is still open, wherever one was last: what one leaves out is marked, and what
- * was begun further on is in `leftOpen`. `last` is the last activity that was open.
- */
-export function standingOf(steps: readonly Step[], studies: Studies, last: string | null): Standing {
-  const from = steps.find(({ activity }) => activity === last);
-  const closed = from !== undefined && progressOf(from, studies) === "closed" ? from : null;
-  const step = steps.find((each) => isOpen(each, studies));
-  if (step === undefined) return { kind: steps.length === 0 ? "unwritten" : "done", step: null, closed };
-  if (progressOf(step, studies) === "started") return { kind: "resume", step, closed };
-  return { kind: steps.every((each) => progressOf(each, studies) === "untouched") ? "first" : "next", step, closed };
-}
-
-/** What was begun and not finished, apart from the step that is proposed. The last one that was open goes first. */
-export function leftOpen(steps: readonly Step[], studies: Studies, last: string | null): Step[] {
-  const { step: proposed } = standingOf(steps, studies, last);
-  return steps.filter((step) => step !== proposed && progressOf(step, studies) === "started")
+/** What was begun and not finished, apart from what is proposed now. The last one that was open goes first. */
+export function leftOpen(steps: readonly Step[], studies: Studies, now: Subject | null, last: string | null): Step[] {
+  return steps.filter((step) => step !== now && progressOf(step, studies) === "started")
     .sort((a, b) => Number(b.activity === last) - Number(a.activity === last));
 }
 
@@ -75,22 +53,3 @@ export function pendingOf(session: Step, studies: Studies): Act[] {
   return session.acts.filter((act) => act !== "empezar" && act !== "despues" && act !== "terminar" && isLeft(act) && !isDone(session, state, act));
 }
 
-/** Something that the person wrote. `place` is where the doubt came up, or null when it is not a doubt. */
-export interface Thread { step: Step; place: string | null; text: string }
-
-/** What to pick up again in a program: the latest doubt. If nobody doubted, the last text that was written. */
-export function threadToPickUp(steps: readonly Step[], studies: Studies): Thread | null {
-  const among = (textsOf: (step: Step) => (Omit<Thread, "step"> & { at: number })[]): Thread | null => {
-    const latest = steps.flatMap((step) => textsOf(step).map((text) => ({ step, ...text }))).sort((a, b) => b.at - a.at)[0];
-    return latest === undefined ? null : { step: latest.step, place: latest.place, text: latest.text };
-  };
-  return among(({ activity }) => [...studies[activity]?.doubts ?? []]) ?? among(({ activity }) => {
-    const { written = {}, writtenAt = {} } = studies[activity] ?? {};
-    return Object.entries(written).map(([about, text]) => ({ place: null, text, at: writtenAt[about] ?? 0 }));
-  });
-}
-
-/** The next two steps that are open, to know where this goes. */
-export function comingAfter(steps: readonly Step[], studies: Studies, current: Step): Step[] {
-  return steps.slice(steps.indexOf(current) + 1).filter((step) => isOpen(step, studies)).slice(0, 2);
-}

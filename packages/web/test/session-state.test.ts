@@ -4,7 +4,7 @@ import { isDone, piecesOf, wasOpened, type Act } from "../src/study/acts.ts";
 import { addressOf, locate } from "../src/study/address.ts";
 import { stepsOf } from "../src/study/route.ts";
 import { advance, placesOf, startSession, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
-import { advanceStudies, nextStep, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
+import { advanceStudies, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Program, StudySession } from "../src/study/study-session.ts";
 import { contentOf, get, sessionsOf } from "./repository.ts";
 
@@ -97,7 +97,7 @@ describe("a study session", () => {
     const { earlier, ...rest } = state;
     const { earlier: _none, ...fresh } = startSession(session);
     assert.deepEqual(rest, fresh);
-    assert.deepEqual(earlier, [{ about: free, text: "a", at: 1 }, { about: page(36), text: "b", at: 2 }].map((text) => ({ ...text, utcOffset: null, askedAs: [] })));
+    assert.deepEqual(earlier, [{ about: free, text: "a", at: 1, isDoubt: false }, { about: page(36), text: "b", at: 2, isDoubt: true }].map((text) => ({ ...text, utcOffset: null, askedAs: [] })));
     const again = [{ type: "write", about: free, text: "c" }, { type: "start-again" }] as const;
     assert.deepEqual(again.reduce((now, event) => advance(session, now, event, 9), state).earlier.map(({ text }) => text), ["a", "b", "c"]);
     // The text of another device can be later than the one that this browser goes on with.
@@ -164,23 +164,6 @@ describe("the studies of a program", () => {
     const studies = run([id, write], [euler, { type: "judge", judgement: "review" }], [euler, { type: "start-again" }]);
     assert.deepEqual([progressOf(session, studies), progressOf(get(sessions, euler), studies)], ["started", "untouched"]);
   });
-});
-
-it("one goes on where one was last, or with the next step after closing it", () => {
-  const steps = [...sessions.values()];
-  const first = steps[0]?.activity ?? "";
-  assert.deepEqual(nextStep(steps, {}, null), { step: get(sessions, first), started: false });
-  assert.deepEqual(nextStep(steps, {}, id), { step: session, started: true });
-  const finish = (step: StudySession, studies: Studies): Studies =>
-    ([{ type: "go-to", place: placesOf(step).at(-1) ?? "" }, { type: "close" }] as const).reduce((now, event) => advanceStudies(step, now, event), studies);
-  const closed = finish(session, {});
-  const after = get(sessions, "variational.goldstein-constraints");
-  assert.deepEqual(nextStep(steps, closed, id), { step: after, started: false });
-  assert.deepEqual(nextStep(steps, advanceStudies(after, closed, { type: "judge", judgement: "review" }), id), { step: after, started: true });
-  const last = get(sessions, "variational.unit-closing");
-  assert.deepEqual(nextStep(steps, finish(last, {}), last.activity), { step: get(sessions, first), started: false });
-  const all = steps.reduce<Studies>((studies, step) => finish(step, studies), {});
-  assert.equal(nextStep(steps, all, last.activity), null);
 });
 
 describe("addresses", () => {

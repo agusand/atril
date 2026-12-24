@@ -1,5 +1,6 @@
 import type { Activity, Content, Part, Work } from "academic-content";
 import type { Check, Help, PartName, Remark } from "../src/study/study-session.ts";
+import { surnameOf } from "../src/study/parts.ts";
 import { renderInline } from "./markdown.ts";
 
 export type Edition = Work["editions"][number];
@@ -12,10 +13,19 @@ export function editionOf(content: Content, path: string): { work: Work; edition
   return { work, edition };
 }
 
-/** How many covers `tokens.css` has. */
-const COVERS = 4;
-/** The colour of the cover of a book, the same everywhere. */
-export const coverOf = (edition: string): number => [...edition].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % COVERS;
+const lastName = (work: Work): string => surnameOf(work.authors?.[0] ?? work.title);
+/** "Feynman I": who wrote it, and its volume if the title has one. */
+function nameByAuthor(work: Work): string {
+  const volume = / (I{1,3}|IV)$/.exec(work.title)?.[1];
+  return volume === undefined ? lastName(work) : `${lastName(work)} ${volume}`;
+}
+
+/** What one calls a book among the others of the catalogue. Two of the same author need their title to be told apart. */
+export function shortNameOf(content: Content, work: Work): string {
+  const name = nameByAuthor(work);
+  const isAlone = [...content.works.values()].every((other) => other.id === work.id || nameByAuthor(other) !== name);
+  return isAlone || work.authors === undefined ? name : `${name}, ${work.title}`;
+}
 
 export function nameOfPart({ type, number = "", title = "" }: Part): PartName {
   return { type: type === "chapter" || type === "lecture" ? type : "section", number, title };
@@ -31,10 +41,6 @@ export function isNumberChecked(edition: Edition, id: string): boolean {
 export function printingsOf({ printings }: { printings?: { from?: number | undefined; to?: number | undefined } | undefined }): Remark["printings"] {
   return printings === undefined ? null : { from: printings.from ?? null, to: printings.to ?? null };
 }
-
-/** A book of the library is an edition, in one piece to go in an address. No identifier has that sign, so it is always found again. */
-export const bookIdOf = (edition: string): string => edition.replace("/", "_");
-export const editionOfBook = (id: string): string => id.replace("_", "/");
 
 /** The way down to a part: its ancestors and itself, or nothing when the edition does not have it. */
 export function wayTo(parts: readonly Part[] | undefined, id: string): Part[] {

@@ -1,26 +1,42 @@
 import { Suspense, useEffect, useState, useSyncExternalStore, type JSX } from "react";
-import type { ActProps } from "./acts/act-props.ts";
+import { Home } from "./home/Home.tsx";
+import { useSummary } from "./home/use-summary.ts";
 import { InSession } from "./InSession.tsx";
+import { Library } from "./library/Library.tsx";
 import { useNavigation, type Link } from "./navigation.ts";
-import { Outside } from "./Outside.tsx";
+import { Notes } from "./notes/Notes.tsx";
 import { OnPaper } from "./problem/OnPaper.tsx";
+import { Problems } from "./problem/Problems.tsx";
+import { Study } from "./reading/Study.tsx";
+import { Route } from "./route/Route.tsx";
+import { useUnfolded } from "./route/use-unfolded.ts";
+import { CopiesNote } from "./saving/Copies.tsx";
+import { awayOf } from "./saving/copies-state.ts";
 import { Elsewhere } from "./saving/Elsewhere.tsx";
 import type { Keeper } from "./saving/keeper.ts";
 import { LeftBehind } from "./saving/LeftBehind.tsx";
 import { Opening } from "./saving/Opening.tsx";
 import { Outdated } from "./saving/Outdated.tsx";
 import { Saved } from "./saving/Saved.tsx";
+import type { StudyReader } from "./saving/reader.ts";
 import { Unplaced } from "./saving/Unplaced.tsx";
 import { Arriving } from "./shell/Arriving.tsx";
-import { Header } from "./shell/Header.tsx";
+import { BenchContext, type Bench } from "./shell/bench.ts";
+import { crumbsOf, sectionOf } from "./shell/crumbs.ts";
+import { HandTool } from "./shell/Hand.tsx";
 import { useMood } from "./shell/mood.ts";
-import type { Act } from "./study/acts.ts";
-import { addressOf, addressOfBook, addressOfProblem, addressOfStage, HOME, LIBRARY, placeOf, ROUTE } from "./study/address.ts";
+import { ordersOf } from "./shell/orders.ts";
+import { Page } from "./shell/Page.tsx";
+import { Palette, placesToFind } from "./shell/Palette.tsx";
+import { Shell, type Layer } from "./shell/Shell.tsx";
+import { useShortcuts } from "./shell/Shortcuts.tsx";
+import { useSaying } from "./shell/use-saying.ts";
+import { addressOf, addressOfBook, addressOfPart, addressOfProblem, addressOfProgram, HOME, LIBRARY, MARKING, NOTES, placeOf, PROBLEMS, ROUTE, STUDY, type Place } from "./study/address.ts";
 import type { Contents } from "./study/contents.ts";
 import { actToResume } from "./study/home.ts";
-import { closedBy, isLight, problemsOf, stepsOf } from "./study/route.ts";
-import { nextStep, sessionOf } from "./study/studies.ts";
-import type { LibraryBook, Program, Step, StudySession, Subject, WholeProblem } from "./study/study-session.ts";
+import { everyNotebookOf, isLight, nowOf, stepsOf } from "./study/route.ts";
+import { progressOf, sessionOf } from "./study/studies.ts";
+import type { LibraryBook, Notebook, Program, StudySession, Step, Subject, WholeProblem } from "./study/study-session.ts";
 import { texts } from "./texts.ts";
 
 export interface AppProps {
@@ -29,101 +45,118 @@ export interface AppProps {
   /** The words of each session and of each problem. */
   contents: { sessions: Contents<StudySession>; problems: Contents<WholeProblem> };
   keeper: Keeper;
+  /** What the study puts together of everything: the texts and the counts. */
+  reader: StudyReader;
 }
 
-export function App({ programs, library, contents, keeper }: AppProps): JSX.Element {
+/** The right address of a place, also when it was written with something that does not exist. */
+function rightAddress(place: Place, act: ReturnType<typeof actToResume> | null): string {
+  switch (place.screen) {
+    case "home": return HOME;
+    case "study": return STUDY;
+    case "marking": return MARKING;
+    case "problems": return PROBLEMS;
+    case "notes": return NOTES;
+    case "route": return place.program === null ? ROUTE : place.part === null ? addressOfProgram(place.program.id) : addressOfPart(place.program.id, place.part);
+    case "library": return place.book === null ? LIBRARY : addressOfBook(place.book);
+    case "problem": return addressOfProblem(place.problem.exercise);
+    case "step": return act === null ? STUDY : addressOf(place.step, act);
+  }
+}
+
+export function App({ programs, library, contents, keeper, reader }: AppProps): JSX.Element {
   const view = useSyncExternalStore(keeper.subscribe, () => keeper.view);
   const { studies, phase } = view;
   /** The program that was chosen or used last. */
   const [chosen, choose] = useState<string | null>(null);
-  const { path, linkTo, goTo, replace, title } = useNavigation();
+  const [layer, setLayer] = useState<Layer>(null);
+  const { path, linkTo, goTo, replace, title, hasBack, hasForward, isBack } = useNavigation();
   const [mood, switchMood] = useMood();
+  const saying = useSaying(keeper);
+
   const place = placeOf(programs, library, path);
   const step = place.screen === "step" ? place.step : null;
   const problem = place.screen === "problem" ? place.problem : null;
-  const act = place.screen === "step" ? place.act ?? resume(place.step) : null;
-  const owner = programs.find((each) => (step !== null && stepsOf([each]).includes(step)) || (problem !== null && each.problems.includes(problem)))?.id ?? null;
-  const program = (place.screen === "route" ? place.program : null) ?? programs.find(({ id }) => id === (owner ?? chosen)) ?? programs[0];
-  /** What the address of a route opens is also the last one used: the address can lose it, if its stage is not there any more. */
-  const routed = place.screen === "route" ? place.program?.id ?? null : null;
+  const act = place.screen === "step" ? place.act ?? actToResume(place.step, studies) : null;
+  const owner = place.screen === "route" ? place.program?.id ?? null
+    : programs.find((each) => (step !== null && stepsOf([each]).includes(step)) || (problem !== null && each.problems.includes(problem)))?.id ?? null;
+  const program = programs.find(({ id }) => id === (owner ?? chosen)) ?? programs[0];
+  const now = program === undefined ? null : nowOf(program, studies);
+  const summary = useSummary(reader, place.screen === "home" && phase === "ready", view.saving);
+  const { open, onUnfold } = useUnfolded(program, now, place, path);
 
-  function resume(each: Step): Act {
-    return actToResume(each, studies);
-  }
-
-  const address = step !== null && act !== null ? addressOf(step, act)
-    : problem !== null ? addressOfProblem(problem.exercise)
-    : place.screen === "route" ? (place.program === null || place.stage === null ? ROUTE : addressOfStage(place.program.id, place.stage))
-    : place.screen === "library" ? (place.book === null ? LIBRARY : addressOfBook(place.book)) : HOME;
+  const address = rightAddress(place, act);
   // Until the study arrives nobody knows in which act a step was left, so an address that does not say it stays as it is.
   useEffect(() => { if (phase === "ready" && path !== address) replace(address); });
-  useEffect(() => { if (routed !== null) choose(routed); }, [routed]);
   useEffect(() => { if (owner !== null) choose(owner); }, [owner]);
   useEffect(() => { if (step !== null && act !== null && phase === "ready") keeper.record(step, { type: "enter", act }); }, [keeper, step, act, phase]);
 
-  const linkToStep = (activity: string, at?: string): Link => {
-    const steps = stepsOf(programs);
-    const target = steps.find((each) => each.activity === activity);
-    if (target === undefined) return linkTo(HOME, "back");
-    const link = linkTo(addressOf(target, at === undefined ? resume(target) : "leer"), step !== null && steps.indexOf(target) < steps.indexOf(step) ? "back" : "forward");
-    if (at === undefined) return link;
-    return { ...link, onClick: (event) => { keeper.record(target, { type: "go-to", place: at }); link.onClick(event); } };
+  /** The address of a reading or a problem, where one left it. */
+  const addressOfSubject = (subject: Subject): string => ("exercise" in subject ? addressOfProblem(subject.exercise) : addressOf(subject, actToResume(subject, studies)));
+  const toSubject = (subject: Notebook, at?: string): Link => {
+    if ("phase" in subject) return linkTo(`${ROUTE}/${subject.phase}`);
+    if ("exercise" in subject || at === undefined) return linkTo(addressOfSubject(subject));
+    const link = linkTo(addressOf(subject, "leer"));
+    // To go to a page opens the reading again, so one that is over stays at its own: looking does not undo a mark.
+    const isOver = progressOf(subject, studies) === "closed" || progressOf(subject, studies) === "skipped";
+    return { ...link, onClick: (event) => { if (!isLight(subject) && !isOver) keeper.record(subject, { type: "go-to", place: at }); link.onClick(event); } };
   };
-  const linkToProblem = (exercise: string): Link => linkTo(addressOfProblem(exercise));
-  const toHome = linkTo(HOME, "back");
-  const toRoute = linkTo(ROUTE, step === null && problem === null ? "forward" : "back");
-  const header = { toHome, toRoute, mood, onSwitchMood: switchMood };
+  /** After marking a reading as read one stays with it, with what one must know. A session has that at its end. */
+  const stayWith = (read: Step): void => goTo(addressOf(read, isLight(read) ? "leer" : "terminar"));
+  const looked: Subject | null = place.screen === "study" ? now : step !== null && isLight(step) ? step : null;
 
-  const subjects: Subject[] = [...stepsOf(programs), ...problemsOf(programs)];
-  const outdated = view.isOutdated && <Outdated keeper={keeper} />;
-  const left = <LeftBehind keeper={keeper} left={view.left} subjects={subjects} />;
-  const saved = <Saved keeper={keeper} view={view} subjects={subjects} />;
-  const opening = (
-    <div className="app" data-act="abrir" data-mood={mood}>
-      <title>{texts.brand}</title>
-      <Header {...header} session={null} title="" />
-      <Opening view={view} />
-    </div>
-  );
-  const shown = (): JSX.Element => {
-    if (phase !== "ready") return opening;
-    if (program === undefined) return <></>;
-    if (step !== null && act !== null) {
-      const state = sessionOf(step, studies);
-      const following = nextStep(stepsOf([program]), studies, step.activity)?.step ?? null;
-      const dispatch: ActProps["dispatch"] = (event) => keeper.record(step, event);
-      const linkToAct: ActProps["linkTo"] = (target) => linkTo(addressOf(step, target), step.acts.indexOf(target) < step.acts.indexOf(act) ? "back" : "forward");
-      return (
-        <div className="app" data-act={isLight(step) ? "liviana" : act === "leer" && step.reading?.kind === "text" ? "texto" : act} data-mood={mood}>
-          <title>{`${isLight(step) ? "" : `${texts.acts[act]}. `}${step.title} · ${texts.brand}`}</title>
-          <Arriving contents={contents.sessions} id={step.activity}>{(session) => (
-            <>
-              <Header {...header} key={step.activity} session={session} title={step.title} earlier={state.earlier}>{saved}</Header>
-              <Elsewhere keeper={keeper} notice={view.notice}>{outdated}{left}<Unplaced unplaced={state.unplaced} dispatch={dispatch} /></Elsewhere>
-              <InSession act={act} address={address} studies={studies} session={session} state={state} dispatch={dispatch} linkTo={linkToAct} linkToStep={linkToStep} linkToProblem={linkToProblem}
-                next={following} title={title} toHome={toHome} />
-            </>
-          )}</Arriving>
-        </div>
+  const orders = ordersOf({ place, looked, studies, saying, mood, goTo, onRead: stayWith, onSwitchMood: switchMood, onShortcuts: () => setLayer("shortcuts") });
+  useShortcuts(phase !== "ready" ? {} : {
+    ...Object.fromEntries(orders.flatMap(({ keys, run }) => (keys === undefined ? [] : [[keys, run]]))),
+    "Ctrl K": () => setLayer(layer === "palette" ? null : "palette"),
+  });
+
+  if (phase !== "ready" || program === undefined) return <div className="shell bare"><title>{texts.brand}</title><Opening view={view} /></div>;
+
+  const bench: Bench = { programs, library, program, now, view, reader, say: saying.say, record: (subject, event) => keeper.record(subject, event), to: (target) => linkTo(target), toSubject };
+  const subjects = everyNotebookOf(programs);
+  const crumbs = crumbsOf(program, place, address);
+
+  const screen = (): JSX.Element => {
+    switch (place.screen) {
+      case "home": return <Home summary={summary} onChoose={choose} away={view.copies === null ? null : awayOf(view.copies)} title={title} />;
+      case "study": return <Study subject={now} contents={contents} title={title} onRead={stayWith} />;
+      case "route": case "marking": return <Route key={program.id + place.screen} chosen={place.screen === "route" ? place.part : null} begins={place.screen === "marking" ? "marking" : "looking"} isBack={isBack} unfolded={open} onUnfold={onUnfold} title={title} />;
+      case "problems": return <Problems title={title} />;
+      case "notes": return <Notes title={title} />;
+      case "library": return <Library open={place.book} isBack={isBack} title={title} />;
+      case "problem": return (
+        <Arriving contents={contents.problems} id={place.problem.exercise}>{(whole) => (
+          <OnPaper problem={place.problem} whole={whole} state={sessionOf(place.problem, studies)} dispatch={(event) => keeper.record(place.problem, event)} title={title} />
+        )}</Arriving>
       );
+      case "step": return <Study subject={place.step} contents={contents} title={title} onRead={stayWith} />;
     }
-    if (problem !== null) {
-      return (
-        <div className="app" data-act="problema" data-mood={mood}>
-          <title>{`${problem.title} · ${texts.brand}`}</title>
-          <Header {...header} session={null} title={problem.title} toLibrary={linkTo(LIBRARY)}>{saved}</Header>
-          <Elsewhere keeper={keeper} notice={view.notice}>{outdated}{left}</Elsewhere>
-          <Arriving contents={contents.problems} id={problem.exercise}>{(whole) => (
-            <OnPaper problem={whole} state={sessionOf(problem, studies)} dispatch={(event) => keeper.record(problem, event)} closes={closedBy(program, problem)?.phase.title ?? null}
-              toRoute={toRoute} linkToStep={linkToStep} title={title} />
-          )}</Arriving>
-        </div>
-      );
-    }
-    return place.screen === "step" || place.screen === "problem" ? <></>
-      : <Outside programs={programs} library={library} program={program} place={place} view={view} keeper={keeper} navigation={{ linkTo, goTo, title }} links={{ toHome, toRoute, linkToStep, linkToProblem }}
-          mood={mood} onSwitchMood={switchMood} onChoose={choose} notices={{ outdated, left, saved }} />;
   };
+  const isSession = step !== null && act !== null && !isLight(step);
+  const shell = (
+    <Shell section={sectionOf(place)} crumbs={crumbs} navigation={{ hasBack, hasForward }} mood={mood} onSwitchMood={switchMood} layer={layer} onLayer={setLayer} onChoose={choose}
+      said={saying.told} onUndo={() => saying.undo?.()} onDismiss={saying.dismiss}
+      tools={<>{isSession && <HandTool key={step.activity} contents={contents.sessions} step={step} earlier={sessionOf(step, studies).earlier} />}<Saved keeper={keeper} view={view} subjects={subjects} /></>}
+      notices={(
+        <Elsewhere keeper={keeper} notice={view.notice}>
+          {view.isOutdated && <Outdated keeper={keeper} />}
+          <LeftBehind keeper={keeper} left={view.left} subjects={subjects} />
+          {place.screen === "home" && view.copies !== null && <CopiesNote copies={view.copies} keeper={keeper} />}
+          {step !== null && <Unplaced unplaced={sessionOf(step, studies).unplaced} dispatch={(event) => keeper.record(step, event)} />}
+          {problem !== null && <Unplaced unplaced={sessionOf(problem, studies).unplaced} dispatch={(event) => keeper.record(problem, event)} />}
+        </Elsewhere>
+      )}>
+      {isSession ? <Arriving contents={contents.sessions} id={step.activity}>{(session) => <InSession key={step.activity} act={act} step={step} session={session} title={title} />}</Arriving>
+        : <Page id={place.screen === "route" ? ROUTE : place.screen === "library" ? LIBRARY : address}>{screen()}</Page>}
+    </Shell>
+  );
   // Going to another screen, the one that there was stays until the words of the next one arrive.
-  return <Suspense fallback={opening}>{shown()}</Suspense>;
+  return (
+    <BenchContext value={bench}>
+      <title>{`${crumbs.at(-1)?.text ?? texts.brand} · ${texts.brand}`}</title>
+      <Suspense fallback={<div className="shell bare"><Opening view={view} /></div>}>{shell}</Suspense>
+      <Palette isOpen={layer === "palette"} onClose={() => setLayer(null)} orders={orders} places={() => placesToFind(programs, library, goTo, (found) => goTo(addressOfSubject(found)))} />
+    </BenchContext>
+  );
 }

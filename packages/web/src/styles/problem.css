@@ -1,42 +1,27 @@
-/* A problem on paper, a light reading, and the readings of a phase. */
-.on-paper-problem > div { display: flex; flex-direction: column; gap: var(--space-5); min-inline-size: 0; }
-:is(.on-paper-problem, .light-reading) h1 { font: 800 var(--text-title) / 1.05 var(--font-text); letter-spacing: -0.015em; }
-:is(.on-paper-problem, .light-reading) :is(h2, h3) { font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
-.on-paper-problem :is(ul, ol) { padding-inline-start: 1.4rem; }
-.on-paper-problem section > * + * { margin-block-start: var(--space-2); }
-.on-paper-problem summary { min-block-size: var(--target); align-content: center; cursor: pointer; font: 700 var(--text-small) / 1.3 var(--font-ui); }
-.on-paper-problem .formula-block { overflow-x: auto; }
-.hints li + li { margin-block-start: var(--space-2); }
-.came-out { display: grid; gap: var(--space-2); }
-.came-out textarea { min-block-size: 8rem; }
-.on-paper-problem .choices { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* A problem on paper: its statement, what one writes of it, and beside them its hints and what it needs. And the list of all of them. */
+.statement { margin-block-start: 24px; }
+.came-out label { display: block; margin-block-end: 12px; font-weight: 600; }
+.closed-phase { margin-block-start: 40px; font-size: var(--text-lead); }
+.closed-phase + .objectives { margin-block-start: 16px; }
+.folds { margin-block-start: 12px; }
+.beside { display: grid; gap: 32px; }
+.beside h2 { margin-block-end: 12px; }
+.beside dl { display: grid; gap: 16px; font-size: var(--text-small); line-height: 1.55; }
+.beside dt { color: var(--ink-faint); }
+.hints { counter-reset: hint; }
+.hints li { counter-increment: hint; position: relative; padding: 0 0 12px 24px; line-height: 1.6; }
+.hints li::before { content: counter(hint); position: absolute; inset-inline-start: 0; color: var(--ink-faint); }
 
-.light-reading { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
-.light-reading > * { max-inline-size: 44rem; margin-block: 0; }
-.light-reading section > * + * { margin-block-start: var(--space-1); }
+/* In the list, its name and its phase share the row. */
+.row.problem > :is(.row-title, .row-about) { flex: 1; }
+.row.problem .row-datum { inline-size: 120px; justify-content: flex-end; }
 
-.marks { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
-.ledge.light { justify-content: space-between; flex-wrap: wrap; }
-.ledge.light > p { margin: 0 auto 0 0; }
-
-.phase { border-block-start: 1px solid var(--line); padding-block: var(--space-2); }
-.phase > summary { display: flex; align-items: baseline; gap: var(--space-2); min-block-size: var(--target); cursor: pointer; font: 700 var(--text-body) / 1.2 var(--font-text); }
-.phase > summary b { font: 700 var(--text-small) / 1.2 var(--font-ui); color: var(--ink-soft); }
-.phase > summary .count { margin-inline-start: auto; font: 500 var(--text-small) / 1.2 var(--font-ui); }
-.phase > * + * { margin-block-start: var(--space-2); }
-.closing { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; }
-.closing em { font-style: normal; }
-.readings { list-style: none; }
-.reading-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.reading-row > a { flex: 1; min-inline-size: 0; display: grid; grid-template: "number title" auto "number what" auto / 2.75rem minmax(0, 1fr); column-gap: var(--space-3); align-items: center; min-block-size: 3.5rem; padding: 0.35rem 0.5rem 0.35rem 0; border-radius: var(--round-press); color: inherit; text-decoration: none; }
-.reading-row > .marks { flex: none; }
-.change-of-book { display: flex; align-items: center; gap: var(--space-2); margin-block: var(--space-3) 0; font: 700 var(--text-small) / 1.3 var(--font-ui); color: var(--ink-soft); }
-.why-skip { margin-block: 0 var(--space-2); padding-inline-start: 3.5rem; font-family: var(--font-ui); font-size: var(--text-small); }
-@media (hover: hover) { .reading-row > a:hover { background: color-mix(in srgb, currentColor 7%, transparent); } }
-.all-books { --spine-height: 13rem; flex-wrap: wrap; block-size: auto; row-gap: var(--space-5); padding: var(--space-5) 0 0; list-style: none; }
-.all-books > li { display: flex; align-items: end; block-size: var(--spine-height); }
-
-@media (max-width: 720px) {
-  .reading-row { flex-direction: column; align-items: stretch; gap: 0; }
-  .reading-row > .marks { padding-inline-start: 3.5rem; }
+@container page (max-width: 720px) {
+  .row.problem .row-datum { inline-size: auto; }
+  .row.problem > .row-about { flex: 1 0 calc(100% - 26px); }
+  /* The hints go after the statement, before what one writes. */
+  .sheet-page.on-paper-page { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .on-paper-page article { display: contents; }
+  .on-paper-page .beside { order: 1; margin-block-start: 40px; }
+  .on-paper-page .statement ~ * { order: 2; }
 }

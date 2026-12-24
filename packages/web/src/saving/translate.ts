@@ -1,9 +1,9 @@
 import type { Act } from "../study/acts.ts";
-import type { FigureState, Judgement, OtherText, Recollection, SessionEvent, SessionState, UnplacedText } from "../study/session-state.ts";
+import type { ChapterBefore, FigureState, Judgement, NoteText, OtherText, Recollection, SessionEvent, SessionState, UnplacedText } from "../study/session-state.ts";
 import { placesOf, startSession } from "../study/session-state.ts";
 import { isLight } from "../study/route.ts";
 import { referenceOf } from "../study/studies.ts";
-import type { Asked, BookLayout, Step, Subject } from "../study/study-session.ts";
+import type { Asked, BookLayout, Notebook, Step, Subject } from "../study/study-session.ts";
 import { detailOf, isSame, valueOf, type DetailValue, type Fact, type PlaceValue, type ReadingValue, type Records, type Text, type TextValue } from "./records.ts";
 
 /**
@@ -51,7 +51,7 @@ function stateFact(subject: Subject, closed: SessionState["closed"]): Fact {
 }
 
 /** What a session or the work with a problem is, from what is recorded and what this browser remembers. */
-export function sessionFrom(session: Subject, records: Records, desk: OnThisDesk | null): SessionState {
+export function sessionFrom(session: Notebook, records: Records, desk: OnThisDesk | null): SessionState {
   const fresh = startSession(session);
   const reference = referenceOf(session);
   const status = (records.activities[reference] ?? records.problems[reference])?.status ?? null;
@@ -88,14 +88,15 @@ export function sessionFrom(session: Subject, records: Records, desk: OnThisDesk
     judgement: outcome === undefined ? null : outcome === "understood" ? "understood" : "review",
     opened: mine?.opened ?? [], seen: asked.filter((prompt) => isNow(detailOf(records, "answer", prompt)) !== undefined), figures: { ...fresh.figures, ...mine?.figures },
     doubts: doubts.sort((a, b) => places.indexOf(a.place) - places.indexOf(b.place)),
-    earlier: texts.filter(({ at }) => at <= round).map(({ about, value, at, utcOffset, askedAs }) => ({ about, text: value.text, at, utcOffset, askedAs })),
+    earlier: texts.filter(({ at }) => at <= round).map(({ about, value, at, utcOffset, askedAs }) => ({ about, text: value.text, at, utcOffset, askedAs, isDoubt: value.kind === "doubt" })),
     others: now.filter((text) => !main.includes(text)).map(({ about, value, at, utcOffset, askedAs, writing }): OtherText => ({ about, text: value.text, at, utcOffset, askedAs, id: writing, isDoubt: value.kind === "doubt" })),
+    notes: notesIn(session, records),
     erased: [],
     unplaced: unplacedIn(session, records),
   };
 }
 
-export function deskOf(session: Subject, { figures, opened, confirmed, written, writtenAt, doubts }: SessionState, records: Records): OnThisDesk {
+export function deskOf(session: Notebook, { figures, opened, confirmed, written, writtenAt, doubts }: SessionState, records: Records): OnThisDesk {
   const round = records.restarts[referenceOf(session)] ?? 0;
   const when = new Map([...Object.entries(writtenAt), ...doubts.map(({ place, at }) => [slotOf(place, true), at] as const)]);
   return {
@@ -106,13 +107,20 @@ export function deskOf(session: Subject, { figures, opened, confirmed, written, 
 }
 
 /** What to record of something that the person did. `desk` is what this browser remembers, and `newId` names a text that begins. */
-export function factsOf(session: Subject, event: SessionEvent, before: SessionState, after: SessionState, records: Records, desk: OnThisDesk | null, newId: () => string): Fact[] {
+export function factsOf(session: Notebook, event: SessionEvent, before: SessionState, after: SessionState, records: Records, desk: OnThisDesk | null, newId: () => string): Fact[] {
   const reference = referenceOf(session);
-  // Everything stays recorded: from here on, it belongs to the time before.
-  if (event.type === "start-again") {
-    if ("exercise" in session) return [{ field: "problem", reference, value: { status: "pending" } }];
-    return [{ field: "activity", reference, value: { status: "pending" } }, ...chaptersTakenBack(session, before, records)];
+  if (event.type === "note") {
+    const known = records.texts.find(({ writing }) => writing === event.id);
+    const note = after.notes.find(({ id }) => id === event.id);
+    return known === undefined && note === undefined ? [] : [{ field: "writing", reference: known?.reference ?? reference, writing: event.id, value: note === undefined ? null : { kind: "note", text: note.text } }];
   }
+  // Everything stays recorded: from here on, it belongs to the time before.
+  if (event.type === "start-again" && !("phase" in session)) {
+    if ("exercise" in session) return [{ field: "problem", reference, value: { status: "pending" } }];
+    return [{ field: "activity", reference, value: { status: "pending" } }, ...chaptersTakenBack(session, event, before, records)];
+  }
+  // A phase has nothing else than its notes.
+  if ("phase" in session) return [];
   const facts: Fact[] = [];
   const state = stateFact(session, after.closed);
   if (after.begun && !isSame(valueOf(records, state), state.value)) facts.push(state);
@@ -181,23 +189,33 @@ export function factsOf(session: Subject, event: SessionEvent, before: SessionSt
         facts.push({ field: "session", reference: event.about, detail: "answer", value: { seen: true } });
       }
       break;
-    case "enter": case "unveil": case "move-figure": case "reopen": case "restore": break;
+    case "reopen": {
+      if ("activity" in session) facts.push(...chaptersTakenBack(session, event, before, records));
+      // Only where one is: to go back to a page is not to read it.
+      const place = after.place === null || after.place === before.place ? null : whereIs(session, after.place);
+      if (place !== null) facts.push({ field: "session", reference, detail: "place", value: place });
+      break;
+    }
+    case "enter": case "unveil": case "move-figure": case "restore": case "start-again": break;
   }
   return facts;
 }
 
 /**
- * A light reading is nothing else than its chapters. When it was said to be read and now it is pending, so are they. Those of a session stay
- * read: beginning it again is to work with them once more.
+ * When a mark is taken back, only the chapters that it said to be read, each one to what it was. Otherwise, a light reading is nothing else
+ * than its chapters: when it was said to be read and now it is pending, so are they. Those of a session stay read: beginning it again is to
+ * work with them once more.
  */
-function chaptersTakenBack(step: Step, { closed }: SessionState, { readings }: Records): Fact[] {
-  if (!isLight(step) || closed !== "whole" || step.reading?.kind !== "book") return [];
-  return step.reading.sections.filter((section) => readings[section.reference]?.status === "read")
-    .map((section) => ({ field: "reading", reference: section.reference, value: { status: "pending" } }));
+function chaptersTakenBack(step: Step, { chapters }: Extract<SessionEvent, { type: "reopen" | "start-again" }>, { closed }: SessionState, { readings }: Records): Fact[] {
+  if (step.reading?.kind !== "book") return [];
+  const own = step.reading.sections.map(({ reference }): ChapterBefore => ({ reference, status: "pending" }));
+  const taken = chapters ?? (isLight(step) && closed === "whole" ? own : []);
+  return taken.filter(({ reference }) => readings[reference]?.status === "read")
+    .map(({ reference, status, page }) => ({ field: "reading", reference, value: status === "pending" ? { status } : { status, ...(page === undefined ? {} : { page }) } }));
 }
 
 /** Moving a text is accepting it for what took the place of its question here. Putting it aside is declining it for all of them. */
-function decisionsAbout(session: Subject, { unplaced }: Records, { id, answer }: Extract<SessionEvent, { type: "settle" }>): Fact[] {
+function decisionsAbout(session: Notebook, { unplaced }: Records, { id, answer }: Extract<SessionEvent, { type: "settle" }>): Fact[] {
   const text = unplaced.find(({ writing }) => writing === id);
   if (text === undefined || !text.canDecide) return [];
   const { reference, successors } = text;
@@ -237,15 +255,21 @@ export interface TextOfSession extends Text { about: string }
 const slotOf = (about: string, isDoubt: boolean): string => (isDoubt ? `doubt ${about}` : about);
 const slotOfText = ({ about, value }: TextOfSession): string => slotOf(about, value.kind === "doubt");
 
+/** The notes about something. They answer nothing, so they are apart from the other texts and belong to no time of the session. */
+function notesIn(session: Notebook, { texts }: Records): NoteText[] {
+  return texts.filter(({ value, shownAt }) => value.kind === "note" && shownAt === referenceOf(session)).map(({ writing, value, at, utcOffset }) => ({ id: writing, text: value.text, at, utcOffset }));
+}
+
 /** Every text of a session, each with what it is about: what asked for it, or the place of a doubt. The oldest first. */
-export function textsOf(session: Subject, { texts }: Records): TextOfSession[] {
+export function textsOf(session: Notebook, { texts }: Records): TextOfSession[] {
   return texts.flatMap((text): TextOfSession[] => {
     const about = aboutOf(session, text);
     return about === null ? [] : [{ ...text, about }];
   }).sort((a, b) => a.at - b.at);
 }
 
-function aboutOf(session: Subject, { shownAt, value }: Text): string | null {
+function aboutOf(session: Notebook, { shownAt, value }: Text): string | null {
+  if (value.kind === "note") return null;
   if (value.kind === "doubt" && shownAt === referenceOf(session)) return (value.place === undefined ? undefined : placeIn(session, value.place)) ?? placesOf(session)[0] ?? null;
   return isAskedIn(session, shownAt) ? shownAt : null;
 }
@@ -254,44 +278,45 @@ function aboutOf(session: Subject, { shownAt, value }: Text): string | null {
  * The texts that have no place in the step. The service says those whose question changed. The others are of something
  * that this application does not have, for example because it is older than the study: they are not hidden.
  */
-function unplacedIn(session: Subject, records: Records): UnplacedText[] {
+function unplacedIn(session: Notebook, records: Records): UnplacedText[] {
   const owners = [referenceOf(session), ...session.evaluations.map((evaluation) => evaluation.reference)];
-  const waiting = records.unplaced.filter((text) => text.owners.some((owner) => owners.includes(owner))).map(({ writing, title, value, at, utcOffset, askedAs, successors, canDecide }) => ({
+  // A note asks for no decision: it is where it is said to be, or in the list of all of them.
+  const waiting = records.unplaced.filter((text) => text.value.kind !== "note" && text.owners.some((owner) => owners.includes(owner))).map(({ writing, title, value, at, utcOffset, askedAs, successors, canDecide }) => ({
     id: writing, title, text: value.text, at, utcOffset, askedAs, canDecide, canMove: canDecide && successors.some((successor) => isAskedIn(session, successor)),
   }));
-  const lost = records.texts.filter((text) => isAbout(session, text.shownAt) && aboutOf(session, text) === null)
+  const lost = records.texts.filter((text) => text.value.kind !== "note" && isAbout(session, text.shownAt) && aboutOf(session, text) === null)
     .map(({ writing, value, at, utcOffset, askedAs }) => ({ id: writing, title: null, text: value.text, at, utcOffset, askedAs, canDecide: false, canMove: false }));
   return [...waiting, ...lost].sort((a, b) => a.at - b.at);
 }
 
-function askedIn({ prompts, evaluations }: Subject): Asked[] {
+function askedIn({ prompts, evaluations }: Notebook): Asked[] {
   return [...Object.values(prompts).flat(), ...evaluations.flatMap((evaluation) => evaluation.questions)];
 }
 
-function isAskedIn(session: Subject, reference: string): boolean {
+function isAskedIn(session: Notebook, reference: string): boolean {
   return askedIn(session).some((prompt) => prompt.reference === reference);
 }
 
 /** Whether a reference is of a problem, or of the activity of a session or its evaluations, also if they do not ask it any more. */
-function isAbout(session: Subject, reference: string): boolean {
-  if ("exercise" in session) return reference === referenceOf(session);
+function isAbout(session: Notebook, reference: string): boolean {
+  if (!("activity" in session)) return reference === referenceOf(session);
   return reference === referenceOf(session) || reference.startsWith(`prompt:${session.activity}/`) ||
     session.evaluations.some((evaluation) => reference.startsWith(`${evaluation.reference.replace(/^evaluation:/, "question:")}/`));
 }
 
 /** The session or the problem that something recorded belongs to. */
-export function subjectOfReference<Each extends Subject>(subjects: readonly Each[], reference: string): Each | undefined {
+export function subjectOfReference<Each extends Notebook>(subjects: readonly Each[], reference: string): Each | undefined {
   return subjects.find((session) => isAbout(session, reference) ||
     (session.reading?.kind === "book" && session.reading.sections.some((section) => section.reference === reference)));
 }
 
-function kindOf({ prompts }: Subject, about: string): "prediction" | "answer" | "explanation" {
+function kindOf({ prompts }: Notebook, about: string): "prediction" | "answer" | "explanation" {
   if (prompts.try.some(({ reference }) => reference === about)) return "prediction";
   return prompts.close.some(({ reference }) => reference === about) ? "explanation" : "answer";
 }
 
 /** A place of the reading as the study names it: a page of a part, a passage of our text, or something that it asks. */
-function whereIs(session: Subject, place: string): PlaceValue | null {
+function whereIs(session: Notebook, place: string): PlaceValue | null {
   const { reading } = session;
   if (reading === null) return null;
   if (reading.kind === "text") {
@@ -306,7 +331,7 @@ function whereIs(session: Subject, place: string): PlaceValue | null {
 }
 
 /** The other way round. Undefined when this step does not have that place. */
-function placeIn(session: Subject, { where, page, passage }: PlaceValue): string | undefined {
+export function placeIn(session: Notebook, { where, page, passage }: PlaceValue): string | undefined {
   const { reading } = session;
   if (reading?.kind === "book") return leafOf(reading, where, page)?.id;
   const places = placesOf(session);
@@ -338,6 +363,8 @@ function readingFacts(reading: BookLayout, event: SessionEvent, before: SessionS
   const [left, reached] = [reading.leaves[from]?.section ?? -1, reading.leaves[to]?.section ?? -1];
   if (event.type === "close") return fact(reached, isLast(reached, to) ? "read" : "partially-read", to);
   if (event.type !== "go-to" || from === to) return [];
-  const leaving = left === reached ? [] : to > from && isLast(left, from) ? fact(left, "read", from) : known(left) === undefined ? [] : fact(left, "partially-read", from);
+  // One that nobody opened, or that was taken back, is not left in part by going from it to another one.
+  const isUntouched = (known(left)?.status ?? "pending") === "pending";
+  const leaving = left === reached ? [] : to > from && isLast(left, from) ? fact(left, "read", from) : isUntouched ? [] : fact(left, "partially-read", from);
   return [...leaving, ...fact(reached, "in-progress", to)];
 }

@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type JSX } from "react";
+import { toTop } from "../navigation.ts";
 import { pagesOf } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { useMedia } from "../shell/use-media.ts";
@@ -26,7 +27,7 @@ export function ReadBook(props: ActProps & { reading: BookReading }): JSX.Elemen
   const byThumb = useMedia("(max-width: 720px)");
   const shown = useRef(at);
   useLayoutEffect(() => {
-    if (shown.current !== at) scrollTo(0, 0);
+    if (shown.current !== at) toTop();
     shown.current = at;
   }, [at]);
   // With the hands on the book, the arrows work wherever the focus is.
@@ -97,7 +98,7 @@ function Carried({ session, state, dispatch, reading, at, place }: ActProps & { 
       )}
       <div className="jottings">
         {here !== undefined && isGuide && (
-          <Jotting key={here.reference} icon="pencil" open={words.answer} change={words.changeAnswer} label={words.answerLabel} placeholder={words.answerPlaceholder} text={written ?? ""}
+          <Jotting key={here.reference} icon="note" open={words.answer} change={words.changeAnswer} label={words.answerLabel} placeholder={words.answerPlaceholder} text={written ?? ""}
             onWrite={(text) => dispatch({ type: "write", about: here.reference, text })} />
         )}
         <Jotting icon="doubt" open={words.doubt} change={words.changeDoubt} label={words.doubtLabel} placeholder={words.doubtPlaceholder}

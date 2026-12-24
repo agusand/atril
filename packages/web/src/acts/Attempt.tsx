@@ -100,7 +100,7 @@ function Wager({ session, state, dispatch, prompt, onNext }: WagerProps): JSX.El
     <div className="wager arriving" ref={done} tabIndex={-1}>
       <h2>{words.confirmed}</h2>
       <p className="my-words">{text ?? texts.escribir.onPaper}</p>
-      <Tool icon="pencil" onClick={() => dispatch({ type: "revise", about })}>{words.revise}</Tool>
+      <Tool icon="note" onClick={() => dispatch({ type: "revise", about })}>{words.revise}</Tool>
       <OtherTexts about={about} state={state} dispatch={dispatch} />
       {answeredAt !== undefined && reading?.kind === "book" && <p className="fate">{words.answeredAt(pagesOf(reading, answeredAt))}</p>}
       {answeredAt === undefined && prompt.answer !== null && (state.opened.includes(about) ? <Answer prompt={prompt} />

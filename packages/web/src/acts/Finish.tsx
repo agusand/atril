@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type JSX } from "react";
-import { BesideBooks } from "../shell/Book.tsx";
-import { labelOfPlace, nameOfPlace } from "../shell/places.ts";
+import { toTop } from "../navigation.ts";
+import { Objectives } from "../shell/Objectives.tsx";
+import { labelOfPlace, nameOf, nameOfPlace } from "../shell/places.ts";
 import { Icon } from "../shell/Icon.tsx";
 import { Rich } from "../shell/Rich.tsx";
 import { actsOf } from "../study/acts.ts";
@@ -17,17 +18,16 @@ const judgements: readonly Judgement[] = ["understood", "review"];
 
 /** The end of the session: where one stops, and then what stayed. The ledge has the action of both. */
 export function Finish(props: ActProps): JSX.Element {
-  const { session, state, title } = props;
+  const { state, title } = props;
   const wasClosed = useRef(state.closed);
   useEffect(() => {
     if (state.closed !== wasClosed.current) {
-      scrollTo(0, 0);
+      toTop();
       title.current?.focus({ preventScroll: true });
     }
     wasClosed.current = state.closed;
   }, [state.closed, title]);
-  const sheet = state.closed !== null ? <Closed {...props} /> : <Stopping {...props} />;
-  return <BesideBooks session={session} place={state.closed !== null ? state.place : null}>{sheet}</BesideBooks>;
+  return state.closed !== null ? <Closed {...props} /> : <Stopping {...props} />;
 }
 
 function Stopping({ session, state, dispatch, title }: ActProps): JSX.Element {
@@ -70,12 +70,13 @@ function Closed({ session, state, dispatch, linkTo, linkToStep, linkToProblem, n
       <div>
         <h1 ref={title} tabIndex={-1}>{words.closed}</h1>
         <p className="lead">{state.closed === "skipped" ? words.skipped : name !== null && (state.closed === "whole" ? words.finished(name) : words.stopped(name))} {judgement !== null && words.judged[judgement]}</p>
+        {state.closed !== "halfway" && <Objectives points={session.reference.objectives} isOver />}
         <Stayed session={session} state={state} />
       </div>
       <div className="onward">
         {state.closed === "halfway" && <p className="lead">{words.stillOpen}</p>}
         {state.closed !== "halfway" && next === null && <p className="lead">{words.last}</p>}
-        {state.closed !== "halfway" && next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...linkToStep(next.activity)}>{next.title} <Icon name="forward" /></a></p></section>}
+        {state.closed !== "halfway" && next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...("exercise" in next ? linkToProblem(next.exercise) : linkToStep(next.activity))}>{nameOf(next)} <Icon name="forward" /></a></p></section>}
         {(optional.length > 0 || exercises.length > 0) && <section><h2>{words.optional}</h2>
           {optional.map(({ name: work, note, url }) => <p key={work}>{url === null ? <strong lang="en">{work}</strong> : <a href={url} rel="noreferrer" lang="en">{work}</a>}. <Rich as="span" html={note} /></p>)}
           {exercises.map(({ exercise, title: problem }) => <p key={exercise}>{words.exercise} <a {...linkToProblem(exercise)}>{problem}</a></p>)}

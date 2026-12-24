@@ -65,7 +65,7 @@ export function stepOfSession({ activity, title, lead, note, skipIf, optional, p
     prompts: { recall: asked(prompts.recall), try: asked(prompts.try), guide: asked(prompts.guide), close: asked(prompts.close) },
     reading: reading === null ? null
       : reading.kind === "text" ? { kind: "text", passages: reading.passages.map(({ name }) => ({ name })) }
-      : { kind: "book", books: reading.books.map(({ id, title: book, authors, cover }) => ({ id, title: book, authors, cover })), sections: reading.sections, leaves: reading.leaves, asked: reading.asked },
+      : { kind: "book", books: reading.books.map(({ id, title: book, short, authors }) => ({ id, title: book, short, authors })), sections: reading.sections, leaves: reading.leaves, asked: reading.asked },
     evaluations: evaluations.map(({ reference, later, questions }) => ({ reference, later, questions: asked(questions) })),
   };
 }

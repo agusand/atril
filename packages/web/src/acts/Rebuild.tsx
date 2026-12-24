@@ -1,5 +1,4 @@
 import { useState, type CSSProperties, type JSX } from "react";
-import { BesideBooks } from "../shell/Book.tsx";
 import { Rich } from "../shell/Rich.tsx";
 import { wasAnswered } from "../study/acts.ts";
 import type { Prompt } from "../study/study-session.ts";
@@ -18,7 +17,7 @@ export function Rebuild(props: ActProps): JSX.Element {
   const prompt = prompts[current];
   const isDone = (prompt: Prompt): boolean => wasAnswered(state, prompt);
   const isSpoken = prompt?.length?.unit === "minutes";
-  const sheet = (
+  return (
     <article className="sheet writing">
       <div className="telling">
         <h1 ref={title} tabIndex={-1} className="minor">{words.title(session.reading?.kind ?? null)}</h1>
@@ -35,7 +34,6 @@ export function Rebuild(props: ActProps): JSX.Element {
       )}
     </article>
   );
-  return <BesideBooks session={session} place={state.place}>{sheet}</BesideBooks>;
 }
 
 /** Saying it aloud, with a line that fills in the time that it should take. */

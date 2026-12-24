@@ -1,49 +1,104 @@
-import type { JSX, RefObject } from "react";
-import type { Link } from "../navigation.ts";
-import { byPrinting, shelvesOf, usesOf, type Ribbon } from "../study/shelves.ts";
-import type { LibraryBook, Program } from "../study/study-session.ts";
+import { useEffect, useId, useRef, useState, type JSX, type RefObject } from "react";
+import { useBench } from "../shell/bench.ts";
+import { Choices } from "../shell/Choices.tsx";
+import { Fold, Folding } from "../shell/Fold.tsx";
+import { Icon } from "../shell/Icon.tsx";
+import { mainBookOf } from "../shell/places.ts";
+import { Rich } from "../shell/Rich.tsx";
+import { Sign } from "../shell/Sign.tsx";
+import { addressOfPart } from "../study/address.ts";
+import { surnameOf } from "../study/parts.ts";
+import { statusOf, stepsOf } from "../study/route.ts";
+import { byPrinting, ribbonsOf, shelvesOf, usesOf, type Ribbon } from "../study/shelves.ts";
+import { progressOf } from "../study/studies.ts";
+import type { LibraryBook, Program, Step } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
-import { BookCard } from "./BookCard.tsx";
-import { Spine } from "./Spine.tsx";
 
 const words = texts.biblioteca;
+type Filter = keyof typeof words.filters;
+const filters = [["all", words.filters.all], ["own", words.filters.own], ["missing", words.filters.missing]] as const satisfies readonly (readonly [Filter, string])[];
 
-export interface LibraryProps {
-  programs: readonly Program[];
-  library: readonly LibraryBook[];
-  ribbons: ReadonlyMap<string, Ribbon>;
-  /** The book that is out of its shelf. */
-  open: string | null;
-  linkToBook: (book: string) => Link;
-  linkToStep: (activity: string) => Link;
-  linkToStage: (program: string, stage: string) => Link;
-  onClose: () => void;
-  title: RefObject<HTMLHeadingElement | null>;
+/** The readings that begin with a book. */
+const readingsOf = (programs: readonly Program[], { id }: LibraryBook): Step[] => stepsOf(programs).filter((step) => mainBookOf(step)?.book.id === id);
+
+/** The books of all the programs, each one once. Unfolded, a book says what is read of it, in which stages, and which copy is assumed. */
+export function Library({ open, isBack, title }: { open: string | null; isBack: boolean; title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
+  const { programs, library, view: { studies, lasts } } = useBench();
+  const [filter, setFilter] = useState<Filter>("all");
+  const ribbons = ribbonsOf(programs, studies, lasts);
+  const shown = library.filter(({ own }) => filter === "all" || (filter === "own") === (own !== null));
+  const { read, toConsult } = shelvesOf(programs, shown);
+  const shelves = [
+    { name: words.shelves.written, books: read.filter(({ isWritten }) => isWritten) },
+    { name: words.shelves.planned, books: read.filter(({ isWritten }) => !isWritten) },
+    { name: words.shelves.toConsult, books: toConsult },
+  ];
+  return (
+    <div className="sheet-page wide">
+      <header className="page-heading">
+        <div><h1 ref={title} tabIndex={-1} className="page-title">{words.title}</h1><p className="soft">{words.what}</p></div>
+        <Choices name={words.filter} value={filter} options={filters} onChoose={setFilter} />
+      </header>
+      {shown.length === 0 && <p className="empty">{words.none}</p>}
+      {shelves.filter(({ books }) => books.length > 0).map(({ name, books }) => (
+        <section key={name} className="part"><h2>{name}</h2><ul className="rows">{books.map((book) => <Row key={book.id} book={book} ribbon={ribbons.get(book.id)} isChosen={book.id === open} isBack={isBack} />)}</ul></section>
+      ))}
+    </div>
+  );
 }
 
-/** The books of all the programs, each one once, in the order in which they are read. Taken out, a book says where it is used. */
-export function Library({ programs, library, ribbons, open, linkToBook, linkToStep, linkToStage, onClose, title }: LibraryProps): JSX.Element {
-  const { read, toConsult } = shelvesOf(programs, library);
-  const reading = library.filter(({ id }) => ribbons.has(id));
-  const book = library.find(({ id }) => id === open);
-  const spines = (books: readonly LibraryBook[]): JSX.Element => (
-    <ul className="spines all-books">{books.map((each) => <li key={each.id}><Spine book={each} isStudied={each.isWritten} ribbon={ribbons.get(each.id)} link={linkToBook(each.id)} /></li>)}</ul>
-  );
+/** One that comes in the address is open and in sight. Coming back to it, the list stays where it was left. */
+function Row({ book, ribbon, isChosen, isBack }: { book: LibraryBook; ribbon: Ribbon | undefined; isChosen: boolean; isBack: boolean }): JSX.Element {
+  const { programs, view: { studies } } = useBench();
+  const [isOpen, setOpen] = useState(isChosen);
+  const row = useRef<HTMLLIElement>(null);
+  const id = useId();
+  useEffect(() => {
+    if (!isChosen) return;
+    setOpen(true);
+    if (!isBack) row.current?.scrollIntoView({ block: "start" });
+  }, [isChosen, isBack]);
+  const steps = readingsOf(programs, book);
+  const stages = usesOf(programs, book).map(({ stage }) => words.kindOf[stage.kind](stage.number));
+  const [author = ""] = book.short.split(", ");
   return (
-    <div className="library">
-      <header>
-        <h1 ref={title} tabIndex={-1}>{words.title}</h1>
-        <p className="lead">{reading.length === 0 ? words.what(read.length) : <>{words.reading} {reading.map((each, i) => (
-          <span key={each.id}>{i > 0 && (i === reading.length - 1 ? " y " : ", ")}<a {...linkToBook(each.id)} lang="en">{each.title}</a>{words.byPage(ribbons.get(each.id)?.page ?? null)}</span>
-        ))}.</>}</p>
-        <p className="quiet samples"><span className="sample" aria-hidden="true" />{words.isWritten}<span className="sample" data-planned aria-hidden="true" />{words.isPlanned}</p>
-      </header>
-      {spines(read)}
-      {toConsult.length > 0 && <section><h2>{words.toConsult}</h2>{spines(toConsult)}</section>}
-      {book !== undefined && (
-        <BookCard key={book.id} book={book} ribbon={ribbons.get(book.id)} uses={usesOf(programs, book)} errata={byPrinting(book.errata)} isShared={programs.length > 1}
-          linkToStep={linkToStep} linkToStage={linkToStage} onClose={onClose} />
-      )}
+    <li ref={row}>
+      <button type="button" className="row book" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
+        <Icon name="unfold" /><span className="row-title">{author}</span><span className="row-about">{book.title}</span>
+        <span className="row-datum">
+          {book.own !== null && <span className="owned">{book.own.isSure ? words.own : words.maybeOwn}</span>}
+          <span>{steps.length > 0 ? words.reads(steps.filter((step) => progressOf(step, studies) === "closed").length, steps.length) : words.someStages(stages)}</span>
+        </span>
+      </button>
+      <Folding id={id} isOpen={isOpen}><Inside book={book} ribbon={ribbon} steps={steps} /></Folding>
+    </li>
+  );
+}
+
+function Inside({ book, ribbon, steps }: { book: LibraryBook; ribbon: Ribbon | undefined; steps: readonly Step[] }): JSX.Element {
+  const { programs, view: { studies }, now, to, toSubject } = useBench();
+  const { title, authors, edition, note, own, isTitleUnsure, isWritten } = book;
+  return (
+    <div className="inside">
+      <p className="soft">{[title, authors.map(surnameOf).join(", ")].filter(Boolean).join(". ")}. {edition !== "" && <><Rich as="span" html={edition} />.</>} {isTitleUnsure && words.titleUnsure}</p>
+      {own !== null && <p><b>{own.isSure ? words.own : words.maybeOwn}.</b> <Rich as="span" html={own.known} /> {words.look} <Rich as="span" html={own.check} />.</p>}
+      {ribbon !== undefined && ribbon.page !== null && <p><a className="more-link" {...toSubject(ribbon.step)}>{words.byPage(ribbon.page)}</a></p>}
+      {steps.length > 0 && <ol className="readings">{steps.map((step) => (
+        <li key={step.activity}><a className="row reading" {...toSubject(step)}><Sign status={statusOf(step, studies, now)} /><span className="row-book first-capital">{mainBookOf(step)?.where}</span><span className="row-about">{step.title}</span></a></li>
+      ))}</ol>}
+      <dl className="uses">{usesOf(programs, book).map(({ program, stage, what }) => (
+        <div key={`${program.id} ${stage.id}`}>
+          <dt><a {...to(addressOfPart(program.id, stage.id))}>{words.kindOf[stage.kind](stage.number)}</a></dt>
+          <dd><span className="first-capital">{what === "" ? words.whole : what}</span> <span className="faint">{stage.title}{programs.length > 1 && `, ${program.title}`}</span></dd>
+        </div>
+      ))}</dl>
+      {note !== "" && <Rich className="soft" html={note} />}
+      {byPrinting(book.errata).map(({ printings, errata }, i) => (
+        <Fold key={i} name={words.errataIn(printings, errata.length)}><ol>{errata.map(({ page, section, says, correction }, n) => (
+          <li key={n}><b>{page === null ? section : texts.page(page)}</b> {says !== null && <>{texts.leer.says} <Rich as="span" html={says} />. </>}<Rich as="span" html={correction} /></li>
+        ))}</ol></Fold>
+      ))}
+      {!isWritten && own === null && <p className="faint">{words.beforeBuying}</p>}
     </div>
   );
 }

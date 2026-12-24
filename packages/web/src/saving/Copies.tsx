@@ -34,7 +34,7 @@ export function CopiesNote({ copies, keeper }: Props): JSX.Element | null {
   const isPublic = away?.kind === "public";
   if (ahead === null && failure === null && !isPublic && newerOf(copies).length === 0) return null;
   return (
-    <aside className="slip note" aria-label={words.title}>
+    <aside className="note" aria-label={words.title}>
       <div className="ahead">
         {isPublic && <p><strong>{words.away(away)}</strong></p>}
         {failure !== null && <p>{words.failed(failure.code, failure.where)}</p>}

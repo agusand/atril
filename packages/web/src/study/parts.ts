@@ -31,7 +31,8 @@ function follows(before: string, after: string): boolean {
   return a.length === b.length && a.slice(0, -1).join() === b.slice(0, -1).join() && Number(b.at(-1)) === Number(a.at(-1)) + 1;
 }
 
-/** Who wrote a book, as one says it: "Goldstein", "da Silva". */
+/** Who wrote a book, as one says it: "Goldstein", "da Silva". An organisation has no surname: "Particle Data Group". */
 export function surnameOf(author: string): string {
+  if (/ (?:Group|Collaboration)$/.test(author)) return author;
   return /(?:^| )((?:(?:van|von|da|de|di) )\S+)$/i.exec(author)?.[1] ?? author.split(" ").at(-1) ?? author;
 }

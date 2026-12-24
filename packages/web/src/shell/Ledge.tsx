@@ -3,9 +3,10 @@ import type { ActProps } from "../acts/act-props.ts";
 import type { Link } from "../navigation.ts";
 import { actsOf, isDone, type Act } from "../study/acts.ts";
 import { texts } from "../texts.ts";
-import { nameOfPlace } from "./places.ts";
+import { Icon } from "./Icon.tsx";
+import { nameOf, nameOfPlace } from "./places.ts";
 
-interface Props extends Omit<ActProps, "title" | "linkToProblem"> {
+interface Props extends Omit<ActProps, "title"> {
   act: Act;
   toHome: Link;
 }
@@ -28,18 +29,18 @@ export function Ledge(props: Props): JSX.Element {
         ))}</ol>
       </nav>
       {next === undefined ? <WayOut {...props} />
-        : <a className="go" data-ready={(act !== "empezar" && isDone(session, state, act)) || undefined} data-lead={act === "empezar" || act === "despues" || undefined} {...linkTo(next)}>{texts.go(next, session.reading?.kind ?? null)}</a>}
+        : <a className={act === "empezar" || act === "despues" || isDone(session, state, act) ? "button main" : "button plain"} {...linkTo(next)}>{texts.go(next, session.reading?.kind ?? null)}<Icon name="forward" /></a>}
     </footer>
   );
 }
 
 /** The last act has the way out of the session: first to close it, and then to the next step. */
-function WayOut({ session, state, dispatch, linkToStep, next, toHome }: Props): JSX.Element {
+function WayOut({ session, state, dispatch, linkToStep, linkToProblem, next, toHome }: Props): JSX.Element {
   if (state.closed === null) {
-    return <button type="button" className="go" data-ready onClick={() => dispatch({ type: "close" })}>{texts.terminar.close(nameOfPlace(session, state.place))}</button>;
+    return <button type="button" className="button main" onClick={() => dispatch({ type: "close" })}>{texts.terminar.close(nameOfPlace(session, state.place))}</button>;
   }
   // Halfway there is nothing to go to: the step waits where it was left.
   return next === null || state.closed === "halfway"
-    ? <a className="go" data-lead {...toHome}>{texts.toHome}</a>
-    : <a className="go" data-lead {...linkToStep(next.activity)}>{texts.nextStep(next.place.position)}</a>;
+    ? <a className="button main" {...toHome}>{texts.estudio.toHome}</a>
+    : <a className="button main" {...("exercise" in next ? linkToProblem(next.exercise) : linkToStep(next.activity))}>{texts.estudio.goOn(nameOf(next))}<Icon name="forward" /></a>;
 }

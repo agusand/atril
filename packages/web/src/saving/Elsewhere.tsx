@@ -9,7 +9,7 @@ export function Elsewhere({ keeper, notice, children }: { keeper: Keeper; notice
   return (
     <div role="status" className="elsewhere">
       {children}
-      {notice !== null && <div className="slip note"><p>{texts.saving.notices[notice]}</p><Tool icon="close" tip={texts.hand.close} className="icon-only" onClick={() => keeper.dismissNotice()} /></div>}
+      {notice !== null && <div className="note"><p>{texts.saving.notices[notice]}</p><Tool icon="close" tip={texts.hand.close} onClick={() => keeper.dismissNotice()} /></div>}
     </div>
   );
 }

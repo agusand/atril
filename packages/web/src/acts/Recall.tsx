@@ -1,6 +1,6 @@
 import { useEffect, useRef, type JSX } from "react";
-import { BesideBooks } from "../shell/Book.tsx";
 import { Icon } from "../shell/Icon.tsx";
+import { Objectives } from "../shell/Objectives.tsx";
 import { Rich } from "../shell/Rich.tsx";
 import type { Prompt } from "../study/study-session.ts";
 import { reminderOf } from "../study/acts.ts";
@@ -12,17 +12,19 @@ import { Tool } from "../shell/Tool.tsx";
 const words = texts.retomar;
 
 export function Recall({ session, state, dispatch, linkToStep, title }: ActProps): JSX.Element {
-  const sheet = (
+  return (
     <article className="sheet recalling">
       <header>
         <h1 ref={title} tabIndex={-1} data-long={session.title.length > 36 || undefined}>{session.title}</h1>
         <Rich as="p" className="lead" html={session.summary} />
       </header>
       <Deck prompts={session.prompts.recall} state={state} dispatch={dispatch} linkToStep={linkToStep} />
-      <Rich className="quiet reasons" html={session.motivation} />
+      <div className="reasons">
+        <Rich className="quiet" html={session.motivation} />
+        <Objectives points={session.reference.objectives} />
+      </div>
     </article>
   );
-  return <BesideBooks session={session}>{sheet}</BesideBooks>;
 }
 
 type DeckProps = Pick<ActProps, "state" | "dispatch" | "linkToStep"> & { prompts: readonly Prompt[] };
@@ -50,7 +52,7 @@ function Deck({ prompts, state: { recalled }, dispatch, linkToStep }: DeckProps)
             <Rich as="p" html={text} />
             <div className="recollection">
               <strong>{recalled[reference] === "yes" ? words.yes : words.no}</strong>
-              <Tool icon="pencil" onClick={() => dispatch({ type: "recall", about: reference, answer: null })}>{words.change}</Tool>
+              <Tool icon="note" onClick={() => dispatch({ type: "recall", about: reference, answer: null })}>{words.change}</Tool>
               <Reminder prompt={each} toCheck={recalled[reference] === "yes"} linkToStep={linkToStep} onSeen={() => dispatch({ type: "open", about: reference })} />
             </div>
           </li>;

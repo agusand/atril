@@ -16,11 +16,11 @@ export function Arriving<Value>({ contents, id, children }: Props<Value>): JSX.E
     startTransition(() => askAgain((times) => times + 1));
   };
   return (
-    <main className="stage"><article className="sheet waiting" role="alert">
-      <h1>{words.lost}</h1>
-      <p className="lead">{words.lostWhat}</p>
-      <p><button type="button" className="solid" onClick={retry}>{words.retry}</button></p>
-      <p className="quiet">{words.ifItGoesOn}</p>
-    </article></main>
+    <article className="sheet-page" role="alert">
+      <h1 className="page-title">{words.lost}</h1>
+      <p className="soft">{words.lostWhat}</p>
+      <p className="actions"><button type="button" className="button main" onClick={retry}>{words.retry}</button></p>
+      <p className="help">{words.ifItGoesOn}</p>
+    </article>
   );
 }

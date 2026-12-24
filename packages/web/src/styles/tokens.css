@@ -1,164 +1,79 @@
 /*
- * Atril is a lectern. Things rest on a ledge in a room, and light says what to look at.
- *
- * One colour has one meaning: --mine is the hand of the person. What they predicted, bent or wrote, how far they
- * went and the one button that commits their work are in that colour. Everything else is in ink, also what is under the
- * pointer or has the focus. The warm slip is only for
- * warnings left between the pages.
+ * Neutrals in few steps and one vivid colour, which says two things: here something is done, or here one is.
+ * What the person writes is in that colour too, because it is what they did.
  */
+@font-face { font-family: Geist; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: Geist; font-style: italic; font-weight: 100 900; font-display: swap; src: url("../fonts/geist-latin-wght-italic.woff2") format("woff2"); }
+
 :root {
-  --font-text: "Alegreya Variable", Georgia, serif;
-  --font-ui: "Alegreya Sans", "Segoe UI", sans-serif;
+  --font: Geist, system-ui, sans-serif;
 
-  /*
-   * Eight sizes, and the number of the page. Nothing else sets one: with less room, these change (at the end of this
-   * file), and a long question takes the size below the one of a short one.
-   */
-  --text-small: 1.0625rem; /* labels, controls, notices, axes */
-  --text-body: 1.25rem; /* to read */
-  --text-lead: 1.5rem; /* a summary */
-  --text-own: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); /* the words of the person, always */
-  --text-h2: 1.75rem; /* headings inside a sheet */
-  --text-asked: clamp(1.625rem, 1.05rem + 1.2vw, 2.125rem); /* a question with other things beside it */
-  --text-asked-alone: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem); /* a question alone */
-  --text-title: clamp(2.375rem, 1.6rem + 2.4vw, 3.75rem);
-  --text-page: clamp(8rem, min(21vw, 31vh), 19rem);
+  /* Every size. A long question takes the one below that of a short one. */
+  --text-tiny: 0.75rem; /* keys and the numbers of a drawing */
+  --text-small: 0.8125rem; /* what goes with something else */
+  --text-body: 0.875rem; /* the application */
+  --text-read: 1rem; /* to read */
+  --text-lead: 1.125rem; /* a summary, or what a reading is about */
+  --text-asked: 1.375rem; /* a question */
+  --text-page-title: 1.5rem;
+  --text-title: 2rem;
 
-  --round-press: 8px; /* what is pressed */
-  --round-sheet: 4px; /* sheets and wells */
-  --round-slip: 2px;
-
-  --frame: 86rem;
+  --round: 6px;
+  --round-large: 10px;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.5rem;
-  --space-6: 2.25rem;
-  --space-7: 3.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
 
-  --target: 2.75rem;
-  --slide: 420ms;
-  --settle: 260ms;
-  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
-
-  /* Covers of the books, in the order in which a program opens them. */
-  --cover: #24456b;
-  --cover-dark: #152c47;
-  --cover-1: #6d1f2b;
-  --cover-1-dark: #4a121c;
-  --cover-2: #5a4a1e;
-  --cover-2-dark: #3a2f11;
-  --cover-3: #4b2f5c;
-  --cover-3-dark: #301d3c;
-  --on-cover: #f6e9dc;
-  --leaf: #e9e2cf;
-  --on-slip: #2a2108;
-  --slip-warning: #8f1d14;
-  --on-slip-warning: #ffffff;
-  --on-ledge-mine-ink: #2a1202;
-  --reading-backdrop: #0b1713;
+  --target: 2rem;
+  --quick: 120ms;
+  --step: 180ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Morning: a pale green room, a white sheet, a dark wooden ledge. */
-:root[data-mood="day"] {
-  color-scheme: light;
-  --room: #aebfb3;
-  --room-ink: #13231c;
-  --sheet: #fcfdfb;
-  --sheet-edge: #ffffff;
-  --well: #e9efea;
-  --ink: #13231c;
-  --ink-soft: #465a50;
-  --line: #cdd8d0;
-  --control: #6b7f74;
-  --mine: #a93b07;
-  --mine-strong: #8a2e03;
-  --on-mine: #ffffff;
-  --mine-wash: #fbe6da;
-  --ledge: #1e3f34;
-  --ledge-lip: #3c6655;
-  --on-ledge: #eef4ef;
-  --on-ledge-soft: #b9cdc2;
-  --on-ledge-mine: #ffab6b;
-  --slip: #ffe28a;
-  --shadow: 13 34 26;
-  --shadow-strength: 0.28;
-}
-
-/* Night: the room goes out and the sheet is what the lamp reaches. */
 :root[data-mood="night"] {
   color-scheme: dark;
-  --room: #060d0a;
-  --room-ink: #dfe8e2;
-  --sheet: #1e2f27;
-  --sheet-edge: #47604f;
-  --well: #121e19;
-  --ink: #ecf1ec;
-  --ink-soft: #a9bab0;
-  --line: #40584c;
-  --control: #8ba094;
-  --mine: #ffa564;
-  --mine-strong: #ffbd8c;
-  --on-mine: #2a1202;
-  --mine-wash: #35261b;
-  --ledge: #2b463a;
-  --ledge-lip: #5b7f6e;
-  --on-ledge: #ecf1ec;
-  --on-ledge-soft: #a9bab0;
-  --on-ledge-mine: #ffa564;
-  --slip: #d9bd68;
-  --shadow: 0 0 0;
-  --shadow-strength: 0.6;
+  --back: #0a0a0b; /* behind everything */
+  --sheet: #111112;
+  --well: #19191b; /* what is pressed or written in */
+  --raised: #202023; /* under the pointer, or chosen */
+  --line: #242427;
+  --line-strong: #34343a;
+  --control: #6d6d78;
+  --ink: #ededf0;
+  --ink-soft: #a9a9b2;
+  --ink-faint: #8c8c96;
+  --vivid: #ff6a3d;
+  --vivid-over: #ff8159;
+  --on-vivid: #1c0800;
+  --mine: #ff7d54; /* the vivid colour, for letters */
+  --veil: rgb(255 106 61 / 0.12);
+  --shadow: 0 0 0 1px var(--line-strong), 0 16px 48px rgb(0 0 0 / 0.55);
+  --curtain: rgb(0 0 0 / 0.55);
+}
+:root[data-mood="day"] {
+  color-scheme: light;
+  --back: #f3f3f4;
+  --sheet: #ffffff;
+  --well: #f5f5f6;
+  --raised: #ececee;
+  --line: #e6e6e9;
+  --line-strong: #d2d2d7;
+  --control: #85858f;
+  --ink: #17171a;
+  --ink-soft: #55555e;
+  --ink-faint: #676771;
+  --vivid: #ff6a3d;
+  --vivid-over: #f95a2a;
+  --on-vivid: #1c0800;
+  --mine: #b93a0c;
+  --veil: rgb(255 106 61 / 0.13);
+  --shadow: 0 0 0 1px var(--line-strong), 0 16px 40px rgb(20 20 30 / 0.16);
+  --curtain: rgb(20 20 30 / 0.25);
 }
 
-/* With the book open the sheet is taken away and the desk goes dark, also in the morning: the light is for the book. */
-:root .app[data-act="leer"] {
-  color-scheme: dark;
-  --room-ink: #e6eee8;
-  --ink: #e6eee8;
-  --ink-soft: #aebfb4;
-  --control: #83998c;
-  --mine: #ffa564;
-  --mine-strong: #ffbd8c;
-  --on-mine: #2a1202;
-  /* Nothing on this desk shines more than the number of the page. */
-  --slip: #d9bd68;
-}
-:root[data-mood="day"] .app[data-act="leer"] {
-  --room: #1b382e;
-  /* The drawer opens over this desk with its letters, so it takes its dark too. */
-  --sheet: #234438;
-  --well: #142c24;
-  --line: #3a5a4d;
-  --ledge: #122820;
-  --ledge-lip: #35574a;
-}
-:root[data-mood="night"] .app[data-act="leer"] {
-  --room: #060c0a;
-  --well: #0e1714;
-  --line: #26362f;
-  --ledge: #121e19;
-  --ledge-lip: #2c4238;
-}
-
-/* A laptop: the sheet has to fit without scrolling. */
-@media (max-height: 910px) and (min-width: 901px) {
-  :root { --text-title: clamp(2.375rem, 1.6rem + 1.6vw, 3rem); --text-asked-alone: clamp(1.75rem, 1.2rem + 1.2vw, 2.375rem); --text-asked: 1.75rem; }
-}
-/* A tablet upright has the height of two phones. */
-@media (min-width: 721px) and (max-width: 900px) and (min-height: 900px) {
-  :root { --text-asked-alone: 2.75rem; --text-asked: 2.125rem; --text-page: 13rem; }
-}
-@media (max-width: 720px) {
-  :root { --text-page: 9rem; }
-}
-/* A window with little height. */
-@media (max-height: 520px) {
-  :root { --text-title: 1.75rem; --text-h2: 1.5rem; --text-asked: 1.5rem; --text-asked-alone: 1.5rem; --text-own: 1.375rem; --text-page: 6rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root { --slide: 1ms; --settle: 1ms; }
-}
+@media (max-width: 767px) { :root { --target: 2.75rem; --text-title: 1.75rem; } }

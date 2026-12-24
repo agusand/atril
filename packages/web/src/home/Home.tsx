@@ -1,156 +1,160 @@
 import type { JSX, RefObject } from "react";
 import type { Link } from "../navigation.ts";
+import { Written } from "../notes/Written.tsx";
 import type { Away } from "../saving/copies-state.ts";
-import { Cover } from "../shell/Book.tsx";
+import { subjectOfReference } from "../saving/translate.ts";
+import { useBench } from "../shell/bench.ts";
 import { Icon } from "../shell/Icon.tsx";
-import { materialOf, nameOfPlace, toRead } from "../shell/places.ts";
-import { Rich } from "../shell/Rich.tsx";
-import { actToResume, comingAfter, hasRead, leftOpen, pendingOf, standingOf, threadToPickUp, type Standing, type Thread } from "../study/home.ts";
-import { isLight, phaseOf, problemToDo, stepsOf } from "../study/route.ts";
-import { indexOfPlace, placesOf } from "../study/session-state.ts";
-import { isOpen, progressOf, sessionOf, type Studies } from "../study/studies.ts";
-import type { Program, Step } from "../study/study-session.ts";
+import { nameOf, nameOfPlace, nameOfReading } from "../shell/places.ts";
+import { Sign } from "../shell/Sign.tsx";
+import { addressOfBook, addressOfPart, addressOfProgram, MARKING, NOTES, STUDY } from "../study/address.ts";
+import { leftOpen } from "../study/home.ts";
+import { isPhaseClosed, itemsOf, itemsOfPhase, nowOf, numberOfPhase, phaseOfSubject, problemsOf, statusOf, stepsOf } from "../study/route.ts";
+import { keyOf, referenceOf, sessionOf, type Studies } from "../study/studies.ts";
+import { bookOfEdition } from "../study/shelves.ts";
+import type { Notebook, Program, Subject } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
-import { Career } from "./Career.tsx";
+import type { Summary, useSummary } from "./use-summary.ts";
+import { Weeks } from "./Weeks.tsx";
 
 const words = texts.inicio;
+/** How many problems, and how many readings that were left open, are named. */
+const [MOST_PROBLEMS, MOST_OPEN] = [5, 2];
 
-export interface HomeProps {
-  program: Program;
-  studies: Studies;
-  /** The last activity that was open. */
-  last: string | null;
-  /** Opens a step where it was left, or at a place of its reading. */
-  linkToStep: (activity: string, place?: string) => Link;
-  linkToProblem: (exercise: string) => Link;
-  toRoute: Link;
-  /** The copy outside of the computer. When it is well nothing is said here, and a public one has a slip of its own. */
+const hasBegun = (program: Program, studies: Studies): boolean => itemsOf(program).some((subject) => studies[keyOf(subject)]?.begun === true);
+
+interface Props {
+  /** What the study counts of everything that is recorded. */
+  summary: ReturnType<typeof useSummary>;
+  onChoose: (program: string) => void;
+  /** The copy outside of the computer. When it is well nothing is said here, and a public one has a notice of its own. */
   away: Away | null;
+  title: RefObject<HTMLHeadingElement | null>;
 }
 
-/** The door of Atril: the book on the ledge, where one was, and what comes after. */
-export function Home({ program, studies, last, linkToStep, linkToProblem, toRoute, away, title }: HomeProps & { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
-  const steps = stepsOf([program]);
-  const standing = standingOf(steps, studies, last);
-  const { step, closed } = standing;
-  const current = step ?? closed;
-  const thread = threadToPickUp(steps, studies);
-  const after = step === null ? [] : comingAfter(steps, studies, step);
-  const begun = leftOpen(steps, studies, last).slice(0, 2);
-  const problem = problemToDo(program, studies);
+/** The programs, each one with where one is in it, and what was done. */
+export function Home({ summary, onChoose, away, title }: Props): JSX.Element {
+  const { programs, view: { studies }, to } = useBench();
+  const isBegun = programs.some((program) => hasBegun(program, studies));
   return (
-    <div className="home" data-book={step?.reading?.kind === "book" || undefined}>
-      {step !== null && <OnTheLedge step={step} studies={studies} />}
-      <article className="sheet here">
-        <p className="eyebrow">{words.standing[standing.kind]}{step !== null && <span>{step.place.stage}, {texts.step(step.place.position, step.place.steps).toLowerCase()}</span>}</p>
-        <h1 ref={title} tabIndex={-1}>{step?.title ?? (standing.kind === "unwritten" ? words.unwritten : words.allDone)}</h1>
-        <Where standing={standing} studies={studies} />
-        {thread !== null && current !== null && <PickUp thread={thread} current={current} linkToStep={linkToStep} />}
-        {closed !== null && step !== null && <Finished step={closed} studies={studies} link={linkToStep(closed.activity)} />}
-      </article>
-      <aside className="beyond">
-        {begun.length > 0 && <section><h2>{words.leftOpen}</h2><Coming steps={begun} linkToStep={linkToStep} /></section>}
-        {problem !== null && <section><h2>{words.toClose}</h2><ol className="coming"><li><a {...linkToProblem(problem.exercise)}><strong>{problem.title}</strong><span>{texts.problema.loose}</span></a></li></ol></section>}
-        {after.length > 0 && <section>
-          <h2>{words.after}</h2>
-          <Coming steps={after} linkToStep={linkToStep} />
-        </section>}
-        <Career program={program} described={standing.kind === "first"} toRoute={toRoute} />
-        {away !== null && away.kind !== "kept" && away.kind !== "public" && last !== null && <p className="away">{texts.copies.away(away)}</p>}
-      </aside>
+    <div className="sheet-page home">
+      <h1 ref={title} tabIndex={-1} className="page-title">{words.title}</h1>
+      {programs.map((program) => <ProgramCard key={program.id} program={program} onChoose={() => onChoose(program.id)} />)}
+      {programs.length === 1 && <p className="other-programs"><Icon name="more" />{words.single}</p>}
+      <h2 className="section-title">{words.soFar}</h2>
+      {isBegun ? typeof summary === "string" ? <p className="empty" role="status">{words[summary]}</p> : <Figures summary={summary} /> : <><p className="empty">{words.nothing}</p><p className="actions"><a className="button plain" {...to(MARKING)}><Icon name="many" />{words.mark}</a></p></>}
+      {away !== null && away.kind !== "kept" && away.kind !== "public" && isBegun && <p className="faint away">{texts.copies.away(away)}</p>}
     </div>
   );
 }
 
-function Coming({ steps, linkToStep }: { steps: readonly Step[] } & Pick<HomeProps, "linkToStep">): JSX.Element {
+function ProgramCard({ program, onChoose }: { program: Program; onChoose: () => void }): JSX.Element {
+  const { view: { studies, lasts }, to, toSubject } = useBench();
+  const now = nowOf(program, studies);
+  const isBegun = hasBegun(program, studies);
+  const begun = leftOpen(stepsOf([program]), studies, now, lasts[program.id] ?? null).slice(0, MOST_OPEN);
+  // The section that opens is that of this program, so it is chosen before going.
+  const choosing = (link: Link): Link => ({ ...link, onClick: (event) => { onChoose(); link.onClick(event); } });
   return (
-    <ol className="coming">{steps.map((step) => (
-      <li key={step.activity}><a {...linkToStep(step.activity)}><strong>{step.title}</strong><span>{materialOf(step)}</span></a></li>
-    ))}</ol>
-  );
-}
-
-/** The books of the step, closed, with the ribbon where the reading was left. */
-function OnTheLedge({ step, studies }: { step: Step; studies: Studies }): JSX.Element | null {
-  const { reading } = step;
-  if (reading?.kind !== "book") return null;
-  const leaf = hasRead(step, sessionOf(step, studies)) ? reading.leaves[indexOfPlace(step, sessionOf(step, studies).place)] : undefined;
-  const open = leaf === undefined ? undefined : reading.sections[leaf.section]?.book;
-  return (
-    <div className="books">{reading.books.map(({ title, authors, cover }, i) => (
-      <Cover key={title} title={title} authors={authors} cover={cover} caption={toRead(reading, i)} marker={open === i ? leaf?.page ?? null : null} />
-    ))}</div>
-  );
-}
-
-/** What the step is about, or how far one went and what it still has. */
-function Where({ standing: { kind, step }, studies }: { standing: Standing; studies: Studies }): JSX.Element {
-  if (step === null) return <p className="lead">{kind === "unwritten" ? words.unwrittenWhat : words.allDoneWhat}</p>;
-  if (kind !== "resume") {
-    return (
-      <>
-        <Rich as="p" className="lead" html={step.lead} />
-        <p className="quiet what-for">{materialOf(step)}</p>
-        {(step.optional || step.skipIf !== "") && <p className="quiet">{step.optional && texts.lectura.optional} {step.skipIf !== "" && <>{texts.lectura.skip} <Rich as="span" html={step.skipIf} /></>}</p>}
-        {kind === "first" && <p className="quiet">{isLight(step) ? words.howLight : words.how(step.acts, step.reading?.kind ?? null)}</p>}
-      </>
-    );
-  }
-  const { place } = sessionOf(step, studies);
-  const end = placesOf(step).at(-1);
-  const [name, last] = [nameOfPlace(step, place), nameOfPlace(step, end ?? null)];
-  const read = name === null || last === null ? "" : !hasRead(step, sessionOf(step, studies)) ? "" : place === end ? words.readAll(last) : words.readUntil(name, last);
-  const pending = pendingOf(step, studies);
-  // A list of everything would be a debt: at the beginning it is enough to say that.
-  if (read === "" && pending.length > 3) return <><Rich as="p" className="lead" html={step.lead} /><p className="quiet">{words.justBegun}</p></>;
-  return <p className="lead">{read} {pending.length === 0 ? words.onlyClose : words.missing(pending)}</p>;
-}
-
-/** The last thing that was left open, in the words of the person. A doubt has the way back to its page. */
-function PickUp({ thread: { step, place, text }, current, linkToStep }: { thread: Thread; current: Step } & Pick<HomeProps, "linkToStep">): JSX.Element {
-  const name = nameOfPlace(step, place);
-  const elsewhere = step === current ? null : step.title;
-  return (
-    <section className="pick-up">
-      <h2>{place === null ? words.wrote(elsewhere) : words.doubt(elsewhere)}</h2>
-      <p className="my-words">{text}</p>
-      {place !== null && name !== null && <a className="tool" {...linkToStep(step.activity, place)}><Icon name="back" /><span>{texts.comparar.backTo(name)}</span></a>}
+    <section className="program-card" aria-label={program.title}>
+      <div className="program-head">
+        <div>
+          <h2><a {...choosing(to(addressOfProgram(program.id)))}><Icon name="program" size={18} />{program.title}</a></h2>
+          <p className="soft">{whereIn(program, now, isBegun)}</p>
+        </div>
+        {now === null ? <a className="button plain" {...choosing(to(addressOfProgram(program.id)))}>{words.seeRoute}</a> : (
+          <div className="go-on">
+            <p><span className="faint">{isBegun ? words.next : words.first}</span><b>{nameOf(now)}</b></p>
+            <a className="button main" {...choosing(to(STUDY))}>{isBegun ? words.goOn : words.start}<Icon name="forward" /></a>
+          </div>
+        )}
+      </div>
+      <Strip program={program} now={now} />
+      {begun.length > 0 && <p className="left-open"><span className="faint">{words.leftOpen}:</span>{begun.map((step) => {
+        const place = step.acts.length > 1 ? nameOfPlace(step, sessionOf(step, studies).place) : null;
+        return <a key={step.activity} {...toSubject(step)}>{nameOfReading(step)}{place !== null && <span className="faint">, {place}</span>}</a>;
+      })}</p>}
     </section>
   );
 }
 
-function Finished({ step, studies, link }: { step: Step; studies: Studies; link: Link }): JSX.Element {
-  const { judgement } = sessionOf(step, studies);
-  return <p className="quiet finished">{words.finished} <a {...link}>{step.title}</a>. {judgement !== null && texts.terminar.judged[judgement]}</p>;
+function whereIn(program: Program, now: Subject | null, isBegun: boolean): string {
+  if (now === null) return stepsOf([program]).length === 0 ? words.unwritten : words.done;
+  const phase = phaseOfSubject(program, now);
+  const stage = program.stages.find(({ phases }) => phases.some((each) => each === phase));
+  if (phase === null || stage === undefined) return "";
+  const named = stage.phases.filter(({ id }) => id !== null).length;
+  if (!isBegun && stage === program.stages[0]) return words.begins(stage.title, named);
+  return phase.id === null ? words.going(stage.number, null, named, stage.title) : words.going(stage.number, numberOfPhase(program, phase), named, phase.title);
 }
 
-/** The steps of the phase as knots of the same thread that a session has, and the way in. */
-export function HomeLedge({ program, studies, last, linkToStep, toRoute }: HomeProps): JSX.Element {
-  const { kind, step, closed } = standingOf(stepsOf([program]), studies, last);
-  const current = step ?? closed;
-  const phase = current === null ? null : phaseOf(program, current);
-  const isTheirs = step !== null && progressOf(step, studies) !== "untouched";
+/** The stage where one is, at a glance: a stroke for each reading and a square for each problem, by phases. */
+function Strip({ program, now }: { program: Program; now: Subject | null }): JSX.Element | null {
+  const { view: { studies }, to } = useBench();
+  const stage = program.stages.find(({ phases }) => phases.some((phase) => now !== null && itemsOfPhase(program, phase).includes(now)));
+  if (stage === undefined) return null;
   return (
-    <footer className="ledge">
-      <nav aria-label={phase?.title || current?.place.stage}>
-        <ol className="thread of-steps">{phase?.steps.map((each, i) => (
-          <li key={each.activity} data-reached={(i > 0 && !isOpen(phase.steps[i - 1] ?? each, studies)) || undefined}>
-            <a {...linkToStep(each.activity)} aria-current={each === step ? "step" : undefined} data-progress={progressOf(each, studies)} data-done={!isOpen(each, studies) || undefined}
-              aria-label={`${texts.stepNumber(each.place.position)}: ${each.title}`}>
-              <span className="knot" aria-hidden="true" /><span className="stop-name">{texts.stepNumber(each.place.position)}</span>
-            </a>
-          </li>
-        ))}</ol>
-      </nav>
-      {step === null ? <a className="go" data-lead {...toRoute}>{texts.toRoute}</a>
-        : <a className="go" data-ready={isTheirs || undefined} data-lead={!isTheirs || undefined} {...linkToStep(step.activity)}>{wayIn(kind, step, studies)}</a>}
-    </footer>
+    <ol className="strip" aria-label={words.phases(stage.number)}>{stage.phases.filter(({ steps }) => steps.length > 0).map((phase) => {
+      const items = itemsOfPhase(program, phase);
+      const isHere = now !== null && items.includes(now);
+      const part = phase.id ?? stage.id;
+      const name = phase.id === null ? stage.title : `${texts.shell.phase(numberOfPhase(program, phase))}, ${phase.title}`;
+      return (
+        <li key={part} style={{ flexGrow: items.length }}>
+          <a {...to(addressOfPart(program.id, part))} aria-current={isHere ? "step" : undefined} data-tip={phase.title || stage.title}
+            aria-label={words.phaseIs(name, isPhaseClosed(program, phase, studies) ? "closed" : isHere ? "here" : "open")}>
+            <span className="strokes">{items.map((item) => <i key={keyOf(item)} data-problem={"exercise" in item || undefined} data-status={statusOf(item, studies, now)} />)}</span>
+            {phase.id !== null && <span className="number">{numberOfPhase(program, phase)}</span>}
+          </a>
+        </li>
+      );
+    })}</ol>
   );
 }
 
-function wayIn(kind: Standing["kind"], step: Step, studies: Studies): string {
-  if (kind === "first") return words.start;
-  if (kind === "next") return texts.nextStep(step.place.position);
-  const { place } = sessionOf(step, studies);
-  return words.goOn(actToResume(step, studies), step.reading?.kind === "book" ? nameOfPlace(step, place) : null);
+const sum = (numbers: readonly number[]): number => numbers.reduce((total, each) => total + each, 0);
+
+/** What was done, as the study counts it. */
+function Figures({ summary: { programs: counted, doubts } }: { summary: Summary }): JSX.Element {
+  const { programs, library, view: { studies }, now, to, toSubject } = useBench();
+  const [read, skipped, closed, open] = [sum(counted.map(({ readings }) => readings.completed)), sum(counted.map(({ readings }) => readings.skipped)), sum(counted.map(({ closedPhases }) => closedPhases.length)), sum(counted.map(({ openDoubts }) => openDoubts))];
+  const problems = counted.flatMap((program) => program.problems);
+  const [done, later] = [problems.filter(({ status }) => status === "done").sort((a, b) => b.occurredAt - a.occurredAt), problems.filter(({ status }) => status === "postponed")];
+  const named = [...later, ...done].slice(0, MOST_PROBLEMS);
+  const subjects: readonly Notebook[] = [...stepsOf(programs), ...problemsOf(programs)];
+  return (
+    <div className="figures">
+      <section>
+        <h3><b>{read}</b> {words.reads(read)}{skipped > 0 && <span className="faint">{words.skipped(skipped)}</span>}</h3>
+        <ul className="by-book">{counted.flatMap(({ id, books }) => books.map(({ edition, written, completed }) => {
+          const book = bookOfEdition(library, edition);
+          return book !== undefined && (
+            <li key={`${id} ${edition}`}><a {...to(addressOfBook(book.id))}>
+              <span>{book.short}</span><span className="faint">{words.ofBook(completed, written)}</span>
+              <span className="sticks" aria-hidden="true">{Array.from({ length: written }, (_, i) => <i key={i} data-read={i < completed || undefined} />)}</span>
+            </a></li>
+          );
+        }))}</ul>
+      </section>
+      <section>
+        <h3><b>{done.length}</b> {words.solved(done.length)}<span className="faint">{words.closed(closed)}</span></h3>
+        <ul className="short-list">{named.flatMap(({ reference, status, outcome }) => {
+          const problem = problemsOf(programs).find((each) => referenceOf(each) === reference);
+          if (problem === undefined) return [];
+          const said = status === "postponed" ? texts.status.later : outcome === null ? texts.status.done : texts.problemas.judgements[outcome === "understood" ? "understood" : "review"];
+          return [<li key={reference}><a {...toSubject(problem)}><Sign isProblem status={statusOf(problem, studies, now)} /><span>{problem.title}</span><span className="faint">{said}</span></a></li>];
+        })}</ul>
+        {named.length === 0 && <p className="empty">{words.noProblems}</p>}
+      </section>
+      <section>
+        <h3><b>{open}</b> {words.doubts(open)}</h3>
+        {doubts.length === 0 ? <p className="empty">{words.noDoubts}</p> : <ul className="last-doubts">{doubts.map(({ writing, value, owners, title }) => {
+          const [subject] = owners.flatMap((owner) => subjectOfReference(subjects, owner) ?? []);
+          return <li key={writing}><Written text={value.text} /><p className="faint">{subject === undefined ? title : <a {...toSubject(subject)}>{nameOf(subject)}</a>}</p></li>;
+        })}</ul>}
+        <p><a className="more-link" {...to(NOTES)}>{words.allNotes}</a></p>
+      </section>
+      <Weeks done={counted.flatMap((program) => program.done)} />
+    </div>
+  );
 }

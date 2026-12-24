@@ -11,27 +11,40 @@ The React application of [decision 3](../../docs/architecture/adr/0003-local-fir
 
 **What the person does is saved** by the study service, and waits in the browser until it is. Everything written is kept with the reference of what asked for it (`prompt:<activity>/<id>`, `question:<evaluation>/<id>` or `exercise:<id>`), never with its position
 
-## Point of view
+## Look
 
-A lectern in a room. The sheet with what to do now stands on a ledge, and the ledge always holds where one is and the way on. While reading, the sheet goes away and the desk turns dark, also in the light mode: the light is for the book.
+It follows the approved prototype, in `design/prototipo/`. A bar at the side is always there; the sheet at its right has one thing to do.
 
-- **One colour, one meaning.** `--mine` is the hand of the person: what they predicted, bent or wrote, how far they went, and the one button that commits their work. Everything else is in ink, controls included.
-- **Depth says what it is.** Room, ledge, sheet, card, slip of paper. A slip appears only on the page of the book that it speaks of.
-- **Movement explains a change.** Sheets pass along the ledge in the direction of the session. With reduced motion they change at once.
+- **One colour, one meaning.** `--mine` is the hand of the person, where they are, and the one main button of each screen. Everything else is in ink.
+- **Controls are one family.** `Button`, `Tool` (an icon and its words) and the rows of a list. Underlining is for links inside a text.
+- **On a phone** the bar becomes tabs below. In a session, the ledge with its acts takes their place.
+- **Everything is served from here.** The fonts are in `src/fonts/`, the icons in `src/shell/Icon.tsx`, and their licences in `public/licencias/`.
 
-- **Controls are one family.** The next step is a filled button. Secondary actions are `Tool`: an icon and its words, never underlined, with a surface only under the pointer and on at most one of each area. Underlining is for links inside a text. The icons are one set, in `src/shell/Icon.tsx`.
+`src/styles/tokens.css` is the source of colour, type, corners and space. Each screen and each act has its own stylesheet, and `sheet.css` has what they share.
 
-`src/styles/tokens.css` is the source of colour, type, corners and space, with a closed scale of eight sizes, and replaces the values of `design/system.md`. Each act has its own stylesheet in `src/styles/`.
+## Screens
 
-## Acts
+| Address | Is |
+| --- | --- |
+| `/` | The home (`src/home/`): each program with where one is, and what was done |
+| `/estudio` | What to read now, why, what to know at the end, and what comes next (`src/reading/`) |
+| `/programa`, `/programa/<program>/<part>` | The stages, which unfold into phases and readings (`src/route/`) |
+| `/programa/marcar` | The same, to mark many readings at once |
+| `/problemas`, `/problema/<exercise>` | The problems, and one to solve on paper (`src/problem/`) |
+| `/notas` | Notes, doubts and results, with where each was written, and search (`src/notes/`) |
+| `/biblioteca`, `/biblioteca/<book>` | The books, with the copy assumed, its errata and what is read of each (`src/library/`) |
 
-`/` is the home (`src/home/`): what to read now and what comes after. What to read now is always the first reading of the route that is still open, wherever one was last. What was begun further on, and the problem of a phase whose readings are over, are at its side. A program with nothing written says that it is a plan.
+`/recorrido` and `/pasos`, of older versions, go to `/programa`.
 
-`/recorrido` is the whole career as one thread (`src/route/`): the trunk in order, the destinations after it and the branches, for whoever wants them. The open stage says what it is for, why it comes there and what it prepares. If it is written, it has its phases with the readings in order, each change of book, what can be skipped and the problem that closes each one. If not, the books that it plans, with their chapters. Each reading can be marked there as read, known or pending. `/pasos` goes to it.
+**What to read now** is the first item of the route that is still open, with the problem that closes each phase. Leaving something for later does not stop anybody. **A phase is closed** when every reading that is not optional is read or skipped and its problem is done. It is the rule of the service, and a test compares both.
 
-`/biblioteca` is the library, shared by all the programs (`src/library/`), with each book once. It is in colour when some reading that is written uses it. Taken out, it says which copy is assumed, its errata by printing, and which chapters each stage uses. The errata are by printing because the study has no place yet for which one the person has.
+**Undo** (`src/study/undo.ts`) records what takes the last thing back, made from the state of that moment: a reading is open again, at the page where one was, and each chapter that only the mark said to be read is as it was before. It never brings back an older copy of the state, so what was written in between stays.
 
-`/problema/<exercise>` is a problem to solve on paper (`src/problem/`): its hints one by one, its solution and where the last question leads when they are asked for, what came out, how it went, and whether it is done or left for later. How it went and whether it is done are two things.
+**What to know at the end** (`objectives`) is shown before reading, on marking it as read and on closing the phase. It is never a lock nor a percentage.
+
+**What is done, by weeks.** Readings recorded less than a second apart were marked at once, and nobody knows when they were read. So they count in the total and not in the weeks, and the home says how many they are. One reading marked alone cannot be told apart.
+
+**Shortcuts** are in `src/shell/Shortcuts.tsx` and are listed with `?`. `Ctrl K` finds readings, problems, books and screens.
 
 **A light reading** is an activity with a book and nothing to answer. It has a single screen, at `/estudio/<activity>/leer`: what to read, what for, and what can be left out. One marks it and goes on. Read marks its chapters as read too, and pending takes that back. Known is to skip it: nothing is said of its chapters.
 
@@ -61,6 +74,7 @@ An act that already gave what it is for fills its knot and lights the way on. No
 | State of the step: begun, finished, left before the end, skipped, begun again | Service, `activity` | At once |
 | State of a problem: begun, done, left for later, pending again | Service, `problem` | At once |
 | Moment of the session and place in the reading | Service, `session`: `act` and `place` | 0.8 s after the last change, and only once something was done in the step |
+| A note about a reading, a problem or a phase. An empty one is deleted | Service, `writing`, as `note` | Like the other texts |
 | How it went, what was remembered, what was said aloud or done on paper, that an answer or a solution was seen, and each hint | Service, `session`: `outcome`, `recall`, `practice`, `answer` and `hint` | At once |
 | What to do with a text whose question changed | Service, `succession` | At once |
 | Figures, which answers are open, which attempts are not confirmed, and which of two versions one was writing | Only this browser: they belong to the screen | At once |
@@ -92,7 +106,7 @@ An act that already gave what it is for fills its knot and lights the way on. No
 - **What was in view.** Each change keeps, from when it is made, the local time of the person and the fingerprint of the content of its page, and is sent with them however late. The study keeps for ever what each question said under that fingerprint, so it is only said when it is sure: the build asks for it before and after reading the files (`build/read-content.ts`), and nothing is said of what an older application kept nor of what is brought back to an older study.
 - **A text is closed when its question can have changed.** While a text waits, its next version takes its place. Not if the page has another content, nor if the answer was opened in between: then both are sent, so that the study knows what was written before.
 - **That an answer was seen** is recorded the first time since the step was begun. Which ones are open belongs to the screen, so another device does not show them open.
-- **A question that said another thing** is shown next to the text in plain words (`plain-words.ts`): the browser has no reader of Markdown nor of TeX, and drawing formulas for a small note would weigh about 75 kB compressed. A page made from another content than the one of the service does not say it, because it can be showing that same question.
+- **A question that said another thing** is shown next to the text in plain words (`plain-words.ts`): the browser has no reader of Markdown nor of TeX, and these small quotations do not load the one that draws the notes. A page made from another content than the one of the service does not say it, because it can be showing that same question.
 - **A text deleted by mistake** can be brought back below its place until the page is loaded again. It is recorded once more with the same name, like any other change, so it also works without connection and never goes over what another device wrote since.
 - **Stopping halfway** is recorded as `partially-completed`, and the step stays open: only ending at the last page counts as finished. While a reading is not at its last page, the home and the list say so, whatever act was opened later, and the step opens at that page unless something was done in that act.
 - **An older study in the place of the last one.** The keeper remembers the last change that it saw of the journal. If the study does not have it, the texts that were in view are offered to be saved again. They never go over what is there by then: each one is added next to it.
@@ -106,7 +120,7 @@ An act that already gave what it is for fills its knot and lights the way on. No
 
 ## From content to screen
 
-`build/study-programs-plugin.ts` loads and validates `content/` with `academic-content`. `build/build-program.ts` makes the route, `build-session.ts` each session and `build-problem.ts` each problem, with Markdown and TeX already rendered, so the browser gets no parser. `build/book-reading.ts` lays out the pages to be read and puts each question, remark and erratum on them.
+`build/study-programs-plugin.ts` loads and validates `content/` with `academic-content`. `build/build-program.ts` makes the route, `build-session.ts` each session and `build-problem.ts` each problem, with Markdown and TeX already rendered. Only a note of the person with a `$` loads KaTeX in the browser (`src/notes/Drawn.tsx`). `build/book-reading.ts` lays out the pages to be read and puts each question, remark and erratum on them.
 
 **What arrives when.** The page starts with an index: the stages, phases and planned books, the library, and of each reading and problem only what is needed to find it and to record what one does (`Step` and `Problem` in `src/study/study-session.ts`). The words of each session and each problem are a file of its own, loaded when it is opened (`src/study/contents.ts`). If it does not arrive, the screen says so and can ask for it again.
 
@@ -122,8 +136,9 @@ Nothing in `src/study/` nor in `src/saving/*.ts` draws anything or knows the loo
 
 | File | Knows |
 | --- | --- |
-| `route.ts` | The readings in order, each change of book, which marks each one can get, and the problem that is to be done |
-| `home.ts` | What to read now, what was left open, what is missing and what comes after |
+| `route.ts` | The readings in order, what is now, which marks each one can get, and when a phase is closed |
+| `home.ts`, `dates.ts` | What was left open, and what was done each week |
+| `notes.ts`, `search.ts`, `undo.ts` | What was written and where, how something is found, and what takes a change back |
 | `shelves.ts`, `parts.ts` | Which chapters of each book each stage uses, where one is in a book, and how chapters are said |
 | `session-state.ts`, `studies.ts`, `acts.ts` | What was done in a session or a problem, and what each event does to it |
 | `address.ts`, `contents.ts` | What an address opens, and what is loaded for it |
@@ -141,9 +156,10 @@ The content asks for it as `action`, with `system` (`free` or `oscillator`), `du
 | Package | Why | Licence |
 | --- | --- | --- |
 | `react`, `react-dom` | Decision 3 | MIT |
-| `@fontsource-variable/alegreya`, `@fontsource/alegreya-sans` | The fonts, served by the application. By Juan Pablo del Peral, Huerta Tipográfica, Argentina | OFL 1.1 |
+| Geist, in `src/fonts/` | The fonts, copied here | OFL 1.1 |
+| Lucide, in `src/shell/Icon.tsx` | The drawings of the icons | ISC |
 | `vite`, `@vitejs/plugin-react` | Development and build | MIT |
-| `katex` | Formulas, when building. The browser gets only its styles and fonts | MIT |
+| `katex` | Formulas, when building, and in the notes of the person | MIT |
 | `marked` | Markdown, when building | MIT |
 | `academic-content` | Loads and validates the content | This repository |
 | `server` | The shapes of its API in the browser, the fingerprint of the content when building, and the service itself in the tests | This repository |

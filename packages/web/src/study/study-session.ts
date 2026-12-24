@@ -49,6 +49,8 @@ export interface Phase {
   title: string;
   /** What one can do afterwards. */
   outcome: Html;
+  /** What one must know at the end, point by point. It joins its readings and does not repeat what each one asks. */
+  objectives: readonly Html[];
   steps: readonly Step[];
   /** The problem that closes it, or null while it is not written. */
   closing: string | null;
@@ -59,6 +61,8 @@ export interface Work {
   /** The one that it has in the library. */
   book: string;
   title: string;
+  /** What one calls it: "Feynman I". */
+  short: string;
   parts: readonly PartName[];
   note: Html;
   /** It is only for whoever needs it. */
@@ -77,13 +81,14 @@ export interface PartName { type: "chapter" | "section" | "lecture"; number: str
 export interface LibraryBook {
   id: string;
   title: string;
+  /** What one calls it: "Feynman I". */
+  short: string;
   /** Whether somebody still has to look at the title page. */
   isTitleUnsure: boolean;
   authors: readonly string[];
   /** The edition and printing that the programs assume. */
   edition: Html;
   note: Html;
-  cover: number;
   /** Whether some reading that is written uses it. If not, only a plan names it. */
   isWritten: boolean;
   /** That the person has it, what is known of their copy, and what to look at in it. */
@@ -95,6 +100,11 @@ export interface Erratum { page: number | null; section: string; says: Html | nu
 
 /** Something that one does and that is recorded: an activity, or a problem. */
 export type Subject = Step | Problem;
+
+/** A phase, as somewhere to write notes. It asks nothing, and it has no state of its own. */
+export interface PhaseNotes { phase: string; title: string; prompts: Step["prompts"]; reading: null; evaluations: readonly [] }
+/** Everything that has what the person wrote. */
+export type Notebook = Subject | PhaseNotes;
 
 /** An activity in the route, without its words. */
 export interface Step {
@@ -233,7 +243,7 @@ export interface Leaf { id: string; section: number; page: number | null; ends: 
 /** `reference` is what it is in the catalogue, to record how far one read. */
 export interface Section extends Span, PartName { reference: string; book: number }
 /** `id` is the one that it has in the library. */
-export interface Book { id: string; title: string; authors: readonly string[]; cover: number }
+export interface Book { id: string; title: string; short: string; authors: readonly string[] }
 /** `note` is about the edition, and `use` about what is read of it here. */
 export interface BookInHand extends Book { edition: string; note: Html; use: Html }
 

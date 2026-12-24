@@ -1,6 +1,6 @@
 import type { OtherText } from "../study/session-state.ts";
 import { keyOf } from "../study/studies.ts";
-import type { Subject } from "../study/study-session.ts";
+import type { Notebook } from "../study/study-session.ts";
 import { textOf, type Fact, type Records, type Text } from "./records.ts";
 import { textsOf } from "./translate.ts";
 
@@ -14,7 +14,7 @@ export class Erased {
   readonly #whole = new Map<string, Text["value"]>();
 
   /** Looks at a change that is going to be made. `known` is what there was before it. */
-  follow(subject: Subject, fact: Fact, known: Records): void {
+  follow(subject: Notebook, fact: Fact, known: Records): void {
     if (fact.field !== "writing") return;
     const { writing, reference, value } = fact;
     const before = textsOf(subject, known).find((text) => text.writing === writing);
@@ -37,12 +37,12 @@ export class Erased {
   }
 
   /** Those of a step or a problem that are not there again, here or because of another device. */
-  of(subject: Subject, records: Records): OtherText[] {
+  of(subject: Notebook, records: Records): OtherText[] {
     return this.#texts.filter((text) => text.subject === keyOf(subject) && textOf(records, text.id) === undefined).map(({ subject: _subject, fact: _fact, ...text }) => text);
   }
 
   /** It began again: it is not where they were any more. */
-  forget(subject: Subject): void {
+  forget(subject: Notebook): void {
     this.#texts = this.#texts.filter((text) => text.subject !== keyOf(subject));
   }
 }

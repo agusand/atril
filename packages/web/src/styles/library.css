@@ -1,46 +1,9 @@
-/* The library: every shelf is a ledge, with the books that a stage reads and its name on the front. */
-.library { inline-size: 100%; max-inline-size: var(--frame); margin-inline: auto; align-self: start; padding-block: var(--space-2) var(--space-7); color: var(--room-ink); }
-.library > header { display: grid; gap: var(--space-2); }
-.library > header > * { margin: 0; color: inherit; }
-.samples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font: 500 var(--text-small) / 1.2 var(--font-ui); }
-.sample { inline-size: 0.9rem; block-size: 1.5rem; border-radius: 2px; background: var(--cover); }
-.sample[data-planned] { margin-inline-start: var(--space-4); background: var(--planned); box-shadow: inset 0 0 0 1px var(--planned-edge); }
+/* The library: its rows, whether the person has the book, and which stages use it. */
+.row.book .row-title { inline-size: 200px; }
+.owned { color: var(--ink-soft); }
+.uses a { color: var(--ink); font-weight: 500; }
+.uses a:hover { color: var(--mine); }
 
-.bookcase { --spine-height: 13rem; display: flex; flex-wrap: wrap; row-gap: var(--space-6); margin-block-start: var(--space-6); }
-.library > section > h2 { margin-block-start: var(--space-7); font: 800 var(--text-lead) / 1.1 var(--font-text); color: inherit; }
-.bookcase > div { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: end; max-inline-size: 100%; }
-.bookcase :is(h3, .plank) { background: var(--ledge); border-block-start: 7px solid var(--ledge-lip); font: 700 var(--text-small) / 1.15 var(--font-ui); color: var(--on-ledge); min-block-size: calc(var(--target) + 7px); box-shadow: 0 6px 14px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.8)); }
-.bookcase h3 a { display: flex; align-items: center; gap: var(--space-2); min-block-size: var(--target); padding-inline: var(--space-3); color: inherit; text-decoration: none; }
-.bookcase h3 a span { color: var(--on-ledge-soft); font-variant-numeric: lining-nums; }
-@media (hover: hover) { .bookcase h3 a:hover { text-decoration: underline; } }
-.bookcase h3 a:focus-visible { outline-color: var(--on-ledge); outline-offset: -4px; }
-.spines { display: flex; align-items: end; gap: 3px; block-size: var(--spine-height); padding-inline: var(--space-3) var(--space-5); }
-
-/* The back of a book. One that nobody wrote steps for yet is of unprinted cloth. */
-:root { --planned: #d9d3c0; --planned-edge: #a59c80; --on-planned: #3a3420; }
-:root[data-mood="night"] { --planned: #34423a; --planned-edge: #5d7265; --on-planned: #d3ded6; }
-.spine { position: relative; flex: none; display: flex; flex-direction: column; justify-content: center; width: 2.9rem; padding: 0.6rem 0.35rem; writing-mode: vertical-rl; border-radius: 3px 3px 1px 1px; background: linear-gradient(90deg, var(--cover-dark), var(--cover) 22% 78%, var(--cover-dark)); color: var(--on-cover); text-decoration: none; transition: translate 160ms var(--ease); }
-.spine[data-planned] { background: color-mix(in srgb, var(--cover) 14%, var(--planned)); color: var(--on-planned); box-shadow: inset 0 0 0 1px var(--planned-edge); }
-.spine-title, .spine-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.spine-author { order: -1; font: 800 var(--text-small) / 1.1 var(--font-text); }
-.spine-title { font: 500 var(--text-small) / 1.1 var(--font-ui); }
-/* Where one is, hanging out of the pages over the front of the shelf. */
-.spine-ribbon { position: absolute; z-index: 1; bottom: -1rem; left: 0.45rem; width: 2rem; height: 3.4rem; writing-mode: horizontal-tb; display: grid; place-items: center; background: var(--on-ledge-mine); color: var(--on-ledge-mine-ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); font: 700 var(--text-small) / 1 var(--font-text); }
-@media (hover: hover) { .spine:hover { translate: 0 -0.6rem; } }
-.spine:focus-visible { translate: 0 -0.6rem; }
-
-.taken-out { display: flex; align-items: end; gap: var(--space-5); padding-block: var(--space-4) var(--space-5); }
-.taken-out .book { --w: 8.5rem; --h: 12rem; --d: 1.8rem; margin-inline-start: 0.8rem; }
-.taken-out .book-title { font-size: var(--text-body); }
-.taken-out .book-cover { padding: 0.9rem 0.6rem 0.6rem 1.1rem; }
-.taken-out .solid { margin-block-start: var(--space-3); }
-.book-card section { padding-block: var(--space-4); border-block-start: 1px solid var(--line); }
-.uses { list-style: none; }
-.uses .tool { inline-size: calc(100% + 0.5rem); justify-content: space-between; }
-.uses small { display: block; font-size: inherit; font-weight: 500; color: var(--ink-soft); }
-.count { margin-inline-start: var(--space-2); font-weight: 500; color: var(--ink-soft); }
-
-@media (max-width: 720px) {
-  .library > header { padding-inline: 0.5rem; }
-  .bookcase { --spine-height: 10rem; row-gap: var(--space-4); }
+@container page (max-width: 720px) {
+  .row.book .row-title { flex: 1; inline-size: auto; min-inline-size: 0; }
 }

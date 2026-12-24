@@ -1,8 +1,9 @@
 import type { Content, Stage as SourceStage } from "academic-content";
+import { bookIdOf } from "../src/study/shelves.ts";
 import type { Phase, Program, Stage, StageKind, StudySession, WholeProblem, Work } from "../src/study/study-session.ts";
 import { buildProblem, problemOfWhole } from "./build-problem.ts";
 import { buildSession, stepOfSession } from "./build-session.ts";
-import { bookIdOf, editionOf, isNumberChecked, nameOfPart, partOf } from "./catalogue.ts";
+import { editionOf, isNumberChecked, nameOfPart, partOf, shortNameOf } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 
 /** The index of the programs, and what is loaded of each activity and each problem when it is opened, by its identifier. */
@@ -63,8 +64,8 @@ function phasesOf(content: Content, program: SourceProgram, stage: SourceStage, 
   const stretches = stretchesOf(stage);
   const total = stretches.flatMap((each) => each.steps ?? []).length;
   let position = 0;
-  return stretches.map(({ id, title, outcome = "", steps: read = [], closing = null }) => ({
-    id, title, outcome: renderInline(outcome), closing,
+  return stretches.map(({ id, title, outcome = "", objectives = [], steps: read = [], closing = null }) => ({
+    id, title, outcome: renderInline(outcome), objectives: objectives.map(renderInline), closing,
     sessions: read.map(({ activity: name, optional = false, note = "" }) => {
       const activity = content.activities.get(name);
       if (activity === undefined) throw new Error(`The program "${program.id}" has a step "${name}" that does not exist.`);
@@ -81,7 +82,7 @@ function worksOf(content: Content, { resources = [] }: SourceStage): Work[] {
     const remarks = ([["skippable", skippable], ["attention", attention]] as const)
       .flatMap(([kind, all]) => all.map((remark) => ({ kind, parts: named(remark.parts), note: renderInline(remark.note) })));
     return {
-      book: bookIdOf(path), title: edition.title ?? work.title, parts: named(parts), note: renderInline(note), isToConsult: role === "reference", remarks,
+      book: bookIdOf(path), title: edition.title ?? work.title, short: shortNameOf(content, work), parts: named(parts), note: renderInline(note), isToConsult: role === "reference", remarks,
       isChecked: parts.every((id) => isNumberChecked(edition, id)), doubt: verification?.status === "unverified" ? renderInline(verification.note ?? "") : "",
     };
   });

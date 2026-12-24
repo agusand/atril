@@ -1,0 +1,19 @@
+import { useId, useState, type JSX, type ReactNode } from "react";
+import { Icon } from "./Icon.tsx";
+
+/** It unfolds in its place. Closed, what is inside does not take the focus. */
+export function Folding({ id, isOpen, children }: { id: string; isOpen: boolean; children: ReactNode }): JSX.Element {
+  return <div className="folding" id={id} data-open={isOpen || undefined} inert={!isOpen}><div>{children}</div></div>;
+}
+
+/** Something for now and then, under its name. */
+export function Fold({ name, children }: { name: ReactNode; children: ReactNode }): JSX.Element {
+  const [isOpen, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <section className="fold">
+      <button type="button" className="opener" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}><Icon name="unfold" />{name}</button>
+      <Folding id={id} isOpen={isOpen}><div className="folded-text">{children}</div></Folding>
+    </section>
+  );
+}

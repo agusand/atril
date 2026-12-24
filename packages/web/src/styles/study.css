@@ -1,0 +1,30 @@
+/* One reading, large: what it is, why, and what to have in mind. Beside it, what follows in its phase. */
+.now { min-inline-size: 0; animation: enter-side 200ms var(--ease); }
+.now-heading { margin-block-end: 20px; }
+.where { font-size: var(--text-lead); line-height: 1.75rem; font-weight: 500; }
+.about { display: block; color: var(--ink-soft); font-size: var(--text-lead); line-height: 1.75rem; }
+.why { max-inline-size: 58ch; margin-block-start: 12px; font-size: var(--text-read); line-height: 1.625; text-wrap: pretty; }
+.now > .actions .button { min-block-size: 36px; }
+.aside-action { margin-block-end: 24px; }
+.remarks { border-block-start: 1px solid var(--line); }
+.remarks li { padding-block: 12px; border-block-end: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+.remarks li > div { display: inline; }
+.remarks li > div > p { display: inline; }
+.block.folds { margin-block-start: 40px; }
+.following h2 { margin-block-end: 12px; font-size: 0.9375rem; }
+.following h2 a:hover { color: var(--mine); }
+.following ol { margin-inline: -8px; }
+.item { display: flex; gap: 10px; padding: 8px; border-radius: var(--round); transition: background var(--quick); }
+.item .sign { margin-block-start: 2px; }
+.item > span { display: grid; min-inline-size: 0; }
+.item b { font-weight: 500; }
+.item:hover { background: var(--well); }
+.item[aria-current] { background: var(--raised); }
+.item:has(:is([data-status="read"], [data-status="skipped"], [data-status="done"])) b { color: var(--ink-soft); }
+.change-of-book { display: flex; align-items: center; gap: 6px; padding: 8px 8px 4px 10px; color: var(--ink-soft); font-size: var(--text-tiny); line-height: 1rem; }
+.following > .faint:last-child { margin-block-start: 16px; }
+
+@media (max-width: 767px) {
+  .now > .actions .button { min-block-size: 44px; }
+  .now > .actions .main { flex: 1 0 auto; max-inline-size: 100%; }
+}

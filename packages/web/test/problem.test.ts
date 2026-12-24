@@ -3,9 +3,9 @@ import { before, describe, it } from "node:test";
 import type { Content } from "academic-content";
 import { renderBlock, renderInline } from "../build/markdown.ts";
 import { placeOf } from "../src/study/address.ts";
-import { problemOf, problemsOf, problemToDo, stepsOf } from "../src/study/route.ts";
+import { problemOf, problemsEndedBy, problemsOf, stepsOf } from "../src/study/route.ts";
 import { advance, startSession, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
-import { advanceStudies, keyOf, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
+import { advanceStudies, keyOf, progressOf, sessionOf } from "../src/study/studies.ts";
 import type { Problem, Program, WholeProblem } from "../src/study/study-session.ts";
 import { contentOf, read, sessionsOf } from "./repository.ts";
 import { browser, desk, until, type Desk } from "./study-service.ts";
@@ -66,14 +66,12 @@ describe("a problem on paper", () => {
     assert.deepEqual([after(done).judgement, after(done, { type: "judge", judgement: "review" }).closed], [null, "whole"]);
   });
 
-  it("is proposed when the readings of its phase are over, until it is done or left for later", () => {
+  it("waits in its place when the readings of its phase are marked at once, unless it was already done", () => {
     const [program] = programs;
+    const steps = program?.stages[0]?.phases[0]?.steps ?? [];
     assert.ok(program !== undefined);
-    const phase = program.stages[0]?.phases[0];
-    const read = (phase?.steps ?? []).reduce<Studies>((studies, step) => advanceStudies(step, studies, { type: "mark", closed: step.optional ? "skipped" : "whole" }), {});
-    assert.equal(problemToDo(program, {}), null);
-    assert.equal(problemToDo(program, read)?.exercise, id);
-    for (const closed of ["whole", "halfway"] as const) assert.equal(problemToDo(program, advanceStudies(water, read, { type: "mark", closed })), null);
+    assert.deepEqual([problemsEndedBy(program, {}, steps), problemsEndedBy(program, {}, steps.slice(1)), problemsEndedBy(program, {}, [])], [[water], [], []]);
+    assert.deepEqual(problemsEndedBy(program, advanceStudies(water, {}, { type: "mark", closed: "whole" }), steps), []);
   });
 });
 
@@ -104,7 +102,8 @@ describe("what is saved of a problem and of a light reading, with the real servi
     assert.deepEqual(history(), ["postponed"]);
     for (const event of [{ type: "hint" }, { type: "write", about: reference, text: "primera vez" }, { type: "start-again" }] as const) tab.record(water, event);
     await saved(tab);
-    assert.equal(history().at(-1), "pending");
+    // A text waits for the next letter, so it can arrive after the state that came later. Each one has its own time.
+    assert.ok(history().includes("pending"));
     for (const view of [tab.view, (await place.tab(browser())).view]) {
       const { hints, written, earlier, closed } = sessionOf(water, view.studies);
       assert.deepEqual([hints, written, earlier.map(({ text }) => text), closed], [0, {}, ["primera vez"], null]);

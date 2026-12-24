@@ -1,47 +1,49 @@
-import type { JSX, ReactNode, RefObject } from "react";
-import type { BookInHand, Check, StudySession } from "../study/study-session.ts";
-import type { Written } from "../study/session-state.ts";
+import { use, useState, type JSX } from "react";
+import { NEW_NOTE, NotesOf } from "../notes/NotesOf.tsx";
 import { Reworded } from "../saving/Reworded.tsx";
+import type { Contents } from "../study/contents.ts";
+import type { Written } from "../study/session-state.ts";
+import type { Check, Step, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { Dialogue } from "./Dialogue.tsx";
+import { Fold } from "./Fold.tsx";
 import { nameOfPlace } from "./places.ts";
 import { Rich } from "./Rich.tsx";
 import { Tool } from "./Tool.tsx";
 
 const words = texts.hand;
 
-/** What is useful now and then, one gesture away and never in the way. */
-export function Hand({ session, earlier, ref, onClose }: { session: StudySession; earlier: readonly Written[]; ref: RefObject<HTMLDialogElement | null>; onClose: () => void }): JSX.Element {
+/** What is useful now and then in a session, one gesture away and never in the way. */
+export function HandTool({ contents, step, earlier }: { contents: Contents<StudySession>; step: Step; earlier: readonly Written[] }): JSX.Element | null {
+  const [isOpen, setOpen] = useState(false);
+  const session = use(contents.of(step.activity));
+  if (session === null) return null;
   const { instructions, reading, prompts, reference } = session;
-  const guides = prompts.guide;
+  const title = words.title(reading?.kind === "text");
+  const close = (): void => setOpen(false);
   return (
-    <dialog ref={ref} className="hand" onClose={onClose} aria-labelledby="hand-title" onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
-      <div className="hand-inside">
-        <header>
-          <h2 id="hand-title">{words.title(reading?.kind === "text")}</h2>
-          <Tool icon="close" tip={words.close} className="icon-only" onClick={() => ref.current?.close()} />
-        </header>
-        {instructions !== "" && <Drawer title={words.notation} open><Rich html={instructions} className="notation" /></Drawer>}
-        {reading?.kind === "text" && reading.passages.length > 0 && <Drawer title={words.text} open>{reading.passages.map(({ title, html }) => (
-          <section key={title}><Rich as="h3" html={title} /><Rich html={html} /></section>
-        ))}</Drawer>}
-        {guides.length > 0 && <Drawer title={words.questions}>
-          <ol>{guides.map(({ reference: id, text }) => <Rich key={id} as="li" html={text} />)}</ol>
-        </Drawer>}
-        {reading?.kind === "book" && reading.books.map((book) => <Copy key={book.title} book={book} />)}
-        {earlier.length > 0 && <Drawer title={words.earlier}>{earlier.map(({ about, text, at, utcOffset, askedAs }) => (
-          <section key={about + at}><Asked session={session} about={about} /><p className="my-words">{text}</p><p className="aside">{words.writtenOn(at, utcOffset)}</p><Reworded askedAs={askedAs} open /></section>
-        ))}</Drawer>}
-        {reference.objectives.length > 0 && <Drawer title={words.objectives}>
-          <ul>{reference.objectives.map((html) => <Rich key={html} as="li" html={html} />)}</ul>
-        </Drawer>}
-        {reference.prerequisites.length > 0 && <Drawer title={words.prerequisites}>
-          <ul>{reference.prerequisites.map(({ name, relation, note }) => (
-            <li key={name}><Rich as="span" className="strong" html={name} /> <span className="aside">{words.relations[relation]}.</span> <Rich as="span" html={note} /></li>
-          ))}</ul>
-        </Drawer>}
-        <Drawer title={words.checks}>{reference.checks.map((check, i) => <Checked key={i} check={check} />)}</Drawer>
-      </div>
-    </dialog>
+    <>
+      <Tool icon="note" className="hand-tool" data-goes-to={NEW_NOTE} aria-haspopup="dialog" aria-expanded={isOpen} aria-label={title} onClick={() => setOpen(true)}>{title}</Tool>
+      <Dialogue isOpen={isOpen} onClose={close} name={title} className="drawer">
+        <header><h2>{title}</h2><Tool icon="close" tip={words.close} side="left" onClick={close} /></header>
+        <div className="drawer-inside">
+          <NotesOf subject={step} />
+          {instructions !== "" && <section><h3>{words.notation}</h3><Rich html={instructions} className="notation" /></section>}
+          {reading?.kind === "text" && reading.passages.length > 0 && <Fold name={words.text}>{reading.passages.map(({ title: name, html }) => (
+            <section key={name}><Rich as="h3" html={name} /><Rich html={html} /></section>
+          ))}</Fold>}
+          {prompts.guide.length > 0 && <Fold name={words.questions}><ol>{prompts.guide.map(({ reference: id, text }) => <Rich key={id} as="li" html={text} />)}</ol></Fold>}
+          {reading?.kind === "book" && reading.books.map((book) => <Fold key={book.title} name={words.copy(book.title)}><Rich as="p" html={book.edition} /><Rich html={book.note} /></Fold>)}
+          {earlier.length > 0 && <Fold name={words.earlier}>{earlier.map(({ about, text, at, utcOffset, askedAs }) => (
+            <section key={about + at}><Asked session={session} about={about} /><p className="my-words">{text}</p><p className="faint">{words.writtenOn(at, utcOffset)}</p><Reworded askedAs={askedAs} open /></section>
+          ))}</Fold>}
+          {reference.prerequisites.length > 0 && <Fold name={words.prerequisites}><ul>{reference.prerequisites.map(({ name, relation, note }) => (
+            <li key={name}><Rich as="span" className="strong" html={name} />. {words.relations[relation]}. <Rich as="span" html={note} /></li>
+          ))}</ul></Fold>}
+          <Fold name={words.checks}>{reference.checks.map((check, i) => <Checked key={i} check={check} />)}</Fold>
+        </div>
+      </Dialogue>
+    </>
   );
 }
 
@@ -51,15 +53,7 @@ function Asked({ session, about }: { session: StudySession; about: string }): JS
   return prompt === undefined ? <h3>{words.doubtOf(nameOfPlace(session, about))}</h3> : <Rich as="h3" html={prompt.text} />;
 }
 
-function Copy({ book: { title, edition, note } }: { book: BookInHand }): JSX.Element {
-  return <Drawer title={words.copy(title)}><Rich as="p" html={edition} /><Rich html={note} /></Drawer>;
-}
-
-function Drawer({ title, open = false, children }: { title: string; open?: boolean; children: ReactNode }): JSX.Element {
-  return <details name="hand" open={open}><summary>{title}</summary><div className="drawer">{children}</div></details>;
-}
-
-function Checked({ check: { about, checkedOn, note, sources } }: { check: Check }): JSX.Element {
+export function Checked({ check: { about, checkedOn, note, sources } }: { check: Check }): JSX.Element {
   return (
     <section>
       <h3>{about}</h3>

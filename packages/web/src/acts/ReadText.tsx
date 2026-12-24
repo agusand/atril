@@ -1,5 +1,6 @@
 import { useRef, useLayoutEffect, type JSX } from "react";
 
+import { toTop } from "../navigation.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { indexOfPlace, placesOf } from "../study/session-state.ts";
 import type { Prompt, TextReading } from "../study/study-session.ts";
@@ -28,7 +29,7 @@ export function ReadText(props: ActProps & { reading: TextReading }): JSX.Elemen
   useLayoutEffect(() => {
     if (shown.current === place) return;
     shown.current = place;
-    scrollTo(0, 0);
+    toTop();
     title.current?.focus({ preventScroll: true });
   }, [place, title]);
   const goTo = (target: string): void => dispatch({ type: "go-to", place: target });

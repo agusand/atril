@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import type { Content } from "academic-content";
-import { bookIdOf, editionOfBook } from "../build/catalogue.ts";
 import { buildLibrary } from "../build/library.ts";
 import { ownBooks } from "../build/own-books.ts";
 import { stepsOf } from "../src/study/route.ts";
-import { shelvesOf, usesOf } from "../src/study/shelves.ts";
+import { bookIdOf, editionOfBook, shelvesOf, usesOf } from "../src/study/shelves.ts";
 import type { LibraryBook, Program } from "../src/study/study-session.ts";
 import { contentOf, sessionsOf, withActivity } from "./repository.ts";
 

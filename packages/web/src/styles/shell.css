@@ -1,186 +1,127 @@
-/* What takes the focus or is scrolled to never stays under the ledge. */
-:root { --ledge-height: 5.5rem; scroll-padding-block-end: calc(var(--ledge-height) + 1rem); }
-.app {
-  min-block-size: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
-  background: var(--room); color: var(--ink);
-  transition: background-color var(--slide) var(--ease);
-}
+/* What stays: the bar, the header and, on the phone, the tabs. Only the page slides. */
+.shell { display: grid; grid-template: minmax(0, 1fr) / 236px minmax(0, 1fr); block-size: 100dvh; }
+.shell.bare { display: block; }
+.bar { display: flex; flex-direction: column; gap: 2px; min-block-size: 0; padding: 8px; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 8px; inline-size: max-content; block-size: 40px; padding-inline: 8px; border-radius: var(--round); font-size: 0.9375rem; font-weight: 600; }
+.mark { inline-size: 18px; block-size: 18px; }
+.entry, .search { display: flex; align-items: center; gap: 10px; min-block-size: 32px; padding-inline: 8px; border-radius: var(--round); color: var(--ink-soft); font-weight: 450; transition: background var(--quick), color var(--quick); }
+:is(.entry, .search) > span:first-of-type { flex: 1; }
+:is(.entry, .search):hover { background: var(--well); color: var(--ink); }
+.entry[aria-current] { background: var(--raised); color: var(--ink); font-weight: 550; }
+.entry[aria-current] .icon { color: var(--mine); }
+.entry .keys { display: none; }
+.entry:is(:hover, :focus-visible) .keys { display: inline-flex; }
+.entry:is(:hover, :focus-visible) .tally { display: none; }
+.tally { min-inline-size: 16px; color: var(--ink-faint); font-size: var(--text-tiny); text-align: center; }
+.search { margin-block: 4px 12px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); }
+.bar .group { margin: 16px 8px 4px; color: var(--ink-faint); font-size: var(--text-tiny); }
+.program-entry { color: var(--ink); }
+.inside-program { display: grid; gap: 2px; margin-inline-start: 15px; padding-inline-start: 8px; border-inline-start: 1px solid var(--line-strong); }
+.bar-foot { display: flex; gap: 4px; margin-block-start: auto; padding-block-start: 16px; }
 
-/* Header: where I am on one side, and on the other what can be done from anywhere. */
-.lintel { display: flex; align-items: center; gap: var(--space-3); padding: 0.6rem clamp(1rem, 3vw, 2.5rem); color: var(--room-ink); font: 500 var(--text-small) / 1.2 var(--font-ui); }
-.brand { display: flex; align-items: center; gap: 0.6rem; min-block-size: var(--target); min-inline-size: var(--target); margin-inline-end: var(--space-2); color: inherit; text-decoration: none; font: 800 var(--text-lead) / 1 var(--font-text); }
-.mark { inline-size: 1.85rem; block-size: 1.7rem; }
-.where-title { margin: 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
-.step-tool { min-block-size: 2.75rem; white-space: nowrap; }
-.step-tool::after { inset-inline: 0 auto; }
-.tools { display: flex; margin-inline-start: auto; gap: var(--space-2); }
-.tools a[aria-current] { background: color-mix(in srgb, currentColor 13%, transparent); }
-.app[data-act="leer"] .lintel { color: var(--ink-soft); }
+.panel { position: relative; display: grid; grid-template: 44px auto minmax(0, 1fr) auto / minmax(0, 1fr); min-inline-size: 0; margin: 8px 8px 8px 0; border: 1px solid var(--line); border-radius: var(--round-large); background: var(--sheet); overflow: hidden; }
+.top { display: flex; align-items: center; gap: 8px; padding-inline: 8px; border-block-end: 1px solid var(--line); }
+.arrows { display: flex; }
+.arrows [data-tip]::after { inset-inline-start: 0; translate: none; }
+.crumbs { display: flex; flex: 1; min-inline-size: 0; font-size: var(--text-small); }
+.crumbs li { display: flex; align-items: center; min-inline-size: 0; white-space: nowrap; }
+.crumbs li + li::before { content: ""; flex: none; inline-size: 5px; block-size: 5px; margin-inline: 7px 9px; border: solid var(--ink-faint); border-width: 1px 1px 0 0; rotate: 45deg; }
+.crumbs li > a { margin-inline: -6px; padding: 4px 6px; border-radius: 4px; color: var(--ink-soft); }
+.crumbs li > a:hover { background: var(--well); color: var(--ink); }
+.crumbs li + li > a { margin-inline-start: 0; padding-inline-start: 0; }
+.crumbs [aria-current] { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.top .up, .small-mark, .top .small-search, .tabs { display: none; }
+.page { grid-row: 3; overflow-y: auto; scrollbar-gutter: stable; container: page / inline-size; outline-offset: -2px; }
+.notices { grid-row: 2; min-block-size: 0; }
+.opening { display: grid; place-content: center; block-size: 100dvh; padding: var(--space-5); text-align: center; }
+.opening article { display: grid; gap: var(--space-3); max-inline-size: 48ch; }
 
-/* The sun sets as the moon comes up: both are there, and only one is in the sky. */
-.mood .icon { position: absolute; transition: transform 380ms var(--ease), opacity 200ms var(--ease); }
-.app[data-mood="day"] .mood [data-icon="sun"], .app[data-mood="night"] .mood [data-icon="moon"] { opacity: 0; transform: translateY(0.9rem) rotate(70deg) scale(0.5); }
-@media (prefers-reduced-motion: reduce) { .mood .icon, .tool, [data-tip]::after { transition: none; } }
+/* The way on of a session, always in sight. */
+.ledge { grid-row: 4; display: flex; align-items: center; gap: var(--space-5); padding: 10px 16px; border-block-start: 1px solid var(--line); background: var(--sheet); }
+.ledge nav { flex: 1; min-inline-size: 0; }
+.thread { display: flex; gap: 4px; }
+.thread a { display: flex; align-items: center; gap: 7px; min-block-size: var(--target); padding-inline: 8px; border-radius: var(--round); color: var(--ink-soft); font-size: var(--text-small); font-weight: 500; white-space: nowrap; transition: background var(--quick), color var(--quick); }
+.thread a:hover { background: var(--well); color: var(--ink); }
+.thread a[aria-current] { background: var(--raised); color: var(--ink); }
+.knot { flex: none; inline-size: 9px; block-size: 9px; border: 1.5px solid var(--ink-faint); border-radius: 50%; }
+.thread a[data-done] .knot { background: var(--ink-soft); border-color: var(--ink-soft); }
+.thread a[aria-current] .knot { border-color: var(--mine); }
+.thread a[aria-current][data-done] .knot { background: var(--mine); }
+.ledge > .button { min-block-size: 36px; }
 
-.stage { display: grid; align-items: end; padding: var(--space-3) clamp(1rem, 3vw, 2.5rem) 0; view-transition-name: none; }
+.toast-place { position: absolute; z-index: 5; inset: auto 0 20px; display: grid; justify-items: center; pointer-events: none; }
+.panel:has(> .ledge) .toast-place { inset-block-end: 76px; }
+.toast { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 8px; max-inline-size: calc(100% - 24px); padding: 4px 4px 4px 14px; border-radius: var(--round-large); background: var(--raised); box-shadow: var(--shadow); animation: enter var(--step) var(--ease); }
+.toast > .icon { color: var(--ink-soft); }
+.toast .button { margin-inline-start: 8px; color: var(--ink); }
+.toast :is(.button, .tool):hover:not(:disabled) { background: var(--line-strong); }
+/* It measures how long the notice stays. It is not drawn. */
+.clock { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; animation: clock 7s linear; }
+.clock[data-held] { animation-play-state: paused; }
+@keyframes clock { to { translate: 1px 0; } }
 
-/* The ledge has a lit lip and a dark front. What stands on it throws a shadow over the lip. */
-.ledge {
-  position: sticky; inset-block-end: 0; z-index: 2;
-  display: flex; align-items: center; gap: var(--space-5);
-  min-block-size: var(--ledge-height); padding: 0.9rem clamp(1rem, 3vw, 2.5rem) calc(0.6rem + env(safe-area-inset-bottom));
-  background: var(--ledge); color: var(--on-ledge);
-  border-block-start: 9px solid var(--ledge-lip);
-  box-shadow: 0 -1px 0 rgb(var(--shadow) / 0.5);
-  view-transition-name: ledge;
-  transition: background-color var(--slide) var(--ease);
-}
-.ledge nav { flex: 1; }
-.ledge :focus-visible { outline-color: var(--on-ledge); }
+dialog { padding: 0; border: 0; border-radius: 12px; background: var(--sheet); box-shadow: var(--shadow); color: inherit; overflow: hidden; }
+dialog[open] { animation: open-dialog 150ms var(--ease); }
+@keyframes open-dialog { from { opacity: 0; scale: 0.98; } }
+dialog::backdrop { background: var(--curtain); }
+.palette { inline-size: min(640px, calc(100vw - 32px)); margin: 12vh auto auto; }
+.palette-field { display: flex; align-items: center; gap: 12px; block-size: 52px; padding-inline: 16px 8px; border-block-end: 1px solid var(--line); color: var(--ink-faint); }
+.palette-field input { flex: 1; min-inline-size: 0; block-size: 100%; border: 0; outline: none; background: none; color: var(--ink); font-size: 1rem; text-overflow: ellipsis; }
+.palette-list { max-block-size: min(440px, 60vh); padding: 8px; overflow-y: auto; }
+.palette-list .group { padding: 8px 8px 4px; color: var(--ink-faint); font-size: var(--text-tiny); }
+.palette-list .empty { padding: 16px 8px; }
+.order-row { display: flex; align-items: center; gap: 12px; min-block-size: 40px; padding: 4px 8px; border-radius: var(--round); cursor: pointer; }
+.order-row > .icon { color: var(--ink-faint); }
+.order-row > .faint { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.order-row .keys { margin-inline-start: auto; }
+.order-row[aria-selected="true"] { background: var(--raised); }
+.order-row[aria-selected="true"] > .icon { color: var(--mine); }
+.shortcuts { inline-size: min(680px, calc(100vw - 32px)); margin: auto; }
+:is(.shortcuts, .drawer, .hand) header { display: flex; align-items: center; justify-content: space-between; flex: none; block-size: 44px; padding-inline: 16px 8px; border-block-end: 1px solid var(--line); }
+.shortcut-lists { columns: 2; column-gap: 48px; max-block-size: 70vh; padding: 16px; overflow-y: auto; }
+.shortcut-lists section { break-inside: avoid; margin-block-end: 16px; }
+.shortcut-lists h3 { margin-block-end: 4px; font-size: var(--text-small); }
+.shortcut-lists dl > div { display: flex; justify-content: space-between; padding-block: 7px; color: var(--ink-soft); }
+/* What is at hand, from the side. */
+:is(.drawer, .hand)[open] { position: fixed; inset: 8px 8px 8px auto; display: flex; flex-direction: column; inline-size: min(440px, calc(100vw - 16px)); block-size: auto; max-block-size: none; margin: 0; animation: enter-side var(--step) var(--ease); }
+:is(.drawer-inside, .hand-inside) { flex: 1; min-block-size: 0; padding: 16px; overflow-y: auto; line-height: 1.55; }
+.hand-inside > header { margin: -16px 0 16px; padding-inline: 0; }
+.drawer-inside > section { margin-block-end: var(--space-4); }
+.drawer-inside > section > h3 { margin-block-end: var(--space-2); }
+.notation > * + * { margin-block-start: var(--space-3); }
+.tray { inline-size: 100%; max-inline-size: none; margin: auto 0 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); border-radius: 14px 14px 0 0; }
+.tray[open] { animation: rise 200ms var(--ease); }
+@keyframes rise { from { translate: 0 100%; } }
+.tray .entry { inline-size: 100%; min-block-size: 48px; padding-inline: 12px; font-size: 1rem; }
 
-/* The thread of the session: it takes colour up to where the person is. */
-/* Each knot is at the start of its stretch, so the first one is on the edge of the sheets, however many there are. */
-.thread { display: flex; list-style: none; max-inline-size: 58rem; }
-.thread li { flex: 1 1 0; min-inline-size: 0; position: relative; }
-.thread li:last-child:not(:first-child) { flex: none; }
-.thread li:not(:last-child)::before {
-  content: ""; position: absolute; inset-block-start: 0.85rem; inset-inline: 1.2rem 0.3rem;
-  block-size: 3px; background: var(--ledge-lip);
-}
-.thread li:has(+ [data-reached])::before { background: var(--on-ledge-mine); }
-.thread a {
-  display: grid; justify-items: start; gap: 0.3rem; inline-size: fit-content; min-inline-size: var(--target); min-block-size: var(--target); padding-block-start: 0.45rem;
-  color: var(--on-ledge-soft); text-decoration: none; font: 500 var(--text-small) / 1.1 var(--font-ui);
-}
-.thread a:hover { color: var(--on-ledge); }
-.knot { inline-size: 0.9rem; block-size: 0.9rem; border: 3px solid var(--on-ledge-soft); border-radius: 50%; background: var(--ledge); }
-.thread a[data-done] .knot { background: var(--on-ledge-mine); border-color: var(--on-ledge-mine); }
-.thread a[aria-current] { color: var(--on-ledge); font-weight: 700; }
-.thread a[aria-current] .knot { border-color: var(--on-ledge-mine); outline: 3px solid color-mix(in srgb, var(--on-ledge-mine) 35%, transparent); outline-offset: 2px; }
-
-.go {
-  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 15rem; min-block-size: 3.25rem; padding: 0.4rem 1.5rem;
-  border: 2px solid var(--on-ledge-soft); border-radius: var(--round-press); color: var(--on-ledge); text-decoration: none; text-align: center; font: 700 var(--text-body) / 1.15 var(--font-ui);
-  transition: background-color var(--settle) var(--ease), color var(--settle) var(--ease);
-}
-@media (hover: hover) { .go:hover { border-color: var(--on-ledge); } }
-/* The way on, when it leads and nothing of the person is behind it yet. */
-.go[data-lead] { background: var(--on-ledge); border-color: var(--on-ledge); color: var(--ledge); }
-.go[data-ready] { background: var(--on-ledge-mine); border-color: var(--on-ledge-mine); color: var(--on-ledge-mine-ink); }
-
-/* Sheets stand on the ledge; the ones still to come show behind, to the right. */
-.sheet {
-  position: relative; inline-size: 100%; max-inline-size: var(--frame); margin-inline: auto;
-  min-block-size: calc(100dvh - var(--ledge-height) - 5.25rem);
-  padding: clamp(1.5rem, 3.4vw, 3.25rem) clamp(1.25rem, 4vw, 4rem) clamp(1.75rem, 3.4vw, 3rem);
-  background: var(--sheet); border-radius: var(--round-sheet) var(--round-sheet) 0 0;
-  box-shadow: inset 0 1px 0 var(--sheet-edge), 0 -2px 6px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.4)), 0 10px 44px rgb(var(--shadow) / var(--shadow-strength));
-}
-
-/* The book: spine, cover and pages, turned towards the reader. */
-.with-book { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); align-items: end; gap: clamp(1.5rem, 3.5vw, 3.5rem); max-inline-size: var(--frame); inline-size: 100%; margin-inline: auto; }
-/* It stays on the ledge when the sheet beside it is taller than the window. */
-.books { position: sticky; inset-block-end: var(--ledge-height); display: grid; gap: var(--space-5); justify-items: center; }
-.book-place { position: relative; perspective: 1100px; display: grid; justify-items: center; }
-.book-place figcaption { order: -1; margin-block-end: var(--space-4); color: var(--room-ink); font: 500 var(--text-small) / 1.3 var(--font-ui); text-align: center; text-wrap: balance; }
-.book { --w: 13.5rem; --h: 19.5rem; --d: 2.6rem; position: relative; inline-size: var(--w); block-size: var(--h); transform-style: preserve-3d; transform: rotateY(24deg); transform-origin: 50% 100%; }
-:is(.book, .spine)[data-cover="1"] { --cover: var(--cover-1); --cover-dark: var(--cover-1-dark); }
-:is(.book, .spine)[data-cover="2"] { --cover: var(--cover-2); --cover-dark: var(--cover-2-dark); }
-:is(.book, .spine)[data-cover="3"] { --cover: var(--cover-3); --cover-dark: var(--cover-3-dark); }
-.book-cover, .book-spine, .book-pages { position: absolute; inset-block: 0; }
-.book-cover {
-  inset-inline: 0; transform: translateZ(calc(var(--d) / 2)); display: flex; flex-direction: column; padding: 1.4rem 1.2rem 1.2rem 1.6rem;
-  background: var(--cover); color: var(--on-cover); border-radius: 0 3px 3px 0; box-shadow: inset 7px 0 0 var(--cover-dark), inset 9px 0 0 rgb(255 255 255 / 0.12);
-}
-.book-spine { inset-inline-start: calc(var(--d) / -2); inline-size: var(--d); background: var(--cover-dark); transform: rotateY(-90deg); }
-.book-pages { inset-inline: 2px 4px; transform: translateZ(calc(var(--d) / -2)); background: var(--leaf); box-shadow: 14px 0 34px 4px rgb(var(--shadow) / 0.5); }
-.book-title { font: 800 var(--text-h2) / 1.04 var(--font-text); letter-spacing: -0.01em; }
-.book-authors { margin-block-start: 1rem; font: 500 var(--text-small) / 1.25 var(--font-ui); }
-.ribbon { position: absolute; inset-block-end: -0.4rem; inset-inline-end: 2.4rem; inline-size: 2.7rem; block-size: 7.5rem; transform: translateZ(calc(var(--d) / 2 + 2px)); display: grid; place-items: center; background: var(--on-ledge-mine); color: var(--on-ledge-mine-ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); font: 700 var(--text-lead) / 1 var(--font-text); animation: drop var(--slide) var(--ease); transform-origin: top; }
-@keyframes drop { from { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0); } }
-
-/* What is at hand, one gesture away. */
-.hand { position: fixed; inset: 0 0 0 auto; margin: 0; inline-size: min(34rem, 100vw); block-size: 100dvh; max-block-size: none; max-inline-size: none; padding: 0; border: 0; background: var(--sheet); color: var(--ink); box-shadow: -20px 0 60px rgb(0 0 0 / 0.45); }
-.hand::backdrop { background: rgb(4 12 9 / 0.55); }
-.hand[open] { animation: from-side var(--settle) var(--ease); }
-@keyframes from-side { from { transform: translateX(3rem); opacity: 0; } }
-.hand-inside { min-block-size: 100%; padding: 0.6rem clamp(1.25rem, 4vw, 2rem) 2rem; }
-.hand-inside > header { display: flex; justify-content: space-between; align-items: center; }
-.hand h2 { font: 800 var(--text-h2) / 1.04 var(--font-text); color: var(--ink); }
-.hand h3 { margin-block-end: var(--space-2); font: 700 var(--text-body) / 1.3 var(--font-text); }
-.hand details { border-block-start: 1px solid var(--line); }
-.hand summary { display: flex; align-items: center; min-block-size: 3.25rem; cursor: pointer; font: 700 var(--text-small) / 1.2 var(--font-ui); }
-.hand summary::-webkit-details-marker { display: none; }
-.hand summary::after { content: "+"; margin-inline-start: auto; font-size: var(--text-lead); font-weight: 400; }
-.hand details[open] > summary::after { content: "−"; }
-.hand summary:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
-.drawer { padding-block-end: var(--space-5); overflow-x: auto; }
-.drawer :is(ul, ol) { padding-inline-start: 1.3rem; }
-.drawer li + li { margin-block-start: var(--space-2); }
-.drawer section + section { margin-block-start: var(--space-5); }
-.drawer :is(a, li) { overflow-wrap: anywhere; }
-.aside { color: var(--ink-soft); font-family: var(--font-ui); }
-table { border-collapse: collapse; margin-block-start: var(--space-3); }
-:is(td, th) { padding: 0.45rem 0.8rem 0.45rem 0; text-align: start; border-block-end: 1px solid var(--line); font-weight: 400; }
-
-/* Movement: the sheets pass along the ledge in the direction of the session. The ledge stays. */
-@keyframes leave-left { to { transform: translateX(-7vw); opacity: 0; } }
-@keyframes leave-right { to { transform: translateX(7vw); opacity: 0; } }
-@keyframes enter-right { from { transform: translateX(16vw); opacity: 0; } }
-@keyframes enter-left { from { transform: translateX(-16vw); opacity: 0; } }
-::view-transition-old(.to-left) { animation: leave-left var(--slide) var(--ease) both; }
-::view-transition-old(.to-right) { animation: leave-right var(--slide) var(--ease) both; }
-::view-transition-new(.from-right) { animation: enter-right var(--slide) var(--ease) both; }
-::view-transition-new(.from-left) { animation: enter-left var(--slide) var(--ease) both; }
-::view-transition-group(ledge) { z-index: 2; }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-}
-
-@media (max-width: 1100px) {
-  .with-book { grid-template-columns: minmax(0, 1fr); }
-  .books { display: none; }
-}
-/* The word gives way to the place where one is. */
-@media (max-width: 900px) {
-  .app:not([data-act="ruta"], [data-act="inicio"], [data-act="biblioteca"]) .brand span { display: none; }
-  /* The icons alone. The words stay for whoever listens to them. */
-  .tools .tool { inline-size: var(--target); padding: 0; }
-  .tools .tool > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-  .lintel { gap: var(--space-3); }
-}
-@media (max-width: 720px) {
-  :root { --ledge-height: 8.4rem; }
-  :root:has(.app:is([data-act="ruta"], [data-act="biblioteca"])) { --ledge-height: 5.1rem; }
-  /* The mark, the step and the tools in one row. */
-  .lintel { flex-wrap: wrap; gap: 0 var(--space-2); padding: 0.4rem 0.75rem 0.2rem; }
-  .where-title { display: none; }
-  .brand { margin: 0; }
-  .ledge { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-block-start: 0.5rem; }
-  .ledge nav { flex: none; }
-  .stop-name { display: none; }
-  .thread { padding-inline: 0.5rem; }
-  .thread a[aria-current] .stop-name { display: block; white-space: nowrap; position: absolute; inset-block-start: 1.75rem; }
-  .thread li:last-child:not(:first-child) a { inline-size: 0.9rem; min-inline-size: 0; }
-  .thread li:last-child:not(:first-child) a::before { content: ""; position: absolute; inset: 0 -0.5rem 0 -2rem; }
-  .thread li:last-child:not(:first-child) a[aria-current] .stop-name { inset-inline-end: 0; }
-  .thread a { inline-size: 100%; min-inline-size: 0; min-block-size: 2.9rem; }
-  .stage { padding-inline: 0.5rem; }
-  .sheet { min-block-size: calc(100dvh - var(--ledge-height) - 4.1rem); }
-}
-/* A window with little height: the ledge stays in one row, with the knots, the name of where one is and the way on. */
-@media (max-height: 520px) {
-  :root { --ledge-height: 3.75rem; }
-  .lintel { flex-wrap: nowrap; padding-block: 0; }
-  .stage { padding-block-start: 0.25rem; }
-  .ledge { flex-direction: row; align-items: center; gap: var(--space-2); border-block-start-width: 5px; padding: 0.2rem 0.5rem calc(0.2rem + env(safe-area-inset-bottom)); }
-  .ledge nav { flex: 1; }
-  .thread li { flex: 0 0 2.75rem; }
-  .thread li:has([aria-current]) { flex: 0 0 auto; }
-  .thread li:last-child:not(:first-child) a { inline-size: auto; min-inline-size: 2.75rem; }
-  .thread li:not(:last-child)::before { display: none; }
-  .thread a { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-block-size: var(--target); min-inline-size: 2.75rem; padding: 0 0.4rem; }
-  .stop-name { display: none; }
-  .thread a[aria-current] .stop-name { display: block; position: static; }
-  .go { min-inline-size: 0; min-block-size: var(--target); padding: 0.2rem 0.9rem; font-size: var(--text-small); line-height: 1.05; }
+@media (max-width: 1100px) { .thread .stop-name { display: none; } .thread a[aria-current] .stop-name { display: inline; } }
+@media (max-width: 767px) {
+  .shell { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .bar, .arrows { display: none; }
+  .panel { grid-template-rows: 52px auto minmax(0, 1fr) auto; margin: 0; border: 0; border-radius: 0; }
+  .top { gap: 4px; }
+  .small-mark { display: grid; place-items: center; inline-size: 40px; }
+  .top :is(.up, .small-search) { display: inline-grid; place-items: center; inline-size: 44px; padding: 0; }
+  .crumbs { font-size: 0.9375rem; }
+  .crumbs li:not(:last-child), .crumbs li:last-child::before { display: none; }
+  .hand-tool > span { display: none; }
+  .hand-tool { inline-size: 44px; padding: 0; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); background: var(--back); }
+  .tabs .entry { flex-direction: column; justify-content: center; gap: 2px; min-block-size: 52px; padding: 0; background: none; font-size: var(--text-tiny); line-height: 1rem; }
+  .tabs .entry > span:first-of-type { flex: none; }
+  .tabs .icon { inline-size: 20px; block-size: 20px; }
+  .tabs [aria-current] { color: var(--mine); }
+  /* In a session the way on takes the place of the tabs: there is one thing to do. */
+  .shell:has(.ledge) .tabs { display: none; }
+  .ledge { gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .ledge nav { overflow-x: auto; scrollbar-width: none; }
+  .thread { gap: 0; }
+  .thread a { min-inline-size: 28px; justify-content: center; padding-inline: 4px; }
+  .thread a[aria-current] { background: none; }
+  .ledge > .button { min-block-size: 44px; white-space: normal; line-height: 1.2; }
+  .palette { inline-size: 100vw; max-inline-size: none; block-size: 100dvh; max-block-size: none; margin: 0; border-radius: 0; }
+  .palette-list { max-block-size: calc(100dvh - 52px); }
+  .shortcut-lists { columns: 1; }
+  .toast .tool { display: none; }
+  .toast-place { inset-block-end: 12px; }
 }

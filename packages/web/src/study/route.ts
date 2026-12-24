@@ -1,6 +1,6 @@
-import { isOpen, sessionOf, type Studies } from "./studies.ts";
-import type { SessionEvent, SessionState } from "./session-state.ts";
-import type { Book, Phase, Problem, Program, Stage, Step } from "./study-session.ts";
+import { isOpen, referenceOf, sessionOf, type Studies } from "./studies.ts";
+import { hasWork, type SessionEvent, type SessionState } from "./session-state.ts";
+import type { Book, Notebook, Phase, PhaseNotes, Problem, Program, Stage, Step, Subject } from "./study-session.ts";
 
 export function stepsOfStage({ phases }: Pick<Stage, "phases">): Step[] {
   return phases.flatMap(({ steps }) => steps);
@@ -21,6 +21,27 @@ export function problemOf(programs: readonly Program[], exercise: string | null)
 
 export function phaseOf({ stages }: Program, step: Step): Phase | null {
   return stages.flatMap(({ phases }) => phases).find(({ steps }) => steps.some(({ activity }) => activity === step.activity)) ?? null;
+}
+
+/** The phase of a reading, or the one that a problem closes. Null for a problem of a session. */
+export function phaseOfSubject(program: Program, subject: Subject): Phase | null {
+  return "exercise" in subject ? closedBy(program, subject)?.phase ?? null : phaseOf(program, subject);
+}
+
+/** The place of a phase among those of its stage that have a name, from 1. */
+export function numberOfPhase({ stages }: Program, phase: Phase): number {
+  return (stages.find(({ phases }) => phases.includes(phase))?.phases.filter(({ id }) => id !== null).indexOf(phase) ?? -1) + 1;
+}
+
+/** Everything that is done in a phase, in order: its readings and the problem that closes it. */
+export function itemsOfPhase(program: Program, { steps, closing }: Phase): Subject[] {
+  const problem = problemOf([program], closing);
+  return problem === null ? [...steps] : [...steps, problem];
+}
+
+/** The same of the whole program. */
+export function itemsOf(program: Program): Subject[] {
+  return program.stages.flatMap(({ phases }) => phases.flatMap((phase) => itemsOfPhase(program, phase)));
 }
 
 /** The stage and the phase that a problem closes, or null when it belongs to a session. */
@@ -57,14 +78,17 @@ export const MARKS = {
   read: { type: "mark", closed: "whole" }, known: { type: "mark", closed: "skipped" }, pending: { type: "start-again" },
 } as const satisfies Record<Mark, SessionEvent>;
 
-/**
- * The marks that it can get now. To begin again a session with something written takes its texts to what was written before, so that is not
- * offered here: the session itself asks first.
- */
+/** The marks that it can get now. */
 export function marksFor(step: Step, studies: Studies): Mark[] {
-  if (isOpen(step, studies)) return ["read", "known"];
-  const { written, doubts } = sessionOf(step, studies);
-  return isLight(step) || Object.keys(written).length + doubts.length === 0 ? ["pending"] : [];
+  return isOpen(step, studies) ? ["read", "known"] : ["pending"];
+}
+
+/**
+ * What a mark does. To begin again takes what is written to what was written before, so a reading that has something is only opened again,
+ * with all of it in its place. The session itself can begin again, and asks first.
+ */
+export function eventOfMark(mark: Mark, step: Step, studies: Studies): SessionEvent {
+  return mark === "pending" && hasWork(sessionOf(step, studies)) ? { type: "reopen" } : MARKS[mark];
 }
 
 /** Where one is with a problem. How it went is something else. */
@@ -74,9 +98,66 @@ export function standingOfProblem({ begun, closed }: SessionState): ProblemStand
   return closed === "whole" ? "done" : closed === "halfway" ? "postponed" : begun ? "started" : "untouched";
 }
 
-/** The first problem that is still to be done in a phase whose readings are over. One left for later is not brought up. */
-export function problemToDo(program: Program, studies: Studies): Problem | null {
-  const isOver = ({ steps }: Phase): boolean => steps.length > 0 && steps.every((step) => !isOpen(step, studies));
-  const closing = program.stages.flatMap(({ phases }) => phases.filter(isOver)).flatMap((phase) => problemOf([program], phase.closing) ?? []);
-  return closing.find((problem) => sessionOf(problem, studies).closed === null) ?? null;
+/** Whether one can go on without it: a reading that was read or skipped, a problem that is done or was left for later. */
+export function isBehind(subject: Subject, studies: Studies): boolean {
+  return "exercise" in subject ? sessionOf(subject, studies).closed !== null : !isOpen(subject, studies);
+}
+
+/** What to do now: the first thing of the route that is not behind, wherever one was last. Null when nothing is left. */
+export function nowOf(program: Program, studies: Studies): Subject | null {
+  return itemsOf(program).find((subject) => !isBehind(subject, studies)) ?? null;
+}
+
+/**
+ * Whether a phase is closed: what is not optional was read or skipped, and its problem is done. Left for later is not done, and one whose
+ * problem is not written yet cannot be closed. It is the rule of the service, which gives the date (`closedPhases` of its summary).
+ */
+export function isPhaseClosed(program: Program, { steps, closing }: Phase, studies: Studies): boolean {
+  const problem = problemOf([program], closing);
+  return steps.length > 0 && steps.every((step) => step.optional || !isOpen(step, studies)) && problem !== null && sessionOf(problem, studies).closed === "whole";
+}
+
+/** The closed phases of a program, as the study calls them. */
+export function closedPhasesOf(program: Program, studies: Studies): string[] {
+  return program.stages.flatMap(({ phases }) => phases).filter((phase) => isPhaseClosed(program, phase, studies)).flatMap((phase) => notebookOf(program, phase) ?? []).map(referenceOf);
+}
+
+/** A phase as somewhere to write. The only stretch of a stage without phases has no name in the study. */
+export function notebookOf(program: Program, { id, title }: Phase): PhaseNotes | null {
+  return id === null ? null : { phase: `${program.id}/${id}`, title, prompts: { recall: [], try: [], guide: [], close: [] }, reading: null, evaluations: [] };
+}
+
+export function notebooksOf(programs: readonly Program[]): PhaseNotes[] {
+  return programs.flatMap((program) => program.stages.flatMap(({ phases }) => phases.flatMap((phase) => notebookOf(program, phase) ?? [])));
+}
+
+/** Everything where the person can write something: the readings, the problems and the phases. */
+export function everyNotebookOf(programs: readonly Program[]): Notebook[] {
+  return [...stepsOf(programs), ...problemsOf(programs), ...notebooksOf(programs)];
+}
+
+/** What comes after something in the route: the first thing after it that is not behind or, at the end, the first one that was left out. */
+export function followingOf(program: Program, studies: Studies, subject: Subject): Subject | null {
+  const items = itemsOf(program);
+  return items.slice(items.indexOf(subject) + 1).find((each) => !isBehind(each, studies)) ?? nowOf(program, studies);
+}
+
+/** How something is, in one word, for its sign. */
+export type Status = "read" | "skipped" | "done" | "later" | "now" | "started" | "pending";
+
+export function statusOf(subject: Subject, studies: Studies, now: Subject | null): Status {
+  const { closed, begun } = sessionOf(subject, studies);
+  const isProblem = "exercise" in subject;
+  if (closed === "whole") return isProblem ? "done" : "read";
+  if (closed === "skipped") return "skipped";
+  if (closed === "halfway" && isProblem) return "later";
+  return subject === now ? "now" : begun ? "started" : "pending";
+}
+
+/** The problems, still untouched or begun, of the phases whose readings end with these. */
+export function problemsEndedBy(program: Program, studies: Studies, read: readonly Step[]): Problem[] {
+  return program.problems.filter((problem) => {
+    const steps = closedBy(program, problem)?.phase.steps ?? [];
+    return steps.some((step) => read.includes(step)) && steps.every((step) => read.includes(step) || !isOpen(step, studies)) && sessionOf(problem, studies).closed === null;
+  });
 }

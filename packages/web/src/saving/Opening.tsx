@@ -14,7 +14,7 @@ export function Opening({ view: { phase, waiting } }: { view: View }): JSX.Eleme
   }, []);
   const isLost = phase === "lost";
   return (
-    <main className="stage"><article className="sheet waiting" aria-busy={!isLost}>
+    <main className="opening"><article aria-busy={!isLost}>
       {isLost ? <><h1>{words.lost}</h1><p className="lead">{words.lostWhat} {waiting.length > 0 && words.lostButHere}</p></> : isLong && <p className="lead quiet">{words.opening}</p>}
     </article></main>
   );

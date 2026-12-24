@@ -45,24 +45,19 @@ export function usesOf(programs: readonly Program[], { id }: Pick<LibraryBook, "
   }));
 }
 
-/** A book in a stage. The same one can stand in several, and it is only studied, and has its ribbon, in those whose steps read it. */
-export interface Standing { book: LibraryBook; isStudied: boolean; ribbon: Ribbon | undefined }
-
-export function booksOfStage(library: readonly LibraryBook[], stage: Stage, ribbons: ReadonlyMap<string, Ribbon>): Standing[] {
-  const steps = stepsOfStage(stage);
-  return [...readIn(stage).keys()].flatMap((id) => library.find((book) => book.id === id) ?? []).map((book) => {
-    const ribbon = ribbons.get(book.id);
-    return {
-      book, isStudied: steps.some(({ reading }) => reading?.kind === "book" && reading.books.some(({ id }) => id === book.id)),
-      ribbon: ribbon !== undefined && steps.includes(ribbon.step) ? ribbon : undefined,
-    };
-  });
-}
-
 /** Each book once: those that some stage reads, in the order of the library, and those that are only to consult. */
 export function shelvesOf(programs: readonly Program[], library: readonly LibraryBook[]): { read: LibraryBook[]; toConsult: LibraryBook[] } {
   const used = new Set(programs.flatMap((program) => program.stages.flatMap((stage) => [...readIn(stage).keys()])));
   return { read: library.filter(({ id }) => used.has(id)), toConsult: library.filter(({ id }) => !used.has(id)) };
+}
+
+/** A book of the library is an edition, in one piece to go in an address. No identifier has that sign, so it is always found again. */
+export const bookIdOf = (edition: string): string => edition.replace("/", "_");
+export const editionOfBook = (id: string): string => id.replace("_", "/");
+
+/** A book of the library by its edition, as the study calls it. */
+export function bookOfEdition(library: readonly LibraryBook[], reference: string): LibraryBook | undefined {
+  return library.find(({ id }) => `edition:${editionOfBook(id)}` === reference);
 }
 
 /** The errata by the printings in which they hold: first those of any copy. */
@@ -70,15 +65,4 @@ export function byPrinting(errata: readonly Erratum[]): { printings: Erratum["pr
   const groups = Map.groupBy(errata, ({ printings }) => (printings === null ? "" : `${printings.from ?? 1} ${printings.to ?? ""}`));
   return [...groups].map(([, same]) => ({ printings: same[0]?.printings ?? null, errata: same }))
     .sort((a, b) => (a.printings === null ? -1 : 0) - (b.printings === null ? -1 : 0));
-}
-
-/** The stages of the trunk, and which of them have something to study. The other kinds have numbers of their own. */
-export function trunkOf({ stages }: Program): { trunk: Stage[]; ready: Stage[] } {
-  const trunk = stages.filter(({ kind }) => kind === "trunk");
-  return { trunk, ready: trunk.filter((stage) => stepsOfStage(stage).length > 0) };
-}
-
-/** The stage where one is: that of the step where one goes on, or the last one written if nothing is left. */
-export function stageOf({ stages }: Program, step: Step | null): string | null {
-  return (stages.find((stage) => stepsOfStage(stage).some((each) => each === step)) ?? stages.findLast((stage) => stepsOfStage(stage).length > 0) ?? stages[0])?.id ?? null;
 }
