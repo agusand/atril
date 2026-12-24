@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import type { Content } from "academic-content";
+import type { Content, Stage } from "academic-content";
 import { renderBlock, renderInline } from "../build/markdown.ts";
 import { actsOf, isDone, reminderOf } from "../src/study/acts.ts";
 import { askedAt } from "../src/study/asked.ts";
@@ -10,14 +10,22 @@ import { texts } from "../src/texts.ts";
 import { contentOf, get, read, sessionsOf, withActivity } from "./repository.ts";
 
 const v = (name: string): string => `variational.${name}`;
+const stageOfUnit = (): Stage => {
+  const stage = [...content.programs.values()][0]?.route?.stages.find(({ steps = [] }) => steps.some(({ activity }) => activity === v("hamilton-principle")));
+  assert.ok(stage !== undefined);
+  return stage;
+};
 const prompt = (activity: string, id: string): string => `prompt:${v(activity)}/${id}`;
 
 let content: Content;
-let sessions: Map<string, StudySession>;
+let sessions: ReadonlyMap<string, StudySession>;
+/** The model unit, which has everything that a session can have. */
+let unit: ReadonlyMap<string, StudySession>;
 let warnings: string[];
 before(async () => {
   content = await contentOf("content");
   ({ sessions, warnings } = sessionsOf(content));
+  unit = new Map([...sessions].filter(([id]) => id.startsWith("variational.")));
 });
 
 function bookOf(session: StudySession): BookReading {
@@ -42,12 +50,12 @@ function askedOn(session: StudySession, page: number): string[] {
 
 describe("the unit as sessions", () => {
   it("has the eight steps in the order of the route, each with its place", () => {
-    assert.deepEqual([...sessions.keys()], [
+    assert.deepEqual([...unit.keys()], [
       "functionals-and-first-variation", "euler-equation", "several-functions-and-constraints", "hamilton-principle",
       "goldstein-constraints", "symmetries-and-energy", "noether-theorem", "unit-closing",
     ].map(v));
     const hamilton = get(sessions, v("hamilton-principle"));
-    assert.deepEqual(hamilton.place, { stage: [...content.programs.values()][0]?.route?.stages[0]?.title, position: 4, steps: 8 });
+    assert.deepEqual(hamilton.place, { stage: stageOfUnit().title, position: 4, steps: 8 });
     assert.deepEqual(hamilton.after.optional.map(({ name }) => name), [content.works.get("gray-taylor-when-action-is-not-least")?.title]);
     const last = get(sessions, v("unit-closing"));
     assert.equal(last.optional, true);
@@ -55,19 +63,19 @@ describe("the unit as sessions", () => {
 
   it("counts the steps of each stage by itself", () => {
     const [program] = content.programs.values();
-    const [stage] = program?.route?.stages ?? [];
-    assert.ok(program !== undefined && stage?.steps !== undefined);
+    const stage = stageOfUnit();
+    assert.ok(program !== undefined && stage.steps !== undefined);
     const stages = [{ ...stage, steps: stage.steps.slice(0, 3) }, { ...stage, id: "second", steps: stage.steps.slice(3) }];
     const split = sessionsOf({ ...content, programs: new Map([[program.id, { ...program, route: { stages } }]]) }).sessions;
     const last = get(split, v("several-functions-and-constraints"));
     assert.deepEqual([last.place.position, last.place.steps], [3, 3]);
-    assert.deepEqual([...split.keys()], [...sessions.keys()]);
+    assert.deepEqual([...split.keys()], [...unit.keys()]);
     assert.equal(get(split, v("hamilton-principle")).place.position, 1);
   });
 
   it("gives each one only the acts for which it has something", () => {
     const whole = ["retomar", "intentar", "leer", "reconstruir", "comparar", "terminar"];
-    for (const [id, session] of sessions) if (id !== v("unit-closing")) assert.deepEqual(actsOf(session), whole, id);
+    for (const [id, session] of unit) if (id !== v("unit-closing")) assert.deepEqual(actsOf(session), whole, id);
     assert.deepEqual(actsOf(get(sessions, v("unit-closing"))), ["empezar", "conversar", "despues", "terminar"]);
   });
 

@@ -1,5 +1,5 @@
 import type { Activity, Content, Part, Work } from "academic-content";
-import type { Check, Help, Remark } from "../src/study/study-session.ts";
+import type { Check, Help, PartName, Remark } from "../src/study/study-session.ts";
 import { renderInline } from "./markdown.ts";
 
 export type Edition = Work["editions"][number];
@@ -10,6 +10,21 @@ export function editionOf(content: Content, path: string): { work: Work; edition
   const edition = work?.editions.find(({ id }) => id === editionId);
   if (work === undefined || edition === undefined) throw new Error(`There is no edition "${path}".`);
   return { work, edition };
+}
+
+/** How many covers `tokens.css` has. */
+const COVERS = 4;
+/** The colour of the cover of a book, the same everywhere. */
+export const coverOf = (edition: string): number => [...edition].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % COVERS;
+
+export function nameOfPart({ type, number = "", title = "" }: Part): PartName {
+  return { type: type === "chapter" || type === "lecture" ? type : "section", number, title };
+}
+
+/** Whether somebody compared the number of a part with the index of the book. */
+export function isNumberChecked(edition: Edition, id: string): boolean {
+  const own = wayTo(edition.contents, id).findLast(({ verification }) => verification !== undefined)?.verification;
+  return (own ?? edition.contentsVerification)?.status === "verified";
 }
 
 /** In which printings something holds. Null when it holds in all of them. */
@@ -90,7 +105,14 @@ export function helpOf(content: Content, revisit: readonly string[], steps: Read
 }
 
 export function checksOf(content: Content, activity: Activity): Check[] {
-  const check = (about: string, verification: Activity["verification"]): Check => ({
+  return [
+    checkOf(activity.title, activity.verification),
+    ...(activity.resources ?? []).map((resource) => checkOf(editionOf(content, resource.edition).work.title, resource.verification)),
+  ];
+}
+
+export function checkOf(about: string, verification: Activity["verification"]): Check {
+  return {
     about,
     verified: verification?.status === "verified",
     checkedOn: verification?.status === "verified" ? verification.checkedOn : null,
@@ -98,9 +120,5 @@ export function checksOf(content: Content, activity: Activity): Check[] {
     sources: (verification?.sources ?? []).map(({ citation, locator, url }) => ({
       citation: renderInline(citation), locator: renderInline(locator ?? ""), url: url ?? null,
     })),
-  });
-  return [
-    check(activity.title, activity.verification),
-    ...(activity.resources ?? []).map((resource) => check(editionOf(content, resource.edition).work.title, resource.verification)),
-  ];
+  };
 }

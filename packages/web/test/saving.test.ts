@@ -6,8 +6,9 @@ import { before, describe, it, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadContentDirectory } from "academic-content";
 import type { Keeper } from "../src/saving/keeper.ts";
+import { stepsOf } from "../src/study/route.ts";
 import { placesOf, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
-import type { Program, StudySession } from "../src/study/study-session.ts";
+import type { Program, Step, StudySession } from "../src/study/study-session.ts";
 import { contentOf, get, sessionsOf } from "./repository.ts";
 import { browser, desk, until, type Desk } from "./study-service.ts";
 
@@ -34,7 +35,7 @@ const write = (about: string, text: string): SessionEvent => ({ type: "write", a
 const doubt = (place: string, text: string): SessionEvent => ({ type: "doubt", place, text });
 const goTo = (place: string): SessionEvent => ({ type: "go-to", place });
 const all = (tab: Keeper, session: StudySession, ...events: readonly SessionEvent[]): void => events.forEach((event) => tab.record(session, event));
-const of = (tab: Keeper, session = hamilton): SessionState => {
+const of = (tab: Keeper, session: Step = hamilton): SessionState => {
   const state = tab.view.studies[session.activity];
   assert.ok(state !== undefined, "nothing is known about it");
   return state;
@@ -1265,7 +1266,7 @@ describe("a text whose question changed", () => {
     const { directory, programs: later, session } = await changed(t, "split");
     await place.start(directory);
     const next = await place.tab(browser(), { programs: later });
-    const other = later.flatMap(({ stages }) => stages.flatMap(({ steps }) => steps)).find(({ activity }) => activity === "variational.euler-equation");
+    const other = stepsOf(later).find(({ activity }) => activity === "variational.euler-equation");
     assert.ok(other !== undefined);
     const shown = () => [session, other].map((step) => next.view.studies[step.activity]?.unplaced.map(({ text, canMove }) => [text, canMove]) ?? []);
     assert.deepEqual(shown(), [[["vale para las dos", true]], [["vale para las dos", true]]]);

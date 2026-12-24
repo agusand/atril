@@ -10,7 +10,7 @@ interface Props extends ComponentProps<"button"> {
 /** A secondary action: an icon and its words on a quiet surface. Links in the same place take the class `tool`. */
 export function Tool({ icon, tip, children, className, ...button }: Props): JSX.Element {
   return (
-    <button type="button" {...button} className={className === undefined ? "tool" : `tool ${className}`} aria-label={tip} data-tip={tip}>
+    <button type="button" {...button} className={className === undefined ? "tool" : `tool ${className}`} aria-label={tip ?? button["aria-label"]} data-tip={tip}>
       <Icon name={icon} />{children !== undefined && <span>{children}</span>}
     </button>
   );

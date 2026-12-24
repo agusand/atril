@@ -1,7 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { loadContentDirectory, type Activity, type Content } from "academic-content";
-import { buildPrograms, type Plans } from "../build/build-program.ts";
-import type { Program, StudySession } from "../src/study/study-session.ts";
+import { buildPrograms, type Built } from "../build/build-program.ts";
 
 /** The content of a directory of this repository, as the application receives it. */
 export async function contentOf(directory: string): Promise<Content> {
@@ -10,15 +9,13 @@ export async function contentOf(directory: string): Promise<Content> {
   return result.content;
 }
 
-/** The sessions of the programs of some content, by activity, and what the build warned about. */
-export function sessionsOf(content: Content, plans?: Plans): { programs: Program[]; sessions: Map<string, StudySession>; warnings: string[] } {
+/** The index of the programs of some content, their sessions and problems by identifier, and what the build warned about. */
+export function sessionsOf(content: Content): Built & { warnings: string[] } {
   const warnings: string[] = [];
-  const programs = buildPrograms(content, (message) => warnings.push(message), plans);
-  const steps = programs.flatMap(({ stages }) => stages.flatMap((stage) => stage.steps));
-  return { programs, sessions: new Map(steps.map((step) => [step.activity, step])), warnings };
+  return { ...buildPrograms(content, (message) => warnings.push(message)), warnings };
 }
 
-export function get(sessions: ReadonlyMap<string, StudySession>, activity: string): StudySession {
+export function get<Each>(sessions: ReadonlyMap<string, Each>, activity: string): Each {
   const session = sessions.get(activity);
   if (session === undefined) throw new Error(`No session for "${activity}".`);
   return session;

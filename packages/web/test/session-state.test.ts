@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { isDone, piecesOf, wasOpened, type Act } from "../src/study/acts.ts";
 import { addressOf, locate } from "../src/study/address.ts";
+import { stepsOf } from "../src/study/route.ts";
 import { advance, placesOf, startSession, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
 import { advanceStudies, nextStep, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Program, StudySession } from "../src/study/study-session.ts";
@@ -13,10 +14,12 @@ const force = `prompt:${id}/any-force`;
 const tell = `prompt:${id}/say-it`;
 
 let programs: Program[];
-let sessions: Map<string, StudySession>;
+let sessions: ReadonlyMap<string, StudySession>;
 let session: StudySession;
 before(async () => {
-  ({ programs, sessions } = sessionsOf(await contentOf("content")));
+  const built = sessionsOf(await contentOf("content"));
+  programs = built.programs;
+  sessions = new Map([...built.sessions].filter(([activity]) => activity.startsWith("variational.")));
   session = get(sessions, id);
 });
 
@@ -183,9 +186,10 @@ it("one goes on where one was last, or with the next step after closing it", () 
 describe("addresses", () => {
   it("name the step and the act, and go back to the act where the person was", () => {
     assert.equal(addressOf(session, "leer"), `/estudio/${id}/leer`);
-    assert.deepEqual(locate(programs, `/estudio/${id}/leer/`), { session, act: "leer" });
-    assert.deepEqual(locate(programs, `/estudio/${id}`), { session, act: null });
-    assert.deepEqual(locate(programs, `/estudio/${id}/conversar`), { session, act: null });
+    const step = stepsOf(programs).find(({ activity }) => activity === id);
+    assert.deepEqual(locate(programs, `/estudio/${id}/leer/`), { step, act: "leer" });
+    assert.deepEqual(locate(programs, `/estudio/${id}`), { step, act: null });
+    assert.deepEqual(locate(programs, `/estudio/${id}/conversar`), { step, act: null });
     for (const path of ["/", "/estudio/nobody/leer", "/otra"]) assert.equal(locate(programs, path), null);
   });
 });

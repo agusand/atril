@@ -1,72 +1,88 @@
-import type { Content, Stage } from "academic-content";
-import type { CareerStage, Program } from "../src/study/study-session.ts";
-import { buildSession } from "./build-session.ts";
-import type { Plan } from "./career.ts";
-import { editionOf } from "./catalogue.ts";
-import { renderInline } from "./markdown.ts";
+import type { Content, Stage as SourceStage } from "academic-content";
+import type { Phase, Program, Stage, StageKind, StudySession, WholeProblem, Work } from "../src/study/study-session.ts";
+import { buildProblem, problemOfWhole } from "./build-problem.ts";
+import { buildSession, stepOfSession } from "./build-session.ts";
+import { bookIdOf, editionOf, isNumberChecked, nameOfPart, partOf } from "./catalogue.ts";
+import { renderBlock, renderInline } from "./markdown.ts";
 
-/** How many covers `tokens.css` has. */
-export const COVERS = 4;
+/** The index of the programs, and what is loaded of each activity and each problem when it is opened, by its identifier. */
+export interface Built { programs: Program[]; sessions: ReadonlyMap<string, StudySession>; problems: ReadonlyMap<string, WholeProblem> }
 
-/** What the documents say of each career, by the identifier of the program. */
-export type Plans = ReadonlyMap<string, Plan>;
+type SourceProgram = Content["programs"] extends ReadonlyMap<string, infer Each> ? Each : never;
 
-/** Every program of the content with the steps that are written. */
-export function buildPrograms(content: Content, warn: (message: string) => void, plans: Plans = new Map()): Program[] {
-  return [...content.programs.values()].map((program) => {
-    const stages = program.route?.stages ?? [];
-    const route = stages.flatMap(({ steps = [] }) => steps.map(({ activity }) => activity));
-    const covers: string[] = [];
-    const coverOf = (title: string): number => {
-      if (!covers.includes(title)) covers.push(title);
-      return covers.indexOf(title) % COVERS;
-    };
-    const career = careerOf(content, program.id, stages, plans, warn);
-    const placeOf = (title: string): CareerStage | undefined => career.find((stage) => stage.title === title);
+export function buildPrograms(content: Content, warn: (message: string) => void): Built {
+  // Two programs can share an activity. The words are the same, and its address opens it in the first one.
+  const sessions = new Map<string, StudySession>();
+  const problems = new Map<string, WholeProblem>();
+  const programs = [...content.programs.values()].map((source): Program => {
+    const stages = source.route?.stages ?? [];
+    const route = stages.flatMap((stage) => stretchesOf(stage).flatMap(({ steps = [] }) => steps.map(({ activity }) => activity)));
+    const steps = new Set(route);
+    const phases = new Map(stages.map((stage) => [stage.id, phasesOf(content, source, stage, steps, warn)]));
+    for (const session of [...phases.values()].flatMap((all) => all.flatMap((phase) => phase.sessions))) if (!sessions.has(session.activity)) sessions.set(session.activity, session);
+    const closings = stages.flatMap((stage) => stretchesOf(stage).flatMap(({ closing }) => closing ?? []));
+    const own = [...new Set([...closings, ...route.flatMap((id) => content.activities.get(id)?.exercises ?? [])])];
+    for (const id of own) if (!problems.has(id)) problems.set(id, buildProblem(content, id, steps));
     return {
-      id: program.id,
-      title: program.title,
-      description: renderInline(program.description ?? ""),
-      career,
-      stages: stages.filter(({ steps = [] }) => steps.length > 0).map(({ title, purpose = "", steps = [] }) => ({
-        id: placeOf(title)?.id ?? "", number: placeOf(title)?.number ?? 0,
-        title,
-        purpose: renderInline(purpose),
-        steps: steps.map(({ activity: id, optional = false }, i) => {
-          const activity = content.activities.get(id);
-          if (activity === undefined) throw new Error(`The program "${program.id}" has a step "${id}" that does not exist.`);
-          return buildSession(content, activity, {
-            place: { stage: title, position: i + 1, steps: steps.length },
-            optional, steps: new Set(route), coverOf, warn,
-          });
-        }),
+      id: source.id, title: source.title, description: renderInline(source.description ?? ""),
+      stages: stages.map((stage, i): Stage => ({
+        ...stageOf(source.id, stages, i), works: worksOf(content, stage),
+        phases: (phases.get(stage.id) ?? []).map(({ sessions: read, ...phase }) => ({ ...phase, steps: read.map(stepOfSession) })),
       })),
+      problems: own.flatMap((id) => problems.get(id) ?? []).map(problemOfWhole),
     };
   });
+  return { programs, sessions, problems };
 }
 
-/** The plan of the career, as long as it has every stage of the content, which says better what it is for. Without a plan, the content. */
-function careerOf(content: Content, id: string, written: readonly Stage[], plans: Plans, warn: (message: string) => void): readonly CareerStage[] {
-  const plan = plans.get(id)?.career ?? [];
-  const missing = written.find(({ title }) => !plan.some((stage) => stage.title === title));
-  if (plan.length > 0 && missing === undefined) {
-    return plan.map((stage) => {
-      const { purpose } = written.find(({ title }) => title === stage.title) ?? {};
-      if (purpose === undefined) return stage;
-      const said = renderInline(purpose);
-      // Both can give the same reason, word by word.
-      return { ...stage, purpose: said, why: stage.why.split(/(?<=\.) /).filter((sentence) => !said.includes(sentence)).join(" ") };
-    });
-  }
-  if (plan.length > 0) warn(`${id}: the plan of the career does not have the stage "${missing?.title}", so it is left aside.`);
-  return written.map((stage, i): CareerStage => {
-    const kind = stage.optional === true ? "branch" : "trunk";
+/** What a stage says of itself, and what the others say of it. */
+function stageOf(program: string, stages: readonly SourceStage[], at: number): Omit<Stage, "phases" | "works"> {
+  const stage = stages[at];
+  if (stage === undefined) throw new Error(`The program "${program}" has no stage ${at}.`);
+  const kind = kindOf(stage);
+  const target = `stage:${program}/${stage.id}`;
+  return {
+    id: stage.id, kind, number: stages.slice(0, at + 1).filter((each) => kindOf(each) === kind).length, title: stage.title,
+    about: renderInline(stage.summary ?? ""), purpose: renderBlock(stage.purpose ?? ""), why: renderBlock(stage.whyHere ?? ""),
+    leadsTo: stages.filter(({ prerequisites = [] }) => prerequisites.some((each) => each.target === target)).map(({ id }) => id),
+  };
+}
+
+function kindOf({ destination = false, optional = false }: SourceStage): StageKind {
+  return destination ? "destination" : optional ? "branch" : "trunk";
+}
+
+type Stretch = Omit<NonNullable<SourceStage["phases"]>[number], "id"> & { id: string | null };
+
+/** One with steps of its own is a single stretch, without a name. */
+function stretchesOf({ phases = [], steps }: SourceStage): Stretch[] {
+  return steps === undefined ? phases : [{ id: null, title: "", steps }];
+}
+
+function phasesOf(content: Content, program: SourceProgram, stage: SourceStage, steps: ReadonlySet<string>, warn: (message: string) => void): (Omit<Phase, "steps"> & { sessions: StudySession[] })[] {
+  const stretches = stretchesOf(stage);
+  const total = stretches.flatMap((each) => each.steps ?? []).length;
+  let position = 0;
+  return stretches.map(({ id, title, outcome = "", steps: read = [], closing = null }) => ({
+    id, title, outcome: renderInline(outcome), closing,
+    sessions: read.map(({ activity: name, optional = false, note = "" }) => {
+      const activity = content.activities.get(name);
+      if (activity === undefined) throw new Error(`The program "${program.id}" has a step "${name}" that does not exist.`);
+      position++;
+      return buildSession(content, activity, { place: { stage: stage.title, position, steps: total }, optional, note: renderInline(note), steps, warn });
+    }),
+  }));
+}
+
+function worksOf(content: Content, { resources = [] }: SourceStage): Work[] {
+  return resources.map(({ edition: path, parts = [], role = "core", note = "", skippable = [], attention = [], verification }) => {
+    const { work, edition } = editionOf(content, path);
+    const named = (ids: readonly string[] = []): Work["parts"] => ids.map((id) => nameOfPart(partOf(edition, id)));
+    const remarks = ([["skippable", skippable], ["attention", attention]] as const)
+      .flatMap(([kind, all]) => all.map((remark) => ({ kind, parts: named(remark.parts), note: renderInline(remark.note) })));
     return {
-      id: stage.id, kind, number: written.slice(0, i + 1).filter(({ optional = false }) => optional === (stage.optional ?? false)).length,
-      title: stage.title, about: "", purpose: renderInline(stage.purpose ?? ""), why: "", leadsTo: [],
-      reading: (stage.resources ?? []).map(({ edition, note = "", verification }) => ({
-        book: editionOf(content, edition).work.title, what: "", why: renderInline(note), isChecked: verification?.status === "verified",
-      })),
+      book: bookIdOf(path), title: edition.title ?? work.title, parts: named(parts), note: renderInline(note), isToConsult: role === "reference", remarks,
+      isChecked: parts.every((id) => isNumberChecked(edition, id)), doubt: verification?.status === "unverified" ? renderInline(verification.note ?? "") : "",
     };
   });
 }

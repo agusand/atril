@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 57 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 64 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,9 +33,9 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 53
+- adopted: 57
 - superseded: 1
-- revoked: 3
+- revoked: 6
 - rejected: 0
 
 - [ADR 0001: Run Gentle Shell as the tutor engine, over RPC, behind a local service](adr/0001-run-gentle-shell-as-the-tutor-engine-over-rpc-behind-a-local.md) - adopted
@@ -52,10 +52,10 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0012: Keep the read of the last journal row in both the writer and the backup module](adr/0012-keep-the-read-of-the-last-journal-row-in-both-the-writer-and.md) - adopted
 - [ADR 0013: Split acts.css into one stylesheet for each act, with sheet.css for what they share](adr/0013-split-acts-css-into-one-stylesheet-for-each-act-with-sheet-c.md) - adopted
 - [ADR 0014: Build every study session from the academic content and drop the session plan in code](adr/0014-build-every-study-session-from-the-academic-content-and-drop.md) - adopted
-- [ADR 0015: Give the browser every session in one module built with the application](adr/0015-give-the-browser-every-session-in-one-module-built-with-the.md) - adopted
+- [ADR 0015: Give the browser every session in one module built with the application](adr/0015-give-the-browser-every-session-in-one-module-built-with-the.md) - revoked
 - [ADR 0016: Split backup.ts into copies.ts (read and compare), files.ts (shared file helpers) and known-branches.ts (the kept answers)](adr/0016-split-backup-ts-into-copies-ts-read-and-compare-files-ts-sha.md) - adopted
 - [ADR 0017: Read the stage titles of the career from the curriculum map until the program lists its planned stages](adr/0017-read-the-stage-titles-of-the-career-from-the-curriculum-map.md) - revoked
-- [ADR 0018: Leave the home without a state for a program that has no written steps](adr/0018-leave-the-home-without-a-state-for-a-program-that-has-no-wri.md) - adopted
+- [ADR 0018: Leave the home without a state for a program that has no written steps](adr/0018-leave-the-home-without-a-state-for-a-program-that-has-no-wri.md) - revoked
 - [ADR 0019: Keep restoreBackup as one function with nested cleanup blocks](adr/0019-keep-restorebackup-as-one-function-with-nested-cleanup-block.md) - adopted
 - [ADR 0020: Keep the wording of invalid requests in both study.ts and study-api.ts](adr/0020-keep-the-wording-of-invalid-requests-in-both-study-ts-and-st.md) - adopted
 - [ADR 0021: Keep the equivalence levels written out in the HTTP protocol](adr/0021-keep-the-equivalence-levels-written-out-in-the-http-protocol.md) - adopted
@@ -89,9 +89,16 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0049: Let recuperar --github look in GitHub and the main folder of copies, and not in the configured second folder](adr/0049-let-recuperar-github-look-in-github-and-the-main-folder-of-c.md) - adopted
 - [ADR 0050: Retire the session plan written in the application code](adr/0050-retire-the-session-plan-written-in-the-application-code.md) - adopted
 - [ADR 0051: Keep the signs of an earlier study in deploy/src/cli.ts as well as in the service](adr/0051-keep-the-signs-of-an-earlier-study-in-deploy-src-cli-ts-as-w.md) - adopted
-- [ADR 0052: Read the stages, their reasons and readings, and the books of a career from docs/curriculum until the program lists them](adr/0052-read-the-stages-their-reasons-and-readings-and-the-books-of.md) - adopted
+- [ADR 0052: Read the stages, their reasons and readings, and the books of a career from docs/curriculum until the program lists them](adr/0052-read-the-stages-their-reasons-and-readings-and-the-books-of.md) - revoked
 - [ADR 0053: Keep the split of a problem's title into name and statement in both journal-rows.ts and export.ts](adr/0053-keep-the-split-of-a-problem-s-title-into-name-and-statement.md) - adopted
 - [ADR 0054: Keep the search of each title through the whole list in GET /programs/:program](adr/0054-keep-the-search-of-each-title-through-the-whole-list-in-get.md) - adopted
 - [ADR 0055: Keep the E01 and E02 tables of 01-05.md as they are while the reading plans carry the finer order](adr/0055-keep-the-e01-and-e02-tables-of-01-05-md-as-they-are-while-th.md) - adopted
 - [ADR 0056: Keep the E03 and E04 tables of 01-05.md as they are while their reading plans carry the finer order](adr/0056-keep-the-e03-and-e04-tables-of-01-05-md-as-they-are-while-th.md) - adopted
 - [ADR 0057: Keep the E05 table of 01-05.md and the related map documents as they are while the stage 5 reading plan carries the choice and order of readings](adr/0057-keep-the-e05-table-of-01-05-md-and-the-related-map-documents.md) - adopted
+- [ADR 0058: Keep the E06 table of 06-10.md and the related map documents as they are while the stage 6 reading plan carries the choice and order of readings](adr/0058-keep-the-e06-table-of-06-10-md-and-the-related-map-documents.md) - adopted
+- [ADR 0059: Keep the numbers of stages and phases written in the texts of the program](adr/0059-keep-the-numbers-of-stages-and-phases-written-in-the-texts-o.md) - adopted
+- [ADR 0060: Stages 3 to 6 enter content/ with the works of the old map tables (Griffiths and Olver; Pugh; Callen, Kardar, Blitzstein–Hwang and Wasserman; Shankar, Kardar and Norsen). Their newer reading plans say](adr/0060-stages-3-to-6-enter-content-with-the-works-of-the-old-map-ta.md) - adopted
+- [ADR 0061: Give the browser a light index and load each session and each problem as a module of its own](adr/0061-give-the-browser-a-light-index-and-load-each-session-and-eac.md) - adopted
+- [ADR 0062: Keep the list of the person's own books in packages/web/build/own-books.ts until the study service has a place for it](adr/0062-keep-the-list-of-the-person-s-own-books-in-packages-web-buil.md) - adopted
+- [ADR 0063: Keep the styles of the phases, the light reading and the whole library in problem.css until the new look](adr/0063-keep-the-styles-of-the-phases-the-light-reading-and-the-whol.md) - adopted
+- [ADR 0064: Keep the branch of the problem screen inside App, with its body in OnPaper](adr/0064-keep-the-branch-of-the-problem-screen-inside-app-with-its-bo.md) - adopted

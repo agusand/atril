@@ -1,5 +1,5 @@
 import type { JSX, ReactNode, RefObject } from "react";
-import type { Book, Check, StudySession } from "../study/study-session.ts";
+import type { BookInHand, Check, StudySession } from "../study/study-session.ts";
 import type { Written } from "../study/session-state.ts";
 import { Reworded } from "../saving/Reworded.tsx";
 import { texts } from "../texts.ts";
@@ -51,8 +51,8 @@ function Asked({ session, about }: { session: StudySession; about: string }): JS
   return prompt === undefined ? <h3>{words.doubtOf(nameOfPlace(session, about))}</h3> : <Rich as="h3" html={prompt.text} />;
 }
 
-function Copy({ book: { title, edition, note } }: { book: Book }): JSX.Element {
-  return <Drawer title={words.copy(title)}><p>{edition}</p><Rich html={note} /></Drawer>;
+function Copy({ book: { title, edition, note } }: { book: BookInHand }): JSX.Element {
+  return <Drawer title={words.copy(title)}><Rich as="p" html={edition} /><Rich html={note} /></Drawer>;
 }
 
 function Drawer({ title, open = false, children }: { title: string; open?: boolean; children: ReactNode }): JSX.Element {

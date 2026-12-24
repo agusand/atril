@@ -1,12 +1,18 @@
-import type { Help, Html, Prompt, StudySession } from "./study-session.ts";
+import type { Asked, Help, Html, Prompt, Step, StudySession } from "./study-session.ts";
 import { placesOf, type SessionState } from "./session-state.ts";
 
 /** Everything that a session can have, in order. */
 export const allActs = ["empezar", "retomar", "intentar", "leer", "reconstruir", "comparar", "conversar", "despues", "terminar"] as const;
 export type Act = (typeof allActs)[number];
 
-/** The acts of a session: those for which its activity has something. */
-export function actsOf(session: StudySession): Act[] {
+/** What says which moments a session has. */
+type Words = Pick<StudySession, "prompts" | "reading" | "deliverables" | "criteria" | "debrief" | "evaluations">;
+
+/** The acts of a session: those for which its activity has something. With only a book there is nothing else to do than to read it. */
+export function actsOf(session: Words): Act[] {
+  const { prompts, deliverables, criteria, debrief, evaluations } = session;
+  const asks = [...Object.values(prompts), deliverables, criteria, debrief, evaluations].some((some) => some.length > 0);
+  if (session.reading?.kind === "book" && !asks) return ["leer"];
   return allActs.filter((act) => {
     switch (act) {
       case "retomar": return session.prompts.recall.length > 0;
@@ -26,7 +32,7 @@ export function actsOf(session: StudySession): Act[] {
 export const pieces = ["attempts", "guides", "closing", "debrief"] as const;
 export type Piece = (typeof pieces)[number];
 
-export function piecesOf(session: StudySession): Piece[] {
+export function piecesOf(session: Words): Piece[] {
   const { prompts, criteria, debrief } = session;
   const some = (list: readonly Prompt[]): boolean => list.some(({ answer }) => answer !== null);
   const has: Readonly<Record<Piece, boolean>> = {
@@ -36,8 +42,8 @@ export function piecesOf(session: StudySession): Piece[] {
 }
 
 /** Whether something of a piece was opened. */
-export function wasOpened({ prompts }: StudySession, { opened }: SessionState, piece: Piece): boolean {
-  const among = (list: readonly Prompt[]): boolean => list.some(({ reference }) => opened.includes(reference));
+export function wasOpened({ prompts }: Pick<Step, "prompts">, { opened }: SessionState, piece: Piece): boolean {
+  const among = (list: readonly Asked[]): boolean => list.some(({ reference }) => opened.includes(reference));
   switch (piece) {
     case "attempts": return among(prompts.try);
     case "guides": return among(prompts.guide);
@@ -52,13 +58,13 @@ export function reminderOf({ answer, help }: Prompt): (Help & { answer: Html | n
 }
 
 /** Whether the person answered a question: on the screen, aloud or on paper. */
-export function wasAnswered(state: SessionState, { reference }: Prompt): boolean {
+export function wasAnswered(state: SessionState, { reference }: Asked): boolean {
   return state.confirmed.includes(reference) || state.spoken.includes(reference) || state.written[reference] !== undefined;
 }
 
 /** Whether an act already gave what it is for. It only guides the eye: nothing waits for it. */
-export function isDone(session: StudySession, state: SessionState, act: Act): boolean {
-  const did = (prompt: Prompt): boolean => wasAnswered(state, prompt);
+export function isDone(session: Step, state: SessionState, act: Act): boolean {
+  const did = (prompt: Asked): boolean => wasAnswered(state, prompt);
   const { recall, close } = session.prompts;
   switch (act) {
     case "empezar": return true;
@@ -73,7 +79,7 @@ export function isDone(session: StudySession, state: SessionState, act: Act): bo
     case "reconstruir": return close.length > 0 && close.every(did);
     case "comparar": {
       // What was said before reading and what was rebuilt at the end. The rest is there for whoever wants it.
-      const shown = piecesOf(session);
+      const shown = session.pieces;
       const main = shown.filter((piece) => piece === "attempts" || piece === "closing");
       return main.length > 0 ? main.every((piece) => wasOpened(session, state, piece)) : shown.some((piece) => wasOpened(session, state, piece));
     }
@@ -84,6 +90,6 @@ export function isDone(session: StudySession, state: SessionState, act: Act): bo
 }
 
 /** The questions of its evaluations: those of now, or those for some weeks later. */
-export function questionsOf({ evaluations }: Pick<StudySession, "evaluations">, later: boolean): Prompt[] {
+export function questionsOf<Question extends Asked>({ evaluations }: { evaluations: readonly { later: boolean; questions: readonly Question[] }[] }, later: boolean): Question[] {
   return evaluations.filter((evaluation) => evaluation.later === later).flatMap(({ questions }) => questions);
 }

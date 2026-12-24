@@ -1,7 +1,9 @@
 import type { JSX } from "react";
+import { indexOfPlace } from "../study/session-state.ts";
 import type { StudySession } from "../study/study-session.ts";
+import { surnameOf } from "../study/parts.ts";
 import { texts } from "../texts.ts";
-import { indexOfPlace, toRead } from "./places.ts";
+import { toRead } from "./places.ts";
 
 /** The books of a session, closed, standing on the ledge. The ribbon shows where the person is, when `marked`. */
 function Books({ session, place = null }: { session: StudySession; place?: string | null }): JSX.Element | null {
@@ -31,7 +33,7 @@ export function Cover({ title, authors, cover, caption, marker = null }: CoverPr
         <span className="book-spine" aria-hidden="true" />
         <div className="book-cover">
           <p className="book-title" lang="en">{title}</p>
-          <p className="book-authors">{authors.map((name) => name.split(" ").at(-1)).join(", ")}</p>
+          <p className="book-authors">{authors.map(surnameOf).join(", ")}</p>
         </div>
         {marker !== null && <span className="ribbon" aria-hidden="true"><b>{marker}</b></span>}
       </div>

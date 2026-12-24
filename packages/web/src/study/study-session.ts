@@ -1,76 +1,159 @@
 import type { FigureRequest } from "../figures/figures.ts";
+import type { Act, Piece } from "./acts.ts";
 
 /**
  * The programs as data for the screen. They are made from `content/` when developing or building, so the browser never
  * parses YAML, Markdown or TeX, and nothing here or in the screens knows about a particular activity.
+ *
+ * It comes in two parts. The index has every program with its stages, phases, readings and problems, and of each reading and
+ * problem only what is needed to find it and to record what one does (`Step`, `Problem`). The rest of each one
+ * (`StudySession`, `WholeProblem`) is loaded when it is opened.
  */
 export interface Program {
   id: string;
   title: string;
   description: Html;
-  /** The stages that have something to study. */
+  /** Every stage, in order, also those without anything written yet. */
   stages: readonly Stage[];
-  /** Every stage of the career, in order, also those without anything written yet. */
-  career: readonly CareerStage[];
+  /** The problems that close its phases and those of its activities. */
+  problems: readonly Problem[];
 }
-
-/** One with something to study. `id` and `number` are those of the career. */
-export interface Stage { id: string; number: number; title: string; purpose: Html; steps: readonly StudySession[] }
 
 /** The trunk is read in order, the destinations go on from it, and the branches are for whoever wants them. */
 export const stageKinds = ["trunk", "destination", "branch"] as const;
 export type StageKind = (typeof stageKinds)[number];
 
-/** What the plan says of a stage. What it does not say is empty. */
-export interface CareerStage {
+/** What the content does not say is empty. */
+export interface Stage {
   id: string;
   kind: StageKind;
   /** Its place among those of its kind, from 1. */
   number: number;
   title: string;
   /** Its subjects, in a few words. */
-  about: string;
+  about: Html;
   purpose: Html;
   /** Why it comes at this point. */
   why: Html;
-  /** The stages that it prepares. */
+  /** The stages that ask for this one. */
   leadsTo: readonly string[];
-  /** What is read, in order. `isChecked` is whether somebody opened the index of the book. */
-  reading: readonly { book: string; what: Html; why: Html; isChecked: boolean }[];
+  /** What is written. A stage whose steps have no phases is a single one, without a name. */
+  phases: readonly Phase[];
+  /** Its main works, in the order in which they are read. One that is taken up again appears again. */
+  works: readonly Work[];
 }
+
+/** Without steps, it is only planned. */
+export interface Phase {
+  id: string | null;
+  title: string;
+  /** What one can do afterwards. */
+  outcome: Html;
+  steps: readonly Step[];
+  /** The problem that closes it, or null while it is not written. */
+  closing: string | null;
+}
+
+/** What a stage reads of a book. Without parts, it is the whole of it. */
+export interface Work {
+  /** The one that it has in the library. */
+  book: string;
+  title: string;
+  parts: readonly PartName[];
+  note: Html;
+  /** It is only for whoever needs it. */
+  isToConsult: boolean;
+  remarks: readonly { kind: "skippable" | "attention"; parts: readonly PartName[]; note: Html }[];
+  /** Whether somebody compared the numbers of its parts with the index of the book. */
+  isChecked: boolean;
+  /** What is not certain about what was chosen. */
+  doubt: Html;
+}
+
+/** A chapter, a section or a lecture as the book calls it. */
+export interface PartName { type: "chapter" | "section" | "lecture"; number: string; title: string }
 
 /** A book of the library, which all the programs share. */
 export interface LibraryBook {
   id: string;
-  /** Null when the plan does not say it. */
-  title: string | null;
+  title: string;
+  /** Whether somebody still has to look at the title page. */
+  isTitleUnsure: boolean;
   authors: readonly string[];
   /** The edition and printing that the programs assume. */
   edition: Html;
   note: Html;
   cover: number;
-  /** Whether some step reads it. If not, only a plan names it. */
+  /** Whether some reading that is written uses it. If not, only a plan names it. */
   isWritten: boolean;
-  /** How sure are the chapters that a plan gives. Null when the catalogue has them. */
-  chapters: "checked" | "partly" | "second-hand" | "unchecked" | null;
   /** That the person has it, what is known of their copy, and what to look at in it. */
   own: { isSure: boolean; known: Html; check: Html } | null;
   errata: readonly Erratum[];
-  /** The stages that read it. None if it is only to consult. */
-  shelves: readonly { program: string; stage: string }[];
 }
 
 export interface Erratum { page: number | null; section: string; says: Html | null; correction: Html; printings: Remark["printings"] }
 
-/** One activity, as what there is to do in it. */
-export interface StudySession {
+/** Something that one does and that is recorded: an activity, or a problem. */
+export type Subject = Step | Problem;
+
+/** An activity in the route, without its words. */
+export interface Step {
   /** Identifier of the activity. */
   activity: string;
   title: string;
+  /** What it is about or, if it does not say it, what for. */
+  lead: Html;
+  /** Why it comes at this point of the route. */
+  note: Html;
+  /** When it can be skipped, after "you can skip it if". */
+  skipIf: Html;
+  optional: boolean;
+  /** Its place among the steps of its stage. */
+  place: { stage: string; position: number; steps: number };
+  /** The moments of its session, and what there is to compare with. */
+  acts: readonly Act[];
+  pieces: readonly Piece[];
+  prompts: Readonly<Record<Moment, readonly Asked[]>>;
+  reading: BookLayout | TextLayout | null;
+  evaluations: readonly Examination[];
+}
+
+/** What is needed to record something about a question, or to show its figure. */
+export interface Asked { reference: string; figure: FigureRequest | null }
+export interface Examination { reference: string; later: boolean; questions: readonly Asked[] }
+
+/** A problem on paper, without its words: a statement, a hint or a title of a section can give something away. */
+export interface Problem {
+  /** Identifier of the exercise. */
+  exercise: string;
+  title: string;
+  /** How many hints it has. */
+  hints: number;
+  /** What came out is written as the answer of a single question, which is the problem itself. */
+  prompts: Step["prompts"];
+  reading: null;
+  evaluations: readonly [];
+}
+
+export interface WholeProblem extends Problem {
+  /** Empty when the text is protected. Then `source` says where it is. */
+  statement: Html;
+  source: Html;
+  materials: readonly Html[];
+  time: Html;
+  /** What it brings together. It gives something away, like all that follows. */
+  prerequisites: readonly { name: Html; note: Html; step: string | null }[];
+  clues: readonly Html[];
+  solution: { answer: Html; reasoning: Html; check: Check } | null;
+  criteria: readonly Html[];
+  mistakes: readonly Html[];
+  further: { question: Html; answer: Html } | null;
+}
+
+/** One activity whole, as what there is to do in it. */
+export interface StudySession extends Step {
   summary: Html;
   motivation: Html;
-  optional: boolean;
-  place: { stage: string; position: number; steps: number };
   prompts: Readonly<Record<Moment, readonly Prompt[]>>;
   reading: BookReading | TextReading | null;
   /** How to work, or what to have at hand. Empty when the text to read is in it. */
@@ -79,7 +162,7 @@ export interface StudySession {
   deliverables: readonly Html[];
   criteria: readonly Html[];
   debrief: readonly Passage[];
-  after: { optional: readonly { name: string; note: Html; url: string | null }[]; exercises: readonly string[] };
+  after: { optional: readonly { name: string; note: Html; url: string | null }[]; exercises: readonly { exercise: string; title: string }[] };
   reference: {
     objectives: readonly Html[];
     prerequisites: readonly { name: Html; relation: Relation; note: Html; step: string | null }[];
@@ -94,8 +177,7 @@ export type Relation = "strict" | "recommended" | "acquired-during" | "deepened-
 export type RemarkKind = "opening" | "errata" | "skippable" | "omitted" | "attention" | "stop";
 
 /** Something asked. What the person writes is kept with its reference: `prompt:<activity>/<id>` or `question:<evaluation>/<id>`. */
-export interface Prompt {
-  reference: string;
+export interface Prompt extends Asked {
   text: Html;
   /** Whether it needs a smaller letter to fit where a short one goes. */
   long: boolean;
@@ -109,7 +191,6 @@ export interface Prompt {
   /** Questions that go further. */
   followUps: readonly Html[];
   help: Help | null;
-  figure: FigureRequest | null;
   length: { amount: number; unit: "minutes" | "lines" | "words" | "pages" } | null;
 }
 
@@ -126,21 +207,22 @@ export interface Help {
  */
 export interface Passage { name: string; title: Html; html: Html }
 
-export interface Evaluation { reference: string; title: string; description: Html; later: boolean; questions: readonly Prompt[] }
+export interface Evaluation extends Examination { title: string; description: Html; questions: readonly Prompt[] }
 
 /** Reading with the book on the desk. Positions are of `leaves`, which holds only the pages to be read. */
-export interface BookReading {
+export interface BookLayout {
   kind: "book";
   books: readonly Book[];
   sections: readonly Section[];
   leaves: readonly Leaf[];
-  remarks: readonly Remark[];
   /** Where each question belongs. */
   asked: readonly (Span & { prompt: string })[];
 }
+export interface BookReading extends BookLayout { books: readonly BookInHand[]; remarks: readonly Remark[] }
 
 /** Reading a text of ours, on the screen. */
-export interface TextReading { kind: "text"; intro: Html; passages: readonly Passage[] }
+export interface TextLayout { kind: "text"; passages: readonly Pick<Passage, "name">[] }
+export interface TextReading extends TextLayout { intro: Html; passages: readonly Passage[] }
 
 export interface Span { from: number; to: number }
 /**
@@ -149,9 +231,11 @@ export interface Span { from: number; to: number }
  */
 export interface Leaf { id: string; section: number; page: number | null; ends: string | null }
 /** `reference` is what it is in the catalogue, to record how far one read. */
-export interface Section extends Span { reference: string; book: number; number: string; title: string }
+export interface Section extends Span, PartName { reference: string; book: number }
 /** `id` is the one that it has in the library. */
-export interface Book { id: string; title: string; authors: readonly string[]; edition: string; note: Html; cover: number }
+export interface Book { id: string; title: string; authors: readonly string[]; cover: number }
+/** `note` is about the edition, and `use` about what is read of it here. */
+export interface BookInHand extends Book { edition: string; note: Html; use: Html }
 
 export interface Remark extends Span {
   kind: RemarkKind;

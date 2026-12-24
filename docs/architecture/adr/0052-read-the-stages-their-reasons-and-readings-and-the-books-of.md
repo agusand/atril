@@ -1,12 +1,13 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:52@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:52@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0052: Read the stages, their reasons and readings, and the books of a career from docs/curriculum until the program lists them
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: revoked
+- Reason: Fulfilled: content/ lists the planned stages with their purpose, reason and works, so the web build no longer reads docs/curriculum and career.ts, bibliography.ts and read-plan.ts are deleted.
+- Revision: 2
 
 ## Context
 
@@ -56,7 +57,7 @@ The build depends on the headings, field names and tables of several documents, 
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent review-architect-my1ufwhu-3h-woxg
+- Recorded by: agent el-gentleman
 - Source: manual
 
 ## Reconsideration

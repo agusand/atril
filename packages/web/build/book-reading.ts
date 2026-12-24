@@ -1,6 +1,6 @@
 import type { Activity, Content, Part, Prompt, Resource } from "academic-content";
-import type { Book, BookReading, Leaf, Remark, RemarkKind, Section, Span } from "../src/study/study-session.ts";
-import { bookIdOf, editionOf, partOf, printingsOf, promptReference, titleOf, wayTo, type Edition } from "./catalogue.ts";
+import type { BookInHand, BookReading, Leaf, Remark, RemarkKind, Section, Span } from "../src/study/study-session.ts";
+import { bookIdOf, coverOf, editionOf, nameOfPart, partOf, printingsOf, promptReference, titleOf, wayTo, type Edition } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 
 interface Pages { from: number; to: number }
@@ -13,14 +13,14 @@ interface Laid { resource: Resource; edition: Edition; sections: { part: Part; a
  * Lays the books of an activity one after the other, with only the pages to be read, and puts each remark, erratum and
  * question on its pages. A page shared by two sections belongs to the one that begins there.
  */
-export function bookReading(content: Content, activity: Activity, resources: readonly Resource[], coverOf: (title: string) => number): BookReading {
-  const books: Book[] = [];
+export function bookReading(content: Content, activity: Activity, resources: readonly Resource[]): BookReading {
+  const books: BookInHand[] = [];
   const sections: Section[] = [];
   const leaves: Leaf[] = [];
   const laid = resources.map((resource): Laid => {
     const { work, edition } = editionOf(content, resource.edition);
     const title = edition.title ?? work.title;
-    books.push({ id: bookIdOf(resource.edition), title, authors: work.authors ?? [], edition: edition.designation ?? "", note: renderBlock(edition.note ?? ""), cover: coverOf(title) });
+    books.push({ id: bookIdOf(resource.edition), title, authors: work.authors ?? [], cover: coverOf(resource.edition), edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""), use: renderInline(resource.note ?? "") });
     const from = leaves.length;
     const parts = resource.parts?.map((id) => partOf(edition, id)) ?? [{ id: edition.id, type: "other", title } satisfies Part];
     const own = parts.map((part) => {
@@ -35,7 +35,7 @@ export function bookReading(content: Content, activity: Activity, resources: rea
       }
       const start = first ?? leaves.length;
       const reference = resource.parts === undefined ? `edition:${resource.edition}` : `part:${resource.edition}/${part.id}`;
-      sections.push({ reference, book: books.length - 1, number: part.number ?? "", title: part.title ?? "", from: start, to: start });
+      sections.push({ ...nameOfPart(part), reference, book: books.length - 1, from: start, to: start });
       return { part, at };
     });
     return { resource, edition, sections: own, from, to: leaves.length - 1 };

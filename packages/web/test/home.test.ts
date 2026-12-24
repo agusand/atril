@@ -1,45 +1,62 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import type { Plans } from "../build/build-program.ts";
-import type { CareerStage } from "../src/study/study-session.ts";
-import { addressOfBook, addressOfStage, locate, placeOf, stepsOf } from "../src/study/address.ts";
+import { addressOfBook, addressOfStage, locate, placeOf } from "../src/study/address.ts";
 import type { Act } from "../src/study/acts.ts";
-import { actToResume, comingAfter, isReadingLeft, pendingOf, standingOf, threadToPickUp } from "../src/study/home.ts";
+import { actToResume, comingAfter, isReadingLeft, leftOpen, pendingOf, standingOf, threadToPickUp } from "../src/study/home.ts";
+import { MARKS, stepsOf, stepsOfStage } from "../src/study/route.ts";
 import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
 import { advanceStudies, sessionOf, type Studies } from "../src/study/studies.ts";
-import type { Program, StudySession } from "../src/study/study-session.ts";
+import type { Program, Step } from "../src/study/study-session.ts";
 import { contentOf, get, sessionsOf } from "./repository.ts";
 
-const planOf = (...titles: readonly string[]): Plans => new Map([["physics-mathematics", {
-  books: [], career: titles.map((title, i): CareerStage => ({ id: `e${i + 1}`, kind: "trunk", number: i + 1, title, about: "", purpose: "Del plan", why: "Es el lenguaje de casi todo lo que sigue: cuántica, mecánica estadística, campos y relatividad general. Otra razón.", leadsTo: [], reading: [] })),
-}]]);
 let programs: Program[];
-let steps: StudySession[];
-let hamilton: StudySession;
-let noether: StudySession;
+/** Every step of the program, and those of the model unit, which are of the second stage. */
+let route: Step[];
+let steps: Step[];
+let hamilton: Step;
+let noether: Step;
 before(async () => {
-  const built = sessionsOf(await contentOf("content"), planOf("Antes", "Mecánica analítica", "Después"));
-  programs = built.programs;
-  steps = stepsOf(programs);
-  hamilton = get(built.sessions, "variational.hamilton-principle");
-  noether = get(built.sessions, "variational.noether-theorem");
+  programs = sessionsOf(await contentOf("content")).programs;
+  route = stepsOf(programs);
+  steps = route.filter(({ activity }) => activity.startsWith("variational."));
+  const byActivity = new Map(steps.map((step) => [step.activity, step]));
+  hamilton = get(byActivity, "variational.hamilton-principle");
+  noether = get(byActivity, "variational.noether-theorem");
 });
-const doing = (session: StudySession, ...events: readonly SessionEvent[]): Studies =>
+const doing = (session: Step, ...events: readonly SessionEvent[]): Studies =>
   events.reduce<Studies>((studies, event, i) => advanceStudies(session, studies, event, i + 1), {});
 const close: SessionEvent = { type: "close" };
 /** Reads a step until the end and closes it. */
-const finish = (session: StudySession, studies: Studies = {}): Studies =>
+const finish = (session: Step, studies: Studies = {}): Studies =>
   [{ type: "go-to", place: placesOf(session).at(-1) ?? "" } as const, close].reduce((now, event, i) => advanceStudies(session, now, event, i + 1), studies);
 
 describe("the home", () => {
-  it("proposes the first step to whoever comes for the first time", () => {
-    assert.deepEqual(standingOf(steps, {}, null), { kind: "first", step: steps[0], closed: null });
+  it("proposes the first reading of the first stage to whoever comes for the first time", () => {
+    assert.deepEqual(standingOf(route, {}, null), { kind: "first", step: route[0], closed: null });
+    assert.equal(route[0], stepsOfStage(programs[0]?.stages[0] ?? { phases: [] })[0]);
+  });
+
+  it("proposes always the first one of the route that is open, also if one looked at another one or did something further on", () => {
+    const [first, second, third] = route;
+    assert.ok(first !== undefined && second !== undefined && third !== undefined);
+    const further = doing(hamilton, { type: "enter", act: "leer" }, { type: "go-to", place: placesOf(hamilton)[3] ?? "" });
+    assert.deepEqual(standingOf(route, further, hamilton.activity), { kind: "next", step: first, closed: null });
+    // What was begun there is not forgotten.
+    assert.deepEqual([leftOpen(route, further, hamilton.activity), leftOpen(route, {}, null)], [[hamilton], []]);
+    // One that was read and one that was skipped leave the place to the next one.
+    const marked = advanceStudies(second, advanceStudies(first, further, MARKS.read), MARKS.known);
+    assert.deepEqual(standingOf(route, marked, second.activity), { kind: "next", step: third, closed: null });
+    assert.equal(standingOf(route, advanceStudies(first, marked, MARKS.pending), null).step, first);
+  });
+
+  it("of a program with nothing written says that, and never that everything is over", () => {
+    assert.deepEqual(standingOf([], {}, null), { kind: "unwritten", step: null, closed: null });
   });
 
   it("goes back to the step where one was, with what is still missing from there on", () => {
     const place = placesOf(hamilton)[3] ?? "";
     const studies = doing(hamilton, { type: "enter", act: "leer" }, { type: "go-to", place });
-    assert.deepEqual(standingOf(steps, studies, hamilton.activity), { kind: "resume", step: hamilton, closed: null });
+    assert.deepEqual(standingOf([hamilton], studies, hamilton.activity), { kind: "resume", step: hamilton, closed: null });
     // What was left out before does not come back as a debt.
     assert.deepEqual(pendingOf(hamilton, studies), ["leer", "reconstruir", "comparar"]);
     const read = advanceStudies(hamilton, studies, { type: "go-to", place: placesOf(hamilton).at(-1) ?? "" });
@@ -49,7 +66,7 @@ describe("the home", () => {
   it("goes on with the reading in the page where one stopped, when it was not the last one", () => {
     const place = placesOf(hamilton)[3] ?? "";
     const studies = doing(hamilton, { type: "enter", act: "leer" }, { type: "go-to", place }, { type: "enter", act: "terminar" }, close);
-    assert.deepEqual(standingOf(steps, studies, hamilton.activity), { kind: "resume", step: hamilton, closed: null });
+    assert.deepEqual(standingOf([hamilton], studies, hamilton.activity), { kind: "resume", step: hamilton, closed: null });
     assert.equal(actToResume(hamilton, studies), "leer");
     assert.equal(sessionOf(hamilton, studies).place, place);
     assert.deepEqual(pendingOf(hamilton, studies), ["leer", "reconstruir", "comparar"]);
@@ -88,12 +105,12 @@ describe("the home", () => {
   });
 
   it("after closing a step proposes the next one, or goes back to it if it was already started", () => {
-    const at = steps.indexOf(hamilton);
-    const [following, closed] = [steps[at + 1], finish(hamilton)];
+    const from = steps.slice(steps.indexOf(hamilton));
+    const [following, closed] = [from[1], finish(hamilton)];
     assert.ok(following !== undefined);
-    assert.deepEqual(standingOf(steps, closed, hamilton.activity), { kind: "next", step: following, closed: hamilton });
+    assert.deepEqual(standingOf(from, closed, hamilton.activity), { kind: "next", step: following, closed: hamilton });
     const started = advanceStudies(following, closed, { type: "judge", judgement: "review" });
-    assert.deepEqual(standingOf(steps, started, hamilton.activity), { kind: "resume", step: following, closed: hamilton });
+    assert.deepEqual(standingOf(from, started, hamilton.activity), { kind: "resume", step: following, closed: hamilton });
   });
 
   it("at the end of what is written offers what was skipped, and after that nothing", () => {
@@ -149,28 +166,6 @@ describe("the home", () => {
   });
 });
 
-describe("the career of a program", () => {
-  it("is as long as its plan says, with the stages that can be studied in their place", () => {
-    assert.deepEqual(programs[0]?.career.map(({ title }) => title), ["Antes", "Mecánica analítica", "Después"]);
-    assert.deepEqual(programs[0]?.stages.map(({ id, number }) => [id, number]), [["e2", 2]]);
-    assert.equal(programs[0]?.career[1]?.why, "Otra razón.");
-    // What the content says of a stage is said instead of what the plan says.
-    assert.deepEqual(programs[0]?.career.map(({ purpose }) => purpose === "Del plan"), [true, false, true]);
-  });
-
-  it("is that of the content when it has more stages than those with steps, or no plan", async () => {
-    const { programs: examples } = sessionsOf(await contentOf("packages/academic-content/examples"));
-    const physics = examples.find(({ id }) => id === "physics-example");
-    assert.deepEqual([physics?.career.length, physics?.stages.map(({ number }) => number)], [2, [1]]);
-  });
-
-  it("leaves the plan aside, and says so, when it does not name a stage of the content", async () => {
-    const { programs: built, warnings } = sessionsOf(await contentOf("content"), planOf("Otra"));
-    assert.equal(built[0]?.career.length, 1);
-    assert.equal(warnings.filter((warning) => warning.includes("Mecánica analítica")).length, 1);
-  });
-});
-
 describe("the address of Atril", () => {
   it("opens the home, and so does anything that is nowhere", () => {
     for (const path of ["/", "/otra", "/estudio/nobody/leer"]) assert.deepEqual(placeOf(programs, [], path), { screen: "home" });
@@ -180,8 +175,9 @@ describe("the address of Atril", () => {
   it("opens the route, also from where the list of steps was, and a stage of a program", () => {
     const [program] = programs;
     for (const path of ["/recorrido", "/recorrido/", "/pasos", "/recorrido/nobody/e1"]) assert.deepEqual(placeOf(programs, [], path), { screen: "route", program: null, stage: null });
-    assert.deepEqual(placeOf(programs, [], addressOfStage("physics-mathematics", "e3")), { screen: "route", program, stage: "e3" });
-    assert.deepEqual(placeOf(programs, [], addressOfStage("physics-mathematics", "e9")), { screen: "route", program, stage: null });
+    assert.deepEqual(placeOf(programs, [], addressOfStage("physics-mathematics", "general-relativity")), { screen: "route", program, stage: "general-relativity" });
+    // The codes that the stages had before are of nobody now.
+    assert.deepEqual(placeOf(programs, [], addressOfStage("physics-mathematics", "e09")), { screen: "route", program, stage: null });
   });
 
   it("opens the library, and a book of it", () => {

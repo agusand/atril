@@ -66,7 +66,8 @@ it("what there is to read names its pages only when it has them", async () => {
   const { sessions } = sessionsOf(content);
   assert.equal(say(sessions, "variational.euler-equation"), "secciones 4 y 6 a 8, págs. 14 a 31");
   const { sessions: others } = sessionsOf(await contentOf("packages/academic-content/examples"));
-  assert.equal(say(others, "physics.gravitation-reading"), "sección 7");
+  // It is a chapter, and it is called so.
+  assert.equal(say(others, "physics.gravitation-reading"), "capítulo 7");
   assert.equal(say(others, "software.yaml-pipeline-analysis"),
     "secciones dist/public-api.js, dist/parse/lexer.js, dist/parse/parser.js, dist/compose/composer.js y dist/compose/compose-doc.js");
 });

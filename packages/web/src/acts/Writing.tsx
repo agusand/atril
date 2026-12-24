@@ -1,5 +1,5 @@
 import { useId, type JSX } from "react";
-import type { Prompt } from "../study/study-session.ts";
+import type { Asked } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { OtherTexts } from "../saving/OtherTexts.tsx";
 import type { ActProps } from "./act-props.ts";
@@ -8,7 +8,7 @@ import { Tool } from "../shell/Tool.tsx";
 const words = texts.escribir;
 
 interface Props extends Pick<ActProps, "state" | "dispatch"> {
-  prompt: Prompt;
+  prompt: Pick<Asked, "reference">;
   label: string;
   placeholder: string;
 }

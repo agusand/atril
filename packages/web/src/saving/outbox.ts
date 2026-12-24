@@ -1,5 +1,5 @@
 import type { Fact } from "./records.ts";
-import { subjectOf } from "./records.ts";
+import { isOpening, isState, subjectOf } from "./records.ts";
 import { isForNow } from "./refusals.ts";
 import { isRecord, PREFIX, readFrom, type Shelf } from "./shelf.ts";
 
@@ -68,8 +68,8 @@ export class Outbox {
   add(change: Omit<Entry, "id" | "wasSent" | "problem">): Entry {
     const { fact, changeId, occurredAt } = change;
     const last = this.list().findLast((entry) => subjectOf(entry.fact) === subjectOf(fact));
-    // The changes of an activity are few, and each one is a fact: beginning again must not disappear under the next one.
-    const isFree = last !== undefined && fact.field !== "activity" && (!last.wasSent || last.problem !== null) && !this.isApart(last, change);
+    // The changes of a state are few, and each one is a fact.
+    const isFree = last !== undefined && !isState(fact) && (!last.wasSent || last.problem !== null) && !this.isApart(last, change);
     const replaced = isFree ? last : undefined;
     const entry: Entry = {
       ...change, ...(replaced === undefined ? {} : { base: replaced.base, basedOn: replaced.basedOn }),
@@ -81,12 +81,12 @@ export class Outbox {
 
   /**
    * Whether a change and the next one about the same thing have to be known apart. A text, if the answer was opened in between or
-   * the question can have other words since then. Each time that an answer was seen is a fact of its own, because beginning the
+   * the question can have other words since then. Each time that an answer or a hint was opened is a fact of its own, because beginning the
    * step again lets it be recorded once more. Not if the first one was refused for good, because it will never be known.
    */
   isApart({ id, fact, problem, contentFingerprint }: Entry, next: Pick<Entry, "contentFingerprint">): boolean {
     if (problem !== null && !isForNow(problem)) return false;
-    if (fact.field === "session" && fact.detail === "answer") return true;
+    if (fact.field === "session" && isOpening(fact.detail)) return true;
     if (fact.field !== "writing") return false;
     return contentFingerprint !== next.contentFingerprint ||
       this.list().some((entry) => entry.id > id && entry.fact.field === "session" && entry.fact.detail === "answer" && entry.fact.reference === fact.reference);
@@ -135,7 +135,7 @@ function hasCommon(value: Record<string, unknown>): boolean {
 export function isFact(fact: unknown): fact is Fact {
   if (!isRecord(fact) || typeof fact["reference"] !== "string" || !(fact["value"] === null || isRecord(fact["value"]))) return false;
   switch (fact["field"]) {
-    case "activity": case "reading": return true;
+    case "activity": case "reading": case "problem": return true;
     case "session": return typeof fact["detail"] === "string";
     case "writing": return typeof fact["writing"] === "string";
     case "succession": return isTextOrNull(fact["successor"]);

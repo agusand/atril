@@ -1,12 +1,13 @@
-import type { StudySession } from "../study/study-session.ts";
+import { referenceOf } from "../study/studies.ts";
+import type { Step } from "../study/study-session.ts";
 import { deskKey, isDesk, type DeskMemory } from "./desk-memory.ts";
 import type { Outbox } from "./outbox.ts";
 import { isSame, textOf, type Fact, type Records } from "./records.ts";
 import { isRecord, readFrom, type Shelf } from "./shelf.ts";
-import { factsOfOldDesk, referenceOf, type OldDesk } from "./translate.ts";
+import { factsOfOldDesk, type OldDesk } from "./translate.ts";
 
 interface Places {
-  sessions: readonly StudySession[];
+  steps: readonly Step[];
   shelf: Shelf;
   outbox: Outbox;
   desk: DeskMemory;
@@ -21,9 +22,9 @@ interface Places {
  * What a browser kept in the ways of older applications: what the service had no place for, and texts without saying on
  * what they were based. When no browser has them any more, this file can go.
  */
-export function bringOver({ sessions, shelf, outbox, desk, recorded, overlaid, add }: Places): void {
-  for (const session of sessions) {
-    const old = readFrom(shelf, deskKey(session.activity), isOldDesk);
+export function bringOver({ steps, shelf, outbox, desk, recorded, overlaid, add }: Places): void {
+  for (const session of steps) {
+    const old = readFrom(shelf, deskKey(session), isOldDesk);
     if (old === null) continue;
     const { round, drafts, figures, opened, chosen } = old;
     if (round === (recorded().restarts[referenceOf(session)] ?? 0)) for (const fact of factsOfOldDesk(session, old, overlaid())) add(fact);

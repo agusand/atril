@@ -1,10 +1,10 @@
 import type { Experiment } from "../figures/action/action.ts";
 import { addTry, nothingTried, type Tried } from "../figures/action/exploration.ts";
 import type { Act } from "./acts.ts";
-import type { StudySession } from "./study-session.ts";
+import type { Subject } from "./study-session.ts";
 
 /**
- * What the person has done in one activity. Everything written is kept with the reference of what asked for it, never
+ * What the person has done in one activity or in one problem. Everything written is kept with the reference of what asked for it, never
  * with its position.
  */
 export interface SessionState {
@@ -31,9 +31,14 @@ export interface SessionState {
   opened: readonly string[];
   /** The questions whose answer was seen since the step was begun, in any device. It does not open them here. */
   seen: readonly string[];
+  /** How many hints of a problem were opened. */
+  hints: number;
   judgement: Judgement | null;
-  /** Whether the session was ended, and if it was at the end of the reading. Halfway, the step stays open. */
-  closed: "whole" | "halfway" | null;
+  /**
+   * Whether the session was ended, and if it was at the end of the reading. Halfway, the step stays open, and a problem is left for later.
+   * One that is skipped was not read here: the person knew it, or did not want it.
+   */
+  closed: "whole" | "halfway" | "skipped" | null;
   /** What was written before starting again, the oldest first. */
   earlier: readonly Written[];
   /** Other texts about the same thing, written at the same time in another tab or device. None is thrown away. */
@@ -76,6 +81,10 @@ export type SessionEvent =
   | { type: "open"; about: string }
   | { type: "judge"; judgement: Judgement }
   | { type: "close" }
+  /** Says at once how it is, without going through it. */
+  | { type: "mark"; closed: NonNullable<SessionState["closed"]> }
+  /** Opens the next hint. */
+  | { type: "hint" }
   | { type: "reopen" }
   | { type: "start-again" }
   /** Takes away one of the `others`. */
@@ -85,29 +94,34 @@ export type SessionEvent =
   /** What to do with one of the `unplaced`: to what took the place of its question, or out of the step. */
   | { type: "settle"; id: string; answer: "move" | "put-aside" };
 
-export function startSession(session: StudySession): SessionState {
+export function startSession(session: Subject): SessionState {
   const withFigure = session.prompts.try.flatMap(({ reference, figure }) =>
     figure === null ? [] : [[reference, { experiment: figure.start, tried: nothingTried, measuring: false }] as const]);
   return {
     act: null, begun: false, place: placesOf(session)[0] ?? null, recalled: {}, written: {}, writtenAt: {}, askedBefore: {}, confirmed: [], spoken: [],
-    figures: Object.fromEntries(withFigure), doubts: [], opened: [], seen: [], judgement: null, closed: null, earlier: [], others: [], erased: [], unplaced: [],
+    figures: Object.fromEntries(withFigure), doubts: [], opened: [], seen: [], hints: 0, judgement: null, closed: null, earlier: [], others: [], erased: [], unplaced: [],
   };
 }
 
 /** Each place of the reading of an activity, in order. */
-export function placesOf({ reading, prompts }: StudySession): string[] {
+export function placesOf({ reading, prompts }: Subject): string[] {
   if (reading === null) return [];
   if (reading.kind === "book") return reading.leaves.map(({ id }) => id);
   return [...reading.passages.map(({ name }) => name), ...prompts.guide.map(({ reference }) => reference)];
 }
 
+/** The first one when it is not known. */
+export function indexOfPlace(session: Subject, place: string | null): number {
+  return Math.max(0, placesOf(session).indexOf(place ?? ""));
+}
+
 /** `at` is when it happened: UTC, in milliseconds. */
-export function advance(session: StudySession, state: SessionState, event: SessionEvent, at = Date.now()): SessionState {
+export function advance(session: Subject, state: SessionState, event: SessionEvent, at = Date.now()): SessionState {
   const next = step(session, state, event, at);
   return next === state || next.begun || event.type === "enter" || event.type === "start-again" ? next : { ...next, begun: true };
 }
 
-function step(session: StudySession, state: SessionState, event: SessionEvent, at: number): SessionState {
+function step(session: Subject, state: SessionState, event: SessionEvent, at: number): SessionState {
   switch (event.type) {
     case "enter": return { ...state, act: event.act };
     case "recall": return { ...state, recalled: put(state.recalled, event.about, event.answer) };
@@ -146,6 +160,8 @@ function step(session: StudySession, state: SessionState, event: SessionEvent, a
     case "open": return { ...state, opened: add(state.opened, event.about) };
     case "judge": return { ...state, judgement: state.judgement === event.judgement ? null : event.judgement };
     case "close": return { ...state, closed: state.place === (placesOf(session).at(-1) ?? null) ? "whole" : "halfway" };
+    case "mark": return { ...state, closed: event.closed, place: event.closed === "whole" ? placesOf(session).at(-1) ?? null : state.place };
+    case "hint": return "exercise" in session && state.hints < session.hints ? { ...state, hints: state.hints + 1 } : state;
     case "reopen": return { ...state, closed: null };
     case "start-again": return { ...startSession(session), unplaced: state.unplaced, earlier: [...state.earlier, ...state.others, ...everyText(state)].map(({ about, text, at: when, utcOffset, askedAs }) => ({ about, text, at: when, utcOffset, askedAs })).sort((a, b) => a.at - b.at) };
     case "settle": return { ...state, unplaced: state.unplaced.filter(({ id }) => id !== event.id) };

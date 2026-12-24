@@ -1,5 +1,5 @@
 import type { Program } from "../study/study-session.ts";
-import { nothingRecorded, type Records, type Unplaced } from "./records.ts";
+import { nameOfDetail, nothingRecorded, type Records, type Unplaced } from "./records.ts";
 import type { StudyAnswer, StudyService } from "./service.ts";
 
 /** A change of the journal that this browser saw, to recognize the study. */
@@ -41,14 +41,15 @@ export async function isAnotherStudy(service: StudyService, { seq, changeId }: M
 }
 
 /** Two programs can share a part, and even an activity: it is the same record. */
-function withStudy(records: Records, { activities, parts, sessions, writings, unplaced }: StudyAnswer): Records {
-  const known = new Set(records.details.map(({ detail, reference }) => `${detail} ${reference}`));
+function withStudy(records: Records, { activities, parts, problems, sessions, writings, unplaced }: StudyAnswer): Records {
+  const known = new Set(records.details.map(nameOfDetail));
   const texts = new Set(records.texts.map(({ writing, shownAt }) => `${writing} ${shownAt}`));
   return {
     activities: { ...records.activities, ...Object.fromEntries(activities.flatMap(({ reference, value }) => (value === null ? [] : [[reference, value]]))) },
     readings: { ...records.readings, ...Object.fromEntries(parts.flatMap(({ reference, value }) => (value === null ? [] : [[reference, value]]))) },
-    restarts: { ...records.restarts, ...Object.fromEntries(activities.flatMap(({ reference, restartedAt }) => (restartedAt === null ? [] : [[reference, restartedAt]]))) },
-    details: [...records.details, ...sessions.filter(({ detail, reference }) => !known.has(`${detail} ${reference}`)).map(({ occurredAt, carriedFrom: _from, ...fact }) => ({ ...fact, at: occurredAt }))],
+    problems: { ...records.problems, ...Object.fromEntries(problems.flatMap(({ reference, value }) => (value === null ? [] : [[reference, value]]))) },
+    restarts: { ...records.restarts, ...Object.fromEntries([...activities, ...problems].flatMap(({ reference, restartedAt }) => (restartedAt === null ? [] : [[reference, restartedAt]]))) },
+    details: [...records.details, ...sessions.filter((each) => !known.has(nameOfDetail(each))).map(({ occurredAt, carriedFrom: _from, ...fact }) => ({ ...fact, at: occurredAt }))],
     texts: [...records.texts, ...writings.filter(({ writing, shownAt }) => !texts.has(`${writing} ${shownAt}`))
       .map(({ writing, reference, shownAt, value, occurredAt, utcOffset, changeId, askedAs }) => ({ writing, reference, shownAt, value, at: occurredAt, utcOffset, changeId, askedAs }))],
     unplaced: onePerText([...records.unplaced, ...unplaced.map(({ writing, reference, value, occurredAt, utcOffset, changeId, askedAs, owners, title, reason, successors }) => ({

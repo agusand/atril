@@ -5,6 +5,7 @@ type Of<Field extends ChangeRequest["field"]> = Extract<ChangeRequest, { field: 
 type Only<Each, Name extends PropertyKey> = Each extends unknown ? Pick<Each, Name & keyof Each> : never;
 export type ActivityValue = Of<"activity">["value"];
 export type ReadingValue = Of<"reading">["value"];
+export type ProblemValue = Of<"problem">["value"];
 export type TextValue = NonNullable<Of<"writing">["value"]>;
 export type Detail = Of<"session">["detail"];
 export type DetailValue<Name extends Detail> = NonNullable<Extract<Of<"session">, { detail: Name }>["value"]>;
@@ -14,6 +15,7 @@ export type PlaceValue = DetailValue<"place">;
 export type Fact =
   | { field: "activity"; reference: string; value: ActivityValue | null }
   | { field: "reading"; reference: string; value: ReadingValue | null }
+  | { field: "problem"; reference: string; value: ProblemValue | null }
   | Only<Of<"session">, "field" | "reference" | "detail" | "value">
   | { field: "writing"; reference: string; writing: string; value: TextValue | null }
   | { field: "succession"; reference: string; successor: string | null; value: Of<"succession">["value"] };
@@ -37,23 +39,40 @@ export type Shown = Extract<Fact, { field: "session" }> & Moment;
 export interface Records {
   activities: Readonly<Record<string, ActivityValue>>;
   readings: Readonly<Record<string, ReadingValue>>;
+  problems: Readonly<Record<string, ProblemValue>>;
   details: readonly Shown[];
   texts: readonly Text[];
   unplaced: readonly Unplaced[];
-  /** When each activity was begun again for the last time. What was done before belongs to another time. */
+  /** When each activity and each problem was begun again for the last time. What was done before belongs to another time. */
   restarts: Readonly<Record<string, number>>;
 }
 
-export const nothingRecorded: Records = { activities: {}, readings: {}, details: [], texts: [], unplaced: [], restarts: {} };
+export const nothingRecorded: Records = { activities: {}, readings: {}, problems: {}, details: [], texts: [], unplaced: [], restarts: {} };
 
 /** What it is about, to know when two changes speak of the same thing. */
 export function subjectOf(fact: Fact): string {
   switch (fact.field) {
     case "writing": return `writing ${fact.writing}`;
-    case "session": return `session ${fact.detail} ${fact.reference}`;
+    case "session": return `session ${nameOfDetail(fact)}`;
     case "succession": return `succession ${fact.reference} ${fact.successor}`;
     default: return `${fact.field} ${fact.reference}`;
   }
+}
+
+/** Of a session there is one value of each detail, and one for each hint. */
+export function nameOfDetail(detail: Pick<Extract<Fact, { field: "session" }>, "detail" | "reference" | "value">): string {
+  const name = `${detail.detail} ${detail.reference}`;
+  return detail.detail === "hint" && detail.value !== null && "hint" in detail.value ? `${name} ${detail.value.hint}` : name;
+}
+
+/** Whether it says how something is as a whole. Each of those is a fact of its own: beginning again must not disappear under the next one. */
+export function isState(fact: Fact): fact is Extract<Fact, { field: "activity" | "problem" }> {
+  return fact.field === "activity" || fact.field === "problem";
+}
+
+/** That something was opened is not a mark that can be older or newer than another: it is a fact, and what counts is its first time. */
+export function isOpening(detail: Detail): boolean {
+  return detail === "answer" || detail === "hint";
 }
 
 export function detailOf<Name extends Detail>({ details }: Records, detail: Name, reference: string): Extract<Shown, { detail: Name }> | undefined {
@@ -69,7 +88,8 @@ export function valueOf(records: Records, fact: Fact): Fact["value"] {
   switch (fact.field) {
     case "activity": return records.activities[fact.reference] ?? null;
     case "reading": return records.readings[fact.reference] ?? null;
-    case "session": return detailOf(records, fact.detail, fact.reference)?.value ?? null;
+    case "problem": return records.problems[fact.reference] ?? null;
+    case "session": return records.details.find((each) => nameOfDetail(each) === nameOfDetail(fact))?.value ?? null;
     case "writing": return textOf(records, fact.writing)?.value ?? null;
     case "succession": return null;
   }
@@ -83,8 +103,12 @@ export function apply(records: Records, { fact, occurredAt: at, utcOffset = null
       return fact.value?.status === "pending" ? { ...records, activities, restarts: { ...records.restarts, [fact.reference]: at } } : { ...records, activities };
     }
     case "reading": return { ...records, readings: withValue(records.readings, fact.reference, fact.value) };
+    case "problem": {
+      const problems = withValue(records.problems, fact.reference, fact.value);
+      return fact.value?.status === "pending" ? { ...records, problems, restarts: { ...records.restarts, [fact.reference]: at } } : { ...records, problems };
+    }
     case "session": {
-      const others = records.details.filter((each) => each !== detailOf(records, fact.detail, fact.reference));
+      const others = records.details.filter((each) => nameOfDetail(each) !== nameOfDetail(fact));
       return { ...records, details: fact.value === null ? others : [...others, { ...fact, at, utcOffset }] };
     }
     case "writing": {
@@ -111,6 +135,7 @@ export function missingFrom(study: Records, before: Records): Seen[] {
   const facts: Seen[] = [
     ...Object.entries(before.activities).map(([reference, value]): Seen => ({ fact: { field: "activity", reference, value }, at: 0, utcOffset: null })),
     ...Object.entries(before.readings).map(([reference, value]): Seen => ({ fact: { field: "reading", reference, value }, at: 0, utcOffset: null })),
+    ...Object.entries(before.problems).map(([reference, value]): Seen => ({ fact: { field: "problem", reference, value }, at: 0, utcOffset: null })),
     ...before.details.map(({ at, utcOffset, ...fact }): Seen => ({ fact, at, utcOffset })),
     ...[...before.texts, ...before.unplaced].map(({ reference, writing, value, at, utcOffset }): Seen => ({ fact: { field: "writing", reference, writing, value }, at, utcOffset })),
   ];

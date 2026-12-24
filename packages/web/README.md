@@ -1,6 +1,6 @@
 # Atril in the browser
 
-The React application of [decision 3](../../docs/architecture/adr/0003-local-first-application-react-and-vite-a-small-hono-service.md). It opens every activity of every program in `content/` as a study session, made from the content alone.
+The React application of [decision 3](../../docs/architecture/adr/0003-local-first-application-react-and-vite-a-small-hono-service.md). It shows the route of every program in `content/`, opens each reading, session and problem of it, and is made from the content alone.
 
 | Command, from the root | Does |
 | --- | --- |
@@ -9,7 +9,7 @@ The React application of [decision 3](../../docs/architecture/adr/0003-local-fir
 | `npm run build` | Writes it to `packages/web/dist/` |
 | `npm test --workspace web` | Tests the action, the sessions made from the content, their state, and saving them with the real service |
 
-**What the person does is saved** by the study service, and waits in the browser until it is. Everything written is kept with the reference of what asked for it (`prompt:<activity>/<id>` or `question:<evaluation>/<id>`), never with its position
+**What the person does is saved** by the study service, and waits in the browser until it is. Everything written is kept with the reference of what asked for it (`prompt:<activity>/<id>`, `question:<evaluation>/<id>` or `exercise:<id>`), never with its position
 
 ## Point of view
 
@@ -25,15 +25,17 @@ A lectern in a room. The sheet with what to do now stands on a ledge, and the le
 
 ## Acts
 
-`/` is the home (`src/home/`): where one was, what to do now and what comes after. It says only what is in the content or was done.
+`/` is the home (`src/home/`): what to read now and what comes after. What to read now is always the first reading of the route that is still open, wherever one was last. What was begun further on, and the problem of a phase whose readings are over, are at its side. A program with nothing written says that it is a plan.
 
-`/recorrido` is the whole career as one thread (`src/route/`): the trunk in order, the destinations after it and the branches, for whoever wants them. The open stage says what it is for, why it comes there, what it prepares and, if it is written, its steps. It took the place of the list of steps: `/pasos` goes to it.
+`/recorrido` is the whole career as one thread (`src/route/`): the trunk in order, the destinations after it and the branches, for whoever wants them. The open stage says what it is for, why it comes there and what it prepares. If it is written, it has its phases with the readings in order, each change of book, what can be skipped and the problem that closes each one. If not, the books that it plans, with their chapters. Each reading can be marked there as read, known or pending. `/pasos` goes to it.
 
-`/biblioteca` is the library, shared by all the programs (`src/library/`): the books standing in the stages that read them. A book is in colour, and has its ribbon, only in the stages with steps that read it. Taken out, it says which copy is assumed, its errata by printing and where it is read. The errata are by printing because the study has no place yet for which one the person has.
+`/biblioteca` is the library, shared by all the programs (`src/library/`), with each book once. It is in colour when some reading that is written uses it. Taken out, it says which copy is assumed, its errata by printing, and which chapters each stage uses. The errata are by printing because the study has no place yet for which one the person has.
 
-What is not in `content/` yet comes from `docs/curriculum/<program>/`: the stages (`build/career.ts`) and the books with where they are read, how sure their chapters are and which ones the person has (`build/bibliography.ts`). `build/library.ts` puts them together with the catalogue, which is right when both speak of the same thing. Nothing is completed: a title that nobody wrote down is said to be missing. All this goes when `program.yaml` lists its planned stages with their `purpose` and `resources`.
+`/problema/<exercise>` is a problem to solve on paper (`src/problem/`): its hints one by one, its solution and where the last question leads when they are asked for, what came out, how it went, and whether it is done or left for later. How it went and whether it is done are two things.
 
-A session has only the acts for which its activity has something (`src/study/acts.ts`):
+**A light reading** is an activity with a book and nothing to answer. It has a single screen, at `/estudio/<activity>/leer`: what to read, what for, and what can be left out. One marks it and goes on. Read marks its chapters as read too, and pending takes that back. Known is to skip it: nothing is said of its chapters.
+
+Any other session has only the acts for which its activity has something (`src/study/acts.ts`):
 
 | Address, after `/estudio/<activity>/` | When it exists | One thing to do |
 | --- | --- | --- |
@@ -56,16 +58,17 @@ An act that already gave what it is for fills its knot and lights the way on. No
 | --- | --- | --- |
 | Attempts, answers, explanations and doubts, each with its place | Service, `writing` | When one pauses for 1.2 s, or after 10 s of writing without stopping |
 | How far each section was read | Service, `reading` | 0.8 s after the last page. Turning the last page of a section says that it is read, never that it is understood |
-| State of the step: begun, finished, left before the end, begun again | Service, `activity` | At once |
+| State of the step: begun, finished, left before the end, skipped, begun again | Service, `activity` | At once |
+| State of a problem: begun, done, left for later, pending again | Service, `problem` | At once |
 | Moment of the session and place in the reading | Service, `session`: `act` and `place` | 0.8 s after the last change, and only once something was done in the step |
-| How it went, what was remembered, what was said aloud or done on paper, and that an answer was seen | Service, `session`: `outcome`, `recall`, `practice` and `answer` | At once |
+| How it went, what was remembered, what was said aloud or done on paper, that an answer or a solution was seen, and each hint | Service, `session`: `outcome`, `recall`, `practice`, `answer` and `hint` | At once |
 | What to do with a text whose question changed | Service, `succession` | At once |
 | Figures, which answers are open, which attempts are not confirmed, and which of two versions one was writing | Only this browser: they belong to the screen | At once |
 
 | File | Does |
 | --- | --- |
 | `records.ts` | What is recorded, and what each change does to it |
-| `translate.ts` | From that to a session, and from what the person does to changes. The study does not know the names of the screens |
+| `translate.ts` | From that to a session or a problem, and from what the person does to changes. The study does not know the names of the screens |
 | `load.ts`, `service.ts` | Everything of a program in one request, and the rest of the API |
 | `outbox.ts`, `shelf.ts`, `browser-vault.ts` | What waits, and where the browser keeps it |
 | `refusals.ts`, `local-time.ts`, `plain-words.ts` | Which refusals can pass, the local time of the person, and Markdown and TeX as plain words |
@@ -103,11 +106,27 @@ An act that already gave what it is for fills its knot and lights the way on. No
 
 ## From content to screen
 
-`build/study-programs-plugin.ts` loads and validates `content/` with `academic-content`. `build/build-program.ts` turns each step into a session with Markdown and TeX already rendered, so the browser gets no parser. `build/book-reading.ts` lays out the pages to be read and puts each question, remark and erratum on them.
+`build/study-programs-plugin.ts` loads and validates `content/` with `academic-content`. `build/build-program.ts` makes the route, `build-session.ts` each session and `build-problem.ts` each problem, with Markdown and TeX already rendered, so the browser gets no parser. `build/book-reading.ts` lays out the pages to be read and puts each question, remark and erratum on them.
+
+**What arrives when.** The page starts with an index: the stages, phases and planned books, the library, and of each reading and problem only what is needed to find it and to record what one does (`Step` and `Problem` in `src/study/study-session.ts`). The words of each session and each problem are a file of its own, loaded when it is opened (`src/study/contents.ts`). If it does not arrive, the screen says so and can ask for it again.
+
+**The books that the person has** are in `build/own-books.ts`, only until the study service has a place for them: they are personal and belong to no program. Each one is found in the catalogue by the identifier of its work.
 
 - The build stops, and says where, when the content is not valid, points to something that does not exist, or gives a figure values that it does not take.
 - Only the `try` prompts show a figure. A figure on any other prompt, or one that is not built yet, gives a warning, and its question stands alone. Those that exist are in `src/figures/figures.ts`.
 - A text of ours is an activity without a core resource whose `instructions` have headings. Its headings are the pieces, and its `guide` prompts come after them. Without headings, `instructions` stay in the drawer and open the first `guide` prompt, if there is one.
+
+## The logic apart from the screens
+
+Nothing in `src/study/` nor in `src/saving/*.ts` draws anything or knows the look, so another one can use them as they are:
+
+| File | Knows |
+| --- | --- |
+| `route.ts` | The readings in order, each change of book, which marks each one can get, and the problem that is to be done |
+| `home.ts` | What to read now, what was left open, what is missing and what comes after |
+| `shelves.ts`, `parts.ts` | Which chapters of each book each stage uses, where one is in a book, and how chapters are said |
+| `session-state.ts`, `studies.ts`, `acts.ts` | What was done in a session or a problem, and what each event does to it |
+| `address.ts`, `contents.ts` | What an address opens, and what is loaded for it |
 
 ## The figure
 

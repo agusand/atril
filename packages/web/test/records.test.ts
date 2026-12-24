@@ -52,7 +52,7 @@ it("a text that waits in two programs, or for two reasons, is one, with all its 
       },
       backups: () => Promise.resolve({ kind: "lost" }), know: () => Promise.resolve({ kind: "lost" }), send: () => Promise.resolve({ kind: "lost" }),
     };
-    const loaded = await loadStudy(service, studies.map(([id]): Program => ({ id, title: id, description: "", career: [], stages: [] })));
+    const loaded = await loadStudy(service, studies.map(([id]): Program => ({ id, title: id, description: "", stages: [], problems: [] })));
     assert.ok(typeof loaded !== "string");
     return loaded.records;
   };

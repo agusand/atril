@@ -1,7 +1,7 @@
 import { useRef, useLayoutEffect, type JSX } from "react";
-import { indexOfPlace } from "../shell/places.ts";
+
 import { Rich } from "../shell/Rich.tsx";
-import { placesOf } from "../study/session-state.ts";
+import { indexOfPlace, placesOf } from "../study/session-state.ts";
 import type { Prompt, TextReading } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";

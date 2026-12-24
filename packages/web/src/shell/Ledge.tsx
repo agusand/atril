@@ -5,7 +5,7 @@ import { actsOf, isDone, type Act } from "../study/acts.ts";
 import { texts } from "../texts.ts";
 import { nameOfPlace } from "./places.ts";
 
-interface Props extends Omit<ActProps, "title"> {
+interface Props extends Omit<ActProps, "title" | "linkToProblem"> {
   act: Act;
   toHome: Link;
 }

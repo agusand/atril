@@ -1,12 +1,13 @@
-import { stepsOf } from "../study/address.ts";
-import type { Program, StudySession } from "../study/study-session.ts";
+import { stepsOf } from "../study/route.ts";
+import { keyOf } from "../study/studies.ts";
+import type { Program, Subject } from "../study/study-session.ts";
 import type { Records } from "./records.ts";
 import { isRecord, PREFIX, readFrom, type Shelf } from "./shelf.ts";
-import { sessionOfReference, type OnThisDesk } from "./translate.ts";
+import { subjectOfReference, type OnThisDesk } from "./translate.ts";
 
 const DEVICE = `${PREFIX}device`;
 const LASTS = `${PREFIX}last`;
-export const deskKey = (activity: string): string => `${PREFIX}desk/${activity}`;
+export const deskKey = (subject: Subject): string => `${PREFIX}desk/${keyOf(subject)}`;
 
 /** The last activity of each program. */
 export type Lasts = Readonly<Record<string, string>>;
@@ -23,17 +24,17 @@ export class DeskMemory {
     this.#programs = programs;
   }
 
-  of({ activity }: StudySession): OnThisDesk | null {
-    return readFrom(this.#shelf, deskKey(activity), isDesk) ?? this.#desks.get(activity) ?? null;
+  of(subject: Subject): OnThisDesk | null {
+    return readFrom(this.#shelf, deskKey(subject), isDesk) ?? this.#desks.get(keyOf(subject)) ?? null;
   }
 
-  keep({ activity }: StudySession, desk: OnThisDesk): void {
-    this.#desks.set(activity, desk);
-    this.#shelf.set(deskKey(activity), JSON.stringify(desk));
+  keep(subject: Subject, desk: OnThisDesk): void {
+    this.#desks.set(keyOf(subject), desk);
+    this.#shelf.set(deskKey(subject), JSON.stringify(desk));
   }
 
   /** The program of an activity, if it is of one. */
-  programOf({ activity }: StudySession): string | null {
+  programOf(activity: string): string | null {
     return this.#programs.find((program) => stepsOf([program]).some((step) => step.activity === activity))?.id ?? null;
   }
 
@@ -49,7 +50,10 @@ export class DeskMemory {
     return Object.fromEntries(this.#programs.flatMap((program) => {
       const { id } = program;
       const steps = stepsOf([program]);
-      const newest = done.map(({ reference, at }) => ({ activity: sessionOfReference(steps, reference)?.activity, at })).find(isVisit);
+      const newest = done.flatMap(({ reference, at }): Visit[] => {
+        const step = subjectOfReference(steps, reference);
+        return step === undefined ? [] : [{ activity: step.activity, at }];
+      })[0];
       const last = [visits[id], newest].filter((visit) => visit !== undefined).sort((a, b) => b.at - a.at)[0];
       return last === undefined ? [] : [[id, last.activity]];
     }));

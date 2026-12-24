@@ -1,17 +1,14 @@
 import type { Activity, Content, Evaluation as SourceEvaluation, Prompt as SourcePrompt } from "academic-content";
 import { readFigure, type FigureRequest } from "../src/figures/figures.ts";
-import type { Evaluation, Html, Moment, Prompt, StudySession } from "../src/study/study-session.ts";
+import { actsOf, piecesOf } from "../src/study/acts.ts";
+import type { Evaluation, Html, Moment, Prompt, Step, StudySession } from "../src/study/study-session.ts";
 import { bookReading } from "./book-reading.ts";
 import { checksOf, editionOf, helpOf, nameOf, promptReference, stepOf } from "./catalogue.ts";
 import { passages, renderBlock, renderInline } from "./markdown.ts";
 
 /** What a session needs to know of the program around it. */
-export interface Surroundings {
-  place: StudySession["place"];
-  optional: boolean;
+export interface Surroundings extends Pick<Step, "place" | "optional" | "note"> {
   steps: ReadonlySet<string>;
-  /** The colour of the cover of a book, the same in every step. */
-  coverOf: (title: string) => number;
   warn: (message: string) => void;
 }
 
@@ -25,15 +22,18 @@ export function buildSession(content: Content, activity: Activity, around: Surro
   // Without a text of ours, the questions to keep in mind while working still need a place to be asked.
   const ownText = intro !== undefined && (texts.length > 0 || guide.length > 0);
 
-  return {
+  const session = {
     activity: activity.id,
     title: activity.title,
+    lead: renderInline(activity.summary ?? activity.motivation ?? ""),
+    note: around.note,
+    skipIf: renderInline(activity.skipIf ?? ""),
     summary: renderInline(activity.summary ?? ""),
     motivation: renderBlock(activity.motivation ?? ""),
     optional: around.optional,
     place: around.place,
     prompts: { recall: prompts("recall"), try: prompts("try"), guide, close: prompts("close") },
-    reading: core.length > 0 ? bookReading(content, activity, core, around.coverOf) : ownText ? { kind: "text", intro: intro.html, passages: texts } : null,
+    reading: core.length > 0 ? bookReading(content, activity, core) : ownText ? { kind: "text" as const, intro: intro.html, passages: texts } : null,
     instructions: texts.length > 0 ? "" : renderBlock(activity.instructions ?? ""),
     evaluations: (activity.evaluations ?? []).map((id) => evaluationOf(content, id)),
     deliverables: (activity.deliverables ?? []).map(renderInline),
@@ -44,7 +44,7 @@ export function buildSession(content: Content, activity: Activity, around: Surro
         const { work, edition } = editionOf(content, resource.edition);
         return { name: work.title, note: renderInline(resource.note ?? ""), url: edition.url ?? null };
       }),
-      exercises: (activity.exercises ?? []).map((id) => content.exercises.get(id)?.title ?? id),
+      exercises: (activity.exercises ?? []).map((id) => ({ exercise: id, title: content.exercises.get(id)?.title ?? id })),
     },
     reference: {
       objectives: (activity.objectives ?? []).map(renderInline),
@@ -53,6 +53,20 @@ export function buildSession(content: Content, activity: Activity, around: Surro
       })),
       checks: checksOf(content, activity),
     },
+  };
+  return { ...session, acts: actsOf(session), pieces: piecesOf(session) };
+}
+
+/** What the index says of a session: nothing that has to be read there, and no answer. */
+export function stepOfSession({ activity, title, lead, note, skipIf, optional, place, acts, pieces, prompts, reading, evaluations }: StudySession): Step {
+  const asked = (all: readonly Prompt[]): Step["prompts"]["guide"] => all.map(({ reference, figure }) => ({ reference, figure }));
+  return {
+    activity, title, lead, note, skipIf, optional, place, acts, pieces,
+    prompts: { recall: asked(prompts.recall), try: asked(prompts.try), guide: asked(prompts.guide), close: asked(prompts.close) },
+    reading: reading === null ? null
+      : reading.kind === "text" ? { kind: "text", passages: reading.passages.map(({ name }) => ({ name })) }
+      : { kind: "book", books: reading.books.map(({ id, title: book, authors, cover }) => ({ id, title: book, authors, cover })), sections: reading.sections, leaves: reading.leaves, asked: reading.asked },
+    evaluations: evaluations.map(({ reference, later, questions }) => ({ reference, later, questions: asked(questions) })),
   };
 }
 

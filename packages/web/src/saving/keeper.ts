@@ -1,17 +1,17 @@
-import { stepsOf } from "../study/address.ts";
+import { problemsOf, stepsOf } from "../study/route.ts";
 import type { SessionEvent } from "../study/session-state.ts";
-import { advanceStudies, sessionOf, type Studies } from "../study/studies.ts";
-import type { Program, StudySession } from "../study/study-session.ts";
+import { advanceStudies, keyOf, referenceOf, sessionOf, type Studies } from "../study/studies.ts";
+import type { Program, Step, Subject } from "../study/study-session.ts";
 import { bringOver } from "./bring-over.ts";
 import { DeskMemory, type Lasts } from "./desk-memory.ts";
 import { isAnotherStudy, lastChange, loadStudy, NO_MARK, type Mark } from "./load.ts";
 import { Erased } from "./erased.ts";
 import { utcOffsetAt } from "./local-time.ts";
 import { isFact, Outbox, type Entry } from "./outbox.ts";
-import { apply, detailOf, isSame, missingFrom, nothingRecorded, subjectOf, textOf, valueOf, type Fact, type Moment, type Records, type Seen } from "./records.ts";
+import { apply, isOpening, isSame, isState, missingFrom, nameOfDetail, nothingRecorded, subjectOf, textOf, valueOf, type Fact, type Moment, type Records, type Seen } from "./records.ts";
 import type { RecordAnswer, Reply, StudyService } from "./service.ts";
 import { isRecord, PREFIX, readFrom, type Shelf } from "./shelf.ts";
-import { deskOf, factsOf, referenceOf, sessionFrom, sessionOfReference, textsOf } from "./translate.ts";
+import { deskOf, factsOf, sessionFrom, subjectOfReference, textsOf } from "./translate.ts";
 import { isBadMoment, PAUSES, Turns, type Pauses } from "./turns.ts";
 import { openingView, savingOf, type View, type Waiting } from "./view.ts";
 
@@ -39,7 +39,9 @@ const RELOADED = `${PREFIX}reloaded`;
  */
 export class Keeper {
   readonly #options: KeeperOptions;
-  readonly #sessions: readonly StudySession[];
+  readonly #steps: readonly Step[];
+  /** Everything that one can do something in. */
+  readonly #subjects: readonly Subject[];
   readonly #pauses: Pauses;
   readonly #turns: Turns;
   readonly #outbox: Outbox;
@@ -66,7 +68,8 @@ export class Keeper {
 
   constructor(options: KeeperOptions) {
     this.#options = options;
-    this.#sessions = stepsOf(options.programs);
+    this.#steps = stepsOf(options.programs);
+    this.#subjects = [...this.#steps, ...problemsOf(options.programs)];
     this.#pauses = options.pauses ?? PAUSES;
     this.#turns = new Turns(this.#pauses);
     this.#outbox = new Outbox(options.shelf);
@@ -124,20 +127,20 @@ export class Keeper {
   }
 
   /** Something that the person did. */
-  record(session: StudySession, event: SessionEvent): void {
+  record(session: Subject, event: SessionEvent): void {
     const { studies } = this.#view;
     // Later than everything that the service has of the step, also if the clock of the other device was ahead. What only waits
     // does not count: it can have the time of a clock that was wrong, which the service refuses. What this tab did is in #lastAt.
     const { restarts, details } = this.#records;
     const latest = Math.max(restarts[referenceOf(session)] ?? 0, ...textsOf(session, this.#records).map((text) => text.at),
-      ...details.filter(({ reference }) => sessionOfReference([session], reference) !== undefined).map((detail) => detail.at));
+      ...details.filter(({ reference }) => subjectOfReference([session], reference) !== undefined).map((detail) => detail.at));
     const at = Math.max((this.#options.now ?? Date.now)(), this.#lastAt + 1, latest + 1);
     const before = sessionOf(session, studies);
     const next = advanceStudies(session, studies, event, at);
     const after = sessionOf(session, next);
     if (after === before) return;
     this.#lastAt = at;
-    const lasts = event.type === "enter" ? this.#visited(session, at) : this.#view.lasts;
+    const lasts = event.type === "enter" && "activity" in session ? this.#visited(session, at) : this.#view.lasts;
     if (this.#isAlone) return this.#show({ studies: next, lasts });
 
     const known = this.#overlay();
@@ -223,16 +226,16 @@ export class Keeper {
       const { fact, at } = seen;
       const known = this.#overlay();
       if (this.#isFromBefore(seen, known)) continue;
-      if (fact.field === "session" && fact.detail === "answer") {
+      if (fact.field === "session" && isOpening(fact.detail)) {
         this.#add(fact, momentOf(seen), null);
         continue;
       }
       if (fact.field === "session") {
-        const there = detailOf(known, fact.detail, fact.reference);
+        const there = known.details.find((each) => nameOfDetail(each) === nameOfDetail(fact));
         if (there === undefined) unsure.push(seen);
         if (there === undefined || there.at > at) continue;
       }
-      if ((fact.field === "activity" || fact.field === "reading") && valueOf(known, fact) !== null) continue;
+      if ((isState(fact) || fact.field === "reading") && valueOf(known, fact) !== null) continue;
       if (fact.field !== "writing") this.#add(fact, this.#tick(), null);
       else this.#add(textOf(known, fact.writing) === undefined ? fact : { ...fact, writing: crypto.randomUUID() }, momentOf(seen), null);
     }
@@ -245,7 +248,7 @@ export class Keeper {
       if (time === "lost" || time > at) continue;
       // While it was asked, the person can have gone on.
       const known = this.#overlay();
-      if (this.#isFromBefore(seen, known) || (fact.field === "session" && detailOf(known, fact.detail, fact.reference) !== undefined)) continue;
+      if (this.#isFromBefore(seen, known) || valueOf(known, fact) !== null) continue;
       if (this.#queue().some((entry) => subjectOf(entry.fact) === subjectOf(fact))) continue;
       this.#add(fact, this.#tick(), null);
       hasAdded = true;
@@ -342,11 +345,11 @@ export class Keeper {
   #rebuild(change: Partial<View> = {}): void {
     const records = this.#isOtherContent() ? withoutWordings(this.#overlay()) : this.#overlay();
     const studies: Record<string, Studies[string]> = {};
-    for (const session of this.#sessions) {
-      const [desk, state] = [this.#desk.of(session), records.activities[referenceOf(session)]];
+    for (const session of this.#subjects) {
+      const [desk, state] = [this.#desk.of(session), records.activities[referenceOf(session)] ?? records.problems[referenceOf(session)]];
       const shown = sessionFrom(session, records, desk);
-      const hasTexts = shown.begun || shown.unplaced.length + shown.earlier.length > 0;
-      if (state !== undefined || desk !== null || hasTexts || shown.act !== null) studies[session.activity] = { ...shown, erased: this.#erased.of(session, records) };
+      const hasTexts = shown.begun || shown.hints > 0 || shown.unplaced.length + shown.earlier.length > 0;
+      if (state !== undefined || desk !== null || hasTexts || shown.act !== null) studies[keyOf(session)] = { ...shown, erased: this.#erased.of(session, records) };
     }
     this.#show({ studies, lasts: this.#desk.lasts(records), ...this.#situation(), ...change });
   }
@@ -358,19 +361,20 @@ export class Keeper {
     const isBroken = !this.#isLost && this.#turns.isTooMuch;
     const saving = savingOf({ isAlone: this.#isAlone, waiting, isShelfFull, isShelfSilent, isBroken, isLost: this.#isLost, isFailing: this.#turns.isFailing, isRecovering });
     const left = this.#left().flatMap(({ fact }) => (fact.field === "writing" && fact.value !== null
-      ? [{ activity: this.#activityOf(fact.reference), about: fact.reference, text: fact.value.text }] : []));
+      ? [{ activity: this.#keyOfReference(fact.reference), about: fact.reference, text: fact.value.text }] : []));
     return { waiting, left, saving, isShelfFull, isShelfSilent, isBroken };
   }
 
   #waiting(): Waiting[] {
     const known = this.#queue().map(({ id, fact, problem }) => ({
-      id, problem, activity: this.#activityOf(fact.reference), about: fact.reference, text: fact.field === "writing" ? fact.value?.text ?? null : null,
+      id, problem, activity: this.#keyOfReference(fact.reference), about: fact.reference, text: fact.field === "writing" ? fact.value?.text ?? null : null,
     }));
     return [...known, ...this.#outbox.unreadable().map(({ id, raw }) => ({ id, problem: "unreadable", activity: null, about: "", text: raw }))];
   }
 
-  #activityOf(reference: string): string | null {
-    return sessionOfReference(this.#sessions, reference)?.activity ?? null;
+  #keyOfReference(reference: string): string | null {
+    const subject = subjectOfReference(this.#subjects, reference);
+    return subject === undefined ? null : keyOf(subject);
   }
 
   /** What was in view and the study that is there now does not have. */
@@ -389,16 +393,16 @@ export class Keeper {
   }
 
   /** The last activity of each program, with this one. */
-  #visited(session: StudySession, at: number): Lasts {
-    const program = this.#desk.programOf(session);
+  #visited({ activity }: Step, at: number): Lasts {
+    const program = this.#desk.programOf(activity);
     if (program === null) return this.#view.lasts;
-    if (!this.#isAlone) this.#desk.visit(program, { activity: session.activity, at });
-    return { ...this.#view.lasts, [program]: session.activity };
+    if (!this.#isAlone) this.#desk.visit(program, { activity, at });
+    return { ...this.#view.lasts, [program]: activity };
   }
 
   #bringOver(): void {
     bringOver({
-      sessions: this.#sessions, shelf: this.#options.shelf, outbox: this.#outbox, desk: this.#desk,
+      steps: this.#steps, shelf: this.#options.shelf, outbox: this.#outbox, desk: this.#desk,
       recorded: () => this.#records, overlaid: () => this.#overlay(), add: (fact) => { this.#add(fact, this.#tick(), null); },
     });
   }
@@ -451,13 +455,13 @@ export class Keeper {
   /** Whether it is a detail of a session from before its step was begun again: it does not count any more. */
   #isFromBefore({ fact, at }: Seen, { restarts }: Records): boolean {
     if (fact.field !== "session") return false;
-    const session = sessionOfReference(this.#sessions, fact.reference);
+    const session = subjectOfReference(this.#subjects, fact.reference);
     return session !== undefined && at <= (restarts[referenceOf(session)] ?? 0);
   }
 
   /** Whether another device began again a step that has something written, which now is in another place. */
   #wasBegunAgain({ restarts }: Records): boolean {
-    return this.#sessions.some((session) => {
+    return this.#subjects.some((session) => {
       const [now, before] = [restarts[referenceOf(session)] ?? 0, this.#records.restarts[referenceOf(session)] ?? 0];
       return now > before && textsOf(session, this.#overlay()).some(({ at }) => at > before && at <= now);
     });
@@ -470,7 +474,7 @@ export class Keeper {
    */
   async #yieldToNewer(): Promise<boolean> {
     for (const { id, fact, base } of this.#queue()) {
-      if (fact.field === "writing" || fact.field === "succession" || (fact.field === "activity" && fact.value?.status === "pending")) continue;
+      if (fact.field === "writing" || fact.field === "succession" || (isState(fact) && fact.value?.status === "pending")) continue;
       const there = valueOf(this.#records, fact);
       if (isSame(there, base) || isSame(there, fact.value)) continue;
       const time = await this.#timeOf(fact);
@@ -573,7 +577,7 @@ export class Keeper {
     }
     this.#turns.attended();
     const later = this.#queue().find((other) => other.id !== entry.id && subjectOf(other.fact) === subjectOf(entry.fact));
-    if (later !== undefined && entry.fact.field !== "activity" && !this.#outbox.isApart({ ...entry, problem: answer.code }, later)) {
+    if (later !== undefined && !isState(entry.fact) && !this.#outbox.isApart({ ...entry, problem: answer.code }, later)) {
       // The next version of the same thing takes its place. This one was not stored, so what there was before is still there.
       this.#outbox.save({ ...later, base: entry.base, basedOn: entry.basedOn });
       this.#take(entry.id);
@@ -620,7 +624,7 @@ export class Keeper {
     for (const later of this.#queue()) {
       if (!later.wasSent && later.fact.field === "writing" && later.fact.writing === fact.writing) this.#outbox.save({ ...later, fact: { ...later.fact, writing } });
     }
-    const session = sessionOfReference(this.#sessions, fact.reference);
+    const session = subjectOfReference(this.#subjects, fact.reference);
     const desk = session === undefined ? null : this.#desk.of(session);
     if (session !== undefined && desk !== null) {
       this.#desk.keep(session, { ...desk, chosen: Object.fromEntries(Object.entries(desk.chosen).map(([about, name]) => [about, name === fact.writing ? writing : name])) });

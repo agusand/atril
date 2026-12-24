@@ -11,9 +11,11 @@ import type { View } from "./saving/view.ts";
 import { Header } from "./shell/Header.tsx";
 import type { Mood } from "./shell/mood.ts";
 import { Screen } from "./shell/Screen.tsx";
-import { addressOfBook, addressOfStage, LIBRARY, ROUTE, stepsOf, type Place } from "./study/address.ts";
+import { addressOfBook, addressOfStage, LIBRARY, ROUTE, type Place } from "./study/address.ts";
+import { standingOf } from "./study/home.ts";
+import { stepsOf } from "./study/route.ts";
 import { ribbonsOf, stageOf } from "./study/shelves.ts";
-import { nextStep } from "./study/studies.ts";
+import { progressOf } from "./study/studies.ts";
 import type { LibraryBook, Program } from "./study/study-session.ts";
 import { texts } from "./texts.ts";
 
@@ -22,11 +24,11 @@ interface Props {
   library: readonly LibraryBook[];
   /** The one that is open. */
   program: Program;
-  place: Exclude<Place, { screen: "step" }>;
+  place: Exclude<Place, { screen: "step" | "problem" }>;
   view: View;
   keeper: Keeper;
   navigation: Pick<Navigation, "linkTo" | "goTo" | "title">;
-  links: { toHome: Link } & Pick<HomeProps, "toRoute" | "linkToStep">;
+  links: { toHome: Link } & Pick<HomeProps, "toRoute" | "linkToStep" | "linkToProblem">;
   mood: Mood;
   onSwitchMood: () => void;
   onChoose: (program: string) => void;
@@ -42,11 +44,12 @@ const headings = { home: null, route: texts.ruta.title, library: texts.bibliotec
 export function Outside({ programs, library, program, place, view, keeper, navigation, links, mood, onSwitchMood, onChoose, notices }: Props): JSX.Element {
   const { studies, lasts, copies } = view;
   const { linkTo, goTo, title } = navigation;
-  const { toHome, toRoute, linkToStep } = links;
+  const { toHome, toRoute, linkToStep, linkToProblem } = links;
   const { screen } = place;
   const last = lasts[program.id] ?? null;
-  const next = nextStep(stepsOf([program]), studies, last);
-  const home = { program, studies, last, linkToStep, toRoute, away: copies === null ? null : awayOf(copies) };
+  const { step } = standingOf(stepsOf([program]), studies, last);
+  const next = step === null ? null : { step, started: progressOf(step, studies) === "started" };
+  const home = { program, studies, last, linkToStep, linkToProblem, toRoute, away: copies === null ? null : awayOf(copies) };
   const ribbons = ribbonsOf(programs, studies, lasts);
   const linkToStage = (owner: string, stage: string): Link => linkTo(addressOfStage(owner, stage), screen === "route" ? "stay" : "forward");
   const linkToBook = (book: string): Link => linkTo(addressOfBook(book), screen === "library" ? "stay" : "forward");
@@ -67,7 +70,7 @@ export function Outside({ programs, library, program, place, view, keeper, navig
           {screen === "home" && copies !== null && <CopiesNote copies={copies} keeper={keeper} />}
           {screen !== "library" && <Programs programs={programs} active={program} onChoose={choose} />}
           {place.screen === "library" ? <Library programs={programs} library={library} ribbons={ribbons} open={place.book} linkToBook={linkToBook} linkToStep={linkToStep} linkToStage={linkToStage} onClose={() => goTo(LIBRARY, "stay")} title={title} />
-            : place.screen === "route" ? <Route program={program} library={library} ribbons={ribbons} studies={studies} current={next?.step ?? null} here={stage} open={place.stage ?? stage} linkToStage={(id) => linkToStage(program.id, id)} linkToStep={linkToStep} linkToBook={linkToBook} title={title} />
+            : place.screen === "route" ? <Route program={program} library={library} ribbons={ribbons} studies={studies} current={next?.step ?? null} here={stage} open={place.stage ?? stage} linkToStage={(id) => linkToStage(program.id, id)} linkToStep={linkToStep} linkToProblem={linkToProblem} linkToBook={linkToBook} onMark={(each, event) => keeper.record(each, event)} title={title} />
             : <Home {...home} title={title} />}
         </>
       </Screen>

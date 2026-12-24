@@ -14,7 +14,7 @@ export function Career({ program, described = false, toRoute }: { program: Progr
       <h2>{texts.inicio.career}</h2>
       {described && <Rich as="p" html={program.description} />}
       <div className="stages" aria-hidden="true">{trunk.map(({ id }) => <i key={id} data-ready={ready.some((stage) => stage.id === id) || undefined} />)}</div>
-      <p>{described ? texts.inicio.stageOf(trunk.length, ready) : texts.inicio.written(trunk.length, ready)}</p>
+      <p>{texts.inicio.written(trunk.length, ready)}</p>
       <a className="tool" {...toRoute}><Icon name="route" /><span>{texts.toRoute}</span></a>
     </section>
   );

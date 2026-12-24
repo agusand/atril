@@ -1,12 +1,13 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:18@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:18@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0018: Leave the home without a state for a program that has no written steps
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: revoked
+- Reason: Its condition is over: a program can now be only a plan, and the home says so instead of saying that every step is done.
+- Revision: 2
 
 ## Context
 
@@ -55,7 +56,7 @@ No policy applies: No listed policy governs which content states a screen must p
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent review-architect-my17ub4g-4b-ai2n
+- Recorded by: agent el-gentleman
 - Source: manual
 
 ## Reconsideration

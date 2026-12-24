@@ -12,7 +12,7 @@ const KEPT = 3;
 const parts: Readonly<Record<string, readonly string[]>> = {
   "academic-content": ["packages/academic-content"],
   server: ["packages/server", "packages/academic-content"],
-  web: ["packages/web", "packages/server", "packages/academic-content", "content", "docs/curriculum"],
+  web: ["packages/web", "packages/server", "packages/academic-content", "content"],
   deploy: ["deploy", "packages/server", "packages/academic-content", "content"],
 };
 const EVERYWHERE = ["package-lock.json", "tsconfig.base.json"];
@@ -27,7 +27,7 @@ const LEFT_OUT = new Set(["node_modules", "test", "dist"]);
 const ONLY_TO_COMPILE = /\.(?:[cm]?ts|map)$/;
 
 /** What goes into a release, or decides what goes. Changes in the rest say nothing of it. */
-export const RELEASED = ["deploy/src", "content", "docs/curriculum", "packages", "package.json", "package-lock.json", "tsconfig.base.json", ":(exclude,glob)packages/*/test/**", ":(exclude)packages/*/README.md"];
+export const RELEASED = ["deploy/src", "content", "packages", "package.json", "package-lock.json", "tsconfig.base.json", ":(exclude,glob)packages/*/test/**", ":(exclude)packages/*/README.md"];
 
 export interface Assembly {
   repository: string;

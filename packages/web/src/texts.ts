@@ -2,7 +2,8 @@ import type { Away } from "./saving/copies-state.ts";
 import type { Notice, Saving } from "./saving/view.ts";
 import type { Act } from "./study/acts.ts";
 import type { Standing } from "./study/home.ts";
-import type { LibraryBook, Prompt, Relation, Remark, StageKind } from "./study/study-session.ts";
+import type { Mark, ProblemStanding } from "./study/route.ts";
+import type { Prompt, Relation, Remark, StageKind } from "./study/study-session.ts";
 
 /** Everything the interface says. What belongs to an activity comes from the content, never from here. */
 const decimal = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -83,6 +84,13 @@ const problems: Readonly<Record<string, string>> = {
 
 interface StageName { number: number; title: string }
 const howMany = (stages: number): string => (stages === 1 ? "Es una sola etapa." : `Son ${number(stages)} etapas.`);
+/** Which stages can be studied, by their numbers. */
+const written = (stages: number, ready: readonly StageName[]): string => {
+  if (stages === ready.length) return howMany(stages);
+  const rest = stages - ready.length === 1 ? "La otra todavía es un plan" : "Las demás todavía son un plan";
+  if (ready.length === 0) return `${howMany(stages)} Todavía no hay ninguna escrita: es un plan, con lo que se lee en cada una.`;
+  return `${howMany(stages)} Podés estudiar ${list.format(ready.map((stage) => `la ${stage.number}`))}. ${rest}, con lo que se lee en cada una.`;
+};
 
 const relations = {
   strict: "Hace falta antes", recommended: "Ayuda", "acquired-during": "Se aprende acá", "deepened-later": "Vuelve más adelante", review: "Conviene repasarlo",
@@ -127,7 +135,6 @@ export const texts = {
   page: (n: number) => `pág. ${n}`,
   pages: (from: number, to: number) => `págs. ${from} a ${to}`,
   onPage: (n: number) => `la página ${n}`,
-  sections: (count: number, names: string) => `${count === 1 ? "sección" : "secciones"} ${names}`,
   toRead: (what: string) => `Para hoy: ${what}`,
   stepNumber: (n: number) => `Paso ${n}`,
   step: (n: number, total: number) => `Paso ${n} de ${total}`,
@@ -139,8 +146,9 @@ export const texts = {
 
   inicio: {
     programs: "Programas",
-    standing: { first: "Empezá por acá", resume: "Donde quedaste", next: "Lo que sigue", done: "Hasta acá está escrito" } as const satisfies Record<Standing["kind"], string>,
+    standing: { first: "Empezá por acá", resume: "Donde quedaste", next: "Lo que sigue", done: "Hasta acá está escrito", unwritten: "Todavía es un plan" } as const satisfies Record<Standing["kind"], string>,
     how: (acts: readonly Act[], reading: Reading) => `Así va una sesión: ${list.format(acts.flatMap((act) => ways(reading)[act] ?? []))}. Podés parar donde quieras.`,
+    howLight: "Sentate con el libro y leé. Cuando termines, marcala como leída.",
     readUntil: (place: string, last: string) => `Vas por ${place}, y la lectura llega hasta ${last}.`,
     readAll: (last: string) => `Leíste hasta el final, ${last}.`,
     missing: (acts: readonly Act[]) => `Te falta ${list.format(acts.flatMap((act) => pending[act] ?? []))}.`,
@@ -150,22 +158,21 @@ export const texts = {
     wrote: (step: string | null) => (step === null ? "Escribiste" : `Escribiste en «${step}»`),
     finished: "Terminaste",
     after: "Después",
+    leftOpen: "Lo que dejaste empezado",
+    toClose: "Para cerrar una fase",
     career: "La carrera entera",
-    /** Next to the description of the program, which already says what is written. */
-    stageOf: (stages: number, ready: readonly StageName[]) => (stages === ready.length ? howMany(stages) : `Es la etapa ${list.format(ready.map((stage) => String(stage.number)))} de ${stages}.`),
-    written: (stages: number, ready: readonly StageName[]) =>
-      stages === ready.length ? howMany(stages)
-        : `Son ${number(stages)} etapas. Por ahora podés estudiar en ${number(ready.length) === "un" ? "una" : number(ready.length)}: ${list.format(ready.map((stage) => `la ${stage.number}, ${stage.title}`))}. ${stages - ready.length === 1 ? "La otra todavía no está escrita" : "Las demás todavía no están escritas"}.`,
+    written,
     start: "Empezar",
     goOn: (act: Act, place: string | null) => (act === "leer" && place !== null ? `Seguir en ${place}` : resumes[act]),
     allDone: "Terminaste todos los pasos",
     allDoneWhat: "Es todo lo que está escrito por ahora. Podés volver a cualquiera.",
+    unwritten: "Todavía no hay nada para estudiar acá",
+    unwrittenWhat: "Este programa es un plan. En el recorrido está qué se lee en cada etapa, en qué orden y para qué.",
   },
   ruta: {
     title: "Recorrido",
     open: "Están en este orden por lo que cada una le da a la siguiente. Podés entrar a cualquiera.",
-    written: (stages: number, ready: readonly StageName[]) => (stages === ready.length ? howMany(stages)
-      : `Son ${number(stages)} etapas. ${ready.length === 0 ? "Todavía no hay ninguna para estudiar acá" : `Por ahora podés estudiar acá la ${list.format(ready.map((stage) => String(stage.number)))}`}. ${stages - ready.length === 1 ? "La otra todavía no está escrita" : "Las demás todavía no están escritas"}: tocá cualquiera para ver para qué es.`),
+    written,
     kinds: { destination: "Después del tronco", branch: "Ramas" },
     kindsWhat: { destination: "Hacia las fronteras, una detrás de otra.", branch: "Para cuando te den ganas. Ninguna hace falta para seguir." },
     place: (kind: StageKind, n: number, total: number) => ({ trunk: `Etapa ${n} de ${total}`, destination: `Después del tronco, ${n} de ${total}`, branch: "Una rama" })[kind],
@@ -176,34 +183,45 @@ export const texts = {
     leadsTo: "Te prepara para",
     reading: "Qué se lee, en orden",
     unsure: "La numeración de los capítulos está sin confirmar.",
+    whole: "Entero",
+    toConsult: "Para consultar, si te hace falta.",
+    remarks: { skippable: "Podés saltear", attention: "Mirá bien" },
+    phase: (n: number) => `Fase ${n}`,
+    outcome: "Al terminar",
+    phasePlanned: "Todavía no está escrita.",
+    changes: { new: (book: string) => `Abrí ${book}`, back: (book: string) => `Volvé a ${book}` },
+    skipIf: "Podés saltearla si",
+    closing: "El problema que la cierra",
+    noClosing: "El problema que la cierra todavía no está escrito.",
+    marks: { read: "Ya la leí", known: "Ya lo sé", pending: "Dejarla pendiente" } as const satisfies Record<Mark, string>,
+    leaveOut: "Saltearla",
+    markOf: (mark: string, title: string) => `${mark}: ${title}`,
+    phaseRead: "Marcar leída toda la fase",
     books: "Sus libros",
-    goOn: (n: number, started: boolean) => `${started ? "Seguir con" : "Empezar"} el paso ${n}`,
     text: "Un texto nuestro, para leer acá.",
     optional: "Optativo.",
-    progress: { started: "Empezado.", closed: "Terminado." },
+    progress: { started: "Empezado.", closed: "Terminado.", skipped: "Salteado." },
+    read: "Leída.",
+    problem: { untouched: "Sin empezar.", started: "Empezado.", postponed: "Para después.", done: "Hecho." } as const satisfies Record<ProblemStanding, string>,
   },
   biblioteca: {
     title: "Biblioteca",
-    open: "Cada libro está en las etapas que lo leen. Los que vuelven, están más de una vez.",
-    what: (books: number) => `Son los ${books} libros y apuntes de tu recorrido, en el orden en que se leen.`,
+    open: "Cada libro está una vez. Tocalo para ver qué capítulos se leen, y en qué etapas.",
+    what: (books: number) => `Son los ${books} libros, apuntes y artículos de tu recorrido, en el orden en que se leen.`,
     reading: "Estás leyendo",
     byPage: (page: number | null) => (page === null ? "" : `, por la página ${page}`),
     isWritten: "Se estudian acá",
     isPlanned: "Los nombra el plan",
-    spine: (title: string, authors: string, page: number | null | undefined) => `${title}${authors === title ? "" : `, ${authors}`}${page === null || page === undefined ? "" : `. Vas por la página ${page}`}`,
+    spine: (title: string, authors: string, page: number | null | undefined) => `${title}${authors === "" ? "" : `, ${authors}`}${page === null || page === undefined ? "" : `. Vas por la página ${page}`}`,
     toConsult: "Tuyos, para consultar",
     goOn: (page: number | null) => (page === null ? "Seguir leyendo" : `Seguir en la página ${page}`),
-    noTitle: "Falta anotar el título completo.",
+    titleUnsure: "El título está sin confirmar: fijate en la tapa.",
     own: "Lo tenés",
     maybeOwn: "Creemos que lo tenés",
     look: "Fijate en tu ejemplar:",
     copy: "Qué ejemplar se supone",
-    uses: "Dónde lo usás",
-    stages: "En qué etapas se lee",
-    chapters: {
-      checked: "Los capítulos se eligieron con el índice a la vista.", partly: "Una parte de los capítulos está sin confirmar.",
-      "second-hand": "Los capítulos salen de un listado de otros: conviene confirmarlos.", unchecked: "Los capítulos están sin confirmar.",
-    } as const satisfies Record<NonNullable<LibraryBook["chapters"]>, string>,
+    uses: "Qué se lee, y en qué etapas",
+    use: (what: string, program: string | null) => [what === "" ? "Entero" : what, program].filter(Boolean).join(" · "),
     errata: "Erratas conocidas",
     printings: (range: Remark["printings"]) => (range === null ? "En cualquier ejemplar" : `Sólo${printings(range).replace(/^, /, " ")}`),
     beforeBuying: "Lo nombra el plan de la carrera, sin haberlo revisado entero. Confirmá título y edición antes de comprarlo.",
@@ -325,12 +343,59 @@ export const texts = {
     next: "Lo que sigue",
     last: "Terminaste todos los pasos que hay por ahora.",
     optional: "Si te quedaste con ganas",
-    exercise: (name: string) => `Hay un ejercicio, «${name}». Todavía no se puede abrir acá.`,
+    exercise: "Un problema en papel:",
+    skipped: "La marcaste como sabida, sin leerla.",
     reopen: "Volver a este paso",
     startAgain: "Empezarlo de nuevo",
     willErase: "Empieza en blanco. Lo que escribiste no se borra: queda en «Lo que escribiste antes», junto a la notación y las fuentes.",
     erase: "Empezar de nuevo",
     keep: "No, dejarlo como está",
+  },
+  lectura: {
+    read: "Qué leer",
+    skip: "Podés saltearla si",
+    optional: "Es optativa.",
+    more: "Si te quedaste con ganas",
+    progress: { untouched: "Sentate con el libro. Cuando termines, marcala.", started: "La tenés empezada.", closed: "Ya la leíste.", skipped: "La salteaste." },
+    following: (title: string) => `Seguir: ${title}`,
+  },
+  problema: {
+    closes: (phase: string) => `Cierra la fase «${phase}»`,
+    loose: "Un problema en papel",
+    materials: "Qué tener a mano",
+    time: "Cuánto lleva",
+    where: "El enunciado está en el libro:",
+    hints: "Pistas",
+    hint: (n: number, total: number) => `Ver la pista ${n} de ${total}`,
+    hintNumber: (n: number) => `Pista ${n}`,
+    label: "Qué te dio, o dónde te trabaste",
+    placeholder: "Llegué a…",
+    solution: "La solución",
+    sealed: "Está acá cuando la quieras. Anotá primero lo tuyo.",
+    open: "Ver la solución",
+    none: "Todavía no tiene una solución escrita.",
+    reasoning: "Cómo se llega",
+    criteria: "Una buena respuesta tiene",
+    mistakes: "Errores frecuentes",
+    brings: "Qué junta",
+    check: "Quién la comprobó",
+    further: "Para ir más lejos",
+    openFurther: "Ver a dónde lleva",
+    openQuestion: "Es una pregunta abierta.",
+    judge: "¿Cómo te fue?",
+    judgements: { understood: "Lo entendí", review: "Quiero repasarlo" },
+    earlier: "Lo que escribiste antes",
+    standing: { untouched: "Se hace en papel, con tiempo.", started: "Lo tenés empezado.", postponed: "Lo dejaste para después.", done: "Ya lo hiciste." } as const satisfies Record<ProblemStanding, string>,
+    postpone: "Dejarlo para después",
+    done: "Ya lo hice",
+    again: "Empezarlo de nuevo",
+    pending: "Dejarlo pendiente",
+  },
+  loading: {
+    lost: "No puedo abrir esto",
+    lostWhat: "No llegó lo que hace falta para mostrarlo. Puede ser la conexión, o que haya una versión nueva de Atril. Lo que escribiste está guardado.",
+    ifItGoesOn: "Si sigue así, cargá la página de nuevo.",
+    retry: "Probar de nuevo",
   },
   saving: {
     title: "Dónde se guarda",

@@ -17,13 +17,16 @@ import "./styles/finish.css";
 import "./styles/route.css";
 import "./styles/library.css";
 import "./styles/home.css";
+import "./styles/problem.css";
 import "./styles/saving.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import programs, { contentFingerprint, library } from "virtual:study-programs";
+import programs, { contentFingerprint, library, problems, sessions } from "virtual:study-programs";
 import { App } from "./App.tsx";
 import { keepInBrowser } from "./saving/in-browser.ts";
+import { Contents } from "./study/contents.ts";
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("index.html has no #root.");
-createRoot(root).render(<StrictMode><App programs={programs} library={library} keeper={keepInBrowser(programs, contentFingerprint)} /></StrictMode>);
+const contents = { sessions: new Contents(sessions), problems: new Contents(problems) };
+createRoot(root).render(<StrictMode><App programs={programs} library={library} contents={contents} keeper={keepInBrowser(programs, contentFingerprint)} /></StrictMode>);

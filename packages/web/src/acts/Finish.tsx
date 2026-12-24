@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type JSX } from "react";
 import { BesideBooks } from "../shell/Book.tsx";
-import { indexOfPlace, labelOfPlace, nameOfPlace } from "../shell/places.ts";
+import { labelOfPlace, nameOfPlace } from "../shell/places.ts";
 import { Icon } from "../shell/Icon.tsx";
 import { Rich } from "../shell/Rich.tsx";
 import { actsOf } from "../study/acts.ts";
-import { placesOf, type Judgement } from "../study/session-state.ts";
+import { indexOfPlace, placesOf, type Judgement } from "../study/session-state.ts";
 import type { Prompt, StudySession } from "../study/study-session.ts";
 import { Reworded } from "../saving/Reworded.tsx";
 import { texts } from "../texts.ts";
@@ -60,7 +60,7 @@ function Stopping({ session, state, dispatch, title }: ActProps): JSX.Element {
   );
 }
 
-function Closed({ session, state, dispatch, linkTo, linkToStep, next, title }: ActProps): JSX.Element {
+function Closed({ session, state, dispatch, linkTo, linkToStep, linkToProblem, next, title }: ActProps): JSX.Element {
   const { place, judgement } = state;
   const name = nameOfPlace(session, place);
   const back = linkTo(actsOf(session).includes("leer") ? "leer" : actsOf(session)[0] ?? "terminar");
@@ -69,16 +69,16 @@ function Closed({ session, state, dispatch, linkTo, linkToStep, next, title }: A
     <article className="sheet folded closed arriving">
       <div>
         <h1 ref={title} tabIndex={-1}>{words.closed}</h1>
-        <p className="lead">{name !== null && (state.closed === "whole" ? words.finished(name) : words.stopped(name))} {judgement !== null && words.judged[judgement]}</p>
+        <p className="lead">{state.closed === "skipped" ? words.skipped : name !== null && (state.closed === "whole" ? words.finished(name) : words.stopped(name))} {judgement !== null && words.judged[judgement]}</p>
         <Stayed session={session} state={state} />
       </div>
       <div className="onward">
         {state.closed === "halfway" && <p className="lead">{words.stillOpen}</p>}
-        {state.closed === "whole" && next === null && <p className="lead">{words.last}</p>}
-        {state.closed === "whole" && next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...linkToStep(next.activity)}>{next.title} <Icon name="forward" /></a></p></section>}
+        {state.closed !== "halfway" && next === null && <p className="lead">{words.last}</p>}
+        {state.closed !== "halfway" && next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...linkToStep(next.activity)}>{next.title} <Icon name="forward" /></a></p></section>}
         {(optional.length > 0 || exercises.length > 0) && <section><h2>{words.optional}</h2>
           {optional.map(({ name: work, note, url }) => <p key={work}>{url === null ? <strong lang="en">{work}</strong> : <a href={url} rel="noreferrer" lang="en">{work}</a>}. <Rich as="span" html={note} /></p>)}
-          {exercises.map((exercise) => <p key={exercise}>{words.exercise(exercise)}</p>)}
+          {exercises.map(({ exercise, title: problem }) => <p key={exercise}>{words.exercise} <a {...linkToProblem(exercise)}>{problem}</a></p>)}
         </section>}
         <section className="again">
           <a className="tool" {...back} onClick={(event) => { dispatch({ type: "reopen" }); back.onClick(event); }}><Icon name="back" /><span>{words.reopen}</span></a>

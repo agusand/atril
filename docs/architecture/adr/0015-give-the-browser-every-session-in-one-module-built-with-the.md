@@ -1,12 +1,13 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:15@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:15@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0015: Give the browser every session in one module built with the application
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: revoked
+- Reason: It no longer scales with 58 readings and 11 problems: the application starts with the outline and the books, and each session and problem is a module loaded when it is opened.
+- Revision: 2
 
 ## Context
 
@@ -56,7 +57,7 @@ The initial load and the time of a rebuild grow linearly with the content. It ha
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent review-architect-my13k56d-3k-kjqu
+- Recorded by: agent el-gentleman
 - Source: manual
 
 ## Reconsideration

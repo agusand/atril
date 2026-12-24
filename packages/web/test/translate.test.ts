@@ -6,7 +6,7 @@ import { advance, type SessionEvent } from "../src/study/session-state.ts";
 import type { StudySession } from "../src/study/study-session.ts";
 import { contentOf, get, sessionsOf } from "./repository.ts";
 
-let sessions: Map<string, StudySession>;
+let sessions: ReadonlyMap<string, StudySession>;
 before(async () => { ({ sessions } = sessionsOf(await contentOf("content"))); });
 
 /** What there is recorded after something that the person did, and what it was. */
