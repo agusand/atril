@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.travelling-waves
+type: reading
+title: Ondas viajeras
+motivation: Muchos osciladores acoplados se vuelven un medio continuo.
+resources:
+  - edition: king-vibrations-and-waves/first
+    parts: [ch05]

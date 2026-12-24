@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.jupiter-flyby
+title: La sonda que le roba velocidad a Júpiter
+origin: original
+materials: [Papel y lápiz]
+time: 'Entre 3 y 5 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  Una sonda de 800 kg se acerca a Júpiter. Lejos de él, y vista desde el Sol, va a 6 km/s en la dirección en que se mueve Júpiter y a 9 km/s de costado, alejándose del Sol. Júpiter va a 13,1 km/s. La sonda pasa cerca sin tocar nada ni encender motores, y se aleja.
+
+  El encuentro dura poco: mientras tanto, tomá la velocidad de Júpiter como una recta e ignorá al Sol. **Vista desde Júpiter**, la dirección de la sonda giró 90° hacia el lado en que él avanza. A esa distancia del Sol hace falta ir a 18,5 km/s para escaparse para siempre. La masa de Júpiter es $1{,}90\times10^{27}$ kg.
+
+  1. Vista desde Júpiter, ¿con qué velocidad llega la sonda y con cuál se va? ¿Por qué el valor no cambia, aunque Júpiter la atraiga todo el tiempo?
+  2. Visto desde el Sol, ¿con qué velocidad sale? ¿Podía escaparse antes? ¿Y ahora?
+  3. ¿Cuánta energía ganó, y quién la pagó? Calculá cuánto cambió la velocidad de Júpiter.
+  4. Uno desde Júpiter dice que no cambió ninguna rapidez. Otro desde el Sol dice que la sonda se aceleró. ¿Quién tiene razón? Mostrá de qué depende la ganancia y por qué un planeta quieto no serviría.
+  5. Con esa misma llegada, pero otro giro, ¿cuál es la mayor velocidad con que podría salir? ¿Y la menor? ¿Para qué querrías la menor?
+prerequisites:
+  - { target: activity:physics.momentum-conservation, relation: strict, note: 'Momento, choques, mirar desde otro sistema.' }
+  - { target: activity:physics.vectors-in-physics, relation: strict, note: 'Vectores, producto escalar.' }
+  - { target: activity:math.vectors-and-dot-product, relation: strict, note: Vectores y producto escalar. }
+  - { target: activity:physics.energy-conservation, relation: strict, note: La energía. }
+  - { target: activity:physics.law-of-gravitation, relation: strict, note: La gravitación. }
+  - { target: activity:physics.newtons-laws, relation: strict, note: Las leyes de Newton. }
+hints:
+  - 'Dibujá las flechas dos veces: una con Júpiter quieto y otra con el Sol quieto. Entre un dibujo y el otro hay siempre la misma flecha de diferencia.'
+  - Es un choque, aunque nada se toque. Lejos, antes y después, la atracción ya no cuenta. ¿Cuánto puede llevarse en energía algo tan pesado como Júpiter, visto desde él mismo?
+  - Escribí la velocidad desde el Sol como $\mathbf V+\mathbf u$ y calculá su cuadrado. ¿Qué término cambia cuando $\mathbf u$ gira?
+solution:
+  answer: |
+    1. Llega y se va a unos 11,5 km/s: Júpiter es tan pesado que casi no se lleva energía.
+    2. Sale a unos 23,2 km/s. Antes no podía escaparse; ahora sí.
+    3. Ganó unos $1{,}69\times10^{11}$ J y los pagó Júpiter, cuya velocidad cambió en unos $-6{,}8\times10^{-21}$ m/s.
+    4. Los dos. La ganancia es $m\,\mathbf V\cdot(\mathbf u'-\mathbf u)$, que se anula si el planeta está quieto.
+    5. La mayor, unos 24,6 km/s; la menor, unos 1,6 km/s, que sirve para caer hacia el Sol.
+  reasoning: |
+    Primera componente: la dirección en que se mueve Júpiter. Segunda: hacia afuera del Sol. En km/s, $\mathbf V=(13{,}1;\,0)$ y $\mathbf v=(6;\,9)$.
+
+    **1. Desde Júpiter.** La sonda llega con
+
+    $$\mathbf u=\mathbf v-\mathbf V=(-7{,}1;\,9),\qquad u=\sqrt{7{,}1^2+9^2}\approx11{,}5\ \text{km/s}.$$
+
+    Se va con el mismo valor. Al acercarse gana velocidad y al alejarse la pierde, y lejos queda sólo la energía de movimiento. Júpiter podría quedarse con algo de energía, pero casi nada: si recibe un momento $q$, su energía de movimiento es $q^2/2M$, y $M$ es más de $10^{24}$ veces la masa de la sonda. Por eso la energía de la sonda se conserva sola. Es como una pelota que rebota en una pared.
+
+    **2. Desde el Sol.** Girar $(-7{,}1;\,9)$ 90° hacia donde avanza Júpiter da $\mathbf u'=(9;\,7{,}1)$. Entonces
+
+    $$\mathbf v'=\mathbf V+\mathbf u'=(22{,}1;\,7{,}1),\qquad v'\approx\mathbf{23{,}2\ km/s}.$$
+
+    Llegó con $\sqrt{6^2+9^2}\approx10{,}8$ km/s: tarde o temprano iba a volver hacia el Sol. Ahora supera los 18,5: **se va del Sistema Solar**.
+
+    **3. La cuenta de la energía.** La sonda ganó
+
+    $$\tfrac12m\,(v'^2-v^2)=400\,\bigl(539-117\bigr)\times10^6\approx1{,}69\times10^{11}\ \text{J}.$$
+
+    Es la energía de quemar casi cuatro toneladas de nafta. La pagó Júpiter. Por conservación del momento, su velocidad cambió en
+
+    $$\Delta\mathbf V=-\frac mM(\mathbf u'-\mathbf u),$$
+
+    y en su dirección de avance eso es $-\dfrac{800\times16\,100}{1{,}90\times10^{27}}\approx-6{,}8\times10^{-21}$ m/s. En un año lo atrasa unas quinientas veces menos que el tamaño de un átomo.
+
+    *Control.* La energía que pierde Júpiter es $M\,\mathbf V\cdot\Delta\mathbf V$, o sea $800\times13\,100\times16\,100\approx1{,}69\times10^{11}$ J. Es lo que ganó la sonda.
+
+    **4. Los dos tienen razón.** La rapidez depende de quién mira. Con $\mathbf v=\mathbf V+\mathbf u$,
+
+    $$v^2=V^2+u^2+2\,\mathbf V\cdot\mathbf u.$$
+
+    $V$ y $u$ no cambian; cambia el producto escalar. La ganancia es
+
+    $$\Delta E=m\,\mathbf V\cdot(\mathbf u'-\mathbf u).$$
+
+    Depende de cuánto gira la sonda *hacia donde avanza el planeta*. Si $V=0$ no hay ganancia, haga lo que haga: un planeta quieto dobla el camino, pero no acelera. Una pelota contra un tren que viene rebota más rápido; contra un tren parado, no.
+
+    Aunque las energías dependan de quién mira, los dos coinciden en algo: el momento que cambió de manos.
+
+    **5. La mayor y la menor.** $\mathbf u'$ puede apuntar a cualquier lado con largo 11,5. La suma es máxima si apunta con Júpiter: $13{,}1+11{,}5\approx\mathbf{24{,}6\ km/s}$, girando 128°. Es mínima si apunta en contra: $13{,}1-11{,}5\approx\mathbf{1{,}6\ km/s}$, girando 52° hacia el otro lado.
+
+    La menor sirve para **caer hacia el Sol**. Frenar desde la Tierra, que va a unos 30 km/s, cuesta muchísimo combustible; Júpiter lo hace gratis.
+
+    Qué giros son posibles depende de cuán cerca se pueda pasar sin tocar el planeta.
+
+    **Control.** Las dos cuentas de energía se hicieron aparte con un programa y coinciden.
+  verification:
+    status: unverified
+    sources:
+      - citation: Tercera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-3.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. El informe no dice si se revisó la pregunta para ir más lejos.'
+criteria:
+  - { description: 'los dos dibujos, con la misma flecha de diferencia' }
+  - { description: 'una razón para que la rapidez se conserve vista desde Júpiter, no sólo la afirmación' }
+  - { description: la energía controlada con lo que perdió el planeta }
+  - { description: 'la ganancia escrita con un producto escalar, o el mismo argumento con dibujos' }
+frequentMistakes:
+  - Girar 90° la velocidad vista desde el Sol.
+  - Sumar rapideces en vez de flechas.
+  - Decir que la gravedad regaló energía.
+  - Concluir que Júpiter no perdió nada porque el número es ridículo.
+further:
+  question: ¿Qué cambia si la sonda enciende el motor un momento justo cuando pasa más cerca? Pensá cuánto vale un mismo aumento de velocidad según lo rápido que ya vas.
+  answer: Un empujón que suma $w$ a una velocidad $v$ aumenta la energía por kilo en $vw+w^2/2$. Cuanto más rápido va la sonda, más rinde el mismo combustible. Por eso los motores se encienden en el punto más cercano al planeta.
+reviews:
+  - reviewer: Agente revisor de los problemas, tercera revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+verification:
+  status: unverified
+  note: Los datos de Júpiter están citados de memoria.

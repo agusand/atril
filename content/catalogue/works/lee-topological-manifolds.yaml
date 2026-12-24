@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: lee-topological-manifolds
+type: book
+title: Introduction to Topological Manifolds
+authors: [Lee]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch11, type: chapter, number: '11' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://sites.math.washington.edu/~lee/Books/ITM/
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

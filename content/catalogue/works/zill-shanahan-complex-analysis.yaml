@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: zill-shanahan-complex-analysis
+type: book
+title: Análisis Complejo
+titleToConfirm: true
+authors: [Zill, Shanahan]
+editions:
+  - id: third-english
+    designation: 3.ª edición inglesa
+    language: en
+    note: 'Los números son los de la 3.ª edición inglesa. Tu edición puede diferir: si algo no coincide, buscá por tema.'
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://cdn2.hubspot.net/hubfs/2885881/Catalogs/2018/9781284157253_CTGX_18MathCat_WEB.pdf
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

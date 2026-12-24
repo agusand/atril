@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: maoz-astrophysics
+type: book
+title: Astrophysics in a Nutshell
+titleToConfirm: true
+authors: [Maoz]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: Princeton
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch07, type: chapter, number: '7' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://pup-assets.imgix.net/onix/images/9780691164793/9780691164793.pdf?fm=pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

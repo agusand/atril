@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.from-counting-to-complex-numbers
+type: reading
+title: Álgebra
+motivation: 'Lectura de placer: de contar a los números complejos.'
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch22]

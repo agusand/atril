@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.hearth-age
+title: La edad de un fogón
+origin: original
+materials: [Papel y lápiz]
+time: 'Entre 3 y 5 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 2. Es una estimación: nadie lo probó.'
+statement: |
+  En una excavación aparece un fogón apagado. En la madera viva, una parte ínfima del carbono es radiactiva: cada gramo de carbono produce 13,6 desintegraciones por minuto. Cuando el árbol muere deja de renovarla, y la cantidad se reduce a la mitad cada 5 730 años.
+
+  En el laboratorio ponen 2 g de carbono del fogón en un detector que registra todas las desintegraciones. En 10 horas cuenta **8 490**. Parte de esas cuentas no viene del fogón: con el detector vacío, en otras 10 horas, cuenta **3 000**.
+
+  1. ¿Qué edad tiene el fogón?
+  2. Si repitieran la medición, no daría otra vez 8 490. ¿Cuánto puede variar, sólo por azar? ¿Con qué margen conocés la edad?
+  3. A cinco metros hay otro fogón. Medido igual, y con su propia medición del detector vacío, da 9 300 años. ¿Son de épocas distintas? Si la diferencia fuera real, ¿cuántas horas habría que medir cada uno, alargando en la misma proporción la del detector vacío, para que fuera el doble de su margen?
+  4. Raíces nuevas dejaron en la muestra un 1 % de carbono de hoy. ¿Cuánto cambia la edad del primer fogón? ¿Y la de una muestra que en verdad tiene 50 000 años?
+  5. ¿Hasta qué edad sirve este aparato, midiendo 10 horas? ¿Lo arregla medir diez veces más?
+prerequisites:
+  - { target: activity:physics.time-and-distance, relation: strict, note: Relojes radiactivos. }
+  - { target: activity:physics.probability, relation: strict, note: 'Fluctuaciones, desviación típica.' }
+  - { target: activity:math.induction-and-sums, relation: strict, note: Las sumas. }
+  - { target: activity:physics.atoms-in-motion, relation: strict, note: Qué es posible saber sin ver. }
+  - { target: activity:physics.basic-physics, relation: strict, note: Qué es posible saber sin ver. }
+hints:
+  - Compará lo que cuenta el fogón con lo que contaría la misma cantidad de madera viva en el mismo tiempo. No te olvides del detector vacío.
+  - 'Cada átomo es una moneda muy cargada: casi seguro que no se desintegra mientras mirás. ¿Cuánto se aparta de lo esperado el número de caras en muchísimas tiradas de una moneda así?'
+  - 'El margen de una diferencia es mayor que el de cada parte, pero no es la suma: los azares a veces se compensan. Buscá qué cantidad sí se suma.'
+solution:
+  answer: |
+    1. Unos 9 010 años.
+    2. La cuenta neta varía en unas 107, y la edad queda en 9 010 ± 160 años.
+    3. No se puede decir que sean de épocas distintas. Harían falta unas 25 horas para cada fogón, y otras tantas con el detector vacío.
+    4. La del primer fogón, unos 170 años. La muestra de 50 000 parece de 36 000.
+    5. Hasta unos 38 000 años. Medir diez veces más lo lleva a 48 000, y ahí manda la contaminación.
+  reasoning: |
+    **1. La edad.** Al fogón le corresponden $8\,490-3\,000=5\,490$ cuentas. Dos gramos de carbono vivo darían $13{,}6\times2\times600=16\,320$. Queda una fracción $f=5\,490/16\,320\approx0{,}336$. Como $f=2^{-t/5730}$,
+
+    $$t=5\,730\,\log_2\frac1f\approx\mathbf{9\,010}\ \text{años}.$$
+
+    Control a ojo: después de dos vidas medias quedaría 0,25 y pasaron 11 460 años. Tiene que ser algo menos.
+
+    **2. El margen.** En la muestra hay una cantidad enorme $M$ de átomos, y cada uno tiene una probabilidad muy chica $p$ de desintegrarse en 10 horas. Contá 1 si lo hace y 0 si no. El promedio de cada átomo es $p$. El promedio del cuadrado de su apartamiento es
+
+    $$p(1-p)^2+(1-p)p^2=p(1-p)\approx p.$$
+
+    Los átomos no se influyen, así que los productos cruzados se cancelan en promedio y los cuadrados se suman: $Mp=N$. El apartamiento típico es **$\sqrt N$**.
+
+    La primera cuenta varía en $\sqrt{8\,490}\approx92$ y la del detector vacío en $\sqrt{3\,000}\approx55$. En la resta se suman los cuadrados: $\sqrt{8\,490+3\,000}\approx107$. Es un 2,0 % de 5 490.
+
+    Para pasarlo a años, recalculá la edad con 5 490 + 107 y con 5 490 − 107: da 8 850 y 9 170. **9 010 ± 160 años.**
+
+    *Otra manera.* Un cambio chico y relativo $u$ en $f$ cambia $t$ en $5\,730\,u/\ln2\approx8\,270\,u$. Con $u=0{,}0195$ son 161 años.
+
+    **3. El segundo fogón.** Difieren en 290 años. El margen de la diferencia es $160\sqrt2\approx230$. Son **1,3 márgenes**: un azar así es común. No se puede decir que sean de épocas distintas. Tampoco que sean de la misma.
+
+    Para que 290 sea dos márgenes, el de la diferencia tiene que bajar a 145. El margen relativo baja como la raíz del tiempo, así que hace falta $(228/145)^2\approx2{,}5$ veces más: **unas 25 horas** para cada fogón, y otras tantas con el detector vacío para cada uno.
+
+    **4. La contaminación.** La fracción medida es $f=0{,}99f_0+0{,}01$. Para el primer fogón, $f_0\approx0{,}330$ y la edad verdadera es 9 170 años: el error es de unos **170 años**, como el del azar. Con una diferencia: medir más tiempo no lo achica.
+
+    Una muestra de 50 000 años tiene $f_0\approx0{,}0024$. Con la contaminación, $f\approx0{,}0123$ y parece de **36 000 años**. El 1 % nuevo pesa cuatro veces más que todo lo viejo.
+
+    **5. El límite.** Para afirmar que la muestra tiene algo, su cuenta debe superar con claridad el azar. Cuando es muy vieja, casi todo es detector: el margen de la resta es $\sqrt{3\,000+3\,000}\approx77$. Pedí dos márgenes, 155 cuentas. Es $f\approx0{,}0095$, **unos 38 000 años**.
+
+    Con diez veces más tiempo la fracción mínima baja $\sqrt{10}$ veces, y el límite sube a 48 000. Ganás $5\,730\log_2\sqrt{10}\approx9\,500$ años a cambio de cien horas. Y a esa edad manda la contaminación del punto 4, que el tiempo no arregla.
+
+    **Control.** El margen $\sqrt N$ se comprobó con 4 000 cuentas simuladas de 100 en promedio: variaron en 9,9.
+
+    **Lo que se dejó afuera.** Se supuso que el carbono radiactivo del aire fue siempre el mismo. No lo fue, y los laboratorios corrigen por eso.
+  verification:
+    status: unverified
+    sources:
+      - citation: Tercera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-3.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. Falta que alguien lea el punto 3 corregido, con sus tres lecturas.'
+criteria:
+  - { description: 'el detector vacío restado, y su azar sumado' }
+  - { description: 'un motivo para $\sqrt N$, no sólo la regla' }
+  - { description: 'una conclusión prudente en el punto 3: no se distinguen, que no es lo mismo que «son iguales»' }
+  - { description: separados el error que baja al medir más y el que no }
+  - description: 'En el punto 3, si usaste **una sola** medición del detector vacío para los dos fogones, está bien, y es una idea fina. Su azar corre las dos edades casi por igual y se cancela en la diferencia. Quedan 1,5 márgenes y hacen falta unas **18 horas** por fogón. Si dejaste las mediciones del vacío en 10 horas, da unas 53: el fondo mal conocido pasa a mandar. En los tres casos, con lo medido no se distinguen.'
+  - { description: Para el límite del punto 5 se puede exigir más o menos que dos márgenes. Con tres da unos 35 000 años. Lo que importa es decir el criterio. }
+frequentMistakes:
+  - Restar los márgenes porque las cuentas se restan.
+  - Tomar $\sqrt{5\,490}$ y olvidar el fondo.
+  - Escribir la edad con cuatro cifras seguras.
+  - Pensar que después de dos vidas medias no queda nada.
+further:
+  question: Si tuvieras cien horas en total, ¿cómo las repartirías entre la muestra y el detector vacío?
+  answer: 'No hace falta que sean iguales. Conviene repartir el tiempo en proporción a la raíz de los ritmos de cuenta: acá, $\sqrt{8\,490}:\sqrt{3\,000}$, unas 63 horas y 37. Podés comprobarlo probando otros repartos.'
+reviews:
+  - reviewer: Agente revisor de los problemas, tercera revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+verification:
+  status: unverified
+  note: Las desintegraciones por gramo de la madera viva están citadas de memoria. Las cuentas del detector son inventadas y verosímiles.

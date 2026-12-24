@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: thomson-modern-particle-physics
+type: book
+title: Modern Particle Physics
+authors: [Thomson]
+editions:
+  - id: cambridge-2013
+    language: en
+    publisher: Cambridge
+    year: 2013

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.work-and-potential-energy
+type: reading
+title: Trabajo y energía potencial, A
+motivation: Ver nacer la energía de la ley de Newton.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch13]
+    attention:
+      - { note: Seguí de cerca el paso de una igualdad entre derivadas a una entre cantidades totales. }
+      - { note: Buscá qué fuerzas no aparecen en la cuenta de la energía y por qué. }
+      - { note: 'Cuando sume muchos cuerpos, controlá que cada par se cuente una sola vez.' }
+      - { note: 'Antes de leer el resultado sobre una esfera, apostá cuál va a ser.' }

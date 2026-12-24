@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: snowmass-quantum-gravity-report
+type: paper
+title: 'TF1 Snowmass Report: Quantum gravity, string theory, and black holes'
+authors: [Harlow, Kachru, Maldacena]
+year: 2022
+description: Harlow, Kachru, Maldacena y otros autores.
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Página de la fuente, casi siempre la del resumen
+      url: https://arxiv.org/abs/2210.01737
+  note: Se confirmó el título. No se leyó el texto completo.
+editions:
+  - id: arxiv
+    language: en
+    url: https://arxiv.org/abs/2210.01737
+    access: { cost: free }

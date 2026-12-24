@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.stopped-moon
+title: Si la Luna se detuviera
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 4 y 6 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  La Luna está a 60,3 radios terrestres del centro de la Tierra. Da una vuelta en 27,3 días, medida respecto de las estrellas. El radio de la Tierra es $6{,}37\times10^6$ m, y en su superficie una piedra cae con $9{,}81\ \mathrm{m/s^2}$.
+
+  Imaginá que en un instante la Luna pierde toda su velocidad. ¿Cuánto tarda en llegar? Tomá la Tierra quieta y tratá a las dos como puntos.
+
+  1. Antes de detenerla: ¿la Luna está cayendo? Con la piedra y los 60,3 radios, calculá su aceleración y cuánto debería durar el mes. Compará con el dato.
+  2. ¿Cuánto cae la Luna en una hora? ¿Por qué no se acerca?
+  3. Ahora detenela. Sin cuentas largas, encontrá un tiempo que seguro es demasiado grande.
+  4. Calculá el tiempo de caída paso a paso, en papel, con diez o doce pasos. Conviene elegir unidades en que los números sean simples. ¿Cuánto confiás en los últimos pasos?
+  5. Hay una manera de saberlo casi sin cuentas, con lo que descubrió Kepler. Encontrala y compará.
+prerequisites:
+  - { target: activity:physics.law-of-gravitation, relation: strict, note: Gravitación y leyes de Kepler. }
+  - { target: activity:physics.motion, relation: strict, note: 'Velocidad, aceleración, distancia como suma.' }
+  - { target: activity:physics.newtons-laws, relation: strict, note: Resolver un movimiento con números. }
+  - { target: activity:math.limits-and-continuity, relation: strict, note: Los límites. }
+  - { target: activity:math.derivative, relation: strict, note: La derivada. }
+  - { target: activity:math.integral, relation: strict, note: La integral como suma. }
+hints:
+  - La aceleración cambia a medida que se acerca. ¿Crece o se achica? Eso dice de qué lado queda la cuenta con aceleración constante.
+  - Medí la distancia en unidades de la distancia inicial, y elegí el tiempo para que la aceleración inicial valga 1. La ley queda $a=-1/x^2$. Mejora mucho usar, en cada paso, la velocidad de la mitad del paso.
+  - Si en vez de detenerla del todo le dejás un poquito de velocidad de costado, sigue una elipse. ¿Cuál es su eje mayor cuando ese poquito tiende a cero?
+solution:
+  answer: |
+    1. Sí, cae, con unos $2{,}70\times10^{-3}\ \mathrm{m/s^2}$. El mes debería durar 27,4 días; el dato es 27,3.
+    2. Cae unos 17,5 km, justo lo que la recta se aleja del círculo en ese tiempo.
+    3. Menos de 6,2 días.
+    4. Unos 4,85 días. En los últimos pasos la velocidad está mal, pero el tiempo está bien.
+    5. Con las leyes de Kepler, 4,83 días.
+  reasoning: |
+    **1. La Luna cae.** La atracción baja con el cuadrado de la distancia al centro: $a_0=9{,}81/60{,}3^2\approx2{,}70\times10^{-3}\ \mathrm{m/s^2}$. La distancia es $r_0=60{,}3\times6{,}37\times10^6\approx3{,}84\times10^8$ m.
+
+    ¿Qué aceleración pide un círculo? Si la Luna avanzara derecho una distancia corta $s$, quedaría a $\sqrt{r_0^2+s^2}\approx r_0+s^2/2r_0$ del centro. Para seguir en el círculo tiene que caer $s^2/2r_0$. Con $s=vt$, eso es $\tfrac12\,(v^2/r_0)\,t^2$: una caída con aceleración $v^2/r_0$. Con $v=2\pi r_0/T$,
+
+    $$T=2\pi\sqrt{\frac{r_0}{a_0}}\approx2{,}37\times10^6\ \text{s}\approx27{,}4\ \text{días}.$$
+
+    El dato es 27,3. La piedra y la Luna obedecen a la misma ley.
+
+    **2. En una hora.** Cae $\tfrac12a_0t^2\approx17{,}5$ km. Mientras tanto avanza de costado $v t\approx1{,}02\ \text{km/s}\times3\,600\ \text{s}\approx3\,670$ km.
+
+    Con esa distancia, la recta se separa del círculo en $s^2/2r_0\approx17{,}5$ km. La Luna cae justo lo que la recta se aleja, y por eso la distancia no cambia.
+
+    **3. Una cota.** Si la aceleración se quedara en $a_0$, tardaría $\sqrt{2r_0/a_0}\approx6{,}2$ días. Como crece al acercarse, llega antes. **Menos de 6,2 días.**
+
+    **4. Paso a paso.** Tomá $x=r/r_0$ y como unidad de tiempo $\sqrt{r_0/a_0}\approx4{,}37$ días. Entonces la aceleración es $-1/x^2$. Con pasos de 0,1, la primera velocidad es la de medio paso, $-0{,}05$. Después, cada posición usa la velocidad del medio, y cada velocidad, la aceleración de la posición nueva.
+
+    | Tiempo | Posición | $1/x^2$ | Velocidad, medio paso después |
+    |---|---|---|---|
+    | 0 | 1,000 | 1,00 | −0,050 |
+    | 0,1 | 0,995 | 1,01 | −0,151 |
+    | 0,2 | 0,980 | 1,04 | −0,255 |
+    | 0,3 | 0,954 | 1,10 | −0,365 |
+    | 0,4 | 0,918 | 1,19 | −0,484 |
+    | 0,5 | 0,870 | 1,32 | −0,616 |
+    | 0,6 | 0,808 | 1,53 | −0,769 |
+    | 0,7 | 0,731 | 1,87 | −0,956 |
+    | 0,8 | 0,635 | 2,48 | −1,204 |
+    | 0,9 | 0,515 | 3,77 | −1,581 |
+    | 1,0 | 0,357 | 7,85 | −2,366 |
+    | 1,1 | 0,120 | 69 | −9,27 |
+
+    En el paso siguiente ya pasó de largo. El tiempo está apenas por encima de 1,1. Repartiendo ese último paso da 1,11: **unos 4,85 días**.
+
+    *¿Cuánto confiar?* En el último tramo la aceleración se multiplica por nueve de un paso al otro: esas velocidades no valen nada. Pero la Luna va tan rápido ahí que ese tramo casi no dura. La velocidad final está mal; el tiempo, bien. Si querés más precisión, achicá el paso cuando $x$ baja de 0,5.
+
+    **5. Con Kepler.** Con un poquito de velocidad de costado, la Luna seguiría una elipse muy fina, con la Tierra en un foco. Salió del punto más lejano. Cuando ese poquito tiende a cero, la elipse se aplasta hasta ser un segmento de largo $r_0$, con la Tierra en la otra punta. Su semieje mayor es $r_0/2$.
+
+    El cuadrado del período va con el cubo del semieje. Una vuelta entera duraría $T/2^{3/2}$, y la caída es la mitad:
+
+    $$t=\frac{T}{2\cdot2^{3/2}}=\frac{27{,}3}{5{,}66}\approx\mathbf{4{,}83}\ \text{días}.$$
+
+    En nuestras unidades es $\pi/2\sqrt2\approx1{,}111$, y la tabla lo encierra entre 1,1 y 1,2. La diferencia entre 4,83 y 4,85 no es de la tabla: acá usamos el mes medido, 27,3 días, y allá el calculado, 27,4.
+
+    *¿Y el tamaño de la Tierra?* La Luna tocaría antes de llegar al centro. Pero el último radio, de los 60, se recorre en unos minutos: no cambia nada.
+
+    **Control.** Con pasos más chicos, un programa da entre 1,11 y 1,113.
+  verification:
+    status: unverified
+    sources:
+      - citation: Tercera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-3.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. Falta que alguien lea cómo se deduce la aceleración en un círculo y los tiempos con dos decimales.'
+criteria:
+  - { description: la misma ley usada para la piedra y para la Luna }
+  - { description: una explicación de cómo se puede caer sin acercarse }
+  - { description: 'una tabla en unidades cómodas, con el paso elegido a propósito' }
+  - { description: un juicio sobre qué parte de la tabla es confiable }
+  - { description: el límite de la elipse dicho con cuidado }
+  - { description: 'Con pasos de 0,1, usar la velocidad del comienzo de cada paso da tiempo de más, unos 5,5 días; usar la del final da de menos, unos 4,7. Las dos están bien si dijiste que el error baja al achicar el paso.' }
+frequentMistakes:
+  - Contar los 60,3 radios desde la superficie.
+  - Creer que la Luna no cae porque la atracción se compensa con otra fuerza.
+  - Tomar $r_0$ como semieje de la elipse aplastada.
+  - Achicar el paso al principio, donde no hace falta.
+further:
+  question: ¿A qué velocidad llegaría a la superficie? Con la tabla no alcanza. ¿Qué cantidad habría que conocer en cada punto para saltear el tiempo?
+  answer: 'Llega a unos 11,1 km/s, casi la velocidad con que hay que tirar una piedra para que no vuelva. La cantidad que saltea el tiempo es la energía potencial: es el tema de la fase 5.'
+reviews:
+  - reviewer: Agente revisor de los problemas, tercera revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+verification:
+  status: unverified
+  note: Los datos de la Tierra y la Luna están citados de memoria.

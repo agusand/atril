@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: rychkov-conformal-field-theory
+type: other
+title: Rychkov, notas de teoría conforme en dimensión tres o más
+titleToConfirm: true
+authors: [Rychkov]
+editions:
+  - id: arxiv
+    designation: arXiv:1601.05000
+    language: en
+    url: https://arxiv.org/abs/1601.05000
+    access: { cost: free }

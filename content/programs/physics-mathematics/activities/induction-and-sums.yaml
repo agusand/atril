@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.induction-and-sums
+type: reading
+title: Inducción y sumatorias
+motivation: El capítulo que sigue suma muchos casos iguales. De paso, la primera demostración.
+skipIf: podés demostrar cuánto suman los primeros $n$ números.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [intro-4-s1, intro-4-s2, intro-4-s6]

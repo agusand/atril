@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: simmons-differential-equations
+type: book
+title: Ecuaciones Diferenciales
+authors: [Simmons]
+editions:
+  - id: third-english
+    designation: 3.ª edición inglesa
+    language: en
+    note: |
+      Los números son los de la 3.ª edición inglesa. Si algo no coincide con tu libro, buscá por tema.
+
+      **Si el tuyo no tiene un capítulo de series de Fourier,** es la primera edición: le falta el § 22 y los números altos no coinciden. Buscá los sistemas de ecuaciones por título; King 4 cubre el resto.
+    contents:
+      - id: ch01
+        type: chapter
+        number: '1'
+        parts:
+          - { id: s01, type: section, number: '1' }
+          - { id: s02, type: section, number: '2' }
+          - { id: s03, type: section, number: '3' }
+          - { id: s04, type: section, number: '4' }
+          - { id: s05, type: section, number: '5' }
+          - { id: s06, type: section, number: '6' }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: s10, type: section, number: '10' }
+          - { id: s13, type: section, number: '13' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: s14, type: section, number: '14' }
+          - { id: s15, type: section, number: '15' }
+          - { id: s16, type: section, number: '16' }
+          - { id: s17, type: section, number: '17' }
+          - { id: s18, type: section, number: '18' }
+          - { id: s20, type: section, number: '20' }
+          - { id: s21, type: section, number: '21' }
+          - { id: s22, type: section, number: '22' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: s24, type: section, number: '24' }
+          - { id: s25, type: section, number: '25' }
+      - { id: ch05, type: chapter, number: '5' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: s54, type: section, number: '54' }
+          - { id: s55, type: section, number: '55' }
+          - { id: s56, type: section, number: '56' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-24"
+      sources:
+        - citation: Vista previa del editor, 3.ª edición inglesa
+          url: https://api.pageplace.de/preview/DT0400.9781498702607_A28765081/preview-9781498702607_A28765081.pdf
+      note: Capítulos y § citados. No se comprobó de qué trata cada uno por dentro.

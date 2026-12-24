@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.modes
+type: reading
+title: Modos
+motivation: Los modos más allá de la cuerda.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch49]

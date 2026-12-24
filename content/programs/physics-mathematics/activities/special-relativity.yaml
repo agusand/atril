@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.special-relativity
+type: reading
+title: La teoría especial de la relatividad
+motivation: Qué se mantiene y qué se abandona de lo leído hasta ahora.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch15]

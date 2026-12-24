@@ -1,6 +1,36 @@
-# Writing a unit
+# Writing content
 
-For agents that write study units in `content/`. The file format is in [`packages/academic-content/README.md`](../packages/academic-content/README.md). This page says what a good unit contains and how much of it.
+For agents that write in `content/`. The file format is in [`packages/academic-content/README.md`](../packages/academic-content/README.md). This page says what good content has and how much of it.
+
+| Piece | Is | Rules |
+| --- | --- | --- |
+| **Light reading** | Which chapter to read now, and what for. It is the norm: the person sits down and reads | [Light readings](#light-readings) |
+| **Closing problem** | One problem on paper at the end of each phase, like an exam | [Closing problems](#closing-problems) |
+| **Full unit** | A reading with things to recall, try and rebuild. An optional help, for few subjects | The rest of this page |
+
+## Light readings
+
+- **Only what helps to decide and to read:** `title`, `motivation`, `skipIf`, the exact parts and, for a few, what to look for in `attention`. No prompts, no objectives. A field with nothing to say is left out.
+- **`title` names the subject.** Whoever has another edition finds the reading by it, so it never says only a number.
+- **`motivation` is one or two sentences** about why it comes now. How to read it goes in `instructions`; why it is at that point of the route, in the `note` of the step.
+- **`skipIf` is a test that the person can do,** and completes "Podés saltearla si…". If nothing depends on the reading, use `optional` in the step.
+- **The identifier is the subject,** such as `math.partial-derivatives`. Never the number, the phase or the book: the reading will move.
+- **Do not number other readings.** Name them: "la lectura sobre la integral". Their number changes.
+- **A chapter number belongs to one edition** and has its verification in the catalogue. What nobody checked says so.
+- **One work for each book.** Look for it in `catalogue/works/` first. The application recognises the books of the person by title and first author, so give a book they have the title that they know.
+
+## Closing problems
+
+- **One for each phase,** and it brings together most of its readings in one situation. No list of exercises, no drill.
+- **It can be solved with what was read until there.** Every datum is in the statement. Say which are invented or from memory in `verification`.
+- **It has everything:** `statement`, `materials`, `time` with a place to split it, `prerequisites` with what it uses of each reading, `hints`, `solution`, `criteria`, `frequentMistakes` and `further`.
+- **`criteria` complete "Una buena respuesta tiene…".** Another way that is also right goes last, as a sentence of its own.
+- **`further` without `answer`** is an open question. Leave it so if nobody worked it out.
+- **The solution says who solved it.** Somebody who did not write it solves it before looking, and is recorded in `reviews`. That does not make it `verified`: see [what earns it](#what-earns-verified). A note never gives the result away.
+
+**Hints are only ever added at the end.** What is recorded is the position of the last one that was opened. Do not insert, reorder, split or remove any once published: correct its wording, or add another after the last. It holds for every exercise.
+
+# Writing a full unit
 
 **The learner never sees a unit as a page.** The application opens each activity as a session: one thing on the screen at a time, with the book on the desk. Judge a unit by going through its sessions, moment by moment, and not by reading its files.
 

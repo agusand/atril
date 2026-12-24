@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: wald-general-relativity
+type: book
+title: General Relativity
+authors: [Wald]
+editions:
+  - id: chicago-1984
+    language: en
+    publisher: Chicago
+    year: 1984
+    contents:
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://press.uchicago.edu/ucp/books/book/chicago/G/bo5952261.html
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

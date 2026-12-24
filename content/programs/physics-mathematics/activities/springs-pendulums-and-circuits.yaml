@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.springs-pendulums-and-circuits
+type: reading
+title: El oscilador en resortes, péndulos y circuitos
+motivation: El mismo oscilador en resortes, péndulos y circuitos. Es la parte paciente que Feynman no hace.
+resources:
+  - edition: king-vibrations-and-waves/first
+    parts: [ch01]
+    skippable:
+      - { parts: [ch01-s2, ch01-s3], note: Si Feynman 21 te alcanzó. }

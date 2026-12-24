@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.partial-derivatives
+type: reading
+title: Derivadas parciales
+motivation: Herramienta mínima para obtener una fuerza a partir de un potencial.
+skipIf: te suena familiar.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch04-s22]

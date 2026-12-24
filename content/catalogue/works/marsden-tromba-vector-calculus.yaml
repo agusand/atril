@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: marsden-tromba-vector-calculus
+type: book
+title: Cálculo Vectorial
+authors: [Marsden, Tromba]
+editions:
+  - id: sixth-english
+    designation: 6.ª edición inglesa
+    language: en
+    year: 2012
+    note: 'Los números son los de la 6.ª edición inglesa. Tu edición puede diferir: si algo no coincide, buscá por tema.'
+    contents:
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://faculty.etsu.edu/gardnerr/Vector-Calculus/Marsden-Tromba-notes-G.htm
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

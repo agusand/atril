@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.relativistic-energy-and-momentum
+type: reading
+title: Energía y momento relativistas
+motivation: Reencontrar la energía de la fase 5, cambiada.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch16]

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: harlow-tasi-lectures
+type: other
+title: Harlow, lecciones TASI
+titleToConfirm: true
+authors: [Harlow]
+editions:
+  - id: mit
+    language: en
+    url: https://dspace.mit.edu/entities/publication/93eae46d-370f-401a-960c-6414d37863d4

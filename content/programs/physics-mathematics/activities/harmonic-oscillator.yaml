@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.harmonic-oscillator
+type: reading
+title: El oscilador armónico
+motivation: El fenómeno, y la ecuación resuelta de dos maneras.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch21]

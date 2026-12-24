@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.potential-energy-and-fields
+type: reading
+title: Trabajo y energía potencial, conclusión
+motivation: Cuándo existe una energía potencial y qué es un campo.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch14]
+    attention:
+      - { note: Buscá la condición exacta para que una fuerza tenga energía potencial. Tené a mano el rozamiento como caso de prueba. }
+      - { note: 'Prestá atención a la palabra «campo»: qué se gana al hablar de un punto donde no hay nada.' }
+      - { note: Cerrá el libro y tratá de decir adónde va la energía cuando «se pierde». }

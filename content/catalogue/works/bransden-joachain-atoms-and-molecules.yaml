@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: bransden-joachain-atoms-and-molecules
+type: book
+title: Physics of Atoms and Molecules
+authors: [Bransden, Joachain]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    year: 2003

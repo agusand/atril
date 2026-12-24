@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.vectors-and-dot-product
+type: reading
+title: Vectores y producto escalar
+motivation: Los vectores como objetos con reglas propias, antes de que Feynman los use para hablar de simetría.
+skipIf: podés escribir $\lvert\mathbf a+\mathbf b\rvert^2$ con productos escalares.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch12-s1, ch12-s2, ch12-s3, ch12-s5, ch12-s6, ch12-s7, ch12-s9, ch12-s10]

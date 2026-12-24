@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.law-of-gravitation
+type: reading
+title: La teoría de la gravitación
+motivation: Ver nacer una ley, de los datos a la fórmula. Todavía sin cálculo.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch07]

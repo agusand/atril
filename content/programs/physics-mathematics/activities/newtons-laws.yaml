@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.newtons-laws
+type: reading
+title: Las leyes de Newton de la dinámica
+motivation: Predecir un movimiento paso a paso, con lápiz.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch09]

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.characteristics-of-force
+type: reading
+title: Características de la fuerza
+motivation: Preguntarte qué es una fuerza antes de seguir usándola.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch12]
+    attention:
+      - { note: 'Preguntate en cada página si lo que se dice es una definición, una ley o un ajuste a mediciones.' }
+      - { note: 'Hacé dos listas de fuerzas: las que parecen fundamentales y las que resumen algo muy complicado.' }
+      - { note: Fijate qué valor tiene cada fórmula fuera de las condiciones en que se midió. }
+      - { note: 'Al final, probá decir qué agrega $F=ma$ si nadie te dice cuánto vale $F$.' }

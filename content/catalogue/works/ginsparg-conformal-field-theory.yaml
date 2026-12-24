@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: ginsparg-conformal-field-theory
+type: other
+title: Ginsparg, notas de teoría conforme en dos dimensiones
+titleToConfirm: true
+authors: [Ginsparg]
+editions:
+  - id: arxiv
+    designation: arXiv:hep-th/9108028
+    language: en
+    url: https://arxiv.org/abs/hep-th/9108028
+    access: { cost: free }

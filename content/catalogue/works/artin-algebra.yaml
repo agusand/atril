@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: artin-algebra
+type: book
+title: Algebra
+authors: [Artin]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: Pearson
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        verification:
+          status: unverified
+          sources:
+            - citation: Página consultada, sin ver el índice completo
+              url: https://www.cse.iitb.ac.in/~sohoni/CS782/ArtinAlgebra.pdf
+          note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.
+      - id: ch07
+        type: chapter
+        number: '7'
+        verification:
+          status: unverified
+          sources:
+            - citation: Página consultada, sin ver el índice completo
+              url: https://www.cse.iitb.ac.in/~sohoni/CS782/ArtinAlgebra.pdf
+          note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.
+      - { id: ch10, type: chapter, number: '10' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        verification:
+          status: unverified
+          sources:
+            - citation: Página consultada, sin ver el índice completo
+              url: https://www.cse.iitb.ac.in/~sohoni/CS782/ArtinAlgebra.pdf
+          note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://www.cse.iitb.ac.in/~sohoni/CS782/ArtinAlgebra.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

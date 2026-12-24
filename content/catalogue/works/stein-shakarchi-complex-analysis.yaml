@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: stein-shakarchi-complex-analysis
+type: book
+title: Complex Analysis
+authors: [Stein, Shakarchi]
+editions:
+  - id: princeton
+    language: en
+    publisher: Princeton
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch08, type: chapter, number: '8' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://press.princeton.edu/books/hardcover/9780691113852/complex-analysis
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

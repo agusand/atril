@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.derivative
+type: reading
+title: La derivada
+motivation: La herramienta que el capítulo que sigue inventa para hablar de velocidad.
+skipIf: derivás $\sin(x^2)$ sin dudar y sabés qué significa.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s7, ch04-s8, ch04-s10]

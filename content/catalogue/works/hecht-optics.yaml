@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: hecht-optics
+type: book
+title: Optics
+authors: [Hecht]
+editions:
+  - id: fifth
+    designation: 5.ª edición, Global Edition
+    language: en
+    publisher: Pearson
+    isbn: [ '9781292096933' ]
+    contents:
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://www.pearson.de/media/muster/toc/toc_9781292096964.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

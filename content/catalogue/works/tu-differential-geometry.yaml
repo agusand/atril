@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: tu-differential-geometry
+type: book
+title: Differential Geometry
+authors: [Tu]
+editions:
+  - id: springer
+    designation: GTM 275
+    language: en
+    publisher: Springer

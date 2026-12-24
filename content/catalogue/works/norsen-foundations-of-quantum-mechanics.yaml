@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: norsen-foundations-of-quantum-mechanics
+type: book
+title: Foundations of Quantum Mechanics
+authors: [Norsen]
+editions:
+  - id: springer-2017
+    language: en
+    publisher: Springer
+    year: 2017

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: arnold-mathematical-methods
+type: book
+title: Mathematical Methods of Classical Mechanics
+authors: [Arnold]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: Springer
+    year: 1989

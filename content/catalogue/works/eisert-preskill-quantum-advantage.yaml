@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: eisert-preskill-quantum-advantage
+type: paper
+title: 'Mind the gaps: The fraught road to quantum advantage'
+authors: [Eisert, Preskill]
+year: 2025
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Página de la fuente, casi siempre la del resumen
+      url: https://arxiv.org/abs/2510.19928
+  note: Se confirmó el título. No se leyó el texto completo.
+editions:
+  - id: arxiv
+    language: en
+    url: https://arxiv.org/abs/2510.19928
+    access: { cost: free }

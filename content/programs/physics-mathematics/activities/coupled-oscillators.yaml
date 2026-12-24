@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.coupled-oscillators
+type: reading
+title: Osciladores acoplados
+motivation: Dos cosas que oscilan juntas, y los modos normales.
+resources:
+  - edition: king-vibrations-and-waves/first
+    parts: [ch04]

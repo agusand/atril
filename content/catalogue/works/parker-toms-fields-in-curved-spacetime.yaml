@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: parker-toms-fields-in-curved-spacetime
+type: book
+title: Parker–Toms, sobre campos en espacio curvo
+titleToConfirm: true
+authors: [Parker, Toms]
+editions:
+  - id: cambridge-2009
+    language: en
+    publisher: Cambridge
+    year: 2009
+    contents:
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://assets.cambridge.org/97805218/77879/toc/9780521877879_toc.pdf
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

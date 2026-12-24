@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.car-on-a-washboard-road
+title: El auto en la ruta ondulada y en el serrucho
+origin: original
+materials: [Papel y lápiz]
+time: 'Entre 6 y 9 horas. Conviene hacerlo en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  Un auto vacío apoya 350 kg de carrocería en cada una de sus cuatro ruedas. Cuando suben cuatro personas, 280 kg en total repartidos por igual, la suspensión cede 3,5 cm. Vacío, empujás la carrocería hacia abajo, la soltás y sube: pasa de largo de su altura normal en un 37 % de lo que la habías bajado.
+
+  Cada rueda, con lo que se mueve junto con ella, tiene 40 kg. El neumático se comporta como un resorte de 200 kN/m. El auto anda vacío, y las cuatro ruedas hacen lo mismo a la vez. Tomá $g=9{,}81\ \mathrm{m/s^2}$.
+
+  **Ruta A:** ondulaciones suaves, de 15 m entre lomo y lomo y 6 cm de alto entre el fondo y la cima. **Ruta B:** ripio con serrucho, 80 cm entre lomo y lomo y 2,5 cm de alto.
+
+  1. En la ruta A, ¿a qué velocidad sube y baja más la carrocería, y cuánto? ¿A qué velocidad, por debajo de 100 km/h, es mayor su aceleración? Tomá al neumático como rígido y decí después cuánto confiás en eso.
+  2. El auto entra a la ruta A a la velocidad en que más sube y baja. ¿Cuántas ondulaciones pasan hasta que el movimiento se instala?
+  3. Un mecánico propone amortiguadores el doble de duros. En la ruta A, ¿le hacés caso?
+  4. En la ruta B, entre 30 y 50 km/h, todo tiembla de manera insoportable. Mostrá que no es la carrocería la que está en resonancia. ¿Qué es, a qué velocidad ocurre, y sigue la rueda en contacto con el suelo?
+  5. «En el serrucho hay que ir rápido, así el auto flota». ¿Qué tiene de cierto y qué se pierde a 80 km/h? ¿Cambia ahora tu respuesta al mecánico?
+prerequisites:
+  - { target: activity:physics.resonance, relation: strict }
+  - { target: activity:physics.transients, relation: strict }
+  - { target: activity:physics.linear-systems, relation: strict }
+  - { target: activity:physics.damped-oscillator, relation: strict }
+  - { target: activity:physics.forced-oscillations, relation: strict }
+  - { target: activity:math.general-solution-of-linear-equations, relation: strict }
+  - { target: activity:math.particular-solution-and-resonance, relation: strict }
+  - { target: activity:math.complex-numbers, relation: strict, note: Los complejos. }
+  - { target: activity:physics.characteristics-of-force, relation: strict, note: La fuerza de contacto. }
+hints:
+  - 'El suelo no empuja la masa: mueve la otra punta del resorte y del amortiguador. Escribí las dos fuerzas en función de la diferencia entre carrocería y suelo.'
+  - 'El rebote del 37 % da el amortiguamiento sin medir nada más: compará dos extremos seguidos de una oscilación libre.'
+  - En la ruta B hay dos masas con ritmos propios muy distintos. Si una casi no llega a moverse, para la otra es una pared. Y el suelo sólo puede empujar, nunca tirar.
+solution:
+  answer: |
+    1. A unos 60 km/h, 6,0 cm hacia cada lado. La aceleración es mayor a unos 75 km/h. Con el neumático elástico, la velocidad queda bien y la amplitud resulta corta.
+    2. Dos.
+    3. Depende de la velocidad: mejora por debajo de 91 km/h y empeora por encima.
+    4. Es la rueda, a unos 34 km/h. Según este modelo se despega entre unos 30 y 50 km/h.
+    5. Se viaja más cómodo, pero en cada mínimo queda menos de un cuarto del rozamiento. Con el doble de amortiguación la rueda no se despega nunca: más agarre a cambio de menos confort.
+  reasoning: |
+    **Los parámetros.** Las cuatro suspensiones juntas valen $280\,g/0{,}035\approx78{,}5$ kN/m; cada una, $k\approx19{,}6$ kN/m. Con $m=350$ kg,
+
+    $$\omega_0=\sqrt{k/m}\approx7{,}49\ \mathrm{s^{-1}}\quad(1{,}19\ \text{Hz}).$$
+
+    En una oscilación libre la envolvente cae como $e^{-\zeta\omega_0t}$, y entre un extremo y el siguiente pasa medio período. El cociente es $e^{-\pi\zeta/\sqrt{1-\zeta^2}}=0{,}37$, de donde $\zeta\approx0{,}30$ y $c=2\zeta\sqrt{km}\approx1{,}58$ kN s/m.
+
+    *Si pensaste que los 3,5 cm o el 37 % ya incluyen al neumático,* tu $k$ da hasta 21,8 kN/m y tu $c$ hasta 1,9 kN s/m. Los números cambian hasta un 20 %; ninguna conclusión cambia.
+
+    **1. Ruta A.** Con el suelo $s(t)=s_0\cos\omega t$, $s_0=3$ cm y $\omega=2\pi v/\lambda$:
+
+    $$m\ddot x+c\dot x+kx=c\dot s+ks.$$
+
+    En complejos, con $r=\omega/\omega_0$,
+
+    $$\frac{X}{s_0}=\frac{1+2i\zeta r}{1-r^2+2i\zeta r},\qquad \left|\frac{X}{s_0}\right|=\sqrt{\frac{1+4\zeta^2r^2}{(1-r^2)^2+4\zeta^2r^2}}.$$
+
+    *Desplazamiento.* En $r=1$, a 64 km/h, son 5,8 cm hacia cada lado. El máximo cae apenas antes: al derivar respecto de $r^2$ da $r^2=\dfrac{\sqrt{1+8\zeta^2}-1}{4\zeta^2}\approx0{,}86$, o sea **unos 60 km/h y 6,0 cm**, el doble que el suelo.
+
+    *Aceleración.* Es $X\omega^2$, y el factor $\omega^2$ corre el máximo hacia arriba. Con una tabla de valores sale **unos 75 km/h y 3,5 m/s²**, más de un tercio de $g$. A 110 km/h el desplazamiento bajó a 2,0 cm, pero la aceleración sigue en 3,2 m/s². El cuerpo siente la aceleración: por eso la velocidad que más mueve al auto no es la que más incomoda.
+
+    *¿Neumático rígido?* Es diez veces más duro que la suspensión, así que la idea sirve, pero no es exacta. Con el neumático como resorte, un programa da 6,7 cm a 59 km/h, un 13 % más. La velocidad queda bien; la amplitud, corta. La aceleración máxima pasa a 3,7 m/s² cerca de 70 km/h.
+
+    *Control por la energía, en $r=1$.* La amplitud relativa entre carrocería y suelo es $s_0/2\zeta\approx5{,}0$ cm, y cada amortiguador disipa $\tfrac12c\,\omega_0^2(5{,}0\ \text{cm})^2\approx110$ W. La potencia que entrega el suelo, promedio de su fuerza por su velocidad, da los mismos 110 W.
+
+    **2. El transitorio.** La parte libre se apaga como $e^{-t/\tau}$ con $\tau=1/(\zeta\omega_0)\approx0{,}44$ s. A 60 km/h cada ondulación dura 0,90 s. Después de una queda un 13 % y después de dos, menos de un 2 %. En **dos ondulaciones** el movimiento está instalado. Una sola alcanza para casi todo el sacudón.
+
+    **3. El mecánico, en la ruta A.** Con el doble de $c$, $\zeta\approx0{,}60$.
+
+    | Velocidad | Amplitud, como está | Amplitud, el doble | Aceleración, como está | Aceleración, el doble |
+    |---|---|---|---|---|
+    | 60 km/h | 6,0 cm | 4,0 cm | 2,9 m/s² | 1,9 m/s² |
+    | 75 km/h | 4,7 cm | 3,6 cm | 3,5 m/s² | 2,7 m/s² |
+    | 110 km/h | 2,0 cm | 2,4 cm | 3,2 m/s² | 4,0 m/s² |
+
+    Mejora abajo y empeora arriba. En la fórmula, $|X/s_0|=1$ cuando $r=\sqrt2$, *para cualquier* $\zeta$: 91 km/h. Más despacio, el amortiguador frena la oscilación; más rápido, transmite el golpe. Depende de a qué velocidad andes. Con esta ruta sola no alcanza para decidir.
+
+    **4. Ruta B.** A 34 km/h pasan 11,8 lomos por segundo, diez veces la frecuencia de la carrocería, que casi no llega a moverse. Tomala quieta. Para la rueda, de masa $m_r=40$ kg, con $k_n$ el neumático:
+
+    $$m_r\ddot y+c\dot y+(k+k_n)\,y=k_n s,\qquad \omega_r=\sqrt{\frac{k+k_n}{m_r}}\approx74\ \mathrm{s^{-1}}\ (11{,}8\ \text{Hz}).$$
+
+    Está en resonancia **la rueda**, rebotando entre dos resortes. Eso ocurre a $v=0{,}8\times11{,}8\approx9{,}4$ m/s, **34 km/h**. Su amortiguamiento es $c/(2m_r\omega_r)\approx0{,}27$. Con $s_0=1{,}25$ cm la rueda tendería a moverse 2,1 cm hacia cada lado.
+
+    La fuerza contra el suelo es el peso, $(350+40)\,g\approx3{,}83$ kN, más una parte que oscila, $k_n(s-y)$, de amplitud
+
+    $$k_ns_0\left|\frac{k-m_r\omega^2+ic\omega}{k+k_n-m_r\omega^2+ic\omega}\right|\approx4{,}95\ \text{kN a 34 km/h}.$$
+
+    Supera bien al peso: el suelo tendría que tirar. **La rueda se despega**, según este modelo, entre unos 30 y 50 km/h. A partir de ahí la ecuación lineal deja de valer; dice cuándo empieza el problema, no cómo sigue.
+
+    *¿Era lícito dejar quieta la carrocería?* El amortiguador le pasa una fuerza de amplitud cercana a $c\,\omega y\approx2{,}5$ kN. Con 350 kg y esa frecuencia, son unos 7 m/s² pero apenas 1,3 mm de recorrido. La hipótesis se sostiene, y explica por qué vibran los dientes sin que el auto suba y baje. Con las dos masas a la vez, un programa da casi las mismas velocidades de despegue.
+
+    **5. Ir rápido, y otra vez el mecánico.** A 80 km/h la rueda se mueve sólo 0,24 cm: la inercia no la deja seguir al suelo. La aceleración de la carrocería baja de 7 a 2 m/s². Eso es lo cierto.
+
+    Pero entonces es el neumático el que absorbe todo el serrucho. La fuerza de contacto oscila unos 3,0 kN alrededor de 3,8: va de 0,9 a 6,8 kN, 28 veces por segundo. En cada mínimo queda menos de un cuarto del rozamiento disponible para doblar o frenar. Se viaja más cómodo y con menos control. Además, el modelo ignora pozos, piedras y curvas. No es un consejo de manejo.
+
+    Con el doble de amortiguación, la parte que oscila no pasa de 3,5 kN a ninguna velocidad: **la rueda no se despega nunca**. A cambio, a 80 km/h la carrocería vibra casi el doble, 3,4 m/s² en vez de 1,9. En el ripio, el mecánico tiene un argumento fuerte: más agarre a cambio de menos confort.
+  verification:
+    status: unverified
+    sources:
+      - citation: Primera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems.md
+      - citation: Segunda revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-2.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. La segunda revisión no resolvió la pregunta para ir más lejos. Es una pregunta abierta: no hay solución controlada.'
+criteria:
+  - { description: 'la ecuación con el suelo que se mueve, no con una fuerza inventada' }
+  - { description: desplazamiento y aceleración por separado }
+  - { description: la velocidad en que los dos amortiguadores dan lo mismo }
+  - { description: 'la simplificación de cada ruta justificada, antes o después, con números' }
+  - { description: una respuesta al mecánico que distingue confort de agarre }
+  - { description: dicho dónde deja de valer el modelo }
+frequentMistakes:
+  - Usar 1 400 kg con el resorte de una rueda.
+  - Tomar 6 cm como amplitud.
+  - Aplicar la fórmula de una fuerza que no depende de la velocidad del auto, que olvida el término del amortiguador.
+  - Concluir que más amortiguación es siempre mejor, o siempre peor.
+  - No fijarse en el signo de la fuerza de contacto.
+further:
+  question: 'El serrucho no estaba en el proyecto: lo hacen los autos. Con lo que calculaste, ¿podés proponer por qué aparece y qué fija la distancia entre lomos? Pensá dónde pega más fuerte una rueda que rebota.'
+reviews:
+  - reviewer: Agente revisor de los problemas, primera revisión
+    reviewedOn: "2026-12-24"
+    note: Primera versión del problema. No es una persona experta y no pudo consultar los libros.
+  - reviewer: Agente revisor de los problemas, segunda revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+verification:
+  status: unverified
+  note: Los datos son valores verosímiles elegidos para el problema, no mediciones.

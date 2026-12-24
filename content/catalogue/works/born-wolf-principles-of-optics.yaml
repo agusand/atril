@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: born-wolf-principles-of-optics
+type: book
+title: Principles of Optics
+authors: [Born, Wolf]
+editions:
+  - id: seventh
+    designation: 7.ª edición, impresión de 2019
+    language: en
+    publisher: Cambridge
+    contents:
+      - { id: ch03, type: chapter, number: III }
+      - { id: ch08, type: chapter, number: VIII }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://www.cambridge.org/core/books/abs/principles-of-optics/contents/A99FE5822CFC14E93857854B7CF09C56
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

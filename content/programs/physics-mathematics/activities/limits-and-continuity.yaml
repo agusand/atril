@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.limits-and-continuity
+type: reading
+title: Límites y continuidad
+motivation: Qué quiere decir «acercarse tanto como quieras». Buen lugar para leer una demostración despacio.
+skipIf: podés demostrar que el límite de una suma es la suma de los límites.
+instructions: Si en 3.4 aparece un resultado sobre integrales, dejalo para después de la lectura sobre la integral.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5]

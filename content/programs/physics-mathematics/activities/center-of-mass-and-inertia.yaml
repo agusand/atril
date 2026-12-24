@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.center-of-mass-and-inertia
+type: reading
+title: Centro de masa; momento de inercia
+motivation: Tratar un cuerpo grande como si fuera simple.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch19]

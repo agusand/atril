@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.symmetry-in-physical-laws
+type: reading
+title: Simetría en las leyes físicas
+motivation: 'Epílogo: mirar todo el camino desde arriba.'
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch52]

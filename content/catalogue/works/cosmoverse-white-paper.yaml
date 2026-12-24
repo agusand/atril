@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: cosmoverse-white-paper
+type: paper
+title: The CosmoVerse White Paper
+authors: [Di Valentino]
+year: 2025
+description: Di Valentino y otros autores.
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Página de la fuente, casi siempre la del resumen
+      url: https://arxiv.org/abs/2504.01669
+  note: Se confirmó el título. No se leyó el texto completo.
+editions:
+  - id: arxiv
+    language: en
+    url: https://arxiv.org/abs/2504.01669
+    access: { cost: free }

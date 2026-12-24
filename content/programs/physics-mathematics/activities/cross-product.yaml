@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.cross-product
+type: reading
+title: Producto vectorial
+motivation: El capítulo que sigue escribe los giros con productos vectoriales.
+skipIf: podés decir hacia dónde apunta $\mathbf a\times\mathbf b$ y por qué cambia de signo.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch13-s9, ch13-s10, ch13-s11, ch13-s12]

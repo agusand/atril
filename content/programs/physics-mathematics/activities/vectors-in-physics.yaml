@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.vectors-in-physics
+type: reading
+title: Vectores
+motivation: Por qué las leyes físicas se escriben con flechas.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch11]

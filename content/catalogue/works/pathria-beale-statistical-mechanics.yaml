@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: pathria-beale-statistical-mechanics
+type: book
+title: Statistical Mechanics
+authors: [Pathria, Beale]
+editions:
+  - id: fourth
+    designation: 4.ª edición
+    language: en
+    publisher: Elsevier
+    year: 2021
+    contents:
+      - { id: ch13, type: chapter, number: '13' }
+      - { id: ch16, type: chapter, number: '16' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://shop.elsevier.com/books/statistical-mechanics/pathria/978-0-08-102692-2
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

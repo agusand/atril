@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.space-time
+type: reading
+title: Espacio-tiempo
+motivation: La geometría que ordena los dos capítulos anteriores.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch17]

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: teschl-ode
+type: book
+title: ODE and Dynamical Systems
+titleToConfirm: true
+authors: [Teschl]
+editions:
+  - id: preliminary
+    designation: Versión preliminar gratuita
+    language: en
+    url: https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf
+    access: { cost: free }
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s2, type: section, number: '3.2' }
+      - { id: ch06, type: chapter, number: '6' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

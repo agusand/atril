@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.planetary-orbits-from-the-oscillator
+type: reading
+title: Gravitación y movimiento de los planetas
+motivation: 'Volver a Kepler: la órbita sale de la ecuación del oscilador.'
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s21]

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: thorne-blandford-modern-classical-physics
+type: book
+title: Modern Classical Physics
+authors: [Thorne, Blandford]
+editions:
+  - id: princeton-2017
+    language: en
+    publisher: Princeton
+    year: 2017
+    isbn: [ '9780691159027' ]
+    contents:
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+      - { id: ch13, type: chapter, number: '13' }
+      - { id: ch14, type: chapter, number: '14' }
+      - { id: ch15, type: chapter, number: '15' }
+      - { id: ch16, type: chapter, number: '16' }
+      - { id: ch17, type: chapter, number: '17' }
+      - { id: ch18, type: chapter, number: '18' }
+      - { id: ch19, type: chapter, number: '19' }
+      - { id: ch20, type: chapter, number: '20' }
+      - { id: ch21, type: chapter, number: '21' }
+      - { id: ch22, type: chapter, number: '22' }
+      - { id: ch23, type: chapter, number: '23' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://assets.press.princeton.edu/chapters/c10157.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

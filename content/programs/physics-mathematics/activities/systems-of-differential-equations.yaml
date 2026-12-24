@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.systems-of-differential-equations
+type: reading
+title: Sistemas de ecuaciones diferenciales
+motivation: El mismo problema como sistema de ecuaciones. Los modos son sus soluciones simples.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s22, s54, s55, s56]
+    skippable:
+      - { parts: [s22], note: Si King 4 te quedó claro. }

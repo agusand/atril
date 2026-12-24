@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.dispersion
+type: reading
+title: Dispersión
+motivation: Velocidad de fase y de grupo, con cuentas.
+resources:
+  - edition: king-vibrations-and-waves/first
+    parts: [ch08]

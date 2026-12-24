@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: jackson-classical-electrodynamics
+type: book
+title: Classical Electrodynamics
+authors: [Jackson]
+editions:
+  - id: third
+    designation: 3.ª edición
+    language: en
+    publisher: Wiley
+    year: 1998
+    isbn: [ '9780471309321' ]
+    contents:
+      - { id: ch13, type: chapter, number: '13' }
+      - { id: ch14, type: chapter, number: '14' }
+      - { id: ch15, type: chapter, number: '15' }
+      - { id: ch16, type: chapter, number: '16' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://www.wiley.com/en-us/shop/general-physics/classical-electrodynamics-3rd-edition-p-9780471309321
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.rotation-in-space
+type: reading
+title: Rotación en el espacio
+motivation: El momento angular como vector y las cosas raras que hace.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch20]

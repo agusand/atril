@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: rubakov-classical-theory-of-gauge-fields
+type: book
+title: Classical Theory of Gauge Fields
+authors: [Rubakov]
+editions:
+  - id: princeton
+    language: en
+    publisher: Princeton
+    contents:
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+      - { id: ch13, type: chapter, number: '13' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://press.princeton.edu/books/ebook/9781400825097/classical-theory-of-gauge-fields-pdf
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

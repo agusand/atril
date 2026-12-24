@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: feynman-lectures-1
+type: book
+title: Lecciones de Física I
+authors: [Feynman, Leighton, Sands]
+editions:
+  - id: english
+    designation: Original en inglés, *The Feynman Lectures on Physics*, volumen I
+    language: en
+    note: |
+      Los números son los del original en inglés. Si tu capítulo 1 trata los átomos en movimiento y el 12, las características de la fuerza, tu edición coincide. Si algo no coincide, buscá por tema: los títulos en castellano son traducción propia.
+
+      **Mirá si tu tomo llega al capítulo 52.** Uno que termine en el 25 alcanza hasta la fase 9 de la primera etapa: es la primera mitad de una edición partida, como hubo en alemán. El segundo tomo puede seguir en 26 o volver a 1. Si vuelve a 1, restá 25: el 47 es el 22. Si nada coincide, buscá por el título en inglés.
+    contents:
+      - { id: ch01, type: chapter, number: '1', title: Atoms in motion }
+      - { id: ch02, type: chapter, number: '2', title: Basic physics }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12', title: Characteristics of force }
+      - { id: ch13, type: chapter, number: '13', title: Work and potential energy }
+      - { id: ch14, type: chapter, number: '14' }
+      - { id: ch15, type: chapter, number: '15' }
+      - { id: ch16, type: chapter, number: '16' }
+      - { id: ch17, type: chapter, number: '17', title: Space-time }
+      - { id: ch18, type: chapter, number: '18' }
+      - { id: ch19, type: chapter, number: '19' }
+      - { id: ch20, type: chapter, number: '20' }
+      - { id: ch21, type: chapter, number: '21' }
+      - { id: ch22, type: chapter, number: '22' }
+      - { id: ch23, type: chapter, number: '23' }
+      - { id: ch24, type: chapter, number: '24' }
+      - { id: ch25, type: chapter, number: '25' }
+      - { id: ch26, type: chapter, number: '26' }
+      - { id: ch27, type: chapter, number: '27' }
+      - { id: ch28, type: chapter, number: '28' }
+      - { id: ch29, type: chapter, number: '29' }
+      - { id: ch30, type: chapter, number: '30' }
+      - { id: ch31, type: chapter, number: '31' }
+      - { id: ch32, type: chapter, number: '32' }
+      - { id: ch33, type: chapter, number: '33' }
+      - { id: ch34, type: chapter, number: '34' }
+      - { id: ch35, type: chapter, number: '35' }
+      - { id: ch36, type: chapter, number: '36' }
+      - { id: ch37, type: chapter, number: '37' }
+      - { id: ch38, type: chapter, number: '38' }
+      - { id: ch39, type: chapter, number: '39' }
+      - { id: ch40, type: chapter, number: '40' }
+      - { id: ch41, type: chapter, number: '41' }
+      - { id: ch42, type: chapter, number: '42' }
+      - { id: ch43, type: chapter, number: '43' }
+      - { id: ch44, type: chapter, number: '44' }
+      - { id: ch45, type: chapter, number: '45' }
+      - { id: ch46, type: chapter, number: '46' }
+      - { id: ch47, type: chapter, number: '47', title: Sound. The wave equation }
+      - { id: ch48, type: chapter, number: '48', title: Beats }
+      - { id: ch49, type: chapter, number: '49' }
+      - { id: ch50, type: chapter, number: '50' }
+      - { id: ch51, type: chapter, number: '51', title: Waves }
+      - { id: ch52, type: chapter, number: '52' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-24"
+      sources:
+        - citation: The Feynman Lectures on Physics, Wikipedia en inglés, lista de capítulos
+          url: https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics
+        - citation: The Feynman Lectures on Physics, Wikipedia en alemán, lista de capítulos
+          url: https://de.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics
+      note: 'Números y títulos de capítulo. Las dos listas coinciden, pero son una fuente indirecta: el índice de Caltech rechazó el acceso automático.'

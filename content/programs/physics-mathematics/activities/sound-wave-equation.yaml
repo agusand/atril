@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.sound-wave-equation
+type: reading
+title: Sonido. La ecuación de onda
+motivation: La misma ecuación, deducida en el aire.
+instructions: 'Si usa resultados de gases que todavía no leíste, aceptalos: llegan en la etapa 5.'
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch47]

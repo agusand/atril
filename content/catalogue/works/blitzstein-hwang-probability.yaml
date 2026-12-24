@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: blitzstein-hwang-probability
+type: book
+title: Introduction to Probability
+authors: [Blitzstein, Hwang]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://www.oreilly.com/library/view/introduction-to-probability/9780429766732/xhtml/07_Contents.xhtml
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

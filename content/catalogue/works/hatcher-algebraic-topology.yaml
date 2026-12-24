@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: hatcher-algebraic-topology
+type: book
+title: Algebraic Topology
+authors: [Hatcher]
+editions:
+  - id: online
+    designation: Versión gratuita del autor
+    language: en
+    url: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+    access: { cost: free }
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

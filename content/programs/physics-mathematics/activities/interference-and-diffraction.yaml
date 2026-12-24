@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.interference-and-diffraction
+type: reading
+title: Interferencia y difracción
+motivation: Prepara la cuántica y la óptica. El problema no lo necesita.
+resources:
+  - edition: king-vibrations-and-waves/first
+    parts: [ch07]

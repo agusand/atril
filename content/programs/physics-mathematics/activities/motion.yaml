@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.motion
+type: reading
+title: Movimiento
+motivation: 'Velocidad y aceleración, y el camino de vuelta: de la velocidad a la distancia.'
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch08]

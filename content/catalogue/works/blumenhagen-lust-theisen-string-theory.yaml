@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: blumenhagen-lust-theisen-string-theory
+type: book
+title: Blumenhagen–Lüst–Theisen, sobre teoría de cuerdas
+titleToConfirm: true
+authors: [Blumenhagen, Lüst, Theisen]
+editions:
+  - id: springer-2013
+    language: en
+    publisher: Springer
+    year: 2013
+    contents:
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch14, type: chapter, number: '14' }
+      - { id: ch16, type: chapter, number: '16' }
+      - { id: ch17, type: chapter, number: '17' }
+      - { id: ch18, type: chapter, number: '18' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://link.springer.com/book/10.1007/978-3-642-29497-6
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

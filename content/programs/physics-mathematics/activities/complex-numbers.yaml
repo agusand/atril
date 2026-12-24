@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.complex-numbers
+type: reading
+title: Números complejos
+motivation: La versión con demostraciones de donde te dejó Feynman.
+skipIf: te resulta natural escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch09-s7, ch09-s8, ch09-s9]

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: doi-soft-matter-physics
+type: book
+title: Soft Matter Physics
+authors: [Doi]
+editions:
+  - id: oxford-2013
+    language: en
+    publisher: Oxford
+    year: 2013

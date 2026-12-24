@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: evans-partial-differential-equations
+type: book
+title: Partial Differential Equations
+authors: [Evans]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    contents:
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://dokumen.pub/partial-differential-equations-19-2nbsped-0821849743-9780821849743.html
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

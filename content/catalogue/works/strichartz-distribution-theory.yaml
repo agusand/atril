@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: strichartz-distribution-theory
+type: book
+title: Guide to Distribution Theory and Fourier Transforms
+authors: [Strichartz]
+editions:
+  - id: world-scientific-2003
+    language: en
+    publisher: World Scientific
+    year: 2003
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=932757&se=b0&ty=B
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

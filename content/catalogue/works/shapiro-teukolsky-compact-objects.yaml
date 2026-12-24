@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: shapiro-teukolsky-compact-objects
+type: book
+title: Black Holes, White Dwarfs, and Neutron Stars
+authors: [Shapiro, Teukolsky]
+editions:
+  - id: wiley
+    designation: Texto de 1983
+    language: en
+    publisher: Wiley
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch14, type: chapter, number: '14' }
+      - { id: ch18, type: chapter, number: '18' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://www.wiley.com/en-us/shop/general-physics/black-holes-white-dwarfs-and-neutron-stars-the-physics-of-compact-objects-p-9783527414505
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

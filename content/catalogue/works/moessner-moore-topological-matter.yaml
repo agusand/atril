@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: moessner-moore-topological-matter
+type: book
+title: Moessner–Moore, sobre materia topológica
+titleToConfirm: true
+authors: [Moessner, Moore]
+editions:
+  - id: cambridge
+    language: en
+    publisher: Cambridge

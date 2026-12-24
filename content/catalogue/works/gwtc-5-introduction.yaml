@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: gwtc-5-introduction
+type: paper
+title: 'GWTC-5.0: An Introduction to Version 5.0 of the Gravitational-Wave Transient Catalog'
+authors: [LIGO, Virgo, KAGRA]
+year: 2026
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Página de la fuente, casi siempre la del resumen
+      url: https://arxiv.org/abs/2605.27223
+  note: Se confirmó el título. No se leyó el texto completo.
+editions:
+  - id: arxiv
+    language: en
+    url: https://arxiv.org/abs/2605.27223
+    access: { cost: free }

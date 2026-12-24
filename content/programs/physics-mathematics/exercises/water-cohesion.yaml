@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.water-cohesion
+title: Lo que mantiene unida al agua
+origin: original
+materials: [Papel y lápiz]
+time: 'Entre 3 y 4 horas. Se puede hacer en dos sentadas; hay un buen corte después del punto 2. Es una estimación: nadie lo probó.'
+statement: |
+  Una pava eléctrica de 2 000 W tiene agua hirviendo. En 10 minutos se van 530 g como vapor. Suponé que toda la energía de la pava va a eso. Cerca del hervor, 1 litro de agua pesa 960 g.
+
+  Agrandar la superficie del agua también cuesta energía. Por eso las gotas son redondas. Cerca del hervor, cada metro cuadrado nuevo de superficie cuesta 0,06 J.
+
+  El agua no se desarma sola: algo sostiene juntas a sus moléculas, y las dos mediciones hablan de eso.
+
+  1. ¿Cuánta energía cuesta convertir en vapor 1 g de agua? ¿Hasta qué altura podrías levantar ese gramo con la misma energía? Tomá $g=9{,}8\ \mathrm{m/s^2}$.
+  2. Sólo con los datos de arriba, estimá el tamaño de una molécula de agua. Inventá el modelo más simple que use las dos mediciones.
+  3. Una cucharadita de aceite, 2 cm³, se extiende sobre un estanque calmo hasta cubrir unos 2 000 m², y no más. ¿Qué te dice eso? ¿Es compatible con el punto 2?
+  4. Hoy se sabe que en 18 g de agua hay $6{,}0\times10^{23}$ moléculas. ¿Cuántas te dan a vos? ¿Tu tamaño está muy mal? ¿Cuánta energía sostiene a cada molécula?
+  5. Un plato con 100 g de agua se seca solo, sin pava y lejos del hervor. ¿De dónde sale la energía? Si se van 2 g y no entra calor de afuera, ¿cuánto se enfría el resto? Enfriar 1 g de agua en 1 °C le saca 4,2 J. Usá la energía por gramo del punto 1.
+prerequisites:
+  - { target: activity:physics.atoms-in-motion, relation: strict, note: 'Moléculas que se atraen, evaporación, superficie.' }
+  - { target: activity:physics.basic-physics, relation: strict, note: Las fuerzas entre átomos. }
+  - { target: activity:physics.energy-conservation, relation: strict, note: La energía cambia de forma y la cuenta cierra. }
+hints:
+  - ¿En qué se parecen hacer vapor y agrandar una superficie? Pensá qué hay que separar en cada caso.
+  - Imaginá que cortás un litro de agua en cubitos cada vez más chicos. Cada corte crea superficie. ¿Cuándo dejaste de tener agua líquida?
+  - Un cubo de lado $d$ tiene seis caras. ¿Cuántos metros cuadrados de cara hay en un metro cúbico lleno de cubos así?
+solution:
+  answer: |
+    1. Unos $2{,}26\times10^3$ J por gramo. La misma energía lo levantaría 230 km.
+    2. Alrededor de $1{,}7\times10^{-10}$ m.
+    3. La capa tiene $10^{-9}$ m de espesor, una molécula de alto. Es compatible.
+    4. Dan $4{,}1\times10^{24}$, unas 7 veces de más, pero el tamaño está errado sólo por un factor 1,9. A cada molécula la sostienen unos $6{,}8\times10^{-20}$ J.
+    5. La energía sale del agua que queda, que se enfría unos 11 °C.
+  reasoning: |
+    **1. La energía.** La pava entrega $2\,000\times600=1{,}2\times10^6$ J. Repartidos en 530 g son $\ell\approx2{,}26\times10^3$ J por gramo, o $2{,}26\times10^6$ J por kilo.
+
+    Levantar 1 kg hasta una altura $h$ cuesta $gh$. Entonces $h=\ell/g\approx2{,}3\times10^5$ m: **230 km**. Lo que une a las moléculas es muchísimo más fuerte que el peso a escala cotidiana.
+
+    **2. El tamaño.** Hacer vapor es separar todas las moléculas. Es lo mismo que cortar el agua en cubitos de lado $d$, uno por molécula. En un metro cúbico hay $1/d^3$ cubitos, cada uno con una superficie $6d^2$. En total son $6/d$ metros cuadrados. Si cada uno cuesta $\gamma=0{,}06$ J,
+
+    $$\rho\,\ell=\frac{6\gamma}{d}\quad\Rightarrow\quad d=\frac{6\gamma}{\rho\,\ell}=\frac{6\cdot0{,}06}{960\cdot2{,}26\times10^6}\approx1{,}7\times10^{-10}\ \text{m}.$$
+
+    *Otra manera.* Contá uniones. Cada cubito toca a seis vecinos, y cada unión, de energía $\varepsilon$, es de dos: tocan 3 por molécula. Entonces $\rho\ell=3\varepsilon/d^3$. Un corte rompe una unión cada $d^2$ y crea dos superficies: $\gamma=\varepsilon/2d^2$. Al dividir desaparece $\varepsilon$ y queda la misma $d$.
+
+    *Aun sin modelo.* Con $\gamma$ y $\rho\ell$ se puede armar una sola longitud, $\gamma/\rho\ell\approx2{,}8\times10^{-11}$ m. El modelo pone el 6.
+
+    **3. El aceite.** El espesor es $2\times10^{-6}/2\,000=10^{-9}$ m. Que se detenga sugiere que la capa ya no puede ser más fina: tiene **una molécula de alto**. Es seis veces nuestra $d$. Es compatible: una molécula de aceite es larga, con muchos átomos. Las dos cuentas no comparten ningún dato y caen en la misma zona.
+
+    **4. Contra lo que se sabe.** Con nuestra $d$ cada molécula pesa $\rho d^3\approx4{,}4\times10^{-27}$ kg, y en un gramo hay $2{,}3\times10^{23}$. Lo conocido es $6{,}0\times10^{23}/18\approx3{,}3\times10^{22}$. Nos sobra un factor **7**: en 18 g nos dan $4{,}1\times10^{24}$.
+
+    Pero el tamaño entra al cubo. El que corresponde al número conocido es $3{,}1\times10^{-10}$ m: le erramos por un factor **1,9**, porque $1{,}9^3\approx7$. Para un modelo de cubitos, hecho con una pava y una gota, es muy bueno.
+
+    La energía por molécula, con el número conocido, es $2{,}26\times10^3/3{,}3\times10^{22}\approx6{,}8\times10^{-20}$ J.
+
+    *Por qué falla.* La razón principal está en el dato de la superficie. Los 0,06 J son el trabajo de agrandarla. Pero al agrandarse, la superficie también toma calor de alrededor, como el vapor, y ese calor no está contado. Con él, cada metro cuadrado cuesta alrededor de 0,13 J, y el modelo da $3{,}6\times10^{-10}$ m: mucho más cerca de $3{,}1$.
+
+    Quedan dos efectos menores. Una parte de la energía del vapor, un 7 u 8 %, no separa moléculas: empuja el aire para hacerse lugar. Y las moléculas de agua no son cubos con seis vecinas.
+
+    **5. El plato.** Las moléculas no tienen todas la misma velocidad. Cerca de la superficie, algunas de las más rápidas alcanzan a escapar. Se llevan más energía que el promedio, y las que quedan están, en promedio, más lentas: el agua se enfría.
+
+    La energía sale del agua que queda. Evaporar 2 g cuesta $2\times2\,260\approx4\,500$ J. Repartidos en 98 g,
+
+    $$\Delta T\approx\frac{4\,500}{98\times4{,}2}\approx11\ ^\circ\text{C}.$$
+
+    En la práctica se enfría menos, porque entra calor del aire y del plato. Ese calor es el que termina de secarlo.
+
+    **Control.** Las cuentas se hicieron aparte con un programa.
+  verification:
+    status: unverified
+    sources:
+      - citation: Tercera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-3.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. Falta que alguien lea la explicación de por qué falla el modelo; un número de esa explicación está citado de memoria. El informe no dice si se revisó la pregunta para ir más lejos.'
+criteria:
+  - { description: un modelo dicho con palabras antes de la fórmula }
+  - { description: 'las dos mediciones conectadas por la misma idea: separar moléculas' }
+  - { description: el error en el tamaño distinguido del error en la cantidad }
+  - { description: una explicación de por qué se enfría que hable de velocidades distintas }
+  - { description: 'Otro modelo, con esferas o con otra cantidad de vecinas, da otro número delante de $\gamma/\rho\ell$. Si te quedó entre $10^{-11}$ y $10^{-9}$ m y podés defenderlo, está bien.' }
+frequentMistakes:
+  - Usar gramos en un lugar y kilos en otro.
+  - Contar cada unión dos veces.
+  - Creer que un error de 7 en la cantidad es un error de 7 en el tamaño.
+  - Decir que el agua del plato se evapora porque «llega» a 100 °C.
+further:
+  question: ¿Por qué soplar la sopa la enfría, y por qué una tapa lo impide? Contalo molécula por molécula, con las que salen y las que vuelven.
+  answer: 'Siempre salen y vuelven moléculas. Soplar se lleva las que salieron, y vuelven menos. Con la tapa, el aire de adentro se llena de vapor hasta que vuelven tantas como salen: ya no hay pérdida neta.'
+reviews:
+  - reviewer: Agente revisor de los problemas, tercera revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+verification:
+  status: unverified
+  note: El costo de agrandar la superficie del agua y el estanque con aceite están citados de memoria. La pava es inventada y verosímil.

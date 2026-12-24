@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.linear-systems
+type: reading
+title: Sistemas lineales y repaso
+motivation: Por qué la misma ecuación sirve en todos lados. Buen cierre.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch25]

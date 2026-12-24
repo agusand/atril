@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.standing-waves
+type: reading
+title: Ondas estacionarias
+motivation: Los modos de una cuerda y su suma.
+resources:
+  - edition: king-vibrations-and-waves/first
+    parts: [ch06]

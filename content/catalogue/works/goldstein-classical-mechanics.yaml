@@ -73,6 +73,9 @@ editions:
           - { id: ch02-s6, type: section, number: "2.6", pages: { from: 55, to: 61 }, title: Conservation Theorems and Symmetry Properties }
           - { id: ch02-s7, type: section, number: "2.7", pages: { from: 61, to: 63 }, title: Energy Function and the Conservation of Energy }
       - { id: ch03, type: chapter, number: "3", title: The Central Force Problem }
+      - { id: ch07, type: chapter, number: "7" }
+      - { id: ch11, type: chapter, number: "11" }
+      - { id: ch12, type: chapter, number: "12" }
       - id: ch13
         type: chapter
         number: "13"

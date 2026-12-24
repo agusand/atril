@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.receding-moon
+title: La Luna que se aleja
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 4 y 6 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  Los espejos que quedaron en la Luna muestran que se aleja 3,8 cm por año. La causa son las mareas. ¿Qué le pasa a la Tierra, y cómo termina esto?
+
+  | Dato | Valor |
+  |---|---|
+  | Masa de la Tierra | $5{,}972\times10^{24}$ kg |
+  | Masa de la Luna | $7{,}342\times10^{22}$ kg |
+  | Distancia actual entre centros | $3{,}844\times10^{8}$ m |
+  | Momento de inercia de la Tierra | $8{,}04\times10^{37}\ \mathrm{kg\,m^2}$ |
+  | Una vuelta de la Tierra sobre sí misma | 86 164 s |
+  | $G$ | $6{,}674\times10^{-11}\ \mathrm{N\,m^2/kg^2}$ |
+  | Ángulo aproximado entre el eje de la Tierra y el de la órbita | 23,4° |
+
+  Tomá la órbita circular. Ignorá al Sol y el giro de la Luna sobre sí misma. Usá 1 año $=3{,}156\times10^7$ s.
+
+  1. Explicá con un dibujo por qué las mareas alejan a la Luna, y no al revés. ¿Qué tendría que cambiar para que la acercaran?
+  2. ¿Cuánto se alarga el día por siglo? Para los puntos 2 a 4, tomá paralelos los dos ejes.
+  3. ¿Cuánta potencia se gasta en las mareas? ¿De dónde sale y qué parte recibe la Luna?
+  4. ¿Cómo termina? Calculá la distancia, el mes y el día finales, tomando como día una vuelta respecto de las estrellas. ¿Cómo sabés que el sistema va hacia ahí, y que se queda? ¿Tardaría mucho?
+  5. Los ejes no son paralelos. ¿Cuánto cambia la respuesta 4 si al final todo gira alrededor de una misma dirección?
+prerequisites:
+  - { target: activity:physics.rotation-in-two-dimensions, relation: strict, note: Torque y momento angular. }
+  - { target: activity:physics.center-of-mass-and-inertia, relation: strict }
+  - { target: activity:physics.rotation-in-space, relation: strict, note: El carácter vectorial del momento angular. }
+  - { target: activity:physics.work-and-potential-energy, relation: strict, note: Energía. }
+  - { target: activity:physics.potential-energy-and-fields, relation: strict, note: Energía y fuerzas que la disipan. }
+  - { target: activity:physics.law-of-gravitation, relation: strict, note: Gravitación. }
+  - { target: activity:math.conics-and-planetary-motion, relation: strict, note: Órbitas. }
+  - { target: activity:math.cross-product, relation: strict, note: El producto vectorial. }
+hints:
+  - ¿Qué da una vuelta más rápido, la Tierra sobre sí misma o la Luna en su órbita? Pensá qué le hace esa diferencia al agua que la Luna levanta.
+  - Hay una cantidad que se conserva y otra que no. Escribí el momento angular de la órbita sólo en función de la distancia y derivá.
+  - Mientras el día y el mes sean distintos, hay rozamiento. El final es cuando son iguales. Eso deja una ecuación con una sola incógnita. Graficala entera, desde muy cerca hasta muy lejos, antes de resolverla.
+solution:
+  answer: |
+    1. La Tierra gira más rápido que la Luna en su órbita, y adelanta el bulto de agua que tira de ella. La acercarían si girara más despacio o en sentido contrario.
+    2. Unas 2,1 milésimas de segundo por siglo.
+    3. Unos $3{,}1\times10^{12}$ W, que salen del giro de la Tierra. La Luna recibe menos del 4 % de lo que la Tierra pierde.
+    4. A unos $5{,}54\times10^{8}$ m, con día y mes de unos 47 días de hoy. Es un mínimo de la energía, y tardaría miles de millones de años.
+    5. Un 2,4 % en la distancia: unos $5{,}41\times10^8$ m y 45,6 días.
+  reasoning: |
+    **Preparación.** Con $M$ y $m$ las masas, $\mu=\dfrac{Mm}{M+m}\approx7{,}253\times10^{22}$ kg. Llamá $n$ a la velocidad angular de la órbita y $\omega$ a la de la Tierra. Para una órbita circular,
+
+    $$n=\sqrt{\frac{G(M+m)}{a^3}}\approx2{,}665\times10^{-6}\ \mathrm{s^{-1}},\qquad \ell=\mu a^2n=\mu\sqrt{G(M+m)\,a}\approx2{,}856\times10^{34}\ \mathrm{J\,s}.$$
+
+    El giro propio aporta $S=I\omega\approx5{,}86\times10^{33}$ J s, con $\omega\approx7{,}29\times10^{-5}\ \mathrm{s^{-1}}$. La Luna ya tiene el 83 % del total. Su giro propio es unas cien mil veces menor que $\ell$.
+
+    **1. El sentido.** La Luna estira los océanos y deja dos bultos. La Tierra gira en el mismo sentido que la Luna, pero más rápido, y el rozamiento arrastra los bultos hacia adelante. El bulto más cercano tira de la Luna hacia adelante; el lejano, hacia atrás, pero con menos fuerza. Queda un torque que aumenta $\ell$, y $\ell$ crece con $\sqrt a$: la Luna se aleja. La reacción frena a la Tierra. Si la Tierra girara más despacio que la Luna en su órbita, o en sentido contrario, la acercaría.
+
+    **2. El día.** De $\ell\propto\sqrt a$:
+
+    $$\frac{d\ell}{dt}=\frac{\ell}{2a}\frac{da}{dt}\approx4{,}47\times10^{16}\ \mathrm{N\,m}.$$
+
+    El momento angular total no cambia, así que $I\,\dfrac{d\omega}{dt}=-\dfrac{d\ell}{dt}$ y $\dfrac{d\omega}{dt}\approx-5{,}56\times10^{-22}\ \mathrm{s^{-2}}$. El día se alarga en la misma proporción en que baja $\omega$: unos **2,1 milésimas de segundo por siglo**.
+
+    **3. La potencia.** Con $N=d\ell/dt$, la Tierra pierde $N\omega\approx3{,}26\times10^{12}$ W. La órbita recibe $Nn\approx0{,}12\times10^{12}$ W. La diferencia,
+
+    $$P=N(\omega-n)\approx3{,}1\times10^{12}\ \text{W},$$
+
+    se vuelve calor, sobre todo en el mar. La Luna recibe menos del 4 % de lo que la Tierra pierde.
+
+    *Otra manera para la órbita.* Su energía es $-\dfrac{GMm}{2a}$; al derivar, $\dfrac{GMm}{2a^2}\dfrac{da}{dt}\approx1{,}19\times10^{11}$ W. Coincide. Y la conservación de los dos totales explica por qué tiene que haber calor: pasar la misma cantidad de momento angular de algo que gira rápido a algo que gira lento siempre libera energía.
+
+    **4. El final.** Cuando $\omega=n$ no queda rozamiento. Con $J=\ell+S\approx3{,}443\times10^{34}$ J s,
+
+    $$\mu\sqrt{G(M+m)\,a}+I\sqrt{\frac{G(M+m)}{a^3}}=J.$$
+
+    Si ignorás el segundo término, $a\approx5{,}58\times10^8$ m. Con ese valor calculás el término chico, lo restás de $J$ y repetís; en dos pasos se estabiliza:
+
+    $$a\approx5{,}54\times10^{8}\ \text{m},\qquad \text{día}=\text{mes}\approx47\ \text{días de hoy}.$$
+
+    La Luna queda 1,44 veces más lejos que ahora, y sólo se ve desde media Tierra.
+
+    El gráfico muestra otra raíz, cerca: $a\approx1{,}46\times10^{7}$ m, con día y mes de 4,9 horas. Graficá la energía total en función de $a$ con $J$ fijo. Su derivada es proporcional a $n-\omega$, así que las dos raíces son los puntos planos:
+
+    - **La lejana es un mínimo.** Si algo la aparta, las mareas la devuelven. Hacia ahí va.
+    - **La cercana es un máximo.** Apenas la Luna estuviera más afuera, se alejaría; apenas más adentro, caería. Sirve para mirar el pasado: la Luna sólo pudo llegar hasta acá desde afuera de esa distancia.
+
+    En el camino se disipan unos $2\times10^{29}$ J.
+
+    *¿Cuánto tardaría?* Al ritmo de hoy, 3,8 cm por año, faltan 170 000 km: unos 4 500 millones de años. Pero la marea se debilita con la distancia. Si el torque baja como $1/a^6$, son unos 15 000 millones. El Sol va a cambiar mucho antes de eso. Es el final hacia el que apunta la cuenta, no un pronóstico.
+
+    **5. Con los ejes inclinados.** Se conserva un vector:
+
+    $$J=\sqrt{\ell^2+S^2+2\ell S\cos 23{,}4^\circ}\approx3{,}402\times10^{34}\ \mathrm{J\,s},$$
+
+    1,2 % menos. Al repetir la cuenta da $a\approx5{,}41\times10^8$ m y unos 45,6 días. Como $a$ crece casi con $J^2$, el cambio es poco más del doble: 2,4 %. La dirección final queda a unos 4° del eje actual de la órbita: la Tierra es la que se endereza.
+
+    **Control.** Las dos raíces, los mínimos y las potencias se calcularon aparte con un programa.
+
+    **Lo que se dejó afuera.** El Sol también frena a la Tierra y seguiría haciéndolo después. El final lo es sólo para el sistema de a dos.
+  verification:
+    status: unverified
+    sources:
+      - citation: Primera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems.md
+      - citation: Segunda revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-2.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos.'
+criteria:
+  - { description: el dibujo con el bulto adelantado y las dos fuerzas }
+  - { description: separado lo que se conserva de lo que se pierde }
+  - { description: 'las dos soluciones de la ecuación, con un argumento de estabilidad' }
+  - { description: una idea de cuánto tardaría }
+  - { description: dicho qué se ignoró y en qué dirección cambiaría el resultado }
+frequentMistakes:
+  - Conservar la energía en vez del momento angular.
+  - 'Pensar que la Luna, al recibir energía, va más rápido: va más lento.'
+  - Quedarse con la primera raíz que aparece.
+  - Sumar los dos momentos angulares como números en el punto 5.
+further:
+  question: Si la Luna se hubiera alejado siempre a 3,8 cm por año, ¿cuánto hace que estaba pegada a la Tierra? Repetí la cuenta suponiendo que el torque depende de la distancia como $1/a^6$.
+  answer: 'Dan unos 10 000 y 1 600 millones de años. La Tierra tiene unos 4 500: ninguna de las dos hipótesis simples sirve, y la forma de los océanos importa.'
+reviews:
+  - reviewer: Agente revisor de los problemas, primera revisión
+    reviewedOn: "2026-12-24"
+    note: Primera versión del problema. No es una persona experta y no pudo consultar los libros.
+  - reviewer: Agente revisor de los problemas, segunda revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+verification:
+  status: unverified
+  note: 'Los datos de la Tierra y la Luna están citados de memoria. Falta que alguien lea una frase agregada: para qué puntos se toman paralelos los ejes.'

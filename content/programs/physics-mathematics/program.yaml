@@ -2,11 +2,12 @@
 format: 1
 kind: program
 id: physics-mathematics
-version: 0.2.0
+version: 0.3.0
 title: Física y Matemática
 description: |
-  Un recorrido de lectura por la física teórica y la matemática que la sostiene. Por ahora contiene una sola unidad, la de
-  principios variacionales, dentro de la etapa de mecánica analítica.
+  Un recorrido de lectura por la física teórica y la matemática que la sostiene. Están escritas la primera
+  etapa completa y, dentro de la segunda, la unidad de principios variacionales. El resto está planeado: qué se lee, en qué orden y para
+  qué.
 disciplines: [Física, Matemática]
 pedagogy:
   generalObjectives:
@@ -16,15 +17,19 @@ pedagogy:
     Alguien que cursó los primeros años de física o matemática, los recuerda con óxido y puede leer textos universitarios en
     español y en inglés.
   priorKnowledge:
-    - Cálculo en una y varias variables, álgebra lineal y ecuaciones diferenciales, aunque haya que refrescarlos.
-    - Mecánica, electromagnetismo y termodinámica de los primeros años.
+    - |
+      La matemática de la escuela secundaria: despejar una incógnita, potencias de diez, logaritmos, leer un gráfico. Es lo que piden las
+      dos primeras fases; la tercera suma seno y coseno.
+    - Derivar e integrar no se dan por sabidos. Aparecen en la tercera fase, justo cuando el movimiento los necesita.
   competencies:
     - Seguir y reconstruir demostraciones y derivaciones.
     - Reconocer hipótesis, aproximaciones y límites de validez.
     - Relacionar teorías y formulaciones distintas de un mismo sistema.
   modality: |
-    Lectura de libros con lápiz y papel. Cada lectura propone algo para intentar antes, pocas preguntas para tener presentes y una
-    reconstrucción al cerrar el libro. Los ejercicios son pocos, integradores y optativos.
+    Lectura de libros, una por vez y en orden. Los ejercicios de los libros no son obligatorios: para eso está el problema que cierra cada
+    fase, uno solo, en papel, como un parcial. Los problemas son largos y se pueden hacer en varias sentadas. Los tiempos son estimaciones;
+    nadie los probó. Algunas lecturas proponen además algo para intentar antes, pocas preguntas para tener presentes y una reconstrucción
+    al cerrar el libro.
   studyLanguages: [es, en]
   emphasis: { theory: central, practice: optional }
   bibliographicPreferences: Libros completos y rigurosos, aunque sean difíciles. Un solo recorrido principal, sin listas de alternativas.
@@ -90,6 +95,148 @@ areas:
           - variational.noether-theorem
 route:
   stages:
+    - id: reading-physics-again
+      title: Volver a leer física
+      summary: Mecánica, oscilaciones, ondas. Cálculo con demostraciones, ecuaciones diferenciales.
+      purpose: Recuperar la mecánica elemental, el cálculo y las ecuaciones diferenciales mientras leés física, sin rehacer primer año.
+      whyHere: |
+        Feynman I sirve para recordar. Lo que le falta (desarrollo sistemático) lo aportan Simmons y King. Las oscilaciones son el primer tema donde las ecuaciones diferenciales, la energía y los modos normales aparecen juntos.
+
+        La etapa empieza en Feynman I, capítulo 1, y termina en el 52. **Saltea del 26 al 46:** son luz, cuántica y calor, y tienen su lugar en las etapas 5 a 7. En el camino entran Apostol I, Simmons y King, cada uno donde ayuda.
+      prerequisites:
+        - { target: part:apostol-calculus-1/second/intro-3, relation: review, note: 'Números reales, desigualdades: I 3.1–I 3.7.' }
+        - { target: part:apostol-calculus-1/second/ch02, relation: review, note: 'Seno y coseno, que se usan desde la fase 3: 2.5–2.7. La 2.6 los integra: dejala para después de la lectura sobre la integral.' }
+        - target: part:apostol-calculus-1/second/ch06
+          relation: review
+          note: 'Logaritmos y exponenciales: 6.3–6.7 y 6.12–6.16. Para usarlos alcanza un libro de secundaria. Apostol los construye con integrales: leelo después de la fase 5.'
+      phases:
+        - id: what-everything-is-made-of
+          title: De qué está hecho todo
+          outcome: Pasar de lo que se ve a lo que hacen los átomos, con números.
+          steps:
+            - activity: physics.atoms-in-motion
+            - activity: physics.basic-physics
+            - activity: physics.physics-and-other-sciences
+              optional: true
+              note: Es un paseo, y nada de esta etapa depende de él.
+            - activity: physics.energy-conservation
+          closing: physics.water-cohesion
+        - id: measuring-the-unseen
+          title: Medir lo que no se ve
+          outcome: Dar un resultado junto con cuánto se le puede creer.
+          steps:
+            - activity: physics.time-and-distance
+            - activity: math.induction-and-sums
+            - activity: physics.probability
+          closing: physics.hearth-age
+        - id: describing-motion
+          title: Describir un movimiento
+          outcome: Predecir un movimiento a partir de una ley, aunque no haya fórmula.
+          steps:
+            - activity: physics.law-of-gravitation
+            - activity: math.limits-and-continuity
+            - activity: math.derivative
+            - activity: physics.motion
+            - activity: math.integral
+            - activity: physics.newtons-laws
+          closing: physics.stopped-moon
+        - id: what-a-collision-keeps
+          title: Lo que no cambia en un choque
+          outcome: Usar el momento y los vectores para saltear los detalles.
+          steps:
+            - activity: physics.momentum-conservation
+            - activity: math.vectors-and-dot-product
+            - activity: physics.vectors-in-physics
+          closing: physics.jupiter-flyby
+        - id: what-a-force-does
+          title: Qué hace una fuerza
+          outcome: Elegir entre fuerzas y energía, y decir qué se pierde y dónde.
+          steps:
+            - activity: physics.characteristics-of-force
+            - activity: math.first-order-equations
+            - activity: physics.work-and-potential-energy
+            - activity: math.fundamental-theorem-of-calculus
+            - activity: math.partial-derivatives
+            - activity: physics.potential-energy-and-fields
+          closing: physics.climbers-rope
+        - id: space-and-time-together
+          title: El espacio y el tiempo juntos
+          outcome: Calcular viajes y energías cerca de la velocidad de la luz sin caer en paradojas.
+          steps:
+            - activity: math.taylor-polynomials
+            - activity: physics.special-relativity
+            - activity: physics.relativistic-energy-and-momentum
+            - activity: math.hyperbolic-functions
+            - activity: physics.space-time
+          closing: physics.one-g-trip-to-alpha-centauri
+        - id: what-turns
+          title: Lo que gira
+          outcome: Usar el momento angular para saber cómo termina un sistema.
+          steps:
+            - activity: physics.rotation-in-two-dimensions
+            - activity: physics.center-of-mass-and-inertia
+            - activity: math.cross-product
+            - activity: physics.rotation-in-space
+            - activity: math.conics-and-planetary-motion
+          closing: physics.receding-moon
+        - id: what-returns-by-itself
+          title: Lo que vuelve solo
+          outcome: Decir qué fija el ritmo de algo que oscila, y qué lo cambia.
+          steps:
+            - activity: physics.harmonic-oscillator
+            - activity: physics.springs-pendulums-and-circuits
+            - activity: math.from-counting-to-complex-numbers
+              note: Es el puente hacia todo lo que sigue.
+            - activity: math.complex-numbers
+            - activity: math.general-solution-of-linear-equations
+            - activity: physics.damped-oscillator
+          closing: physics.clock-that-gains-when-dirty
+        - id: what-is-driven
+          title: Lo que se empuja
+          outcome: Prever la respuesta de un sistema a una fuerza que se repite.
+          steps:
+            - activity: physics.resonance
+            - activity: math.particular-solution-and-resonance
+            - activity: physics.forced-oscillations
+            - activity: physics.transients
+            - activity: math.planetary-orbits-from-the-oscillator
+              optional: true
+              note: Es un gusto, no un requisito.
+            - activity: physics.linear-systems
+          closing: physics.car-on-a-washboard-road
+        - id: two-things-oscillating-together
+          title: Dos cosas que oscilan juntas
+          outcome: Encontrar los movimientos simples de un sistema acoplado.
+          steps:
+            - activity: physics.coupled-oscillators
+            - activity: math.systems-of-differential-equations
+            - activity: physics.travelling-waves
+            - activity: physics.sound-wave-equation
+            - activity: physics.standing-waves
+          closing: physics.two-strings-and-a-bridge
+        - id: from-string-to-sound
+          title: De la cuerda al sonido
+          outcome: Leer un sonido como suma de modos y un pulso como grupo de ondas.
+          steps:
+            - activity: physics.modes
+            - activity: math.zeros-of-solutions
+              optional: true
+            - activity: math.series
+            - activity: physics.harmonics
+            - activity: physics.beats
+              note: Va después del 50 para que quede pegado a la lectura que sigue.
+            - activity: physics.dispersion
+            - activity: physics.waves
+            - activity: physics.interference-and-diffraction
+              note: Podés leerla después del problema.
+            - activity: physics.symmetry-in-physical-laws
+              optional: true
+              note: Sería una pena saltearla. Puede ir después del problema.
+          closing: physics.stretched-octave
+      elaboration: [designed, researched, bibliography-selected, exercises-included]
+      verification:
+        status: unverified
+        note: Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden salen de conocimiento general, no de releer los libros. En particular, falta comprobar que Feynman 1 hable de evaporación, el 5 de relojes radiactivos, el 6 de fluctuaciones y el 9 de cálculo paso a paso; que el 7 no use cálculo; que el 6 use un signo de integral y que Apostol 3.4 traiga un resultado sobre integrales; que Feynman 15 use la aproximación para velocidades chicas, que el 47 use resultados de gases, que el 48 nombre óptica y cuántica, y que Simmons § 17 use exponenciales complejas.
     - id: analytical-mechanics
       title: Mecánica analítica
       purpose: |
@@ -136,4 +283,908 @@ route:
         note: |
           Sólo están escritos los pasos de la unidad de principios variacionales, que corresponden a los bloques 3 y 4 de la etapa, y del
           bloque 4 sólo el capítulo 2 de Goldstein. El orden es un criterio de diseño, contrastado con el contenido de los dos libros.
+    - id: fields-and-fourier
+      title: Campos, potenciales y Fourier
+      summary: Electromagnetismo hasta Maxwell. Teoremas integrales, derivadas parciales, Green.
+      purpose: 'Pensar con campos: reconstruir electricidad y magnetismo hasta Maxwell y estudiar en serio series de Fourier, ecuaciones en derivadas parciales y funciones de Green.'
+      whyHere: Después de una etapa muy formal conviene cambiar de fenómeno. Los teoremas integrales se repasan justo antes de Gauss y Ampère, y Olver aparece cuando la ecuación de Laplace ya planteó el problema.
+      resources:
+        - edition: marsden-tromba-vector-calculus/sixth-english
+          parts: [ch04-s3, ch04-s4, ch07, ch08]
+          note: Poder pasar entre la forma integral y la diferencial de Maxwell. Campos vectoriales, divergencia y rotor; integrales de línea y superficie, Green, Stokes, Gauss.
+        - edition: griffiths-electrodynamics/fifth
+          parts: [ch01, ch02, ch03]
+          note: Primera pasada física. Vectores, electrostática, potenciales.
+        - edition: olver-pdes/springer-2014
+          parts: [ch01, ch02, ch03, ch04]
+          note: Teoría para la separación cartesiana de Griffiths 3. La esférica, con Legendre, llega con Olver 12 en la etapa 7. Ondas, series de Fourier, separación de variables.
+          skippable:
+            - { parts: [ch01, ch02], note: Alcanza con una lectura rápida. }
+        - edition: griffiths-electrodynamics/fifth
+          parts: [ch04, ch05, ch06, ch07]
+          note: Llegar a Maxwell. Medios, magnetostática, electrodinámica.
+        - edition: feynman-lectures-2/english
+          parts: [ch15, ch19]
+          note: Otra mirada, con el formalismo fresco. El 15 es el potencial vector y el 19, la mínima acción.
+        - edition: olver-pdes/springer-2014
+          parts: [ch06, ch07]
+          note: Fuente puntual y respuesta; base de Zangwill y de la cuántica. Distribuciones, funciones de Green, transformada de Fourier.
+      prerequisites:
+        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: 'Derivadas parciales, integrales múltiples y álgebra lineal.' }
+        - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: Ecuaciones diferenciales. }
+        - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: Las ondas de King. }
+      elaboration: [designed, researched, bibliography-selected]
+      verification:
+        status: unverified
+        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+    - id: order-chaos-and-real-analysis
+      title: Orden, caos y análisis real
+      summary: Dinámica no lineal. Topología y funciones.
+      purpose: Ver qué pasa cuando un sistema deja de ser integrable y hacer el primer bloque largo de matemática por sí misma.
+      whyHere: Goldstein 12 usa series de Fourier, ya vistas en la etapa 3. Strogatz es la lectura más amable del tramo y equilibra a Pugh. La pregunta «¿existe solución y es única?» da un motivo natural para el análisis riguroso.
+      resources:
+        - edition: strogatz-nonlinear-dynamics/third
+          parts: [ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12]
+          note: Bifurcaciones, plano de fases, Lorenz, mapas, fractales.
+        - edition: goldstein-classical-mechanics/third
+          parts: [ch11, ch12]
+          note: Caos hamiltoniano; qué sobrevive de la integrabilidad. Caos y perturbaciones canónicas.
+        - edition: pugh-real-mathematical-analysis/second
+          parts: [ch02, ch04]
+          note: '**Matemática por sí misma.** Base de las etapas 11 y 15. Topología y espacios de funciones.'
+        - edition: teschl-ode/preliminary
+          parts: [ch02, ch03-s1, ch03-s2, ch06]
+          note: Demostrar lo que Strogatz muestra. Existencia, sistemas lineales, sistemas dinámicos.
+      prerequisites:
+        - target: stage:physics-mathematics/analytical-mechanics
+          relation: strict
+          note: Goldstein 8–10 y álgebra lineal.
+          neededFor:
+            - part:goldstein-classical-mechanics/third/ch12
+        - target: stage:physics-mathematics/fields-and-fourier
+          relation: strict
+          note: Series de Fourier.
+          neededFor:
+            - part:goldstein-classical-mechanics/third/ch12
+        - target: stage:physics-mathematics/reading-physics-again
+          relation: strict
+          note: Cálculo y demostraciones.
+          neededFor:
+            - part:pugh-real-mathematical-analysis/second/ch02
+            - part:pugh-real-mathematical-analysis/second/ch04
+      elaboration: [designed, researched, bibliography-selected]
+      verification:
+        status: unverified
+        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+    - id: heat-chance-and-classical-statistics
+      title: Calor y azar
+      summary: Termodinámica, estadística clásica. Probabilidad, inferencia.
+      purpose: Entender la termodinámica como teoría axiomática, la probabilidad como matemática y la mecánica estadística como el puente entre ambas.
+      whyHere: El espacio de fases ya está (etapa 2), y la parte clásica no necesita cuántica. Leerla antes permite que los fallos clásicos motiven la etapa 6. La parte cuántica de Kardar espera a Shankar.
+      resources:
+        - edition: feynman-lectures-1/english
+          parts: [ch39, ch40, ch41, ch42, ch43, ch44, ch45, ch46]
+          note: Intuición antes de los postulados. Teoría cinética y termodinámica.
+          verification:
+            status: unverified
+            note: La elección de los capítulos sale de sus títulos.
+        - edition: callen-thermodynamics/second
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10]
+          note: La formulación por postulados y la segunda ley en uso. Postulados, equilibrio, procesos reversibles y máquinas, Legendre, principios extremales, Maxwell, estabilidad, transiciones de fase.
+          skippable:
+            - { parts: [ch10], note: Es optativo. }
+        - edition: blitzstein-hwang-probability/second
+          parts: [ch01, ch02, ch03, ch04, ch05, ch07, ch10, ch11]
+          note: Probabilidad en serio, antes de los ensambles. Condicionamiento, variables aleatorias, esperanza, variables continuas, distribuciones conjuntas, teoremas límite, cadenas de Markov.
+          skippable:
+            - { parts: [ch01], note: Alcanza con una lectura rápida. }
+        - edition: kardar-statistical-physics-of-particles/cambridge-2007
+          parts: [ch01, ch02, ch03, ch04, ch05]
+          note: Teoría cinética, ensambles clásicos, partículas en interacción.
+          skippable:
+            - { parts: [ch01, ch02], note: Es un repaso. }
+        - edition: wasserman-all-of-statistics/springer
+          parts: [ch06, ch07, ch08, ch09, ch10, ch11]
+          note: 'Leer datos e incertidumbres: inferencia. Cierra la etapa, pero no la condiciona: podés leerlo cuando tengas datos que mirar.'
+      prerequisites:
+        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Cálculo de varias variables y espacio de fases hamiltoniano. }
+        - { target: stage:physics-mathematics/fields-and-fourier, relation: recommended, note: Fourier. }
+      elaboration: [designed, researched, bibliography-selected]
+      verification:
+        status: unverified
+        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+    - id: quantum-mechanics
+      title: Cuántica I
+      summary: Formalismo, espín, interpretaciones. Álgebra lineal abstracta.
+      purpose: Primera pasada amplia por la cuántica no relativista, con su álgebra lineal estudiada como matemática y sus problemas de interpretación planteados de frente.
+      whyHere: 'Ya están el hamiltoniano, los corchetes de Poisson, las ondas y Fourier. La electrodinámica avanzada no hace falta para los capítulos 1–17 de Shankar, y postergar la cuántica hasta terminarla sería una cadena artificial. La pasada no queda completa: radiación, dispersión y Dirac cierran en la etapa 8.'
+      resources:
+        - edition: feynman-lectures-1/english
+          parts: [ch37, ch38]
+          note: El problema antes del formalismo. Comportamiento cuántico; ondas y partículas.
+          verification: { status: unverified, note: La elección de los capítulos sale de sus títulos. }
+        - edition: axler-linear-algebra-done-right/fourth
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch09]
+          note: '**Matemática por sí misma** y teorema espectral en dimensión finita.'
+          skippable:
+            - { parts: [ch01, ch02, ch03], note: Alcanza con una lectura rápida. }
+        - edition: simmons-differential-equations/third-english
+          parts: [ch05]
+          note: 'Soluciones en serie: el oscilador y el hidrógeno las usan.'
+        - edition: shankar-quantum-mechanics/second
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10]
+          note: Postulados, problemas en una dimensión, oscilador, integral de camino, varias partículas.
+          skippable:
+            - { parts: [ch02], note: Alcanza con una lectura rápida. }
+        - edition: shankar-quantum-mechanics/second
+          parts: [ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18]
+          note: 'Simetrías, momento angular, hidrógeno, espín, métodos aproximados. Del 18, sólo la parte que no usa electromagnetismo: perturbación dependiente del tiempo.'
+          verification:
+            status: unverified
+            note: 'El corte del capítulo 18 va por tema: no se confirmó en qué sección entra el campo electromagnético.'
+        - edition: kardar-statistical-physics-of-particles/cambridge-2007
+          parts: [ch06, ch07]
+          note: Estadística cuántica y gases ideales cuánticos.
+        - edition: norsen-foundations-of-quantum-mechanics/springer-2017
+          note: Medición, localidad, Bell y formulaciones alternativas. Se lee completo.
+          verification:
+            status: unverified
+            note: Se verificó el contenido, no la numeración.
+      prerequisites:
+        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Formalismo hamiltoniano. }
+        - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: Ecuaciones diferenciales. }
+        - target: stage:physics-mathematics/heat-chance-and-classical-statistics
+          relation: strict
+          note: Kardar 1–5.
+          neededFor:
+            - part:kardar-statistical-physics-of-particles/cambridge-2007/ch06
+            - part:kardar-statistical-physics-of-particles/cambridge-2007/ch07
+        - { target: stage:physics-mathematics/fields-and-fourier, relation: recommended, note: Transformada de Fourier. }
+        - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: Ondas. }
+      elaboration: [designed, researched, bibliography-selected]
+      verification:
+        status: unverified
+        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+    - id: electrodynamics-and-optics
+      title: Electrodinámica y óptica
+      summary: Medios, ondas, luz. Variable compleja, funciones especiales.
+      purpose: Subir el electromagnetismo a nivel de posgrado y seguir la luz desde Maxwell hasta la coherencia.
+      whyHere: 'Zangwill se dirige a quien ya hizo un primer curso serio: Griffiths y tu carrera cumplen ese papel. Variable compleja se repasa entre los campos estáticos y las ondas, justo antes de los medios dispersivos, que la usan.'
+      resources:
+        - edition: olver-pdes/springer-2014
+          parts: [ch11, ch12]
+          note: Funciones especiales donde nacen, con Legendre en la 12.2. Problemas en el plano y en tres dimensiones. La 11.3 repasa Simmons 5; la 12.7 repasa el hidrógeno.
+        - edition: zangwill-modern-electrodynamics/cambridge-2013
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13]
+          note: Multipolos, dieléctricos, Laplace y Poisson, materia magnética. El 1 trata índices, teorema de Helmholtz y funciones generalizadas.
+          attention:
+            - { parts: [ch04, ch06, ch07, ch08, ch11, ch12, ch13], note: Piden una lectura atenta. }
+          skippable:
+            - { parts: [ch01], note: Alcanza con una lectura rápida. }
+            - { parts: [ch02, ch03, ch05, ch09, ch10], note: Es un repaso. }
+        - edition: zill-shanahan-complex-analysis/third-english
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06]
+          note: Repaso de funciones analíticas, Cauchy y residuos. La integración está en el 5 y los residuos, en el 6.
+          skippable:
+            - { parts: [ch01, ch02], note: Alcanza con una lectura rápida. }
+        - edition: zangwill-modern-electrodynamics/cambridge-2013
+          parts: [ch14, ch15, ch16, ch17, ch18, ch19]
+          note: Campos cuasiestáticos y generales, ondas en vacío y en medios, guías.
+        - edition: feynman-lectures-1/english
+          parts: [ch26, ch27, ch28, ch29, ch30, ch31, ch32, ch33, ch34, ch35, ch36]
+          skippable: [{ parts: [ch35, ch36], note: 'Son optativos: la visión del color y sus mecanismos.' }]
+          note: Volver al fenómeno. Luz y óptica.
+          verification:
+            status: unverified
+            note: La elección de los capítulos sale de sus títulos.
+        - edition: hecht-optics/fifth
+          parts: [ch05, ch06, ch08, ch10, ch11, ch12]
+          note: Óptica geométrica, polarización, difracción, óptica de Fourier, coherencia.
+        - edition: hecht-optics/fifth
+          parts: [ch04, ch07, ch09]
+          role: reference
+          note: 'Son repaso de Zangwill y King: sólo si te hacen falta.'
+      prerequisites:
+        - { target: stage:physics-mathematics/fields-and-fourier, relation: strict, note: 'Griffiths 1–7, separación de variables y funciones de Green.' }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: recommended, note: 'Axler, como madurez y no como herramienta.' }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: relativity-radiation-and-classical-fields
+      title: Relatividad y campos
+      summary: Radiación, campos, Dirac. Tensores.
+      purpose: Unir mecánica y electromagnetismo en una teoría relativista de campos y completar la primera pasada cuántica con la luz y con Dirac.
+      whyHere: 'Es el punto donde tres hilos abiertos se cierran juntos: los capítulos pendientes de Goldstein, los de Zangwill y los de Shankar.'
+      resources:
+        - edition: goldstein-classical-mechanics/third
+          parts: [ch07]
+          note: Espaciotiempo, tensores, métrica. Relatividad especial.
+        - edition: zangwill-modern-electrodynamics/cambridge-2013
+          parts: [ch22]
+          note: Maxwell covariante. Relatividad.
+        - edition: zangwill-modern-electrodynamics/cambridge-2013
+          parts: [ch20, ch21, ch23]
+          note: De dónde sale la luz. Radiación, dispersión y difracción, cargas en movimiento.
+        - edition: gelfand-fomin-calculus-of-variations/revised-english
+          parts: [ch07]
+          note: Principio variacional para campos. Integrales múltiples.
+        - edition: goldstein-classical-mechanics/third
+          parts: [ch13]
+          note: Lagrangiano de campos. Sistemas continuos y campos.
+        - edition: zangwill-modern-electrodynamics/cambridge-2013
+          parts: [ch24]
+          note: El mismo formalismo aplicado a Maxwell. Métodos lagrangianos y hamiltonianos.
+        - edition: shankar-quantum-mechanics/second
+          parts: [ch18, ch19, ch20]
+          note: Absorción y emisión, sección eficaz, espín relativista. Resto del 18, la interacción con el campo electromagnético, y dispersión y Dirac.
+      prerequisites:
+        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Mecánica analítica. }
+        - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: 'Potenciales y ondas. Para dispersión, también la integración en el plano complejo.' }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Shankar 1–17 y la primera parte del 18. }
+        - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: El bloque de relatividad de Feynman I. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: general-relativity
+      title: Relatividad general I
+      summary: Curvatura, astrofísica. Geometría en uso.
+      purpose: Entender la gravedad como geometría del espaciotiempo y ver a qué objetos reales se aplica.
+      whyHere: 'Todo lo necesario ya está. La geometría rigurosa se lee después (etapa 15): exigirla antes demoraría la relatividad general sin necesidad, y con la física vista se disfruta más.'
+      resources:
+        - edition: carroll-spacetime-and-geometry/cambridge-2019
+          parts: [ch01, ch02, ch03, ch04, ch05]
+          note: Variedades, curvatura, ecuación de Einstein, Schwarzschild.
+        - edition: maoz-astrophysics/second
+          parts: [ch01, ch02, ch03, ch04, ch05, ch07]
+          note: Panorama astrofísico con datos y órdenes de magnitud.
+        - edition: carroll-spacetime-and-geometry/cambridge-2019
+          parts: [ch06, ch07, ch08]
+          note: Agujeros negros más generales, perturbaciones y ondas, cosmología.
+      prerequisites:
+        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict, note: Relatividad especial y campos clásicos. }
+        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Mecánica lagrangiana y álgebra lineal. }
+        - target: stage:physics-mathematics/quantum-mechanics
+          relation: recommended
+          note: Estadística cuántica.
+          neededFor: [part:maoz-astrophysics/second/ch01, part:maoz-astrophysics/second/ch02, part:maoz-astrophysics/second/ch03, part:maoz-astrophysics/second/ch04, part:maoz-astrophysics/second/ch05, part:maoz-astrophysics/second/ch07]
+      elaboration: [designed, researched, bibliography-selected]
+    - id: symmetries-and-advanced-quantum-mechanics
+      title: Simetrías y cuántica II
+      summary: Dispersión, átomos, información. Grupos y Lie.
+      purpose: 'Estudiar los grupos como matemática y volver a la cuántica con más madurez: simetrías, dispersión general, radiación cuantizada, entrelazamiento, átomos.'
+      whyHere: 'Después de usar espín y momento angular en la etapa 6, la teoría de representaciones explica por qué eran así. Weinberg no repite a Shankar: cambia el punto de vista hacia las simetrías y prepara la teoría cuántica de campos.'
+      resources:
+        - edition: artin-algebra/second
+          parts: [ch02, ch06, ch07, ch10]
+          note: '**Matemática por sí misma**: álgebra abstracta. Las representaciones finitas sirven después para cristales y moléculas. Grupos, simetría, más teoría de grupos, representaciones de grupos.'
+        - edition: hall-lie-groups/second
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06]
+          note: SU(2), SO(3), SU(3) y sus representaciones.
+        - edition: weinberg-lectures-on-quantum-mechanics/second
+          parts: [ch01, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12]
+          note: Segunda pasada selectiva.
+          skippable:
+            - { parts: [ch05, ch06], note: Alcanza con un muestreo. }
+        - edition: foot-atomic-physics/oxford-2005
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07]
+          note: Estructura atómica e interacción con radiación.
+        - edition: nielsen-chuang-quantum-information/tenth-anniversary
+          parts: [ch02, ch08, ch11]
+          note: 'Ruido, operaciones cuánticas y entropía: la información como parte de la teoría.'
+          skippable:
+            - { parts: [ch02], note: Alcanza con una lectura rápida. }
+      prerequisites:
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Shankar 1–17 y álgebra lineal. }
+        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict, note: 'El cierre de Shankar, 18–20.' }
+        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: recommended, note: Radiación clásica. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: modern-analysis
+      title: Análisis moderno
+      summary: Cuántica rigurosa. Medida, espectros, distribuciones.
+      purpose: Construir medida, espacios de Hilbert, teoría espectral y distribuciones con demostraciones completas.
+      whyHere: Ya usaste operadores no acotados, deltas y espectros continuos dos veces. Ahora sabés qué preguntas contesta el rigor. Ponerlo antes habría frenado la cuántica sin motivo; ponerlo después dejaría a la teoría de campos sin distribuciones bien entendidas.
+      resources:
+        - edition: stein-shakarchi-complex-analysis/princeton
+          parts: [ch02, ch03, ch05, ch06, ch08]
+          note: Variable compleja con demostraciones, más allá de Zill.
+        - edition: axler-measure-integration-real-analysis/online
+          parts: [ch02, ch03, ch05, ch06, ch07, ch08, ch09, ch10, ch11]
+          note: Medida, $L^p$, Banach, Hilbert, operadores compactos, Fourier.
+          skippable:
+            - { parts: [ch09], note: No hace falta para Hall; está por interés propio. }
+        - edition: hall-quantum-theory-for-mathematicians/springer
+          parts: [ch06, ch07, ch08, ch09, ch10]
+          note: Teorema espectral acotado y no acotado.
+        - edition: hall-quantum-theory-for-mathematicians/springer
+          parts: [ch13, ch14]
+          note: Por qué las relaciones de conmutación fijan la teoría. Cuantización y Stone–von Neumann.
+        - edition: strichartz-distribution-theory/world-scientific-2003
+          parts: [ch01, ch02, ch03, ch04, ch05]
+          note: Distribuciones, Fourier y ecuaciones en derivadas parciales.
+      prerequisites:
+        - { target: stage:physics-mathematics/order-chaos-and-real-analysis, relation: strict, note: Topología y espacios de funciones. }
+        - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: Residuos. }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Teorema espectral finito. }
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: recommended, note: Segunda pasada cuántica. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: continuous-media-and-plasmas
+      title: Medios continuos
+      summary: Fluidos, plasmas, irreversibilidad.
+      purpose: 'Estudiar elasticidad, fluidos, plasmas y procesos irreversibles: física clásica viva que muchos planes dejan como optativa.'
+      whyHere: Descansa del rigor de la etapa 11 con fenómenos visibles. El cálculo tensorial ya se usó en las etapas 8 y 9, y el plasma prepara la astrofísica de la etapa 16.
+      resources:
+        - edition: thorne-blandford-modern-classical-physics/princeton-2017
+          parts: [ch11, ch12]
+          note: Tensión, deformación, ondas elásticas. Elasticidad.
+        - edition: thorne-blandford-modern-classical-physics/princeton-2017
+          parts: [ch13, ch14, ch15, ch16, ch17, ch18, ch19]
+          note: Navier–Stokes, vorticidad, turbulencia, convección. Fluidos y magnetohidrodinámica.
+        - edition: thorne-blandford-modern-classical-physics/princeton-2017
+          parts: [ch20, ch21, ch22, ch23]
+          note: Teoría cinética, plasma frío y cálido, no linealidad. Plasmas.
+        - edition: livi-politi-nonequilibrium-physics/second
+          parts: [ch01, ch02, ch03, ch04]
+          note: Langevin, Fokker–Planck, fluctuaciones, respuesta lineal.
+          skippable:
+            - { parts: [ch01], note: 'Repasa Kardar, *Particles* 3.' }
+      prerequisites:
+        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict, note: Cálculo tensorial y campos clásicos. }
+        - { target: stage:physics-mathematics/heat-chance-and-classical-statistics, relation: strict, note: Teoría cinética. }
+        - target: stage:physics-mathematics/electrodynamics-and-optics
+          relation: strict
+          note: Integración en el plano complejo.
+          neededFor:
+            - part:thorne-blandford-modern-classical-physics/princeton-2017/ch22
+        - { target: stage:physics-mathematics/order-chaos-and-real-analysis, relation: recommended, note: Dinámica no lineal. }
+        - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: recommended, note: Ondas en medios. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: solids-molecules-and-nuclei
+      title: Materia
+      summary: Sólidos, moléculas, núcleos.
+      purpose: Conocer la materia real, donde la cuántica y la estadística se vuelven modelos que se comparan con experimentos.
+      whyHere: 'Girvin–Yang declara cuántica y estadística de primer año de posgrado: ya las tenés. Los núcleos hacen falta para las estrellas de la etapa 16.'
+      resources:
+        - edition: girvin-yang-condensed-matter/cambridge
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09]
+          note: Redes, dispersión de neutrones, fonones, bandas, transporte, semiconductores.
+        - edition: bransden-joachain-atoms-and-molecules/second
+          note: Pasada breve por física molecular. Sólo estructura y espectros moleculares.
+          verification:
+            status: unverified
+            note: 'Sin números verificados: se cita por tema.'
+        - edition: povh-particles-and-nuclei/seventh-english
+          parts: [ch02, ch03, ch04, ch05, ch16, ch17]
+          note: Estabilidad, dispersión, modelo de capas. Propiedades de los núcleos, fuerza nuclear, estructura nuclear.
+      prerequisites:
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict, note: Weinberg y Foot. }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Estadística cuántica. }
+        - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: Electromagnetismo en medios. }
+        - { target: stage:physics-mathematics/continuous-media-and-plasmas, relation: recommended, note: Respuesta lineal. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: collective-phenomena
+      title: Fenómenos colectivos
+      summary: Transiciones, muchos cuerpos, magnetismo, topología. Integral funcional.
+      purpose: Entender por qué sistemas distintos se comportan igual cerca de una transición y aprender el lenguaje de campos en materia.
+      whyHere: 'El grupo de renormalización se entiende mejor primero en un imán que en la electrodinámica cuántica: la escala de corte es física. Cuando reaparezca en la etapa 17 vas a reconocerlo.'
+      resources:
+        - edition: kardar-statistical-physics-of-fields/cambridge-2007
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08]
+          note: Landau, fluctuaciones, escala, grupo de renormalización, modelos en red.
+        - edition: shankar-quantum-mechanics/second
+          parts: [ch21]
+          note: Preparar el formalismo que sigue. Integrales de camino II.
+        - edition: altland-simons-condensed-matter-field-theory/third
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07]
+          note: 'Segunda cuantización, integral funcional, ruptura de simetría, respuesta. La 5.3 alcanza en lectura rápida: Girvin–Yang 19–20 la desarrolla.'
+          skippable:
+            - { parts: [ch06], note: Repasa el grupo de renormalización de Kardar. }
+        - edition: girvin-yang-condensed-matter/cambridge
+          parts: [ch12, ch13, ch17, ch19, ch20]
+          note: Tres fenómenos colectivos completos. Efecto Hall cuántico, fase de Berry y topología, magnetismo, superconductividad.
+      prerequisites:
+        - { target: stage:physics-mathematics/heat-chance-and-classical-statistics, relation: strict, note: 'Kardar, *Particles*.' }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: 'Kardar, *Particles*, e integrales de camino de Shankar 8.' }
+        - { target: stage:physics-mathematics/solids-molecules-and-nuclei, relation: strict, note: Sólidos. }
+        - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: Residuos. }
+        - { target: stage:physics-mathematics/modern-analysis, relation: recommended, note: Distribuciones. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: manifolds-and-geometric-mechanics
+      title: Geometría
+      summary: Mecánica geométrica. Topología, variedades, curvatura.
+      purpose: Estudiar topología y geometría diferencial con todo el rigor, y volver a la mecánica y a la gravedad con ese lenguaje.
+      whyHere: 'Carroll ya te mostró variedades y curvatura en uso. Pugh 5 abre la etapa: los teoremas de la función inversa e implícita son lo primero que Lee da por sabido. Es el bloque de matemática pura más largo del tronco; su sitio es justo antes de los teoremas globales de la etapa 16 y de los fibrados de la etapa 18.'
+      resources:
+        - edition: pugh-real-mathematical-analysis/second
+          parts: [ch05]
+          note: Derivada como aplicación lineal, función inversa e implícita, primeras formas. Cálculo de varias variables.
+        - edition: lee-topological-manifolds/second
+          parts: [ch02, ch03, ch04, ch06, ch07, ch08, ch11]
+          note: Topología general, superficies, grupo fundamental, el círculo, recubrimientos.
+        - edition: lee-smooth-manifolds/second
+          parts: [ch01, ch02, ch03, ch04, ch05, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18]
+          note: Variedades, grupos de Lie, flujos, tensores, formas, Stokes, cohomología de de Rham.
+          skippable:
+            - { parts: [ch18], note: 'Es recomendado, no necesario.' }
+        - edition: lee-riemannian-manifolds/second
+          parts: [ch02, ch04, ch05, ch06, ch07, ch08, ch09]
+          note: Conexión, geodésicas, curvatura, subvariedades y curvatura extrínseca, Gauss–Bonnet.
+        - edition: lee-smooth-manifolds/second
+          parts: [ch22]
+          note: Hamilton reformulado. Variedades simplécticas.
+        - edition: cannas-da-silva-symplectic-geometry/online
+          parts: [l01, l02, l03, l04, l07, l08, l18, l21, l22, l23]
+          note: Mecánica como geometría; aplicación momento.
+      prerequisites:
+        - { target: stage:physics-mathematics/order-chaos-and-real-analysis, relation: strict, note: Topología métrica y análisis. }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Álgebra lineal. }
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict, note: Grupos. }
+        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Mecánica hamiltoniana. }
+        - { target: stage:physics-mathematics/general-relativity, relation: recommended, note: 'Carroll 1–8, como motivación.' }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: stars-waves-and-cosmos
+      title: Gravitación II
+      summary: Estrellas, ondas, cosmología. Métodos globales.
+      purpose: 'Pasar de la relatividad general aprendida a la que se usa: estrellas, ondas gravitacionales, cosmología y resultados globales.'
+      whyHere: Las estrellas necesitan estadística cuántica y núcleos; Wald necesita topología. Las dos cosas acaban de quedar listas.
+      resources:
+        - edition: kippenhahn-stellar-structure/second
+          parts: [ch37, ch38, ch39]
+          note: Vida de una estrella y objetos compactos. Además, los bloques de estructura y evolución, que se citan por tema.
+          verification:
+            status: unverified
+            note: Los bloques de estructura y evolución no tienen números verificados.
+        - edition: maggiore-gravitational-waves-1/oxford-2007
+          parts: [ch01, ch03, ch04, ch06]
+          note: Generación y fuentes de ondas gravitacionales.
+        - edition: gwtc-5-introduction/arxiv
+          note: Qué ondas se observaron de verdad; puerta al catálogo. Maggiore es anterior a la primera detección directa.
+        - edition: nicholl-andreoni-electromagnetic-follow-up/arxiv
+          note: Eventos vistos con ondas y con luz.
+        - edition: baumann-cosmology/cambridge-2022
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08]
+          note: Universo temprano, inflación, estructura.
+        - edition: cosmological-parameters-2025/arxiv
+          note: Valores medidos y su estado. Baumann es anterior a los resultados recientes sobre energía oscura.
+        - edition: wald-general-relativity/chicago-1984
+          parts: [ch08, ch09, ch10, ch11, ch12]
+          note: Causalidad, singularidades, valor inicial, asintótica, agujeros negros.
+      prerequisites:
+        - { target: stage:physics-mathematics/general-relativity, relation: strict, note: Carroll 1–8. }
+        - { target: stage:physics-mathematics/manifolds-and-geometric-mechanics, relation: strict, note: Topología de conjuntos y subvariedades. }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Estadística cuántica. }
+        - { target: stage:physics-mathematics/solids-molecules-and-nuclei, relation: strict, note: Física nuclear básica. }
+        - { target: stage:physics-mathematics/fields-and-fourier, relation: strict, note: Funciones de Green y Fourier. }
+        - { target: stage:physics-mathematics/continuous-media-and-plasmas, relation: recommended, note: Fluidos y plasmas. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: quantum-field-theory
+      title: Campos cuánticos I
+      summary: QED, renormalización.
+      purpose: 'Aprender la teoría cuántica de campos como herramienta de trabajo: diagramas, electrodinámica cuántica, renormalización.'
+      whyHere: Llegás con campos clásicos, dispersión, integral de camino y grupo de renormalización ya conocidos. Lo nuevo es sólo su unión con la relatividad.
+      resources:
+        - edition: schwartz-quantum-field-theory/cambridge-2014
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07]
+          note: Campos, reglas de Feynman, secciones eficaces. Es la parte I.
+        - edition: schwartz-quantum-field-theory/cambridge-2014
+          parts: [ch08, ch09, ch10, ch11, ch12, ch13, ch14]
+          note: Espín, gauge y electrodinámica cuántica. Es la parte II.
+        - edition: schwartz-quantum-field-theory/cambridge-2014
+          parts: [ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, ch23, ch24]
+          note: Renormalización y sus consecuencias. Es la parte III.
+      prerequisites:
+        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict, note: Relatividad y campos clásicos; perturbaciones y dispersión. }
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict, note: Perturbaciones y dispersión. }
+        - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: Residuos. }
+        - { target: stage:physics-mathematics/fields-and-fourier, relation: strict, note: Distribuciones y funciones de Green. }
+        - { target: stage:physics-mathematics/modern-analysis, relation: recommended, note: Teoría de distribuciones rigurosa. }
+        - { target: stage:physics-mathematics/collective-phenomena, relation: recommended, note: Grupo de renormalización estadístico. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: gauge-theories-and-the-standard-model
+      title: Modelo Estándar
+      summary: Yang–Mills, Higgs, QCD. Raíces, fibrados.
+      purpose: Entender la teoría que mejor describe las partículas conocidas, junto con la geometría que la sostiene.
+      whyHere: Yang–Mills usa álgebras de Lie semisimples y, visto como geometría, conexiones en fibrados. Las primeras abren la etapa; los fibrados llegan después de ver Yang–Mills en uso.
+      resources:
+        - edition: hall-lie-groups/second
+          parts: [ch07, ch08, ch09, ch10]
+          note: Álgebras semisimples, raíces y pesos.
+        - edition: schwartz-quantum-field-theory/cambridge-2014
+          parts: [ch25, ch26, ch27, ch28, ch29, ch30, ch31, ch32, ch33, ch34, ch35, ch36]
+          note: Yang–Mills, cromodinámica, Higgs, teoría electrodébil, anomalías. Son las partes IV y V; de la V, por tema.
+        - edition: tu-differential-geometry/springer
+          note: '**Matemática por sí misma**; una conexión es un campo gauge. Bloques de curvatura con formas, fibrados vectoriales y principales, clases características.'
+          verification:
+            status: unverified
+            note: 'Sin números verificados: se cita por tema.'
+        - edition: langacker-standard-model/second
+          parts: [ch07, ch08, ch09]
+          note: Interacciones débiles, teoría electrodébil, masa y mezcla de neutrinos.
+        - edition: langacker-standard-model/second
+          parts: [ch03, ch04, ch05, ch06]
+          role: supplementary
+          note: De apoyo.
+        - edition: review-of-particle-physics/reviews-2026
+          note: Qué está medido y con qué precisión. Revisiones elegidas; es una fuente viva.
+      prerequisites:
+        - { target: stage:physics-mathematics/quantum-field-theory, relation: strict, note: Schwartz 1–24. }
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict, note: 'Hall, *Lie Groups*, 1–6.' }
+        - { target: stage:physics-mathematics/manifolds-and-geometric-mechanics, relation: strict, note: 'Variedades, formas y cohomología de de Rham, para Tu.' }
+        - { target: stage:physics-mathematics/solids-molecules-and-nuclei, relation: recommended, note: Núcleos y dispersión. }
+        - { target: stage:physics-mathematics/collective-phenomena, relation: recommended, note: Ruptura de simetría. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: foundations-of-field-theory
+      title: Fundamentos de campos
+      summary: Por qué campos; teorías efectivas.
+      purpose: Preguntar por qué la teoría de campos tiene la forma que tiene y aceptar que toda teoría conocida vale en un rango de escalas.
+      whyHere: La respuesta de Weinberg se aprecia cuando ya sabés calcular. Las teorías efectivas recogen lo aprendido en las etapas 14 y 18.
+      resources:
+        - edition: weinberg-quantum-theory-of-fields-1/cambridge
+          parts: [ch02, ch03, ch04, ch05, ch09, ch12, ch13]
+          note: Partículas, descomposición en cúmulos, por qué campos, renormalización general.
+        - edition: weinberg-quantum-theory-of-fields-2/cambridge
+          parts: [ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, ch23]
+          note: Teorías gauge y simetrías rotas al nivel de fundamentos. El 16 trata campos externos; el 22, anomalías; el 23, configuraciones extendidas.
+          skippable:
+            - { parts: [ch20], note: Es optativo. }
+        - edition: burgess-effective-field-theory/cambridge
+          parts: [ch01, ch02, ch03, ch04, ch05, ch07, ch09, ch10]
+          note: Teorías efectivas; el 9 mira así el Modelo Estándar y el 10, la relatividad general.
+      prerequisites:
+        - { target: stage:physics-mathematics/quantum-field-theory, relation: strict }
+        - { target: stage:physics-mathematics/gauge-theories-and-the-standard-model, relation: strict }
+        - target: stage:physics-mathematics/general-relativity
+          relation: strict
+          note: Relatividad general.
+          neededFor:
+            - part:burgess-effective-field-theory/cambridge/ch10
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: recommended, note: 'Weinberg, *Lectures on Quantum Mechanics*.' }
+        - { target: stage:physics-mathematics/collective-phenomena, relation: recommended, note: Grupo de renormalización. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: quantum-fields-in-curved-spacetime
+      title: Espacios curvos
+      summary: Hawking, Unruh.
+      purpose: Llevar la teoría de campos a un espaciotiempo curvo y llegar al efecto Unruh, la radiación de Hawking y la entropía de agujeros negros.
+      whyHere: Es donde las dos mitades del tronco se encuentran. Lo que no cierra (el origen de la entropía, el destino de la información) plantea la pregunta de los destinos.
+      resources:
+        - edition: carroll-spacetime-and-geometry/cambridge-2019
+          parts: [ch09]
+          note: Primera exposición, corta.
+        - edition: wald-qft-in-curved-spacetime/chicago-1994
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07]
+          note: La formulación rigurosa; es el libro completo.
+      prerequisites:
+        - { target: stage:physics-mathematics/quantum-field-theory, relation: strict, note: Cuantización canónica. }
+        - { target: stage:physics-mathematics/stars-waves-and-cosmos, relation: strict, note: Wald 8 y 12. }
+        - { target: stage:physics-mathematics/modern-analysis, relation: recommended, note: Análisis funcional. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: conformal-field-theory
+      title: Teoría conforme de campos
+      summary: Operador primario, expansión en producto de operadores, carga central, *bootstrap*.
+      purpose: Estudiar las teorías que quedan fijas al cambiar de escala.
+      whyHere: Une los puntos críticos de la etapa 14 con la hoja de mundo de «Cuerdas y D-branas».
+      destination: true
+      resources:
+        - edition: rychkov-conformal-field-theory/arxiv
+          note: Se leen completas.
+          verification:
+            status: unverified
+            note: 'Se cita completo: las secciones no se revisaron.'
+        - edition: ginsparg-conformal-field-theory/arxiv
+          note: Se leen completas.
+          verification:
+            status: unverified
+            note: 'Se cita completo: las secciones no se revisaron.'
+      prerequisites:
+        - { target: stage:physics-mathematics/quantum-field-theory, relation: strict, note: Teoría cuántica de campos. }
+        - { target: stage:physics-mathematics/modern-analysis, relation: strict, note: Variable compleja. }
+        - { target: stage:physics-mathematics/collective-phenomena, relation: recommended, note: Grupo de renormalización. }
+        - { target: stage:physics-mathematics/foundations-of-field-theory, relation: recommended, note: 'Weinberg II 20, sobre el producto de operadores.' }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: supersymmetry
+      title: Supersimetría
+      summary: Supermultiplete, superpotencial, ruptura suave, jerarquía.
+      purpose: Entender la extensión posible de las simetrías del espaciotiempo y por qué se la buscó.
+      whyHere: La usan las supercuerdas y la supergravedad.
+      destination: true
+      resources:
+        - edition: martin-supersymmetry-primer/arxiv
+          note: Se lee completo.
+          verification:
+            status: unverified
+            note: 'Se cita completo: las secciones no se revisaron.'
+      prerequisites:
+        - { target: stage:physics-mathematics/gauge-theories-and-the-standard-model, relation: strict, note: Modelo Estándar. }
+        - { target: stage:physics-mathematics/quantum-field-theory, relation: strict, note: Teoría cuántica de campos. }
+        - { target: stage:physics-mathematics/foundations-of-field-theory, relation: recommended, note: Teorías efectivas. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: strings-and-d-branes
+      title: Cuerdas y D-branas
+      summary: Hoja de mundo, dimensión crítica, proyección GSO, D-brana, dualidad T.
+      purpose: Aprender la cuerda bosónica y la supercuerda, y ver aparecer la gravedad en su espectro.
+      whyHere: Pide teoría de campos, relatividad general, grupos de Lie y teoría conforme.
+      destination: true
+      resources:
+        - edition: tong-string-theory/online
+          note: Se leen completas.
+          verification:
+            status: unverified
+            note: 'Se cita completo: las secciones no se revisaron.'
+        - edition: blumenhagen-lust-theisen-string-theory/springer-2013
+          parts: [ch04, ch05, ch06, ch07, ch08, ch09, ch10]
+          note: Las D-branas están en 9.3 y 10.6.
+      prerequisites:
+        - { target: stage:physics-mathematics/quantum-field-theory, relation: strict }
+        - { target: stage:physics-mathematics/general-relativity, relation: strict }
+        - { target: stage:physics-mathematics/conformal-field-theory, relation: strict }
+        - { target: stage:physics-mathematics/supersymmetry, relation: strict }
+        - { target: stage:physics-mathematics/gauge-theories-and-the-standard-model, relation: strict, note: 'Hall, *Lie Groups*.' }
+        - { target: stage:physics-mathematics/foundations-of-field-theory, relation: recommended, note: Weinberg II. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: supergravity-and-compactification
+      title: Supergravedad, compactificación y dualidades
+      summary: Álgebra de Clifford, gravitino, variedad de Kähler, holonomía especial, flujo, dualidad S.
+      purpose: Ver qué geometría interna deja la teoría de cuerdas y cómo se relacionan sus versiones.
+      whyHere: Exige geometría compleja, que se estudia primero.
+      destination: true
+      resources:
+        - edition: freedman-van-proeyen-supergravity/cambridge-2012
+          parts: [ch01, ch02, ch03, ch04, ch05, ch07, ch08, ch09, ch10, ch11, ch12, ch13]
+          note: Espinores en dimensión general, supergravedad y panorama de sus versiones.
+          skippable:
+            - { parts: [ch13], note: 'Es optativo: repite variedades complejas.' }
+        - edition: hatcher-algebraic-topology/online
+          parts: [ch02, ch03]
+          note: Homología y cohomología. Se lee por secciones.
+        - edition: lee-complex-manifolds/ams-2024
+          parts: [ch01, ch02, ch03, ch04, ch07, ch08, ch09]
+          note: De variedades complejas a Kähler y Hodge, **matemática por sí misma**. Falta confirmar si el 7, el 8 y el 9 usan los haces del 5 y el 6; en ese caso, conviene leerlos.
+        - edition: blumenhagen-lust-theisen-string-theory/springer-2013
+          parts: [ch14, ch16, ch17, ch18]
+      prerequisites:
+        - { target: stage:physics-mathematics/supersymmetry, relation: strict }
+        - { target: stage:physics-mathematics/strings-and-d-branes, relation: strict }
+        - { target: stage:physics-mathematics/manifolds-and-geometric-mechanics, relation: strict, note: 'Variedades, cohomología de de Rham y geometría riemanniana.' }
+        - { target: stage:physics-mathematics/gauge-theories-and-the-standard-model, relation: strict, note: Fibrados. }
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict, note: Grupos. }
+        - { target: stage:physics-mathematics/general-relativity, relation: strict, note: Relatividad general. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: holography
+      title: Holografía
+      summary: Diccionario AdS/CFT, frontera conforme, entropía de entrelazamiento, plasma holográfico.
+      purpose: Entender en qué sentido una teoría gravitatoria puede equivaler a una teoría de campos sin gravedad.
+      whyHere: Junta agujeros negros, teoría conforme y cuerdas.
+      destination: true
+      resources:
+        - edition: ammon-erdmenger-gauge-gravity-duality/cambridge-2015
+          parts: [ch04, ch05, ch06, ch09, ch11, ch12]
+          note: La parte I sirve como repaso.
+        - edition: harlow-tasi-lectures/mit
+          note: Se leen completas.
+          verification:
+            status: unverified
+            note: 'Se cita completo: las secciones no se revisaron.'
+      prerequisites:
+        - { target: stage:physics-mathematics/conformal-field-theory, relation: strict }
+        - { target: stage:physics-mathematics/strings-and-d-branes, relation: strict }
+        - { target: stage:physics-mathematics/quantum-fields-in-curved-spacetime, relation: strict, note: Campos en espacio curvo. }
+        - { target: stage:physics-mathematics/stars-waves-and-cosmos, relation: strict, note: Wald. }
+        - { target: stage:physics-mathematics/supersymmetry, relation: strict }
+        - { target: stage:physics-mathematics/supergravity-and-compactification, relation: recommended }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: quantum-gravity
+      title: 'Gravedad cuántica: enfoques comparados'
+      summary: Problema del tiempo, ecuación de Wheeler–DeWitt, gravedad como teoría efectiva, lazos.
+      purpose: Comparar programas distintos sin tratar a ninguno como el correcto.
+      whyHere: Se compara mejor conociendo uno por dentro; pero su requisito real es la etapa 20, así que podés adelantarlo si no te atraen las cuerdas.
+      destination: true
+      resources:
+        - edition: kiefer-quantum-gravity/fourth
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10]
+          note: 'Es el libro completo. El 9 trata cuerdas: si no pasaste por ese destino, leelo como panorama, sin buscar los detalles.'
+      prerequisites:
+        - { target: stage:physics-mathematics/stars-waves-and-cosmos, relation: strict, note: Relatividad general avanzada. }
+        - { target: stage:physics-mathematics/quantum-fields-in-curved-spacetime, relation: strict, note: Campos en espacio curvo. }
+        - { target: stage:physics-mathematics/strings-and-d-branes, relation: recommended }
+        - { target: stage:physics-mathematics/holography, relation: recommended }
+        - { target: stage:physics-mathematics/foundations-of-field-theory, relation: recommended, note: Burgess 10. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: living-frontiers
+      title: Fronteras vivas
+      summary: Estado de la evidencia, problema abierto, conjetura.
+      purpose: Pasar de leer libros a leer la literatura actual.
+      whyHere: 'No es una lista fija: es una regla para elegir. Se elige un tema, se lee su punto de partida y después la revisión más nueva que haya. La selección es de diciembre de 2026 y se revisa una vez por año.'
+      destination: true
+      resources:
+        - edition: gwtc-5-introduction/arxiv
+          note: Punto de partida para ondas gravitacionales.
+        - edition: cosmological-parameters-2025/arxiv
+          note: Punto de partida para cosmología.
+        - edition: cosmoverse-white-paper/arxiv
+          note: Para las tensiones de la cosmología. Se consulta por capítulos.
+        - edition: mcgreevy-generalized-symmetries/arxiv
+          note: 'Punto de partida para materia: simetrías generalizadas.'
+        - edition: eisert-preskill-quantum-advantage/arxiv
+          note: Punto de partida para información cuántica.
+        - edition: review-of-particle-physics/reviews-2026
+          note: Punto de partida para partículas.
+        - edition: almheiri-entropy-of-hawking-radiation/arxiv
+          note: Punto de partida para gravedad cuántica. Habla sobre todo desde las cuerdas y la holografía.
+        - edition: snowmass-quantum-gravity-report/arxiv
+          note: Punto de partida para gravedad cuántica. Habla sobre todo desde las cuerdas y la holografía.
+      prerequisites:
+        - { target: stage:physics-mathematics/quantum-field-theory, relation: strict, note: 'Para partículas, gravedad cuántica y materia.' }
+        - { target: stage:physics-mathematics/quantum-fields-in-curved-spacetime, relation: strict, note: Para partículas y gravedad cuántica. }
+        - { target: stage:physics-mathematics/stars-waves-and-cosmos, relation: strict, note: Para ondas y cosmología. }
+        - { target: stage:physics-mathematics/collective-phenomena, relation: strict, note: Para materia. }
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict, note: Para información cuántica. }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: quantum-matter
+      title: Materia cuántica
+      summary: Aislantes topológicos, desorden, interacciones fuertes.
+      purpose: Seguir la materia más allá del núcleo.
+      whyHere: Es la especialización natural de la etapa 14.
+      optional: true
+      resources:
+        - edition: girvin-yang-condensed-matter/cambridge
+          parts: [ch14]
+        - edition: girvin-yang-condensed-matter/cambridge
+          parts: [ch10, ch11, ch15, ch16, ch18]
+        - edition: tinkham-superconductivity/second
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06]
+        - edition: moessner-moore-topological-matter/cambridge
+          verification:
+            status: unverified
+            note: 'Se cita completo: las secciones no se revisaron.'
+        - edition: altland-simons-condensed-matter-field-theory/third
+          parts: [ch08, ch09, ch10, ch11, ch12]
+      prerequisites:
+        - { target: stage:physics-mathematics/collective-phenomena, relation: strict }
+        - target: stage:physics-mathematics/manifolds-and-geometric-mechanics
+          relation: strict
+          neededFor:
+            - part:altland-simons-condensed-matter-field-theory/third/ch08
+        - target: stage:physics-mathematics/quantum-field-theory
+          relation: strict
+          neededFor:
+            - part:altland-simons-condensed-matter-field-theory/third/ch09
+            - part:altland-simons-condensed-matter-field-theory/third/ch10
+        - target: stage:physics-mathematics/gauge-theories-and-the-standard-model
+          relation: strict
+          neededFor:
+            - part:altland-simons-condensed-matter-field-theory/third/ch09
+            - part:altland-simons-condensed-matter-field-theory/third/ch10
+      elaboration: [designed, researched, bibliography-selected]
+    - id: quantum-optics-and-information
+      title: Óptica e información cuánticas
+      summary: Estados coherentes, estadística de fotones, decoherencia, algoritmos y corrección de errores.
+      purpose: Usar luz y átomos para controlar estados.
+      whyHere: Es la verdadera casa de la óptica cuántica. Se puede tomar desde la etapa 10.
+      optional: true
+      resources:
+        - edition: gerry-knight-quantum-optics/second
+          parts: [ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10]
+        - edition: nielsen-chuang-quantum-information/tenth-anniversary
+          parts: [ch04, ch05, ch06, ch09, ch10, ch12]
+        - edition: foot-atomic-physics/oxford-2005
+          parts: [ch08, ch09, ch10, ch11, ch12, ch13]
+      prerequisites:
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: soft-matter-and-complex-systems
+      title: Estadística, materia blanda y sistemas complejos
+      summary: Física fuera del equilibrio, materia blanda y sistemas complejos.
+      purpose: Aplicar la estadística a lo irregular, lo blando y lo vivo.
+      whyHere: El tronco ya da la base. Se puede tomar desde las etapas 12 y 14.
+      optional: true
+      resources:
+        - edition: livi-politi-nonequilibrium-physics/second
+          parts: [ch05, ch06, ch07, ch08, ch09]
+        - edition: doi-soft-matter-physics/oxford-2013
+          verification:
+            status: unverified
+            note: Los capítulos 7 y 8 están sin verificar.
+        - edition: kardar-statistical-physics-of-fields/cambridge-2007
+          parts: [ch09, ch10]
+        - edition: thurner-hanel-klimek-complex-systems/oxford
+          parts: [ch02, ch03, ch04, ch05, ch06]
+        - edition: pathria-beale-statistical-mechanics/fourth
+          parts: [ch13, ch16]
+      prerequisites:
+        - { target: stage:physics-mathematics/continuous-media-and-plasmas, relation: strict }
+        - { target: stage:physics-mathematics/collective-phenomena, relation: strict }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: mathematics-for-its-own-sake
+      title: Matemática por sí misma
+      summary: Anillos y cuerpos, topología, geometría, ecuaciones en derivadas parciales y probabilidad.
+      purpose: Matemática por placer.
+      whyHere: 'Cada libro es independiente: elegí uno. Se puede tomar desde la etapa 11 o desde la etapa 15, según el libro.'
+      optional: true
+      resources:
+        - edition: artin-algebra/second
+          parts: [ch11]
+          note: Anillos, y después cuerpos.
+        - edition: arnold-mathematical-methods/second
+          verification:
+            status: unverified
+            note: 'Se cita completo: las secciones no se revisaron.'
+        - edition: hatcher-algebraic-topology/online
+          parts: [ch04]
+        - edition: lee-riemannian-manifolds/second
+          parts: [ch10, ch11, ch12]
+        - edition: evans-partial-differential-equations/second
+          parts: [ch05, ch06]
+        - edition: durrett-probability/fifth
+          parts: [ch01, ch02, ch03]
+      prerequisites:
+        - { target: stage:physics-mathematics/symmetries-and-advanced-quantum-mechanics, relation: strict, neededFor: [part:artin-algebra/second/ch11] }
+        - target: stage:physics-mathematics/modern-analysis
+          relation: strict
+          note: Para Evans y Durrett.
+          neededFor:
+            - part:evans-partial-differential-equations/second/ch05
+            - part:evans-partial-differential-equations/second/ch06
+            - part:durrett-probability/fifth/ch01
+            - part:durrett-probability/fifth/ch02
+            - part:durrett-probability/fifth/ch03
+        - { target: stage:physics-mathematics/manifolds-and-geometric-mechanics, relation: strict, note: 'Para Arnold, Hatcher y Lee.' }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: advanced-classical-electrodynamics
+      title: Electrodinámica y óptica clásicas avanzadas
+      summary: Radiación y óptica rigurosa.
+      purpose: Más detalle sobre radiación y óptica rigurosa.
+      whyHere: Es profundización, no contenido faltante. Se puede tomar desde la etapa 8.
+      optional: true
+      resources:
+        - edition: jackson-classical-electrodynamics/third
+          parts: [ch13, ch14, ch15, ch16]
+        - edition: born-wolf-principles-of-optics/seventh
+          parts: [ch03, ch08]
+      prerequisites:
+        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict }
+      elaboration: [designed, researched, bibliography-selected]
+    - id: advanced-gravitation-and-cosmology
+      title: Gravitación y cosmología avanzadas
+      summary: Detección de ondas, estrellas compactas, agujeros negros y perturbaciones.
+      purpose: Ver cómo se detectan las ondas, con segundas miradas sobre estrellas compactas, agujeros negros y perturbaciones.
+      whyHere: Se puede tomar desde la etapa 16; Parker–Toms, desde la etapa 20.
+      optional: true
+      resources:
+        - edition: maggiore-gravitational-waves-1/oxford-2007
+          parts: [ch07, ch09]
+          note: Análisis de datos e interferómetros.
+        - edition: shapiro-teukolsky-compact-objects/wiley
+          parts: [ch02, ch03, ch04, ch08, ch09, ch10, ch11, ch14, ch18]
+        - edition: poisson-advanced-general-relativity/cambridge-2004
+          parts: [ch02, ch03, ch04, ch05]
+        - edition: dodelson-schmidt-modern-cosmology/third
+          parts: [ch05, ch06, ch07, ch08, ch09]
+        - edition: parker-toms-fields-in-curved-spacetime/cambridge-2009
+          parts: [ch04, ch05, ch06, ch07]
+      prerequisites:
+        - { target: stage:physics-mathematics/stars-waves-and-cosmos, relation: strict }
+        - target: stage:physics-mathematics/quantum-fields-in-curved-spacetime
+          relation: strict
+          neededFor:
+            - part:parker-toms-fields-in-curved-spacetime/cambridge-2009/ch04
+            - part:parker-toms-fields-in-curved-spacetime/cambridge-2009/ch05
+            - part:parker-toms-fields-in-curved-spacetime/cambridge-2009/ch06
+            - part:parker-toms-fields-in-curved-spacetime/cambridge-2009/ch07
+      elaboration: [designed, researched, bibliography-selected]
+    - id: nonperturbative-fields-and-phenomenology
+      title: Campos no perturbativos y fenomenología
+      summary: Solitones, instantones y datos de partículas.
+      purpose: Conocer los solitones y los instantones, y tomar contacto con los datos de partículas.
+      whyHere: Se puede tomar desde la etapa 18.
+      optional: true
+      resources:
+        - edition: rubakov-classical-theory-of-gauge-fields/princeton
+          parts: [ch07, ch08, ch09, ch10, ch11, ch12, ch13]
+        - edition: thomson-modern-particle-physics/cambridge-2013
+          verification:
+            status: unverified
+            note: 'Sin números verificados: se cita por tema.'
+      prerequisites:
+        - { target: stage:physics-mathematics/gauge-theories-and-the-standard-model, relation: strict }
+      elaboration: [designed, researched, bibliography-selected]
 elaboration: [designed]
+verification:
+  status: unverified
+  note: |
+    El orden es un criterio de diseño. Lo propuso una IA, y otras dos lo examinaron sin leer los libros completos. Ningún experto humano
+    lo revisó.

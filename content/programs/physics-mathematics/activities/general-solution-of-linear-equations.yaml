@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.general-solution-of-linear-equations
+type: reading
+title: La solución general de una ecuación diferencial
+motivation: Qué quiere decir «la solución general». Los complejos que acabás de leer resuelven el § 17.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s10, s13, s14, s15, s16, s17]
+    skippable:
+      - { parts: [s10, s13], note: Si sabés resolver $y'+ky=f$. }

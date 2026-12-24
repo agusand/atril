@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: dodelson-schmidt-modern-cosmology
+type: book
+title: Modern Cosmology
+authors: [Dodelson, Schmidt]
+editions:
+  - id: third
+    designation: 3.ª edición
+    language: en
+    contents:
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://wwwmpa.mpa-garching.mpg.de/~fabians/modcosmology.html
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

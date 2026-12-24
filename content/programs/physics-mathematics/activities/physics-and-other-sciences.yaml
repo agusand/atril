@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.physics-and-other-sciences
+type: reading
+title: La relación de la física con otras ciencias
+motivation: Dónde termina la física y dónde sigue.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch03]

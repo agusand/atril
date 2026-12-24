@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.harmonics
+type: reading
+title: Armónicos
+motivation: Timbre, series de Fourier y su energía.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch50]

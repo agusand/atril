@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.waves
+type: reading
+title: Ondas
+motivation: Ondas en el mundo real, donde la ecuación simple ya no alcanza.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch51]

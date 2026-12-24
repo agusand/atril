@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: feynman-lectures-2
+type: book
+title: The Feynman Lectures on Physics, Volume II
+authors: [Feynman, Leighton, Sands]
+editions:
+  - id: english
+    designation: Original en inglés
+    language: en
+    contents:
+      - { id: ch15, type: chapter, number: '15' }
+      - { id: ch19, type: chapter, number: '19' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-24"
+      sources:
+        - citation: The Feynman Lectures on Physics, Wikipedia en inglés, lista de capítulos
+          url: https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics
+        - citation: The Feynman Lectures on Physics, Wikipedia en alemán, lista de capítulos
+          url: https://de.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics
+      note: 'Números y títulos de capítulo. Las dos listas coinciden, pero son una fuente indirecta: el índice de Caltech rechazó el acceso automático.'

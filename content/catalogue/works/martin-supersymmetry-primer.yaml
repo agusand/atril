@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: martin-supersymmetry-primer
+type: other
+title: A Supersymmetry Primer
+authors: [Martin]
+editions:
+  - id: arxiv
+    designation: arXiv:hep-ph/9709356
+    language: en
+    url: https://arxiv.org/abs/hep-ph/9709356
+    access: { cost: free }

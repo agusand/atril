@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.transients
+type: reading
+title: Transitorios
+motivation: Lo que ocurre antes de que se instale el ritmo.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch24]

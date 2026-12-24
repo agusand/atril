@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.conics-and-planetary-motion
+type: reading
+title: Cónicas y movimiento planetario
+motivation: Las órbitas deducidas con cálculo vectorial. Cierra lo que Feynman 7 contó sin toda la cuenta.
+skipIf: podés deducir las tres leyes de Kepler.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch13-s18, ch13-s19, ch13-s20, ch14-s6, ch14-s16, ch14-s17, ch14-s20]
+    note: 13.18–13.20, cónicas; 14.6, velocidad y aceleración; 14.16, 14.17 y 14.20, movimiento planetario.
+prerequisites:
+  - { target: activity:physics.law-of-gravitation, relation: review, note: 'Si te quedó lejos, hojeala antes.' }
+connections:
+  later:
+    - target: activity:math.planetary-orbits-from-the-oscillator
+      note: Simmons también deduce las órbitas, pero usa ecuaciones de segundo orden. Ahí vas a ver el mismo resultado con otra herramienta.

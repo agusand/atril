@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: review-of-particle-physics
+type: website
+title: Review of Particle Physics
+authors: [Particle Data Group]
+year: 2026
+description: Índice de revisiones, que se renueva cada año.
+verification:
+  status: verified
+  checkedOn: "2026-12-23"
+  sources:
+    - citation: Página de la fuente, casi siempre la del resumen
+      url: https://pdg.lbl.gov/2026/reviews/contents_sports.html
+  note: Se confirmó el título. No se leyó el texto completo.
+editions:
+  - id: reviews-2026
+    language: en
+    url: https://pdg.lbl.gov/2026/reviews/contents_sports.html

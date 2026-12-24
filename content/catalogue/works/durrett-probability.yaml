@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: durrett-probability
+type: book
+title: 'Probability: Theory and Examples'
+authors: [Durrett]
+editions:
+  - id: fifth
+    designation: 5.ª edición
+    language: en
+    url: https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf
+    access: { cost: free }
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

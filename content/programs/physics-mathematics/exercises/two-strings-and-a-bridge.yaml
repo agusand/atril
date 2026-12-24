@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.two-strings-and-a-bridge
+title: Dos cuerdas y un puente
+origin: original
+materials: [Papel y lápiz]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  Casi todas las notas de un piano tienen dos o tres cuerdas iguales, apoyadas en el mismo puente: la pieza de madera que lleva su movimiento a la tabla del piano. El puente casi no se mueve, pero algo cede. Por eso oímos el piano.
+
+  Tomá dos cuerdas de acero (7 850 kg/m³), de 62 cm de largo y 1,05 mm de diámetro. Una está en 261,6 Hz. Un afinador acerca la otra girando su clavija. En cada intento golpea una sola cuerda y registra cómo se mueve: en ese movimiento hay siempre **dos** frecuencias. Su separación baja de 3 Hz a 0,4 Hz, y después vuelve a crecer. Nunca llega a cero.
+
+  Ignorá las pérdidas y considerá sólo el modo más grave de cada cuerda.
+
+  1. ¿Qué tensión tiene cada cuerda? Si vibra con 1 mm de amplitud en el centro, ¿qué fuerza le hace al puente, además de la que hace en reposo?
+  2. ¿Por qué las dos frecuencias no llegan a coincidir? Encontrá cómo depende su separación de la diferencia que las cuerdas tendrían con un puente rígido.
+  3. ¿Qué fuerza haría falta para mover el puente 1 mm?
+  4. El afinador golpea una sola cuerda. ¿Cómo se mueve cada una, y dónde está la energía, si la diferencia propia es 0? ¿Y si es 1 Hz?
+  5. Suponé que el sonido sigue al movimiento del puente. En los dos casos anteriores, ¿se oye un latido? ¿Y si golpea las dos cuerdas a la vez y por igual, como el martillo? ¿Cómo cambia el latido a medida que se acerca a la nota, si golpea siempre una sola? ¿Y si golpea siempre las dos?
+prerequisites:
+  - { target: activity:physics.coupled-oscillators, relation: strict, note: Modos normales. }
+  - { target: activity:physics.standing-waves, relation: strict, note: Cuerda con extremos fijos. }
+  - { target: activity:math.systems-of-differential-equations, relation: strict, note: Sistemas con coeficientes constantes. }
+  - { target: activity:physics.travelling-waves, relation: strict, note: La ecuación de onda. }
+  - { target: activity:physics.sound-wave-equation, relation: strict, note: La ecuación de onda. }
+  - { target: activity:physics.transients, relation: strict, note: Los transitorios. }
+  - { target: activity:math.complex-numbers, relation: strict, note: Los complejos. }
+hints:
+  - Una cuerda que vibra tira del puente. Si el puente cede, ¿qué le pasa a la otra?
+  - Con cuerdas iguales hay dos movimientos en que ambas llevan el mismo ritmo, y se adivinan sin cuentas. ¿En cuál de los dos trabaja el puente? ¿Qué le hace eso a la frecuencia?
+  - El puente se corre en proporción a la suma $x_1+x_2$, y ese corrimiento empuja a cada cuerda por igual. Escribí las dos ecuaciones con frecuencias propias distintas, y buscá los ritmos comunes.
+solution:
+  answer: |
+    1. Unos 715 N. La fuerza sobre el puente es de 3,6 N.
+    2. Porque el puente cede y acopla las cuerdas. La separación es $\sqrt{\delta^2+\kappa^2}$, con $\kappa=0{,}4$ Hz.
+    3. Unos 1,5 kN.
+    4. Con diferencia 0, la energía pasa toda de una cuerda a la otra y vuelve. Con 1 Hz, pasa sólo el 14 %.
+    5. Con diferencia 0 no hay latido, se golpee una o las dos. Con 1 Hz, sí. Al acercarse, si golpea las dos, el latido se va borrando; si golpea una, primero se hace más profundo y después se borra.
+  reasoning: |
+    **1. La tensión y la fuerza.** La masa por metro es $\mu=7850\cdot\pi d^2/4\approx6{,}80\times10^{-3}$ kg/m. De $f=\dfrac1{2L}\sqrt{T/\mu}$,
+
+    $$T=4L^2f^2\mu\approx715\ \text{N},$$
+
+    como colgar 73 kg de cada cuerda. La cuerda tiene la forma $y=x_1(t)\sin(\pi z/L)$. En el extremo su pendiente vale $\pi x_1/L$, así que la fuerza de costado sobre el puente es $T\pi x_1/L$: **3,6 N** para 1 mm.
+
+    **2. Por qué no coinciden.** El puente cede como un resorte muy duro, de constante $S$. Las dos cuerdas lo corren
+
+    $$Y=\frac{\pi T}{SL}\,(x_1+x_2).$$
+
+    Al correrse, el puente mueve el extremo de ambas cuerdas y las empuja. Para saber cuánto, multiplicá la ecuación de la cuerda por la forma del modo, $\sin(\pi z/L)$, e integrá a lo largo. Al integrar por partes, el extremo corrido deja un término. Cada modo queda como una masa $\mu L/2$ empujada por una fuerza $\pi TY/L$:
+
+    $$\frac{\mu L}2\left(\ddot x_j+\omega_j^2x_j\right)=\frac{\pi T}L\,Y.$$
+
+    Con el valor de $Y$ resulta
+
+    $$\ddot x_1+\omega_1^2x_1=\varepsilon(x_1+x_2),\qquad \ddot x_2+\omega_2^2x_2=\varepsilon(x_1+x_2),$$
+
+    con $\varepsilon=\dfrac{2\pi^2T^2}{\mu L^3S}$. Acá $\omega_1$ y $\omega_2$ son las frecuencias con puente rígido. Un ritmo común $\Omega$ tiene que cumplir
+
+    $$(\omega_1^2-\varepsilon-\Omega^2)(\omega_2^2-\varepsilon-\Omega^2)=\varepsilon^2,$$
+
+    $$\Omega_\pm^2=\frac{\omega_1^2+\omega_2^2}2-\varepsilon\pm\sqrt{\left(\frac{\omega_1^2-\omega_2^2}2\right)^2+\varepsilon^2}.$$
+
+    Como son casi iguales, la separación en Hz es
+
+    $$\Delta f\approx\sqrt{\delta^2+\kappa^2},\qquad \delta=f_1-f_2,\quad \kappa=\frac{\varepsilon}{4\pi^2f}.$$
+
+    Al girar la clavija, $\delta$ pasa por cero, pero $\Delta f$ no baja de $\kappa=0{,}4$ Hz. Con cuerdas iguales se ve sin cuentas:
+
+    - **En contra.** Una sube cuando la otra baja. Las fuerzas se cancelan, el puente queda quieto y la frecuencia es la del puente rígido.
+    - **Juntas.** Las fuerzas se suman y el puente cede. Es como si las cuerdas fueran un poco más largas: la frecuencia baja 0,4 Hz.
+
+    Son dos movimientos distintos y por eso tienen frecuencias distintas, aunque las cuerdas sean idénticas.
+
+    *Otra manera.* Escribí $x_j=\mathrm{Re}(A_je^{i\bar\omega t})$ con amplitudes que cambian despacio. Queda un sistema como los de Simmons 10:
+
+    $$\dot A_1=i\pi(\delta A_1-\kappa A_2),\qquad \dot A_2=i\pi(-\delta A_2-\kappa A_1).$$
+
+    Sus autovalores son $\pm i\pi\sqrt{\delta^2+\kappa^2}$: la misma separación.
+
+    **3. Cuánto cede.** En el movimiento juntas, buscá la forma $\sin(qz)$ con el extremo libre de moverse. El puente equilibra las dos fuerzas: $S\sin(qL)=-2Tq\cos(qL)$. Como $qL$ está muy cerca de $\pi$, la frecuencia baja en la fracción $\dfrac{2T}{SL}$. Eso vale $\kappa/f$:
+
+    $$S=\frac{2Tf}{\kappa L}\approx1{,}5\times10^6\ \text{N/m}.$$
+
+    Hacen falta **1,5 kN**, el peso de unos 150 kg, para moverlo 1 mm.
+
+    *Otra manera.* Usá el $\varepsilon$ del punto 2. Al dividir por $\omega^2=\pi^2T/\mu L^2$ queda $\varepsilon/\omega^2=2T/SL$. Coincide.
+
+    El efecto es una parte en 650. Aun así manda cuando las cuerdas están casi iguales.
+
+    **4. Se golpea una.** El movimiento es la suma de los dos ritmos comunes, que se van desfasando. La fracción máxima de energía que pasa a la otra cuerda es
+
+    $$\frac{\kappa^2}{\delta^2+\kappa^2}.$$
+
+    Con $\delta=0$ pasa **toda**. A los 1,25 s la cuerda golpeada está quieta y la otra se mueve con toda la amplitud; a los 2,5 s volvió. Con $\delta=1$ Hz pasa sólo el **14 %**, y el vaivén se repite 1,08 veces por segundo.
+
+    **5. Lo que hace el puente.** El puente sigue a $x_1+x_2$. De las ecuaciones de amplitudes, con $D=\sqrt{\delta^2+\kappa^2}$:
+
+    | Qué se golpea | Movimiento del puente con $\delta=0$ | Con 1 Hz de diferencia |
+    |---|---|---|
+    | Una sola | Constante: **no hay latido** | Si es la más aguda, va de 1 a 0,56 y vuelve; si es la más grave, de 1 a 1,3 y vuelve |
+    | Las dos por igual | Constante, y el doble de grande | Va de 1 a 0,37 y vuelve |
+
+    Los latidos, donde los hay, son 1,08 por segundo. En la segunda fila se toma como 1 el valor inicial.
+
+    *Una sola, $\delta=0$.* La energía va y viene entre las cuerdas, pero lo que una deja de tirar lo tira la otra. El movimiento en contra no mueve al puente, y del otro queda siempre la misma cantidad. Las cuerdas laten; el sonido no.
+
+    *Las dos por igual, $\delta=0$.* Sólo despiertan el movimiento juntas, que tiene una frecuencia sola: tampoco hay latido.
+
+    *Al acercarse a la nota.* En los dos casos el ritmo del latido baja de 3 hacia 0,4 por segundo. La profundidad, en cambio, no hace lo mismo. La tabla da el mínimo del puente dividido por el máximo: 1 es ningún latido y 0, un silencio completo en cada latido.
+
+    | Diferencia propia | Una sola, la más aguda | Una sola, la más grave | Las dos por igual |
+    |---|---|---|---|
+    | 3 Hz | 0,86 | 0,89 | 0,13 |
+    | 1 Hz | 0,56 | 0,77 | 0,37 |
+    | 0,4 Hz | 0 | 0,71 | 0,71 |
+    | 0 | 1 | 1 | 1 |
+
+    - **Si golpea siempre las dos,** el latido empieza muy marcado y se va borrando. El cociente es $\kappa/D$, que sube hasta 1.
+    - **Si golpea siempre una,** empieza débil, se hace **más profundo** hasta que la diferencia propia vale 0,4 Hz, y recién después se borra.
+
+    En los dos casos el latido desaparece justo con las cuerdas iguales. Si se golpeó una sola, el sensor sigue mostrando dos frecuencias en ella; si se golpearon las dos por igual, queda una sola. Por eso se puede afinar de oído.
+
+    **Control.** Se integró el movimiento de las dos cuerdas con un programa: dio los mismos extremos para el puente, 100 % y 14 % de energía. La condición exacta en el extremo da una separación de 0,399 Hz.
+
+    **Límite del modelo.** Un puente real también se lleva energía. Con pérdidas grandes, las frecuencias se comportan de otra manera cuando se acercan.
+  verification:
+    status: unverified
+    sources:
+      - citation: Primera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems.md
+      - citation: Segunda revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-2.md
+      - citation: Tercera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-3.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. Falta que alguien lea una frase del punto 5, sobre las frecuencias que muestra el sensor, y la fuerza sobre cada modo, en el 2. La pregunta para ir más lejos es cualitativa: no hay cuenta controlada.'
+criteria:
+  - { description: los dos movimientos simples reconocidos antes de la cuenta general }
+  - { description: 'la separación mínima explicada por el puente, no por un error del afinador' }
+  - { description: distinguido lo que hace cada cuerda de lo que hace el puente }
+  - { description: 'dicho cómo cambia la profundidad del latido, además del ritmo: si se golpean las dos cuerdas, baja siempre; si se golpea una sola, primero crece y después se borra' }
+  - { description: 'Un resorte entre las dos cuerdas también es un buen modelo: da la misma separación, con los dos ritmos corridos hacia arriba. Sirve para 2 y 4, pero no alcanza para el 3.' }
+frequentMistakes:
+  - 'Leer 0,4 Hz como la diferencia propia de las cuerdas en el mejor punto: ahí esa diferencia es cero.'
+  - Creer que si una cuerda se calla, el sonido se calla.
+  - Olvidar que los dos tirones se suman, y perder un factor 2.
+further:
+  question: Agregá que el puente se lleva un poco de energía cada vez que se mueve. El martillo nunca golpea las dos cuerdas exactamente igual. ¿Por qué la nota de un piano empieza fuerte y corta, y después sigue débil y larga?
+  answer: 'El movimiento juntas mueve al puente: suena fuerte y se gasta rápido. El movimiento en contra casi no lo mueve: suena poco y dura. Al principio domina el primero; al final queda el segundo. Es un argumento cualitativo: acá no hay cuenta controlada.'
+reviews:
+  - reviewer: Agente revisor de los problemas, primera revisión
+    reviewedOn: "2026-12-24"
+    note: Como parte de otro problema. Primera versión del problema. No es una persona experta y no pudo consultar los libros.
+  - reviewer: Agente revisor de los problemas, segunda revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+  - reviewer: Agente revisor de los problemas, tercera revisión
+    reviewedOn: "2026-12-24"
+    note: Sólo los últimos retoques.
+verification:
+  status: unverified
+  note: Los datos son valores verosímiles elegidos para el problema, no mediciones.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: gerry-knight-quantum-optics
+type: book
+title: Gerry–Knight, sobre óptica cuántica
+titleToConfirm: true
+authors: [Gerry, Knight]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: Cambridge
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://assets.cambridge.org/97810094/15293/toc/9781009415293_toc.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

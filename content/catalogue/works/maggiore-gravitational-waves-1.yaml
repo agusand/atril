@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: maggiore-gravitational-waves-1
+type: book
+title: Gravitational Waves
+titleToConfirm: true
+authors: [Maggiore]
+editions:
+  - id: oxford-2007
+    designation: Volumen 1
+    language: en
+    publisher: Oxford
+    year: 2007
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch09, type: chapter, number: '9' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://fiteoweb.unige.ch/~maggiore/GWVol1/toc_GWVol1.pdf
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

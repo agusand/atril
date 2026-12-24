@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.series
+type: reading
+title: Series y series de funciones
+motivation: Feynman va a sumar infinitas oscilaciones. ¿Cuándo está permitido?
+skipIf: podés explicar qué es la convergencia uniforme.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch10-s5, ch10-s6, ch10-s7, ch10-s8, ch10-s11, ch10-s12, ch10-s13, ch10-s14, ch10-s15, ch10-s16, ch10-s17, ch10-s18, ch11-s1, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch11-s6]
+    note: 10.5–10.8 y 10.11–10.18, series; 11.1–11.6, series de funciones.

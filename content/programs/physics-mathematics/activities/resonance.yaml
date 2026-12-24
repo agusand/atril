@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.resonance
+type: reading
+title: Resonancia
+motivation: Qué pasa cuando se empuja con ritmo.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch23]

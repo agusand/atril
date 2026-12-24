@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.integral
+type: reading
+title: La integral
+motivation: El camino de vuelta, con cuidado. Apostol la define antes de unirla con la derivada; esa unión llega en la fase 5.
+skipIf: podés explicar una integral sin nombrar una primitiva.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch01-s8, ch01-s9, ch01-s10, ch01-s11, ch01-s12, ch01-s13, ch01-s14, ch01-s16, ch01-s17, ch01-s18, ch01-s19, ch01-s24, ch01-s25]

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: cannas-da-silva-symplectic-geometry
+type: book
+title: Lectures on Symplectic Geometry
+titleToConfirm: true
+authors: [Cannas da Silva]
+editions:
+  - id: online
+    designation: Versión gratuita de la autora
+    language: en
+    url: https://people.math.ethz.ch/~acannas/Papers/lsg.pdf
+    access: { cost: free }
+    contents:
+      - { id: l01, type: lecture, number: '1' }
+      - { id: l02, type: lecture, number: '2' }
+      - { id: l03, type: lecture, number: '3' }
+      - { id: l04, type: lecture, number: '4' }
+      - { id: l07, type: lecture, number: '7' }
+      - { id: l08, type: lecture, number: '8' }
+      - { id: l18, type: lecture, number: '18' }
+      - { id: l21, type: lecture, number: '21' }
+      - { id: l22, type: lecture, number: '22' }
+      - { id: l23, type: lecture, number: '23' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://people.math.ethz.ch/~acannas/Papers/lsg.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: hall-quantum-theory-for-mathematicians
+type: book
+title: Quantum Theory for Mathematicians
+authors: [Hall]
+editions:
+  - id: springer
+    designation: GTM 267
+    language: en
+    publisher: Springer
+    contents:
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch13, type: chapter, number: '13' }
+      - { id: ch14, type: chapter, number: '14' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://external.dandelon.com/download/attachments/dandelon/ids/DE004AFE3374F3C976995C1257C15003350FE.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

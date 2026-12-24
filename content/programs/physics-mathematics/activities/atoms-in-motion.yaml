@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.atoms-in-motion
+type: reading
+title: Átomos en movimiento
+motivation: Aprender a mirar un vaso de agua y ver qué hacen sus moléculas.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch01]

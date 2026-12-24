@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.momentum-conservation
+type: reading
+title: Conservación del momento
+motivation: Saber cómo termina un choque sin saber qué pasó en el medio.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch10]

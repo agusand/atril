@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.energy-conservation
+type: reading
+title: Conservación de la energía
+motivation: Una ley que vale sin saber cómo funcionan las cosas por dentro.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch04]

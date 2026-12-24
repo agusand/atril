@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: weinberg-quantum-theory-of-fields-2
+type: book
+title: The Quantum Theory of Fields II
+authors: [Weinberg]
+editions:
+  - id: cambridge
+    language: en
+    contents:
+      - { id: ch15, type: chapter, number: '15' }
+      - { id: ch16, type: chapter, number: '16' }
+      - { id: ch17, type: chapter, number: '17' }
+      - { id: ch18, type: chapter, number: '18' }
+      - { id: ch19, type: chapter, number: '19' }
+      - { id: ch20, type: chapter, number: '20' }
+      - { id: ch21, type: chapter, number: '21' }
+      - { id: ch22, type: chapter, number: '22' }
+      - { id: ch23, type: chapter, number: '23' }
+    contentsVerification:
+      status: unverified
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

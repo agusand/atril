@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.fundamental-theorem-of-calculus
+type: reading
+title: El teorema fundamental del cálculo
+motivation: Lo que acabás de leer, visto como teorema. La energía se conserva porque una derivada nula obliga a que la función sea constante, y eso se demuestra. Buen lugar para volver a leer una prueba.
+skipIf: podés demostrar el teorema fundamental del cálculo.
+instructions: Si 5.1 se te hace cuesta arriba, volvé a las lecturas de Apostol de la fase 3.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch02-s14, ch04-s14, ch05-s1, ch05-s2, ch05-s3, ch05-s4]

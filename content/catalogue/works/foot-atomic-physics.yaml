@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: foot-atomic-physics
+type: book
+title: Atomic Physics
+authors: [Foot]
+editions:
+  - id: oxford-2005
+    language: en
+    publisher: Oxford
+    year: 2005
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+      - { id: ch13, type: chapter, number: '13' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://global.oup.com/academic/product/atomic-physics-9780198506966?cc=us&lang=en
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: langacker-standard-model
+type: book
+title: The Standard Model and Beyond
+authors: [Langacker]
+editions:
+  - id: second
+    designation: 2.ª edición, acceso abierto
+    language: en
+    publisher: CRC
+    year: 2017
+    url: https://web.sas.upenn.edu/pgl/standard-model-and-beyond-2nd-edition/
+    access: { cost: free }
+    contents:
+      - id: ch03
+        type: chapter
+        number: '3'
+        verification:
+          status: unverified
+          sources:
+            - citation: Página del libro
+              url: https://web.sas.upenn.edu/pgl/standard-model-and-beyond-2nd-edition/
+          note: 'Números sin verificar: son una inferencia. Hay que confirmarlos con el libro.'
+      - id: ch04
+        type: chapter
+        number: '4'
+        verification:
+          status: unverified
+          sources:
+            - citation: Página del libro
+              url: https://web.sas.upenn.edu/pgl/standard-model-and-beyond-2nd-edition/
+          note: 'Números sin verificar: son una inferencia. Hay que confirmarlos con el libro.'
+      - id: ch05
+        type: chapter
+        number: '5'
+        verification:
+          status: unverified
+          sources:
+            - citation: Página del libro
+              url: https://web.sas.upenn.edu/pgl/standard-model-and-beyond-2nd-edition/
+          note: 'Números sin verificar: son una inferencia. Hay que confirmarlos con el libro.'
+      - id: ch06
+        type: chapter
+        number: '6'
+        verification:
+          status: unverified
+          sources:
+            - citation: Página del libro
+              url: https://web.sas.upenn.edu/pgl/standard-model-and-beyond-2nd-edition/
+          note: 'Números sin verificar: son una inferencia. Hay que confirmarlos con el libro.'
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://web.sas.upenn.edu/pgl/standard-model-and-beyond-2nd-edition/
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

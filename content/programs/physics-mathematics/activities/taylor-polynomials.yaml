@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.taylor-polynomials
+type: reading
+title: Polinomios de Taylor y su error
+motivation: La relatividad se compara con Newton aproximando para velocidades chicas. Acá aprendés a decir cuán buena es una aproximación.
+skipIf: sabés acotar el error de $\sqrt{1+x}\approx1+x/2$.
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6]

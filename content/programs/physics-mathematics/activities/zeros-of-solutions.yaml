@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.zeros-of-solutions
+type: reading
+title: Los ceros de las soluciones
+motivation: Por qué los ceros de las soluciones se intercalan, sin resolver la ecuación. Mirá de nuevo los nodos de los modos.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s24, s25]

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: zangwill-modern-electrodynamics
+type: book
+title: Modern Electrodynamics
+authors: [Zangwill]
+editions:
+  - id: cambridge-2013
+    language: en
+    publisher: Cambridge
+    year: 2013
+    isbn: [ '9780521896979' ]
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+      - { id: ch13, type: chapter, number: '13' }
+      - { id: ch14, type: chapter, number: '14' }
+      - { id: ch15, type: chapter, number: '15' }
+      - { id: ch16, type: chapter, number: '16' }
+      - { id: ch17, type: chapter, number: '17' }
+      - { id: ch18, type: chapter, number: '18' }
+      - { id: ch19, type: chapter, number: '19' }
+      - { id: ch20, type: chapter, number: '20' }
+      - { id: ch21, type: chapter, number: '21' }
+      - { id: ch22, type: chapter, number: '22' }
+      - { id: ch23, type: chapter, number: '23' }
+      - { id: ch24, type: chapter, number: '24' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://assets.cambridge.org/97805218/96979/toc/9780521896979_toc.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

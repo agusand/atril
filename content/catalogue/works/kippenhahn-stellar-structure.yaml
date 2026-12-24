@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: kippenhahn-stellar-structure
+type: book
+title: Stellar Structure and Evolution
+titleToConfirm: true
+authors: [Kippenhahn, Weigert, Weiss]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: Springer
+    year: 2012
+    contents:
+      - { id: ch37, type: chapter, number: '37' }
+      - { id: ch38, type: chapter, number: '38' }
+      - { id: ch39, type: chapter, number: '39' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://link.springer.com/book/10.1007/978-3-642-30304-3
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

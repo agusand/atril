@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.beats
+type: reading
+title: Pulsaciones
+motivation: Sumar dos frecuencias apenas distintas.
+instructions: 'Si nombra óptica o cuántica que no leíste, seguí de largo: llegan en las etapas 6 y 7.'
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch48]

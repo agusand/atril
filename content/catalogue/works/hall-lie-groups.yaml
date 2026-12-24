@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: hall-lie-groups
+type: book
+title: Lie Groups, Lie Algebras, and Representations
+authors: [Hall]
+editions:
+  - id: second
+    designation: 2.ª edición, GTM 222, segunda impresión corregida
+    language: en
+    publisher: Springer
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        verification:
+          status: verified
+          checkedOn: "2026-12-23"
+          sources:
+            - citation: Índice, prefacio o listado del editor o del autor
+              url: https://link.springer.com/book/10.1007/978-3-319-13467-3
+          note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+    contentsVerification:
+      status: unverified
+      sources:
+        - citation: Página consultada, sin ver el índice completo
+          url: https://link.springer.com/book/10.1007/978-3-319-13467-3
+      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.

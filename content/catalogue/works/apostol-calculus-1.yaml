@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: apostol-calculus-1
+type: book
+title: Calculus I
+authors: [Apostol]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: Wiley
+    note: Los números son los de la 2.ª edición. Si algo no coincide con tu libro, buscá por tema.
+    contents:
+      - { id: intro-3, type: part, number: I 3 }
+      - id: intro-4
+        type: part
+        number: I 4
+        parts:
+          - { id: intro-4-s1, type: section, number: I 4.1 }
+          - { id: intro-4-s2, type: section, number: I 4.2 }
+          - { id: intro-4-s6, type: section, number: I 4.6 }
+      - id: ch01
+        type: chapter
+        number: '1'
+        parts:
+          - { id: ch01-s8, type: section, number: '1.8' }
+          - { id: ch01-s9, type: section, number: '1.9' }
+          - { id: ch01-s10, type: section, number: '1.10' }
+          - { id: ch01-s11, type: section, number: '1.11' }
+          - { id: ch01-s12, type: section, number: '1.12' }
+          - { id: ch01-s13, type: section, number: '1.13' }
+          - { id: ch01-s14, type: section, number: '1.14' }
+          - { id: ch01-s16, type: section, number: '1.16' }
+          - { id: ch01-s17, type: section, number: '1.17' }
+          - { id: ch01-s18, type: section, number: '1.18' }
+          - { id: ch01-s19, type: section, number: '1.19' }
+          - { id: ch01-s24, type: section, number: '1.24' }
+          - { id: ch01-s25, type: section, number: '1.25' }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s14, type: section, number: '2.14' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s3, type: section, number: '3.3' }
+          - { id: ch03-s4, type: section, number: '3.4' }
+          - { id: ch03-s5, type: section, number: '3.5' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s7, type: section, number: '4.7' }
+          - { id: ch04-s8, type: section, number: '4.8' }
+          - { id: ch04-s10, type: section, number: '4.10' }
+          - { id: ch04-s14, type: section, number: '4.14' }
+          - { id: ch04-s22, type: section, number: '4.22' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1' }
+          - { id: ch05-s2, type: section, number: '5.2' }
+          - { id: ch05-s3, type: section, number: '5.3' }
+          - { id: ch05-s4, type: section, number: '5.4' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s18, type: section, number: '6.18' }
+          - { id: ch06-s20, type: section, number: '6.20' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s3, type: section, number: '7.3' }
+          - { id: ch07-s4, type: section, number: '7.4' }
+          - { id: ch07-s5, type: section, number: '7.5' }
+          - { id: ch07-s6, type: section, number: '7.6' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-s1, type: section, number: '9.1' }
+          - { id: ch09-s2, type: section, number: '9.2' }
+          - { id: ch09-s3, type: section, number: '9.3' }
+          - { id: ch09-s4, type: section, number: '9.4' }
+          - { id: ch09-s5, type: section, number: '9.5' }
+          - { id: ch09-s6, type: section, number: '9.6' }
+          - { id: ch09-s7, type: section, number: '9.7' }
+          - { id: ch09-s8, type: section, number: '9.8' }
+          - { id: ch09-s9, type: section, number: '9.9' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s5, type: section, number: '10.5' }
+          - { id: ch10-s6, type: section, number: '10.6' }
+          - { id: ch10-s7, type: section, number: '10.7' }
+          - { id: ch10-s8, type: section, number: '10.8' }
+          - { id: ch10-s11, type: section, number: '10.11' }
+          - { id: ch10-s12, type: section, number: '10.12' }
+          - { id: ch10-s13, type: section, number: '10.13' }
+          - { id: ch10-s14, type: section, number: '10.14' }
+          - { id: ch10-s15, type: section, number: '10.15' }
+          - { id: ch10-s16, type: section, number: '10.16' }
+          - { id: ch10-s17, type: section, number: '10.17' }
+          - { id: ch10-s18, type: section, number: '10.18' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: ch11-s1, type: section, number: '11.1' }
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s4, type: section, number: '11.4' }
+          - { id: ch11-s5, type: section, number: '11.5' }
+          - { id: ch11-s6, type: section, number: '11.6' }
+      - id: ch12
+        type: chapter
+        number: '12'
+        parts:
+          - { id: ch12-s1, type: section, number: '12.1' }
+          - { id: ch12-s2, type: section, number: '12.2' }
+          - { id: ch12-s3, type: section, number: '12.3' }
+          - { id: ch12-s5, type: section, number: '12.5' }
+          - { id: ch12-s6, type: section, number: '12.6' }
+          - { id: ch12-s7, type: section, number: '12.7' }
+          - { id: ch12-s9, type: section, number: '12.9' }
+          - { id: ch12-s10, type: section, number: '12.10' }
+      - id: ch13
+        type: chapter
+        number: '13'
+        parts:
+          - { id: ch13-s9, type: section, number: '13.9' }
+          - { id: ch13-s10, type: section, number: '13.10' }
+          - { id: ch13-s11, type: section, number: '13.11' }
+          - { id: ch13-s12, type: section, number: '13.12' }
+          - { id: ch13-s18, type: section, number: '13.18' }
+          - { id: ch13-s19, type: section, number: '13.19' }
+          - { id: ch13-s20, type: section, number: '13.20' }
+      - id: ch14
+        type: chapter
+        number: '14'
+        parts:
+          - { id: ch14-s6, type: section, number: '14.6' }
+          - { id: ch14-s16, type: section, number: '14.16' }
+          - { id: ch14-s17, type: section, number: '14.17' }
+          - { id: ch14-s20, type: section, number: '14.20' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-24"
+      sources:
+        - citation: Índice en PDF de Wiley
+          url: https://media.wiley.com/product_data/excerpt/51/04710000/0471000051-34.pdf
+      note: Capítulos y secciones que usa la primera etapa. No se comprobó de qué trata cada sección por dentro.

@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.stretched-octave
+title: La octava que no es el doble
+origin: original
+materials: [Papel y lápiz]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 2. Es una estimación: nadie lo probó.'
+statement: |
+  Un afinador ya dejó el do central de un piano en 261,6 Hz. Ahora afina el do de la octava siguiente comparándolo con ese. Escucha el latido que aparece cerca de los 523 Hz y ajusta la cuerda aguda hasta que desaparece. Después mide su frecuencia, y no es 523,2 Hz. ¿Se equivocó?
+
+  | | Largo | Diámetro |
+  |---|---|---|
+  | Cuerda grave | 62 cm | 1,05 mm |
+  | Cuerda aguda | 33 cm | 1,00 mm |
+
+  Son alambres de acero, y el acero resiste que lo doblen. Eso agrega un término a la ecuación de la cuerda:
+
+  $$\mu\,\frac{\partial^2y}{\partial t^2}=T\,\frac{\partial^2y}{\partial x^2}-EI\,\frac{\partial^4y}{\partial x^4},\qquad I=\frac{\pi d^4}{64}.$$
+
+  $\mu$ es la masa por metro y $T$, la tensión. En los extremos la cuerda no se mueve ni se curva: ahí $y=0$ y $\partial^2y/\partial x^2=0$. Para el acero, densidad 7 850 kg/m³ y $E=2{,}0\times10^{11}$ Pa. Los 261,6 Hz son la frecuencia real del modo más grave, con todo incluido. Tomá los dos puentes como rígidos.
+
+  1. ¿En qué frecuencia quedó la cuerda aguda? Si el afinador la pusiera en 523,2 Hz, ¿qué oiría?
+  2. Una colega escucha más arriba, cerca de los 1 047 Hz, y protesta: ahí todavía hay un latido. ¿Tiene razón? ¿Puede el afinador callar los dos?
+  3. En vez del martillo, usan un dedo: levantan la cuerda grave en un punto y la sueltan. ¿Dónde hay que levantarla para que la colega no oiga su latido y el afinador siga oyendo el suyo? ¿Qué parte de la energía queda en el modo que él usa? Para este punto podés ignorar la rigidez.
+  4. Explicá el origen de todo esto sin hablar de modos. En un alambre así, un golpe seco en una punta no llega a la otra como golpe seco. ¿Qué llega primero? Compará ondas parecidas a las de los modos 1 y 20 de la cuerda grave.
+prerequisites:
+  - { target: activity:physics.standing-waves, relation: strict, note: Modos. }
+  - { target: activity:physics.dispersion, relation: strict, note: Velocidad de fase y de grupo. }
+  - { target: activity:physics.beats, relation: strict, note: Latidos. }
+  - { target: activity:physics.modes, relation: strict, note: Modos. }
+  - { target: activity:physics.harmonics, relation: strict, note: Energía de los armónicos. }
+  - { target: activity:math.series, relation: strict, note: Las series. }
+  - { target: activity:math.taylor-polynomials, relation: strict, note: Taylor. }
+hints:
+  - 'Las dos fundamentales están lejísimos: no laten entre sí. ¿Qué otras frecuencias tiene la cuerda grave?'
+  - 'Probá si los modos de la cuerda ideal cumplen también la ecuación nueva y los extremos nuevos. ¿Qué cambia: la forma o la frecuencia?'
+  - Levantar la cuerda en un punto donde un modo no se mueve no puede despertarlo. Para el último punto, escribí la frecuencia en función del número de onda y acordate de que hay dos velocidades.
+solution:
+  answer: |
+    1. En unos 523,54 Hz. En 523,2 oiría un latido cada 3 segundos.
+    2. Tiene razón: hay 0,8 latidos por segundo. No se pueden callar los dos.
+    3. A un cuarto de cualquiera de las puntas. En el modo que él usa queda un 27 % de la energía.
+    4. Llega primero lo agudo: en un alambre rígido, las ondas cortas corren más rápido.
+  reasoning: |
+    **1. La octava.** La función $\sin(n\pi x/L)$ cumple los extremos y la ecuación nueva: la segunda derivada y la cuarta devuelven el mismo seno, multiplicado por un número. Cambia sólo la frecuencia:
+
+    $$f_n=\frac n{2L}\sqrt{\frac T\mu}\,\sqrt{1+Bn^2},\qquad B=\frac{\pi^2EI}{TL^2}.$$
+
+    Para la cuerda grave, $\mu\approx6{,}80\times10^{-3}$ kg/m. La tensión sale de $f_1=261{,}6$ Hz: $T\approx715$ N. La rigidez apenas la corrige, un 0,04 %. Entonces $B\approx4{,}29\times10^{-4}$.
+
+    Lo que late cerca de 523 Hz es la fundamental de la aguda contra el **segundo modo de la grave**:
+
+    $$f_2=2f_1\sqrt{\frac{1+4B}{1+B}}\approx2f_1\left(1+\tfrac32B\right)\approx\mathbf{523{,}54\ Hz}.$$
+
+    Ahí quedó la aguda: 0,34 Hz por encima del doble. Si la pusiera en 523,2 Hz oiría **un latido cada 3 segundos**. No se equivocó: siguió al sonido y no a la aritmética.
+
+    *Otra manera.* La energía de doblarse es $\tfrac12EI\int(y'')^2dx$ y la de estirarse, $\tfrac12T\int(y')^2dx$. En el modo $n$ su cociente es $\dfrac{EI}{T}\left(\dfrac{n\pi}L\right)^2=Bn^2$. La frecuencia al cuadrado va con la energía potencial total, y de ahí el factor $1+Bn^2$.
+
+    *Si tomaste 261,6 Hz como la frecuencia sin rigidez,* te da 523,65 Hz. La diferencia con el doble de la fundamental es la misma, 0,34 Hz. El razonamiento está bien; el dato del enunciado es el otro.
+
+    **2. La colega.** Cerca de 1 047 Hz suenan el cuarto modo de la grave y el segundo de la aguda. Para la aguda, $\mu'\approx6{,}17\times10^{-3}$ kg/m, $T'\approx735$ N y $B'\approx1{,}21\times10^{-3}$.
+
+    $$f_4=4f_1\sqrt{\frac{1+16B}{1+B}}\approx1\,049{,}76\ \text{Hz},\qquad f_2'=2\cdot523{,}54\,\sqrt{\frac{1+4B'}{1+B'}}\approx1\,048{,}97\ \text{Hz}.$$
+
+    Tiene razón: hay **0,8 latidos por segundo**. Para callarlos habría que subir la aguda a 523,93 Hz, y entonces vuelve el de abajo, a 0,4 por segundo.
+
+    No se pueden callar los dos. Haría falta que $f_4/f_2$ de una fuera igual a $f_2'/f_1'$ de la otra, y eso pide exactamente $B'=4B$. Acá $B'\approx2{,}8B$. Afinar un piano es elegir qué latido se tolera. El sistema de este afinador es seguir el segundo modo, y es una elección, no la única.
+
+    **3. El dedo.** Hay que callar el modo 4 sin callar el 2. El modo 4 tiene nodos en 1/4, 1/2 y 3/4 del largo; el 2, sólo en 1/2. Sirve levantarla a **un cuarto** de cualquiera de las puntas.
+
+    Sea $p=1/4$ y $h$ lo que se levanta. La forma inicial es un triángulo, con coeficientes
+
+    $$a_n=\frac{2h\,\sin(n\pi p)}{n^2\pi^2\,p(1-p)}.$$
+
+    Como se la suelta quieta, cada modo tiene energía $E_n=\dfrac{T(n\pi)^2}{4L}a_n^2$. La energía total es la tensión por lo que se alargó la cuerda, sin hablar de modos:
+
+    $$E=\frac T2\left(\frac{h^2}{pL}+\frac{h^2}{(1-p)L}\right)=\frac{Th^2}{2L\,p(1-p)}.$$
+
+    El cociente es
+
+    $$\frac{E_n}{E}=\frac{2\,\sin^2(n\pi p)}{n^2\pi^2\,p(1-p)}.$$
+
+    | Modo | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+    |---|---|---|---|---|---|---|---|---|
+    | Levantada en 1/4 | 54 % | 27 % | 6 % | 0 | 2,2 % | 3,0 % | 1,1 % | 0 |
+    | Levantada en 1/2 | 81 % | 0 | 9 % | 0 | 3,2 % | 0 | 1,7 % | 0 |
+
+    En el modo útil queda **un 27 %**. En el medio la colega también se calla, pero el afinador se queda sin su latido.
+
+    *Control.* La suma de todas las fracciones da 1. La serie de la forma converge uniformemente, porque $|a_n|$ está acotado por una constante sobre $n^2$: el criterio de Apostol 11.5. La de las pendientes no tiene esa suerte, y es lógico: el triángulo tiene un pico.
+
+    **4. Las ondas que viajan.** Con $q=n\pi/L$ y $v_0=\sqrt{T/\mu}\approx324$ m/s,
+
+    $$v_{\text{fase}}=v_0\sqrt{1+Bn^2},\qquad v_{\text{grupo}}=\frac{d\omega}{dq}=v_0\,\frac{1+2Bn^2}{\sqrt{1+Bn^2}}.$$
+
+    Un alambre rígido resiste más las curvas cerradas, así que las ondas cortas corren más rápido. Un grupo de ondas como las del modo 1 viaja a 325 m/s; uno como las del 20, a 402 m/s. En 62 cm tardan 1,91 y 1,54 milésimas de segundo. **Llega primero lo agudo**, y el golpe se estira.
+
+    Ahí está el origen de la octava rara. El segundo modo tiene la mitad de la longitud de onda que el primero. Si las dos ondas corrieran igual, su frecuencia sería justo el doble. Como la corta corre más, es un poco más del doble.
+
+    **Control.** Todas las frecuencias, las fracciones y las velocidades se calcularon aparte con un programa.
+
+    **Lo que se dejó afuera.** El puente que cede, del problema «Dos cuerdas y un puente», también mueve las frecuencias. Y los extremos de una cuerda real no son bisagras perfectas.
+  verification:
+    status: unverified
+    sources:
+      - citation: Primera revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems.md
+      - citation: Segunda revisión de los problemas, hecha por una IA
+        locator: odd/research/review-stage-1-problems-2.md
+    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. Falta que alguien lea una frase corregida del punto 2.'
+criteria:
+  - { description: dicho qué par de frecuencias late en cada caso }
+  - { description: la prueba de que los modos conservan su forma }
+  - { description: por qué no se pueden callar todos los latidos a la vez }
+  - { description: el reparto de la energía controlado con el total }
+  - { description: 'la diferencia entre velocidad de fase y de grupo usada, no sólo nombrada' }
+frequentMistakes:
+  - Comparar las dos fundamentales y no encontrar latidos.
+  - Olvidar que la cuerda aguda también es rígida.
+  - Repartir la energía según $a_n^2$ y olvidar el $n^2$.
+  - Usar la velocidad de fase para decir cuándo llega un golpe.
+further:
+  question: ¿Desde qué modo la cuerda grave desafina un semitono respecto del múltiplo exacto de su fundamental? ¿Por qué las cuerdas más graves del piano llevan un hilo de cobre enrollado en vez de ser un alambre más grueso?
+  answer: Desde el 17. El cobre agrega masa casi sin agregar rigidez.
+reviews:
+  - reviewer: Agente revisor de los problemas, primera revisión
+    reviewedOn: "2026-12-24"
+    note: Como parte de otro problema. Primera versión del problema. No es una persona experta y no pudo consultar los libros.
+  - reviewer: Agente revisor de los problemas, segunda revisión
+    reviewedOn: "2026-12-24"
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+verification:
+  status: unverified
+  note: Los datos son valores verosímiles elegidos para el problema, no mediciones.

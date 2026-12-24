@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: pugh-real-mathematical-analysis
+type: book
+title: Real Mathematical Analysis
+authors: [Pugh]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: Springer
+    contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-23"
+      sources:
+        - citation: Índice, prefacio o listado del editor o del autor
+          url: https://link.springer.com/content/pdf/bfm:978-3-319-17771-7/1
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.

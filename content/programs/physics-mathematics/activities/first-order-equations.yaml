@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.first-order-equations
+type: reading
+title: Ecuaciones de primer orden, crecimiento y caída con resistencia
+motivation: Las fuerzas que dependen de la velocidad piden una ecuación diferencial. Los § 4 y 5 son crecimiento y caída con resistencia.
+skipIf: podés deducir la velocidad límite de un cuerpo que cae en el aire.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s01, s02, s03, s04, s05]
+  - edition: simmons-differential-equations/third-english
+    parts: [s06]
+    role: supplementary
+    note: Si al terminar la fase te quedaste con ganas. Usa la conservación de la energía para hallar la curva de descenso más rápido; anticipa la etapa 2.
