@@ -3,6 +3,7 @@ import { readConfig, urlOf } from "./config.ts";
 import { answer, type Status } from "./control.ts";
 import { forgetGivenUp, noteError, noteGivenUp } from "./errors.ts";
 import { folderOf, Problem, readReleases, type Home } from "./home.ts";
+import { keepSending } from "./github/keep-sending.ts";
 import { isAnswering, launch, startArguments } from "./service.ts";
 
 export interface Patience {
@@ -14,8 +15,10 @@ export interface Patience {
   stableMs: number;
   /** How often it looks whether the service answers. */
   watchMs: number;
+  /** How often it looks whether there is a new copy to send to GitHub. */
+  copiesEveryMs: number;
 }
-const PATIENCE: Patience = { retryMs: 60_000, limit: 5, stableMs: 60 * 60_000, watchMs: 60_000 };
+const PATIENCE: Patience = { retryMs: 60_000, limit: 5, stableMs: 60 * 60_000, watchMs: 60_000, copiesEveryMs: 5 * 60_000 };
 
 /** How many times in a row without an answer mean that it hangs. */
 const MISSES = 3;
@@ -27,7 +30,7 @@ const WRONG_OPTION = 2;
 
 /** Keeps the service of the active release running until it is asked to stop or it falls too many times. Returns its exit code. */
 export async function supervise(home: Home, patience: Partial<Patience> = {}): Promise<number> {
-  const { retryMs, limit, stableMs, watchMs } = { ...PATIENCE, ...patience };
+  const { retryMs, limit, stableMs, watchMs, copiesEveryMs } = { ...PATIENCE, ...patience };
   const release = readReleases(home)?.active;
   if (release === undefined) throw new Problem("Atril no está instalado.");
   const folder = folderOf(home, release);
@@ -76,8 +79,14 @@ export async function supervise(home: Home, patience: Partial<Patience> = {}): P
     return 0;
   };
   // A pipe that stays open would answer that it is running.
-  const ended = await keepRunning().finally(() => { control.close(); finish(0); });
-  return ended;
+  const ended = new AbortController();
+  const copies = keepSending(home, copiesEveryMs, ended.signal);
+  return await keepRunning().finally(async () => {
+    ended.abort();
+    await copies;
+    control.close();
+    finish(0);
+  });
 }
 
 /** Ends when the service of a release does not answer any more. Fails when it is told to stop looking. */

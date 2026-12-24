@@ -5,6 +5,8 @@ import { howTo, howToDeploy } from "./command.ts";
 import { urlOf, type Config } from "./config.ts";
 import { ask, type Status } from "./control.ts";
 import { readErrors, readGivenUp } from "./errors.ts";
+import { readSendState } from "./github/connection.ts";
+import { describeGithub } from "./github/describe.ts";
 import { folderOf, readRelease, readReleases, type Home, type Releases } from "./home.ts";
 import { OPEN, TURN_OFF } from "./menu.ts";
 import { whyNotServing } from "./service.ts";
@@ -26,6 +28,7 @@ export async function describeState(home: Home, config: Config, { active, previo
     `En tus otros dispositivos: ${config.publicAddress === null ? "no está publicado" : `${config.publicAddress}/`}`,
     `Tu estudio: ${config.dataDirectory}`,
     ...(copies === undefined ? describeNames(home, config) : describeCopies(home, copies)),
+    ...describeGithub(home, new Date()),
     sayHowItStarts(home, config),
   ];
   const errors = readErrors(home).slice(-SHOWN_ERRORS);
@@ -82,7 +85,7 @@ export function describeCopies(home: Home, copies: Pick<BackupsAnswer, "main" | 
   return lines;
 }
 
-const sayNoSecond = (home: Home) => `no hay. Si se rompe el disco se pierden el estudio y las copias. Para elegir una: ${howTo(home, "configurar --segunda <carpeta>")}`;
+const sayNoSecond = (home: Home) => readSendState(home).sent !== null ? "no hay" : `no hay. Si se rompe el disco se pierden el estudio y las copias. Para elegir una: ${howTo(home, "configurar --segunda <carpeta>")}`;
 
 function sayLast(time: string | null | undefined): string {
   return time ? dateInSpanish(time) : "todavía no hay";

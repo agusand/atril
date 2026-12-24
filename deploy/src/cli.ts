@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { renameSync, rmSync } from "node:fs";
+import { existsSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,14 @@ import { changeConfig, readConfig, urlOf, type Config } from "./config.ts";
 import { howTo, howToDeploy } from "./command.ts";
 import { alone, ask } from "./control.ts";
 import { forgetGivenUp } from "./errors.ts";
+import { bring, forgetBrought } from "./github/bring.ts";
+import { connect, disconnect } from "./github/connect.ts";
+import { readConnection, readSendState } from "./github/connection.ts";
+import { gh } from "./github/gh.ts";
+import { isDue, newestName } from "./github/due.ts";
+import { sendWithoutWaiting } from "./github/keep-sending.ts";
+import { send } from "./github/send.ts";
+import { warnIfNeeded } from "./github/warn.ts";
 import { folderOf, homeFrom, Problem, readReleases, type Home, type Releases } from "./home.ts";
 import { findOlderCopy } from "./older-copy.ts";
 import { menuOf, OPEN, removeMenu } from "./menu.ts";
@@ -27,6 +35,8 @@ const options = {
   puerto: { type: "string", says: "Puerto de esta computadora (4187)" },
   publica: { type: "string", says: "Dirección con la que lo publica Tailscale, o \"ninguna\"" },
   segunda: { type: "string", says: "Otra carpeta para las copias, mejor en otro disco, o \"ninguna\"" },
+  github: { type: "boolean", says: "Trae primero la mejor copia que haya en GitHub" },
+  repositorio: { type: "string", says: "Nombre del repositorio, si no es atril-copias" },
 } as const;
 type Option = keyof typeof options;
 
@@ -58,10 +68,14 @@ const commands: Readonly<Record<string, Command>> = {
   parar: { says: "Hace una copia de lo que anotaste y lo apaga", run: (home) => alone(home, () => halt(home)) },
   arrancar: { says: "Lo prende", run: (home) => alone(home, () => startAgain(home)) },
   volver: { says: "Vuelve a la versión que estaba antes. Otra vez volver lleva a la nueva", run: (home) => alone(home, () => goBack(home)) },
-  recuperar: { says: "Recupera el estudio desde la última copia buena. Primero te dice qué cambiaría y te pregunta", run: (home) => alone(home, () => recover(home)) },
+  recuperar: { says: "Recupera el estudio desde la última copia buena. Primero te dice qué cambiaría y te pregunta", options: ["github", "repositorio"], run: startRecovery },
+  conectar: { says: "Conecta un repositorio privado de GitHub para la segunda copia. Primero te dice qué se envía y te pregunta", options: ["repositorio"], run: (home, values) => alone(home, async () => { await connectGithub(home, values); }) },
+  enviar: { says: "Envía ahora la última copia a GitHub", run: sendNow },
+  desconectar: { says: "Deja de enviar copias a GitHub. Las que ya están ahí quedan", run: (home) => alone(home, () => disconnect(home, { gh, say })) },
   desinstalar: { says: "Saca el programa de esta computadora. No toca tu estudio ni sus copias", run: (home) => alone(home, () => uninstall(home)) },
   "open-from-menu": { run: (home) => fromMenu(home, () => openApplication(home)) },
   "stop-from-menu": { run: (home) => fromMenu(home, () => turnOff(home)) },
+  "send-copies": { run: sendApart },
 };
 
 try {
@@ -172,6 +186,7 @@ async function halt(home: Home): Promise<void> {
   console.log(`Atril quedó parado. ${config.startsWithWindows ? "Vuelve a prenderse solo cuando entres a Windows. Para prenderlo antes" : "Para prenderlo"}: "${OPEN}" en el menú Inicio, o ${howTo(home, "arrancar")}`);
   // The service copies when it starts and each day. Whoever studies for an hour and stops it would have today's work only in one place.
   if (copyStudy(home, active, config) !== null) console.log("Lo que anotaste ya está en una copia.");
+  if (sendWithoutWaiting(home)) console.log("También va a GitHub, aparte: no hace falta esperar.");
 }
 
 async function startAgain(home: Home): Promise<void> {
@@ -205,8 +220,9 @@ async function goBack(home: Home): Promise<void> {
  * Says what would change and asks while Atril goes on, so closing the window leaves everything as it was. Only after a yes it stops,
  * and the service decides again what it has to put back.
  */
-async function recover(home: Home): Promise<void> {
-  const { dataDirectory, second, startsWithWindows } = configOf(home);
+async function recover(home: Home, copies?: string): Promise<void> {
+  const { dataDirectory, second: usual, startsWithWindows } = configOf(home);
+  const second = copies ?? usual;
   const active = readReleases(home)?.active;
   const folder = active === undefined ? fileURLToPath(new URL("../..", import.meta.url)) : folderOf(home, active);
   const run = (answer = "") => {
@@ -239,8 +255,61 @@ async function recover(home: Home): Promise<void> {
   }
 }
 
+async function startRecovery(home: Home, values: Values): Promise<void> {
+  if (values.repositorio !== undefined && !values.github) throw new UsageError('"--repositorio" va junto con --github.');
+  await alone(home, () => (values.github ? recoverFromGithub(home, values) : recover(home)));
+}
+
+/** The best copy that is in GitHub goes on with the usual recovery, which decides if it is better than those here. */
+async function recoverFromGithub(home: Home, values: Values): Promise<void> {
+  configOf(home);
+  const connected = readConnection(home)?.repository;
+  const { repositorio } = values;
+  if (connected !== undefined && repositorio !== undefined && connected.split("/")[1] !== repositorio) {
+    throw new Problem(`Atril está conectado con ${connected}, y no con "${repositorio}". No cambié nada. Para usar ese otro, primero: ${howTo(home, `conectar --repositorio ${repositorio}`)}`);
+  }
+  if (connected === undefined && !await connectGithub(home, values, true)) return;
+  try {
+    const { folder, copy, isLatest } = await bring(home);
+    console.log(`Traje de GitHub la copia del ${dateInSpanish(copy.time)}, con ${sayChanges(copy.changes)}. Llegó entera.`);
+    if (!isLatest) console.log("No es la última que se envió, pero es la que más cosas tiene. La otra sigue en GitHub.");
+    await recover(home, folder);
+  } finally {
+    forgetBrought(home);
+  }
+}
+
+async function connectGithub(home: Home, { repositorio }: Values, mustExist = false): Promise<boolean> {
+  configOf(home);
+  if (!await connect(home, { gh, say, confirm: isConfirmed, mustExist, ...(repositorio === undefined ? {} : { name: repositorio }) })) {
+    console.log("No cambié nada.");
+    return false;
+  }
+  if (!mustExist) await sendNow(home);
+  return true;
+}
+
+async function sendNow(home: Home): Promise<void> {
+  const sent = await send(home);
+  if (sent.status === "nothing-yet") return console.log("Todavía no hay ninguna copia para enviar. La primera se envía sola cuando se haga.");
+  console.log(sent.status === "sent" ? `Copia enviada a GitHub, con ${sayChanges(sent.changes)}.` : `GitHub ya tenía la última copia, con ${sayChanges(sent.changes)}.`);
+  if (sent.apart > 0) console.log(`Ahí también se guarda lo que este estudio no tiene (copias: ${sent.apart}). No se borra.`);
+}
+
+/** What the supervisor starts. How it went is written down for `estado`, and nobody sees what it says. */
+async function sendApart(home: Home): Promise<void> {
+  if (isDue(readSendState(home), newestName(configOf(home).dataDirectory), new Date())) await send(home).catch(() => { process.exitCode = 1; });
+  await warnIfNeeded(home, new Date());
+}
+
+function say(line: string): void {
+  console.log(line);
+}
+
 async function uninstall(home: Home): Promise<void> {
   await stop(home);
+  // Before the rest: while a copy is being sent it refuses, and then the installation is still whole.
+  if (existsSync(home.github)) await disconnect(home, { gh, say });
   deleteTask(home);
   removeMenu(menuOf(home));
   for (const path of [home.releases, home.rehearsal, home.state, home.errors, home.gaveUp, home.launcher, home.command]) {

@@ -55,10 +55,15 @@ export async function answer(home: Home, reply: (order: Order) => Promise<Status
   return await take(server, pipeOf(home, "service")) ? server : undefined;
 }
 
-/** Only one command at a time can change what is installed. */
-export async function alone<T>(home: Home, work: () => Promise<T>): Promise<T> {
+const busy = {
+  change: "Hay otra actualización u otro cambio de Atril en marcha. Esperá a que termine y probá de nuevo.",
+  copies: "Atril ya está enviando o trayendo una copia de GitHub. Esperá a que termine y probá de nuevo.",
+};
+
+/** Only one command at a time can change what is installed, and only one can use the copies in GitHub. */
+export async function alone<T>(home: Home, work: () => Promise<T>, what: keyof typeof busy = "change"): Promise<T> {
   const lock = createServer();
-  if (!await take(lock, pipeOf(home, "change"))) throw new Problem("Hay otra actualización u otro cambio de Atril en marcha. Esperá a que termine y probá de nuevo.");
+  if (!await take(lock, pipeOf(home, what))) throw new Problem(busy[what]);
   try {
     return await work();
   } finally {

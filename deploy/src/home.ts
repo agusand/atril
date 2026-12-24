@@ -20,6 +20,8 @@ export interface Home {
   gaveUp: string;
   /** A copy of the study with which a new release is tried. Only there meanwhile. */
   rehearsal: string;
+  /** All about the copies in GitHub. Only this user can read it. */
+  github: string;
   launcher: string;
   command: string;
   /** Whether it is the one of the person, and not one of a test. */
@@ -57,7 +59,7 @@ export function homeFrom(environment: Readonly<Record<string, string | undefined
   if (folder === undefined) throw new Problem("Windows no dice cuál es tu carpeta de programas (falta LOCALAPPDATA).");
   return {
     folder, config: join(folder, "config.json"), state: join(folder, "releases.json"), releases: join(folder, "releases"),
-    errors: join(folder, "errors.json"), gaveUp: join(folder, "gave-up.json"), rehearsal: join(folder, "rehearsal"), launcher: join(folder, "atril.mjs"), command: join(folder, "atril.cmd"),
+    errors: join(folder, "errors.json"), gaveUp: join(folder, "gave-up.json"), rehearsal: join(folder, "rehearsal"), github: join(folder, "github"), launcher: join(folder, "atril.mjs"), command: join(folder, "atril.cmd"),
     isUsual: folder === usual,
   };
 }

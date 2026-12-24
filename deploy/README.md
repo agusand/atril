@@ -15,7 +15,10 @@ From the root of the repository. The person who uses these commands does not pro
 | `npm run atril -- parar`, `arrancar` | Copies the study and stops it, starts it. `Abrir Atril` and `Apagar Atril`, in the Start menu, do the same with a double click |
 | `npm run atril -- volver` | Changes to the other release that is kept |
 | `npm run atril -- recuperar` | Puts back the last good copy of the study. It says what would change and asks |
-| `npm run atril -- desinstalar` | Takes away the program, its task and its shortcuts. The study, the copies and the configuration stay |
+| `npm run atril -- conectar` | Connects a private GitHub repository for the second copy, and sends the first one. It says what is sent, where and who can read it, and asks. `--repositorio` gives it another name |
+| `npm run atril -- enviar`, `desconectar` | Sends the last copy now, stops sending. What is in GitHub stays |
+| `npm run atril -- recuperar --github` | Brings the best copy from GitHub, checks it and goes on with the usual recovery. On a new computer it connects first |
+| `npm run atril -- desinstalar` | Takes away the program, its task and its shortcuts. The study, the copies and the configuration stay. GitHub is disconnected, and `conectar` connects it again |
 
 Once it is installed, `<whole path>\atril.cmd estado` and the rest work from any folder and with any branch, in PowerShell and in cmd, and that is what the messages say and what the application shows to recover (`src/command.ts`). Updating needs the repository. A short name such as `atril` would need a change in the `PATH` of the user, for something that is copied and not typed.
 
@@ -28,6 +31,7 @@ Once it is installed, `<whole path>\atril.cmd estado` and the rest work from any
 | `…\releases.json` | Which release is active, which one is the other, and the copy of the study made between them |
 | `…\atril.mjs`, `atril.cmd` | Run the code of the active release |
 | `…\errors.json` | The last 30 falls, as the service said them. Losing it or damaging it changes nothing |
+| `…\github\` | The connection with GitHub, its access key, how the last sending went, and a cache. Only this user can read it |
 | `%LOCALAPPDATA%\Atril` | The study and its copies. Only the commands of the service write in it, except for the next file. Its `service.log` has the details |
 | `…\Atril\installed-contents.jsonl` | For each installation: the fingerprint of its content, and the commit that has it |
 | Task Scheduler, task `Atril` | What starts it without a window. It has a trigger only if it starts with Windows |
@@ -84,11 +88,27 @@ The task runs `supervise`. It starts the service, and starts it again a minute a
 - **Why a scheduled task:** it starts only for this user, needs no administrator rights, and can start it without a window at any time, also when nobody chose the start with Windows. The Startup folder cannot do that, and a Windows service needs an administrator and another account.
 - **No window:** the task runs Node inside `conhost.exe --headless`. Windows uses that option itself but does not document it. The documented way, a task without a session, was refused without administrator rights (tested on Windows 11, build 26300).
 
+## The second copy, in GitHub
+
+The supervisor looks every 5 minutes whether there is a new copy of the study, and starts another process that sends it (`src/github/`). The study never waits for it, and its failures are not failures of the study. Stopping Atril starts that process too, which goes on by itself. If the computer turns off first, the next start sends it.
+
+- **What is there:** one branch, `copias`, with the compressed copies, `atril.json` with what each one has, and `LEEME.md`, which explains how to recover without Atril. A copy of more than 40 MB goes in parts, because GitHub refuses files over 100 MiB.
+- **It does not grow for ever:** the branch is always one commit without history. Each sending replaces it with the last copy of each of 7 days and 12 months. What is no longer there is unreachable, and GitHub deletes it when it cleans. It does not say when.
+- **A better copy is never lost:** a copy that has some change that the present study does not is kept, whatever its date. So an older or empty study cannot push the good one out. If another computer sent meanwhile, Git refuses the push and it looks again.
+- **Only sound copies:** each one is read whole before it is sent. When it comes back, it has to be the same byte by byte.
+- **It stays private:** before each sending it asks GitHub about the repository without an account. If it answers, the repository is public: nothing more is sent, Windows tells the person, and it goes on only after `conectar`. If it cannot know, it does not send.
+- **If it stops working** it tries each hour. `estado` says why, and after 7 days Windows shows a notice each day.
+
+**The access** is a deploy key that the program makes: it opens only that repository and does not expire. The private part never leaves this computer, is not printed and has no password, because nobody is there to write it. `conectar` uses the `gh` of the person once, and nothing else uses that account. GitHub removes the key if the person takes away the permission of GitHub CLI from their account.
+
+A release with a token was the alternative. The person has to make the token by hand in the browser, and GitHub removes one that is not used for a year.
+
 ## If something fails
 
 | What happens | What to do |
 | --- | --- |
 | It does not open | `estado`, and then what it says |
+| GitHub does not let it in, or the repository was made public | Do what `estado` says, and then `conectar` |
 | The port is taken | Close the other program, or change `--puerto` and what Tailscale publishes |
 | The new release is worse | `volver` |
 | The study is damaged or missing | `recuperar` |
@@ -98,9 +118,9 @@ The task runs `supervise`. It starts the service, and starts it again a minute a
 ## Move it to another computer
 
 1. Install Node 24 and Git, copy the repository, and run `npm ci`.
-2. Bring the folder of copies, or the newest `personal-*.db`, to a folder outside the repository.
-3. `npm run atril -- configurar --publica <address> --segunda <that folder>`
-4. `npm run atril -- recuperar`
+2. `npm run atril -- configurar --publica <address>`
+3. With the copies in GitHub: `gh auth login`, and then `npm run atril -- recuperar --github`.
+4. Without them: bring the folder of copies, or the newest `personal-*.db`, to a folder outside the repository, and then `npm run atril -- configurar --segunda <that folder>` and `npm run atril -- recuperar`.
 5. `npm run deploy`, without `--primera-vez`.
 6. Publish the port with Tailscale. The name of the new computer is another one, so its address is too.
 
