@@ -47,9 +47,9 @@ function Aloud({ minutes, isSpoken, onSpoken }: { minutes: number; isSpoken: boo
   };
   return (
     <div className="aloud">
-      <button type="button" className="outlined" onClick={speaking ? finish : () => setSpeaking(true)}>{speaking ? words.stop : words.speak(minutes)}</button>
-      <p role="status">{speaking ? words.speaking : isSpoken && words.spoken}</p>
-      <span className="breath" aria-hidden="true">{speaking && <i style={{ "--breath": `${minutes * 60}s` } as CSSProperties} onAnimationEnd={finish} />}</span>
+      <button type="button" className="outlined" onClick={speaking ? finish : () => setSpeaking(true)}>{speaking ? words.stop : isSpoken ? words.speakAgain : words.speak(minutes)}</button>
+      <p role="status" className="quiet">{speaking ? words.speaking : isSpoken && words.spoken}</p>
+      {speaking && <span className="breath" aria-hidden="true"><i style={{ "--breath": `${minutes * 60}s` } as CSSProperties} onAnimationEnd={finish} /></span>}
     </div>
   );
 }

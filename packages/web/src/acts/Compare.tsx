@@ -1,28 +1,27 @@
 import { useState, type JSX, type ReactNode } from "react";
-import { ActionFigure } from "../figures/action/ActionFigure.tsx";
+import { ActionFigure, Cases } from "../figures/action/ActionFigure.tsx";
 import { Icon } from "../shell/Icon.tsx";
 import { nameOfPlace } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
-import { answered } from "../study/acts.ts";
-import type { SessionState } from "../study/session-state.ts";
-import type { Prompt, StudySession } from "../study/study-session.ts";
+import { piecesOf, wasOpened, type Piece } from "../study/acts.ts";
+import type { Prompt } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
 import { Answer, Pager } from "./Asked.tsx";
 
 const words = texts.comparar;
-const pieces = ["attempts", "guides", "closing", "debrief", "doubts"] as const;
-type Piece = (typeof pieces)[number];
+/** The doubts have no answer here: only the way back to their page. */
+type Tab = Piece | "doubts";
 
-const views: Readonly<Record<Piece, (props: ActProps) => JSX.Element>> = {
+const views: Readonly<Record<Tab, (props: ActProps) => JSX.Element>> = {
   attempts: Attempts, guides: Guides, closing: Closing, debrief: Debrief, doubts: Doubts,
 };
 
 /** One's own words next to the answers, one thing at a time. */
 export function Compare(props: ActProps): JSX.Element {
   const { session, state, title } = props;
-  const shown = pieces.filter((piece) => has(session, state, piece));
-  const [chosen, setChosen] = useState<Piece | undefined>(shown[0]);
+  const shown: Tab[] = state.doubts.length > 0 ? [...piecesOf(session), "doubts"] : piecesOf(session);
+  const [chosen, setChosen] = useState<Tab | undefined>(shown[0]);
   const piece = shown.find((each) => each === chosen) ?? shown[0];
   const Shown = piece === undefined ? null : views[piece];
   return (
@@ -30,24 +29,15 @@ export function Compare(props: ActProps): JSX.Element {
       <header>
         <h1 ref={title} tabIndex={-1} className="minor">{words.title}</h1>
         <nav aria-label={words.title} className="pieces">{shown.map((each) => (
-          <button key={each} type="button" aria-current={each === piece ? "true" : undefined} onClick={() => setChosen(each)}>{words.pieces[each]}</button>
+          <button key={each} type="button" aria-current={each === piece ? "true" : undefined} onClick={() => setChosen(each)}
+            data-opened={(each !== "doubts" && wasOpened(session, state, each)) || undefined}>
+            <span className="whole">{words.pieces[each]}</span><span className="brief" aria-hidden="true">{words.briefly[each]}</span>
+          </button>
         ))}</nav>
       </header>
       {Shown !== null && <Shown key={piece} {...props} />}
     </article>
   );
-}
-
-function has(session: StudySession, state: SessionState, piece: Piece): boolean {
-  const { prompts, criteria, debrief } = session;
-  const withAnswer = answered(session);
-  switch (piece) {
-    case "attempts": return prompts.try.some((prompt) => withAnswer.includes(prompt));
-    case "guides": return prompts.guide.some((prompt) => withAnswer.includes(prompt));
-    case "closing": return prompts.close.some((prompt) => withAnswer.includes(prompt)) || criteria.length > 0;
-    case "debrief": return debrief.length > 0;
-    case "doubts": return state.doubts.length > 0;
-  }
 }
 
 function Attempts(props: ActProps): JSX.Element {
@@ -64,6 +54,7 @@ function Attempts(props: ActProps): JSX.Element {
       figure={figure !== undefined && prompt.figure !== null && (
         <ActionFigure experiment={figure.experiment} onChange={(experiment) => dispatch({ type: "move-figure", about, experiment })} measuring explained fixedForce={prompt.figure.onlyThisForce} />
       )}
+      cases={figure !== undefined && prompt.figure !== null && !prompt.figure.onlyThisForce && <Cases onChoose={(experiment) => dispatch({ type: "move-figure", about, experiment })} />}
     />
   );
 }
@@ -74,23 +65,25 @@ interface PairProps extends ActProps {
   act: "intentar" | "reconstruir";
   pager?: JSX.Element;
   figure?: JSX.Element | false;
+  /** What the answer speaks of, to be seen in the figure. */
+  cases?: JSX.Element | false;
   criteria?: JSX.Element | false;
 }
 
 /** What one said, and the answer, folded until it is asked for. */
-function Pair({ prompt, act, pager, figure = false, criteria = false, state, dispatch, linkTo }: PairProps): JSX.Element {
+function Pair({ prompt, act, pager, figure = false, cases = false, criteria = false, state, dispatch, linkTo }: PairProps): JSX.Element {
   const { reference: about } = prompt;
   const isOpen = state.opened.includes(about);
   const text = state.written[about];
   const without = state.spoken.includes(about) ? words.aloud : state.confirmed.includes(about) ? words.onPaper : null;
   return (
-    <div className="halves arriving" data-open={isOpen || undefined}>
+    <div className="halves arriving" data-open={isOpen || undefined} data-figure={(isOpen && figure !== false) || undefined}>
       <div className="yours">
         {pager}
         <Rich as="p" className="reminder" html={prompt.text} />
         {text !== undefined ? <p className="my-words">{text}</p> : <p>{without ?? <>{words.nothing} <a {...linkTo(act)}>{words.write}</a></>}</p>}
       </div>
-      <Sealed open={isOpen} onOpen={() => dispatch({ type: "open", about })}><Answer prompt={prompt}>{criteria}</Answer></Sealed>
+      <Sealed open={isOpen} onOpen={() => dispatch({ type: "open", about })}><Answer prompt={prompt}><>{cases}{criteria}</></Answer></Sealed>
       {isOpen && figure !== false && <div className="trying">{figure}</div>}
     </div>
   );

@@ -51,8 +51,11 @@ export interface Prompt {
   /** The choices of a question that has them, in an order that does not say which one is right. */
   options: readonly Html[];
   answer: Html | null;
-  /** What a good answer has, and questions that go further. */
+  /** What a good answer has. */
   criteria: readonly Html[];
+  /** How an answer usually falls short. */
+  mistakes: readonly Html[];
+  /** Questions that go further. */
   followUps: readonly Html[];
   help: Help | null;
   figure: FigureRequest | null;

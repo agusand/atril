@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { isDone, type Act } from "../src/study/acts.ts";
+import { isDone, piecesOf, wasOpened, type Act } from "../src/study/acts.ts";
 import { addressOf, locate } from "../src/study/address.ts";
 import { advance, placesOf, startSession, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
 import { advanceStudies, nextStep, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
@@ -99,11 +99,20 @@ describe("a study session", () => {
     assert.deepEqual(done(after({ type: "go-to", place: page(45) })), ["leer"]);
     assert.deepEqual(done(after({ type: "spoke", about: tell })), ["reconstruir"]);
     assert.deepEqual(done(after({ type: "write", about: tell, text: "algo" })), ["reconstruir"]);
-    assert.deepEqual(done(after({ type: "open", about: free })), ["comparar"]);
-    assert.deepEqual(done(after({ type: "open", about: "debrief" })), ["comparar"]);
+    // What one tried before reading and what one rebuilt at the end; the rest is there for whoever wants it.
+    assert.deepEqual(done(after({ type: "open", about: free })), []);
+    assert.deepEqual(done(after({ type: "open", about: "debrief" })), []);
+    assert.deepEqual(done(after({ type: "open", about: free }, { type: "open", about: tell })), ["comparar"]);
     // The door of the questions for later is not an answer to compare with.
     assert.deepEqual(done(after({ type: "open", about: "evaluation:variational.unit-retention" })), []);
     assert.deepEqual(done(after({ type: "close" })), ["terminar"]);
+  });
+
+  it("says which parts of the comparison were opened", () => {
+    const opened = (state: SessionState) => piecesOf(session).filter((piece) => wasOpened(session, state, piece));
+    assert.deepEqual(piecesOf(session), ["attempts", "guides", "closing", "debrief"]);
+    assert.deepEqual(opened(after()), []);
+    assert.deepEqual(opened(after({ type: "open", about: force }, { type: "open", about: "debrief" })), ["attempts", "debrief"]);
   });
 
   it("without a reading has no place", () => {

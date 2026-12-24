@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState, type CSSProperties, type JSX } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type JSX } from "react";
 import { indexOfPlace, pagesOf } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { useMedia } from "../shell/use-media.ts";
@@ -8,7 +8,7 @@ import { texts } from "../texts.ts";
 import type { ActProps } from "./act-props.ts";
 import { Asked, Pager } from "./Asked.tsx";
 import { Jotting } from "./Jotting.tsx";
-import { PageStepper } from "./PageStepper.tsx";
+import { PageStepper, Turn } from "./PageStepper.tsx";
 import { Tool } from "../shell/Tool.tsx";
 
 const words = texts.leer;
@@ -20,6 +20,13 @@ export function ReadBook(props: ActProps & { reading: BookReading }): JSX.Elemen
     const leaf = reading.leaves[index];
     if (leaf !== undefined) dispatch({ type: "go-to", place: leaf.id });
   };
+  // On the phone the page is turned with the thumb of the hand that holds it: the buttons are in the bar at the bottom.
+  const byThumb = useMedia("(max-width: 720px)");
+  const shown = useRef(at);
+  useLayoutEffect(() => {
+    if (shown.current !== at) scrollTo(0, 0);
+    shown.current = at;
+  }, [at]);
   // With the hands on the book, the arrows work wherever the focus is.
   const press = useEffectEvent(({ target, key, altKey, ctrlKey, metaKey }: KeyboardEvent): void => {
     // The range, the notes and the drawer use them for something else.
@@ -41,6 +48,9 @@ export function ReadBook(props: ActProps & { reading: BookReading }): JSX.Elemen
   const ahead = reading.remarks.filter(({ kind, from }) => (kind === "attention" || kind === "skippable") && from > at && from <= section.to);
   const book = reading.books.length > 1 ? `${reading.books[section.book]?.title}. ` : "";
 
+  const [isFirst, isLast] = [at === 0, at === reading.leaves.length - 1];
+  const step = (by: -1 | 1): void => goTo(at + by);
+
   return (
     <article className="reading">
       <header>
@@ -48,10 +58,14 @@ export function ReadBook(props: ActProps & { reading: BookReading }): JSX.Elemen
           {book}{leaf.ends !== null && <>{words.ends(leaf.ends)} </>}<b>{section.number}</b> <span lang="en">{section.title}</span>
         </h1>
       </header>
-      <PageStepper place={leaf.page ?? (section.number || section.title)} isFirst={at === 0} isLast={at === reading.leaves.length - 1} onStep={(by) => goTo(at + by)} />
+      <PageStepper place={leaf.page ?? (section.number || section.title)} isFirst={isFirst} isLast={isLast} onStep={step} turning={!byThumb} />
       <Carried key={leaf.id} {...props} at={at} place={leaf.id} />
       <Slips key={`slips-${leaf.id}`} here={reading.remarks.filter(here)} ahead={ahead} reading={reading} goTo={goTo} />
-      <ForeEdge reading={reading} at={at} noted={state.doubts.map(({ place }) => place)} goTo={goTo} />
+      <div className="fore-edge">
+        {byThumb && <Turn by={-1} disabled={isFirst} onStep={step} />}
+        <ForeEdge reading={reading} at={at} noted={state.doubts.map(({ place }) => place)} goTo={goTo} />
+        {byThumb && <Turn by={1} disabled={isLast} onStep={step} />}
+      </div>
     </article>
   );
 }
@@ -127,7 +141,7 @@ function ForeEdge({ reading, at, noted, goTo }: { reading: BookReading; at: numb
   const { leaves, sections } = reading;
   const follows = (i: number): boolean => i === 0 || leaves[i]?.page === null || leaves[i]?.page === (leaves[i - 1]?.page ?? 0) + 1;
   return (
-    <div className="fore-edge">
+    <div className="pages">
       <div className="edges">
         <div aria-hidden="true" className="leaves">{leaves.map(({ id }, i) => (
           <i key={id} data-turned={i < at || undefined} data-here={i === at || undefined} data-noted={noted.includes(id) || undefined} data-gap={!follows(i) || undefined} />

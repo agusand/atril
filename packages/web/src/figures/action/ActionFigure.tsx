@@ -22,7 +22,7 @@ interface Props {
   suggestion?: Suggestion | null;
   /** Leaves the choice of the force out. */
   fixedForce?: boolean;
-  /** After opening the explanation, the figure can show the cases that it speaks of. */
+  /** After opening the explanation, the figure names what it speaks of. */
   explained?: boolean;
 }
 
@@ -30,19 +30,22 @@ interface Props {
 export function ActionFigure({ experiment, onChange, measuring, onUnveil, suggestion = null, fixedForce = false, explained = false }: Props): JSX.Element {
   const { system, duration, bends } = experiment;
   const difference = excess(experiment);
-  const [explored, setExplored] = useState({ low: Math.min(0, difference), high: Math.max(0, difference) });
+  // Another force or another duration is another question, so what was explored starts again.
+  const question = `${system} ${duration}`;
+  const [trail, setTrail] = useState({ question, low: 0, high: 0 });
   const { time, play, stop } = usePlayback(duration);
+  if (trail.question !== question) {
+    setTrail({ question, low: 0, high: 0 });
+    stop();
+  }
+  const explored = { low: Math.min(trail.low, difference), high: Math.max(trail.high, difference) };
 
   const bend = (next: Experiment["bends"]): void => {
-    const reached = excess({ ...experiment, bends: next });
-    setExplored({ low: Math.min(explored.low, reached), high: Math.max(explored.high, reached) });
+    setTrail({ question, ...explored });
     onChange({ ...experiment, bends: next });
   };
-  // Another force or another duration is another question, so what was explored starts again.
   const change = (next: Experiment): void => {
     stop();
-    const reached = excess(next);
-    setExplored({ low: Math.min(0, reached), high: Math.max(0, reached) });
     onChange(next);
   };
   const isBent = bends.some((value) => value !== 0);
@@ -77,15 +80,21 @@ export function ActionFigure({ experiment, onChange, measuring, onUnveil, sugges
       ) : (
         <p className="readout">{words.veiled} {onUnveil !== undefined && <Tool icon="eye" onClick={onUnveil}>{words.unveil}</Tool>}</p>
       )}
-      {suggestion !== null && <p className="next-try" role="status">{words.suggestions[suggestion]}</p>}
+      {suggestion !== null && (suggestion !== "bend" || isBent) && <p className="next-try" role="status">{words.suggestions[suggestion]}</p>}
       <div className="doing">
         <Tool icon="play" onClick={play}>{words.play}</Tool>
         {isBent && <Tool icon="again" onClick={() => bend([0, 0])}>{words.reset}</Tool>}
-        {explained && !fixedForce && ([1, 2] as const).map((k) => (
-          <Tool key={k} icon="eye" onClick={() => change({ system: "oscillator", duration: DURATION.longest, bends: k === 1 ? [0.8, 0] : [0, 0.8] })}>{words.example} <i>k</i> = {k}</Tool>
-        ))}
+        <details className="assumptions"><summary className="tool"><Icon name="info" /><span>{words.assumptions}</span></summary><p>{words.assumed(MASS, REACH, PERIOD)}</p></details>
       </div>
-      <details className="assumptions"><summary className="tool"><Icon name="info" /><span>{words.assumptions}</span></summary><p>{words.assumed(MASS, REACH, PERIOD)}</p></details>
     </section>
+  );
+}
+
+/** The two cases that the explanation of the figure speaks of, to be put next to its words. */
+export function Cases({ onChoose }: { onChoose: (experiment: Experiment) => void }): JSX.Element {
+  return (
+    <div className="cases">{([1, 2] as const).map((k) => (
+      <Tool key={k} icon="eye" onClick={() => onChoose({ system: "oscillator", duration: DURATION.longest, bends: k === 1 ? [0.8, 0] : [0, 0.8] })}>{words.example} <i>k</i> = {k}</Tool>
+    ))}</div>
   );
 }

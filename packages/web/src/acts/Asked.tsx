@@ -28,6 +28,7 @@ export function Answer({ prompt, children }: { prompt: Prompt; children?: JSX.El
       {prompt.answer !== null && <Rich html={prompt.answer} />}
       {children}
       {prompt.criteria.length > 0 && <><h3>{texts.comparar.look}</h3><ul>{prompt.criteria.map((html) => <Rich key={html} as="li" html={html} />)}</ul></>}
+      {prompt.mistakes.length > 0 && <><h3>{texts.comparar.short}</h3><ul>{prompt.mistakes.map((html) => <Rich key={html} as="li" html={html} />)}</ul></>}
       {prompt.followUps.length > 0 && <><h3>{texts.comparar.further}</h3><ul>{prompt.followUps.map((html) => <Rich key={html} as="li" html={html} />)}</ul></>}
     </div>
   );

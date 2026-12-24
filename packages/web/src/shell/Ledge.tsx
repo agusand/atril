@@ -30,7 +30,7 @@ export function Ledge(props: Props): JSX.Element {
         ))}</ol>
       </nav>
       {next === undefined ? <WayOut {...props} />
-        : <a className="go" data-ready={isDone(session, state, act) || act === "despues" || undefined} {...linkTo(next)}>{texts.go(next, session.reading?.kind ?? null)}</a>}
+        : <a className="go" data-ready={(act !== "empezar" && isDone(session, state, act)) || undefined} data-lead={act === "empezar" || act === "despues" || undefined} {...linkTo(next)}>{texts.go(next, session.reading?.kind ?? null)}</a>}
     </footer>
   );
 }
@@ -42,6 +42,6 @@ function WayOut({ session, state, dispatch, linkToStep, nextPosition, toRoute }:
     return <button type="button" className="go" data-ready onClick={() => dispatch({ type: "close" })}>{texts.terminar.close(nameOfPlace(session, state.place))}</button>;
   }
   return next === null || nextPosition === null
-    ? <a className="go" data-ready {...toRoute}>{texts.toRoute}</a>
-    : <a className="go" data-ready {...linkToStep(next)}>{texts.nextStep(nextPosition)}</a>;
+    ? <a className="go" data-lead {...toRoute}>{texts.toRoute}</a>
+    : <a className="go" data-lead {...linkToStep(next)}>{texts.nextStep(nextPosition)}</a>;
 }

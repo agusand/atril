@@ -48,9 +48,11 @@ function Deck({ prompts, state: { recalled }, dispatch, linkToStep }: DeckProps)
           const { reference, text } = each;
           return <li key={reference}>
             <Rich as="p" html={text} />
-            <p><strong>{recalled[reference] === "yes" ? words.yes : words.no}</strong>{" "}
-              <Tool icon="back" onClick={() => dispatch({ type: "recall", about: reference, answer: null })}>{words.again}</Tool></p>
-            {recalled[reference] === "no" && <Reminder prompt={each} linkToStep={linkToStep} />}
+            <div className="recollection">
+              <strong>{recalled[reference] === "yes" ? words.yes : words.no}</strong>
+              <Tool icon="pencil" onClick={() => dispatch({ type: "recall", about: reference, answer: null })}>{words.change}</Tool>
+              <Reminder prompt={each} toCheck={recalled[reference] === "yes"} linkToStep={linkToStep} />
+            </div>
           </li>;
         })}</ul>
       </div>
@@ -70,18 +72,20 @@ function Deck({ prompts, state: { recalled }, dispatch, linkToStep }: DeckProps)
 }
 
 /** The answer of a question, and what the content says about it, folded so that one can still try. */
-function Reminder({ prompt, linkToStep }: { prompt: Prompt } & Pick<ActProps, "linkToStep">): JSX.Element | null {
+function Reminder({ prompt, toCheck, linkToStep }: { prompt: Prompt; toCheck: boolean } & Pick<ActProps, "linkToStep">): JSX.Element | null {
   const reminder = reminderOf(prompt);
   if (reminder === null) return null;
   const { answer, concepts, places } = reminder;
   return (
     <details className="reminder-note">
-      <summary className="tool"><Icon name="hint" /><span>{answer !== null || concepts.length > 0 ? words.remind : words.where}</span></summary>
+      <summary className="tool"><Icon name="hint" /><span>{answer === null && concepts.length === 0 ? words.where : toCheck ? words.check : words.remind}</span></summary>
+      <div className="reminder-text">
       {answer !== null && <Rich html={answer} />}
       {concepts.map(({ name, html }) => <p key={name}><Rich as="span" className="strong" html={name} />. <Rich as="span" html={html} /></p>)}
       {places.map(({ name, step }) => (
         <p key={name} className="quiet">{step === null ? <>{words.inBook} <Rich as="span" html={name} />.</> : <>{words.inStep} <a {...linkToStep(step)}><Rich as="span" html={name} /></a>.</>}</p>
       ))}
+      </div>
     </details>
   );
 }

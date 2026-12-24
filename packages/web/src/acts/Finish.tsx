@@ -90,7 +90,7 @@ function Closed({ session, state, dispatch, linkTo, linkToStep, nextTitle, title
 /** Everything written, next to what asked for it. */
 function Stayed({ session, state }: Pick<ActProps, "session" | "state">): JSX.Element {
   const written = everyPrompt(session).filter(({ reference }) => state.written[reference] !== undefined);
-  if (written.length === 0 && state.doubts.length === 0) return <p className="quiet">{words.nothing}</p>;
+  if (written.length === 0 && state.doubts.length === 0) return <p className="quiet">{state.place === (placesOf(session)[0] ?? null) ? words.nothing : words.onlyRead}</p>;
   return (
     <div className="stayed">
       {written.map(({ reference, text }) => <section key={reference}><Rich as="p" className="reminder" html={text} /><p className="my-words">{state.written[reference]}</p></section>)}

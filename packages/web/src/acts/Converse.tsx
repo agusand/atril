@@ -1,5 +1,6 @@
 import { useState, type JSX } from "react";
 import { Rich } from "../shell/Rich.tsx";
+import { Tool } from "../shell/Tool.tsx";
 import { questionsOf } from "../study/acts.ts";
 import type { Prompt } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
@@ -26,7 +27,8 @@ export function Converse({ session, state, dispatch, later, title }: ActProps & 
     );
   }
   const { reference: about } = question;
-  const hasAnswer = question.answer !== null || question.criteria.length > 0 || question.followUps.length > 0;
+  const isOpen = state.opened.includes(about);
+  const hasAnswer = question.answer !== null || question.criteria.length > 0 || question.mistakes.length > 0 || question.followUps.length > 0;
   return (
     <article className="sheet writing conversing">
       <div className="telling">
@@ -34,13 +36,15 @@ export function Converse({ session, state, dispatch, later, title }: ActProps & 
         <Pager prompts={questions} current={current} isDone={isDone} onChoose={setCurrent} />
         <Asked key={about} prompt={question} fresh />
         {question.options.length > 0 && <ul className="options">{question.options.map((html) => <Rich key={html} as="li" html={html} />)}</ul>}
-        {current + 1 < questions.length && <button type="button" className="outlined another" onClick={() => setCurrent(current + 1)}>{words.another}</button>}
       </div>
       <div className="pad" key={about}>
         <label htmlFor="conversation">{words.label}</label>
         <textarea id="conversation" value={state.written[about] ?? ""} placeholder={words.placeholder} onChange={(event) => dispatch({ type: "write", about, text: event.target.value })} />
-        {hasAnswer && (state.opened.includes(about) ? <Answer prompt={question} />
-          : <button type="button" className="solid" onClick={() => dispatch({ type: "open", about })}>{words.open}</button>)}
+        {isOpen && <Answer prompt={question} />}
+        <div className="row">
+          {hasAnswer && !isOpen && <button type="button" className="solid" onClick={() => dispatch({ type: "open", about })}>{words.open}</button>}
+          {current + 1 < questions.length && <Tool icon="forward" onClick={() => setCurrent(current + 1)}>{words.another}</Tool>}
+        </div>
       </div>
     </article>
   );

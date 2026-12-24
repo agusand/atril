@@ -5,25 +5,25 @@
 
 /* The parts of a long text, at its side. */
 .index { list-style: none; display: grid; gap: 0.1rem; }
-.index button { display: flex; align-items: center; inline-size: 100%; min-block-size: var(--target); padding: 0.35rem 0.9rem; border: 0; border-inline-start: 4px solid var(--line); background: none; color: var(--ink-soft); text-align: start; font: 500 1.0625rem / 1.2 var(--font-ui); }
+.index button { display: flex; align-items: center; inline-size: 100%; min-block-size: var(--target); padding: 0.35rem 0.9rem; border: 0; border-inline-start: 4px solid var(--line); background: none; color: var(--ink-soft); text-align: start; font: 500 var(--text-small) / 1.2 var(--font-ui); }
 .index button:hover { color: var(--ink); }
 .index button[data-turned] { border-color: color-mix(in srgb, var(--mine) 55%, var(--sheet)); }
 .index button[aria-current] { border-color: var(--mine); color: var(--ink); font-weight: 700; }
 
 /* Long text: a measure to read, and formulas and tables that scroll by themselves. */
-.prose { max-inline-size: 40rem; font-size: 1.3125rem; line-height: 1.5; }
+.prose { max-inline-size: 40rem; line-height: 1.5; }
 .prose > :is(ul, ol) { padding-inline-start: 1.4rem; }
 .prose li + li { margin-block-start: var(--space-2); }
 .prose > * + * { margin-block-start: var(--space-3); }
-.prose blockquote { margin-inline: 0; padding: var(--space-4) var(--space-5); background: var(--well); border-inline-start: 5px solid var(--ink); font-size: 1.4375rem; line-height: 1.4; font-weight: 500; }
+.prose blockquote { margin-inline: 0; padding: var(--space-4) var(--space-5); background: var(--well); border-inline-start: 5px solid var(--ink); font-size: var(--text-lead); line-height: 1.35; font-weight: 500; }
 .prose table, .answer table { display: block; overflow-x: auto; }
 .prose :is(td, th) { padding: 0.55rem 1.1rem 0.55rem 0; min-inline-size: 8rem; vertical-align: top; }
-.piece h2, .piece h1:not(.minor) { font: 800 clamp(1.9rem, 1.2rem + 1.9vw, 3rem) / 1.02 var(--font-text); color: var(--ink); letter-spacing: -0.01em; }
+.piece h2, .piece h1:not(.minor) { font: 800 var(--text-h2) / 1.1 var(--font-text); color: var(--ink); letter-spacing: -0.01em; }
 .piece > * + * { margin-block-start: var(--space-4); }
 .piece footer { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-5); margin-block-start: var(--space-5); }
 
 /* What was asked for: the answer, and how to judge it. */
-.answer { min-inline-size: 0; font-size: clamp(1.25rem, 1rem + 0.5vw, 1.4375rem); }
+.answer { min-inline-size: 0; }
 .answer :is(ul, ol) { padding-inline-start: 1.3rem; }
 .answer li + li { margin-block-start: var(--space-2); }
 .answer > * + * { margin-block-start: var(--space-3); }
@@ -41,16 +41,13 @@
   .index button { inline-size: auto; white-space: nowrap; padding: 0.35rem 0.8rem; border-inline-start: 0; border-block-end: 4px solid var(--line); }
 }
 @media (max-width: 720px) {
-  .prose { font-size: 1.25rem; }
   .asked.long .katex { font-size: 1em; }
-  .prose :is(td, th) { min-inline-size: 6.5rem; padding-inline-end: 0.8rem; font-size: 1.0625rem; line-height: 1.35; }
-  .prose blockquote { padding: var(--space-3) var(--space-4); font-size: 1.3125rem; }
+  .prose :is(td, th) { min-inline-size: 6.5rem; padding-inline-end: 0.8rem; font-size: var(--text-small); line-height: 1.35; }
+  .prose blockquote { padding: var(--space-3) var(--space-4); font-size: var(--text-body); }
   .prose .katex-display > .katex, .answer .katex-display > .katex { font-size: 0.98em; }
 }
 @media (max-height: 520px) {
   .sheet:not(.recalling, .writing, .text-of-ours) { padding-block: 0.8rem 1rem; }
-  .sheet h1:not(.minor) { font-size: 1.7rem; }
-  .asked { font-size: 1.4rem; }
 }
 @media (max-height: 520px) and (min-width: 701px) {
   .folded { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

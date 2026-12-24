@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import type { Content } from "academic-content";
-import { renderBlock } from "../build/markdown.ts";
+import { renderBlock, renderInline } from "../build/markdown.ts";
 import { actsOf, isDone, reminderOf } from "../src/study/acts.ts";
 import { askedAt } from "../src/study/asked.ts";
 import { advance, placesOf, startSession } from "../src/study/session-state.ts";
@@ -47,9 +47,9 @@ describe("the unit as sessions", () => {
       "goldstein-constraints", "symmetries-and-energy", "noether-theorem", "unit-closing",
     ].map(v));
     const hamilton = get(sessions, v("hamilton-principle"));
-    assert.deepEqual(hamilton.place, { stage: "Mecánica analítica", position: 4, steps: 8 });
+    assert.deepEqual(hamilton.place, { stage: [...content.programs.values()][0]?.route?.stages[0]?.title, position: 4, steps: 8 });
     assert.equal(hamilton.after.next, v("goldstein-constraints"));
-    assert.deepEqual(hamilton.after.optional.map(({ name }) => name), ["When action is not least"]);
+    assert.deepEqual(hamilton.after.optional.map(({ name }) => name), [content.works.get("gray-taylor-when-action-is-not-least")?.title]);
     const last = get(sessions, v("unit-closing"));
     assert.deepEqual([last.after.next, last.optional], [null, true]);
   });
@@ -82,16 +82,20 @@ describe("the unit as sessions", () => {
     const [source] = content.evaluations.get("variational.unit-retention")?.questions ?? [];
     assert.equal(later?.questions[0]?.answer, renderBlock(source?.answer?.expected ?? ""));
     assert.equal(oral?.questions[0]?.criteria.length, content.evaluations.get("variational.unit-oral")?.questions[0]?.answer?.criteria?.length);
+    const mistakes = content.evaluations.get("variational.unit-oral")?.questions[0]?.answer?.frequentMistakes ?? [];
+    assert.ok(mistakes.length > 0);
+    assert.deepEqual(oral?.questions[0]?.mistakes, mistakes.map(renderInline));
   });
 
   it("offers for a question to recall what the content says about it, the place and the step to go back to", () => {
     const [, second] = get(sessions, v("euler-equation")).prompts.recall;
-    assert.deepEqual(second?.help?.places.map(({ name, step }) => [read(name), step]), [
-      ["Calculus of Variations, 3 The Variation of a Functional. A Necessary Condition for an Extremum", null],
-      ["Derivar respecto de una curva", v("functionals-and-first-variation")],
-    ]);
+    const [part, activity] = second?.help?.places ?? [];
+    assert.ok(part?.name.startsWith(`${content.works.get("gelfand-fomin-calculus-of-variations")?.title}, 3 `));
+    assert.equal(part?.step, null);
+    const earlier = v("functionals-and-first-variation");
+    assert.deepEqual(activity, { name: renderInline(content.activities.get(earlier)?.title ?? ""), step: earlier });
     const [first] = get(sessions, v("hamilton-principle")).prompts.recall;
-    assert.match(read(first?.help?.concepts[0]?.html ?? ""), /^Condición que se puede escribir como/);
+    assert.equal(first?.help?.concepts[0]?.html, renderInline(content.concepts.get("holonomic-constraint")?.description ?? ""));
   });
 
   it("keeps every answer out of what can be seen before asking for it", () => {
@@ -99,7 +103,7 @@ describe("the unit as sessions", () => {
       const hidden = [...Object.values(session.prompts).flat(), ...session.evaluations.flatMap(({ questions }) => questions)]
         .flatMap(({ answer }) => (answer === null ? [] : [read(answer)]));
       const { debrief: _debrief, criteria: _criteria, ...rest } = session;
-      const visible = read(JSON.stringify(rest, (key, value: unknown) => (["answer", "criteria", "followUps"].includes(key) ? undefined : value)).replaceAll('\\"', '"'));
+      const visible = read(JSON.stringify(rest, (key, value: unknown) => (["answer", "criteria", "mistakes", "followUps"].includes(key) ? undefined : value)).replaceAll('\\"', '"'));
       for (const answer of hidden) assert.ok(!visible.includes(answer.slice(0, 60)), `${id}: ${answer.slice(0, 60)}`);
     }
   });
@@ -110,8 +114,10 @@ describe("a reading with the book on the desk", () => {
     const euler = bookOf(get(sessions, v("euler-equation")));
     assert.deepEqual(euler.leaves.map(({ page }) => page), [14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29, 30, 31]);
     assert.deepEqual(euler.sections.map(({ number }) => number), ["4", "6", "7", "8"]);
+    const note = content.activities.get(v("euler-equation"))?.resources?.[0]?.skippable?.find(({ parts }) => parts?.includes("s05"))?.note;
+    assert.ok(note !== undefined);
     const omitted = on(get(sessions, v("euler-equation")), 22).filter(({ kind }) => kind === "omitted");
-    assert.deepEqual(omitted.map(({ section, html }) => [section, read(html).slice(0, 27)]), [["5", "Varias variables independie"]]);
+    assert.deepEqual(omitted.map(({ section, html }) => [section, html]), [["5", renderInline(note ?? "")]]);
     assert.deepEqual(on(get(sessions, v("euler-equation")), 25).map(({ kind }) => kind), []);
     assert.deepEqual(on(get(sessions, v("several-functions-and-constraints")), 38).filter(({ kind }) => kind === "omitted").map(({ section }) => section), ["10", "11"]);
   });
@@ -135,7 +141,9 @@ describe("a reading with the book on the desk", () => {
     const errata = (page: number) => on(hamilton, page).filter(({ kind }) => kind === "errata").map(({ printings }) => printings);
     assert.deepEqual([36, 40, 41, 43, 44].map(errata), [[null], [{ from: 1, to: 5 }], [], [{ from: 1, to: 5 }], [{ from: 1, to: 3 }]]);
     const [first] = on(get(sessions, v("functionals-and-first-variation")), 12);
-    assert.match(read(first?.says ?? ""), /varphi_1/);
+    const [source] = content.works.get("gelfand-fomin-calculus-of-variations")?.editions[0]?.errata ?? [];
+    assert.ok(source?.says !== undefined);
+    assert.equal(first?.says, renderInline(source.says));
     assert.equal(on(get(sessions, v("goldstein-constraints")), 47).filter(({ kind }) => kind === "errata").length, 2);
   });
 
@@ -143,7 +151,7 @@ describe("a reading with the book on the desk", () => {
     const hamilton = get(sessions, v("hamilton-principle"));
     const [opening] = on(hamilton, 34);
     assert.equal(opening?.kind, "opening");
-    assert.match(opening?.html ?? "", /<table>/);
+    assert.equal(opening?.html, renderBlock(content.activities.get(v("hamilton-principle"))?.instructions ?? ""));
     assert.deepEqual([36, 45].map((page) => on(hamilton, page).find(({ kind }) => kind === "stop")?.section), ["2.1", "2.3"]);
   });
 });
@@ -259,13 +267,16 @@ describe("a text of ours", () => {
   it("is read in pieces, with its own questions after it", () => {
     const { reading, instructions, debrief, prompts } = get(sessions, v("noether-theorem"));
     assert.ok(reading?.kind === "text");
-    assert.match(read(reading.intro), /^Hoy no hay libro/);
-    assert.deepEqual(reading.passages.map(({ title }) => title), ["Las definiciones", "El teorema"]);
-    assert.equal(instructions, "");
     const source = content.activities.get(v("noether-theorem"));
-    const headings = [...(source?.debrief ?? "").matchAll(/^### (.+)$/gm)].map(([, title]) => title);
+    const headingsOf = (text = "") => [...text.matchAll(/^### (.+)$/gm)].map(([, title]) => title);
+    const pieces = headingsOf(source?.instructions);
+    assert.ok(pieces.length > 1);
+    assert.equal(reading.intro, renderBlock(source?.instructions?.split("\n### ")[0] ?? ""));
+    assert.deepEqual(reading.passages.map(({ name }) => name), pieces);
+    assert.equal(instructions, "");
+    const headings = headingsOf(source?.debrief);
     assert.ok(headings.length > 1);
-    assert.deepEqual(debrief.map(({ title }) => title), headings);
+    assert.deepEqual(debrief.map(({ name }) => name), headings);
     assert.equal(prompts.guide.length, source?.prompts?.filter(({ role }) => role === "guide").length);
   });
 
@@ -340,8 +351,9 @@ describe("activities that this program does not have", () => {
   it("are compared once the criteria are opened, also when the last question has no answer", async () => {
     const { sessions: others } = sessionsOf(await contentOf("packages/academic-content/examples"));
     const pipeline = get(others, "software.yaml-pipeline-analysis");
-    const opened = (about: string) => isDone(pipeline, { ...startSession(pipeline), opened: [about] }, "comparar");
-    assert.equal(opened("prompt:software.yaml-pipeline-analysis/tell-the-path"), true);
+    const opened = (...about: string[]) => isDone(pipeline, { ...startSession(pipeline), opened: about }, "comparar");
+    const attempts = pipeline.prompts.try.map(({ reference }) => reference);
+    assert.equal(opened(...attempts, "prompt:software.yaml-pipeline-analysis/tell-the-path"), true);
     assert.equal(opened("evaluation:software.pipeline-defence"), false);
   });
 
