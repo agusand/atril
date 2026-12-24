@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { loadContent } from "../src/index.ts";
+import { loadContent, ownerOf } from "../src/index.ts";
 import { accept, assertProblem, library, minimal, reading, reject, type Fields } from "./fixtures.ts";
 
 const prerequisite = (target: string) => ({ ...minimal.activity, prerequisites: [{ target, relation: "strict" }] });
@@ -152,6 +152,18 @@ describe("planned stages", () => {
         code: "broken-reference", path: `route.stages[1].${path}`, says: new RegExp(name), remedy: /define|correct/i,
       });
     });
+  }
+});
+
+describe("owner of a reference", () => {
+  const cases = [
+    { reference: "part:book/first/ch1", owner: { kind: "part", owner: "edition:book/first", localId: "ch1" } },
+    { reference: "edition:book/first", owner: { kind: "edition", owner: "work:book", localId: "first" } },
+    { reference: "question:exam/why", owner: { kind: "question", owner: "evaluation:exam", localId: "why" } },
+    { reference: "activity:task", owner: undefined },
+  ];
+  for (const { reference, owner } of cases) {
+    it(`of ${reference} is ${owner?.owner ?? "nothing"}`, () => assert.deepEqual(ownerOf(reference), owner));
   }
 });
 

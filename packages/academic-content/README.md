@@ -507,7 +507,29 @@ changes:
 | Merged | One entry for each old identifier, all with the same `target` |
 | Retired | `to: []` |
 
-`equivalence` says how much of what was learned with the old counts for that successor: `full`, `partial` or `none`. It only informs; the learner decides.
+`equivalence` says how much of the **new** one is covered by what was done with the old one:
+
+| Equivalence | Meaning |
+| --- | --- |
+| `full` | All of it. Whoever finished the old one has nothing left to do in the new one. If the old one was not split, the new one can be shown as finished |
+| `partial` | Some of it. The new one asks for something that the old one did not |
+| `none` | Nothing. It takes the place of the old one, but has to be done from the start |
+
+It only informs; the learner decides.
+
+**A piece absorbed by something larger is `partial`, also when the larger one already existed.** To choose, ask what is missing from the new one for someone who only did the old one, not whether everything old was kept. Here a short reading on pendulums became part of the reading on oscillations, which was already there:
+
+```yaml
+format: 1
+kind: changes
+changes:
+  - from: activity:my-physics.pendulum
+    to: [{ target: activity:my-physics.oscillations, equivalence: partial }]
+    date: "2026-01-31"
+    reason: It is now one section of the reading on oscillations.
+```
+
+With `full`, a learner who only read about pendulums would be shown as having finished all of oscillations. The same goes for a merge: each old piece is usually `partial`.
 
 - Identifiers are written `<kind>:<full identifier>`, and a successor is of the same kind.
 - `from` must no longer be defined, must never be used again, and has only one entry in all the files.
@@ -529,7 +551,7 @@ changes:
   - from: evaluation:my-physics.oral
     to: [{ target: evaluation:my-physics.exam, equivalence: full }]
     date: "2026-01-31"
-    reason: Rewritten as a longer exam.
+    reason: The same exam in writing, without the question that moved.
   - from: question:my-physics.oral/falling-moon
     to: [{ target: question:my-physics.review/falling-moon, equivalence: full }]
     date: "2026-01-31"
@@ -561,8 +583,9 @@ Code that stores or reads validated content imports, besides the loader:
 | --- | --- |
 | `documentSchemas` | The Zod schema of each kind of file, to read back what was stored |
 | `definitionsOf` | Every identifier that a document defines, nested ones included |
-| `Ledger` | What became of old identifiers. `resolve` follows every change and says where one leads today, how much of it counts and whether it was split |
+| `Ledger` | What became of old identifiers. `resolve` follows every change and says where one leads today, how much of each successor is covered and whether it was split |
 | `entityReference`, `describeReference` | The schema of a typed reference, and its name in a message |
+| `ownerOf` | What contains a nested identifier, such as the edition of a chapter. Give it only references already validated with `entityReference`: it does not check them |
 
 The loader keeps all the content in memory. It assumes programs of decades, with thousands of activities, and its cost grows in proportion to the size of the files.
 

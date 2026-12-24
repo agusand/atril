@@ -14,7 +14,7 @@ export interface LedgerEntry {
   change: Change;
 }
 
-/** How much of what was learned with an old identifier counts for a new one. */
+/** How much of a new identifier is covered by what was done with an old one. The schema of `changes` defines each value. */
 export type Equivalence = Change["to"][number]["equivalence"];
 
 export interface Successor {

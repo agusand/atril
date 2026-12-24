@@ -41,7 +41,7 @@ hints:
   - En el punto 5, $\phi$ pasa a ser coordenada, y además es cíclica. Despejá $\dot\phi$ y desarrollá en potencias de $1/I$.
 solution:
   answer: |
-    $h = \tfrac12ma^2\dot\theta^2 - \tfrac12ma^2\Omega^2\mathrm{sen}^2\theta - mga\cos\theta$ se conserva, pero no es la energía: con
+    $h = \tfrac12ma^2\dot\theta^2 - \tfrac12ma^2\Omega^2\,\mathrm{sen}^2\theta - mga\cos\theta$ se conserva, pero no es la energía: con
     $\ell_z$ el momento angular respecto del eje, $T + V = h + \Omega\,\ell_z$, y el motor entrega la potencia $\Omega\,\dot\ell_z$. Si
     $\Omega^2 > g/a$, el fondo se vuelve inestable y aparece un equilibrio estable en $\cos\theta_0 = g/(a\Omega^2)$. Con el aro libre, la
     función energía es la energía total y se conserva.
@@ -92,7 +92,7 @@ solution:
     conserva $p_\phi = (I + ma^2\,\mathrm{sen}^2\theta)\,\dot\phi$, y por eso $\dot\phi$ cambia cuando la cuenta se mueve.
 
     Reemplazando $\dot\phi$, la energía es
-    $E = \tfrac12ma^2\dot\theta^2 - mga\cos\theta + \dfrac{p_\phi^2}{2(I + ma^2\mathrm{sen}^2\theta)}$. Con $\Omega = p_\phi/I$ e $I \gg ma^2$,
+    $E = \tfrac12ma^2\dot\theta^2 - mga\cos\theta + \dfrac{p_\phi^2}{2(I + ma^2\,\mathrm{sen}^2\theta)}$. Con $\Omega = p_\phi/I$ e $I \gg ma^2$,
 
     $$E = \tfrac12I\Omega^2 + \left[\tfrac12ma^2\dot\theta^2 - mga\cos\theta - \tfrac12ma^2\Omega^2\,\mathrm{sen}^2\theta\right] + O(1/I) .$$
 
@@ -119,6 +119,6 @@ solution:
 frequentMistakes:
   - Decir que $h$ es la energía porque se conserva, o que no se conserva porque no es la energía.
   - Decir que el vínculo no hace trabajo porque es liso. No hace trabajo virtual, a tiempo fijo; el trabajo real no es cero.
-  - Poner $+\tfrac12ma^2\Omega^2\mathrm{sen}^2\theta$ en el potencial efectivo.
+  - Poner $+\tfrac12ma^2\Omega^2\,\mathrm{sen}^2\theta$ en el potencial efectivo.
   - Olvidar que las posiciones $\pm\theta_0$ existen sólo por encima de $\Omega_c$.
 elaboration: [designed, researched, solutions-verified]

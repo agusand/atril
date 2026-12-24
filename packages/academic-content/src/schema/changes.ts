@@ -5,7 +5,7 @@ const successor = z.strictObject({
   target: entityReference,
   equivalence: z
     .enum(["full", "partial", "none"])
-    .describe("How much of what was learned with the old counts for this successor. It informs the learner, who decides."),
+    .describe("How much of this successor is covered by what was done with the old one. full: all of it, so whoever finished the old one has finished this one. partial: some of it, as when this one is larger. none: nothing. It informs the learner, who decides."),
 });
 
 const change = z

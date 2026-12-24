@@ -77,7 +77,7 @@ debrief: |
   $L + \mu_1(\dot x - R\dot\theta\cos\varphi) + \mu_2(\dot y - R\dot\theta\,\mathrm{sen}\,\varphi)$?
 
   - Las de $x$ e $y$ dan $\mu_1 = P + mg't - m\dot x$ y $\mu_2 = Q - m\dot y$, con $P$ y $Q$ constantes.
-  - La de $\varphi$, con $\ddot\varphi = 0$, pide $R\dot\theta\,(\mu_1\mathrm{sen}\,\varphi - \mu_2\cos\varphi) = 0$.
+  - La de $\varphi$, con $\ddot\varphi = 0$, pide $R\dot\theta\,(\mu_1\,\mathrm{sen}\,\varphi - \mu_2\cos\varphi) = 0$.
   - Como $\dot x\,\mathrm{sen}\,\varphi = \dot y\cos\varphi$, mientras el disco avanza eso es
     $(P + mg't)\,\mathrm{sen}\,\varphi = Q\cos\varphi$.
 
