@@ -15,7 +15,8 @@ const FILES_AT_ONCE = 32;
 /**
  * Summary of what the content depends on: the name and the bytes of every file, whatever its type, because the loader
  * decides which ones it reads, and the rules that validated them. The service and what builds the application get the same from the
- * same files, so take it before reading them: if one changes in between, it does not match, which is the safe side.
+ * same files. Who reads them to show them takes it before and after, and uses it only if both are equal. Otherwise it is left out: the
+ * service would keep, as sure, words that were not on screen.
  */
 export async function fingerprintOf(directory: string): Promise<string> {
   const entries = await readdir(directory, { recursive: true, withFileTypes: true });

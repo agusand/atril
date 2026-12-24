@@ -142,11 +142,13 @@ It leaves this list when the learner accepts it for a successor, and then it is 
 
 ### Changes and errors
 
-Every answer about the content has its `contentFingerprint`. Send with each change the one of what was on screen. An application that carries the content inside gets it when it is built, from the same files and before it reads them:
+Every answer about the content has its `contentFingerprint`. Send with each change the one of what was on screen. An application that carries the content inside gets it when it is built, from the same files, before and after it reads them. It uses it only if both are equal, and otherwise leaves it out:
 
 ```ts
 import { fingerprintOf } from "server/content-fingerprint";
-const contentFingerprint = await fingerprintOf(contentDirectory);
+const before = await fingerprintOf(contentDirectory);
+// Read the files here.
+const contentFingerprint = before === await fingerprintOf(contentDirectory) ? before : undefined;
 ```
 
 It depends on every byte of the files and on the rules of this version, so another version of the code or other line endings give another one.
@@ -443,7 +445,7 @@ That answer is kept in `known-branches.json`, in the data folder, and not in the
 
 **Restoring** needs only the copy: titles are in it, and the content comes from its own files. It creates the folder if there is none, refuses while another process holds that folder (`in-use`), and refuses to replace a database without `replace`. What was there stays in the folder as `replaced-<time>-personal.db`, and `later` says how many of its changes the copy does not have. If it is interrupted between moving the old one and placing the new one, opening the study fails with `restore-interrupted`: restore again.
 
-**The export** needs only `personal.db`. If `content.db` is there, it says what each question asks now, next to what it asked when it was answered, and whether each text was written before or after seeing the answer: without it nobody knows if that was seen under another identifier. Dates are in the time of the learner, with the offset (`2026-12-24 22:30 -03:00`), and in `UTC` when it is not known. Versions of the same text are numbered. The same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
+**The export** needs only `personal.db`. If `content.db` is there, it says what each question asks now, next to what it asked when it was answered, and whether each text was written before or after seeing the answer: without it nobody knows if that was seen under another identifier. That order is only said when the question had the same words, and it is known that they were in view, each time that the text changed and when the answer was opened. The same words brought back after deleting them keep their earlier time. Dates are in the time of the learner, with the offset (`2026-12-24 22:30 -03:00`), and in `UTC` when it is not known. Versions of the same text are numbered. The same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
 
 ## Not here yet
 

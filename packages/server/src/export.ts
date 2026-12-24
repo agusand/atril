@@ -5,7 +5,7 @@ import { endOf, orUndefined, withPersonal } from "./copies.ts";
 import { orCopyFailed } from "./files.ts";
 import { askerOf, nameIn } from "./journal-rows.ts";
 import { MIGRATIONS } from "./personal-schema.ts";
-import { PersonalStore, type TextTimes } from "./personal-store.ts";
+import { PersonalStore, type Opening, type TextTimes } from "./personal-store.ts";
 import { StorageError } from "./storage.ts";
 import {
   judgedDetails,
@@ -118,9 +118,14 @@ function progress(personal: PersonalStore): string {
     const where = successor === null ? "nada, porque se retiró" : `**${titleOf(titles, successor)}** \`${successor}\``;
     return `- **${titleOf(titles, reference)}**: lo anotado ${value.decision === "accepted" ? "vale" : "no vale"} para ${where} (${timeOf(record)}). \`${reference}\``;
   });
-  const answers = firstOpenings(personal);
-  const sessions = references.flatMap((reference) =>
-    [...judgedDetails.flatMap((detail) => personal.sessionsOf([reference], detail)), ...answers.get(reference) ?? []]).flatMap((record) => {
+  const answers = openingsOf(personal);
+  const restarts = new Map(personal.restarts().map(({ state, occurredAt }) => [state.reference, occurredAt]));
+  const sessions = references.flatMap((reference) => {
+    // How it went before beginning again belongs to another time, and that an answer was seen does not.
+    const restart = restarts.get(askerOf(reference) ?? reference) ?? 0;
+    const details = judgedDetails.flatMap((detail) => personal.sessionsOf([reference], detail)).filter(({ occurredAt }) => occurredAt > restart);
+    return [...details, ...answers.get(reference)?.slice(0, 1) ?? []];
+  }).flatMap((record) => {
     const { state, titles } = record;
     const said = sayDetail(state, titles);
     return said === undefined ? [] : [`- **${titleOf(titles, state.reference)}**: ${said} (${timeOf(record)}). \`${state.reference}\``];
@@ -151,10 +156,10 @@ function sayPlace({ where, page, passage }: PlaceValue, titles: readonly Title[]
   return [titleOf(titles, where), ...(page === undefined ? [] : [`página ${page}`]), ...(passage === undefined ? [] : [`«${passage}»`])].join(", ");
 }
 
-/** The first time that each answer was opened, in a list with only that, or none if it was taken away. */
-function firstOpenings(personal: PersonalStore): ReadonlyMap<string, readonly Recorded<SessionState>[]> {
+/** The times that each answer was opened, the first one first, or none if it was taken away. */
+function openingsOf(personal: PersonalStore): ReadonlyMap<string, readonly Opening[]> {
   const groups = Map.groupBy(personal.openings(), ({ state }) => state.reference);
-  return new Map([...groups].map(([reference, all]) => [reference, all.filter(({ state }) => state.value !== null).slice(0, 1)]));
+  return new Map([...groups].map(([reference, all]) => [reference, all.filter(({ state }) => state.value !== null)]));
 }
 
 /** What these typed references are called now. Nothing when the content is missing or cannot be read. */
@@ -167,7 +172,7 @@ function writings(personal: PersonalStore, content: ContentStore | undefined): s
   const answering = texts.filter(({ state }) => askerOf(state.reference) !== undefined).map(({ changeId }) => changeId);
   const wordings = personal.wordingsOf(answering);
   const times = personal.timesOf(answering);
-  const answers = firstOpenings(personal);
+  const answers = openingsOf(personal);
   const lineage = orUndefined(() => (content?.isAvailable() ? content.lineage() : undefined));
   const groups = [...Map.groupBy(texts, ({ state }) => state.reference)].map(([reference, group]) => {
     const now = titlesIn(content, [reference, askerOf(reference) ?? reference]);
@@ -176,14 +181,14 @@ function writings(personal: PersonalStore, content: ContentStore | undefined): s
     const asked = titles.find((title) => title.reference === reference)?.title;
     // Versions of a text come from the same first change.
     const versions = Map.groupBy(group, ({ firstSource }) => firstSource);
-    const [answer] = answers.get(reference) ?? [];
-    // Under another identifier it could be the same answer, or not.
     const ancestors = orUndefined(() => lineage?.ancestorsOf(reference));
-    const isAnswerSure = ancestors !== undefined
-      && !ancestors.flatMap((old) => answers.get(old) ?? []).some(({ occurredAt }) => occurredAt < (answer?.occurredAt ?? 0));
+    const older = ancestors?.flatMap((old) => answers.get(old) ?? []);
     return [`## ${titleOf(titles, reference)}\n\n\`${reference}\`\n`, ...group.map((text) => {
       const written = times.get(text.changeId);
-      const order = answer === undefined || written === undefined || !isAnswerSure ? [] : [`${sayOrder(written, answer.occurredAt)} La vi por primera vez el ${timeOf(answer)}.\n`];
+      const answer = answerSeen(text, written, answers.get(reference) ?? []);
+      // Under another identifier it could be the same answer, or not.
+      const isSure = answer !== undefined && older !== undefined && !older.some(({ occurredAt }) => occurredAt < answer.occurredAt);
+      const order = written === undefined || !isSure ? [] : [`${sayOrder(written, answer.occurredAt)} La vi por primera vez el ${timeOf(answer)}.\n`];
       return writing(text, versions.get(text.firstSource) ?? [], saysOtherwise(wordings.get(text.changeId) ?? [], asked), order);
     })].join("\n");
   });
@@ -193,6 +198,15 @@ function writings(personal: PersonalStore, content: ContentStore | undefined): s
 /** Nothing when the question always said what it says now. */
 function saysOtherwise(wordings: readonly Wording[], now: string | undefined): readonly Wording[] {
   return wordings.every(({ title, isSure }) => isSure && title === now) ? [] : wordings;
+}
+
+/** The first time that the answer of the question under which a text was written was opened. Undefined when that is not known. */
+function answerSeen({ state: { reference }, titles }: RecordedWriting, written: TextTimes | undefined, openings: readonly Opening[]): Opening | undefined {
+  const askedIn = (called: readonly Title[]) => called.find((title) => title.reference === reference)?.title;
+  if (written === undefined || written.asked === null || written.asked !== askedIn(titles)) return undefined;
+  // One of which it is not known what it asked could be the first.
+  const first = openings.find((opening) => !opening.isTitleSure || askedIn(opening.titles) === written.asked);
+  return first?.isTitleSure ? first : undefined;
 }
 
 function sayOrder({ begun, changed }: TextTimes, seen: number): string {
@@ -224,6 +238,7 @@ Las fechas son las del lugar donde estaba. Terminan con la diferencia de mi relo
 terminan en \`Z\`, están en hora universal: el dispositivo no dijo su diferencia, o es una hora de la computadora que las guardó.
 
 - \`progreso.md\`: el estado de cada actividad, lectura y concepto, y cómo fue cada sesión, con la fecha en que lo anoté.
+  Lo de una actividad que empecé de nuevo está desde esa vez, y lo de antes, en el historial.
 - \`escritos.md\`: mis predicciones, respuestas, explicaciones y dudas. Son Markdown, con las fórmulas en TeX entre \`$\`.
 - \`historial.jsonl\`: todos los cambios, también los deshechos y lo que borré. Cada línea es un objeto JSON.
 
@@ -233,7 +248,8 @@ Al lado de cada título está su identificador en el contenido, como \`part:obra
 anoté. Lo que se pregunta es su propio título, después del de su actividad. En \`escritos.md\`, arriba de cada grupo está lo que la pregunta dice
 ahora y, si decía otra cosa cuando escribí, también eso. «No es seguro» es que no se sabe si yo tenía esas palabras a la vista.
 
-En cada texto dice si lo escribí antes o después de ver la respuesta, sólo si quedó anotado que la abrí. Si no dice nada, no se sabe.
+En cada texto dice si lo escribí antes o después de ver la respuesta, sólo si quedó anotado que la abrí y la pregunta decía lo mismo.
+Si no dice nada, no se sabe.
 
 ## Campos del historial
 

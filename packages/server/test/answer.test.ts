@@ -96,15 +96,16 @@ describe("when an answer was first opened", () => {
   });
 });
 
+function exported({ dataDirectory }: Served, name = "export"): (file: string) => string {
+  const folder = join(dataDirectory, "..", name);
+  exportStudy({ dataDirectory, folder });
+  return (file) => readFileSync(join(folder, file), "utf8");
+}
+/** What it says of each text, by its words. */
+const said = (writings: string) => Object.fromEntries(writings.split("\n### ").slice(1).map((one) =>
+  [/^> (.*)$/m.exec(one)?.[1], /^.*la respuesta.*$/m.exec(one)?.[0]]));
+
 describe("the export of what was written and the answer", () => {
-  function exported({ dataDirectory }: Served, name = "export"): (file: string) => string {
-    const folder = join(dataDirectory, "..", name);
-    exportStudy({ dataDirectory, folder });
-    return (file) => readFileSync(join(folder, file), "utf8");
-  }
-  /** What it says of each text, by its words. */
-  const said = (writings: string) => Object.fromEntries(writings.split("\n### ").slice(1).map((one) =>
-    [/^> (.*)$/m.exec(one)?.[1], /^.*la respuesta.*$/m.exec(one)?.[0]]));
   const SAW = "La vi por primera vez el 2027-01-15 08:06 UTC.";
 
   it("says which was first, only for what is known", async (t) => {
@@ -159,6 +160,60 @@ describe("the export of what was written and the answer", () => {
     const service = await served(t, files);
     await send(service, 1, writes("a", 1), { ...writes("", 2), value: null }, opened(guess, 5), writes("de nuevo", 8));
     assert.deepEqual(said(exported(service)("escritos.md")), { "de nuevo": `Lo escribí después de ver la respuesta. ${SAW}` });
+  });
+});
+
+describe("the order that is said in the export", () => {
+  const BEFORE = "Lo escribí antes de ver la respuesta.";
+  const AFTER = "Lo escribí después de ver la respuesta.";
+  const seenAt = (minute: number) => `La vi por primera vez el 2027-01-15 08:${String(1 + minute).padStart(2, "0")} UTC.`;
+  const order = (service: Served, name?: string) => said(exported(service, name)("escritos.md"));
+  async function reword({ write, service }: Served, words: string) {
+    write({ "programs/physics/read.yaml": contentOf.activity("physics.read", { evaluations: ["exam"], prompts: [{ id: "guess", role: "try", text: words }] }) });
+    assert.deepEqual(await service.study.content.refresh(), { status: "rebuilt" });
+  }
+
+  it("is only that of the answer of the same question, and not of one with other words (B)", async (t) => {
+    const service = await served(t, files);
+    await send(service, 1, writes("la vieja", 2, 1), opened(guess, 5));
+    await reword(service, "¿Otra?");
+    await send(service, 3, writes("la nueva, sin mirar", 7, 2));
+    assert.deepEqual(order(service), { "la vieja": `${BEFORE} ${seenAt(5)}`, "la nueva, sin mirar": undefined });
+    await send(service, 4, opened(guess, 9), writes("la nueva, después", 11, 3), writes("la vieja, cambiada", 12, 1));
+    assert.deepEqual(order(service, "later"), {
+      // It was written under both questions.
+      "la vieja, cambiada": undefined, "la nueva, sin mirar": `${BEFORE} ${seenAt(9)}`, "la nueva, después": `${AFTER} ${seenAt(9)}`,
+    });
+  });
+
+  it("is that of the first time when the very same words come back after deleting them (C)", async (t) => {
+    const service = await served(t, files);
+    const gone = (minute: number, id: number): Fields => ({ ...writes("", minute, id), value: null });
+    // As the application does it, which has no version in view any more, and as another client can.
+    await send(service, 1, writes("a", 2, 1), writes("b", 2, 2), writes("c entera", 2, 3), writes("d", 2, 4), opened(guess, 5),
+      gone(7, 1), { ...writes("a", 8, 1), basedOn: null }, gone(7, 2), writes("b", 8, 2),
+      writes("c ent", 6, 3), gone(7, 3), { ...writes("c entera", 8, 3), basedOn: null }, gone(7, 4), { ...writes("d, otra", 8, 4), basedOn: null });
+    const first = `${BEFORE} ${seenAt(5)}`;
+    assert.deepEqual(order(service), { a: first, b: first, "c entera": first, "d, otra": `${AFTER} ${seenAt(5)}` });
+  });
+
+  it("is not said when nobody knows what was in view, in the text or in the answer (E)", async (t) => {
+    const service = await served(t, files);
+    const unknown = { contentFingerprint: undefined };
+    await send(service, 1, opened(guess, 5), { ...writes("traída", 8, 1), ...unknown }, { ...writes("traída y seguida", 8, 2), ...unknown }, writes("traída y seguida, más", 9, 2),
+      // The same words again say nothing new.
+      writes("sabida", 2, 3), { ...writes("sabida", 8, 3), ...unknown });
+    assert.deepEqual(order(service), { "traída": undefined, "traída y seguida, más": undefined, "sabida": `${BEFORE} ${seenAt(5)}` });
+    await send(service, 7, { ...opened(guess, 1), ...unknown });
+    assert.deepEqual(order(service, "later"), { "traída": undefined, "traída y seguida, más": undefined, "sabida": undefined });
+  });
+
+  it("goes with progress that says where one is only since the activity was begun again", async (t) => {
+    const service = await served(t, files);
+    const detail = (reference: string, name: string, value: Fields, minute: number): Fields => ({ field: "session", reference, detail: name, value, ...at(minute) });
+    await send(service, 1, detail(read, "act", { act: "finish" }, 1), detail(guess, "recall", { remembered: true }, 1), opened(guess, 2), again(4), detail(read, "outcome", { outcome: "understood" }, 6));
+    const sessions = /## Sesiones\n\n([^]*?)\n\n## /.exec(exported(service)("progreso.md"))?.[1]?.split("\n").map((line) => /: ([^:(]*) \(/.exec(line)?.[1]);
+    assert.deepEqual(sessions, ["lo entendí", "vi la respuesta"]);
   });
 });
 

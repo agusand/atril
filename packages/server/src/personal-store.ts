@@ -63,13 +63,18 @@ const MOST_AHEAD_MS = DAY_MS;
 /** A device may be offline for a long time, but a clock that was reset says 1970 or the year it was made. */
 const MOST_BEHIND_MS = 730 * DAY_MS;
 
-/** When a text was written. */
+/** When a text was written, and under which question. */
 export interface TextTimes {
   /** Null when the study does not have its beginning. */
   begun: number | null;
   /** The last time that its words changed. Saving the same ones again does not count. */
   changed: number;
+  /** What was asked all that time. Null when it changed meanwhile, or nobody knows what was in view. */
+  asked: string | null;
 }
+
+/** An opening of an answer, or a null that takes away those before it. */
+export type Opening = Recorded<SessionState> & Pick<Admission, "isTitleSure">;
 
 /** A value and the change that set it. */
 interface Sourced {
@@ -108,7 +113,7 @@ const restartRow = z.object({ reference: z.string(), seq: z.int(), occurred_at: 
 const titleRow = z.object({ reference: z.string(), title: z.string() });
 const titledRow = z.object({ titled: z.string(), knows_titles: z.int() });
 const wordingRow = z.object({ text: z.string(), title: z.string(), knows_titles: z.int(), occurred_at: z.int(), utc_offset: z.int().nullable() });
-const textTimeRow = z.object({ text: z.string(), words: z.string().nullable(), based_on: z.string().nullable(), occurred_at: z.int() });
+const textTimeRow = z.object({ text: z.string(), words: z.string().nullable(), based_on: z.string().nullable(), occurred_at: z.int(), asked: z.string().nullable() });
 const lastRow = z.object({ seq: z.int(), digest: z.string() });
 const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
 const STATES =
@@ -143,31 +148,41 @@ const OPENINGS = `
     SELECT change.old_source FROM version JOIN change USING (seq) WHERE change.old_source IS NOT NULL AND change.new_value IS NOT NULL
   )
   SELECT change.field, change.reference, change.item, change.new_value AS value, change.seq AS source, change.occurred_at, change.utc_offset,
-    change.settles, ${TITLED}
+    change.settles, change.knows_titles, ${TITLED}
   FROM version JOIN change USING (seq)
   ORDER BY change.occurred_at, change.seq
 `;
 
-/** The changes that made each text what it is. */
-const TEXT_VERSIONS = `
+/**
+ * The changes that made each text what it is. What is written after deleting a text is a new beginning, unless they are asked for from
+ * before that too.
+ */
+const textVersions = (isPastDeletions: boolean) => `
   WITH RECURSIVE version (text, change_id) AS (
     SELECT value, value FROM json_each(?)
     UNION
     SELECT version.text, before.change_id FROM version JOIN change USING (change_id)
     -- An undo goes on from the change that it brought back.
-    JOIN change AS before ON before.seq = CASE WHEN change.undoes IS NULL THEN (SELECT base.seq FROM change AS base WHERE base.change_id = change.based_on)
-      ELSE change.new_source END AND before.field = 'writing' AND before.reference = change.reference
-    WHERE change.new_value IS NOT NULL -- What is written after deleting a text is a new beginning.
+    JOIN change AS before ON before.field = 'writing' AND before.reference = change.reference AND before.seq = CASE
+      WHEN change.undoes IS NOT NULL THEN change.new_source
+      WHEN change.based_on IS NOT NULL THEN (SELECT base.seq FROM change AS base WHERE base.change_id = change.based_on)
+      ${isPastDeletions ? "ELSE change.old_source" : ""} -- Who writes after a deletion has nothing in view to say.
+    END
+    ${isPastDeletions ? "" : "WHERE change.new_value IS NOT NULL"}
   )
 `;
-const WORDINGS = `${TEXT_VERSIONS}
+const WORDINGS = `${textVersions(false)}
   SELECT version.text, title.title, change.knows_titles, change.occurred_at, change.utc_offset
   FROM version JOIN change USING (change_id) JOIN json_each(change.titles) AS named
   JOIN title ON title.digest = named.value AND title.reference = change.reference
   WHERE change.new_value IS NOT NULL AND change.undoes IS NULL ORDER BY change.seq
 `;
-const TEXT_TIMES = `${TEXT_VERSIONS}
-  SELECT version.text, change.new_value ->> 'text' AS words, change.based_on, change.occurred_at FROM version JOIN change USING (change_id)
+const TEXT_TIMES = `${textVersions(true)}
+  SELECT version.text, change.new_value ->> 'text' AS words, change.based_on, change.occurred_at, (
+    SELECT title.title FROM json_each(change.titles) AS named JOIN title ON title.digest = named.value
+    WHERE title.reference = change.reference AND change.knows_titles = 1
+  ) AS asked
+  FROM version JOIN change USING (change_id)
   ORDER BY change.occurred_at, change.seq
 `;
 
@@ -398,11 +413,18 @@ export class PersonalStore {
   /** When each text, named by the change that left it as it is, was begun and last changed. */
   timesOf(texts: readonly string[]): ReadonlyMap<string, TextTimes> {
     const times = new Map<string, TextTimes & { words: string | null }>();
-    for (const { text, words, based_on, occurred_at: now } of this.#all((row) => textTimeRow.parse(row), TEXT_TIMES, JSON.stringify(texts))) {
+    // What each text was when it said each thing.
+    const said = new Map<string, TextTimes & { words: string | null }>();
+    for (const { text, words, based_on, occurred_at: now, asked } of this.#all((row) => textTimeRow.parse(row), TEXT_TIMES, JSON.stringify(texts))) {
       const before = times.get(text);
-      // What is written after deleting it is a new beginning.
-      if (before === undefined || before.words === null) times.set(text, { begun: before === undefined && based_on !== null ? null : now, changed: now, words });
-      else if (before.words !== words) times.set(text, { ...before, changed: now, words });
+      if (before !== undefined && before.words === words) continue;
+      const beginning = { begun: before === undefined && based_on !== null ? null : now, changed: now, words, asked };
+      const key = JSON.stringify([text, words]);
+      // After deleting it, only the very same words are the text that there was.
+      const current = before === undefined ? beginning : before.words === null ? said.get(key) ?? beginning
+        : { ...before, changed: now, words, asked: before.asked === asked ? asked : null };
+      times.set(text, current);
+      if (words !== null) said.set(key, current);
     }
     return times;
   }
@@ -411,8 +433,9 @@ export class PersonalStore {
    * Each time that an answer was opened, the first one first, also those before beginning again. A null says that what came before it was
    * taken away, also under an old identifier, and any other one of that reference is from after it.
    */
-  openings(): Recorded<SessionState>[] {
-    return this.#all(decodeState((state) => sessionState.parse(state)), OPENINGS);
+  openings(): Opening[] {
+    const decode = decodeState((state) => sessionState.parse(state));
+    return this.#all((row) => ({ ...decode(row), isTitleSure: titledRow.parse(row).knows_titles === 1 }), OPENINGS);
   }
 
   restarts(): Restart[] {
