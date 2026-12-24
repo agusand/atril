@@ -4,10 +4,12 @@ import { z } from "zod";
 import { copyBefore } from "./backup.ts";
 import { howToRestore } from "./copies.ts";
 import { digestOfChange, digestOfTitle } from "./journal-digest.ts";
+import { CHANGES, changeRow, subjectOf, toEntry, type ChangeRow, type Key } from "./journal-rows.ts";
+import { checkCurrentValues, orNewer } from "./newer-values.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
-  decision, journalEntry, sessionState, studyState, writingState, writingValue,
+  decision, sessionState, studyState, writingState, writingValue,
   type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type SessionDetail, type SessionState, type StudyState, type UndoRequest, type WritingState,
   type WritingValue,
 } from "./study-state.ts";
@@ -85,13 +87,6 @@ export interface Restart {
   occurredAt: number;
 }
 
-/** What identifies a row of the current state. */
-interface Key {
-  field: string;
-  reference: string;
-  item: string;
-}
-
 const stateRow = z.object({
   field: z.string(), reference: z.string(), item: z.string(), value: z.string().nullable(), source: z.int(), occurred_at: z.int(), settles: z.string(),
 });
@@ -101,16 +96,6 @@ const restartRow = z.object({ reference: z.string(), seq: z.int(), occurred_at: 
 const titleRow = z.object({ reference: z.string(), title: z.string() });
 const lastRow = z.object({ seq: z.int(), digest: z.string() });
 const sourcedRow = z.object({ value: z.string().nullable(), source: z.int() });
-const changeRow = z.object({
-  seq: z.int(), change_id: z.string(), device_id: z.string(), occurred_at: z.int(), received_at: z.int(), content_fingerprint: z.string().nullable(), undone_id: z.string().nullable(),
-  field: z.string(), reference: z.string(), item: z.string(),
-  based_on: z.string().nullable(), apart_from: z.string().nullable(), old_value: z.string().nullable(), new_value: z.string().nullable(),
-  old_source: z.int().nullable(), new_source: z.int().nullable(),
-});
-type ChangeRow = z.infer<typeof changeRow>;
-
-const CHANGES = "SELECT change.*, undone.change_id AS undone_id FROM change LEFT JOIN change AS undone ON undone.seq = change.undoes";
-
 const STATES =
   "SELECT state.field, state.reference, state.item, state.value, state.source, change.occurred_at, change.settles, change.change_id " +
   "FROM current_state AS state JOIN change ON change.seq = state.source";
@@ -185,6 +170,7 @@ export class PersonalStore {
       database.checkApplication(APPLICATION_ID);
       check(database);
       migrate(database, MIGRATIONS, APPLICATION_ID, () => copyBefore(database, MIGRATIONS.length, now()));
+      checkCurrentValues(database);
       return new PersonalStore(database, now);
     } catch (error) {
       database.close();
@@ -243,7 +229,7 @@ export class PersonalStore {
 
   /** What is recorded about these typed references. */
   statesOf(references: readonly string[]): Recorded<StudyState>[] {
-    return this.#database.all(
+    return this.#all(
       decodeState((state) => studyState.parse(state)),
       `${STATES} WHERE ${IS_STATE} AND state.reference IN (SELECT value FROM json_each(?)) ORDER BY state.field, state.reference`,
       JSON.stringify(references),
@@ -252,7 +238,7 @@ export class PersonalStore {
 
   /** What is recorded about one detail of the sessions of these activities and what they ask. */
   sessionsOf(references: readonly string[], detail: SessionDetail): Recorded<SessionState>[] {
-    return this.#database.all(
+    return this.#all(
       decodeState((state) => sessionState.parse(state)),
       `${STATES} WHERE state.field = 'session' AND state.item = ? AND state.reference IN (SELECT value FROM json_each(?)) ORDER BY state.reference`,
       detail, JSON.stringify(references),
@@ -261,7 +247,7 @@ export class PersonalStore {
 
   /** The typed references that have a state or something of a session recorded. */
   references(): string[] {
-    return this.#database.all(
+    return this.#all(
       (row) => z.string().parse(row["reference"]),
       `SELECT DISTINCT state.reference FROM current_state AS state WHERE ${IS_STATE} OR state.field = 'session'`,
     );
@@ -270,7 +256,7 @@ export class PersonalStore {
   /** The texts about these typed references, in the order in which each was first written. */
   writingsOf(references: readonly string[]): RecordedWriting[] {
     const decode = decodeState((state) => writingState.parse(state));
-    return this.#database.all(
+    return this.#all(
       (row) => {
         const { first_source: firstSource, change_id: changeId, apart_from: apartFrom } = writingRow.parse(row);
         return { ...decode(row), firstSource, changeId, apartFrom };
@@ -290,7 +276,7 @@ export class PersonalStore {
 
   /** One text, if it was not deleted. */
   writing(reference: string, writing: string): WritingState | undefined {
-    return this.#database.first(
+    return this.#first(
       decodeState((state) => writingState.parse(state)), `${STATES} WHERE ${IS_TEXT} AND state.reference = ? AND state.item = ?`, reference, writing,
     )?.state;
   }
@@ -304,34 +290,34 @@ export class PersonalStore {
 
   /** What a text was written about, also if it was deleted or undone. */
   referenceOfWriting(writing: string): string | undefined {
-    return this.#database.first(
+    return this.#first(
       (row) => z.string().parse(row["reference"]), "SELECT reference FROM change WHERE field = 'writing' AND item = ? LIMIT 1", writing,
     );
   }
 
   /** What these typed references were called when something was last recorded about them. */
   titlesOf(references: readonly string[]): Map<string, string> {
-    return new Map(this.#database.all(
+    return new Map(this.#all(
       (row) => titleRow.parse(row), "SELECT reference, title FROM title WHERE reference IN (SELECT value FROM json_each(?))", JSON.stringify(references),
     ).map(({ reference, title }) => [reference, title]));
   }
 
   /** What has some text. */
   referencesWithTexts(): string[] {
-    return this.#database.all(
+    return this.#all(
       (row) => z.string().parse(row["reference"]), `SELECT DISTINCT state.reference FROM current_state AS state WHERE ${IS_TEXT} ORDER BY state.reference`,
     );
   }
 
   restarts(): Restart[] {
-    return this.#database.all((row) => {
+    return this.#all((row) => {
       const { reference, seq, occurred_at: occurredAt } = restartRow.parse(row);
       return { state: { reference }, firstSource: seq, occurredAt };
     }, RESTARTS);
   }
 
   decisions(): Recorded<Decision>[] {
-    return this.#database.all(
+    return this.#all(
       decodeState((state) => decision.parse(state)),
       `${STATES} WHERE state.field = 'succession' ORDER BY state.reference, state.item`,
     );
@@ -345,8 +331,8 @@ export class PersonalStore {
     if (!Number.isSafeInteger(before) || before < 1) throw new RangeError(`The history before ${before} does not exist: use the seq of a change.`);
     const page = "change.seq < ? ORDER BY change.seq DESC LIMIT ?";
     return reference === undefined
-      ? this.#database.all((row) => toEntry(changeRow.parse(row)), `${CHANGES} WHERE ${page}`, before, limit)
-      : this.#database.all((row) => toEntry(changeRow.parse(row)), `${CHANGES} WHERE change.reference = ? AND ${page}`, reference, before, limit);
+      ? this.#all((row) => toEntry(changeRow.parse(row)), `${CHANGES} WHERE ${page}`, before, limit)
+      : this.#all((row) => toEntry(changeRow.parse(row)), `${CHANGES} WHERE change.reference = ? AND ${page}`, reference, before, limit);
   }
 
   /** Runs `work`, which only reads, as if nothing changed in the meantime. */
@@ -369,9 +355,8 @@ export class PersonalStore {
     return this.#database.transaction(() => {
       // Another process may have brought the database up to date after this one opened it.
       this.#database.checkVersion(MIGRATIONS.length);
-      const stored = this.#change(request.changeId);
-      if (stored !== undefined) {
-        const change = toEntry(stored);
+      const change = this.#entry(request.changeId);
+      if (change !== undefined) {
         const sent = change.field === "writing" && change.apartFrom !== null ? { ...change, writing: change.apartFrom } : change;
         if (isDeepStrictEqual({ ...sent, ...expected }, sent)) return { ok: true, applied: false, change };
         const message = `The identifier ${request.changeId} already belongs to another change. Give each change a new one.`;
@@ -381,9 +366,9 @@ export class PersonalStore {
       const prepared = refuseTime(request.occurredAt, receivedAt) ?? prepare();
       if ("code" in prepared) return { ok: false, refusal: prepared };
       this.#append(request, receivedAt, prepared);
-      const change = this.#change(request.changeId);
-      if (change === undefined) throw new Error(`The change ${request.changeId} was not stored.`);
-      return { ok: true, applied: true, change: toEntry(change) };
+      const stored = this.#entry(request.changeId);
+      if (stored === undefined) throw new Error(`The change ${request.changeId} was not stored.`);
+      return { ok: true, applied: true, change: stored };
     });
   }
 
@@ -393,7 +378,7 @@ export class PersonalStore {
     { key: { field, reference, item }, undoes, next, settles, titles = new Map(), basedOn = null, apartFrom = null }: Preparation,
   ): void {
     const previous = this.#current({ field, reference, item });
-    const last = this.#database.first((row) => lastRow.parse(row), "SELECT seq, digest FROM change ORDER BY seq DESC LIMIT 1") ?? { seq: 0, digest: "" };
+    const last = this.#first((row) => lastRow.parse(row), "SELECT seq, digest FROM change ORDER BY seq DESC LIMIT 1") ?? { seq: 0, digest: "" };
     const seq = last.seq + 1;
     const source = next.source === "itself" ? seq : next.source;
     const change = {
@@ -417,20 +402,32 @@ export class PersonalStore {
 
   /** The text of which this one is another version. */
   #apartFrom(writing: string): string | null {
-    return this.#database.first(
+    return this.#first(
       (row) => z.string().nullable().parse(row["apart_from"]), "SELECT apart_from FROM change WHERE field = 'writing' AND item = ? ORDER BY seq LIMIT 1", writing,
     ) ?? null;
   }
 
+  #all<T>(decode: Decode<T>, sql: string, ...values: readonly (string | number)[]): T[] {
+    return orNewer(this.#database, () => this.#database.all(decode, sql, ...values));
+  }
+
+  #first<T>(decode: Decode<T>, sql: string, ...values: readonly (string | number)[]): T | undefined {
+    return this.#all(decode, sql, ...values)[0];
+  }
+
   #current({ field, reference, item }: Key): Sourced {
-    return this.#database.first(
+    return this.#first(
       (row) => sourcedRow.parse(row),
       "SELECT value, source FROM current_state WHERE field = ? AND reference = ? AND item = ?", field, reference, item,
     ) ?? { value: null, source: null };
   }
 
+  #entry(changeId: string): JournalEntry | undefined {
+    return this.#first((row) => toEntry(changeRow.parse(row)), `${CHANGES} WHERE change.change_id = ?`, changeId);
+  }
+
   #change(changeId: string): ChangeRow | undefined {
-    return this.#database.first((row) => changeRow.parse(row), `${CHANGES} WHERE change.change_id = ?`, changeId);
+    return this.#first((row) => changeRow.parse(row), `${CHANGES} WHERE change.change_id = ?`, changeId);
   }
 }
 
@@ -454,24 +451,9 @@ function itemOf(request: ChangeRequest): string {
   return request.field === "writing" ? request.writing : "";
 }
 
-function subjectOf({ field, reference, item }: Key): object {
-  if (field === "succession") return { field, reference, successor: item === "" ? null : item };
-  if (field === "session") return { field, reference, detail: item };
-  return field === "writing" ? { field, reference, writing: item } : { field, reference };
-}
-
 function decodeState<T>(parse: (state: unknown) => T): Decode<Recorded<T>> {
   return (row) => {
     const { value, source, occurred_at: occurredAt, settles, ...key } = stateRow.parse(row);
     return { state: parse({ ...subjectOf(key), value: value === null ? null : JSON.parse(value) }), source, occurredAt, settles: settlesSchema.parse(JSON.parse(settles)) };
   };
-}
-
-function toEntry(row: ChangeRow): JournalEntry {
-  const value = (text: string | null): unknown => (text === null ? null : JSON.parse(text));
-  return journalEntry.parse({
-    seq: row.seq, changeId: row.change_id, deviceId: row.device_id, occurredAt: row.occurred_at, receivedAt: row.received_at,
-    contentFingerprint: row.content_fingerprint, undoes: row.undone_id, ...subjectOf(row),
-    ...(row.field === "writing" ? { basedOn: row.based_on, apartFrom: row.apart_from } : {}), oldValue: value(row.old_value), newValue: value(row.new_value),
-  });
 }

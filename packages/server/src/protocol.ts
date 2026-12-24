@@ -125,6 +125,12 @@ export const aheadCopy = z.strictObject({
 /** "I know, I restored an older one", about the `branch` of the copy that is ahead. */
 export const keepRequest = z.strictObject({ branch });
 
+/**
+ * Those that a newer version of Atril wrote, the last one first. They are not damaged, but this version cannot read them: updating is
+ * what lets one use them. They can have what is nowhere else, and are never deleted. `changes` is null when it cannot be known.
+ */
+export const newerCopies = z.array(z.strictObject({ file: z.string(), time: z.string(), changes: z.int().nullable() })).readonly();
+
 const copies = z.strictObject({
   /** Where they are, in the computer of the service. */
   folder: z.string(),
@@ -141,6 +147,7 @@ const copies = z.strictObject({
   apart: z.int(),
   /** If there is one, an older or empty study may have taken the place of the last one. It stays until the person answers or recovers. */
   ahead: aheadCopy,
+  newer: newerCopies,
 });
 /** `second` is null while no second folder is configured: then one failure of the disk loses everything. */
 export const backupsAnswer = z.strictObject({

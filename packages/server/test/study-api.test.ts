@@ -65,7 +65,7 @@ describe("the study through the API", () => {
     const { recoverCommand, ...state } = backupsAnswer.parse(await (await get("/api/1/backups")).json());
     assert.match(recoverCommand, /^node ".*cli\.ts" recover --data ".*data"$/);
     assert.deepEqual(state, {
-      main: { folder: join(dataDirectory, "backups"), last: null, copies: 0, sameVolume: true, failure: null, notDeleted: 0, apart: 0, ahead: null }, second: null,
+      main: { folder: join(dataDirectory, "backups"), last: null, copies: 0, sameVolume: true, failure: null, notDeleted: 0, apart: 0, ahead: null, newer: [] }, second: null,
       lastTry: new Date(RECEIVED).toISOString(),
     });
   });
@@ -197,7 +197,7 @@ describe("the protocol", () => {
   });
 
   it("speaks of the copy that recovering would choose when both folders have one ahead", () => {
-    const folder = { folder: "", last: null, copies: 1, sameVolume: false, failure: null, notDeleted: 0, apart: 1 };
+    const folder = { folder: "", last: null, copies: 1, sameVolume: false, failure: null, notDeleted: 0, apart: 1, newer: [] };
     const ahead = (later: number, missing: number) => ({ ...folder, ahead: { file: `${later}-${missing}`, time: "", changes: 9, later, missing, branch: "" } });
     const none = { ...folder, ahead: null };
     const chosen = (main: BackupsAnswer["main"], second: BackupsAnswer["second"]) => aheadOf({ main, second })?.file;

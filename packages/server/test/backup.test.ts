@@ -16,7 +16,7 @@ import { changeLetter, damage, day, files, NOW, pragma, studied, text } from "./
 import { accepted, ready, RECEIVED, record, stamp, task } from "./fixtures.ts";
 
 /** The copies have nothing that the study does not have. */
-const EQUAL = { apart: 0, ahead: null };
+const EQUAL = { apart: 0, ahead: null, newer: [] };
 
 describe("a backup", () => {
   it("is one dated file that is complete, also while the study is open", async (t) => {
@@ -372,7 +372,7 @@ describe("copies that have more than the study (N1, R1)", () => {
     const { branch } = ahead;
     assert.match(branch, /^[0-9a-f]{64}$/);
     const copy = { file: "personal-2027-01-16T08-01-40-000Z.db", time: "2027-01-16T08:01:40.000Z", changes: 7, missing: 2, later: 0, branch };
-    assert.deepEqual(backUp().main, { status: "unchanged", file: `personal-${NOW}.db`, changes: 5, apart: 1, ahead: copy });
+    assert.deepEqual(backUp().main, { status: "unchanged", file: `personal-${NOW}.db`, changes: 5, apart: 1, ahead: copy, newer: [] });
     assert.deepEqual(told(), copy);
     for (const number of [8, 9, 10]) record(study, number, { ...text, value: { ...text.value, text: `duda ${number}` } });
     assert.deepEqual(told(), { ...copy, later: 3 });

@@ -2,12 +2,13 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, renameSync
 import { join } from "node:path";
 import type { BackupFolders } from "./backup.ts";
 import {
-  byWhatIsSaved, checkPoints, checkTitles, contains, copiesIn, endOf, isSound, lastInCommon, mainFolder, namesIn, openPersonal, orUndefined, pointAt,
-  withPersonal, type Point,
+  byWhatIsSaved, checkPoints, checkTitles, contains, copiesIn, endOf, kindOf, lastInCommon, mainFolder, namesIn, openPersonal, orUndefined, pointAt,
+  withPersonal, type NewerCopy, type Point,
 } from "./copies.ts";
 import { holdData } from "./data-lock.ts";
 import { deleteIfPossible, nameOf, orCopyFailed, putInPlace } from "./files.ts";
 import { forgetBranches, knownBranches, rememberBranch } from "./known-branches.ts";
+import { checkCurrentValues } from "./newer-values.ts";
 import { StorageError, type Database } from "./storage.ts";
 
 /** Only there while a restore has not ended. */
@@ -45,16 +46,21 @@ export interface GoodCopy {
   later: number | null;
 }
 
-export type Recovery =
-  /** The study is as it was written, and has everything that the copies have. `known` counts those that the person said to know about. */
+/** `newer` has the copies that a newer version wrote, which updating lets one use. Their `file` has its folder. */
+export type Recovery = { newer: NewerCopy[] } & (
+  /** The study is as it was written, and has everything that the other copies have. `known` counts those that the person said to know about. */
   | { status: "not-needed"; known: number }
   /** `damaged` has the names of the copies that cannot be used. */
   | { status: "no-copy"; damaged: string[] }
-  | { status: "ready"; copy: GoodCopy; damaged: string[] };
+  | { status: "ready"; copy: GoodCopy; damaged: string[] }
+);
 
 /** Puts a copy in the place of the personal database. What was there is renamed and never deleted. */
 export function restoreBackup({ file, dataDirectory, replace = false, isLossKnown = false, now }: RestoreOptions): Restored {
-  const changes = withPersonal(file, {}, (copy) => endOf(copy)?.seq ?? 0);
+  const changes = withPersonal(file, {}, (copy) => {
+    checkCurrentValues(copy);
+    return endOf(copy)?.seq ?? 0;
+  });
   orCopyFailed(dataDirectory, () => mkdirSync(dataDirectory, { recursive: true }));
   const release = holdData(dataDirectory);
   try {
@@ -105,36 +111,43 @@ export function planRecovery({ dataDirectory, second }: BackupFolders): Recovery
   const personal = join(dataDirectory, "personal.db");
   const folders = [mainFolder(personal), ...(second === undefined ? [] : [second])];
   const known = knownBranches(dataDirectory);
-  const find = (study: Database | undefined) => folders.flatMap((folder) =>
-    copiesIn(folder, study, known).map((copy) => ({ ...copy, file: join(folder, copy.name), present: study && (endOf(study)?.seq ?? 0) })));
+  const find = (study: Database | undefined) => {
+    const present = study && (endOf(study)?.seq ?? 0);
+    const found = folders.map((folder) => ({ folder, ...copiesIn(folder, study, known) }));
+    return {
+      all: found.flatMap(({ folder, copies }) => copies.map((copy) => ({ ...copy, file: join(folder, copy.name), present }))),
+      newer: found.flatMap(({ folder, newer: list }) => list.map((copy) => ({ ...copy, file: join(folder, copy.file) }))),
+    };
+  };
   checkCanBeJudged(personal);
-  const all = inStudy(personal, (study) => {
+  const { all, newer: written } = inStudy(personal, (study) => {
     checkPoints(study);
     return find(study);
   }) ?? find(undefined);
   const isWhole = orUndefined(() => withPersonal(personal, { recover: true }, (study) => { checkTitles(study, mainFolder(personal)); return true; })) ?? false;
   // A sound study is never changed for something that it already has.
   const candidates = all.filter(({ branch, isKnown }) => !isWhole || (branch !== null && !isKnown)).sort(byWhatIsSaved);
-  if (isWhole && candidates.length === 0) return { status: "not-needed", known: all.filter(({ isKnown }) => isKnown).length };
+  const newer = written.filter(({ file }) => kindOf(file) === "newer");
+  if (isWhole && candidates.length === 0) return { status: "not-needed", known: all.filter(({ isKnown }) => isKnown).length, newer };
 
   // First those that could not even be opened. One made before a migration can have no changes, and it is not damaged.
   const damaged = folders.flatMap((folder) => namesIn(folder).map(({ name }) => join(folder, name)))
-    .filter((file) => !all.some((copy) => copy.file === file) && !isSound(file));
+    .filter((file) => ![...all, ...newer].some((copy) => copy.file === file) && kindOf(file) === "damaged");
   for (const { file, time, end, common, present } of candidates) {
-    if (!isSound(file)) {
-      damaged.push(file);
-      continue;
-    }
+    const kind = kindOf(file);
+    if (kind === "newer") newer.push({ file, time, changes: end.seq });
+    if (kind === "damaged") damaged.push(file);
+    if (kind !== "readable") continue;
     const [missing, later] = present === undefined ? [null, null] : [end.seq - common, present - common];
-    return { status: "ready", copy: { file, time, changes: end.seq, missing, later }, damaged };
+    return { status: "ready", copy: { file, time, changes: end.seq, missing, later }, damaged, newer };
   }
-  return { status: "no-copy", damaged };
+  return { status: "no-copy", damaged, newer };
 }
 
-/** Fails if the study may be sound and only cannot be opened now: nothing should take its place. */
+/** Fails if the study may be sound and only cannot be opened now, or is of a newer version: nothing should take its place. */
 function checkCanBeJudged(personal: string): void {
   try {
-    openPersonal(personal, { recover: true }, () => undefined);
+    openPersonal(personal, { recover: true }, (study) => checkCurrentValues(study));
   } catch (error) {
     if (!(error instanceof StorageError) || ["newer-database", "locked", "cannot-open", "read-only"].includes(error.code)) throw error;
   }

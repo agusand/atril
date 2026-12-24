@@ -106,7 +106,7 @@ export function backupState({ dataDirectory, second }: BackupFolders): { main: C
 export function keepStudy({ dataDirectory, second }: BackupFolders, isThatOne: (copy: Copy) => boolean): boolean {
   const personal = join(dataDirectory, "personal.db");
   const folders = [mainFolder(personal), ...(second === undefined ? [] : [second])];
-  const found = openPersonal(personal, { recover: true }, (study) => folders.flatMap((folder) => copiesIn(folder, study, [])))
+  const found = openPersonal(personal, { recover: true }, (study) => folders.flatMap((folder) => copiesIn(folder, study, []).copies))
     .find((copy) => copy.branch !== null && isThatOne(copy));
   if (!found?.branch) return false;
   rememberBranch(dataDirectory, found.branch);
@@ -119,13 +119,13 @@ function copyInto(database: Database, folder: string, now: number): BackupOutcom
   if (end === undefined) return { status: "nothing-recorded", ...compare(database, find()) };
   return inCopies(folder, () => {
     // Not only the first one: a damaged copy of the same changes can have a later date.
-    const copies = find();
-    const same = rotating(copies)
+    const before = find();
+    const same = rotating(before.copies)
       .find((copy) => copy.end.digest === end.digest && copy.version === database.version() && isSound(join(folder, copy.name)));
-    if (same !== undefined) return { status: "unchanged", file: same.name, changes: end.seq, ...compare(database, copies) };
+    if (same !== undefined) return { status: "unchanged", file: same.name, changes: end.seq, ...compare(database, before) };
     const { name, changes } = copyAs(database, folder, now);
     const found = find();
-    return { status: "made", file: name, changes, notDeleted: rotate(folder, rotating(found), name), ...compare(database, found) };
+    return { status: "made", file: name, changes, notDeleted: rotate(folder, rotating(found.copies), name), ...compare(database, found) };
   });
 }
 

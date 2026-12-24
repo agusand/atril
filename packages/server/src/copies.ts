@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { z } from "zod";
 import { volumeOf } from "./folders.ts";
 import { checkContents, digestOfTitle } from "./journal-digest.ts";
+import { hasNewerValues } from "./newer-values.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, StorageError } from "./storage.ts";
 
@@ -47,12 +48,28 @@ export interface Ahead {
   branch: string;
 }
 
+/** A copy that a newer version of the application wrote. It is not damaged, but this version cannot read it. */
+export interface NewerCopy {
+  file: string;
+  time: string;
+  /** Null when its history is not where this version knows. */
+  changes: number | null;
+}
+
+/** The copies of a folder. Those that cannot be read, and are not of a newer version, are left out. */
+export interface Found {
+  copies: Copy[];
+  newer: NewerCopy[];
+}
+
 /** How the copies of a folder compare with the study. */
 export interface Comparison {
   /** How many have some change that the study does not have. They are never deleted. */
   apart: number;
   /** The one to put back first, if they were lost. An older or empty study may have taken the place of the last one. */
   ahead: Ahead | null;
+  /** Those of a newer version, which cannot be compared. They are never deleted. */
+  newer: readonly NewerCopy[];
 }
 
 export interface CopiesState extends Comparison {
@@ -88,6 +105,13 @@ export function withPersonal<T>(file: string, { recover = false }, work: (databa
  * what a crash interrupted, which is right for the one in use and not for a copy.
  */
 export function openPersonal<T>(file: string, { recover = false }, work: (database: Database) => T): T {
+  return openAnyVersion(file, { recover }, (database) => {
+    database.checkVersion(MIGRATIONS.length);
+    return work(database);
+  });
+}
+
+function openAnyVersion<T>(file: string, { recover = false }, work: (database: Database) => T): T {
   const found = statSync(file, { throwIfNoEntry: false });
   if (found?.isFile() !== true) throw new StorageError("missing-database", `${file} ${found === undefined ? "does not exist" : "is not a file"}.`);
   if (found.size === 0) throw new StorageError("missing-database", `${file} is empty.`);
@@ -95,7 +119,6 @@ export function openPersonal<T>(file: string, { recover = false }, work: (databa
   try {
     database.checkApplication(APPLICATION_ID);
     if (database.isEmpty()) throw new StorageError("missing-database", `${file} has nothing.`);
-    database.checkVersion(MIGRATIONS.length);
     return work(database);
   } finally {
     database.close();
@@ -138,20 +161,33 @@ export function lastInCommon(one: Database, other: Database): number {
   return same;
 }
 
-/** The copies of a folder that can be read, by the date of their name, the last one first. `known` has the branches that the person knows about. */
-export function copiesIn(folder: string, study: Database | undefined, known: readonly Point[]): Copy[] {
-  return namesIn(folder).flatMap(({ name, ...rest }): Copy[] => {
-    const read = orUndefined(() => openPersonal(join(folder, name), {}, (copy) => {
-      const end = endOf(copy);
-      if (end === undefined) return undefined;
+/** The copies of a folder, by the date of their name, the last one first. `known` has the branches that the person knows about. */
+export function copiesIn(folder: string, study: Database | undefined, known: readonly Point[]): Found {
+  const found: Found = { copies: [], newer: [] };
+  for (const { name, time, isBeforeMigration } of namesIn(folder)) {
+    orUndefined(() => openAnyVersion(join(folder, name), {}, (copy) => {
       const version = copy.version();
-      if (study === undefined) return { end, version, common: 0, branch: null, isKnown: known.some((branch) => contains(copy, branch)) };
-      const common = lastInCommon(copy, study);
-      const branch = pointAt(copy, common + 1) ?? null;
-      return { end, version, common, branch, isKnown: known.some(({ digest }) => digest === branch?.digest) };
+      if (version > MIGRATIONS.length) {
+        // Its digests can be made in another way, so only the file is checked.
+        copy.checkIntegrity();
+        found.newer.push({ file: name, time, changes: orUndefined(() => endOf(copy)?.seq ?? 0) ?? null });
+        return;
+      }
+      const end = endOf(copy);
+      if (end === undefined) return;
+      const common = study === undefined ? 0 : lastInCommon(copy, study);
+      const branch = study === undefined ? null : pointAt(copy, common + 1) ?? null;
+      // A copy whose whole history is in the study is not needed. Of any other, all that it has now must be readable: the study can
+      // have replaced since then what they share.
+      if ((study === undefined || branch !== null) && hasNewerValues(copy)) {
+        found.newer.push({ file: name, time, changes: end.seq });
+        return;
+      }
+      const isKnown = known.some((point) => (study === undefined ? contains(copy, point) : point.digest === branch?.digest));
+      found.copies.push({ name, time, isBeforeMigration, end, version, common, branch, isKnown });
     }));
-    return read === undefined ? [] : [{ name, ...rest, ...read }];
-  });
+  }
+  return found;
 }
 
 /** Those whose whole history is in the study, the one with more changes first. The dates do not matter: a clock can be wrong. */
@@ -159,13 +195,13 @@ export function containedIn(copies: readonly Copy[]): Copy[] {
   return copies.filter(({ branch }) => branch === null).sort((one, other) => other.end.seq - one.end.seq);
 }
 
-export function compare(study: Database, copies: readonly Copy[]): Comparison {
+export function compare(study: Database, { copies, newer }: Found): Comparison {
   const apart = copies.filter(({ branch }) => branch !== null);
   const [first] = apart.filter(({ isKnown }) => !isKnown).sort(byWhatIsSaved);
-  if (!first?.branch) return { apart: apart.length, ahead: null };
+  if (!first?.branch) return { apart: apart.length, ahead: null, newer };
   const { name: file, time, end, common, branch } = first;
   return {
-    apart: apart.length,
+    apart: apart.length, newer,
     ahead: { file, time, changes: end.seq, missing: end.seq - common, later: (endOf(study)?.seq ?? 0) - common, branch: branch.digest },
   };
 }
@@ -178,6 +214,17 @@ export function byWhatIsSaved(one: Copy, other: Copy): number {
   return (other.common - one.common) || (Number(one.isKnown) - Number(other.isKnown)) || (other.end.seq - one.end.seq);
 }
 
+/** What a copy is, after reading all of it. */
+export function kindOf(copy: string): "readable" | "newer" | "damaged" {
+  return orUndefined(() => openAnyVersion(copy, {}, (database) => {
+    database.checkIntegrity();
+    // The digests of a newer version can be made in another way, so only the file is checked.
+    if (database.version() > MIGRATIONS.length) return "newer";
+    checkContents(database);
+    return hasNewerValues(database) ? "newer" : "readable";
+  })) ?? "damaged";
+}
+
 export function isSound(copy: string): boolean {
   return orUndefined(() => withPersonal(copy, {}, () => true)) ?? false;
 }
@@ -187,7 +234,7 @@ export function isSound(copy: string): boolean {
  * copy can tell that some are gone.
  */
 export function checkTitles(study: Database, folder: string): void {
-  const [newest] = containedIn(copiesIn(folder, study, []));
+  const [newest] = containedIn(copiesIn(folder, study, []).copies);
   if (newest === undefined) return;
   const known = new Set(titlesOf(study).keys());
   const before = orUndefined(() => openPersonal(join(folder, newest.name), {}, titlesOf)) ?? new Map<string, string>();
@@ -203,12 +250,12 @@ export function titlesOf(database: Database): Map<string, string> {
 export function stateOf(folder: string, dataDirectory: string, known: readonly Point[]): CopiesState {
   const names = namesIn(folder);
   const read = orUndefined(() => openPersonal(join(dataDirectory, "personal.db"), {}, (study) => {
-    const copies = copiesIn(folder, study, known);
-    return { ...compare(study, copies), newest: containedIn(copies)[0]?.time };
+    const found = copiesIn(folder, study, known);
+    return { ...compare(study, found), newest: containedIn(found.copies)[0]?.time };
   }));
   return {
     folder, last: read?.newest ?? names[0]?.time ?? null, copies: names.length, sameVolume: volumeOf(folder) === volumeOf(dataDirectory),
-    apart: read?.apart ?? 0, ahead: read?.ahead ?? null,
+    apart: read?.apart ?? 0, ahead: read?.ahead ?? null, newer: read?.newer ?? copiesIn(folder, undefined, known).newer,
   };
 }
 

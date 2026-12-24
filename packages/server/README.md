@@ -29,6 +29,8 @@ Then open <http://127.0.0.1:5287>. Ctrl+C stops it.
 
 **If it says that a copy has changes that the study does not have**, an older or empty study took the place of the last one. It says so each time that it starts, also after you record something new. `recover` says what each one has that the other does not, and asks. If you put the older one there on purpose, `keep` ends the warning. A yes to `recover` also ends it for what it said would be missing. `restore` asks nothing, so the warning comes after it.
 
+**If it says that a copy is of a newer version of Atril**, that copy is not damaged. It can have texts that are nowhere else, so do not delete it: update Atril to use it.
+
 **A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB. If the person has another command to recover, say it with `--recover-command`: the messages of `start` and `GET /backups` then give that text, as it is.
 
 ### As a scheduled start
@@ -112,7 +114,7 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | `GET /writings?about=activity:…` | What the learner wrote about an activity, or an `evaluation:`, and what they ask |
 | `GET /suggestions` | Old identifiers that wait for a decision |
 | `GET /history?reference=…&before=…&limit=…` | Changes, the newest first. 100, or up to 500 |
-| `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `second` is null when there is no second folder. Also `lastTry`, and `recoverCommand`: what to write in that computer to put back the last good copy |
+| `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `newer` lists those that a newer version of Atril wrote, as `{ file, time, changes }`: to use them, update Atril. `second` is null when there is no second folder. Also `lastTry`, and `recoverCommand`: what to write in that computer to put back the last good copy |
 | `POST /backups/known` | `{ "branch" }`, of the copy that is `ahead`: the person knows and it was on purpose. Gives the same as `GET /backups`, or `404` with `unknown-branch` |
 | `POST /changes`, `POST /undos` | `201` with the stored change, or `200` with `applied: false` if it was already there |
 
@@ -213,7 +215,7 @@ A change with `field: "session"` records one detail of the session of an activit
 - **Each detail is a value of its own**, so two devices do not write over each other's, and each one can be undone.
 - `value: null` takes it away. It is also a statement: a value of an old identifier does not come back in its place.
 - What belongs only to the screen, such as the answers that are open or how a figure is set, is not recorded.
-- **A new detail** is a new schema in `src/study-state.ts`, its place in the two lists of details of `src/protocol.ts` (`studyAnswer` and `suggestionsAnswer`) and its words in the export. The tables do not change. A service from before it cannot read a study that already has it, and nothing tells it so: do not go back to one.
+- **A new detail** is a new schema in `src/study-state.ts`, its place in the two lists of details of `src/protocol.ts` (`studyAnswer` and `suggestionsAnswer`) and its words in the export. The tables do not change. A service from before it does not open a study that already has it, and says `newer-database`.
 
 ### Places
 
@@ -345,7 +347,7 @@ What a prompt or a question became follows from its activity or evaluation, as a
 | `personal.db` is missing in a first run, with signs that there was one | `lost-database`. Nothing is created or deleted |
 | A restore was interrupted | `restore-interrupted`. It names what was put aside. Restore again |
 | Another database is in its place | `wrong-database`, and the file is not touched. Each database carries its own `application_id` |
-| `personal.db` is newer than the code | `newer-database`, and the file is not touched. It is also checked in each write, in case a newer process changed it meanwhile |
+| `personal.db` is newer than the code, or has something that only a newer version knows | `newer-database`, and the file is not touched. It is also checked in each write, in case a newer process changed it meanwhile |
 | A copy cannot be written | `copy-failed`, and no file with the name of a copy is left |
 | A migration fails | `migration-failed`. That migration is undone |
 | A file or folder is read-only | `read-only` |
@@ -359,7 +361,7 @@ It assumes thousands of units and decades of changes. Measured on the developer'
 
 | Operation | Time |
 | --- | --- |
-| Open | 2 ms |
+| Open, which checks that this version knows everything that there is now | 0.2 s with 18,000 texts of 1,500 characters |
 | Refresh without changes (3,203 files) | 0.7 s |
 | Refresh with changes | 5 to 7 s, almost all in validation |
 | Progress of the program | 0.3 s |
@@ -420,6 +422,8 @@ What an interrupted copy leaves is deleted by the next one. `copying.lock` tells
 That answer is kept in `known-branches.json`, in the data folder, and not in the study, because it would go away with it. It names the first change that is missing (`branch`). So it is for that copy, for those before it on the same way, and for those that go on from it. If the study gets those changes back, the answer is forgotten: losing them again is something new. `restoreBackup` keeps the answer too, about what the study had, if it gets `isLossKnown`.
 
 **Recovering** takes, from both folders, the copy that has more of the study and, among those, the one with more changes. If the study cannot be read, only the changes count, and those that the person left behind on purpose go last. Dates never count. Copies that are damaged are left out and named. A sound study is changed only for a copy that has something that it does not.
+
+**A copy of a newer version is not a damaged one.** It is told apart (`newer`) when its tables are of a later version, or when it has now something that this one does not know and its digests say that it is as it was written. Of the first ones only the structure of the file is checked, because the digests may be made in another way, and `changes` is null if the history is not where this version knows. They are not compared with the study, offered to put back, nor deleted. While there is one, `recover` does not say that the study has everything.
 
 **Restoring** needs only the copy: titles are in it, and the content comes from its own files. It creates the folder if there is none, refuses while another process holds that folder (`in-use`), and refuses to replace a database without `replace`. What was there stays in the folder as `replaced-<time>-personal.db`, and `later` says how many of its changes the copy does not have. If it is interrupted between moving the old one and placing the new one, opening the study fails with `restore-interrupted`: restore again.
 

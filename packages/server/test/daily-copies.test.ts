@@ -72,7 +72,7 @@ describe("daily copies", { timeout: 60_000 }, () => {
     await pass(24, () => copies() === 2 && daily.state().second?.last === new Date(place.clock.now).toISOString());
     assert.deepEqual(state().second, {
       folder: second, last: new Date(place.clock.now).toISOString(), copies: 2, sameVolume: true, failure: null, notDeleted: 0, apart: 0,
-      ahead: null,
+      ahead: null, newer: [],
     });
 
     renameSync(second, `${second}-gone`);

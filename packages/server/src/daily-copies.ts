@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { commandToRecover, type Places } from "./advice.ts";
 import { backupState, keepStudy, type BackupFolders } from "./backup.ts";
-import { aheadCopy, type BackupsAnswer } from "./protocol.ts";
+import { aheadCopy, newerCopies, type BackupsAnswer } from "./protocol.ts";
 import { StorageError, storageErrorCodes } from "./storage.ts";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -13,7 +13,7 @@ const DAY_MS = 24 * HOUR_MS;
 /** What the process that makes the copies is told. */
 export const copyTask = z.strictObject({ dataDirectory: z.string(), second: z.string().optional(), time: z.int(), onlySecond: z.boolean() });
 
-const comparison = { apart: z.int(), ahead: aheadCopy };
+const comparison = { apart: z.int(), ahead: aheadCopy, newer: newerCopies };
 const failed = z.strictObject({ status: z.literal("failed"), code: z.enum(storageErrorCodes), message: z.string() });
 const outcome = z.discriminatedUnion("status", [
   z.strictObject({ status: z.literal("made"), file: z.string(), changes: z.int(), notDeleted: z.array(z.string()).readonly(), ...comparison }),
@@ -146,6 +146,7 @@ export class DailyCopies {
       return { failure: tried.code, notDeleted: 0 };
     }
     if (tried.apart > 0) this.#log(`Next to the ${name} there are ${tried.apart} with changes that this study does not have. They are never deleted.`);
+    if (tried.newer.length > 0) this.#log(`Next to the ${name} there are ${tried.newer.length} of a newer version of Atril, which this one cannot read. They are never deleted.`);
     if (tried.status !== "made" || tried.notDeleted.length === 0) return WELL;
     this.#log(`After the ${name}, these old ones could not be deleted: ${tried.notDeleted.join(", ")}.`);
     return { failure: null, notDeleted: tried.notDeleted.length };

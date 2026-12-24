@@ -275,21 +275,21 @@ describe("planning a recovery", () => {
     const newest = copy();
     record(study, 7, task("physics.read", "skipped"));
     study.close();
-    assert.deepEqual(planRecovery({ dataDirectory, second }), { status: "not-needed", known: 0 });
+    assert.deepEqual(planRecovery({ dataDirectory, second }), { status: "not-needed", known: 0, newer: [] });
     const personal = join(dataDirectory, "personal.db");
     changeLetter(personal, "# ¿Por qu");
     const time = new Date(clock.now).toISOString();
-    assert.deepEqual(planRecovery({ dataDirectory }), { status: "ready", copy: { file: newest, time, changes: 6, missing: 0, later: 1 }, damaged: [] });
+    assert.deepEqual(planRecovery({ dataDirectory }), { status: "ready", copy: { file: newest, time, changes: 6, missing: 0, later: 1 }, damaged: [], newer: [] });
     changeLetter(newest, "# ¿Por qu");
     const other = join(second, basename(newest));
-    assert.deepEqual(planRecovery({ dataDirectory, second }), { status: "ready", copy: { file: other, time, changes: 6, missing: 0, later: 1 }, damaged: [newest] });
+    assert.deepEqual(planRecovery({ dataDirectory, second }), { status: "ready", copy: { file: other, time, changes: 6, missing: 0, later: 1 }, damaged: [newest], newer: [] });
     assert.deepEqual(planRecovery({ dataDirectory }), {
-      status: "ready", copy: { file: first, time: new Date(RECEIVED).toISOString(), changes: 5, missing: 0, later: 2 }, damaged: [newest],
+      status: "ready", copy: { file: first, time: new Date(RECEIVED).toISOString(), changes: 5, missing: 0, later: 2 }, damaged: [newest], newer: [],
     });
     changeLetter(first, "# ¿Por qu");
-    assert.deepEqual(planRecovery({ dataDirectory }), { status: "no-copy", damaged: [newest, first] });
+    assert.deepEqual(planRecovery({ dataDirectory }), { status: "no-copy", damaged: [newest, first], newer: [] });
     renameSync(personal, `${personal}-gone`);
-    assert.deepEqual(planRecovery({ dataDirectory, second }), { status: "ready", copy: { file: other, time, changes: 6, missing: null, later: null }, damaged: [newest] });
+    assert.deepEqual(planRecovery({ dataDirectory, second }), { status: "ready", copy: { file: other, time, changes: 6, missing: null, later: null }, damaged: [newest], newer: [] });
   });
 
   it("finds the copy when the study opens but its journal cannot be read", async (t) => {
@@ -303,7 +303,7 @@ describe("planning a recovery", () => {
     database.close();
     writeFileSync(personal, readFileSync(personal).fill(0, (page - 1) * size, page * size));
     assert.deepEqual(planRecovery({ dataDirectory }), {
-      status: "ready", copy: { file: copy(), time: new Date(RECEIVED).toISOString(), changes: 5, missing: null, later: null }, damaged: [],
+      status: "ready", copy: { file: copy(), time: new Date(RECEIVED).toISOString(), changes: 5, missing: null, later: null }, damaged: [], newer: [],
     });
   });
 
@@ -407,18 +407,18 @@ describe("planning a recovery when the study went another way (R1, R2)", () => {
     const { later } = restoreBackup({ file: long, dataDirectory, replace: true, isLossKnown: true, now: () => clock.now });
     assert.equal(later, 1);
     // Who said yes to losing the doubt is not asked about it.
-    assert.deepEqual(planRecovery({ dataDirectory }), { status: "not-needed", known: 1 });
+    assert.deepEqual(planRecovery({ dataDirectory }), { status: "not-needed", known: 1, newer: [] });
     restoreBackup({ file: short, dataDirectory, replace: true, now: () => clock.now + 1 });
     assert.equal(open().history().length, 6);
     assert.equal(ready().file, long);
     assert.ok(keepStudy({ dataDirectory }, ({ name }) => name === basename(long)));
-    assert.deepEqual(planRecovery({ dataDirectory }), { status: "not-needed", known: 1 });
+    assert.deepEqual(planRecovery({ dataDirectory }), { status: "not-needed", known: 1, newer: [] });
   });
 
   it("prefers the copy with more of a damaged study, and never offers an older one of a sound study", async (t) => {
     const { dataDirectory, long, short, ready } = await diverged(t);
     changeLetter(long, "# ¿Por qu");
-    assert.deepEqual(planRecovery({ dataDirectory }), { status: "no-copy", damaged: [long] });
+    assert.deepEqual(planRecovery({ dataDirectory }), { status: "no-copy", damaged: [long], newer: [] });
     changeLetter(join(dataDirectory, "personal.db"), "una duda m");
     assert.deepEqual([ready().file, ready().later], [short, 0]);
   });

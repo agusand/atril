@@ -3,8 +3,9 @@ import { basename, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { adviceFor, dateOf, sayAhead, sayApart, sayChanges, type Places } from "./advice.ts";
+import { adviceFor, dateOf, sayAhead, sayApart, sayChanges, sayNewer, type Places } from "./advice.ts";
 import { backupState, keepStudy, makeBackups, type BackupReport } from "./backup.ts";
+import type { Comparison, NewerCopy } from "./copies.ts";
 import { defaultDataDirectory, whyInRepository, whyUnsafe } from "./data-folder.ts";
 import { exportStudy } from "./export.ts";
 import { aheadOf } from "./protocol.ts";
@@ -151,22 +152,29 @@ function describeCopies(service: Service, folders: Places, say: (line: string) =
   const ahead = aheadOf(state);
   const { second } = state;
   if (ahead !== null) say(sayAhead(ahead, folders));
+  for (const line of sayNewer([state.main, ...(second === null ? [] : [second])].flatMap(inFolder))) say(line);
   if (second === null) say("The copies are only on this disk. Say another folder with --second, so that one failure does not take everything.");
   if (second?.sameVolume) say(SAME_VOLUME);
+}
+
+/** The copies of a newer version, with their folder. */
+function inFolder({ folder, newer }: { folder: string; newer: Comparison["newer"] }): NewerCopy[] {
+  return newer.map((copy) => ({ ...copy, file: join(folder, copy.file) }));
 }
 
 function backUp(values: Values): void {
   const folders = foldersOf(values);
   const report = makeBackups({ ...folders, now: Date.now });
-  console.log(sayCopy("Copy", report.main, folders));
+  const state = backupState(folders);
+  console.log(sayCopy("Copy", report.main, state.main.folder, folders));
   if (report.second === null) return console.log("There is no second folder. Say one with --second.");
   if (report.second.status === "failed") throw new Error(`The second copy failed. ${report.second.message}`);
-  console.log(sayCopy("Second copy", report.second, folders));
-  if (backupState(folders).second?.sameVolume) console.log(SAME_VOLUME);
+  console.log(sayCopy("Second copy", report.second, state.second?.folder ?? "", folders));
+  if (state.second?.sameVolume) console.log(SAME_VOLUME);
 }
 
-function sayCopy(name: string, outcome: BackupReport["main"], folders: Places): string {
-  const { status, apart, ahead } = outcome;
+function sayCopy(name: string, outcome: BackupReport["main"], folder: string, folders: Places): string {
+  const { status, apart, ahead, newer } = outcome;
   const lines = [
     status === "nothing-recorded" ? `${name}: nothing is recorded yet.`
       : `${name}: ${outcome.file}, with ${sayChanges(outcome.changes)}.${status === "unchanged" ? " It already had everything." : ""}`,
@@ -174,18 +182,25 @@ function sayCopy(name: string, outcome: BackupReport["main"], folders: Places): 
   if (status === "made" && outcome.notDeleted.length > 0) lines.push(`Old ones that could not be deleted: ${outcome.notDeleted.join(", ")}.`);
   if (ahead !== null) lines.push(sayAhead(ahead, folders));
   else if (apart > 0) lines.push(sayApart(apart));
-  return lines.join("\n");
+  return [...lines, ...sayNewer(inFolder({ folder, newer }))].join("\n");
 }
 
 async function recover(values: Values): Promise<void> {
   const folders = foldersOf(values);
   const plan = planRecovery(folders);
+  const newer = sayNewer(plan.newer);
   if (plan.status === "not-needed") {
-    console.log(`The study in ${folders.dataDirectory} is as it was written, and has everything that the copies have${plan.known === 0 ? "" : ", except what you said to know about"}.`);
+    const has = newer.length > 0 ? "" : `, and has everything that the copies have${plan.known === 0 ? "" : ", except what you said to know about"}`;
+    console.log(`The study in ${folders.dataDirectory} is as it was written${has}.`);
+    for (const line of newer) console.log(line);
     if (plan.known > 0) console.log(`Copies with those changes: ${plan.known}. To put one back anyway, use restore.`);
     return console.log("Nothing was changed.");
   }
   for (const file of plan.damaged) console.log(`${file} is damaged too, so it is not used.`);
+  for (const line of newer) console.log(line);
+  if (plan.status === "no-copy" && newer.length > 0) {
+    throw new Error(`There is no copy that this version can put back in ${folders.dataDirectory}. Nothing was changed. Update Atril to use those of the newer version.`);
+  }
   if (plan.status === "no-copy") throw new Error(`There is no good copy to put back in ${folders.dataDirectory}. Nothing was changed. If there is another folder with copies, say it with --second.`);
 
   const { file, time, changes, missing, later } = plan.copy;
@@ -217,6 +232,10 @@ function keep(values: Values, copy: string): void {
   const folders = foldersOf(values);
   const name = basename(copy);
   if (!keepStudy(folders, (found) => found.name === name)) {
+    const { main, second } = backupState(folders);
+    if ([main, second].some((state) => state?.newer.some(({ file }) => file === name))) {
+      throw new Error(`${name} is of a newer version of Atril, so this version cannot tell what it has that the study does not. Nothing was changed.`);
+    }
     throw new Error(`${name} is not a copy with changes that the study does not have. Nothing was changed.`);
   }
   console.log(`The study in ${folders.dataDirectory} stays as it is, without what ${name} and others like it have. The copies are not deleted.`);

@@ -1,6 +1,6 @@
 export { createStudy, openStudy, type ProgramProgress, type ProgramStudy, type Progress, type Study, type CreateOptions, type StudyOptions, type Writing } from "./study.ts";
 export { backupState, keepStudy, makeBackups, type BackupFolders, type BackupOutcome, type BackupReport, type FailedCopy } from "./backup.ts";
-export type { Ahead, Comparison, CopiesState } from "./copies.ts";
+export type { Ahead, Comparison, CopiesState, NewerCopy } from "./copies.ts";
 export { holdData } from "./data-lock.ts";
 export { exportStudy } from "./export.ts";
 export { planRecovery, restoreBackup, type GoodCopy, type Recovery, type Restored, type RestoreOptions } from "./restore.ts";

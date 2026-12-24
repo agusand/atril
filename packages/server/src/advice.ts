@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import type { BackupFolders } from "./backup.ts";
-import type { Ahead } from "./copies.ts";
+import type { Ahead, NewerCopy } from "./copies.ts";
 import { planRecovery, type Recovery } from "./restore.ts";
 import type { StorageError } from "./storage.ts";
 
@@ -43,6 +43,16 @@ export function sayAhead({ file, time, changes, missing, later }: Ahead, folders
     `  ${commandToRecover(folders)}`;
 }
 
+/** One line for each copy, and what to do. Their `file` has the folder. */
+export function sayNewer(newer: readonly NewerCopy[]): string[] {
+  if (newer.length === 0) return [];
+  return [
+    ...newer.map(({ file, time, changes }) =>
+      `${file} was made on ${dateOf(time)} by a newer version of Atril${changes === null ? "" : ` and has ${sayChanges(changes)}`}. It is not damaged, but this version cannot read it.`),
+    "Update Atril to use what a newer version wrote. Do not delete those copies: they can have texts that are nowhere else.",
+  ];
+}
+
 export function sayApart(apart: number): string {
   return `Copies with changes that this study does not have: ${apart}. They are never deleted.`;
 }
@@ -59,12 +69,14 @@ export function dateOf(time: string): string {
 /** Nothing if it is known that there is no copy to put back. */
 function unlessNoCopy(folders: Places): string {
   const plan = planOrNone(folders);
-  return plan === undefined || plan.status === "ready" ? howToRecover(folders, plan) : "";
+  return plan === undefined || plan.status === "ready" || plan.newer.length > 0 ? howToRecover(folders, plan) : "";
 }
 
 function howToRecover(folders: Places, plan: Recovery | undefined): string {
+  const newer = sayNewer(plan?.newer ?? []).map((line) => `\n${line}`).join("");
+  if (plan?.status === "no-copy" && newer !== "") return newer;
   const which = plan?.status === "ready" ? ` The last good one is of ${dateOf(plan.copy.time)} and has ${sayChanges(plan.copy.changes)}.` : "";
-  return `\nTo put back the last good copy, stop the service and run this. It asks before it changes anything.${which}\n  ${commandToRecover(folders)}`;
+  return `${newer}\nTo put back the last good copy, stop the service and run this. It asks before it changes anything.${which}\n  ${commandToRecover(folders)}`;
 }
 
 /** Looking for a copy can fail too, and advice never hides the error that it explains. */
