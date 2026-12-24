@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
 import { changeRelease, ensureRunning, stop } from "../src/change.ts";
 import { readConfig } from "../src/config.ts";
 import { ask } from "../src/control.ts";
-import { Problem, readReleases, writeJson } from "../src/home.ts";
+import { filesOf } from "../src/github/connection.ts";
+import { folderOf, Problem, readReleases, writeJson } from "../src/home.ts";
 import { copyStudy } from "../src/service.ts";
 import { activate, place, pretend, served, until, type Pretended } from "./fixtures.ts";
 
@@ -30,6 +32,17 @@ describe("a change of release", () => {
     assert.equal((await ask(home, "status"))?.release, "new");
     assert.deepEqual(readReleases(home), { active: "new", previous: "old", copyBefore: join(data, "backups", "personal-2027-01-15T08-01-40-000Z.db") });
     assert.match(calls(), /old start[^\n]*\nold backup[^\n]*\nnew start/);
+    // Also without a connection, so that nothing has to start again when there is one.
+    assert.ok(!existsSync(home.github));
+    assert.ok(calls().split("\n").find((call) => call.startsWith("new start"))?.includes(` --outside-copies ${filesOf(home).state}`), calls());
+  });
+
+  it("starts each release with its own code, so one from before an option does not get it", async (t) => {
+    const { home } = await place(t);
+    pretend(home, "old");
+    writeFileSync(join(folderOf(home, "old"), "deploy/src/keep-running.ts"), 'console.log("The code of the old one.");');
+    activate(home, "old", "new");
+    assert.equal(spawnSync(process.execPath, [home.launcher, "supervise"], { encoding: "utf8" }).stdout, "The code of the old one.\n");
   });
 
   for (const [what, next] of [["cannot start", { falls: { code: 1, says } }], ["starts and serves something else", { serves: "other" }],

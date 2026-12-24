@@ -6,7 +6,8 @@ import { describe, it } from "node:test";
 import { assemble, changedParts, discardOld, sourcesOf } from "../src/assemble.ts";
 import { changeRelease, stop } from "../src/change.ts";
 import { readConfig } from "../src/config.ts";
-import { folderOf, readRelease, readReleases, releasesIn } from "../src/home.ts";
+import { filesOf, NEVER_SENT } from "../src/github/connection.ts";
+import { folderOf, readRelease, readReleases, releasesIn, writeJson } from "../src/home.ts";
 import { createStudy, rehearse } from "../src/rehearse.ts";
 import { noteContent } from "../src/installed-contents.ts";
 import { inSpanish } from "../src/spanish.ts";
@@ -46,6 +47,12 @@ describe("a release", () => {
       { installedAt: "1970-01-01T00:00:00.000Z", contentFingerprint, commit: "a".repeat(40), release: id },
       { installedAt: "1970-01-01T00:00:00.001Z", contentFingerprint, commit: "b".repeat(40), release: "other" },
     ]);
+
+    const outside = async () => (await (await fetch(`${url}api/1/backups`)).json() as { outside: unknown }).outside;
+    assert.equal(await outside(), null);
+    const time = "2027-01-15T08:01:40.000Z";
+    writeJson(filesOf(home).state, { ...NEVER_SENT, lastWell: time, lastTry: time, sent: { name: "personal-2027-01-15T08-01-40-000Z.db", time, changes: 3 } });
+    assert.deepEqual(await outside(), { last: { time, changes: 3 }, foundAt: time, lastTry: time, hasFailed: false, isPublic: false });
 
     const stored = await fetch(`${url}api/1/changes`, {
       method: "POST", headers: { "content-type": "application/json" },
@@ -101,5 +108,7 @@ describe("a release", () => {
     pretend(home, "other", { cannotRead: true });
     await assert.rejects(rehearse(home, config, "other", null), /no puede leer/);
     assert.ok(!existsSync(home.rehearsal));
+    // Nobody sends the copies of a rehearsal.
+    assert.doesNotMatch(readFileSync(join(home.folder, "calls.txt"), "utf8"), /--outside-copies/);
   });
 });

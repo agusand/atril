@@ -9,7 +9,7 @@ import { describe, it, type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readConfig } from "../src/config.ts";
 import { alone, ask } from "../src/control.ts";
-import { homeFrom, writeJson, type Releases } from "../src/home.ts";
+import { homeFrom, readReleases, writeJson, type Releases } from "../src/home.ts";
 import { menuOf, removeMenu, writeMenu } from "../src/menu.ts";
 import { dateInSpanish, inSpanish } from "../src/spanish.ts";
 import { describeCopies } from "../src/state.ts";
@@ -185,6 +185,31 @@ it("goes back with the copy made before the migration when the other one is gone
   assert.match(stdout, /15 de enero de 2027.*2 cambios/);
   assert.match(stdout, /3 cambios/);
   assert.match(stdout, /No cambié nada/);
+});
+
+it("goes back to the version that works when the other one cannot read what was recorded, and says why", async (t) => {
+  const { home, url, start } = await place(t);
+  // Both know the same tables, so it is only noticed when the other one starts.
+  pretend(home, "older", { falls: { code: 1, says: "C:\\x\\personal.db was written by a newer version of the application: it has something that this one does not know. Update the application. The file was not changed." } });
+  pretend(home, "newer");
+  const before = activate(home, "newer", "older");
+  start();
+  await until(async () => await served(url) === "newer");
+  // This installation has no scheduled task, so what the task does is done here.
+  const patch = join(home.folder, "patch.mjs");
+  writeFileSync(patch, `import child from "node:child_process"; import { syncBuiltinESMExports } from "node:module";
+    const { spawnSync } = child;
+    child.spawnSync = (program, args, options) => {
+      if (!String(program).endsWith("schtasks.exe")) return spawnSync(program, args, options);
+      child.spawn(process.execPath, [${JSON.stringify(home.launcher)}, "supervise"], { detached: true, stdio: "ignore", windowsHide: true }).unref();
+      return { status: 0, stdout: "", stderr: "" };
+    };
+    syncBuiltinESMExports();`);
+  const { status, stderr } = spawnSync(process.execPath, ["--import", pathToFileURL(patch).href, home.launcher, "volver"], { encoding: "utf8" });
+  assert.equal(status, 1);
+  assert.equal(stderr, "La otra versión no arrancó bien. El archivo C:\\x\\personal.db tiene algo de una versión más nueva de Atril, que esta no puede leer. No está dañado.\nDejé la que estaba, que funciona.\n");
+  assert.equal(await served(url), "newer");
+  assert.deepEqual(readReleases(home), before);
 });
 
 it("says that it gave up, why, and how to go on", async (t) => {

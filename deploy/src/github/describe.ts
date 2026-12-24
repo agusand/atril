@@ -15,7 +15,8 @@ export function describeGithub(home: Home, now: Date): string[] {
   if (connection === undefined) return [`Copia en GitHub: no está conectada. Para conectarla: ${howTo(home, "conectar")}`];
   const state = readSendState(home);
   const { lastWell, sent, apart, problem, isPublic } = state;
-  const last = lastWell === null ? "todavía no se envió nada" : `al día el ${dateInSpanish(lastWell)}${sent === null ? "" : `, con ${sayChanges(sent.changes)}`}`;
+  // It can have gone well with nothing to send.
+  const last = sent === null || lastWell === null ? "todavía no se envió nada" : `al día el ${dateInSpanish(lastWell)}, con ${sayChanges(sent.changes)}`;
   const lines = [`Copia en GitHub: ${connection.repository}, ${last}`];
   if (apart > 0) lines.push(`  Ahí también se guarda${apart === 1 ? " 1 copia" : `n ${apart} copias`} con algo que este estudio no tiene. No se borra${apart === 1 ? "" : "n"}.`);
   if (problem === null) return lines;

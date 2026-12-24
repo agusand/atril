@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 51 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 54 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,9 +33,9 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 48
+- adopted: 50
 - superseded: 1
-- revoked: 2
+- revoked: 3
 - rejected: 0
 
 - [ADR 0001: Run Gentle Shell as the tutor engine, over RPC, behind a local service](adr/0001-run-gentle-shell-as-the-tutor-engine-over-rpc-behind-a-local.md) - adopted
@@ -54,7 +54,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0014: Build every study session from the academic content and drop the session plan in code](adr/0014-build-every-study-session-from-the-academic-content-and-drop.md) - adopted
 - [ADR 0015: Give the browser every session in one module built with the application](adr/0015-give-the-browser-every-session-in-one-module-built-with-the.md) - adopted
 - [ADR 0016: Split backup.ts into copies.ts (read and compare), files.ts (shared file helpers) and known-branches.ts (the kept answers)](adr/0016-split-backup-ts-into-copies-ts-read-and-compare-files-ts-sha.md) - adopted
-- [ADR 0017: Read the stage titles of the career from the curriculum map until the program lists its planned stages](adr/0017-read-the-stage-titles-of-the-career-from-the-curriculum-map.md) - adopted
+- [ADR 0017: Read the stage titles of the career from the curriculum map until the program lists its planned stages](adr/0017-read-the-stage-titles-of-the-career-from-the-curriculum-map.md) - revoked
 - [ADR 0018: Leave the home without a state for a program that has no written steps](adr/0018-leave-the-home-without-a-state-for-a-program-that-has-no-wri.md) - adopted
 - [ADR 0019: Keep restoreBackup as one function with nested cleanup blocks](adr/0019-keep-restorebackup-as-one-function-with-nested-cleanup-block.md) - adopted
 - [ADR 0020: Keep the wording of invalid requests in both study.ts and study-api.ts](adr/0020-keep-the-wording-of-invalid-requests-in-both-study-ts-and-st.md) - adopted
@@ -89,3 +89,6 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0049: Let recuperar --github look in GitHub and the main folder of copies, and not in the configured second folder](adr/0049-let-recuperar-github-look-in-github-and-the-main-folder-of-c.md) - adopted
 - [ADR 0050: Retire the session plan written in the application code](adr/0050-retire-the-session-plan-written-in-the-application-code.md) - adopted
 - [ADR 0051: Keep the signs of an earlier study in deploy/src/cli.ts as well as in the service](adr/0051-keep-the-signs-of-an-earlier-study-in-deploy-src-cli-ts-as-w.md) - adopted
+- [ADR 0052: Read the stages, their reasons and readings, and the books of a career from docs/curriculum until the program lists them](adr/0052-read-the-stages-their-reasons-and-readings-and-the-books-of.md) - adopted
+- [ADR 0053: Keep the split of a problem's title into name and statement in both journal-rows.ts and export.ts](adr/0053-keep-the-split-of-a-problem-s-title-into-name-and-statement.md) - adopted
+- [ADR 0054: Keep the search of each title through the whole list in GET /programs/:program](adr/0054-keep-the-search-of-each-title-through-the-whole-list-in-get.md) - adopted

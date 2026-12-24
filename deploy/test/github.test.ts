@@ -486,6 +486,9 @@ describe("when it is sent and when the person is told", () => {
 
   it("is said by estado, with how long it has not worked", async (t) => {
     const { home, study } = await connected(t);
+    // It looked and all was well, but there was nothing to send.
+    assert.deepEqual(await send(home), { status: "nothing-yet" });
+    assert.deepEqual(describeGithub(home, new Date()), ["Copia en GitHub: ana/atril-copias, todavía no se envió nada"]);
     await study.write(0, "Uno", "Dos");
     await send(home);
     assert.match(describeGithub(home, new Date()).join("\n"), /ana\/atril-copias.*2 cambios/s);

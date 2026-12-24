@@ -61,7 +61,7 @@ So `npm run deploy` refuses content, or rules of its format, with changes that a
 4. It stops the active release, copies the study again, writes down the new one as active and starts it. This takes a second or two.
 5. It asks the new one for its page, its files, its content, its own name and all that is recorded about each program. If something is wrong, it goes back to the previous one by itself. Step 3 asks for the same.
 
-**What another version recorded.** A release can record something that another one does not know, without a migration. The other one starts, and cannot read the study. That is why steps 3 and 5 ask for it, also in `volver`. Nothing is damaged then: only a release that knows it can be used. If the new one fails in step 5 and the former one cannot read what was recorded meanwhile, the new one stays, and it says so.
+**What another version recorded.** A release can record something that another one does not know, without a migration. The other one starts, and cannot read the study. That is why steps 3 and 5 ask for it, also in `volver`. Nothing is damaged then: only a release that knows it can be used. If the new one fails in step 5 and the former one cannot read what was recorded meanwhile, the new one stays, and it says so. `volver` only finds it out when the other one starts: it goes back to the one that was running, which takes a few seconds, and says why.
 
 **A newer database.** When a release adds a migration, the older release cannot read the study any more. So if it fails in step 5, it does not go back by itself: that would need the copy from step 4, and what was recorded after it would be missing. It says so, and `volver` does it after asking. The study that is there is renamed and not deleted. If the service already deleted the copy from step 4, `volver` uses the one that the service makes before a migration, which it never deletes. It says its date and how many changes would be missing.
 
@@ -91,6 +91,8 @@ The task runs `supervise`. It starts the service, and starts it again a minute a
 ## The second copy, in GitHub
 
 The supervisor looks every 5 minutes whether there is a new copy of the study, and starts another process that sends it (`src/github/`). The study never waits for it, and its failures are not failures of the study. Stopping Atril starts that process too, which goes on by itself. If the computer turns off first, the next start sends it.
+
+The service reads how that goes from `github\state.json`, which it gets with `--outside-copies`, so the application can say it too. The rehearsal of a new release does not get it. Each release starts its service with its own code, so one from before that option never gets it.
 
 - **What is there:** one branch, `copias`, with the compressed copies, `atril.json` with what each one has, and `LEEME.md`, which explains how to recover without Atril. A copy of more than 40 MB goes in parts, because GitHub refuses files over 100 MiB.
 - **It does not grow for ever:** the branch is always one commit without history. Each sending replaces it with the last copy of each of 7 days and 12 months. What is no longer there is unreachable, and GitHub deletes it when it cleans. It does not say when.

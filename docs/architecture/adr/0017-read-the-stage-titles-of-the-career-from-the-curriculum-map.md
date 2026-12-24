@@ -1,12 +1,13 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:17@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:17@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0017: Read the stage titles of the career from the curriculum map until the program lists its planned stages
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: revoked
+- Reason: Decision 52 takes its place: the web build reads stages, reasons, readings and books from the curriculum map, not only the titles. Retired as decision 23 asks, so that one decision is in force for each subject.
+- Revision: 2
 
 ## Context
 
@@ -56,7 +57,7 @@ Until the program lists its stages, the web build depends on the format of a tab
 ## Provenance
 
 - Origin: architecture
-- Recorded by: agent review-architect-my17ktvp-47-fdwk
+- Recorded by: agent el-gentleman
 - Source: manual
 
 ## Reconsideration

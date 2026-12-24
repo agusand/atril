@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { json } from "node:stream/consumers";
 import { howTo } from "./command.ts";
 import type { Config } from "./config.ts";
+import { filesOf } from "./github/connection.ts";
 import { fieldsOf, folderOf, Problem, type Home } from "./home.ts";
 import { OF_A_NEWER_VERSION, reasonIn } from "./spanish.ts";
 
@@ -45,10 +46,13 @@ function cliOf(folder: string): string {
   return join(folder, "packages", "server", "src", "cli.ts");
 }
 
+/** For a release that has this same code: each one starts its own service, and an older one may not know all of these options. */
 export function startArguments(home: Home, folder: string, { dataDirectory, port, publicAddress, second }: Config): string[] {
   return [
     "start", "--unattended", "--data", dataDirectory, "--content", join(folder, "content"), "--web", join(folder, "web"), "--port", String(port),
     "--recover-command", howTo(home, "recuperar"),
+    // Also without a connection, because there can be one later. Nobody sends the copies of a rehearsal.
+    ...(dataDirectory === home.rehearsal ? [] : ["--outside-copies", filesOf(home).state]),
     ...(publicAddress === null ? [] : ["--public", publicAddress]), ...(second === null ? [] : ["--second", second]),
   ];
 }
