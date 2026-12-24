@@ -210,11 +210,13 @@ A change with `field: "session"` records one detail of the session of an activit
 | `outcome` | An `activity:` | `{ outcome }`, how it went for the learner: `understood` or `needs-review` |
 | `recall` | A `prompt:` | `{ remembered }`, true or false |
 | `practice` | A `prompt:` | `{ way }`, how it was answered without writing it here: `aloud` or `on-paper` |
+| `answer` | A `prompt:` or a `question:` | `{ seen: true }`: its answer was opened |
 
 - **How it went is the judgement of the learner.** It changes neither the `status` of the activity nor what is recorded about its concepts, and they do not change it.
 - **Each detail is a value of its own**, so two devices do not write over each other's, and each one can be undone.
 - `value: null` takes it away. It is also a statement: a value of an old identifier does not come back in its place.
-- What belongs only to the screen, such as the answers that are open or how a figure is set, is not recorded.
+- **Of an answer that was opened, only the first time counts.** Every time can be sent: `occurredAt` is that of the first one since the activity was begun again, whatever arrives first. If it was not opened since then, it is that of the first one of all, which is before `restartedAt`. It is only a fact, so when identifiers change it goes where the texts go and is never a suggestion. The export says next to each text whether it was written before or after, only if it is known.
+- What belongs only to the screen, such as the answers that are open now or how a figure is set, is not recorded.
 - **A new detail** is a new schema in `src/study-state.ts`, its place in the two lists of details of `src/protocol.ts` (`studyAnswer` and `suggestionsAnswer`) and its words in the export. The tables do not change. A service from before it does not open a study that already has it, and says `newer-database`.
 
 ### Places
@@ -441,7 +443,7 @@ That answer is kept in `known-branches.json`, in the data folder, and not in the
 
 **Restoring** needs only the copy: titles are in it, and the content comes from its own files. It creates the folder if there is none, refuses while another process holds that folder (`in-use`), and refuses to replace a database without `replace`. What was there stays in the folder as `replaced-<time>-personal.db`, and `later` says how many of its changes the copy does not have. If it is interrupted between moving the old one and placing the new one, opening the study fails with `restore-interrupted`: restore again.
 
-**The export** needs only `personal.db`. If `content.db` is there, it says what each question asks now, next to what it asked when it was answered. Dates are in the time of the learner, with the offset (`2026-12-24 22:30 -03:00`), and in `UTC` when it is not known. Versions of the same text are numbered. The same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
+**The export** needs only `personal.db`. If `content.db` is there, it says what each question asks now, next to what it asked when it was answered, and whether each text was written before or after seeing the answer: without it nobody knows if that was seen under another identifier. Dates are in the time of the learner, with the offset (`2026-12-24 22:30 -03:00`), and in `UTC` when it is not known. Versions of the same text are numbered. The same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
 
 ## Not here yet
 

@@ -71,6 +71,8 @@ export const outcomeValue = z.strictObject({ outcome: z.enum(["understood", "nee
 export const recallValue = z.strictObject({ remembered: z.boolean() });
 /** How something was answered without writing it here. */
 export const practiceValue = z.strictObject({ way: z.enum(["aloud", "on-paper"]) });
+/** That the answer of what is asked was opened. What counts is the first time since the activity was begun again. */
+export const answerValue = z.strictObject({ seen: z.literal(true) });
 
 const ofActivity = { field: z.literal("session"), reference: referenceTo("activity") };
 const ofPrompt = { field: z.literal("session"), reference: referenceTo("prompt") };
@@ -79,6 +81,7 @@ const sessionPlace = { ...ofActivity, detail: z.literal("place") };
 const outcome = { ...ofActivity, detail: z.literal("outcome") };
 const recall = { ...ofPrompt, detail: z.literal("recall") };
 const practice = { ...ofPrompt, detail: z.literal("practice") };
+const answer = { field: z.literal("session"), reference: referenceTo("prompt", "question"), detail: z.literal("answer") };
 
 /** The current value of a detail. Null when the learner took it away, which also hides one that comes from an old identifier. */
 export const sessionState = z.discriminatedUnion("detail", [
@@ -87,10 +90,12 @@ export const sessionState = z.discriminatedUnion("detail", [
   z.strictObject({ ...outcome, value: outcomeValue.nullable() }),
   z.strictObject({ ...recall, value: recallValue.nullable() }),
   z.strictObject({ ...practice, value: practiceValue.nullable() }),
+  z.strictObject({ ...answer, value: answerValue.nullable() }),
 ]);
 export type SessionState = z.infer<typeof sessionState>;
 export type SessionDetail = SessionState["detail"];
-export const sessionDetails: readonly SessionDetail[] = sessionState.options.map(({ shape }) => shape.detail.value);
+/** Those with one value, which the learner may have to judge when identifiers change. That an answer was opened is only a fact. */
+export const judgedDetails: readonly SessionDetail[] = sessionState.options.map(({ shape }) => shape.detail.value).filter((detail) => detail !== "answer");
 
 /** What the learner decides about an old identifier and one of its successors. */
 export const successionValue = z.strictObject({ decision: z.enum(["accepted", "declined"]) });
@@ -207,6 +212,7 @@ export const changeRequest = z.discriminatedUnion("field", [
     z.strictObject({ ...stamp, ...seen, ...outcome, value: outcomeValue.nullable() }),
     z.strictObject({ ...stamp, ...seen, ...recall, value: recallValue.nullable() }),
     z.strictObject({ ...stamp, ...seen, ...practice, value: practiceValue.nullable() }),
+    z.strictObject({ ...stamp, ...seen, ...answer, value: answerValue.nullable() }),
   ]),
   // Null deletes it. The journal keeps what it said. `basedOn` is the change that left the text as the learner had it in view, or null
   // when it is a new one.
@@ -260,6 +266,7 @@ export const journalEntry = z.discriminatedUnion("field", [
     z.strictObject({ ...recorded, ...outcome, ...values(outcomeValue) }),
     z.strictObject({ ...recorded, ...recall, ...values(recallValue) }),
     z.strictObject({ ...recorded, ...practice, ...values(practiceValue) }),
+    z.strictObject({ ...recorded, ...answer, ...values(answerValue) }),
   ]),
 ]);
 export type JournalEntry = z.infer<typeof journalEntry>;

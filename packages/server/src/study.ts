@@ -10,7 +10,7 @@ import { leftByRestore, orExplainRestore } from "./restore.ts";
 import { StorageError } from "./storage.ts";
 import { followText, homesOf } from "./text-carry.ts";
 import {
-  changeRequest, sessionDetails, undoRequest,
+  changeRequest, judgedDetails, undoRequest,
   type ActivityValue, type JournalEntry, type ReadingValue, type Recorded, type SessionState, type StudyState,
   type RecordedWriting, type UnderstandingValue, type VersionOfText, type Wording, type WritingState,
 } from "./study-state.ts";
@@ -119,7 +119,7 @@ export class Study {
       return {
         ...progress, seq: this.#personal.history({ limit: 1 })[0]?.seq ?? 0,
         activities: progress.activities.map((activity) => ({ ...activity, restartedAt: restarts.get(activity.reference) ?? null })),
-        sessions: this.#sessionsIn(owners, old.sessions), writings: this.#writingsIn(owners), unplaced: this.#unplacedIn(owners),
+        sessions: [...this.#sessionsIn(owners, old.sessions), ...this.#answersIn(owners, restarts)], writings: this.#writingsIn(owners), unplaced: this.#unplacedIn(owners),
       };
     });
   }
@@ -170,12 +170,45 @@ export class Study {
   #sessionsIn(owners: readonly string[], old: CarriedOver["sessions"]): SessionDetailShown[] {
     const current = this.#withWhatIsAsked(owners);
     const recorded = this.#personal.references().filter((reference) => current.has(reference));
-    return sessionDetails.flatMap((detail, index) => {
+    return judgedDetails.flatMap((detail, index) => {
       const own = this.#personal.sessionsOf(recorded, detail).map((record): Carried<SessionState> => ({ record, from: [] }));
       const shown = new Map([...(old[index]?.carried ?? []), ...own.map((each) => [each.record.state.reference, each] as const)]);
       return [...shown].flatMap(([reference, { record: { state, occurredAt, utcOffset }, from }]) =>
         (state.value === null || !current.has(reference) ? [] : [{ ...state, reference, occurredAt, utcOffset, carriedFrom: from }]));
     });
+  }
+
+  /** When each answer was first opened. It goes where the texts go, and is never a suggestion. */
+  #answersIn(owners: readonly string[], restarts: ReadonlyMap<string, number>): SessionDetailShown[] {
+    const openings = this.#personal.openings();
+    if (openings.length === 0) return [];
+    const current = this.#withWhatIsAsked(owners);
+    const placesOf = this.#followerOf(this.content.undefinedAmong([...new Set(openings.map(({ state }) => state.reference))]));
+    const arrived = openings.flatMap((opening) => placesOf({ state: opening.state, firstSource: opening.source }).map((place) => ({ place, opening })));
+    const restartOf = this.#restartOfAsker(owners, restarts);
+    const lineage = this.content.lineage();
+    return [...Map.groupBy(arrived.filter(({ place }) => current.has(place)), ({ place }) => place)].flatMap(([place, found]) => {
+      const takenAway = found.filter(({ opening: { state } }) => state.value === null).map(({ opening: { state } }) => state.reference);
+      // Taking it away also hides what came to that identifier from older ones, wherever it is shown now.
+      const hidden = new Set(takenAway.flatMap((reference) => lineage.ancestorsOf(reference)));
+      const seen = found.map(({ opening }) => opening).filter(({ state }) => state.value !== null && !hidden.has(state.reference));
+      const first = seen.find(({ occurredAt }) => occurredAt > restartOf(place)) ?? seen[0];
+      if (first === undefined) return [];
+      const { state, occurredAt, utcOffset } = first;
+      return [{ ...state, reference: place, occurredAt, utcOffset, carriedFrom: state.reference === place ? [] : [state.reference] }];
+    });
+  }
+
+  /** When the activity that asks something was begun again. An evaluation begins again with the activities that have it. */
+  #restartOfAsker(owners: readonly string[], restarts: ReadonlyMap<string, number>): (reference: string) => number {
+    const all = new Map(restarts);
+    for (const [activity, time] of restarts) {
+      if (!owners.includes(activity)) continue;
+      for (const id of this.content.activity(activity.replace("activity:", ""))?.evaluations ?? []) {
+        all.set(`evaluation:${id}`, Math.max(time, all.get(`evaluation:${id}`) ?? 0));
+      }
+    }
+    return (reference) => all.get(askerOf(reference) ?? "") ?? 0;
   }
 
   #withWhatIsAsked(owners: readonly string[]): ReadonlySet<string> {
@@ -267,7 +300,7 @@ export class Study {
     const follow = <State extends StudyState | SessionState>(recordsOf: RecordsOf<State>) => carryOver({ ...following, old: recordsOf(old), recordsOf });
     return {
       states: follow((references) => this.#personal.statesOf(references)),
-      sessions: sessionDetails.map((detail) => follow((references) => this.#personal.sessionsOf(references, detail))),
+      sessions: judgedDetails.map((detail) => follow((references) => this.#personal.sessionsOf(references, detail))),
     };
   }
 

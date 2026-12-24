@@ -66,7 +66,7 @@ const askedAs = z.array(z.strictObject({ title: z.string(), isSure: z.boolean(),
 const writings = z.array(writingState.extend({ shownAt: reference, ...made, ...version, askedAs }));
 export const writingsAnswer = z.strictObject({ contentFingerprint, writings });
 
-const [actState, placeState, outcomeState, recallState, practiceState] = sessionState.options;
+const [actState, placeState, outcomeState, recallState, practiceState, answerState] = sessionState.options;
 const shown = { ...made, carriedFrom: z.array(reference) };
 
 const waiting = {
@@ -82,9 +82,13 @@ export const studyAnswer = z.strictObject({
   /** `restartedAt` is when it was begun again for the last time, or null. What was done before belongs to another time. */
   activities: z.array(activityProgress.extend({ restartedAt: z.int().nullable() })),
   parts, concepts,
-  /** How each session goes: only the details that have a value. */
+  /**
+   * How each session goes: only the details that have a value. The `occurredAt` of an `answer` is the first time that it was opened since
+   * the activity was begun again or, if it was not opened since then, the first time of all.
+   */
   sessions: z.array(z.discriminatedUnion("detail", [
     actState.extend(shown), placeState.extend(shown), outcomeState.extend(shown), recallState.extend(shown), practiceState.extend(shown),
+    answerState.extend(shown),
   ])),
   /** Those of all its activities and their evaluations, in the order in which each was first written. */
   writings,
@@ -105,6 +109,7 @@ export const suggestionsAnswer = z.strictObject({
     activityState.extend(waiting), readingState.extend(waiting), understandingState.extend(waiting), writingState.extend(waiting),
     z.discriminatedUnion("detail", [
       actState.extend(waiting), placeState.extend(waiting), outcomeState.extend(waiting), recallState.extend(waiting), practiceState.extend(waiting),
+      answerState.extend(waiting),
     ]),
   ])),
 });

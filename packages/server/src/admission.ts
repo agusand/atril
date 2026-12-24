@@ -4,7 +4,7 @@ import type { ContentStore } from "./content-store.ts";
 import { askerOf } from "./journal-rows.ts";
 import type { Lineage } from "./lineage.ts";
 import type { Admission, Called, PersonalStore, Refusal } from "./personal-store.ts";
-import { sessionDetails, type ChangeRequest, type Decision, type Recorded, type SessionState, type StudyState, type Title } from "./study-state.ts";
+import { judgedDetails, type ChangeRequest, type Decision, type Recorded, type SessionState, type StudyState, type Title } from "./study-state.ts";
 import { followText } from "./text-carry.ts";
 
 // Which changes can be recorded, according to the content, its ledger and what is already recorded.
@@ -15,7 +15,7 @@ type RecordsOf<State> = (references: readonly string[]) => readonly Recorded<Sta
 function recordsIn(personal: PersonalStore): RecordsOf<StudyState | SessionState>[] {
   return [
     (references) => personal.statesOf(references),
-    ...sessionDetails.map((detail) => (references: readonly string[]) => personal.sessionsOf(references, detail)),
+    ...judgedDetails.map((detail) => (references: readonly string[]) => personal.sessionsOf(references, detail)),
   ];
 }
 

@@ -5,15 +5,16 @@ import { endOf, orUndefined, withPersonal } from "./copies.ts";
 import { orCopyFailed } from "./files.ts";
 import { askerOf, nameIn } from "./journal-rows.ts";
 import { MIGRATIONS } from "./personal-schema.ts";
-import { PersonalStore } from "./personal-store.ts";
+import { PersonalStore, type TextTimes } from "./personal-store.ts";
 import { StorageError } from "./storage.ts";
 import {
-  sessionDetails,
+  judgedDetails,
   type JournalEntry, type PlaceValue, type Recorded, type RecordedWriting, type SessionState, type StudyState, type Title, type Wording, type WritingState,
 } from "./study-state.ts";
 
 // Everything the learner recorded, as text that can be read without this application or its content. It depends on the personal database.
-// From the content it only takes, if it is there, what the questions say now, to put it next to what they said when they were answered.
+// From the content it only takes, if it is there, what the questions say now, to put it next to what they said when they were answered,
+// and which identifiers they had.
 
 const CHANGES_AT_ONCE = 1000;
 
@@ -32,8 +33,6 @@ const sections: readonly { title: string; field: StudyState["field"] }[] = [
   { title: "Actividades", field: "activity" }, { title: "Lecturas", field: "reading" }, { title: "Conceptos", field: "understanding" },
 ];
 
-/** What these typed references are called now, if the content is there to say it. */
-type TitlesNow = (references: readonly string[]) => readonly Title[];
 
 /** Writes the export in a new folder. */
 export function exportStudy({ dataDirectory, folder: typed }: { dataDirectory: string; folder: string }): void {
@@ -60,7 +59,7 @@ export function exportStudy({ dataDirectory, folder: typed }: { dataDirectory: s
       const content = contentIn(dataDirectory);
       const personal = PersonalStore.open(copy, Date.now);
       try {
-        writeExport(personal, (references) => titlesIn(content, references), total, partial);
+        writeExport(personal, content, total, partial);
       } finally {
         personal.close();
         content?.close();
@@ -86,7 +85,7 @@ function contentIn(dataDirectory: string): ContentStore | undefined {
   }
 }
 
-function writeExport(personal: PersonalStore, titlesNow: TitlesNow, total: number, folder: string): void {
+function writeExport(personal: PersonalStore, content: ContentStore | undefined, total: number, folder: string): void {
   let last: JournalEntry | undefined;
   const history = join(folder, "historial.jsonl");
   writeFileSync(history, "");
@@ -98,7 +97,7 @@ function writeExport(personal: PersonalStore, titlesNow: TitlesNow, total: numbe
     last = page.at(-1);
   }
   writeFileSync(join(folder, "progreso.md"), progress(personal));
-  writeFileSync(join(folder, "escritos.md"), writings(personal, titlesNow));
+  writeFileSync(join(folder, "escritos.md"), writings(personal, content));
   writeFileSync(join(folder, "LEEME.md"), guide(total, last));
 }
 
@@ -119,7 +118,9 @@ function progress(personal: PersonalStore): string {
     const where = successor === null ? "nada, porque se retiró" : `**${titleOf(titles, successor)}** \`${successor}\``;
     return `- **${titleOf(titles, reference)}**: lo anotado ${value.decision === "accepted" ? "vale" : "no vale"} para ${where} (${timeOf(record)}). \`${reference}\``;
   });
-  const sessions = references.flatMap((reference) => sessionDetails.flatMap((detail) => personal.sessionsOf([reference], detail))).flatMap((record) => {
+  const answers = firstOpenings(personal);
+  const sessions = references.flatMap((reference) =>
+    [...judgedDetails.flatMap((detail) => personal.sessionsOf([reference], detail)), ...answers.get(reference) ?? []]).flatMap((record) => {
     const { state, titles } = record;
     const said = sayDetail(state, titles);
     return said === undefined ? [] : [`- **${titleOf(titles, state.reference)}**: ${said} (${timeOf(record)}). \`${state.reference}\``];
@@ -142,6 +143,7 @@ function sayDetail(state: SessionState, titles: readonly Title[]): string | unde
     case "outcome": return state.value.outcome === "understood" ? "lo entendí" : "quiero repasarlo";
     case "recall": return state.value.remembered ? "lo recordé" : "no lo recordé";
     case "practice": return state.value.way === "aloud" ? "lo dije en voz alta" : "lo hice en papel";
+    case "answer": return "vi la respuesta";
   }
 }
 
@@ -149,23 +151,41 @@ function sayPlace({ where, page, passage }: PlaceValue, titles: readonly Title[]
   return [titleOf(titles, where), ...(page === undefined ? [] : [`página ${page}`]), ...(passage === undefined ? [] : [`«${passage}»`])].join(", ");
 }
 
+/** The first time that each answer was opened, in a list with only that, or none if it was taken away. */
+function firstOpenings(personal: PersonalStore): ReadonlyMap<string, readonly Recorded<SessionState>[]> {
+  const groups = Map.groupBy(personal.openings(), ({ state }) => state.reference);
+  return new Map([...groups].map(([reference, all]) => [reference, all.filter(({ state }) => state.value !== null).slice(0, 1)]));
+}
+
 /** What these typed references are called now. Nothing when the content is missing or cannot be read. */
 function titlesIn(content: ContentStore | undefined, references: readonly string[]): readonly Title[] {
   return orUndefined(() => [...content?.titlesOf(references) ?? []].map(([reference, title]) => ({ reference, title }))) ?? [];
 }
 
-function writings(personal: PersonalStore, titlesNow: TitlesNow): string {
+function writings(personal: PersonalStore, content: ContentStore | undefined): string {
   const texts = personal.writingsOf(personal.referencesWithTexts());
-  const wordings = personal.wordingsOf(texts.filter(({ state }) => askerOf(state.reference) !== undefined).map(({ changeId }) => changeId));
+  const answering = texts.filter(({ state }) => askerOf(state.reference) !== undefined).map(({ changeId }) => changeId);
+  const wordings = personal.wordingsOf(answering);
+  const times = personal.timesOf(answering);
+  const answers = firstOpenings(personal);
+  const lineage = orUndefined(() => (content?.isAvailable() ? content.lineage() : undefined));
   const groups = [...Map.groupBy(texts, ({ state }) => state.reference)].map(([reference, group]) => {
-    const now = titlesNow([reference, askerOf(reference) ?? reference]);
+    const now = titlesIn(content, [reference, askerOf(reference) ?? reference]);
     // Without the content, or if it no longer has it, what was in view the last time.
     const titles = now.some((title) => title.reference === reference) ? now : personal.lastTitles(reference)?.titles ?? [];
     const asked = titles.find((title) => title.reference === reference)?.title;
     // Versions of a text come from the same first change.
     const versions = Map.groupBy(group, ({ firstSource }) => firstSource);
-    return [`## ${titleOf(titles, reference)}\n\n\`${reference}\`\n`, ...group.map((text) =>
-      writing(text, versions.get(text.firstSource) ?? [], saysOtherwise(wordings.get(text.changeId) ?? [], asked)))].join("\n");
+    const [answer] = answers.get(reference) ?? [];
+    // Under another identifier it could be the same answer, or not.
+    const ancestors = orUndefined(() => lineage?.ancestorsOf(reference));
+    const isAnswerSure = ancestors !== undefined
+      && !ancestors.flatMap((old) => answers.get(old) ?? []).some(({ occurredAt }) => occurredAt < (answer?.occurredAt ?? 0));
+    return [`## ${titleOf(titles, reference)}\n\n\`${reference}\`\n`, ...group.map((text) => {
+      const written = times.get(text.changeId);
+      const order = answer === undefined || written === undefined || !isAnswerSure ? [] : [`${sayOrder(written, answer.occurredAt)} La vi por primera vez el ${timeOf(answer)}.\n`];
+      return writing(text, versions.get(text.firstSource) ?? [], saysOtherwise(wordings.get(text.changeId) ?? [], asked), order);
+    })].join("\n");
   });
   return ["# Escritos\n", ...(groups.length === 0 ? ["Nada escrito.\n"] : groups)].join("\n");
 }
@@ -175,7 +195,13 @@ function saysOtherwise(wordings: readonly Wording[], now: string | undefined): r
   return wordings.every(({ title, isSure }) => isSure && title === now) ? [] : wordings;
 }
 
-function writing(text: RecordedWriting, versions: readonly RecordedWriting[], asked: readonly Wording[]): string {
+function sayOrder({ begun, changed }: TextTimes, seen: number): string {
+  if (changed < seen) return "Lo escribí antes de ver la respuesta.";
+  if (begun === null) return "Lo cambié después de ver la respuesta.";
+  return begun < seen ? "Lo empecé antes de ver la respuesta y lo cambié después." : "Lo escribí después de ver la respuesta.";
+}
+
+function writing(text: RecordedWriting, versions: readonly RecordedWriting[], asked: readonly Wording[], order: readonly string[]): string {
   const { state: { value }, titles } = text;
   const which = versions.length < 2 ? "" : ` (versión ${versions.indexOf(text) + 1} de ${versions.length})`;
   const heading = `### ${kindNames[value.kind]}${value.kind === "doubt" && value.resolved ? " resuelta" : ""}, ${timeOf(text)}${which}\n`;
@@ -185,7 +211,7 @@ function writing(text: RecordedWriting, versions: readonly RecordedWriting[], as
   const question = asked.length === 0 ? [] : [`Lo que decía la pregunta:\n\n${lines.join("\n")}\n`];
   // As a quotation, so that a heading in the text of the learner is not taken for one of this file.
   const quoted = value.text.split(/\r?\n/).map((line) => (line === "" ? ">" : `> ${line}`)).join("\n");
-  return [heading, ...where, ...question, `${quoted}\n`].join("\n");
+  return [heading, ...where, ...question, ...order, `${quoted}\n`].join("\n");
 }
 
 function guide(total: number, last: JournalEntry | undefined): string {
@@ -206,6 +232,8 @@ Leer, terminar una actividad, cómo me fue en ella y comprender un concepto se a
 Al lado de cada título está su identificador en el contenido, como \`part:obra/edición/capítulo\`. El título es el que tenía cuando lo
 anoté. Lo que se pregunta es su propio título, después del de su actividad. En \`escritos.md\`, arriba de cada grupo está lo que la pregunta dice
 ahora y, si decía otra cosa cuando escribí, también eso. «No es seguro» es que no se sabe si yo tenía esas palabras a la vista.
+
+En cada texto dice si lo escribí antes o después de ver la respuesta, sólo si quedó anotado que la abrí. Si no dice nada, no se sabe.
 
 ## Campos del historial
 
