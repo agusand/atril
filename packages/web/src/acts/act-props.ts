@@ -12,8 +12,8 @@ export interface ActProps {
   linkTo: (act: Act) => Link;
   /** Opens another activity where the person left it. */
   linkToStep: (activity: string) => Link;
-  /** What comes after this activity, or null at the end. */
-  nextTitle: string | null;
+  /** Where to go on after closing this activity: the same step that the home proposes. Null when nothing is left. */
+  next: StudySession | null;
   /** Goes on the title of the act, which takes the focus when the act changes. */
   title: RefObject<HTMLHeadingElement | null>;
 }

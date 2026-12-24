@@ -27,6 +27,7 @@
     "@fontsource-variable/alegreya": "^5.3.1",
     "@fontsource/alegreya-sans": "^5.3.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "server": "0.1.0"
   }
 }

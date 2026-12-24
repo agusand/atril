@@ -248,7 +248,7 @@ export const texts = {
     nothing: "Esta vez no escribiste nada.",
     onlyRead: "Esta vez leíste, sin escribir.",
     next: "Lo que sigue",
-    last: (stage: string) => `Es el último paso de ${stage}.`,
+    last: "Terminaste todos los pasos que hay por ahora.",
     optional: "Si te quedaste con ganas",
     exercise: (name: string) => `Hay un ejercicio, «${name}». Todavía no se puede abrir acá.`,
     reopen: "Volver a este paso",

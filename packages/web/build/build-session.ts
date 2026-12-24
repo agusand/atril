@@ -9,7 +9,6 @@ import { passages, renderBlock, renderInline } from "./markdown.ts";
 export interface Surroundings {
   place: StudySession["place"];
   optional: boolean;
-  next: string | null;
   steps: ReadonlySet<string>;
   /** The colour of the cover of a book, the same in every step. */
   coverOf: (title: string) => number;
@@ -41,7 +40,6 @@ export function buildSession(content: Content, activity: Activity, around: Surro
     criteria: (activity.understandingCriteria ?? []).map(renderInline),
     debrief: passages(activity.debrief ?? ""),
     after: {
-      next: around.next,
       optional: resources.filter(({ role }) => role === "supplementary").map((resource) => {
         const { work, edition } = editionOf(content, resource.edition);
         return { name: work.title, note: renderInline(resource.note ?? ""), url: edition.url ?? null };

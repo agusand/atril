@@ -21,7 +21,7 @@ before(async () => {
 });
 
 const after = (...events: readonly SessionEvent[]): SessionState =>
-  events.reduce((state, event) => advance(session, state, event), startSession(session));
+  events.reduce((state, event, i) => advance(session, state, event, i + 1), startSession(session));
 const page = (number: number): string => placesOf(session)[number - 34] ?? "";
 
 describe("a study session", () => {
@@ -35,6 +35,8 @@ describe("a study session", () => {
     assert.deepEqual(after({ type: "confirm", about: free }).confirmed, []);
     const confirmed = after({ type: "write", about: free, text: " la uniforme " }, { type: "confirm", about: free });
     assert.deepEqual([confirmed.written[free], confirmed.confirmed], ["la uniforme", [free]]);
+    assert.equal(confirmed.writtenAt[free], 2);
+    assert.equal(after({ type: "write", about: free, text: "la uniforme" }, { type: "confirm", about: free }).writtenAt[free], 1);
     assert.equal(advance(session, confirmed, { type: "write", about: free, text: "otra" }), confirmed);
     assert.deepEqual(advance(session, confirmed, { type: "revise", about: free }).confirmed, []);
     const onPaper = after({ type: "confirm", about: force, onPaper: true });
@@ -65,8 +67,8 @@ describe("a study session", () => {
 
   it("keeps one doubt for each place, in the order of the reading, and forgets an empty one", () => {
     const state = after({ type: "doubt", place: page(41), text: "x" }, { type: "doubt", place: page(36), text: "y" }, { type: "doubt", place: page(41), text: "z" });
-    assert.deepEqual(state.doubts, [{ place: page(36), text: "y" }, { place: page(41), text: "z" }]);
-    assert.deepEqual(advance(session, state, { type: "doubt", place: page(36), text: " " }).doubts, [{ place: page(41), text: "z" }]);
+    assert.deepEqual(state.doubts, [{ place: page(36), text: "y", at: 2 }, { place: page(41), text: "z", at: 3 }]);
+    assert.deepEqual(advance(session, state, { type: "doubt", place: page(36), text: " " }).doubts, [{ place: page(41), text: "z", at: 3 }]);
     assert.deepEqual(after({ type: "doubt", place: "nowhere", text: "x" }).doubts, []);
   });
 
@@ -84,7 +86,20 @@ describe("a study session", () => {
     assert.equal(advance(session, judged, { type: "judge", judgement: "understood" }).judgement, null);
     assert.equal(advance(session, read, { type: "reopen" }).closed, false);
     assert.equal(advance(session, read, { type: "go-to", place: page(44) }).closed, false);
-    assert.deepEqual(advance(session, read, { type: "start-again" }), startSession(session));
+  });
+
+  it("starts again without losing what was written: it goes with what was written before", () => {
+    const state = after({ type: "write", about: free, text: "a" }, { type: "doubt", place: page(36), text: "b" }, { type: "judge", judgement: "review" }, { type: "start-again" });
+    const { earlier, ...rest } = state;
+    const { earlier: _none, ...fresh } = startSession(session);
+    assert.deepEqual(rest, fresh);
+    assert.deepEqual(earlier, [{ about: free, text: "a", at: 1 }, { about: page(36), text: "b", at: 2 }]);
+    const again = [{ type: "write", about: free, text: "c" }, { type: "start-again" }] as const;
+    assert.deepEqual(again.reduce((now, event) => advance(session, now, event, 9), state).earlier.map(({ text }) => text), ["a", "b", "c"]);
+    // The text of another device can be later than the one that this browser goes on with.
+    const written = after({ type: "write", about: free, text: "mine" });
+    const both = { ...written, writtenAt: { [free]: 3 }, others: [{ id: "x", about: free, text: "later", at: 5 }] };
+    assert.deepEqual(advance(session, both, { type: "start-again" }, 9).earlier.map(({ at }) => at), [3, 5]);
   });
 
   it("says when each act gave what it is for", () => {

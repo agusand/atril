@@ -77,7 +77,6 @@ export function App({ programs }: { programs: readonly Program[] }): JSX.Element
   };
   const toHome = linkTo(HOME, "back");
   const toRoute = linkTo(ROUTE, place === "home" ? "forward" : "back");
-  const following = stepsOf(programs).find(({ activity }) => activity === session?.after.next);
 
   if (session === undefined || act === null) {
     if (program === undefined) return <></>;
@@ -101,6 +100,7 @@ export function App({ programs }: { programs: readonly Program[] }): JSX.Element
   const Shown = screens[act];
   const state = sessionOf(session, studies);
   const dispatch = (event: SessionEvent): void => record({ session, event });
+  const following = program === undefined ? null : nextStep(stepsOf([program]), studies, session.activity)?.step ?? null;
   const linkToAct: ActProps["linkTo"] = (target) => {
     const acts = actsOf(session);
     return linkTo(addressOf(session, target), acts.indexOf(target) < acts.indexOf(act) ? "back" : "forward");
@@ -110,9 +110,9 @@ export function App({ programs }: { programs: readonly Program[] }): JSX.Element
       <title>{`${texts.acts[act]}. ${session.title} · ${texts.brand}`}</title>
       <Header key={session.activity} session={session} title={session.title} toHome={toHome} toRoute={toRoute} mood={mood} onSwitchMood={switchMood} />
       <Screen id={address}>
-        <Shown session={session} state={state} dispatch={dispatch} linkTo={linkToAct} linkToStep={linkToStep} nextTitle={following?.title ?? null} title={title} />
+        <Shown session={session} state={state} dispatch={dispatch} linkTo={linkToAct} linkToStep={linkToStep} next={following} title={title} />
       </Screen>
-      <Ledge session={session} state={state} act={act} dispatch={dispatch} linkTo={linkToAct} linkToStep={linkToStep} nextPosition={following?.place.position ?? null} toHome={toHome} />
+      <Ledge session={session} state={state} act={act} dispatch={dispatch} linkTo={linkToAct} linkToStep={linkToStep} next={following} toHome={toHome} />
     </div>
   );
 }

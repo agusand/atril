@@ -5,10 +5,8 @@ import { actsOf, isDone, type Act } from "../study/acts.ts";
 import { texts } from "../texts.ts";
 import { nameOfPlace } from "./places.ts";
 
-interface Props extends Omit<ActProps, "title" | "nextTitle"> {
+interface Props extends Omit<ActProps, "title"> {
   act: Act;
-  /** Of the next step in its own stage, where the numbers start again. */
-  nextPosition: number | null;
   toHome: Link;
 }
 
@@ -36,12 +34,11 @@ export function Ledge(props: Props): JSX.Element {
 }
 
 /** The last act has the way out of the session: first to close it, and then to the next step. */
-function WayOut({ session, state, dispatch, linkToStep, nextPosition, toHome }: Props): JSX.Element {
-  const { next } = session.after;
+function WayOut({ session, state, dispatch, linkToStep, next, toHome }: Props): JSX.Element {
   if (!state.closed) {
     return <button type="button" className="go" data-ready onClick={() => dispatch({ type: "close" })}>{texts.terminar.close(nameOfPlace(session, state.place))}</button>;
   }
-  return next === null || nextPosition === null
+  return next === null
     ? <a className="go" data-lead {...toHome}>{texts.toHome}</a>
-    : <a className="go" data-lead {...linkToStep(next)}>{texts.nextStep(nextPosition)}</a>;
+    : <a className="go" data-lead {...linkToStep(next.activity)}>{texts.nextStep(next.place.position)}</a>;
 }

@@ -59,11 +59,11 @@ function Stopping({ session, state, dispatch, title }: ActProps): JSX.Element {
   );
 }
 
-function Closed({ session, state, dispatch, linkTo, linkToStep, nextTitle, title }: ActProps): JSX.Element {
+function Closed({ session, state, dispatch, linkTo, linkToStep, next, title }: ActProps): JSX.Element {
   const { place, judgement } = state;
   const name = nameOfPlace(session, place);
   const back = linkTo(actsOf(session).includes("leer") ? "leer" : actsOf(session)[0] ?? "terminar");
-  const { next, optional, exercises } = session.after;
+  const { optional, exercises } = session.after;
   return (
     <article className="sheet folded closed arriving">
       <div>
@@ -72,8 +72,8 @@ function Closed({ session, state, dispatch, linkTo, linkToStep, nextTitle, title
         <Stayed session={session} state={state} />
       </div>
       <div className="onward">
-        {next === null && <p className="lead">{words.last(session.place.stage)}</p>}
-        {next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...linkToStep(next)}>{nextTitle} <Icon name="forward" /></a></p></section>}
+        {next === null && <p className="lead">{words.last}</p>}
+        {next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...linkToStep(next.activity)}>{next.title} <Icon name="forward" /></a></p></section>}
         {(optional.length > 0 || exercises.length > 0) && <section><h2>{words.optional}</h2>
           {optional.map(({ name: work, note, url }) => <p key={work}>{url === null ? <strong lang="en">{work}</strong> : <a href={url} rel="noreferrer" lang="en">{work}</a>}. <Rich as="span" html={note} /></p>)}
           {exercises.map((exercise) => <p key={exercise}>{words.exercise(exercise)}</p>)}

@@ -18,7 +18,7 @@ before(async () => {
   hamilton = get(built.sessions, "variational.hamilton-principle");
 });
 const doing = (session: StudySession, ...events: readonly SessionEvent[]): Studies =>
-  events.reduce<Studies>((studies, event) => advanceStudies(session, studies, event), {});
+  events.reduce<Studies>((studies, event, i) => advanceStudies(session, studies, event, i + 1), {});
 const close: SessionEvent = { type: "close" };
 
 describe("the home", () => {
@@ -67,28 +67,34 @@ describe("the home", () => {
     assert.deepEqual(standingOf(steps, two, first.activity), { kind: "next", step: third, closed: first });
   });
 
-  it("brings back the doubt that is further on in the reading, also from a step already closed", () => {
+  it("brings back the latest doubt, wherever it is in the reading, also from a step already closed", () => {
     const [here, there] = [placesOf(hamilton)[2] ?? "", placesOf(hamilton)[5] ?? ""];
     const doubt = (place: string, text: string): SessionEvent => ({ type: "doubt", place, text });
-    const studies = doing(hamilton, doubt(there, "segunda"), doubt(here, "primera"), close);
+    const studies = doing(hamilton, doubt(there, "primera"), doubt(here, "última"), close);
+    assert.deepEqual(threadToPickUp(steps, studies), { step: hamilton, place: here, text: "última" });
+    assert.equal(threadToPickUp(steps, {}), null);
     const following = steps[steps.indexOf(hamilton) + 1];
     assert.ok(following !== undefined);
-    assert.deepEqual(threadToPickUp(steps, studies, following), { step: hamilton, place: there, text: "segunda" });
-    assert.equal(threadToPickUp(steps, {}, hamilton), null);
-    assert.equal(threadToPickUp(steps, doing(following, doubt(placesOf(following)[0] ?? "", "de más adelante")), hamilton), null);
+    const later = advanceStudies(following, studies, doubt(placesOf(following)[0] ?? "", "después"), 99);
+    assert.equal(threadToPickUp(steps, later)?.step, following);
   });
 
   it("without a doubt brings back the last thing written, without a place", () => {
     const write = (about: string, text: string): SessionEvent => ({ type: "write", about, text });
     const [first, second] = hamilton.prompts.try.map(({ reference }) => reference);
-    const studies = doing(hamilton, write(first ?? "", "una"), write(second ?? "", "otra"));
-    assert.deepEqual(threadToPickUp(steps, studies, hamilton), { step: hamilton, place: null, text: "otra" });
+    const studies = doing(hamilton, write(first ?? "", "una"), write(second ?? "", "otra"), write(first ?? "", "una más"));
+    assert.deepEqual(threadToPickUp(steps, studies), { step: hamilton, place: null, text: "una más" });
   });
 
-  it("says what comes after a step", () => {
+  it("says what comes after a step, without the ones already closed", () => {
     const at = steps.indexOf(hamilton);
-    assert.deepEqual(comingAfter(steps, hamilton), steps.slice(at + 1, at + 3));
-    assert.deepEqual(comingAfter(steps, get(new Map(steps.map((step) => [step.activity, step])), steps.at(-1)?.activity ?? "")), []);
+    assert.deepEqual(comingAfter(steps, {}, hamilton), steps.slice(at + 1, at + 3));
+    const [following] = steps.slice(at + 1);
+    assert.ok(following !== undefined);
+    assert.deepEqual(comingAfter(steps, doing(following, close), hamilton), steps.slice(at + 2, at + 4));
+    const last = steps.at(-1);
+    assert.ok(last !== undefined);
+    assert.deepEqual(comingAfter(steps, {}, last), []);
   });
 });
 

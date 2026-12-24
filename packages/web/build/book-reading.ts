@@ -34,7 +34,8 @@ export function bookReading(content: Content, activity: Activity, resources: rea
         else leaves[shared] = { id: `${resource.edition}/p${page}`, section: at, page, ends: sections[leaves[shared]?.section ?? at]?.number || null };
       }
       const start = first ?? leaves.length;
-      sections.push({ book: books.length - 1, number: part.number ?? "", title: part.title ?? "", from: start, to: start });
+      const reference = resource.parts === undefined ? `edition:${resource.edition}` : `part:${resource.edition}/${part.id}`;
+      sections.push({ reference, book: books.length - 1, number: part.number ?? "", title: part.title ?? "", from: start, to: start });
       return { part, at };
     });
     return { resource, edition, sections: own, from, to: leaves.length - 1 };

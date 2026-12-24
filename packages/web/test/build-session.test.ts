@@ -41,20 +41,19 @@ function askedOn(session: StudySession, page: number): string[] {
 }
 
 describe("the unit as sessions", () => {
-  it("has the eight steps in the order of the route, each with what comes next", () => {
+  it("has the eight steps in the order of the route, each with its place", () => {
     assert.deepEqual([...sessions.keys()], [
       "functionals-and-first-variation", "euler-equation", "several-functions-and-constraints", "hamilton-principle",
       "goldstein-constraints", "symmetries-and-energy", "noether-theorem", "unit-closing",
     ].map(v));
     const hamilton = get(sessions, v("hamilton-principle"));
     assert.deepEqual(hamilton.place, { stage: [...content.programs.values()][0]?.route?.stages[0]?.title, position: 4, steps: 8 });
-    assert.equal(hamilton.after.next, v("goldstein-constraints"));
     assert.deepEqual(hamilton.after.optional.map(({ name }) => name), [content.works.get("gray-taylor-when-action-is-not-least")?.title]);
     const last = get(sessions, v("unit-closing"));
-    assert.deepEqual([last.after.next, last.optional], [null, true]);
+    assert.equal(last.optional, true);
   });
 
-  it("goes on from the last step of a stage to the first of the next one, where the numbers start again", () => {
+  it("counts the steps of each stage by itself", () => {
     const [program] = content.programs.values();
     const [stage] = program?.route?.stages ?? [];
     assert.ok(program !== undefined && stage?.steps !== undefined);
@@ -62,8 +61,8 @@ describe("the unit as sessions", () => {
     const split = sessionsOf({ ...content, programs: new Map([[program.id, { ...program, route: { stages } }]]) }).sessions;
     const last = get(split, v("several-functions-and-constraints"));
     assert.deepEqual([last.place.position, last.place.steps], [3, 3]);
-    assert.equal(last.after.next, v("hamilton-principle"));
-    assert.equal(get(split, last.after.next ?? "").place.position, 1);
+    assert.deepEqual([...split.keys()], [...sessions.keys()]);
+    assert.equal(get(split, v("hamilton-principle")).place.position, 1);
   });
 
   it("gives each one only the acts for which it has something", () => {
@@ -120,6 +119,11 @@ describe("a reading with the book on the desk", () => {
     assert.deepEqual(omitted.map(({ section, html }) => [section, html]), [["5", renderInline(note ?? "")]]);
     assert.deepEqual(on(get(sessions, v("euler-equation")), 25).map(({ kind }) => kind), []);
     assert.deepEqual(on(get(sessions, v("several-functions-and-constraints")), 38).filter(({ kind }) => kind === "omitted").map(({ section }) => section), ["10", "11"]);
+  });
+
+  it("knows what each section is in the catalogue, to record how far one read", () => {
+    const { sections } = bookOf(get(sessions, v("hamilton-principle")));
+    assert.deepEqual(sections.map(({ reference }) => reference), (content.activities.get(v("hamilton-principle"))?.resources?.[0]?.parts ?? []).map((part) => `part:goldstein-classical-mechanics/third/${part}`));
   });
 
   it("says which section ends on the page where another begins", () => {

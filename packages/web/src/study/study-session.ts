@@ -34,7 +34,7 @@ export interface StudySession {
   deliverables: readonly Html[];
   criteria: readonly Html[];
   debrief: readonly Passage[];
-  after: { next: string | null; optional: readonly { name: string; note: Html; url: string | null }[]; exercises: readonly string[] };
+  after: { optional: readonly { name: string; note: Html; url: string | null }[]; exercises: readonly string[] };
   reference: {
     objectives: readonly Html[];
     prerequisites: readonly { name: Html; relation: Relation; note: Html; step: string | null }[];
@@ -103,7 +103,8 @@ export interface Span { from: number; to: number }
  * on the page, when another one begins there.
  */
 export interface Leaf { id: string; section: number; page: number | null; ends: string | null }
-export interface Section extends Span { book: number; number: string; title: string }
+/** `reference` is what it is in the catalogue, to record how far one read. */
+export interface Section extends Span { reference: string; book: number; number: string; title: string }
 export interface Book { title: string; authors: readonly string[]; edition: string; note: Html; cover: number }
 
 export interface Remark extends Span {

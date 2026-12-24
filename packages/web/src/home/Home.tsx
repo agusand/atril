@@ -31,8 +31,8 @@ export function Home({ program, studies, last, linkToStep, toSteps, title }: Hom
   const standing = standingOf(steps, studies, last);
   const { step, closed } = standing;
   const current = step ?? closed;
-  const thread = current === null ? null : threadToPickUp(steps, studies, current);
-  const after = step === null ? [] : comingAfter(steps, step);
+  const thread = threadToPickUp(steps, studies);
+  const after = step === null ? [] : comingAfter(steps, studies, step);
   return (
     <div className="home" data-book={step?.reading?.kind === "book" || undefined}>
       {step !== null && <OnTheLedge step={step} studies={studies} />}

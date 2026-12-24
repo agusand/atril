@@ -34,7 +34,7 @@ export function buildPrograms(content: Content, warn: (message: string) => void,
           if (activity === undefined) throw new Error(`The program "${program.id}" has a step "${id}" that does not exist.`);
           return buildSession(content, activity, {
             place: { stage: title, position: i + 1, steps: steps.length },
-            optional, next: route[route.indexOf(id) + 1] ?? null, steps: new Set(route), coverOf, warn,
+            optional, steps: new Set(route), coverOf, warn,
           });
         }),
       })),

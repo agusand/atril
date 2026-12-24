@@ -29,25 +29,19 @@ export function pendingOf(session: StudySession, studies: Studies): Act[] {
 /** Something that the person wrote. `place` is where the doubt came up, or null when it is not a doubt. */
 export interface Thread { step: StudySession; place: string | null; text: string }
 
-/**
- * What to pick up again: in this step, or in the nearest one before it, the doubt that is further on in the reading. If
- * nobody doubted, the last question that began to be answered.
- */
-export function threadToPickUp(steps: readonly StudySession[], studies: Studies, current: StudySession): Thread | null {
-  const before = steps.slice(0, steps.indexOf(current) + 1).reverse();
-  for (const step of before) {
-    const doubt = studies[step.activity]?.doubts.at(-1);
-    if (doubt !== undefined) return { step, ...doubt };
-  }
-  for (const step of before) {
-    const text = Object.values(studies[step.activity]?.written ?? {}).at(-1);
-    if (text !== undefined) return { step, place: null, text };
-  }
-  return null;
+/** What to pick up again in a program: the latest doubt. If nobody doubted, the last text that was written. */
+export function threadToPickUp(steps: readonly StudySession[], studies: Studies): Thread | null {
+  const among = (textsOf: (step: StudySession) => (Omit<Thread, "step"> & { at: number })[]): Thread | null => {
+    const latest = steps.flatMap((step) => textsOf(step).map((text) => ({ step, ...text }))).sort((a, b) => b.at - a.at)[0];
+    return latest === undefined ? null : { step: latest.step, place: latest.place, text: latest.text };
+  };
+  return among(({ activity }) => [...studies[activity]?.doubts ?? []]) ?? among(({ activity }) => {
+    const { written = {}, writtenAt = {} } = studies[activity] ?? {};
+    return Object.entries(written).map(([about, text]) => ({ place: null, text, at: writtenAt[about] ?? 0 }));
+  });
 }
 
-/** The next two steps, to know where this goes. */
-export function comingAfter(steps: readonly StudySession[], current: StudySession): StudySession[] {
-  const at = steps.indexOf(current);
-  return steps.slice(at + 1, at + 3);
+/** The next two steps that are not closed, to know where this goes. */
+export function comingAfter(steps: readonly StudySession[], studies: Studies, current: StudySession): StudySession[] {
+  return steps.slice(steps.indexOf(current) + 1).filter((step) => progressOf(step, studies) !== "closed").slice(0, 2);
 }
