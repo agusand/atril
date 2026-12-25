@@ -190,7 +190,7 @@ Lo publican sus autores o su editorial. **No hace falta bajar nada antes:** cada
 |---|---|---|
 | 16 | Silbar y Reddy, estrellas de neutrones | [arXiv](https://arxiv.org/abs/nucl-th/0309041) |
 | 16 | Buonanno, y Flanagan y Hughes, ondas gravitacionales | arXiv: [una](https://arxiv.org/abs/0709.4682) y [otros](https://arxiv.org/abs/gr-qc/0501041) |
-| 16 | Baumann, notas de *Cosmology* | [Universidad de Ámsterdam](http://cosmology.amsterdam/education/cosmology/) |
+| 16 | Baumann, notas de *Cosmology*. Guardá el archivo: está en un Dropbox | [Universidad de Ámsterdam](http://cosmology.amsterdam/education/cosmology/) |
 | 16 y 20 | Reall, *Black Holes* | [su sitio](https://www.damtp.cam.ac.uk/user/hsr1000/teaching.html) |
 | 16 | Witten, *Light Rays, Singularities, and All That* | [arXiv](https://arxiv.org/abs/1901.03928) |
 | 16 | Tres artículos sobre lo que se midió | [lecturas con fecha](current-readings.md#para-leer-en-e16) |

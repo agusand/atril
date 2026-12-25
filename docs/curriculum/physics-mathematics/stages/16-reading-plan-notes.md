@@ -4,10 +4,21 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-16-18.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los diez problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: el cuarto de la fase 5, el cuarto de la 7 y el cuarto de la 10.
+- **«Lo que tenés que saber al terminar»** (S24) sigue las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe buscó puntos que adelantaran un problema y no encontró ninguno. Los que se cambiaron no los revisó nadie.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E16 y conocimiento general. De los textos se miraron por dentro sólo los lugares que dice este documento.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 73 lecturas, con los mismos números.
+
+| Punto | Qué se hizo |
+|---|---|
+| 4, el archivo de Baumann | Bajó bien al corregir este plan. La página enlaza el curso entero y los capítulos sueltos, y todo está en el mismo Dropbox. El plan dice cómo seguir con Tong, *Cosmo*. **Tong no hace la cuenta de cuánta materia oscura queda:** se buscó en su texto |
+| Dudas | Tong, *Cosmo*, 3.2.1 define lo que usa |
+| Puntos | Los tres cambios. El de la fase 1 era falso para una enana blanca |
+| Problemas 3 y 6 | Rehechos: ver abajo |
 
 ## Con qué libros se lee
 
@@ -71,7 +82,7 @@ El 24 y el 25 de diciembre de 2026. Los archivos se bajaron a un directorio temp
 | Flanagan y Hughes, versión 3, 2005 | [arXiv, gr-qc/0501041](https://arxiv.org/abs/gr-qc/0501041) | Secciones 1 a 7. La 2.2 separa la parte radiativa sin elegir gauge |
 | Buonanno, versión 1, 2007 | [arXiv, 0709.4682](https://arxiv.org/abs/0709.4682) | Todas las citadas. Métrica $(-,+,+,+)$ |
 | Blandford y Thorne, 13, 18, 26, 27 y 28 | [Caltech](http://www.pmaweb.caltech.edu/Courses/ph136/yr2012/), sólo por `http` | Índices de los cinco. Del 26 y el 27, las versiones 1226.2 y 1227.2 |
-| Baumann, notas | [Página del curso](http://cosmology.amsterdam/education/cosmology/), que enlaza el archivo | Todas las citadas. Métrica $(+,-,-,-)$. **La página sólo abrió por `http`, y el archivo está en un Dropbox del autor: si se cae, no hay copia oficial.** La dirección vieja de Cambridge da error 404 |
+| Baumann, notas | [Página del curso](http://cosmology.amsterdam/education/cosmology/), que enlaza el archivo | Todas las citadas. Métrica $(+,-,-,-)$. **La página sólo abrió por `http`, y el archivo está en un Dropbox del autor: si se cae, no hay copia oficial.** El plan pide guardarlo y dice con qué seguir. La dirección vieja de Cambridge da error 404 |
 | Baumann, el libro | [Primeras páginas, Cambridge](https://assets.cambridge.org/97811088/38078/frontmatter/9781108838078_frontmatter.pdf) | El índice entero, con secciones. Los capítulos 6 y 8, que la bibliografía tenía en B, quedan vistos |
 | Tong, *Cosmology* y *General Relativity* | [Uno](https://davidtong.org/pdfs/teaching/cosmology/cosmo.pdf) y [otro](https://davidtong.org/pdfs/teaching/general-relativity/gr.pdf) | Todas las citadas |
 | Wald, *General Relativity* | [Página del editor](https://press.uchicago.edu/ucp/books/book/chicago/G/bo5952261.html) | El índice, para comparar |
@@ -96,8 +107,7 @@ Los niveles y las fechas de [lecturas fechadas](../current-readings.md) coincide
   - si las notas de Baumann, 4 y 6, se siguen sin clase. Es la parte más áspera de la etapa;
   - si Blandford–Thorne 27.4 y 27.6 se leen sin sus capítulos 24 a 26;
   - si Reall 5.1 y 5.2 se entienden después de los diagramas de la etapa 9;
-  - si Reall 9.4 se sigue con sólo el resultado de la 8.3;
-  - si Tong, *Cosmo*, 3.2.1 se sigue viniendo de Baumann.
+  - si Reall 9.4 se sigue con sólo el resultado de la 8.3.
 - **Los permisos.** Nicholl y Andreoni llevan una licencia abierta. En los demás no se buscó una. La aplicación puede enlazarlos, no copiarlos.
 
 ## Para quien escriba los problemas
@@ -106,16 +116,16 @@ Lo que sigue es de memoria o de cuentas rápidas: hay que rehacerlo con una fuen
 
 | Fase | Cuidado |
 |---|---|
-| 1 | Dar la temperatura, la gravedad y la densidad de la fotosfera. La teoría de burbujas falla justo ahí: Blandford–Thorne 18.5 lo dice. Se busca el orden de magnitud: alrededor de un kilómetro por segundo, y una altura de escala de cien y pico de kilómetros. El ancho del grano sale de cuánto gas puede desviarse hacia el costado |
+| 1 | Dar la temperatura, la gravedad y la densidad de la fotosfera. La teoría de burbujas falla justo ahí: Blandford–Thorne 18.5 lo dice. Se busca el orden de magnitud: alrededor de un kilómetro por segundo, y una altura de escala de cien y pico de kilómetros. El ancho del grano sale de cuánto gas puede desviarse hacia el costado. Control: la altura de escala da unos 135 km. Si el gas sube a 2 km/s y se desvía hacia el costado casi a la velocidad del sonido, el grano sale de entre 1700 y 1900 km |
 | 2 | Pols 11.2.2 da la ley de enfriamiento y dibuja la curva: pedir la edad y sus errores. La cristalización y la vida previa de la estrella suman miles de millones de años. Datos del borde, con fuente |
-| 3 | El récord de giro es de 716 vueltas por segundo; dos masas solares, varios casos. El límite de giro de Newton hay que corregirlo por la deformación y la relatividad: dar el factor. Ningún púlsar tiene por qué cumplir las dos cosas a la vez: decir qué se supone |
+| 3 | El récord de giro es de 716 vueltas por segundo; dos masas solares, varios casos. El límite de giro de Newton hay que corregirlo por la deformación y la relatividad: dar el factor. Ningún púlsar tiene por qué cumplir las dos cosas a la vez: decir qué se supone. **Las dos medidas no pesan igual.** Con la cuenta de Newton, girar a 716 vueltas por segundo sólo descarta radios de más de 21 km, con 1,4 soles, o 24, con dos. Con la corrección habitual, de 14 a 18. Pesar dos soles descarta muchas más materias |
 | 4 | GW170817. La lectura 30 da la distancia, cerca de 40 Mpc, y los 1,7 segundos. La 29 (5.2.4) y la 51 (25.3.1) dan la constante de Hubble que sale. El problema tiene que partir de la frecuencia y la amplitud, no de los resultados. El ángulo de la órbita no se conoce y se confunde con la distancia. La galaxia tiene velocidad propia. El destello pudo salir después: dar un margen |
 | 5 | Baumann 3.3.4 dice para qué lado cambia el helio y da la potencia. Pedir el número y el error. Una familia más cambia la fracción cerca de un punto porcentual |
-| 6 | Tong no trata Press–Schechter: guiarlo, o dar la fórmula. El umbral es el 1,69 que sale en Tong 3.3.1. Dar la varianza a la escala del cúmulo. Un caso real, con su masa y su error; no elegir el más raro sin decirlo |
-| 7 | Baumann 6.5 ya hace el potencial cuadrático y sus números, y la 51 da el límite $r<0{,}036$: usar otro potencial. La energía sale del orden de $10^{16}$ GeV. Una cota no dice que las ondas no existan |
+| 6 | Ninguna lectura cuenta cuántos hay: dar la fórmula de Press y Schechter y pedir cuántas desviaciones hacen falta. Con Tong 3.2.5, que promedia en una esfera, y 3.3.1, de donde sale el umbral 1,69, alcanza. Dar la varianza a la escala del cúmulo. Un caso real, con su masa y su error; no elegir el más raro sin decirlo |
+| 7 | Baumann 6.5 ya hace el potencial cuadrático y sus números, y la 51 da el límite $r<0{,}036$: usar otro potencial. La energía sale del orden de $10^{16}$ GeV. Una cota no dice que las ondas no existan. Control: con $r<0{,}036$ da $1{,}4\times10^{16}$ GeV |
 | 8 | Sin gravedad es la bola de un minuto luz. Con expansión acelerada, hay un horizonte de sucesos; con carga, uno de Cauchy. Reall 6.4 cuenta la parte de las señales: no repetirla. Ningún agujero del cielo tiene carga apreciable |
 | 9 | En un universo plano, el rebote pide que falle la condición nula; en uno cerrado, alcanza con que falle la fuerte. Separar los casos. Witten 4.4 nombra a la inflación. El teorema de Hawking pide expansión mínima positiva y una superficie de Cauchy |
-| 10 | Reall 9.5 calcula el máximo sin giro, un 29 %. Lo propio es el giro y los datos de una señal real con sus errores. Las masas finales suelen salir de la misma teoría: para poner a prueba el teorema hay que medir el antes y el después por separado. Buscar un caso publicado |
+| 10 | Reall 9.5 calcula el máximo sin giro, un 29 %. Lo propio es el giro y los datos de una señal real con sus errores. Las masas finales suelen salir de la misma teoría: para poner a prueba el teorema hay que medir el antes y el después por separado. Buscar un caso publicado. Control, con los datos de la señal de 2015, de memoria (35,6 y 30,6 soles; quedan 63,1 con giro 0,69), y sin giro antes: el área sube un 56 %. Podían irse unos 15,6 soles y se fueron 3,1 |
 
 ## Dónde el plan se aparta de E16
 

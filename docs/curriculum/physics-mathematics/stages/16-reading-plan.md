@@ -31,7 +31,7 @@ Empezá por la [fase 1](#fase-1-el-gas-que-hierve): el libro de las estrellas de
 - **Silbar y Reddy:** [*Neutron Stars for Undergraduates*](https://arxiv.org/abs/nucl-th/0309041).
 - **Buonanno:** [*Gravitational Waves*](https://arxiv.org/abs/0709.4682), lecciones de Les Houches. **Flanagan y Hughes:** [*The basics of gravitational wave theory*](https://arxiv.org/abs/gr-qc/0501041).
 - **Blandford y Thorne:** [los capítulos que ya usaste en la etapa 12](http://www.pmaweb.caltech.edu/Courses/ph136/yr2012/). Del 27, la versión 1227.2.
-- **Baumann:** [página del curso, Universidad de Ámsterdam](http://cosmology.amsterdam/education/cosmology/). Bajá el archivo entero, *Lecture notes*.
+- **Baumann:** [página del curso, Universidad de Ámsterdam](http://cosmology.amsterdam/education/cosmology/). Bajá el archivo entero, *Lecture notes*. **Está en un Dropbox del autor: guardalo cuando empieces la fase 5.** Si un día no abre, [abajo](#si-se-cae-el-archivo-de-baumann) dice cómo seguir.
 - **Tong:** [*Cosmology*](https://davidtong.org/teaching/cosmology/) y [*General Relativity*](https://davidtong.org/teaching/general-relativity/). Acá, «*Cosmo*» y «*GR*».
 - **Reall:** [página de sus cursos, Cambridge](https://www.damtp.cam.ac.uk/user/hsr1000/teaching.html), *Part 3 Black Holes*. **Witten:** [en arXiv](https://arxiv.org/abs/1901.03928).
 - **Los tres con fecha** están enlazados en su lectura: 29, 30 y 51.
@@ -73,6 +73,10 @@ Empezá por la [fase 1](#fase-1-el-gas-que-hierve): el libro de las estrellas de
 | La letra $\rho$ | En Pols es masa por volumen. En Reall y Baumann, energía por volumen. Silbar y Reddy llaman $\epsilon$ a la energía |
 | La letra $\tau$ | En Baumann es un tiempo estirado con el universo, el «conforme», y no el del reloj |
 | El camino de luz que nadie le gana | Witten lo llama *prompt*. Reall habla del borde del futuro y de conjuntos *achronal* |
+
+### Si se cae el archivo de Baumann
+
+La etapa se puede terminar con Tong, *Cosmo*, que ya usás: el capítulo 2 en lugar de la fase 5; el 3, en lugar de la 6; la 1.5.3 y la 3.5, en lugar de la 7. Tong lo hace sin relatividad general y más despacio. Se pierden dos cosas: la cuenta de cuánta materia oscura queda, y las arrugas tratadas con la teoría de Einstein.
 
 ## Tus ediciones
 
@@ -120,7 +124,7 @@ Para las fases 8 a 10:
 - Decir qué fija la temperatura en el interior de una zona que hierve, aunque nadie tenga una teoría completa del hervor.
 - Decidir si una estrella comprimida de golpe vuelve o se derrumba, según cuánto responde su presión.
 - Distinguir el equilibrio de fuerzas del equilibrio de energía, y decir qué los rompe.
-- Decir por qué no se encuentra una estrella en equilibrio más fría que cierto límite.
+- Decir por qué una estrella de gas común que hierve entera, en equilibrio, no puede ser más fría que cierto límite.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -225,7 +229,7 @@ La etapa 9 dejó dicho que una estrella de neutrones existe. Acá se la calcula.
 
 ### Problema 3. El púlsar que gira demasiado rápido
 
-**Por escribir.** Hay púlsares que dan más de setecientas vueltas por segundo, y otros que pesan el doble que el Sol. ¿Qué tan grande puede ser algo que gira así sin romperse, y qué materias posibles quedan descartadas si las dos cosas son ciertas?
+**Por escribir.** Hay púlsares que dan más de setecientas vueltas por segundo, y otros que pesan el doble que el Sol. ¿Qué tan grande puede ser algo que gira así sin romperse? De las dos medidas, ¿cuál descarta más materias posibles? ¿Y a qué velocidad de giro empezaría a mandar la otra?
 Junta el límite de giro, la curva de masa y radio y la cota de la relatividad.
 
 ## Fase 4. Ondas con remitente
@@ -311,7 +315,7 @@ Junta el ritmo de la expansión, los neutrones que se quedan atrás y los neutri
 - Decir qué cantidad se queda quieta mientras la arruga es más grande que el horizonte, y qué se le pide.
 - Decir por qué la materia oscura pudo agruparse antes que la común.
 - Contar qué le pasa a un fotón entre que sale del plasma y llega, y qué deja eso en una mancha del cielo.
-- Decir cuándo una zona densa deja de expandirse con el resto y cae.
+- Decir cuándo una zona densa deja de expandirse y cae, y qué hay que saber para estimar qué tan rara es.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -338,7 +342,7 @@ Junta el ritmo de la expansión, los neutrones que se quedan atrás y los neutri
 
 ### Problema 6. El cúmulo que llegó demasiado temprano
 
-**Por escribir.** Se encuentra un cúmulo de galaxias enorme, cuando el universo tenía la mitad de su edad. ¿Es una rareza esperable o un problema para la teoría? ¿Cuántos así debería haber en todo el cielo?
+**Por escribir.** Se encuentra un cúmulo de galaxias enorme, cuando el universo tenía la mitad de su edad. ¿A cuántas desviaciones de lo común tuvo que estar esa zona para haber caído ya? Con la fórmula que cuenta cuántas hay así, que es un dato, ¿es una rareza esperable o un problema para la teoría?
 Junta el crecimiento de las arrugas, su estadística, el tamaño con que se las mira y el colapso.
 
 ## Fase 7. De dónde salieron las arrugas
@@ -390,7 +394,7 @@ En física: si sabés todo ahora, ¿sabés lo que viene?
 - Decir qué es una superficie de Cauchy, y dar un espacio-tiempo que no tenga ninguna.
 - Decir si entre dos sucesos hay un camino que dure más que todos los otros, y qué hay que suponer para asegurarlo.
 - Decir qué datos de un instante alcanzan para que la ecuación de Einstein siga sola, y por qué no se los puede elegir a gusto.
-- Decir qué hay del otro lado de un horizonte de Cauchy, y por qué se sospecha del que aparece en un agujero con carga.
+- Decir qué se deja de poder predecir después de un horizonte de Cauchy, y por qué se sospecha del que aparece en un agujero con carga.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|

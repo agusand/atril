@@ -4,10 +4,23 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-16-18.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los diez problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: el tercero de la fase 2, el segundo de la 7 y el quinto de la 9.
+- **«Lo que tenés que saber al terminar»** (S24) sigue las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe buscó puntos que adelantaran un problema y no encontró ninguno. Los que se cambiaron no los revisó nadie.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E17 y conocimiento general. De los textos se miraron por dentro sólo los lugares que dice este documento.
+
+## Qué se hizo con la revisión
+
+La numeración pasó de 72 lecturas a 71: la 59 y la 60 son una, y lo que sigue restó uno.
+
+| Punto | Qué se hizo |
+|---|---|
+| 1, Srednicki 47 | Confirmado: parte de $\{\gamma^\mu,\gamma^\nu\}=-2g^{\mu\nu}$, el signo contrario al de Littlejohn. Entra en la lectura 49 |
+| 2, Littlejohn 44 | Confirmado: la etapa 10 lee de la 1 a la 9. Quedan la 8, en repaso, la 10 y la 11 |
+| 3, el fotón sin masa | Confirmado: la fórmula (62.6) se da por buena y se prueba en el problema 68.1. Avisos en la 50 y la 55 |
+| ¿Alcanza Srednicki solo? | Para las cuentas. El plan dice qué ponen las lecturas 32 y 51, de Skinner, y cómo seguir si uno se traba en la fase 7 |
+| Dudas | Srednicki 45 y 57 escriben lo que usan de la 41, la 42 y la 56 |
+| Puntos | Los dos cambios. **El de la fase 8 no va como lo proponía el informe:** una línea sola da la suma de los dos anchos, no cuánto vive cada nivel. Lo dice Littlejohn al final de la 11 |
 
 ## Con qué libros se lee
 
@@ -17,11 +30,11 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 |---|---|---|
 | **Schwartz**, 1 a 24 | Sale del camino principal; es el optativo en papel. Lo reemplazan Tong, *QFT*, 2, 3, 5 y 6; Srednicki, secciones sueltas de 4 a 68; Skinner y Littlejohn | Tong termina antes de los lazos y lo dice en su 6.7. Srednicki sigue hasta el final de la electrodinámica |
 
-**Libros propios.** Ninguna lectura de 72. En el repaso, una sección de Zill–Shanahan.
+**Libros propios.** Ninguna lectura de 71. En el repaso, una sección de Zill–Shanahan.
 
 **El borrador de Srednicki.** El autor lo publica en su página de la universidad, como borrador previo a la imprenta. Pide no distribuirlo y enlazar la página: la aplicación no puede copiarlo. Tiene errores que el libro corrige. La [decisión 8](../decisions.md#8-demasiados-libros) lo había dejado afuera por repetir a Schwartz; ahora ocupa su lugar.
 
-**El costo.** Todo en pantalla y en inglés. Por fuente: Srednicki, 26 y una compartida con Liu; Tong, *QFT*, 24; Skinner, 7 y una compartida con Liu; Littlejohn, 5; Tong, *The Standard Model*, 2; Delamotte, 2; Olness y Scalise, Weinberg y los dos artículos con fecha, una cada uno. **Se cambia de signo de la métrica una vez en serio,** entre las fases 4 y 5.
+**El costo.** Todo en pantalla y en inglés. Por fuente: Srednicki, 26 y una compartida con Liu; Tong, *QFT*, 24; Skinner, 7 y una compartida con Liu; Littlejohn, 4; Tong, *The Standard Model*, 2; Delamotte, 2; Olness y Scalise, Weinberg y los dos artículos con fecha, una cada uno. **Se cambia de signo de la métrica una vez en serio,** entre las fases 4 y 5.
 
 ### Qué libro conviene comprar, si se quiere papel
 
@@ -46,9 +59,9 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 | Srednicki 57 | 56, según el autor | Tong 6.2 |
 | Srednicki 14 | 10, 12 y 13 | Lecturas 37 y 42 |
 | Srednicki 25 y 26 | 14; 20 | Lecturas 43 y 46 |
-| Srednicki 51 | 19, 40 y 48 | Lectura 45; el 40 es Tong, *Estándar*, 1.4; el 48, Littlejohn 52 |
+| Srednicki 51 | 19, 40 y 48; las trazas de la 47 | Lectura 45; el 40 es Tong, *Estándar*, 1.4; el 48, Littlejohn 52; la 47, en la misma lectura |
 | Srednicki 62 | 51 y 59 | Lecturas 49 y 31 |
-| Srednicki 66 | 28; el 52 sólo para la parte sin espín | Lectura 64 |
+| Srednicki 66 | 28; el 52 sólo para la parte sin espín | Lectura 63 |
 | Srednicki 67 | 22 y 59 | Lecturas 54 y 31 |
 | Skinner, renormalización, 5.3 | Determinantes de fermiones | Lectura 38 |
 
@@ -57,7 +70,7 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 - **Las divergencias infrarrojas van con el grupo de renormalización:** Srednicki 27 empieza donde termina la 26.
 - **La fase 10 se apoya en la etapa 14:** no se vuelve a derivar el punto fijo de Wilson y Fisher.
 
-**Por qué 72 lecturas.** E17 pide 24 capítulos. Si hay que acortar, salen sin romper nada: 8, 19, 30, 33, 63 y 68. Lo que piden las etapas que siguen: las fases 1 a 5, 7, 9 y 10.
+**Por qué 71 lecturas.** E17 pide 24 capítulos. Si hay que acortar, salen sin romper nada: 8, 19, 30, 33, 62 y 67. Lo que piden las etapas que siguen: las fases 1 a 5, 7, 9 y 10.
 
 ## Comprobado
 
@@ -92,11 +105,9 @@ El 25 de diciembre de 2026. Los archivos se bajaron a un directorio temporal y n
 
 - **Lo tomado de otros planes:** Tong, *Topics*, 6.1; Zill–Shanahan 6.5; Ben Simons, lección IX; Littlejohn 9, 41 y 43; Tong, *Statistical Field Theory*.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
-  - **si Srednicki 62 y 63 se siguen con la 51 leída a medias.** Es la parte más áspera de la etapa;
-  - si Srednicki 45 y 57 se entienden con Tong en lugar de las secciones 41, 42 y 56;
+  - **si Srednicki 62 y 63 se siguen con la 47 al lado y la 51 leída a medias.** Es la parte más áspera de la etapa;
   - si Skinner 2.4 se sigue sin clase;
   - si Skinner 5.2.1 y 5.2.2, del grupo de renormalización, se leen sin la 5.1, viniendo de Srednicki 29;
-  - si Littlejohn 44, 7 y 8 se entienden con la 4 a la 6 salteadas;
   - si la acción de Euler y Heisenberg se sigue viniendo de Srednicki 43, sin la 53;
   - si Delamotte V suma algo a la IV.
 - **La demostración de CPT** en Tong, *Estándar*, 1.4.4: no se miró cuánto prueba.
@@ -115,8 +126,8 @@ Salvo donde se dice otra cosa, lo que sigue es de memoria o de cuentas rápidas:
 | 5 | Skinner 2.3 dice que la serie no converge y da los coeficientes: pedir dónde cortar. Con $\lambda=0{,}5$ y el término $\lambda\phi^4/4!$, una cuenta numérica de esta nota da el mínimo error al sumar hasta el tercer orden, de 0,007. Con $\lambda=0{,}1$, hasta el orden quince. En electrodinámica se espera algo del orden de $1/\alpha$ términos; es un argumento de Dyson, no un teorema |
 | 6 | Usar cuatro dimensiones y espín cero, aunque la lectura 48 esté en seis. Dar la fórmula del pico o guiarla. Hay que conocer una salida por separado, o la que forma la partícula. No hacerlo con el Z: es de la etapa 18 y se parece al problema 5 de la 16 |
 | 7 | De memoria: la polarización da unos 205 meV entre los niveles 2S y 2P, y el tamaño del protón resta unos 4. La fórmula que Skinner aproxima para el hidrógeno no vale acá: la órbita es tan chica como la onda del electrón. Decir que hay más correcciones |
-| 8 | Es la cuenta de Bethe. **Ninguna lectura la hace:** hay que guiarla paso por paso. Da cerca de 1040 MHz con el corte en la masa del electrón, y lo medido es 1058. La parte de la polarización es de $-27$ MHz (Skinner 5.3.1). Dar el promedio de energías que entra en el logaritmo |
-| 9 | Srednicki 66.4 pide la cuenta inversa: no repetirla. Los quarks livianos no se pueden calcular con lazos sueltos: dar su aporte medido. Dar el esquema del 128 y su error, con el Particle Data Group. Una partícula más pesada que la energía del choque casi no se nota |
+| 8 | Es la cuenta de Bethe. **Ninguna lectura la hace:** hay que guiarla paso por paso. Da 1047 MHz, con un promedio de 16,64 veces la energía del hidrógeno y con el corte en la masa del electrón, y lo medido es 1058. La parte de la polarización es de $-27$ MHz (Skinner 5.3.1). Dar el promedio de energías que entra en el logaritmo |
+| 9 | Srednicki 66.4 pide la cuenta inversa: no repetirla. Los quarks livianos no se pueden calcular con lazos sueltos: dar su aporte medido. Dar el esquema del 128 y su error, con el Particle Data Group. Una partícula más pesada que la energía del choque casi no se nota. Control: los tres leptones ponen 0,0314 y los quarks, medidos, 0,0277 (de memoria): da 128,9 |
 | 10 | Tong, *Estándar*, 5.3.4, presenta la teoría de cuatro fermiones: el plan no la pide, darla en el enunciado. El límite sale de unos cientos de GeV y depende del canal y de los factores: pedir el orden de magnitud. Es el último problema: tiene que poder contarse sin fórmulas |
 
 ## Dónde el plan se aparta de E17
@@ -152,7 +163,7 @@ Las etapas 1 y 2 no dejaron nada para acá en sus notas.
 | 8 | El hidrógeno de Dirac, Littlejohn 50 | No se pide: era optativo |
 | 10 | La matriz S de varias partículas, las reglas de unitariedad | Fase 2 y 36; 47. **Alcanza sin Weinberg 8** |
 | 10 | Representaciones del grupo de Poincaré | 16 |
-| 10 | El corrimiento de Lamb, Littlejohn 44 | 59 y 60, y el problema 8 |
+| 10 | El corrimiento de Lamb, Littlejohn 44 | Las secciones 1 a 9 se leen en la 10; la 10 y la 11, en la lectura 59. El problema 8 |
 | 11 | Que la unicidad de Stone y von Neumann falla | Una pregunta en la fase 1. Ninguna lectura la contesta |
 | 11 | Dyatlov 5 y 7 | No entran |
 | 12 | Respuesta y funciones de Green a temperatura fija | No entran |

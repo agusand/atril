@@ -4,10 +4,25 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-16-18.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los trece problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: el tercero de la fase 11 y el cuarto de la 1.
+- **«Lo que tenés que saber al terminar»** (S24) sigue las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe buscó puntos que adelantaran un problema y no encontró ninguno. Los que se cambiaron no los revisó nadie.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E18 y conocimiento general. De los textos se miraron por dentro sólo los lugares que dice este documento.
+
+## Qué se hizo con la revisión
+
+La numeración pasó de 87 lecturas a 75.
+
+| Punto | Qué se hizo |
+|---|---|
+| Más corta | Quedaron sin número, en «Para ir más a fondo»: la simetría BRST (Srednicki 74), Goldstone en la teoría cuántica, las partículas de cuatro quarks, el superconductor, Dupont 8 y las anomalías de 't Hooft. Se unieron seis pares |
+| Lo que se achicó | Srednicki 87, sólo para sus signos. De la lista de grupos de Kirillov, sin la clasificación |
+| 5, Kirillov 9.2 | Confirmado: usa los módulos infinitos, que salen de sus secciones 4.8 y 4.9. Queda la idea |
+| La fase 2 | «Cómo se usa» dice qué lee quien va por la física: la 9, la 11 y las figuras de la 10 |
+| Dudas | Srednicki 77 repite al empezar lo que toma de la 76; la 85 escribe su lagrangiano. Tong 3.4 da lo justo de $\pi_3$. Dupont 9 y 10 no citan el 8 |
+| Puntos | Los dos cambios. La fase 3 queda con cuatro |
+
+**Una consecuencia que el informe no vio.** Las notas de la etapa 19 dicen que BRST no se lee ahí porque se lee acá, y que si sale de la 18 hay que sumar Harlow III, 5.4 a 5.6. El plan avisa que la etapa 19 no la cuenta. Falta decidir si se suma allá. La tabla de esas notas cita además números viejos de esta etapa: los nuevos son 30 a 32, 51 y 54, 48 y 40, 56 y 67, y 74 y 73.
 
 ## Con qué libros se lee
 
@@ -16,16 +31,16 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 | Libro de E18 | Decisión | Razón |
 |---|---|---|
 | **Hall**, *Lie Groups*, 7 a 10 | Sale. Lo reemplaza Kirillov 6 a 9 | Mismos temas: semisimples, raíces, diagramas, pesos más altos. Era el pendiente de la etapa 10 |
-| **Schwartz**, 25 a 36 | Sale del camino principal; es el optativo en papel. Lo reemplazan Tong, *The Standard Model*, y Srednicki 53, 69 a 74, 77, 84, 85, 87, 88 y 97 | Tong cubre toda la física de la etapa; Srednicki, las cuentas. Salam cubre los choques de protones, que ninguno de los dos trata |
+| **Schwartz**, 25 a 36 | Sale del camino principal; es el optativo en papel. Lo reemplazan Tong, *The Standard Model*, y Srednicki 53, 69 a 73, 77, 84, 85, 87, 88 y 97 | Tong cubre toda la física de la etapa; Srednicki, las cuentas. Salam cubre los choques de protones, que ninguno de los dos trata |
 | **Tu**, por bloques | Sale. Lo reemplaza Dupont 1 a 10, con Tong, *Gauge Theory*, 1.1 y Skinner 7.1 | Dupont tiene fibrados, conexiones, Chern–Weil y clases características. Pide cohomología de de Rham, que se leyó en la etapa 15 |
 | **Langacker** 7 a 9 | Sale. Queda como segunda mirada | Tong 5 a 7 cubre lo mismo en ochenta páginas. El autor dice que su 2.ª edición es de acceso abierto. La [decisión 8](../decisions.md#8-demasiados-libros) ya lo daba como candidato a salir |
-| **Particle Data Group** | Se queda, con ocho lecturas elegidas | Son gratis y se renuevan |
+| **Particle Data Group** | Se queda, con seis lecturas y media elegidas; otra revisión es optativa | Son gratis y se renuevan |
 
-**Libros propios.** Ninguna lectura de 87.
+**Libros propios.** Ninguna lectura de 75.
 
 **Kirillov.** El autor publica la versión preliminar con permiso de la editorial. Recomienda la edición impresa de 2017, que corrige errores. En la preliminar, 9.5 a 9.7 son sólo títulos: la fórmula de Weyl queda optativa, en Etingof 26.
 
-**El costo.** Todo en pantalla y en inglés. Por fuente: Tong, *The Standard Model*, 35; Srednicki, 13; Kirillov, 8; Particle Data Group, 8; Tong, *Gauge Theory*, 7; Dupont, 7; Salam, 5; Skinner, 2; Logan y Witten, una cada uno.
+**El costo.** Todo en pantalla y en inglés. Por fuente: Tong, *The Standard Model*, 29; Srednicki, 12; Tong, *Gauge Theory*, 7; Kirillov, 6; Dupont, 6; Particle Data Group, 6 y una compartida con Logan; Salam, 5; Skinner, 2; Witten, una.
 
 ### Qué libro conviene comprar, si se quiere papel
 
@@ -48,25 +63,25 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 | Srednicki 24 | 22, según el autor | Etapa 17 |
 | Kirillov 6 a 9 | Sus capítulos 3 a 5: exponencial, representaciones, sl(2) | Hall, notas, 3 a 5, etapa 10 |
 | Kirillov 7.3 | sl(2) y pesos | Etapa 10 |
-| Srednicki 70 y 71 | 69; 53 y 69 | Lecturas 4 y 16 |
-| Srednicki 73 | 70 y 72 | Lecturas 15 y 18 |
-| Srednicki 74 | 70 y 71 | Lecturas 15 y 17 |
-| Tong, *Estándar*, 3.1.4 | Casimir de una representación | Lectura 15 |
+| Srednicki 70 y 71 | 69; 53 y 69 | Lecturas 4 y 14 |
+| Srednicki 73 | 70 y 72 | Lecturas 13 y 16 |
+| Srednicki 74, optativa | 70 y 71 | Lecturas 13 y 15 |
+| Tong, *Estándar*, 3.1.4 | Casimir de una representación | Lectura 13 |
 | Tong, *Gauge*, 4.2 | Líneas de Wilson | Lectura 5 |
-| Tong, *Estándar*, 3.3 | La 3.2, porque explica los piones | Lecturas 36 y 37 |
-| Srednicki 84 | 32 y 70, según el autor | La 32 es Tong 2.2; lectura 15 |
-| Srednicki 85 | 61 y 84 | La 61 no se leyó: mirar «Sin comprobar» |
+| Tong, *Estándar*, 3.3 | La 3.2, porque explica los piones | Lecturas 31 y 32 |
+| Srednicki 84 | 32 y 70, según el autor | La 32 es Tong 2.2; lectura 13 |
+| Srednicki 85 | 61 y 84 | Escribe lo que usa de la 61; lectura 37 |
 | Dupont 1 a 10 | de Rham, grupos de Lie | Etapa 15 |
 | Tong, *Estándar*, 3.4 | Formas, el entero de una curvatura | Fase 8 |
-| Srednicki 77 | 76, según el autor | Se pide el comienzo, después de la lectura 58 |
-| Srednicki 87 y 88 | 84; 75 y 87 | Lectura 44; la 75 es Tong 1.2 y 4.1 |
+| Srednicki 77 | 76, según el autor | Se pide el comienzo, después de la lectura 50 |
+| Srednicki 87 y 88 | 84; 75 y 87 | Lectura 37; la 75 es Tong 1.2 y 4.1 |
 | Srednicki 97 | 89 | Tong 5.1 y 6.1 |
 
 - **Las raíces van segundas,** cuando la fase 1 ya mostró para qué: la tabla de grupos de Tong 1.3.2 aparece sin explicación.
 - **Los fibrados van antes de las anomalías** y no después de Yang–Mills, como en E18: ahí se usa por primera vez el entero.
 - **Los hadrones van después de la simetría quiral,** en el orden de Tong: sin ella no se entiende la masa del pión.
 
-**Por qué 87 lecturas.** E18 pide unos veinte capítulos, más bloques de Tu. Si hay que acortar, salen sin romper nada: 6, 21, 35, 40, 42, 46, 53, 63 y 74. Lo que piden las etapas que siguen: las fases 1, 3 y 6 a 10.
+**Por qué 75 lecturas.** E18 pide unos veinte capítulos, más bloques de Tu. Si hay que acortar, salen sin romper nada: la 6 y la 39. No sacar la 14, que explica los fantasmas; la 21, que pide R7; la 32, donde empieza la 19; la 46 y la 47, que pide D4; ni la 56, que usa el ensayo de Witten. Lo que piden las etapas que siguen: las fases 1, 3 y 6 a 10.
 
 ## Comprobado
 
@@ -109,11 +124,8 @@ Todas del Particle Data Group, [edición de 2026](https://pdg.lbl.gov/2026/revie
 - **Tu.** No se buscó su índice: ya no se usa.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
   - **si Dupont se sigue sin clases.** Es el mayor riesgo del plan: deja como ejercicio parte de las pruebas y casi no trae ejemplos antes del 10;
-  - si Srednicki 85 se lee sin la 61, la electrodinámica escalar. Si no, sumarla: es corta;
-  - si Srednicki 77 se entiende con sólo el comienzo de la 76;
   - si Srednicki 73 se sigue con la 51 y la 62 de la etapa 17, sin la 52;
-  - si Kirillov 6 a 9 se lee viniendo de las notas de Hall y no de sus capítulos 3 a 5, y si 9.2 se entiende sin las secciones 4.8 y 4.9;
-  - si Tong 3.4 alcanza para quien no vio nunca $\pi_3$: la etapa 15 sólo leyó el grupo fundamental.
+  - si Kirillov 6 a 9 se lee viniendo de las notas de Hall y no de sus capítulos 3 a 5.
 - **Dos descuidos de Tong,** sin peso para la lectura: la 5.2 fecha el anuncio del Higgs en 2013, y fue en julio de 2012 (Logan, introducción); sus valores medidos son anteriores a los de 2026.
 - **Los permisos.** Srednicki prohíbe distribuir su borrador; Kirillov lo publica con permiso. En los demás no se buscó. La aplicación puede enlazarlos, no copiarlos.
 
@@ -133,8 +145,8 @@ Salvo donde se dice otra cosa, lo que sigue es de memoria o de cuentas rápidas:
 | 8 | Con SU(2) no queda ninguna costura; con SO(3) quedan dos clases. La integral de la curvatura ve los enteros y no ve la clase de dos: es el control. Decir que «se deshace» pide pasar por campos que ya no son de un solo grupo U(1) |
 | 9 | Es el efecto que predijeron Nielsen y Ninomiya en 1983. Dar el tiempo que tarda una partícula en cambiar de lado: es el que limita. Las medidas tienen trampas conocidas por la forma de la muestra: decirlo |
 | 10 | El cociente sale cerca de $1{,}28\times10^{-4}$ y lo medido, de $1{,}23\times10^{-4}$: la diferencia es la radiación. Srednicki 90 hace parte de la cuenta: el plan avisa que no se lea antes. Tong 5.3.3 dice que casi siempre sale el muón, sin el porqué |
-| 11 | Es la cuenta de Gaillard y Lee, de 1974. Tong 6.3 cuenta la historia con otra desintegración y no da la masa. El factor de la fuerza fuerte es incierto: pedir el orden de magnitud. Dar la fórmula del lazo |
-| 12 | Dos ritmos: cerca de 2 km y cerca de 60 km, para unos 4 MeV. La revisión habla de un experimento a 53 km. Dar el espectro y la sección eficaz. No pedir la sensibilidad al orden de masas: sólo qué hay que distinguir |
+| 11 | Es la cuenta de Gaillard y Lee, de 1974. Tong 6.3 cuenta la historia con otra desintegración y no da la masa. El factor de la fuerza fuerte es incierto: pedir el orden de magnitud. Dar la fórmula del lazo. Control: sin corregir por la fuerza fuerte, de 1,6 a 1,9 GeV |
+| 12 | Dos ritmos: cerca de 2 km y cerca de 66 km, para unos 4 MeV. La revisión habla de un experimento a 53 km. Dar el espectro y la sección eficaz. No pedir la sensibilidad al orden de masas: sólo qué hay que distinguir |
 | 13 | El límite sale cerca de 1 TeV y depende del canal y de los factores: pedir el orden de magnitud. Los bosones comidos chocan como los piones de la fase 6, con $v$ en lugar de $f_\pi$: guiar ese paso, que ninguna lectura hace. El término de los neutrinos da un piso altísimo, y sin garantía de poder alcanzarlo. Es el último problema: tiene que poder contarse sin fórmulas |
 
 ## Dónde el plan se aparta de E18
@@ -154,7 +166,7 @@ Salvo donde se dice otra cosa, lo que sigue es de memoria o de cuentas rápidas:
 5. **«Estatus»:** la frase sobre campos en red deja de valer: ahora hay tres lecturas. Sumar que la masa de los neutrinos está establecida y su naturaleza, no.
 6. **En la [bibliografía](../bibliography.md):** sumar Kirillov, Dupont, Salam, Logan, Tong (*Gauge Theory* y *The Standard Model*) y Srednicki; pasar Schwartz a recomendado; Hall 7 a 10, Tu y Langacker, a segunda mirada.
 7. **En la [cobertura](../coverage.md):** las filas de grupos de Lie, fibrados, teorías de gauge, Yang–Mills, ruptura espontánea, Higgs, Modelo Estándar, cromodinámica y física de partículas; la de campos en red, que ya no está del todo afuera.
-8. **En las [lecturas fechadas](../current-readings.md):** las ocho revisiones pasan a ser parte del recorrido.
+8. **En las [lecturas fechadas](../current-readings.md):** siete revisiones pasan a ser parte del recorrido; la del modelo de quarks queda optativa.
 9. **En las [decisiones](../decisions.md#6-geometría-diferencial):** «Tu en E18» pasa a ser Dupont. En la 8, Langacker ya salió.
 10. **En las [preguntas abiertas](../open-questions.md):** cerrar los puntos 3 y 4 de E16 a E20.
 
@@ -164,24 +176,24 @@ Las etapas 1 y 2 no dejaron nada para acá en sus notas.
 
 | Venía de | Qué | Dónde queda |
 |---|---|---|
-| 9 | El parentesco entre la conexión y los campos de gauge. Espinores en un espacio curvo | 5 y 53. Lo segundo no entra: queda para la 20 |
+| 9 | El parentesco entre la conexión y los campos de gauge. Espinores en un espacio curvo | 5; Dupont 8, optativo. Lo segundo no entra: queda para la 20 |
 | 10 | Un reemplazo gratis para Hall 7 a 10 | Fase 2 |
-| 10 | El color y los quarks, en primera vuelta | 38 y 39 |
-| 13 | La teoría de Fermi y la paridad que se rompe | 69; 64, sin historia |
-| 13 | Monopolos (Tong, *Sólidos*, 1.4); Feynman III, 10 | 47, con otro texto. El III, 10 no se pide |
-| 14 | Libertad asintótica en modelos sigma; el fotón que gana masa | 20 y 34; 41 y 42 |
+| 10 | El color y los quarks, en primera vuelta | 33 y 34 |
+| 13 | La teoría de Fermi y la paridad que se rompe | 59; 55, sin historia |
+| 13 | Monopolos (Tong, *Sólidos*, 1.4); Feynman III, 10 | 40, con otro texto. El III, 10 no se pide |
+| 14 | Libertad asintótica en modelos sigma; el fotón que gana masa | 18 y 30; 35, con el superconductor optativo |
 | 15 | Conexiones en fibrados, de Rham; lugar de Tu; Cannas 25 | Fase 8. Cannas no hizo falta |
 | 17 | Srednicki 24, 30 a 32, 69 a 77 y 84 a 91 | La 30 a la 32, por Tong 2.2. La 75, la 86 y la 89, por Tong 4 a 6. La 90 y la 91, optativas |
-| 17 | Skinner 7 y 8; Liu 1 a 6 | 6 y 51; el 8, optativo. Liu no entra |
-| 17 | Majorana, leído por arriba; las cuatro partículas de Fermi; el ancho del Z | 78; 69; 71 |
+| 17 | Skinner 7 y 8; Liu 1 a 6 | 6 y 44; el 8, optativo. Liu no entra |
+| 17 | Majorana, leído por arriba; las cuatro partículas de Fermi; el ancho del Z | 67; 59; 61 |
 
 ## Qué deja para las etapas siguientes
 
 | Etapa | Qué recoger |
 |---|---|
-| 19 | Dos teorías efectivas ya vistas: los piones (37) y la masa de los neutrinos (78). El problema de la masa del Higgs, sólo nombrado. Tong, *Gauge*, 5.2, gratis, sigue con los piones. **Decidir con S20 el lugar de Weinberg y de Burgess** |
+| 19 | Dos teorías efectivas ya vistas: los piones (32) y la masa de los neutrinos (67). BRST quedó optativa acá. El problema de la masa del Higgs, sólo nombrado. Tong, *Gauge*, 5.2, gratis, sigue con los piones. **Decidir con S20 el lugar de Weinberg y de Burgess** |
 | 20 | Las conexiones de espín y los espinores en un espacio curvo |
-| D2 | El teorema de Coleman y Mandula (Tong, *Estándar*, 1.1.3); Srednicki 95 y 96, gratis; la unificación (86) |
+| D2 | El teorema de Coleman y Mandula (Tong, *Estándar*, 1.1.3); Srednicki 95 y 96, gratis; la unificación (74) |
 | D3 | La anomalía como condición (fase 9). Tong, *Gauge*, 6: muchos colores y cuerdas, gratis |
 | D4 | Clases características con enteros: Hatcher, *Vector Bundles*, 3. El teorema del índice: Tong, *Gauge*, 3.3. Dupont, apéndice A |
 | R1 | Anomalías y aislantes topológicos: Tong, *Gauge*, 1.2 y 3.3.4 |

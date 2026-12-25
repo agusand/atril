@@ -1,6 +1,6 @@
 # Etapa 17: qué leer, libro en mano
 
-La etapa empieza con **un campo que resulta ser una colección de resortes** y termina con **una teoría que dice hasta dónde hay que creerle**. En el medio están los diagramas de Feynman, la electrodinámica cuántica y los infinitos, con lo que se hace con ellos. **Se hace entera sin comprar nada.** Son 72 lecturas en diez fases.
+La etapa empieza con **un campo que resulta ser una colección de resortes** y termina con **una teoría que dice hasta dónde hay que creerle**. En el medio están los diagramas de Feynman, la electrodinámica cuántica y los infinitos, con lo que se hace con ellos. **Se hace entera sin comprar nada.** Son 71 lecturas en diez fases.
 
 Casi todas las piezas ya las tenés: campos clásicos y Dirac de la etapa 8, integrales de caminos y grupo de renormalización de la 14. Lo nuevo es juntarlas con la relatividad. Hay dos hilos, uno detrás del otro: Tong hasta la fase 4 y Srednicki desde la 5.
 
@@ -48,7 +48,7 @@ Empezá por la [fase 1](#fase-1-un-campo-hecho-de-resortes): las notas de Tong d
 | 5. Sumar todas las historias | 8 | Sacar los diagramas de una sola integral | La serie que mejora hasta que empeora |
 | 6. El primer infinito | 9 | Convertir una cuenta que da infinito en una predicción | El pico que esconde una salida |
 | 7. El electrón vestido | 7 | Decir qué le hace el vacío a una carga y a una masa | El átomo que mira más de cerca |
-| 8. Doce cifras | 5 | Comparar la teoría con su medida más fina, y decir qué prueba | El hueco que Dirac no vio |
+| 8. Doce cifras | 4 | Comparar la teoría con su medida más fina, y decir qué prueba | El hueco que Dirac no vio |
 | 9. La carga que corre | 6 | Decir a qué escala vale el número que uno escribe | Contar partículas con una carga |
 | 10. Hasta dónde creerle | 6 | Usar una teoría sabiendo dónde deja de valer | La teoría que anuncia su final |
 
@@ -58,6 +58,8 @@ Empezá por la [fase 1](#fase-1-un-campo-hecho-de-resortes): las notas de Tong d
 - **Cada fase abre con lo que tenés que saber al terminar.** Leelo antes y volvé al final, con el libro cerrado. No es un examen ni frena nada.
 - **Es para leer con lápiz.** Una cuenta hecha entera en cada fase vale más que todas miradas.
 - **Las fases 5, 6, 7 y 9 van en ese orden.** La 6 usa un modelo de juguete, en seis dimensiones, porque ahí la cuenta es la más corta. En la 7 vuelve el mundo.
+- **Srednicki solo alcanza para hacer las cuentas, y no para entender qué quieren decir.** Por eso no conviene saltear a Skinner: la lectura 32 muestra de dónde salen los diagramas, y la 51, qué le pasa a la fuerza entre dos cargas. Los problemas 5 y 7 viven de esas dos.
+- **Si te trabás en la fase 7,** leé la 51 y la 55, tomá como dados los resultados de Srednicki 62 y 63 y pasá a la fase 8. No se corta nada de lo que sigue.
 - **Si cortás en el medio,** el mejor lugar es el final de la fase 4: hasta ahí los infinitos todavía no molestan. También sirve el final de la 8.
 - **Los ejercicios de los textos no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial. Acá figura nada más que la idea.
 
@@ -268,7 +270,7 @@ Vuelve la integral de la etapa 14, con el tiempo de verdad. Acá se hace otra ve
 
 **Lo que tenés que saber al terminar**
 
-- Decir de dónde salen los diagramas y sus factores en una integral común, con una sola variable.
+- Sacar los diagramas y sus factores de una integral con una sola variable, y decir qué clase de serie da.
 - Decir qué relación hay entre todos los diagramas, los que son de una pieza y los que no se cortan sacando una línea.
 - Decir qué se le pide a un campo para que cree partículas de las que llegan a un detector.
 - Decir por qué los lazos de fermiones llevan un signo.
@@ -319,7 +321,7 @@ Junta la integral de un punto, contar diagramas y comparar con el valor exacto.
 | 40 | Olness y Scalise (gratis) | [*Regularization, Renormalization, and Dimensional Analysis*](https://arxiv.org/abs/0812.3578), I a VI | El potencial de un alambre infinito da infinito, y nadie se asusta. Los dos métodos, con física de la etapa 3 | La II |
 | 41 | Delamotte (gratis) | [*A hint of renormalization*](https://arxiv.org/abs/hep-th/0212049), I a III | La idea sin ningún campo: cambiar un número que no se mide por uno que sí. Es el corazón de la fase | No |
 | 42 | Srednicki | 12 y 13: unidades, la forma exacta del propagador | Lo que se sabe sin calcular nada: un polo en la masa de verdad y, más arriba, un corte | No |
-| 43 | Srednicki | 14, un lazo en el propagador | La primera cuenta entera. Tiene cinco trucos y los vas a usar siempre | No. Hacela con lápiz |
+| 43 | Srednicki | 14, un lazo en el propagador | La primera cuenta entera. Tiene cinco trucos y los vas a usar siempre | No. Hacela entera con lápiz: desde acá cada sección da por sabidos estos pasos. Quien la saltea se pierde en la 49, y no sabe por qué |
 | 44 | Srednicki | 16, un lazo en el vértice | Los mismos trucos, con una carga en lugar de una masa | Los pasos |
 | 45 | Srednicki | 17 a 19: otros vértices, contar infinitos, todos los órdenes | Cuándo alcanza con unos pocos ajustes | De la 17, el resultado |
 | 46 | Srednicki | 20, un choque con un lazo | Todas las piezas en un número | Las fórmulas largas. El límite de energía alta, no: abre la fase 9 |
@@ -361,13 +363,13 @@ Vuelve el mundo: cuatro dimensiones, electrones y luz.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 49 | Srednicki | 51, lazos con espín | El ensayo con espinores: un signo y una traza por cada lazo cerrado | El vértice y los lazos de cuatro patas |
-| 50 | Srednicki | 62, hasta que termina con el propagador del fotón | Un fotón que por un rato es un par. Es el corazón de la fase | Los pasos. Seguí por qué queda sin masa |
-| 51 | Liu y Skinner | Liu, clase 16, sección 3.4.2; después, Skinner, [*Perturbative Renormalization*](https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap5.pdf), 5.3.1 | El vacío como un material que se polariza. La ley de Coulomb tiene una corrección, y se mide | Uno de los dos |
+| 49 | Srednicki | 47, trazas de matrices de Dirac; después, 51, lazos con espín | El ensayo con espinores: un signo y una traza por cada lazo cerrado. La 47 es la tabla de trazas con el signo de Srednicki, que es el contrario al de Littlejohn | De la 51, el vértice y los lazos de cuatro patas. La 47 dejala abierta al lado |
+| 50 | Srednicki | 62, hasta que termina con el propagador del fotón | Un fotón que por un rato es un par. Es el corazón de la fase | Los pasos. Que el fotón quede sin masa se apoya en la fórmula (62.6), que acá se da por buena: se prueba en la 55 |
+| 51 | Liu y Skinner | Liu, clase 16, sección 3.4.2; después, Skinner, [*Perturbative Renormalization*](https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap5.pdf), 5.3.1 | El vacío como un material que se polariza. La ley de Coulomb tiene una corrección, y se mide | La de Liu, sí. La de Skinner, no: es lo que Srednicki no cuenta, y el problema lo usa |
 | 52 | Srednicki | 62, el resto: el propagador del electrón y el vértice | Una carga envuelta en su propia luz. Es Feynman II, 28, de la etapa 8, con cuántica | Las integrales |
 | 53 | Srednicki | 63, el vértice completo | Dos funciones dicen todo lo que un electrón le muestra a un campo. La fase 8 usa una | La cuenta. Las dos funciones, no |
 | 54 | Srednicki | 22 y 67: corrientes conservadas, identidades de Ward | Una simetría impone igualdades que valen con todos los lazos adentro | De la 22, lo que recuerdes de Noether |
-| 55 | Srednicki | 68, la misma identidad en el vértice | Por qué el protón y el electrón pueden tener la misma carga | No. Es corta |
+| 55 | Srednicki | 68, la misma identidad en el vértice; con ella, el problema 68.1 | Por qué el protón y el electrón pueden tener la misma carga | No. Es corta. El 68.1 cierra lo que la 50 dejó en el aire |
 
 **Por qué cambiás de libro.** Una sola vez, en el medio: Srednicki da la fórmula y los otros dos dicen qué significa para una carga quieta.
 
@@ -397,7 +399,7 @@ Junta el potencial corregido, el tamaño de una órbita y las perturbaciones de 
 - Decir qué función del vértice corrige el imán del electrón, y qué valor daba Dirac.
 - Decir qué hay que medir por separado para que comparar el electrón con la teoría sea una prueba y no una definición.
 - Decir por qué un muón siente más que un electrón las partículas pesadas.
-- Decir por qué los niveles excitados de un átomo se corren y se ensanchan cuando se los acopla con la luz.
+- Decir qué informa el ancho de una línea de luz sobre la vida de sus dos niveles, y por qué además está corrida.
 - Separar, en una comparación, el error del que mide del error del que calcula.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
@@ -405,8 +407,7 @@ Junta el potencial corregido, el tamaño de una órbita y las perturbaciones de 
 | 56 | Srednicki | 64, el imán del electrón | Una línea de la fase 7 se vuelve un número. Es el corazón de la fase | La cuenta con paquetes |
 | 57 | Fan y otros | [*Measurement of the Electron Magnetic Moment*](https://arxiv.org/abs/2209.13084) | **Diciembre de 2022.** Un electrón solo, en una trampa. Son seis páginas | Los detalles del aparato |
 | 58 | Hertzog y Hoferichter | [*The anomalous magnetic moment of the muon: status and perspectives*](https://arxiv.org/abs/2512.16980): 1, 2, 4.1, 4.3 y 4.4 | **Septiembre de 2026.** El mismo número para el muón. Acá frena la fuerza fuerte, que nadie calcula a mano | De la 4.3, los métodos |
-| 59 | Littlejohn | [Nota 44](https://bohr.physics.berkeley.edu/classes/221/notes/nlw.pdf): 1 a 3, y 7 | Un átomo que decae no tiene una energía exacta | La 3, por arriba |
-| 60 | Littlejohn | Nota 44: 8 a 12 | Un cero que se corre al plano complejo: una parte es el ancho y la otra, el corrimiento | De la 10 a la 12 |
+| 59 | Littlejohn | [Nota 44](https://bohr.physics.berkeley.edu/classes/221/notes/nlw.pdf): 8, en repaso; después, 10 y 11 | En la etapa 10 viste que un nivel excitado tiene una energía con parte imaginaria. Acá eso se vuelve una línea de luz, con su forma y su ancho. Prepara el ancho del Z, en la etapa 18 | La 8, si recordás qué parte es el corrimiento y cuál, el ancho |
 
 **Por qué cambiás de libro.** Srednicki da el número, los dos artículos dicen con qué se compara y Littlejohn vuelve al átomo, donde empezó todo.
 
@@ -421,6 +422,8 @@ Junta el potencial corregido, el tamaño de una órbita y las perturbaciones de 
 **Hertzog y Hoferichter, 4.** Hacé una lista de las contribuciones por tamaño y otra por error. No están en el mismo orden.
 
 **Littlejohn 44, 8.** El corrimiento queda como una suma sobre todas las frecuencias. ¿Converge?
+
+**Littlejohn 44, 11.** Si los dos niveles se desarman, ¿qué ancho tiene la línea? ¿Alcanza una sola línea para saber cuánto vive cada uno?
 
 **Qué sigue abierto.** Dos mediciones de $\alpha$ con átomos fríos no coinciden, y eso limita la prueba del electrón. Para el muón, la diferencia entre teoría y experimento es compatible con cero en esa revisión, pero el error de la teoría es unas cuatro veces el de la medida. Antes de leer, mirá si salió una versión más nueva.
 
@@ -443,12 +446,12 @@ Junta el corrimiento de un nivel, la masa que se mide y la que se escribe, y la 
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 61 | Srednicki | 26, infinitos de energía baja | Otro infinito, con otra causa: ningún detector distingue una partícula de dos muy juntas | La geometría de los ángulos |
-| 62 | Srednicki | 27, otra manera de ajustar | Si la masa es cero, el ajuste de la fase 6 no sirve. Aparece una escala que nadie eligió | No |
-| 63 | Delamotte | IV y V: el grupo de renormalización | El mismo resultado, sin campos: una familia de descripciones de una sola cosa | Las notas del final |
-| 64 | Srednicki | 28, el grupo de renormalización | La función beta sale de los infinitos. Es el corazón de la fase | La parte sobre todos los órdenes, por arriba |
-| 65 | Srednicki | 66, hasta terminar con los electrones | La carga eléctrica crece de cerca | La parte sin espín |
-| 66 | Skinner | *Perturbative Renormalization*, 5.2.3 y 5.2.4: la carga que corre, partículas pesadas | Dónde explotaría la teoría, y cuándo un muón no cuenta | No |
+| 60 | Srednicki | 26, infinitos de energía baja | Otro infinito, con otra causa: ningún detector distingue una partícula de dos muy juntas | La geometría de los ángulos |
+| 61 | Srednicki | 27, otra manera de ajustar | Si la masa es cero, el ajuste de la fase 6 no sirve. Aparece una escala que nadie eligió | No |
+| 62 | Delamotte | IV y V: el grupo de renormalización | El mismo resultado, sin campos: una familia de descripciones de una sola cosa | Las notas del final |
+| 63 | Srednicki | 28, el grupo de renormalización | La función beta sale de los infinitos. Es el corazón de la fase | La parte sobre todos los órdenes, por arriba |
+| 64 | Srednicki | 66, hasta terminar con los electrones | La carga eléctrica crece de cerca | La parte sin espín |
+| 65 | Skinner | *Perturbative Renormalization*, 5.2.3 y 5.2.4: la carga que corre, partículas pesadas | Dónde explotaría la teoría, y cuándo un muón no cuenta | No |
 
 **Por qué cambiás de libro.** Srednicki lleva la cuenta. Delamotte y Skinner entran cuando la cuenta tapa la idea.
 
@@ -483,12 +486,12 @@ Junta la carga que corre, el momento en que cada partícula empieza a contar y e
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 67 | Srednicki | 29, teorías efectivas | La etapa 14 vista desde las partículas: integrar lo rápido y ver qué queda. Es el corazón de la fase | Los coeficientes |
-| 68 | Skinner | [*The Renormalization Group*](https://www.damtp.cam.ac.uk/user/dbs26/AQFT/Wilsonchap.pdf), 5.2.1 y 5.2.2: trayectorias, el límite continuo | Qué quiere decir sacar el corte, y cuándo se puede | La 5.2.1, si recordás el dibujo de la etapa 14 |
-| 69 | Skinner | *Perturbative Renormalization*, 5.3, la acción de Euler y Heisenberg | Se integra el electrón y la luz empieza a chocar con la luz | El determinante. El resultado, no |
-| 70 | Skinner | [*Symmetries in QFT*](https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap6.pdf), 6.4, simetrías que aparecen | Por qué un muón no se vuelve un electrón con luz, si nadie lo prohibió | No |
-| 71 | Skinner | El mismo archivo, 6.5 y 6.5.1, y lo que sigue sobre el vidrio | El cielo azul por tercera vez, ahora sin mirar qué hay adentro de la molécula | No. Es corta |
-| 72 | Weinberg (gratis) | [*What is Quantum Field Theory, and What Did We Think It Is?*](https://arxiv.org/abs/hep-th/9702027) | Una charla de 1996. Por qué la teoría tiene esta forma, y qué sería que fallara | Lo que nombre y no conozcas |
+| 66 | Srednicki | 29, teorías efectivas | La etapa 14 vista desde las partículas: integrar lo rápido y ver qué queda. Es el corazón de la fase | Los coeficientes |
+| 67 | Skinner | [*The Renormalization Group*](https://www.damtp.cam.ac.uk/user/dbs26/AQFT/Wilsonchap.pdf), 5.2.1 y 5.2.2: trayectorias, el límite continuo | Qué quiere decir sacar el corte, y cuándo se puede | La 5.2.1, si recordás el dibujo de la etapa 14 |
+| 68 | Skinner | *Perturbative Renormalization*, 5.3, la acción de Euler y Heisenberg | Se integra el electrón y la luz empieza a chocar con la luz | El determinante. El resultado, no |
+| 69 | Skinner | [*Symmetries in QFT*](https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap6.pdf), 6.4, simetrías que aparecen | Por qué un muón no se vuelve un electrón con luz, si nadie lo prohibió | No |
+| 70 | Skinner | El mismo archivo, 6.5 y 6.5.1, y lo que sigue sobre el vidrio | El cielo azul por tercera vez, ahora sin mirar qué hay adentro de la molécula | No. Es corta |
+| 71 | Weinberg (gratis) | [*What is Quantum Field Theory, and What Did We Think It Is?*](https://arxiv.org/abs/hep-th/9702027) | Una charla de 1996. Por qué la teoría tiene esta forma, y qué sería que fallara | Lo que nombre y no conozcas |
 
 **Por qué cambiás de libro.** Srednicki abre con la cuenta y Skinner muestra para qué sirve. Weinberg cierra con la pregunta que ordena la etapa 19.
 
