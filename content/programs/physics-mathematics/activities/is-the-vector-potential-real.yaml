@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.is-the-vector-potential-real
+type: reading
+title: ¿Es real el potencial vector?
+objectives:
+  - Dar un lugar donde el campo magnético es cero y el potencial vector no puede serlo.
+motivation: ¿Ese potencial es real o un truco de cálculo?
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch15]
+    note: 15, El potencial vector (*The vector potential*).
+    attention:
+      - note: Si nombra cuántica o campos que cambian, seguí de largo.
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.laplace-transform
+type: reading
+title: La transformada de Laplace
+objectives:
+  - Resolver con la transformada un oscilador que se enciende y se apaga.
+  - Decir en qué se convierte una derivada.
+motivation: Una ecuación diferencial se vuelve una cuenta de álgebra.
+instructions: |-
+  **Cuál se probó.** El camino de Lebl: con él se resolvió el problema de la fase. De Simmons sólo se vio el índice. **Mirá en tu libro antes de empezar:** en el § 53, ¿está la respuesta a un empujón cualquiera, escrita como una integral de golpes atrasados? Si no está, en la lectura que sigue dice dónde leerla.
+
+  **Si vas con Lebl,** en lugar de Simmons leé 6.1 y 6.2, hasta la 6.2.4 incluida: transformada de Laplace, 12 páginas.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s48, s49, s50]
+    note: § 48 a 50.
+    skippable:
+      - note: Lo que diga sobre cuándo existe la transformada.
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch06-s1, ch06-s2]
+    role: alternative
+    skippable:
+      - note: La 6.1.2, sobre cuándo existe.
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

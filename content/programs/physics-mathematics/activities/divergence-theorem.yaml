@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.divergence-theorem
+type: reading
+title: El teorema de la divergencia
+objectives:
+  - Usar el teorema de la divergencia para no calcular un flujo a mano.
+  - Decir qué pasa si el campo explota en un punto de adentro.
+motivation: Lo que sale por el borde es la suma de lo que brota adentro.
+instructions: '**Si vas con OpenStax,** en lugar de Marsden–Tromba leé 6.8: teorema de la divergencia, 12 páginas.'
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch08-s4]
+    note: 8.4.
+    attention:
+      - note: Agregá el tercer renglón a la tabla que empezaste con Green y Stokes.
+  - edition: openstax-calculus-3/spanish
+    parts: [ch06-s8]
+    role: alternative
+verification:
+  status: unverified
+  note: 'De Marsden–Tromba se vio la lista de secciones y que un curso las usa: no consta qué pasos muestra. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.'

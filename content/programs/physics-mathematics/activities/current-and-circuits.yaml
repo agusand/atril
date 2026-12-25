@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.current-and-circuits
+type: reading
+title: Corriente, resistencia y circuitos
+objectives:
+  - Usar que en una unión entra tanta corriente como sale, y que al dar una vuelta el voltaje vuelve a su valor.
+  - Armar el tiempo que tarda un condensador con una resistencia.
+motivation: Qué empuja a las cargas por un cable, y por qué un condensador tarda en cargarse.
+skipIf: podés decir cuánto tarda en descargarse un condensador.
+instructions: |-
+  **Cuál se probó.** El camino de 8.02: con él se resolvió el problema de la fase. De Halliday sólo se vio el índice. **Mirá en tu libro antes de empezar:** en el 32, ¿está el radio de giro de una carga en un campo parejo? En el 33, ¿el campo de un anillo en su eje, que usa el problema de la fase 8? Si no están, cada lectura dice dónde leerlos.
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 6.1 a 6.3, 7.1 a 7.4 y 7.6: corriente, Ohm, circuitos, 20 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch29-s4, ch29-s5, ch31]
+    note: 29-4, 29-5 y 31.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch06-s1, ch06-s2, ch06-s3, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s6]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.point-charge-and-delta
+type: reading
+title: Las leyes en cada punto, y la delta de Dirac
+objectives:
+  - Escribir la ley de Gauss en un punto.
+  - Decir cuánto salta el campo al cruzar una superficie cargada.
+motivation: Las mismas leyes, escritas en cada punto. Y la delta de Dirac, para una carga que cabe en un punto.
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch01-s1, ch01-s2, ch02-s1-4, ch02-s2, ch02-s2-1]
+    note: 1.1 y 1.2; después 2.1.4, 2.2 y 2.2.1. Son 14 páginas.
+    attention:
+      - note: La delta sólo tiene sentido adentro de una integral. En cada fórmula, preguntate qué integral está esperando.
+      - parts: [ch01-s2]
+        note: Con una mirada alcanza.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

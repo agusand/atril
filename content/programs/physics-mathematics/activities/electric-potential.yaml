@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.electric-potential
+type: reading
+title: Potencial eléctrico
+objectives:
+  - Pasar del campo al potencial y volver.
+  - Decir qué trabajo cuesta traer una carga desde lejos.
+motivation: Un solo número en cada punto, en lugar de una flecha.
+instructions: |-
+  **Halliday pone antes la ley de Gauss.** Si vas con él, hacé primero la lectura que sigue y después ésta.
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 3.1 a 3.5 y 3.7: potencial eléctrico, 19 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch28]
+    note: '28.'
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s7]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

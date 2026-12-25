@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.gauss-law-applications
+type: reading
+title: Qué más dice la ley de Gauss
+objectives:
+  - Decir por qué dentro de una caja de metal no se siente una carga de afuera.
+motivation: ¿Es exacto el cuadrado de la distancia? ¿Y si la caja tiene un hueco?
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch05]
+    note: 5, Aplicaciones de la ley de Gauss (*Application of Gauss' law*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

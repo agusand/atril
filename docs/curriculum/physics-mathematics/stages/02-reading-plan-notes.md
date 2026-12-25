@@ -21,7 +21,7 @@ La numeración pasó de 61 lecturas a 65. La 1 a la 21 no cambiaron de número.
 | 4, Tong 2.2 y 2.3 | Confirmado. Ya no se usan. Cline 6.3 deduce todo desde d'Alembert; los multiplicadores, en 6.5.3, esperan a la lectura 12 |
 | 5, orden de la fase 8 | Resuelto de otra manera: Tong 4.4 salió. Stewart 4.2 define los corchetes y demuestra la condición simpléctica sin nada previo, así que el orden es el mismo con libro y sin él |
 | 6, lo que se daba por perdido | Cline trae el virial (2.11), el vector (11.8.4), dos masas forzadas con rozamiento (ejemplo 10.1) y la acción abreviada (9.2.3). Apostol I, 14.20 no hizo falta |
-| 7, Goldstein 1.5 | Sólo la disipación. La parte magnética pasa a la lectura 42 de la etapa 3 |
+| 7, Goldstein 1.5 | Sólo la disipación. La parte magnética pasa a la lectura 35 de la etapa 3 |
 | 8, el $2\pi$ | **Estaba mal, y se corrigió después.** Se había sacado Stewart 4.6 porque Cline 15.5 y Tong 4.5 dividen los dos por $2\pi$. Cline lo hace sólo hasta el final del oscilador; después no, y se equivoca en (15.141). Stewart 4.6 volvió, y el aviso de la fase 9 es otro |
 | 9, los nombres | Confirmado en Tong 4.7. Avisos en las lecturas 51 y 60 |
 | 16, Tong 3.5.3 y 3.1.2 | Salieron los dos. Los giros van con Stewart 2.1 y el apéndice D de Cline |

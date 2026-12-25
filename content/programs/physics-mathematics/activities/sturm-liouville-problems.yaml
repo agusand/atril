@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.sturm-liouville-problems
+type: reading
+title: Problemas de Sturm–Liouville
+objectives:
+  - Decir de dónde sale que dos soluciones con valores distintos sean perpendiculares.
+motivation: Por qué siempre aparecen funciones perpendiculares.
+instructions: '**Si vas con Lebl,** en lugar de Simmons leé 5.1: problemas de Sturm–Liouville, 8 páginas. La alternativa de Fredholm se puede saltear.'
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s43]
+    note: § 43.
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch05-s1]
+    role: alternative
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

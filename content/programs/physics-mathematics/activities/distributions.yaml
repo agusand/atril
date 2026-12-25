@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.distributions
+type: reading
+title: 'La delta como corresponde: distribuciones'
+objectives:
+  - Decir qué es una distribución, y derivar un escalón.
+motivation: La delta de la fase 2, ahora definida como corresponde.
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch06-s1, ch06-s2]
+    note: 6.1 y 6.2. Son 7 páginas.
+    attention:
+      - note: Seguí la derivada de una función con un salto. Después reconocé las cargas en una superficie, que hacían saltar el campo.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

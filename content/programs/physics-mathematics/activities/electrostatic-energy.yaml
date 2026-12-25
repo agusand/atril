@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.electrostatic-energy
+type: reading
+title: La energía de un cristal de sal
+objectives:
+  - Decir por qué los iones de un cristal tienen menos energía juntos que separados.
+motivation: La energía de un cristal de sal. Prepara el problema de la fase 5.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch08]
+    note: 8, Energía electrostática (*Electrostatic energy*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

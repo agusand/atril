@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.cloud-measured-from-the-ground
+title: La nube que se mide desde el suelo
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  Una red de aparatos mide todo el tiempo el campo eléctrico en el suelo, aun en plena tormenta. Cae un rayo. Tres estaciones, a distancias conocidas del punto que está justo debajo de la nube, dan esto:
+
+  | Estación | Distancia horizontal | Antes del rayo | Después |
+  |---|---|---|---|
+  | A | 3 km | +4,19 kV/m | −4,74 kV/m |
+  | B | 8 km | +0,13 kV/m | −2,57 kV/m |
+  | C | 15 km | −0,28 kV/m | −0,92 kV/m |
+
+  El signo + quiere decir que el campo apunta hacia arriba. El terreno es llano y conduce bien. Tomá $1/4\pi\varepsilon_0=9{,}0\times10^9\ \mathrm{N\,m^2/C^2}$.
+
+  Suponé que la nube tenía dos zonas cargadas, una encima de la otra. Cada una es una esfera de 1 km de radio, con la carga repartida por igual en todo su volumen. El rayo fue de la nube al suelo: descargó por completo **una** de las dos zonas y no tocó la otra. El campo que se mide viene sólo de esas dos zonas y de lo que provocan en el suelo.
+
+  1. **A ojo.** Las nubes de tormenta tienen la carga a unos pocos kilómetros de altura. Con eso y la estación A, ¿qué orden de magnitud tiene la carga que bajó? ¿De qué signo es?
+  2. ¿Por qué el campo en el suelo es vertical? Encontrá el campo que produce ahí una esfera cargada a una altura $h$, y justificá el método. ¿Dónde vale y dónde no?
+  3. Encontrá la carga y la altura de la zona que se descargó. ¿Cómo sabés que la explicación es buena? Hacé lo mismo con la que quedó.
+  4. ¿Cuánta energía eléctrica se perdió con el rayo? Contá todo: la zona, la otra zona y el suelo. Un dato: la energía es $\tfrac12\sum q\,\phi$, sumando **sólo sobre las cargas de la nube**. En $\phi$ entra también lo que pone el suelo. El suelo no aporta un término propio, porque su potencial es cero.
+  5. ¿En qué parte del suelo estaba la carga que atraía la zona descargada? ¿Y qué dato de la nube **no** se podía deducir desde el suelo, por muchas estaciones que haya? ¿Le importa ese dato a la energía?
+
+  Es un problema para hacer adentro: durante una tormenta no se mide nada al aire libre, y estos aparatos funcionan solos.
+prerequisites:
+  - { target: activity:physics.electric-field-of-charges, relation: strict, note: La superposición. }
+  - { target: activity:physics.electric-potential, relation: strict, note: El potencial. }
+  - { target: activity:physics.gauss-law, relation: strict, note: 'La ley de Gauss, y los conductores.' }
+  - { target: activity:physics.capacitance-and-field-energy, relation: strict, note: La energía del campo. }
+  - { target: activity:physics.electrostatic-energy-and-equilibrium, relation: strict, note: La energía de unas cargas. }
+  - { target: activity:physics.conductors-and-uniqueness, relation: strict, note: La unicidad y las cargas imagen. }
+hints:
+  - Cada medición mezcla varias cargas, y sólo una cambió. ¿Qué hacés con dos números para que se vaya todo lo que no cambió?
+  - 'El suelo es un conductor: su potencial es el mismo en todos lados. ¿Qué carga, puesta del otro lado, haría que ese plano tuviera potencial cero?'
+  - 'Dos estaciones dan dos ecuaciones. Dividilas: la carga desaparece. Para la energía, separá tres partes: la de la zona sola, la de la zona con el suelo y la de una zona con la otra. Las imágenes entran en $\phi$, pero no en la suma: no son cargas de verdad.'
+solution:
+  answer: Bajaron unos 25 C negativos desde 6 km de altura. Arriba quedaron unos 30 C positivos, a 10 km. Se perdieron cerca de $1{,}9\times10^9$ J, unos 520 kWh. Desde el suelo no se puede saber el tamaño de la zona, y la energía depende mucho de él.
+  reasoning: |-
+    **1. A ojo.** El campo cambió en A de $+4{,}19$ a $-4{,}74$: unos 9 kV/m. Se fue algo que hacía un campo hacia arriba, o sea que atraía una carga positiva desde lo alto: **carga negativa**. Con 5 km de altura, una carga $Q$ sola hace $E\sim kQ/h^2$, y $Q\sim9\,000\times2{,}5\times10^7/9\times10^9\approx25$ C. Son **decenas de coulombs**. Es una cuenta gruesa: no tiene en cuenta el suelo ni los 3 km de costado, y los dos errores se compensan bastante.
+
+    **2. El campo en el suelo.** En un conductor en equilibrio las cargas se corren hasta que no queda campo a lo largo de la superficie. Queda sólo el vertical.
+
+    Afuera, una esfera con la carga repartida se ve como una carga puntual en su centro. Agregale una carga $-Q$ a una profundidad $h$. Arriba del suelo, el conjunto cumple tres cosas: tiene las cargas verdaderas, da potencial cero en el plano y se anula lejos. Por el teorema de unicidad hay una sola solución con esas condiciones: **es la verdadera, arriba del suelo**. Abajo no: adentro del suelo el campo es cero, y no hay ninguna carga a 6 km de profundidad.
+
+    A una distancia horizontal $d$, las dos cargas suman sus partes verticales. Para $Q$ negativa apunta hacia arriba, con tamaño
+
+    $$E(d)=\frac{2k\lvert Q\rvert\,h}{(h^2+d^2)^{3/2}}.$$
+
+    **3. Las dos zonas.** El campo es la suma de lo que hace cada zona. Al restar «antes menos después» queda sólo **lo que se fue**: 8,93, 2,70 y 0,64 kV/m, hacia arriba. Con A y B,
+
+    $$\frac{h^2+64}{h^2+9}=\left(\frac{8{,}93}{2{,}70}\right)^{2/3}\approx2{,}22\quad\Rightarrow\quad h\approx\mathbf{6{,}0\ km},\qquad Q\approx\mathbf{-25\ C}.$$
+
+    *Control con C.* No se usó. La fórmula da ahí 0,64 kV/m, justo lo medido. Con dos datos se ajustan siempre dos incógnitas; la tercera estación es la que pone a prueba el modelo.
+
+    Lo que hay después es sólo la otra zona. Con 4,74 y 2,57 hacia **abajo**: $h\approx$ **10 km** y $Q\approx$ **+30 C**. Predice 0,92 en C, y coincide.
+
+    **4. La energía.** La energía de armar un conjunto de cargas es $\tfrac12\sum q\,\phi$. Lo que se pierde son todos los términos donde está la carga que se fue. Con $Q=25$ C, $a=1$ km, $h_1=6$ km y $h_2=10$ km:
+
+    | Parte | Cuenta | Energía |
+    |---|---|---|
+    | La zona sola | $\tfrac35\,kQ^2/a$ | $+3{,}4\times10^9$ J |
+    | La zona y el suelo | $-\tfrac12\,kQ^2/2h_1$ | $-0{,}23\times10^9$ J |
+    | La zona y la otra, con su imagen | $-k\,Q\cdot30\left(\dfrac1{4\,\text{km}}-\dfrac1{16\,\text{km}}\right)$ | $-1{,}27\times10^9$ J |
+
+    La primera sale del campo de una esfera cargada, con $\tfrac12\varepsilon_0E^2$. Afuera da $\tfrac12kQ^2/a$, como en la cáscara. Adentro el campo es $kQr/a^3$, y suma $\tfrac1{10}kQ^2/a$. En las otras dos, cada esfera se puede tratar como un punto: la energía entre dos cargas es la misma vista desde cualquiera de ellas, y de afuera una esfera no se distingue de una carga en su centro. El ½ de la segunda es el del dato: la imagen no está en la suma, y nadie duplica ese término. *Se comprueba* con la fuerza de Tong 2.4.3, $kQ^2/4h^2$: traer la carga desde muy lejos hasta $h_1$ da $-kQ^2/4h_1$, lo mismo. En la tercera, cada zona está en el potencial de la otra, y los dos medios suman uno. La tercera es negativa porque las zonas se atraen: separadas tenían menos que perder.
+
+    Suma: **$1{,}9\times10^9$ J**, unos 520 kWh. Parece poco para semejante ruido: es lo que gasta una casa en un par de meses. Casi todo termina calentando el aire del canal.
+
+    *Otra manera.* La energía está en el campo: $\tfrac12\varepsilon_0E^2$ por metro cúbico, sumada sobre todo el espacio de arriba del suelo, antes y después.
+
+    **5. El suelo y lo que no se ve.** En la superficie hay $\varepsilon_0E$ por metro cuadrado. Sumando anillos hasta una distancia $d$, la fracción de la carga atraída es
+
+    $$1-\frac h{\sqrt{h^2+d^2}}.$$
+
+    Llega a la mitad en $d=\sqrt3\,h\approx$ **10 km**. El suelo «siente» a la nube en una zona mucho más ancha que ella. El total es $+25$ C.
+
+    Desde el suelo no se puede saber **el radio**. Afuera, una esfera de 1 km y una de 500 m con la misma carga hacen el mismo campo. Más estaciones no ayudan. Pero la energía de la zona sola va como $1/a$: con 500 m se habrían perdido $5{,}2\times10^9$ J, casi el triple. Con una carga puntual la cuenta da infinito. Por eso el enunciado tuvo que dar el tamaño, y por eso la energía es el número menos seguro de todos.
+
+    **Qué se dejó afuera.** Las nubes reales no son esferas, y bajo una tormenta el aire junto al suelo se carga y tapa parte del campo. Un rayo suele hacer varias descargas.
+
+    **Control.** Un programa sumó $\tfrac12\varepsilon_0E^2$ en todo el espacio de arriba, antes y después: la diferencia coincide con la tabla en menos de una parte en mil.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-1-5.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con una versión anterior del enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: que el campo viene sólo de las dos zonas y sobre qué cargas se suma la energía, en el enunciado; el control y las integrales del punto 4; y la otra respuesta que se acepta en el punto 5.'
+criteria:
+  - description: la resta hecha antes de cualquier fórmula, y por qué se puede restar
+  - description: la unicidad nombrada como la razón de que valgan las imágenes
+  - description: la tercera estación usada para controlar, no para ajustar
+  - description: los signos de las tres partes de la energía explicados
+  - description: lo que no se puede saber, separado de lo que no se midió
+  - description: 'Si usaste A y C, o B y C, tus valores pueden cambiar en unos pocos por ciento: está bien. Si en el punto 4 dejaste afuera la otra zona, te dio $3{,}1\times10^9$ J. Es la energía de la zona descargada, pero no lo que se perdió: el enunciado pide contar todo. En el punto 5 también vale contestar que no se ve cómo está repartida la carga adentro de cada zona, mientras sea igual en todas las direcciones.'
+frequentMistakes:
+  - Ajustar la carga con el campo de «antes», que mezcla dos zonas.
+  - Olvidar el factor 2 del suelo.
+  - Contar entera la energía con la imagen.
+  - Creer que la imagen está de verdad bajo tierra.
+further:
+  question: 'Con buen tiempo también hay un campo en el suelo, de unos 100 V/m hacia abajo, y el aire conduce un poco: esa carga debería escaparse en menos de una hora. ¿Quién la repone? Está contado en Feynman II, 9, que no es parte de la etapa y ya podés leer.'
+  answer: A las tormentas mismas, que funcionan como baterías repartidas por todo el planeta. Acá no hay cuenta controlada.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. Leyó una versión anterior del enunciado.'
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Las medidas son inventadas, calculadas con cargas y alturas de tormentas reales, que cito de memoria: decenas de coulombs a entre 5 y 10 km. El radio de 1 km es una suposición razonable. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

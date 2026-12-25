@@ -10,7 +10,7 @@ editions:
     designation: 6.ª edición inglesa
     language: en
     year: 2012
-    note: 'Los números son los de la 6.ª edición inglesa. Tu edición puede diferir: si algo no coincide, buscá por tema. Si te frena, OpenStax, [Cálculo volumen 3](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/1-introduccion), trata casi lo mismo en castellano y gratis, en 2.7, 4.3 a 4.8 y 5.1 a 5.7. No trae matrices ni Taylor en varias variables, y en esféricas usa $\theta$ y $\varphi$ al revés que Cline.'
+    note: 'Los números son los de la 6.ª edición inglesa. Tu edición puede diferir: si algo no coincide, buscá por tema. Si te frena, OpenStax, [Cálculo volumen 3](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/1-introduccion), trata casi lo mismo en castellano y gratis, en 2.7, 4.3 a 4.8 y 5.1 a 5.7. No trae matrices ni Taylor en varias variables, y en esféricas usa $\theta$ y $\varphi$ al revés que Cline. Su capítulo 6 es el otro libro de la fase 1 de la etapa 3.'
     contents:
       - id: ch01
         type: chapter

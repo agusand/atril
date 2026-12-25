@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.magnetostatics
+type: reading
+title: El magnetismo como un efecto de la relatividad
+objectives:
+  - Decir qué ve quien viaja con las cargas de un alambre.
+motivation: El magnetismo, visto como un efecto de la relatividad.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch13]
+    note: 13, Magnetostática (*Magnetostatics*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

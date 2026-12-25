@@ -68,9 +68,10 @@ En D2, D7 y R4 no hace falta ninguno, y en los tres hilos tampoco. Los de R1 y R
 
 ## Antes de comprar, mirá los tuyos
 
-Los números de los planes son de estas ediciones: Marsden–Tromba, 6.ª inglesa; Apostol, 2.ª; Simmons, 3.ª inglesa; Halliday–Resnick–Krane II, 5.ª. Con otra edición no hace falta comprar nada: guiate por los títulos. Conviene mirar tres cosas:
+Los números de los planes son de estas ediciones: Marsden–Tromba, 6.ª inglesa; Apostol, 2.ª; Simmons, 3.ª inglesa; Halliday–Resnick–Krane II, 5.ª. Con otra edición no hace falta comprar nada: guiate por los títulos. Conviene mirar cuatro cosas:
 
-- **Que tu Simmons tenga cálculo de variaciones y series de Fourier.** De eso dependen las etapas 2 y 3.
+- **Que tu Simmons tenga cálculo de variaciones y series de Fourier.** De eso dependen las etapas 2 y 3. Si no las tiene, cada plan dice qué leer gratis.
+- **Que la electricidad de tu Halliday II empiece en el capítulo 25.** Si no, guiate por los títulos.
 - **Que tu termodinámica del equilibrio sea la de Adkins,** y el material impreso, Sears y Salinger. La etapa 5 se apoya en ellos.
 - **Que tu Halliday II llegue a los fotones, los átomos, los sólidos y los núcleos.** Lo usan las etapas 6 y 13, y una lectura de la 14.
 
@@ -81,7 +82,7 @@ Alguna versión anterior del programa los pedía. Son buenos, pero lo que daban 
 | Dónde | Libros |
 |---|---|
 | [2](stages/02-reading-plan.md) | Gelfand y Fomin |
-| [3](stages/03-reading-plan.md) | Griffiths, Olver |
+| [3](stages/03-reading-plan.md) | Griffiths, Olver. El plan dice qué leer de Griffiths, si lo querés igual |
 | [4](stages/04-reading-plan.md) | Pugh |
 | [5](stages/05-reading-plan.md) | Callen, Kardar, Blitzstein y Hwang en papel, Wasserman |
 | [6](stages/06-reading-plan.md) | Shankar, Norsen |
@@ -125,6 +126,9 @@ Lo publican sus autores o su editorial. **No hace falta bajar nada antes:** cada
 | 2 y 4 | Stewart, mecánica clásica | [MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/) |
 | 3 y 6 a 14 | Feynman II, y III para la 6, la 10, la 11, la 13 y la 14 | [Caltech](https://www.feynmanlectures.caltech.edu/) |
 | 3, 7 y 8 | Tong, *Electromagnetism* | [su sitio](https://davidtong.org/teaching/electromagnetism/) |
+| 3 | Notas del curso 8.02, electricidad y magnetismo. Es la otra manera de Halliday II | [MIT](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/8_02_s_07_coursetextbook_pdf/) |
+| 3 | Lebl, *Notes on Diffy Qs*. Es la otra manera de Simmons | [su sitio](https://www.jirka.org/diffyqs/) |
+| 2 y 3 | OpenStax, *Cálculo volumen 3*, **en castellano**. Es la otra manera de Marsden–Tromba | [OpenStax](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/1-introduccion) |
 | 3 y 6 | Skinner, *Mathematical Methods* | [su sitio](https://www.damtp.cam.ac.uk/user/dbs26/1Bmethods.html) |
 | 4 y 15 | Lebl, *Basic Analysis* | [su sitio](https://www.jirka.org/ra/) |
 | 4 | Teschl, *Ordinary Differential Equations and Dynamical Systems* | [su sitio](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf) |

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.electric-displacement
+type: reading
+title: Campos eléctricos en la materia, y el desplazamiento
+objectives:
+  - Dada la polarización, encontrar la carga ligada en la superficie y adentro.
+  - Usar el desplazamiento cuando hay simetría, y volver de él al campo.
+motivation: 'La carga que muestra el material, y el desplazamiento: un campo que sólo mira las cargas que pusiste vos. Es el corazón de la fase.'
+instructions: '**Ojo con dos frases.** Tong 7.1.2 dice que alcanza con cambiar $\varepsilon_0$ por $\varepsilon$ en todos lados: vale si la constante es la misma en todo el espacio donde hay campo. Y en 8.02, de (5.5.7) a (5.5.12), el campo dentro del aislante es $E_0/\kappa_e$: vale para una lámina plana que llena el condensador. En una esfera, no. Lo que vale siempre, con cargas quietas, es $\nabla\cdot\mathbf D=\rho_{\text{libre}}$ y $\nabla\times\mathbf E=0$. El primer problema de la fase vive de esa diferencia.'
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch07-s1]
+    note: 7.1. Son 7 páginas.
+    attention:
+      - note: Las cargas ligadas no son un artificio. Dibujá una fila de dipolos y buscá dónde no se cancelan. ¿Y si los dipolos de la derecha son más grandes que los de la izquierda?
+      - note: En 7.1.2, el desplazamiento cumple una ley de Gauss, pero su rotor puede no ser nulo. Pensá un caso en que confundirlo con el campo te haga equivocar.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

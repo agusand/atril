@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.magnetic-force
+type: reading
+title: La fuerza magnética
+objectives:
+  - Decir por qué la fuerza magnética no cambia la rapidez, y calcular el radio de giro.
+motivation: Una fuerza que dobla el camino y nunca hace trabajo.
+skipIf: sabés por qué una partícula da vueltas en un campo parejo y qué radio tiene.
+instructions: |-
+  **Si tu libro no trae** el radio de giro, leé 8.02 8.5, [hoja 265](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf#page=265).
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 8.1 a 8.5: fuerza magnética, 13 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch32]
+    note: '32.'
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch08-s5]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

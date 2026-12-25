@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.complex-fourier-series-and-convergence
+type: reading
+title: Series con exponenciales, y tres maneras de converger
+objectives:
+  - Pasar de senos y cosenos a exponenciales y volver.
+  - Distinguir convergencia en cada punto, pareja y en promedio.
+  - Decir qué afirma la igualdad de Parseval y a qué teorema se parece.
+motivation: Seno y coseno en un solo símbolo. Tres maneras distintas de «dar lo mismo».
+instructions: '**Con Simmons,** los § 37 y 38 tratan las funciones perpendiculares y la convergencia en promedio. Skinner dice acá lo que hace falta de eso: por eso no se piden.'
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch01-s7]
+    note: 1.1 a 1.4 y 1.7. Son 15 páginas.
+    attention:
+      - note: Seguí tu función con un salto en los sentidos de convergencia que distingue Skinner. ¿En cuál falla?
+    skippable:
+      - parts: [ch01-s5]
+        note: No hace falta.
+      - parts: [ch01-s6]
+        note: Es para después del problema.
+      - note: La 1.4.2, si ya la leíste en Lebl 4.3.3.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

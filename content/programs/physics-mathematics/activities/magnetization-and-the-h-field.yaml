@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.magnetization-and-the-h-field
+type: reading
+title: Campos magnéticos en la materia, y el campo H
+objectives:
+  - Decir por qué la fuerza sobre un dipolo depende de cómo cambia el campo.
+  - Encontrar la corriente que equivale a un material imantado.
+motivation: Muchas corrientes chicas equivalen a una que corre por la superficie. El campo $\mathbf H$ hace el papel que hacía el desplazamiento.
+instructions: |-
+  **Ojo con qué campo imanta.** 8.02 escribe $\mathbf M=\chi\,\mathbf B_0/\mu_0$, con el campo que pusiste de afuera. Tong, $\mathbf M=\chi\,\mathbf H$. Para el agua da lo mismo, porque $\chi$ es una parte en cien mil. Para el hierro, no.
+
+  **Si querés uno más** (2 horas): dos imanes que recuerdan. [Princeton Ph501, entrega 4](https://kirkmcd.princeton.edu/examples/ph501set4.pdf), n.º 13, hoja 16; solución, hojas 54 a 56. Una curva que recuerda, hecha con sólo dos dipolos. La parte (a) tiene números. Está en unidades de Gauss: el campo es $4\pi$ por el momento por volumen donde nosotros ponemos $\mu_0$.
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch03-s4-2, ch07-s2]
+    note: 3.4.2 y 7.2. Son 8 páginas.
+    attention:
+      - note: Poné al lado tus notas de la fase 5 y armá un diccionario. Marcá dónde se rompe el parecido.
+      - parts: [ch03-s4-2]
+        note: 'En (3.28), el gradiente deriva sólo a $\mathbf B$: el momento $\mathbf m$ queda quieto, también cuando lo pone el propio campo.'
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

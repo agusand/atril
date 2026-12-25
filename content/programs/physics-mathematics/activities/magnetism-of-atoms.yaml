@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.magnetism-of-atoms
+type: reading
+title: El magnetismo de los átomos
+objectives:
+  - Decir por qué la física clásica no alcanza para explicar un imán.
+motivation: 'Un imán atómico no se alinea: gira como un trompo. Y por qué la física clásica no alcanza para explicar un imán.'
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch34]
+    note: 34, El magnetismo de la materia (*The magnetism of matter*).
+    attention:
+      - note: Si aparece cuántica, seguí de largo.
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

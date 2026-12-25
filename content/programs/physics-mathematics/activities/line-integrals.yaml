@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.line-integrals
+type: reading
+title: Integrales sobre curvas
+objectives:
+  - Calcular el trabajo de un campo por un camino dado con un parámetro.
+  - Decir qué cambia si se lo recorre al revés.
+motivation: Sumar un campo a lo largo de un camino. Es el trabajo, visto de nuevo.
+instructions: '**Si vas con OpenStax,** en lugar de Marsden–Tromba leé 6.2: integrales de línea, 21 páginas.'
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch07-s1, ch07-s2]
+    note: 7.1 y 7.2.
+  - edition: openstax-calculus-3/spanish
+    parts: [ch06-s2]
+    role: alternative
+verification:
+  status: unverified
+  note: 'De Marsden–Tromba se vio la lista de secciones y que un curso las usa: no consta qué pasos muestra. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.'

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.sine-and-cosine-series
+type: reading
+title: Series de sólo senos y de sólo cosenos
+objectives:
+  - Prolongar una función con un espejo o cambiándole el signo, y decir qué serie sale de cada una.
+motivation: Elegir entre senos y cosenos. El problema vive de esto.
+instructions: |-
+  **Si tu libro no trae** una serie de sólo cosenos, leé Lebl 4.4.2, en la [4.4](https://www.jirka.org/diffyqs/html/sec_scs.html).
+
+  **Si vas con Lebl,** en lugar de Simmons leé 4.4, hasta el ejemplo 4.4.2, 4 páginas.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s35]
+    note: § 35.
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s4]
+    role: alternative
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

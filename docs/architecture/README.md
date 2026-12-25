@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 96 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 98 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 85
+- adopted: 87
 - superseded: 3
 - revoked: 8
 - rejected: 0
@@ -134,3 +134,5 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0094: Keep the works and their sections listed in the rewritten stage 1, next to its 92 readings](adr/0094-keep-the-works-and-their-sections-listed-in-the-rewritten-st.md) - adopted
 - [ADR 0095: Let the good hints go first when a rewritten statement leaves the old ones on a wrong road](adr/0095-let-the-good-hints-go-first-when-a-rewritten-statement-leave.md) - adopted
 - [ADR 0096: Keep the rule of the main book written directly in readingsOfBooks and not through mainBookOf](adr/0096-keep-the-rule-of-the-main-book-written-directly-in-readingso.md) - adopted
+- [ADR 0097: Leave the lines of stages 4, 8 and 11 that point to the old stage 3 for a later change, listed with their replacements](adr/0097-leave-the-lines-of-stages-4-8-and-11-that-point-to-the-old-s.md) - adopted
+- [ADR 0098: Keep two definitions of what left the route: no scope in the service, no main route in the web build](adr/0098-keep-two-definitions-of-what-left-the-route-no-scope-in-the.md) - adopted

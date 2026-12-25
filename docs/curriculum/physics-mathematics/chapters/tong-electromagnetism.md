@@ -44,7 +44,9 @@ Qué quieren decir *abierto* y *trabajado*: [README](README.md). Notas de Cambri
 
 **Lo que no está en ninguna parte:** circuitos con condensador o bobina, línea de transmisión, separación de variables, energía de un aislante, histéresis.
 
-**Ojo con dos lecturas.** El ejemplo de 7.1.2 (una carga en el centro de una esfera aislante) resuelve casi entero el punto 2 del problema 5. Y 7.2 nombra a las ranas como diamagnéticas.
+**Ojo con dos lecturas.** El ejemplo de 7.1.2 (una carga en el centro de una esfera aislante) resolvía casi entera una pregunta del problema 5, que por eso salió. Y 7.2 nombra a las ranas como diamagnéticas.
+
+**Y con una frase.** 7.1.2, pág. 177, dice que alcanza con cambiar $\varepsilon_0$ por $\varepsilon$ en todos lados. Vale si la constante es pareja en todo el espacio con campo. El problema 5 A es el caso contrario: el plan lo avisa.
 
 ## Erratas
 
@@ -57,6 +59,8 @@ Una IA rehízo las cuentas mirando las páginas; ninguna persona las revisó.
 | 3.4.1, pág. 59 | Fuerza por unidad de área | Por unidad de **volumen** |
 | 4.1.3, la barra que se frena, pág. 76 | $I_0=\mathcal E_0d/R$ | $\mathcal E_0/R$ |
 | El mismo lugar, la ecuación de movimiento | Un menos delante de $\mathcal E_0-Bd\dot x$ | Un más, con los sentidos del dibujo |
+| 7.2, pág. 180 | $\mathbf B$ va del polo sur al norte | Adentro del imán. Afuera, del norte al sur |
+| 7.2.1, pág. 180 | *Anisotropic* | Quiere decir que la imantación cambia de un lugar a otro |
 | 5.5.1, último renglón de la cuenta, pág. 119 | Un signo en el término magnético | El resultado de abajo está bien |
 
 **Letras.** $\phi$ es el potencial eléctrico; $\chi$, primero la libertad del potencial vector y en 7.2 la susceptibilidad.
@@ -66,10 +70,10 @@ Una IA rehízo las cuentas mirando las páginas; ninguna persona las revisó.
 | Problema | Qué falta | Quién lo da |
 |---|---|---|
 | 1 y 3 | Todo: son de matemática | — |
-| 2 | El ½ de la energía con una imagen | Griffiths 3.2.3, *índice*. **En lo gratis, sólo la pista 3** |
-| 4 | Laplace en una esfera, y el desarrollo con $P_\ell$ | [Skinner](skinner-mathematical-methods.md) **3.3.3 y 3.3.4**, que el plan no pide |
-| 5, punto 3 | Energía dentro de un líquido, por el campo | [Ph501](electromagnetism-problems.md) 2, n.º 1, da $\tfrac12\mathbf E\cdot\mathbf D$ **sólo para una constante cercana a 1**. Para el agua, nadie en lo *abierto*: Griffiths 4.4.3, *índice*. Cargar de a poco, en el vacío: [8.02](mit-8-02-course-notes.md) 5.4.1 |
+| 2 | Que las imágenes no van en la suma de la energía | El enunciado. Se comprueba con la fuerza de 2.4.3. Griffiths 3.2.3, *índice* |
+| 4 | Laplace en una esfera, y el desarrollo con $P_\ell$ | [Skinner](skinner-mathematical-methods.md) **3.3.3 y 3.3.4**. La fuente adentro, el aviso del plan y la pista 3 |
+| 5 B, punto 2 | Energía dentro de un líquido, por el campo. **La da el enunciado** | [Ph501](electromagnetism-problems.md) 2, n.º 1, da $\tfrac12\mathbf E\cdot\mathbf D$ **sólo para una constante cercana a 1**. Para cualquier material lineal la demuestra Fitzpatrick 4.4, *abierto*, que se lee recién en la etapa 7; Griffiths 4.4.3, *índice*. Cargar de a poco, en el vacío: [8.02](mit-8-02-course-notes.md) 5.4.1 |
 | 6 | Que se conserva $\rho(Mv+eA)$ | Se deduce del lagrangiano, con la etapa 2 |
-| 7 | Capacidad e inductancia por metro, y qué hace un pulso en una unión | 8.02, ejemplo 5.2; Ph501 5, n.º 7 (a), que da la respuesta; Skinner **5.5**, con cuerdas |
-| 8 | El ½ de un momento inducido, y el campo cerca del eje | Ph501 4, n.º 9, y la nota de McDonald |
+| 7 | Capacidad e inductancia por metro, y qué hace un pulso en una unión | 8.02, ejemplo 5.2; la inductancia, el enunciado; Skinner **5.5**, con cuerdas |
+| 8 | El ½ de un momento inducido, y el campo cerca del eje | El ½, el enunciado; el campo, la pista 4. Después del cierre, Ph501 4, n.º 9, y la nota de McDonald |
 | 9 | Todo | Skinner 4, 8 y 10 |

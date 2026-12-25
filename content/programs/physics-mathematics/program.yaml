@@ -2,10 +2,10 @@
 format: 1
 kind: program
 id: physics-mathematics
-version: 0.5.0
+version: 0.6.0
 title: Física y Matemática
 description: |
-  Un recorrido de lectura por la física teórica y la matemática que la sostiene. Están escritas las dos primeras
+  Un recorrido de lectura por la física teórica y la matemática que la sostiene. Están escritas las tres primeras
   etapas. El resto está planeado: qué se lee, en qué orden y para qué.
 disciplines: [Física, Matemática]
 pedagogy:
@@ -632,7 +632,7 @@ route:
             - activity: physics.heavy-top
             - activity: physics.precession-in-the-sky-and-in-atoms
               optional: true
-              note: La parte magnética vuelve en la etapa 3, con Feynman II.
+              note: La parte magnética vuelve en la etapa 3, en una lectura optativa de Feynman II.
           closing: physics.phone-that-flips
         - id: everything-vibrates-near-equilibrium
           title: Todo vibra cerca del equilibrio
@@ -736,39 +736,285 @@ route:
         note: 'Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden, las pistas de «Mirá bien» y lo que se puede saltear salen de títulos y de conocimiento general, salvo en las lecturas de la unidad de principios variacionales. Falta mirar con el libro abierto: que Goldstein 4.3 use determinantes y 4.6, autovalores; que Goldstein 4.6 se lea sin 4.5, y 8.5 y 8.6 sin 8.4; que Simmons § 67 muestre dónde se pasa de la integral al integrando, y que el § 68 use un multiplicador constante, aunque ahora Cline 5.2, 5.6 y 5.9.2 lo dan; que el apéndice B de Simmons llegue a las ecuaciones de Lagrange; que Goldstein 8.6 se siga con sólo Tong 4.7 antes; que en Goldstein 1.5 la disipación se lea sola; que Feynman I, 26 se lea sin 25 ni 27; que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que se saltea, y el capítulo 20 de Feynman I del repaso, que se eligió por el título. Dos IA hicieron de estudiantes por el camino gratis y resolvieron los nueve problemas. Qué necesita cada uno, quién lo enseña y cómo se sabe está en docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md, «La prueba de los cierres». De Marsden–Tromba, Apostol II y los § 66 a 68 de Simmons consta el índice o que un curso los usa: nadie los abrió. Goldstein quizá no divida por $2\pi$ en 10.6: es de memoria. Lo que hay que saber al terminar cada lectura lo escribió una IA, con Cline, Tong y Stewart abiertos; para Goldstein y los otros libros en papel sale de conocimiento general. Otra IA leyó esos puntos con los tres abiertos: odd/research/review-stage-2-content.md. Lo que se corrigió después no lo leyó nadie más. **Nadie comprobó** que esos puntos salgan también de Goldstein y de los otros libros en papel, ni qué dice Feynman I, 26 del espejismo.'
     - id: fields-and-fourier
       title: Campos, potenciales y Fourier
-      summary: Electromagnetismo hasta Maxwell. Teoremas integrales, derivadas parciales, Green.
-      purpose: 'Pensar con campos: reconstruir electricidad y magnetismo hasta Maxwell y estudiar en serio series de Fourier, ecuaciones en derivadas parciales y funciones de Green.'
-      whyHere: Después de una etapa muy formal conviene cambiar de fenómeno. Los teoremas que unen un borde con lo que pasa adentro van justo antes de las cargas quietas, que los usan enseguida. Las series de Fourier llegan cuando ya hay una ecuación que las pide, y la respuesta a una fuente puntual cierra la etapa, porque con ella se arma cualquier otra. También se lee acá la fuerza magnética con lagrangiano, que la etapa 2 dejó pendiente.
+      summary: Electricidad y magnetismo hasta Maxwell. Teoremas integrales, Fourier, derivadas parciales, Green.
+      purpose: 'Pensar con campos: reconstruir electricidad y magnetismo hasta Maxwell y estudiar en serio series de Fourier, ecuaciones en derivadas parciales y funciones de Green. Al terminar vas a poder decir qué produce un campo, cómo lo deciden los bordes y cómo responde a un golpe.'
+      whyHere: |-
+        Después de una etapa muy formal conviene cambiar de fenómeno. La etapa va de una carga quieta a la luz: electricidad y magnetismo hasta las ecuaciones de Maxwell, con la matemática que cada paso pide. Los teoremas que unen un borde con lo que pasa adentro van justo antes de las cargas quietas, que los usan enseguida. Las series de Fourier llegan cuando ya hay una ecuación que las pide, y la respuesta a una fuente puntual cierra la etapa, porque con ella se arma cualquier otra. También se lee acá la fuerza magnética con lagrangiano, que la etapa 2 dejó pendiente.
+
+        **Primero se aprende a resolver y después a entender.** Para resolver hay dos caminos. Donde los dos se quedan cortos sigue Tong, y Feynman II acompaña. **No hay que comprar nada.**
+
+        | | Con tus libros | Gratis |
+        |---|---|---|
+        | Para la física | Halliday, Resnick y Krane, *Física* II | Las [notas del curso 8.02 del MIT](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/8_02_s_07_coursetextbook_pdf/), de Liao, Dourmashkin y Belcher |
+        | Para la matemática | Marsden–Tromba y Simmons | OpenStax, [*Cálculo volumen 3*](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-introduccion), capítulo 6, y Lebl, [*Notes on Diffy Qs*](https://www.jirka.org/diffyqs/) |
+        | Cómo es | Los tenés en papel. Halliday es de primer curso, como 8.02 | Paciente. Cada capítulo de física trae una lista de pasos para encarar un problema |
+        | Idioma | Castellano | Inglés, salvo OpenStax |
+        | Qué se comprobó | Nadie pudo abrir estos tres libros para armar la etapa. Los temas coinciden, por los índices | Lo que cada problema necesita se buscó en estas páginas o en Tong y Skinner. Lo que no está, lo da el enunciado o una pista. **Con este camino se resolvieron los nueve problemas** |
+        | Páginas | Unas 440, más lo de Marsden–Tromba, que no se pudo contar | Unas 570 |
+
+        **Abrí primero los tuyos.** Están en papel y en castellano. El otro camino está para cuando algo falte o no se entienda. **Pero el que se probó es el gratis.** Por eso la primera lectura de cada fase tiene un renglón, **«Cuál se probó»**, que dice qué tiene que traer tu libro para que el problema salga. Buscalo. Si no está, la lectura dice dónde leer eso, y sólo eso: casi siempre son dos o tres páginas.
+
+        **Son dos maneras de hacer la misma lectura. No leas las dos.** Cada una nombra lo que se lee con tu libro, y en «Si vas con…» dice qué leer gratis en su lugar. Si no lo dice, es igual para los dos: Tong y Skinner, gratis y en inglés. Cambiá cuando quieras: lo que ya hiciste sigue hecho.
+
+        **Tong y Skinner no se dejan leer de corrido.** Leelos con lápiz y rehacé los dibujos. Si una cuenta te frena, marcala, leé el resultado y seguí.
+
+        **Las optativas son de Feynman, menos una, que es de Lebl.** Van después de haber calculado algo, y ningún problema las necesita. Si querés elegir pocos capítulos de Feynman: 12, 15, 17, 18 y 34.
+
+        **Los problemas son largos y empiezan a ojo.** Anotá la estimación antes de hacer la cuenta, y comparala al final. Los ejercicios de los libros no son obligatorios. «Si querés uno más» son problemas de cursos, con solución publicada: no hacen falta, y ninguno cuenta la respuesta del nuestro.
+
+        **Una letra con dos sentidos.** $\sigma$ es carga por metro cuadrado en la fase 2, y qué tan bien conduce algo en el problema de la fase 4. Las letras de cada libro están en su ficha.
+
+        **Si querés comprar uno,** Griffiths, *Introduction to Electrodynamics*, 3.ª edición o posterior. Junta en un tomo lo que acá está en Tong, en Skinner y en 8.02. Sirve sólo en esta etapa: antes que éste conviene Goldstein. Nadie pudo abrir los capítulos que importan. Por su índice y por el segundo curso del MIT, que lo usa, va así:
+
+        | Fase | Griffiths |
+        |---|---|
+        | 2 | 1.5, 2, 3.1 y 3.2 |
+        | 4 | 3.3 y 3.4 |
+        | 5 | 4 |
+        | 6 | 5 |
+        | 7 | 7, 8.1 y 8.2 |
+        | 8 | 6 |
+
+        Puede reemplazar a las lecturas de Tong de esas fases, menos la del lagrangiano de una carga y la de las ecuaciones de Maxwell en la materia. **Purcell** es la otra opción, con muchos problemas resueltos. Si lo leés, dejá para el final de la etapa lo que cuente del cable transatlántico: es el problema de la fase 9.
+
+        **Cuánto es todo.** Unas 90 horas de lectura por cualquiera de los dos caminos, y entre 49 y 67 de problemas. Con cuatro horas por semana son unos nueve meses. Son cuentas nuestras: nadie las probó.
+
+        **Quién lo probó.** Ninguna persona experta revisó esto. Lo escribió una IA y controló las cuentas con programas. Otras dos hicieron de estudiantes por el camino gratis y resolvieron los nueve problemas. Pidieron correcciones, y las correcciones no las leyó nadie. **El camino con tus libros no lo probó nadie.** Si algo no te cierra, puede que tengas razón vos.
+
+        **Qué viene después.** La etapa 4 usa estas series para perturbar los movimientos de la etapa 2, y sigue con el caos y el análisis real. La 7 lleva las ecuaciones de Maxwell hasta la luz.
       resources:
+        - edition: halliday-resnick-krane-physics-2/fifth-english
+          parts: [ch25, ch26, ch27, ch28, ch29-s4, ch29-s5, ch29-s6, ch30-s1, ch30-s2, ch30-s3, ch30-s4, ch30-s5, ch30-s6, ch31, ch32, ch33, ch34, ch35, ch36-s1, ch36-s2, ch36-s3, ch36-s4, ch38]
+          note: 'La física, con tu libro: fases 2 y 5 a 8.'
+        - edition: mit-8-02-course-notes/mit-2007
+          parts: [ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10, ch02-s12, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s7, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s7, ch04-s8-4, ch05-s1, ch05-s2, ch05-s4, ch05-s5, ch05-s10-3, ch06-s1, ch06-s2, ch06-s3, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s6, ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch08-s4-1, ch08-s5, ch09-ex2, ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch10-s1, ch10-s2, ch10-s3, ch10-s8, ch11-s2, ch11-s3, ch11-s5, ch13-s1, ch13-s2, ch13-s3, ch13-s4, ch13-s6]
+          role: alternative
+          note: Gratis. Enseña a resolver, en las fases 2 y 5 a 8. En la 8, un ejemplo es para los dos caminos.
         - edition: marsden-tromba-vector-calculus/sixth-english
           parts: [ch04-s3, ch04-s4, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch08-s1, ch08-s2, ch08-s3, ch08-s4]
-          note: Los teoremas de Green, Stokes y Gauss.
-        - edition: feynman-lectures-2/english
-          parts: [ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch24, ch34, ch36]
-          note: 'Gratis. El hilo: del campo eléctrico a Maxwell. El 7 y el 12 son optativos; del 24, sólo el comienzo.'
-        - edition: halliday-resnick-krane-physics-2/fifth-english
-          parts: [ch25, ch26, ch27, ch29-s6, ch30, ch31-s1, ch31-s2, ch32, ch33, ch34, ch35, ch36-s1, ch36-s2, ch36-s3, ch36-s4]
-          note: Los fenómenos y los aparatos, antes de la teoría. En su lugar sirve Alonso–Finn II, por tema.
-        - edition: tong-electromagnetism/online
-          parts: [ch02-s2-1, ch02-s2-2, ch02-s2-3, ch02-s4, ch03-s2, ch03-s3, ch04-s3, ch04-s3-1, ch05-s5-1, ch07-s1, ch07-s2, ch07-s3, ch07-s3-1]
-          note: 'Gratis. Lo que Feynman cuenta, escrito como teoría: unicidad, potencial vector, campos en la materia.'
-        - edition: apostol-calculus-2/second
-          parts: [ch09-s1, ch09-s2, ch09-s4]
-          note: La ecuación de onda, resuelta en una línea.
+          note: Los teoremas de Green, Stokes y Gauss, en la fase 1.
+        - edition: openstax-calculus-3/spanish
+          parts: [ch06-s1, ch06-s2, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch06-s7, ch06-s8]
+          role: alternative
+          note: Gratis y en castellano. Lo mismo, con más ejemplos y menos pruebas.
         - edition: simmons-differential-equations/third-english
-          parts: [s33, s34, s35, s36, s37, s38, ch06-appendix-a, s39, s40, s41, s42, s43, s45, ch08-appendix-a, s48, s49, s50, s52, s53]
-          note: Series de Fourier, calor, cuerda, Laplace.
+          parts: [s33, s34, s35, s36, s39, s40, s41, s42, s43, s48, s49, s50, s52, s53]
+          note: Fourier, calor, cuerda y Laplace, en las fases 3, 4 y 9.
+        - edition: lebl-diffy-qs/sixth
+          parts: [ch04-s1, ch04-s2, ch04-s3, ch04-s3-4, ch04-s4, ch04-s5, ch04-s6, ch04-s7, ch04-s8, ch04-s9, ch04-s10, ch05-s1, ch06-s1, ch06-s2, ch06-s3, ch06-s4]
+          role: alternative
+          note: Gratis. Lo mismo, resuelto paso a paso y con números. Tres lecturas son para los dos caminos.
+        - edition: tong-electromagnetism/online
+          parts: [ch01-s1, ch01-s2, ch02-s1-4, ch02-s2, ch02-s2-1, ch02-s2-2, ch02-s2-3, ch02-s2-5, ch02-s3, ch02-s3-1, ch02-s4, ch02-s4-1, ch02-s4-2, ch02-s4-3, ch02-s4-4, ch03-s1, ch03-s1-1, ch03-s2, ch03-s2-1, ch03-s2-2, ch03-s2-3, ch03-s3, ch03-s4-2, ch04-s1, ch04-s2, ch04-s3, ch04-s3-1, ch04-s4, ch05-s5-1, ch07-s1, ch07-s2, ch07-s3, ch07-s3-1]
+          note: 'Gratis. La teoría: unicidad, imágenes, potencial vector, campos en la materia. Para los dos caminos.'
         - edition: skinner-mathematical-methods/online
-          parts: [ch01-s3, ch01-s4, ch03-s3, ch03-s3-1, ch04-s1, ch04-s2, ch04-s2-1, ch06, ch07-s1, ch07-s2, ch07-s3, ch07-s5, ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch09-s2-1, ch10-s1, ch10-s3, ch10-s4]
-          note: Gratis. Los polinomios de Legendre, distribuciones, funciones de Green, transformada de Fourier.
+          parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch01-s7, ch03-s3, ch03-s3-1, ch03-s3-3, ch03-s3-4, ch04-s1, ch04-s5, ch05-s5, ch06-s1, ch06-s2, ch07-s1, ch07-s2, ch07-s5, ch08-s1, ch08-s2, ch08-s3-1, ch08-s4, ch10-s1, ch10-s3, ch10-s4]
+          note: Gratis. Legendre, la delta, funciones de Green, transformada de Fourier. Para los dos caminos.
+        - edition: feynman-lectures-2/english
+          parts: [ch02, ch03, ch05, ch08, ch10, ch12, ch13, ch15, ch17, ch18, ch19, ch34, ch36]
+          role: supplementary
+          note: 'Gratis. Acompaña: qué quiere decir lo que ya calculaste. Todo es optativo.'
+        - edition: goldstein-classical-mechanics/third
+          parts: [ch01-s5]
+          role: supplementary
+          note: 'Sólo si lo tenés de la etapa 2: la parte magnética de 1.5.'
+        - edition: griffiths-electrodynamics/fifth
+          role: alternative
+          note: 'No hace falta. Es el que compraríamos, si querés uno en papel: va en lugar de Tong en las fases 2 y 4 a 8.'
       prerequisites:
-        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: 'Derivadas parciales, integrales múltiples y álgebra lineal.' }
-        - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: Ecuaciones diferenciales. }
-        - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: Las ondas de King. }
-      elaboration: [designed, researched, bibliography-selected]
+        - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: 'Las integrales múltiples, las proyecciones y Lagrange. Las preguntas que siguen son para hacerse de memoria: si una no sale, releé sólo lo que dice. No frenan nada.' }
+        - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: Las ondas y las ecuaciones diferenciales. }
+        - { target: activity:math.chain-rule-and-gradient, relation: review, note: '¿Hacia dónde apunta el gradiente, y qué mide su tamaño? Si no sale: Marsden–Tromba 2.6 u OpenStax 4.6.' }
+        - { target: activity:math.change-of-variables-in-integrals, relation: review, note: '¿De dónde sale el $r^2\sin\theta$ al integrar en esféricas? Si no sale: Marsden–Tromba 1.4 y 6.2, u OpenStax 5.5.' }
+        - { target: activity:math.orthogonality-and-projections, relation: review, note: '¿Cómo se proyecta un vector sobre otro? ¿Y si los vectores son funciones? Si no sale: Apostol II, 1.11 y 1.12.' }
+        - { target: activity:math.general-solution-of-linear-equations, relation: review, note: "¿Qué soluciones tiene $y''+k^2y=0$, y cuáles valen cero en dos puntos dados? Si no sale: Simmons, § 17." }
+        - { target: activity:physics.standing-waves, relation: review, note: '¿Cómo se escribe una onda que viaja, y cómo una que se queda en su lugar? Si no sale: King, 5 y 6.' }
+        - { target: activity:math.complex-numbers, relation: review, note: '¿Por qué $\mathrm{Re}\,(Ae^{i\omega t})$ sirve para algo que oscila? Si no sale: Apostol I, 9, y King, 3.6.' }
+        - { target: activity:physics.cyclic-coordinates-and-routh, relation: review, note: 'Si un ángulo no aparece en el lagrangiano, ¿qué se conserva? Si no sale: Cline 7.11 o Goldstein 8.2.' }
+      phases:
+        - id: what-springs-and-what-swirls
+          title: Lo que brota y lo que da vueltas
+          outcome: Saber qué pasa adentro de una región mirando sólo su borde.
+          objectives:
+            - Decir si un campo brota o gira en un punto a partir de su fórmula, y dar un caso en que el dibujo engaña.
+            - Cambiar una suma sobre un borde por una suma en el interior, con la orientación correcta.
+            - Decidir si un campo tiene potencial, mirando también la región.
+            - Decir qué mide una integral sobre un borde, según el campo que elijas.
+          steps:
+            - activity: math.divergence-and-curl
+            - activity: math.line-integrals
+            - activity: math.surface-integrals
+            - activity: math.green-and-stokes-theorems
+            - activity: math.divergence-theorem
+            - activity: physics.vector-calculus-of-fields
+              optional: true
+          closing: physics.planimeter
+        - id: charges-at-rest
+          title: Cargas quietas
+          outcome: Encontrar un campo por simetría, por energía o con cargas imaginarias.
+          objectives:
+            - Decidir cuándo la simetría alcanza para calcular un campo con la ley de Gauss.
+            - Justificar por qué se puede reemplazar un conductor por cargas imaginarias, y dónde vale.
+            - Deducir algo sobre cargas que no ves a partir del campo en el borde.
+            - Calcular de dos maneras la energía de un sistema de cargas, y decir qué falla con una carga puntual.
+          steps:
+            - activity: physics.electric-field-of-charges
+              note: 'Es la fase más larga de la física. Tiene dos partes: primero se aprende a calcular; después, desde la lectura sobre la delta, por qué esos campos son los únicos posibles.'
+            - activity: physics.electric-potential
+            - activity: physics.gauss-law
+            - activity: physics.capacitance-and-field-energy
+            - activity: physics.point-charge-and-delta
+              note: '**Por qué cambiás de libro.** Halliday y 8.02 calculan. Tong demuestra con una sola página que la respuesta es única, y todo el método de las imágenes se apoya ahí. Las funciones de Green que nombra llegan en la fase 9: por ahora leelas como «el potencial de una carga puntual».'
+            - activity: physics.electrostatic-energy-and-equilibrium
+            - activity: physics.conductors-and-uniqueness
+            - activity: physics.gauss-law-applications
+              optional: true
+            - activity: physics.electrostatic-energy
+              optional: true
+          closing: physics.cloud-measured-from-the-ground
+        - id: adding-sines
+          title: Sumar senos
+          outcome: Escribir casi cualquier función como suma de ondas, y decir en qué sentido vale.
+          objectives:
+            - Encontrar cuánto hay de cada onda en una función, y explicarlo como una proyección.
+            - Decir en qué sentido la suma da la función, sobre todo en un salto.
+            - Elegir entre senos y cosenos según lo que pasa en los bordes.
+            - Prever qué tan rápido se achican los coeficientes mirando cuán suave es la función.
+          steps:
+            - activity: math.fourier-coefficients
+              note: La fase 2 planteó una ecuación, y la 4 la va a resolver sumando infinitos senos. Acá se ve de dónde salen y cuándo esa suma está permitida.
+            - activity: math.fourier-convergence
+            - activity: math.sine-and-cosine-series
+            - activity: math.complex-fourier-series-and-convergence
+            - activity: physics.oscillator-driven-by-a-series
+              optional: true
+          closing: physics.ghosts-in-a-compressed-photo
+        - id: the-boundary-decides
+          title: El borde decide
+          outcome: Resolver una ecuación en derivadas parciales a partir de lo que pasa en el borde.
+          objectives:
+            - Separar una ecuación en derivadas parciales y decir qué parte deciden los bordes.
+            - Decir en qué se distinguen el calor, las ondas y el equilibrio.
+            - Decir qué se ve de lejos de una distribución de cargas, y qué se pierde.
+            - Decidir qué se puede saber de una fuente midiendo sólo en el borde, y qué no.
+          steps:
+            - activity: math.heat-equation-and-vibrating-string
+            - activity: math.string-as-two-travelling-waves
+            - activity: math.dirichlet-problem-in-a-disc
+            - activity: math.sturm-liouville-problems
+            - activity: math.legendre-polynomials
+              note: '**Por qué cambiás de libro.** Simmons y Lebl llegan hasta el círculo. La esfera con sus polinomios está en Skinner, y con cargas, en Tong.'
+            - activity: physics.multipole-expansion
+            - activity: physics.electrostatic-analogs
+              optional: true
+          closing: physics.heart-seen-from-the-skin
+        - id: the-field-inside-matter
+          title: El campo dentro de la materia
+          outcome: Separar lo que pone la fuente de lo que responde el material.
+          objectives:
+            - Encontrar dónde aparecen cargas cuando un material se polariza.
+            - Decir qué fuentes ve cada uno de los dos campos, y cuándo no alcanza con cambiar una constante.
+            - Prever qué cambia al meter un aislante con la batería conectada y con la batería suelta.
+            - Estimar cuánta energía cuesta llevar una carga, de tamaño dado, de un medio a otro.
+          steps:
+            - activity: physics.capacitors-with-an-insulator
+              note: Es una fase corta, y cierra con dos problemas de medio tamaño en lugar de uno.
+            - activity: physics.electric-displacement
+            - activity: physics.dielectrics
+              optional: true
+          closing: physics.variable-sphere-and-salt
+        - id: steady-currents
+          title: Corrientes quietas
+          outcome: Calcular campos magnéticos y usar el potencial vector.
+          objectives:
+            - 'Comparar el campo de cargas quietas con el de corrientes quietas: qué brota y qué da vueltas.'
+            - Decir cuánta libertad hay al elegir el potencial vector, y qué no cambia con esa elección.
+            - Escribir el lagrangiano de una carga en un campo magnético y encontrar qué se conserva.
+            - Decidir a qué regiones no puede llegar una partícula, sin calcular su trayectoria.
+          steps:
+            - activity: physics.current-and-circuits
+            - activity: physics.magnetic-force
+            - activity: physics.field-of-a-current
+            - activity: physics.vector-potential-and-magnetic-dipole
+              note: '**Por qué cambiás de libro.** Ni Halliday ni 8.02 tienen potencial vector. Tong lo ordena y muestra que entra en la mecánica de Lagrange.'
+            - activity: physics.lagrangian-of-a-charge
+            - activity: physics.magnetostatics
+              optional: true
+            - activity: physics.is-the-vector-potential-real
+              optional: true
+            - activity: physics.least-action-with-fields
+              optional: true
+          closing: physics.proton-kept-from-the-equator
+        - id: what-changes-with-time
+          title: Lo que cambia con el tiempo
+          outcome: Llegar a las ecuaciones de Maxwell y saber qué agrega cada término.
+          objectives:
+            - Decir para qué lado circula una corriente inducida, y qué fuerza empuja a las cargas.
+            - Mostrar qué se contradice si a la ley de Ampère le falta un término.
+            - Llegar de las ecuaciones de Maxwell en el vacío a una onda, y a su velocidad.
+            - Deducir del eco de un pulso qué hay en la punta de un cable.
+          steps:
+            - activity: physics.electromotive-force-and-faraday-law
+            - activity: physics.inductance-and-magnetic-energy
+            - activity: physics.displacement-current-and-waves
+            - activity: physics.light-from-maxwell-equations
+            - activity: physics.reflection-at-a-junction
+              note: '**Por qué la unión de dos cuerdas.** Ningún libro de la etapa trata un cable largo. Una cuerda es lo mismo: en la unión se cumplen dos condiciones, y con ellas sale lo que rebota.'
+            - activity: physics.laws-of-induction
+              optional: true
+            - activity: physics.maxwell-equations
+              optional: true
+          closing: physics.silent-cable
+        - id: magnets
+          title: Imanes
+          outcome: Explicar qué hace un material cerca de un imán.
+          objectives:
+            - Distinguir tres maneras de responder a un imán, y decir qué fuerza siente cada material donde el campo no es parejo.
+            - Reemplazar un material imantado por corrientes, y decir dónde circulan.
+            - Decidir si un cuerpo puede quedar suspendido en equilibrio estable en un campo quieto, y dónde.
+            - Decir qué recuerda un material ferromagnético y cómo se ve en una curva.
+          steps:
+            - activity: physics.magnetic-materials
+              note: '**Por qué va después de la inducción.** Hay materiales que un imán rechaza apenas, como el agua y la rana. El rechazo viene del campo que empuja cargas mientras cambia: hace falta Faraday. Las lecturas principales lo dicen, pero no hacen la cuenta.'
+            - activity: physics.magnetization-and-the-h-field
+            - activity: physics.maxwell-equations-in-matter
+            - activity: physics.magnetism-of-atoms
+              optional: true
+            - activity: physics.ferromagnetism
+              optional: true
+          closing: physics.floating-frog
+        - id: the-answer-to-a-blow
+          title: La respuesta a un golpe
+          outcome: Resolver una ecuación para una fuente puntual y armar con eso cualquier otra.
+          objectives:
+            - Armar la respuesta a un empujón cualquiera a partir de la respuesta a un golpe, si el sistema es lineal y no cambia con el tiempo.
+            - Decir qué significa la delta, y qué cuentas con ella no tienen sentido.
+            - Decir qué gana una ecuación diferencial de coeficientes constantes al pasar a frecuencias.
+            - Comparar cómo llega un pulso que viaja y uno que se difunde, y cómo cambia con la distancia.
+          steps:
+            - activity: math.laplace-transform
+              note: 'La etapa usó tres cosas sin demostrarlas: la delta, las imágenes y la fuente puntual. Acá se cobran. Empieza por el caso más fácil, un golpe en el tiempo, y termina en el espacio.'
+            - activity: math.convolution-and-impulse
+            - activity: math.distributions
+            - activity: math.green-functions-in-one-dimension
+            - activity: math.fourier-transform
+            - activity: math.heat-kernel
+            - activity: math.green-functions-for-poisson
+          closing: physics.blurred-telegram
+      elaboration: [designed, researched, bibliography-selected, exercises-included]
+      reviews:
+        - reviewer: Agente revisor de los problemas de la etapa
+          reviewedOn: "2026-12-25"
+          note: Resolvió los problemas desde el enunciado, en una versión anterior a las últimas correcciones. No es una persona experta y no abrió los libros.
+        - reviewer: Agente que hizo de estudiante, fases 1 a 5
+          reviewedOn: "2026-12-25"
+          note: Resolvió los cinco cierres por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. No es una persona experta y no volvió a leer lo que se corrigió después.
+        - reviewer: Agente que hizo de estudiante, fases 6 a 9
+          reviewedOn: "2026-12-25"
+          note: Lo mismo con los otros cuatro.
       verification:
         status: unverified
-        note: Son las obras del plan de lectura de la etapa, con los capítulos y las secciones que usa. El orden lo propuso una IA y ninguna persona experta lo revisó. Las fases y sus problemas todavía no están escritos acá.
+        note: 'Lo escribió una IA y ninguna persona experta lo revisó. El camino gratis se abrió: qué necesita cada problema, quién lo enseña y cómo se sabe está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md, «La prueba de los cierres». **De Halliday–Resnick–Krane, Simmons y Marsden–Tromba nadie abrió nada:** se vieron los índices. **De Feynman II, tampoco:** su sitio rechaza a los programas, y por eso ningún problema se apoya en él. Falta mirar con el libro abierto: que tu edición numere igual; que Halliday 27 se lea bien antes que 28, y que 30-1 a 30-5 no pidan nada más; que con Simmons § 33 a 36 alcance para seguir a Skinner 1; cuánto adelantan los capítulos 15 y 19 de Feynman sobre campos que cambian, y cuánta cuántica hay en el 34 y el 36; si alguno de esos libros cuenta la respuesta de un problema; y que las secciones de Griffiths reemplacen a las de Tong. Los tiempos y las páginas por hora son estimaciones.'
     - id: order-chaos-and-real-analysis
       title: Orden, caos y análisis real
       summary: Dinámica no lineal. Topología y funciones.

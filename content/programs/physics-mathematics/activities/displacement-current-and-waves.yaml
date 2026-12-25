@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.displacement-current-and-waves
+type: reading
+title: El término que faltaba, y la onda
+objectives:
+  - Decir qué pone el término que agregó Maxwell entre las placas de un condensador que se carga.
+  - Sacar la velocidad de la onda.
+  - Decir hacia dónde va la energía.
+motivation: De las ecuaciones a una onda, con dos rectángulos muy finos.
+instructions: |-
+  **Si tu libro no saca la onda** con dos rectángulos muy finos, leé 8.02 13.4, cinco páginas, [hoja 482](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf#page=482). Con un pedacito de cable, en el problema, se hace la misma cuenta.
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 13.1 a 13.4 y 13.6: el término que faltaba, la onda, la energía que viaja, 16 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch38]
+    note: '38.'
+    attention:
+      - note: Seguí los dos rectángulos con lápiz. En el problema vas a hacer lo mismo con un pedacito de cable.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch13-s1, ch13-s2, ch13-s3, ch13-s4, ch13-s6]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

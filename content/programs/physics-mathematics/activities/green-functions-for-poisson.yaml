@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.green-functions-for-poisson
+type: reading
+title: La ecuación de Poisson, y las imágenes otra vez
+objectives:
+  - Elegir el signo de la imagen según el borde.
+motivation: Las imágenes vuelven, y se entiende qué calculaban. Es el cierre de la fase 2.
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch10-s3, ch10-s4]
+    note: 10.3 y 10.4. Son 9 páginas.
+    attention:
+      - parts: [ch10-s3]
+        note: En 10.3.2 alcanza con entender qué dice (10.54).
+      - parts: [ch10-s4]
+        note: 'Hay dos clases de borde: uno donde el valor es cero y otro por donde no pasa nada. ¿Qué signo lleva la imagen en cada uno?'
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

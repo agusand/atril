@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.capacitance-and-field-energy
+type: reading
+title: Capacidad, y la energía del campo
+objectives:
+  - Calcular la capacidad de dos cilindros, uno adentro del otro.
+  - Calcular la energía de una esfera cargada de dos maneras.
+motivation: 'Dónde está la energía: en las cargas o en el campo.'
+instructions: |-
+  **Si tu libro no trae** la energía de una esfera cargada, sacada del campo, leé 8.02, ejemplo 5.6, [hoja 175](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf#page=175). La capacidad de **dos cilindros** vuelve en la fase 7: si no está, 8.02, ejemplo 5.2, [hoja 166](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf#page=166). Son dos páginas cada uno.
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 5.1, 5.2 y 5.4: capacidad y energía del campo, 10 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch30-s1, ch30-s2, ch30-s3, ch30-s4, ch30-s5]
+    note: 30-1 a 30-5.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch05-s1, ch05-s2, ch05-s4]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

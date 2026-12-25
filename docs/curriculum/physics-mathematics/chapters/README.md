@@ -32,10 +32,11 @@ Varios libros están en papel y quien arma el programa no puede abrirlos. Una **
 |---|---|---|
 | [Tong, *Electromagnetism*](tong-electromagnetism.md) | Capítulos 1 a 5, y 7.1 a 7.3, con sus erratas | *abierto* |
 | [Notas de MIT 8.02](mit-8-02-course-notes.md) | Capítulos 1 a 13. **El que enseña a resolver** | *abierto* en lo que la ficha dice que se leyó; el resto, *índice* |
-| [Skinner, *Mathematical Methods*](skinner-mathematical-methods.md) | Lo que pide el plan y siete secciones que no pide, con sus erratas | *abierto* |
+| [Skinner, *Mathematical Methods*](skinner-mathematical-methods.md) | Lo que pide el plan y algunas secciones que no pide, con sus erratas | *abierto* |
+| [Lebl, *Notes on Diffy Qs*](lebl-diffy-qs.md) | Capítulos 4, 5 y 6. **La otra manera de Simmons** | *abierto* |
 | [Halliday, Resnick y Krane, tomo 2](halliday-resnick-krane-2.md) | Capítulos 25 a 38 | *índice* |
 | [Griffiths, y Purcell–Morin en corto](griffiths-electrodynamics.md) | Capítulos 1 a 9, y cómo se corresponden las ediciones | *curso* e *índice* |
-| [Feynman, *Lectures* II](feynman-lectures-2.md) | Los 20 capítulos del plan | *índice*, y tres pasajes |
+| [Feynman, *Lectures* II](feynman-lectures-2.md) | Los 13 capítulos del plan, optativos, y otros 7 | *índice*, y tres pasajes |
 | [Problemas de MIT y de Princeton Ph501](electromagnetism-problems.md) | 18, sus errores y cómo pasarlos a SI | *abierto* |
 
 ## La regla

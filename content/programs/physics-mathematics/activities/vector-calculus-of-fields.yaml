@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.vector-calculus-of-fields
+type: reading
+title: El cálculo con campos, contado con calor
+objectives:
+  - Decir por qué el calor que sale de un cuerpo se puede contar en su superficie o en su interior.
+motivation: Los mismos teoremas, pensados con calor que corre.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch02, ch03]
+    note: '2 y 3: cálculo de campos vectoriales (*Differential calculus of vector fields*, *Vector integral calculus*).'
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

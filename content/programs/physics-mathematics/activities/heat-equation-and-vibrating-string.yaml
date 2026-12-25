@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.heat-equation-and-vibrating-string
+type: reading
+title: 'Separar variables: el calor y la cuerda'
+objectives:
+  - Separar variables en la ecuación del calor y decir de dónde salen los valores permitidos.
+  - Decir por qué el calor redondea las esquinas y la cuerda no.
+motivation: 'El método entero, dos veces: una barra que se enfría y una cuerda que vibra.'
+instructions: |-
+  **Cuál se probó.** El camino de Lebl: con él se resolvió el problema de la fase. De Simmons sólo se vio el índice. **Mirá en tu libro antes de empezar:** en el § 41, ¿hay una barra con las puntas aisladas? El problema del corazón vive de eso.
+
+  **Si tu libro no la trae,** leé Lebl 4.6.3, tres páginas, en la [4.6](https://www.jirka.org/diffyqs/html/heateq_section.html). Por una punta así no pasa calor. ¿Qué se pide ahí, la temperatura o su derivada? En el problema, la piel es una punta así.
+
+  **Si vas con Lebl,** en lugar de Simmons leé 4.6 y 4.7: separar variables, el calor, la cuerda, 17 páginas.
+
+  **Si querés uno más** (2 horas): un golpe de calor en una barra. [MIT 18.303, calor](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probhei/), n.º 2 · [solución](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probheisolns-1/), págs. 3 a 6. *Antes de corregirte:* un desarrollo de la solución tiene un 12 donde va un 24. El número final está bien.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s39, s40, s41]
+    note: § 39 a 41.
+    attention:
+      - note: Seguí un detalle fino y uno grueso de la temperatura inicial. ¿Cuál desaparece primero? Eso explica por qué el calor alisa y no tiene marcha atrás. En la cuerda, ¿pasa lo mismo?
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s6, ch04-s7]
+    role: alternative
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

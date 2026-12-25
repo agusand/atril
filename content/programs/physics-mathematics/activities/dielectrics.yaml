@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.dielectrics
+type: reading
+title: Los aislantes desde los átomos
+objectives:
+  - Contar con dipolos por qué el campo es más débil dentro de un aislante.
+motivation: Lo mismo desde los átomos, y con qué fuerza se atraen dos cargas en un aislante.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch10]
+    note: 10, Dieléctricos (*Dielectrics*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

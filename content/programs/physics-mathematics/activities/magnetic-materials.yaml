@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.magnetic-materials
+type: reading
+title: Tres maneras de responder a un imán
+objectives:
+  - Decir hacia dónde va cada clase de material donde el campo es más fuerte de un lado.
+  - Leer en una curva qué queda cuando sacás el campo.
+motivation: Tres maneras de responder a un imán, y una curva que recuerda.
+instructions: |-
+  **Cuál se probó.** El camino de 8.02: con él se resolvió el problema de la fase. De Halliday sólo se vio el índice. **Mirá en tu libro antes de empezar:** en el 35, ¿hay una curva que recuerda, donde queda imantación al sacar el campo?
+
+  **Si no está,** leé 8.02 9.6.4, [hoja 312](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf#page=312).
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 8.4.1 otra vez, y 9.6: la fuerza sobre un dipolo, los materiales, 7 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch35]
+    note: '35.'
+    attention:
+      - note: Buscá qué signo tiene la fuerza sobre cada tipo de material cuando el campo no es parejo. De ese signo depende todo el problema.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch09-ex2]
+    note: 'Con cualquiera de los dos libros, el ejemplo 9.2 (b), media página, gratis: la fuerza sobre un dipolo en el eje de un anillo, que es nuestro imán.'
+    attention:
+      - note: Mirá el dipolo apuntando para un lado y para el otro. Después preguntate cuál de los dos es cada material.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch08-s4-1, ch09-s6]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

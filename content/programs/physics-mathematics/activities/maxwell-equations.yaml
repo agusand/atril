@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.maxwell-equations
+type: reading
+title: Las ecuaciones de Maxwell
+objectives:
+  - Decir qué agrega cada una de las cuatro ecuaciones.
+motivation: Toda la física clásica en una tabla.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch18]
+    note: 18, Las ecuaciones de Maxwell (*The Maxwell equations*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

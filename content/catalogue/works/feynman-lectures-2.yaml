@@ -9,6 +9,10 @@ editions:
   - id: english
     designation: Original en inglés
     language: en
+    note: |
+      Se lee gratis en el [sitio de Caltech](https://www.feynmanlectures.caltech.edu/II_toc.html), en inglés y en pantalla.
+
+      **Ojo con su $\mathbf H$:** lo define con las unidades de $\mathbf B$. En Tong está dividido por $\mu_0$. Es de memoria: nadie lo comprobó con el libro abierto.
     contents:
       - { id: ch02, type: chapter, number: '2' }
       - { id: ch03, type: chapter, number: '3' }

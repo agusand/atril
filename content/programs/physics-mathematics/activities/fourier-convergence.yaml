@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.fourier-convergence
+type: reading
+title: Cuándo la suma da la función, y qué tan rápido
+objectives:
+  - Decir qué da la serie en un salto.
+  - Mirar los coeficientes y decir si la función salta, tiene una esquina o es más suave.
+motivation: Cuándo la suma da de verdad la función, y qué da en un salto.
+instructions: '**Si vas con Lebl,** en lugar de Simmons leé 4.3 entera: otros intervalos, convergencia, qué tan rápido se achican los coeficientes, 7 páginas.'
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s34, s36]
+    note: § 34 y 36.
+    attention:
+      - note: 'Hacé una función con un salto y guardala: en la lectura de Skinner la vas a seguir en cada sentido de convergencia.'
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s3-4]
+    note: 'Después, 4.3.4, dos páginas, gratis: qué tan rápido se achican los coeficientes. Va siempre: en los títulos de Simmons no aparece.'
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s3]
+    role: alternative
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

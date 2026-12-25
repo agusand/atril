@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.divergence-and-curl
+type: reading
+title: Campos vectoriales, divergencia y rotor
+objectives:
+  - Calcular la divergencia y el rotor de un campo dado, y decir qué mide cada uno.
+  - Mostrar que el rotor de un gradiente es cero.
+motivation: 'Las dos preguntas que se le hacen a cualquier campo: si brota y si gira.'
+instructions: |-
+  **Cuál se probó.** El camino de OpenStax: con él se resolvió el problema de la fase. De Marsden–Tromba consta que un curso usa estas secciones, no qué pasos muestra. **Mirá en tu libro antes de empezar:** en 8.3, ¿hay un campo sin rotor que en una vuelta no da cero? En 8.1, ¿dice qué se hace con un agujero? Si no están, en la lectura sobre Green y Stokes dice dónde leerlos.
+
+  **Si vas con OpenStax,** en lugar de Marsden–Tromba leé 6.1 y 6.5: campos vectoriales, divergencia y rizo, 27 páginas. La 6.5 cita cosas que llegan con los teoremas de Green y de Stokes: Green, «simplemente conectado», «sin fuente». Por ahora quedate con las dos definiciones, los ejemplos, la ruedita y el teorema 6.17.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch04-s3, ch04-s4]
+    note: 4.3 y 4.4.
+    attention:
+      - note: Imaginá una ruedita con paletas en el agua. Buscá un campo de flechas derechas donde la ruedita gire, y uno que dé vueltas donde no gire.
+  - edition: openstax-calculus-3/spanish
+    parts: [ch06-s1, ch06-s5]
+    role: alternative
+verification:
+  status: unverified
+  note: 'De Marsden–Tromba se vio la lista de secciones y que un curso las usa: no consta qué pasos muestra. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.'

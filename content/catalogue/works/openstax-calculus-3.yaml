@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: openstax-calculus-3
+type: book
+title: Cálculo volumen 3
+authors: [OpenStax]
+editions:
+  - id: spanish
+    designation: En línea, en castellano
+    language: es
+    url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-introduccion
+    access:
+      cost: free
+    note: |-
+      Se lee en línea gratis, en castellano. Primer curso, con muchos ejemplos resueltos y pocas demostraciones.
+
+      - **Dice «rizo» donde nosotros decimos «rotor».** Es $\nabla\times\mathbf F$.
+      - **Los ángulos de una esfera van al revés** que en Skinner, en Tong y en los problemas: acá $\theta$ es la vuelta alrededor del eje y $\varphi$, el ángulo desde el eje.
+    contents:
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-1-campos-vectoriales }
+          - { id: ch06-s2, type: section, number: '6.2', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-2-integrales-de-linea }
+          - { id: ch06-s3, type: section, number: '6.3', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-3-campos-vectoriales-conservativos }
+          - { id: ch06-s4, type: section, number: '6.4', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-4-teorema-de-green }
+          - { id: ch06-s5, type: section, number: '6.5', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-5-divergencia-y-rizo }
+          - { id: ch06-s6, type: section, number: '6.6', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-6-integrales-de-superficie }
+          - { id: ch06-s7, type: section, number: '6.7', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-7-teorema-de-stokes }
+          - { id: ch06-s8, type: section, number: '6.8', url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-8-el-teorema-de-la-divergencia }
+    errata:
+      - parts: [ch06-s4]
+        says: $y=a\sin t$, en el círculo de adentro
+        correction: '**Ejemplo 6.47.** Va en el sentido de las agujas: es $y=-a\sin t$. El resultado, $-2\pi$, está bien. Es el modelo para el último punto del problema.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: Libro en línea, en castellano
+              url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-introduccion
+              locator: Ejemplo 6.47
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch06-s5]
+        says: $-y^2$, en la última componente
+        correction: '**Ejemplo 6.48.** Es $-yz^2$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: Libro en línea, en castellano
+              url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-introduccion
+              locator: Ejemplo 6.48
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch06-s7]
+        says: la forma de flujo
+        correction: '**Stokes en el plano.** Es la forma de **circulación** del teorema de Green, no la de flujo.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: Libro en línea, en castellano
+              url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-introduccion
+              locator: Stokes en el plano
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Libro en línea, en castellano
+          url: https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-introduccion
+      note: 'Se abrieron las ocho secciones: los teoremas y la lista de ejemplos. Las cuentas de los ejemplos, sólo en parte.'

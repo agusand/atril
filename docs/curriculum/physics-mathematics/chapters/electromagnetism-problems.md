@@ -13,7 +13,7 @@ Qué quiere decir *abierto*: [README](README.md). En inglés, gratis. De MIT (8.
 
 ## Lo primero: ¿alguno cierra una fase?
 
-**Uno solo la cierra tan bien como el nuestro: 8.07, parcial 2, n.º 2, para la fase 5.** Los demás son buenos **al lado**. No se encontró ninguno parecido al planímetro, la foto, la nube, el corazón, el rayo cósmico ni el cable con dos ecos.
+**Uno solo la cierra tan bien como el nuestro: 8.07, parcial 2, n.º 2, y es el cierre de la fase 5,** junto con la sal, acortada. Los demás son buenos **al lado**: el plan los trae como «Si querés uno más» o «Después del problema». No se encontró ninguno parecido al planímetro, la foto, la nube, el corazón, el rayo cósmico ni el cable con dos ecos.
 
 ---
 
@@ -82,6 +82,8 @@ $\varepsilon$ y $\mu$ de Gauss son $\varepsilon_r$ y $\mu_r$. $I$ cambia como $q
 | 8.07, parcial 1, (2.5) | Campo cero si $s>a$ | Si $s>b$ |
 | 8.07, parcial 1, (2.8), primer renglón | $\ln(b/a)$ en el denominador | En el numerador. El resultado está bien |
 | 8.07, parcial 2, (2.16), segundo renglón | $r<R$ | $r>R$ |
+| 8.07, parcial 2, n.º 2, entre (2.8) y (2.9) | Integrar en $\theta$ de 0 a $2\pi$ | De 0 a $\pi$ |
+| 8.07, parcial 2, n.º 2 (d) | $B_\ell=0$ para que el potencial no explote en el centro | Para $\ell=0$, $B_0$ no explota. Ese término lo descarta que no hay carga libre en el centro. El resultado está bien |
 | 18.303, calor, n.º 2, el desarrollo | $\pi^2w^2/12$ | $\pi^2w^2/24$. El número final está bien |
 | **18.303, infinitos, n.º 1 (c)** | Extiende el dato inicial con una función que **depende del tiempo** | **No vale.** No usar esa parte |
 | Ph501, 1, n.º 1, (16) | $\psi(0)$ | $\phi(0)$ |
@@ -114,3 +116,5 @@ $\varepsilon$ y $\mu$ de Gauss son $\varepsilon_r$ y $\mu_r$. $I$ cambia como $q
 - **Deducir de mediciones** qué hay del otro lado: es lo que hacen los problemas 2, 4 y 7 nuestros.
 - **Los ecos en un cable** (7) y **dos golpes que se confunden** (9).
 - **Coeficientes de una función con un salto, cortados** (3).
+
+**18.303, infinitos, n.º 1:** el enunciado sólo remite a otro libro, Haberman 10.4.3. La solución lo escribe, y el plan también, con otras palabras.

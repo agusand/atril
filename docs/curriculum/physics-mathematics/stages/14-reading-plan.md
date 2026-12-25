@@ -6,7 +6,7 @@ El hilo son textos gratis. Tong lleva la primera mitad, de los imanes al grupo d
 
 Al terminar vas a poder decir qué detalles de un sistema importan cuando se lo mira de lejos, y por qué los demás no.
 
-Empezá por la [fase 1](#fase-1-imanes-que-se-ponen-de-acuerdo): un capítulo de Feynman que en la etapa 3 leíste hasta donde se podía.
+Empezá por la [fase 1](#fase-1-imanes-que-se-ponen-de-acuerdo): un capítulo de Feynman que en la etapa 3 era optativo.
 
 ## Los libros de la etapa
 
@@ -125,7 +125,7 @@ Para las fases 7 a 11:
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 1 | Feynman II (gratis) | 36, el final cuántico que se podía saltear; después, 37, Materiales magnéticos (*Magnetic materials*) | La etapa 3 te dijo que el hierro recuerda. Falta por qué | Del 37, la lista de materiales |
+| 1 | Feynman II (gratis) | 36, Ferromagnetismo (*Ferromagnetism*), entero; si ya lo leíste en la etapa 3, sólo el final cuántico; después, 37, Materiales magnéticos (*Magnetic materials*) | La etapa 3 te dijo que el hierro recuerda. Falta por qué | Del 37, la lista de materiales |
 | 2 | Simon (gratis) | 18.3 a 18.6: átomos en un campo, los mismos átomos en un sólido | Cada átomo por su cuenta. Las reglas de Hund ya son tuyas, desde la etapa 10 | La 18.4 y la 18.5, si las recordás de la etapa 6 |
 | 3 | Arovas (gratis) | 14.6.2, la molécula de hidrógeno según Heitler y London | Dos electrones, una repulsión y Pauli: aparece una fuerza entre espines que no es magnética. Es el corazón de la fase | Los pasos intermedios de las integrales |
 | 4 | Simon | 19, orden espontáneo: iguales, alternados, desparejos | Tres maneras de ponerse de acuerdo | No |

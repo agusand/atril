@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.electric-field-of-charges
+type: reading
+title: Ley de Coulomb y campo eléctrico
+objectives:
+  - Armar el campo de una carga repartida sumando pedacitos, y tirar por simetría lo que se cancela.
+motivation: De la fuerza entre dos cargas a un campo que está en todos lados.
+skipIf: podés calcular el campo de un anillo cargado en su eje.
+instructions: |-
+  **Cuál se probó.** El camino de 8.02: con él se resolvió el problema de la fase. De Halliday sólo se vio el índice. **Mirá en tu libro antes de empezar:** en el 30, ¿está la energía de una esfera cargada, sacada del campo? ¿Y la capacidad de dos cilindros? Si no están, en la lectura sobre capacidad dice dónde leerlas.
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 2.1 a 2.10 y 2.12: ley de Coulomb, campo, dipolo, cargas repartidas, 24 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch25, ch26]
+    note: 25 y 26.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10, ch02-s12]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

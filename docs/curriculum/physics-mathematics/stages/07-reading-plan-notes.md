@@ -17,7 +17,7 @@ Siguen siendo 61 lecturas, con los mismos números. Se abrieron los textos grati
 |---|---|
 | La pausa | Se lee al terminar la fase 9 de la etapa 6. Está en los dos planes |
 | 8, la transformada | Confirmado en Skinner (8.3), Peatross–Ware (0.51) y Tong 7.5.4. Tong pone el $2\pi$ como Skinner. Aviso en «Cómo se usa» |
-| 9, repasos | Feynman II, 7 y el comienzo del 24 son optativos en la etapa 3: el plan dice «si lo leíste» |
+| 9, repasos | Feynman II, 7 ya no está en la etapa 3, y se lee acá por primera vez. El comienzo del 24 está allá después del problema 7: el plan dice «si lo leíste» |
 | 10, Fitzpatrick 10.7 | Confirmado: manda a las cavidades de la 10.5, y la redonda se resuelve en la 10.6. Ya no se saltea |
 | 10, Peatross–Ware 4.8 | Confirmado: usa el teorema de Sylvester, de la 0.3. También lo usa la 9.8 |
 
@@ -66,7 +66,8 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 | Hilo | Qué necesita | De dónde sale |
 |---|---|---|
 | Feynman I, 31 | El campo de un plano de cargas que oscilan | Feynman I, 30, el final |
-| Fitzpatrick 4.3 y 6.7 | Laplace en una esfera | Simmons 8, apéndice A; Fitzpatrick 3.2 a 3.4 |
+| Fitzpatrick 4.3 y 6.7 | Laplace en una esfera | Skinner 3.3.3, etapa 3; Fitzpatrick 3.2 a 3.4 |
+| Fitzpatrick 4.4 | La energía de un aislante, $\tfrac12\mathbf E\cdot\mathbf D$ | La etapa 3 la usó como dato. Acá se demuestra |
 | Tong 7.5.4 | Residuos, polos, una curva que se cierra | Zill 5 y 6. Tong los usa por su nombre |
 | Fitzpatrick 7.9 y 7.10 | Residuos y cortes | Zill 6.5 y 6.6 |
 | Feynman II, 23 | Una serie que resulta ser la de Bessel | Simmons § 46 la pone en orden, con el método de los § 29 y 30 |

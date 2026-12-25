@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.multipole-expansion
+type: reading
+title: El dipolo, y una carga vista de lejos
+objectives:
+  - Encontrar el potencial de un dipolo desde el de dos cargas.
+  - Resolver una esfera conductora en un campo parejo agregando un dipolo.
+motivation: De lejos, todo es una carga, después un dipolo, después… Y cómo se adivina una solución.
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch02-s2-2, ch02-s2-3, ch02-s4-4]
+    note: 2.2.2, 2.2.3 y 2.4.4. Son 6 páginas.
+    attention:
+      - note: Fijate qué cambia si movés el origen. Una propiedad que depende de dónde te parás merece desconfianza. Si la carga total es cero, el dipolo no cambia. Si no, sí.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.
