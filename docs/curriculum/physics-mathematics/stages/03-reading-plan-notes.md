@@ -5,7 +5,7 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 ## Estado
 
 - **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-2-3.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
-- **Los nueve problemas están por escribir.** Hay una idea para cada uno, sin una solución hecha. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
+- **Los nueve problemas están escritos,** el 25 de diciembre de 2026, con la forma de los de las etapas 1 y 2. La misma IA que los escribió controló las cuentas por dos caminos. Otra, que no los escribió, los resolvió a partir de los enunciados: [informe](../../../../odd/research/review-stage-3-problems.md). No encontró errores en los resultados principales; pidió corregir el 1 y el 7 antes de usarlos. **Las correcciones no las leyó nadie más.** [Qué falta leer](#los-problemas).
 - **«Lo que tenés que saber al terminar»** (S24) parte de la propuesta del informe, con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E03 y conocimiento general. No se releyeron los libros.
 
@@ -80,16 +80,39 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios. La lista de
   - que el apéndice A del capítulo 8 de Simmons resuelva a Laplace en una esfera;
   - que Simmons 9 se lea sin otra preparación.
 
-## Para quien escriba los problemas
+## Los problemas
 
-- **2, la nube.** La energía de una carga puntual es infinita: hay que dar el tamaño de la nube. Feynman II, 9 (*Electricity in the atmosphere*) es el tema, y no está en el plan a propósito. Puede servir de «para ir más lejos».
-- **3, la foto.** Las fotos se comprimen por bloques y con sumas finitas. Hay que decir qué se simplifica al usar una serie en una dimensión.
-- **4, el corazón.** Falta la ley de Ohm en un volumen: hay que darla en el enunciado. La esfera sale de Simmons, cap. 8, apéndice A, o de Skinner 3.3.
-- **5, la sal.** La energía de un ion en un medio se puede armar con el trabajo de cargarlo de a poco. Mirar si Feynman II, 10 da la energía con aislantes; si no, darla. El enunciado tiene que decir que la energía sola no explica por qué se disuelve.
-- **6, la partícula.** Las partículas reales son relativistas. El lagrangiano relativista llega en la etapa 8: hay que dar la cantidad que se conserva, o trabajar con la fuerza.
-- **7, el cable.** Las cuentas salen con la capacidad y la inductancia de Halliday 30 y 36. Feynman II, 24 es optativo: no darlo por leído.
-- **8, la rana.** Hace falta que el máximo o el mínimo del *cuadrado* del campo se discuta aparte: el cuadrado no cumple la ecuación de Laplace.
-- **9, el telegrama.** Pedir la respuesta a una carga soltada de golpe, no a un voltaje sostenido en la punta. El doble de largo sale por cambio de escala, de 4.1. Skinner da la solución fundamental del calor en 4.1 y 10.1, y cuenta esta historia con su conclusión en 4.2.1. El plan pide hacer el problema antes de leerla. La fase 4 lee la 4.2, así que ahí hay que saltear la 4.2.1.
+Los resultados principales salieron de una cuenta y, aparte, de un programa que no usa la misma fórmula. Los programas quedaron fuera del repositorio. Controlan las cuentas, no los planteos.
+
+| Problema | Qué cambió de la idea, y por qué | Qué lecturas del enunciado se cerraron | Qué se corrigió después de la revisión y nadie más leyó |
+|---|---|---|---|
+| 1, el planímetro | Se agregó la chinche adentro de la isla: ahí falla la hipótesis de Green, y se cobra la región con agujero | El sentido, el signo de la ruedita y dónde está; que el brazo apunta siempre hacia el mismo lado | El sentido del recorrido en el punto 5. El informe proponía una isla «muy alargada» que no entra con la chinche afuera; no se siguió, porque casi todas entran: el enunciado ya no dice que no entre |
+| 2, la nube | Ya no pide cuánta carga «había»: el campo de antes mezcla dos zonas, y sólo la diferencia es limpia. La energía cuenta la otra zona, que cambia el resultado en un tercio | Qué zona se descargó, el radio, el signo del campo, qué energía contar | Que el campo viene sólo de las dos zonas: el de buen tiempo sería comparable al de la estación C. La otra respuesta del punto 5 |
+| 3, la foto | La foto real, de 8 puntos, no tiene fantasmas inevitables: salen de lo que se tira. La función continua sí. Se preguntan por separado | Qué es «guardar», qué es continuo y qué no, contra qué se mide el exceso | «Del lado claro» y «de esos cosenos». Los brillos con los otros coeficientes |
+| 4, el corazón | Nada. Se agregó una fuente que no se ve | Dónde está el dipolo en cada punto y hacia dónde apunta | El cero del potencial, el desarrollo en la pista 3, el 16 % y la respuesta sobre el campo magnético |
+| 5, la sal | La cuenta no puede decir el signo en agua: el error de los radios es mayor que el resultado. Ahora se pregunta qué se puede afirmar | Qué radio usar; que el ion es una esfera vacía; la energía medida del cristal | El radio del sodio, los dos radios errados para el mismo lado y la frase sobre la membrana real |
+| 6, la partícula | Se mide en cantidad de movimiento y no en velocidad: van a velocidades cercanas a la de la luz. «Prohibida» vale para los que llegan en vertical; el oeste y el este dan otros límites | Qué dirección de llegada, qué latitud, hacia dónde apunta el dipolo, qué reemplaza a $m$ | El punto 3, preguntado de nuevo, y el otro límite de la desigualdad |
+| 7, el cable | El título: «cortado» contaba la respuesta. Ahora es «mudo». Hay un segundo defecto, y el error se mide en metros de vereda | Desde cuándo se cuenta el tiempo, qué muestra la pantalla y hasta cuándo, que la punta de medición no refleja, el largo total | Es el que más cambió: sin pérdidas, 88 %, 300 m, la pantalla de 2,5 µs y la pregunta por el tercer eco |
+| 8, la rana | Se da la forma del campo, la de un anillo. El hierro pasó a ser una prueba general | La rana es chica, salvo a ojo; de dónde se mide la altura; qué es estable | «Sin nada más que el campo y su peso», y que con el campo mínimo el equilibrio está en el borde |
+| 9, el telegrama | Lo que llega es corriente, no voltaje: es lo que mide un galvanómetro, y su máximo es otro. Con la punta aislada el voltaje no tendría máximo | Qué hay en cada punta, qué se mide y qué quiere decir «de golpe» | La pregunta por la batería, los 0,35 s y aceptar desde 2 s |
+
+**Lo que dan las lecturas.** Se buscó en los textos completos de Tong y de Skinner. Skinner cuenta en 1.6 que el exceso junto a un salto no se va, y cuánto vale. No está entre las lecturas, que llegan a 1.4, pero quien siga de largo lo encuentra: el problema 3 pide además dónde está, por qué, y qué pasa en una foto real. Tong dice en 7.2 que las ranas son diamagnéticas, igual que el enunciado. Skinner 4.2.1 cuenta el 9: el plan pide hacerlo antes. Buscando por palabras en Tong, no aparecen rayos cósmicos, tormentas, coaxiles ni el corazón, y las membranas de una célula se nombran sólo de paso. **Feynman II, Halliday, Simmons y Marsden–Tromba no se pudieron mirar:** alguno podría traer el planímetro, el eco en una línea o el campo de una esfera cargada con suelo.
+
+**De dónde salen los datos.** Todos los valores de tablas están citados de memoria: el campo y el tamaño de la Tierra, la conductividad del cuerpo y el momento del corazón, los radios de los iones, los 787 kJ por mol, las constantes dieléctricas, la susceptibilidad del agua, el imán de 16 T. También las historias: Clay, Berry y Geim, el cable de 1858. Los campos de las estaciones, las lecturas del planímetro, los ecos y las señales del corazón son inventados. La resistencia y la capacidad del cable de 1858 se estimaron con sus medidas.
+
+**El cable sin pérdidas.** El enunciado decía que las pérdidas eran chicas, y en un cable así no lo son: de un pulso de 10 ns volvería entre un 40 y un 46 %. Se eligió suponer que no hay, y decir cuánto habría. Dar las verdaderas obligaba a usar la resistencia de la capa del cobre donde va la corriente, que se lee en la etapa 7, y a deshacer el estiramiento del pulso. Además, sin pérdidas el 88 % decide entre una fuga y un cambio de cable; con ellas, no.
+
+**El 300 m** también cierra una lectura que nadie señaló: «desconectado de todo», el eco al derecho podía ser la punta sana del cable.
+
+**El desarrollo del problema 4.** Skinner lo trae en 3.3.4, que no está entre las lecturas, y Tong 2.2.3 da sólo los primeros términos. Está escrito en la pista 3. Si Simmons § 45 ya lo da, no se pudo mirar.
+
+**Qué vale la revisión.** Quien resolvió es otra IA, no una persona experta. Fijó sus respuestas antes de abrir el plan, pero el encargo ya le había dicho dónde dudaba quien escribió. Miró en Wikipedia parte de los datos y las historias, y los confirmó; el momento del corazón, la conductividad y los radios de los iones siguen de memoria. Tampoco abrió los libros.
+
+**Los tiempos** son estimación propia. Nadie los probó. Los que más pueden pasarse son el 4 y el 6.
+
+**Seguridad.** El 2, el 4, el 7 y el 8 dicen en el enunciado que son para hacer en papel, y por qué.
+
+**Los «para ir más lejos».** El del 3, el del 8 y el del 9 tienen su cuenta hecha con un programa. Los del 5, el 6 y el 7 son una cuenta corta. Los del 1 y el 4 son un argumento. El del 2 queda abierto, y lo dice.
 
 ## Dónde el plan se aparta de E03
 
@@ -100,7 +123,7 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios. La lista de
 - **Se suma la transformada de Laplace** (Simmons 9), que E03 dejaba a demanda: es la puerta propia a las funciones de Green.
 - **La etapa empieza por matemática.** La 2 empezaba por física, pero E03 pide los teoremas justo antes de Gauss.
 
-Los nueve problemas y las nueve fases se mantienen; la 7 y la 8 cambiaron de lugar.
+Los nueve problemas y las nueve fases se mantienen; la 7 y la 8 cambiaron de lugar, y el 7, de título.
 
 ## Qué cambiaría en E03
 
