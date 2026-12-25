@@ -25,17 +25,17 @@ This guide is enough to write valid content without reading the source. It start
 
 ## Minimal example
 
-Three files make a complete program with one reading.
+Three files make a complete program with one reading. Its identifiers begin with `my-`, so it can be copied into `content/` as it is. Then put yours.
 
 ```yaml
-# catalogue/works/feynman-lectures-1.yaml
+# catalogue/works/my-book.yaml
 format: 1
 kind: work
-id: feynman-lectures-1
+id: my-book
 type: book
-title: "The Feynman Lectures on Physics, Volume I"
+title: Un libro de física
 editions:
-  - id: online
+  - id: first
     contents:
       - { id: ch07, type: chapter, number: "7" }
 ```
@@ -48,7 +48,7 @@ id: my-physics.gravitation
 type: reading
 title: De Kepler a Newton
 resources:
-  - edition: feynman-lectures-1/online
+  - edition: my-book/first
     parts: [ch07]
 ```
 
@@ -67,7 +67,7 @@ route:
         - activity: my-physics.gravitation
 ```
 
-Everything else is optional. Leave out a field that adds nothing: a missing optional field is never an error, and filler is worse than a gap.
+**If the book is already in the catalogue,** leave out the first file and use its identifiers. Everything else is optional. Leave out a field that adds nothing: a missing optional field is never an error, and filler is worse than a gap.
 
 Two complete units are in [`examples/`](examples): a physics reading and an analysis of real code.
 
@@ -80,7 +80,9 @@ node packages/academic-content/src/cli.ts check content
 node packages/academic-content/src/cli.ts coverage content
 ```
 
-`check` takes one or more directories. It ends with 0 if all are valid, with 1 if there is something to correct, and with 2 if it could not look, for example because the directory does not exist. `coverage` shows each program in one table: the phases, readings, problems and objectives of each stage, and what is only planned.
+`check` takes one or more directories. It ends with 0 if all are valid, with 1 if there is something to correct, and with 2 if it could not look, for example because the directory does not exist. Pass the whole of `content`, never the folder of one program: the catalogue is outside it. To see one program, see [Warnings](#warnings).
+
+`coverage` shows each program in one table: the phases, readings, other activities, problems and objectives of each stage, and what is only planned. After them it says in which folder the works are.
 
 From code, `loadContentDirectory` gives either valid content or a list of problems, never both, and rejects with the error of the system if the directory cannot be listed. Each problem has:
 
@@ -107,7 +109,13 @@ The JSON Schemas cover one file at a time. Only the loader checks references, re
 
 ## Warnings
 
-When the content is valid, `check` also says what a person would find late. A warning never stops anything. Each one has its file, its place, why it matters and what to do.
+When the content is valid, `check` also says what a person would find late. A warning never stops anything. Each one has its file, its place, why it matters and what to do. To see only those of your program, and those of no program:
+
+```sh
+node packages/academic-content/src/cli.ts check content --program my-physics
+```
+
+Errors are always shown, whatever program they are in. Without `--program`, the works of planned stages are only counted, by program.
 
 | Warning | It is not one when |
 | --- | --- |
@@ -115,6 +123,7 @@ When the content is valid, `check` also says what a person would find late. A wa
 | The same chapter in two readings of a route. A section counts as part of its chapter | The second one [says that it is on purpose](#reading-something-again). What has the role `alternative` or `reference` does not count |
 | An activity that no route uses | It is in an alternative route, or in another program |
 | A problem that no phase closes with | An activity has it in `exercises` |
+| A chapter or a whole work that an activity of a route uses and nobody checked. It is said once for each edition, in its file | It is `verified`: the chapter, what contains it or `contentsVerification`. For a whole work, the same as for a planned one |
 | A phase without objectives, readings or closing problem | Never, but a phase that is only planned can stay so |
 | A work of a planned stage whose edition nobody checked | The work, the edition, its contents or one of its parts is `verified` |
 
@@ -150,7 +159,7 @@ node packages/academic-content/src/cli.ts compare content --since HEAD~3
 node packages/academic-content/src/cli.ts compare <older directory> <newer directory>
 ```
 
-The first one compares a revision of Git with the files as they are now. It says what each change means for whoever already studied the older version: what was replaced and how much of it counts, retired, moved, renamed, added, and which readings now ask for other chapters. It does not look at the study of anybody.
+The first one compares a revision of Git with the files as they are now. It says what each change means for whoever already studied the older version: what was replaced and how much of it counts, split, retired, moved, renamed, added, and which readings now ask for other chapters. It does not look at the study of anybody.
 
 **What was taken away without an entry in the [ledger](#how-identifiers-evolve) comes first, and makes it end with 1.** One version of the files cannot show that, so `check` accepts it: compare before you commit. An entry that was deleted from the ledger is there too.
 
@@ -798,11 +807,37 @@ changes:
 
 | Equivalence | Meaning |
 | --- | --- |
-| `full` | All of it. Whoever finished the old one has nothing left to do in the new one. If the old one was not split, the new one can be shown as finished |
+| `full` | All of it. Whoever finished the old one has nothing left to do in the new one |
 | `partial` | Some of it. The new one asks for something that the old one did not |
 | `none` | Nothing. It takes the place of the old one, but has to be done from the start |
 
-It only informs; the learner decides.
+### What the learner sees
+
+| What happened | The application shows |
+| --- | --- |
+| Replaced, with `full` | The mark of the old one in the new one |
+| Merged, all with `full` | The mark, only if all the old ones have the same |
+| `partial` or `none` | The new one as not done yet |
+| **Split** | **Every part as not done yet, also with `full`** |
+
+Nothing is deleted: what was written stays in the notes, and the learner can mark the new one.
+
+**To divide a reading and keep its mark,** leave the old identifier in one of the parts, the one that takes most of it, and give the others new ones. The old one still exists, so it needs no entry in the ledger. The others appear as not done yet.
+
+### Another book
+
+**If a program stops using a book, leave it in the catalogue.** Nothing more is needed: a work that nobody uses is neither an error nor a warning.
+
+A reading that now uses another book:
+
+| Whoever read the old one | Do |
+| --- | --- |
+| Already knows what the `objectives` ask | Keep the identifier: the reading still counts as read. The old book can stay with the role `alternative` |
+| Would have to read the new one | Write another activity with a new identifier, and record the old one, usually as `partial` |
+
+Only if a work really has to go does it need an entry. `to: []` is enough for it and all its chapters. With a successor, `equivalence` says how much of the new book is read by whoever read the old one: `full` for the same text with another identifier, and `none` or `partial` for another book. Then each chapter without the same identifier in the new book needs [its own entry](#identifiers-inside-something-that-was-replaced).
+
+### How much to say that it covers
 
 **A piece absorbed by something larger is `partial`, also when the larger one already existed.** To choose, ask what is missing from the new one for someone who only did the old one, not whether everything old was kept. Here a short reading on pendulums became part of the reading on oscillations, which was already there:
 

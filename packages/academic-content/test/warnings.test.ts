@@ -132,8 +132,38 @@ describe("a problem that no phase closes with", () => {
   });
 });
 
+const verified = { status: "verified", checkedOn: "2026-01-31", sources: [{ citation: "The title page" }] };
+
+describe("a chapter that is read and nobody checked", () => {
+  const book = (chapter: Fields, edition: Fields = {}) => ({
+    ...minimal.work, editions: [{ id: "first", contents: [{ id: "ch1", type: "chapter", parts: [{ id: "ch1-s1", type: "section" }], ...chapter }, { id: "ch2", type: "chapter" }], ...edition }],
+  });
+  const unverified = { verification: { status: "unverified", note: "From memory." } };
+  const reads = (...parts: readonly string[]) => [read("a", parts), route({ steps: steps("a") })];
+
+  it("is said at its edition, once for each program, with every chapter of it that is used", () => {
+    expect("unchecked-reading", [["0.yaml editions[0]", /"program" uses ch1, ch2 of "Book" \(book\/first\)/]],
+      book({}), read("a", ["ch1"]), read("b", ["ch1", "ch2"]), route({ steps: steps("a", "b") }));
+    expect("unchecked-reading", [["0.yaml editions[0]", /"program"/], ["0.yaml editions[0]", /"other"/]],
+      book({}), ...reads("ch1"), { ...route({ steps: steps("a") }), id: "other" });
+  });
+
+  it("is not said when a source backs it, by itself or through what has it", () => {
+    expect("unchecked-reading", [], book({}, { contentsVerification: verified }), ...reads("ch1", "ch1-s1", "ch2"));
+    expect("unchecked-reading", [], book({ verification: verified }), ...reads("ch1", "ch1-s1"));
+    expect("unchecked-reading", [["0.yaml editions[0]", /uses ch1, ch1-s1 of/]], book(unverified, { contentsVerification: verified }), ...reads("ch1", "ch1-s1", "ch2"));
+    expect("unchecked-reading", [["0.yaml editions[0]", /uses ch1 of/]], book({}, { verification: verified }), ...reads("ch1"));
+  });
+
+  it("is said of a whole book when nobody checked the book, and not of what no route reads", () => {
+    const whole = [read("a", undefined), route({ steps: steps("a") })];
+    expect("unchecked-reading", [["0.yaml editions[0]", /uses all of "Book"/]], book({}), ...whole);
+    expect("unchecked-reading", [], book({}, { verification: verified }), ...whole);
+    expect("unchecked-reading", [], book({}), read("a", ["ch1"]));
+  });
+});
+
 describe("a planned work", () => {
-  const verified = { status: "verified", checkedOn: "2026-01-31", sources: [{ citation: "The title page" }] };
   const book = (work: Fields, edition: Fields = {}) => ({ ...minimal.work, ...work, editions: [{ id: "first", ...edition }] });
   const planned = route({ resources: [{ edition: "book/first" }] }, { resources: [{ edition: "book/first" }] });
 

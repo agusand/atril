@@ -34,12 +34,12 @@ export function warnAboutPrerequisites(loaded: Loaded): Warning[] {
       const later = when > now ? moments[when] : undefined;
       if (later !== undefined) {
         return [warning(
-          "prerequisite-later", file, at, `${needs}, but in the route "${route.name}" it comes later, with the ${later.name}.`,
+          "prerequisite-later", { file, program: route.program }, at, `${needs}, but in the route "${route.name}" it comes later, with the ${later.name}.`,
           'Change the order, or make it "recommended" if one can start without it.',
         )];
       }
       return [warning(
-        "prerequisite-uncovered", file, at, `${needs}, and nothing in the route "${route.name}" covers it before.`, remedyFor(target),
+        "prerequisite-uncovered", { file, program: route.program }, at, `${needs}, and nothing in the route "${route.name}" covers it before.`, remedyFor(target),
       )];
     }));
   });

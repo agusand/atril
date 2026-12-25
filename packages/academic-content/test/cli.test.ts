@@ -53,12 +53,53 @@ describe("check", () => {
     const missing = run("check", "nowhere");
     assert.deepEqual([missing.status, missing.stdout], [2, ""]);
     assert.match(missing.stderr, /nowhere/);
-    for (const args of [[], ["chek"], ["check"], ["check", "x", "--sincee"], ["check", "x", "--since", "HEAD"], ["compare", "x"], ["coverage"]]) {
+    for (const args of [[], ["chek"], ["check"], ["check", "x", "--sincee"], ["check", "x", "--since", "HEAD"], ["compare", "x"], ["coverage"], ["coverage", "x", "--program", "p"], ["compare", "x", "y", "--program", "p"]]) {
       const { status, stdout, stderr } = run(...args);
       assert.deepEqual([status, stdout], [2, ""], args.join(" "));
-      assert.match(stderr, /check <folder>/);
+      assert.match(stderr, /check <folder>.*--program <program>/);
       assert.match(stderr, /compare <folder> --since <revision>/);
     }
+  });
+});
+
+describe("the warnings of one program", () => {
+  const program = (id: string) => ({ ...route("read"), id, route: { stages: [
+    { id: "s", title: "Start", steps: [{ activity: "read" }] }, { id: "t", title: "Later", resources: [{ edition: "book/first" }, { edition: "other/first" }] },
+  ] } });
+  const files = { "work.yaml": library, "other.yaml": { ...minimal.work, id: "other" }, "read.yaml": reading, "mine.yaml": program("mine"), "old.yaml": program("old") };
+
+  it("counts by program the works that are only planned, and says how to see them", () => {
+    const { status, stdout, stderr } = run("check", write("two-programs", files));
+    assert.deepEqual([status, stderr], [0, ""]);
+    assert.match(stdout, /^two-programs: valid, 6 warnings\n/);
+    assert.match(stdout, /Planned works that no checked edition backs \(4\)\n {2}Why it matters: .+\n\n {2}mine: 2\. To see them, add --program mine\n {2}old: 2\. To see them, add --program old\n$/);
+  });
+
+  it("shows only those of the program that is asked for, whole, and those of no program", () => {
+    const folder = write("one-program", { ...files, "task.yaml": minimal.activity });
+    const { status, stdout, stderr } = run("check", folder, "--program", "mine");
+    assert.deepEqual([status, stderr], [0, ""]);
+    assert.match(stdout, /^one-program: valid, 4 warnings in the program "mine" or in none\n/);
+    assert.match(stdout, /mine\.yaml, at route\.stages\[1\]\.resources\[1\]\.edition\n/);
+    assert.match(stdout, /task\.yaml, at id\n/);
+    assert.doesNotMatch(stdout, /old/);
+  });
+
+  it("looks for the program in every folder, and says which ones there are if none has it", () => {
+    const folder = write("found", files);
+    const found = run("check", folder, examples, "--program", "mine");
+    assert.deepEqual([found.status, found.stderr], [0, ""]);
+    assert.match(found.stdout, /examples: valid, without the program "mine"\n$/);
+    const missing = run("check", folder, "--program", "mina");
+    assert.deepEqual([missing.status, missing.stdout], [2, 'found: valid, without the program "mina"\n']);
+    assert.match(missing.stderr, /^There is no program "mina"\. There are: mine, old\.\n$/);
+  });
+
+  it("still shows every error, because the files are valid only together", () => {
+    const folder = write("one-wrong", { ...files, "task.yaml": { ...minimal.activity, prerequisites: [{ target: "activity:task", relation: "strict" }] } });
+    const { status, stdout } = run("check", folder, "--program", "mine");
+    assert.equal(status, 1);
+    assert.match(stdout, /^one-wrong: 1 error\n\n {2}task\.yaml/);
   });
 });
 
@@ -78,6 +119,15 @@ describe("compare", () => {
     const lost = run("compare", before, write("three", { "work.yaml": library, "program.yaml": route() }));
     assert.deepEqual([lost.status, lost.stderr], [1, ""]);
     assert.match(lost.stdout, /^Taken away without an entry in the ledger \(1\)\n {2}What was studied: .+\n {4}activity "read" \(Kepler\)\n/);
+  });
+
+  it("says of a split that no part appears as done, and how to keep what was marked", () => {
+    const [before, after] = [{ "a.yaml": { ...minimal.activity, id: "a" } }, { "b.yaml": { ...minimal.activity, id: "b" }, "c.yaml": { ...minimal.activity, id: "c" } }];
+    const to = ["activity:b", "activity:c"].map((target) => ({ target, equivalence: "full" }));
+    const changes = { ...minimal.changes, changes: [{ ...minimal.changes.changes[0], from: "activity:a", to }] };
+    const { status, stdout, stderr } = run("compare", write("whole", before), write("split", { ...after, "changes.yaml": changes }));
+    assert.deepEqual([status, stderr], [0, ""]);
+    assert.match(stdout, /^Split \(1\)\n {2}What was studied: the mark goes to none of the parts, not even with full.+leave the old identifier in one of the parts\.\n {4}activity "a" .+\n$/);
   });
 
   it("compares the working tree with a revision, also from a folder inside the repository", () => {
@@ -112,18 +162,21 @@ describe("coverage", () => {
     const phase = { objectives: ["Say why."], steps: [{ activity: "read" }], closing: "derive" };
     const stages = [
       { id: "one", title: "First", phases: [{ id: "p", title: "P", ...phase }, { id: "q", title: "Q" }] },
+      { id: "essay", title: "Essay", steps: [{ activity: "task" }] },
       { id: "two", title: "Second", resources: [{ edition: "book/first", parts: ["ch1"] }, { edition: "book/first", parts: ["ch2"] }] },
     ];
-    const folder = write("covered", { "work.yaml": library, "read.yaml": { ...reading, objectives: ["Say how."] }, "derive.yaml": minimal.exercise, "program.yaml": { ...minimal.program, route: { stages } } });
+    const folder = write("covered", { "catalogue/works/work.yaml": library, "read.yaml": { ...reading, objectives: ["Say how."] }, "derive.yaml": minimal.exercise, "task.yaml": minimal.activity, "program.yaml": { ...minimal.program, route: { stages } } });
     const { status, stdout, stderr } = run("coverage", folder);
     assert.deepEqual([status, stderr], [0, ""]);
     assert.equal(stdout, [
       "Program (program 0.1.0)", "",
-      "| Stage     | Phases | Readings | Problems | Objectives | Only planned             |",
-      "| --------- | ------ | -------- | -------- | ---------- | ------------------------ |",
-      "| 1. First  | 2      | 1        | 1        | 2 of 3     | 1 phase without readings |",
-      "| 2. Second | 0      | 0        | 0        | -          | The whole stage: 1 work  |",
-      "| Total     | 2      | 1        | 1        | 2 of 3     | 1 stage                  |", "",
+      "| Stage     | Phases | Readings | Other activities | Problems | Objectives | Only planned             |",
+      "| --------- | ------ | -------- | ---------------- | -------- | ---------- | ------------------------ |",
+      "| 1. First  | 2      | 1        | 0                | 1        | 2 of 3     | 1 phase without readings |",
+      "| 2. Essay  | 0      | 0        | 1                | 0        | 0 of 1     |                          |",
+      "| 3. Second | 0      | 0        | 0                | 0        | -          | The whole stage: 1 work  |",
+      "| Total     | 2      | 1        | 1                | 1        | 2 of 4     | 1 stage                  |", "",
+      "The catalogue has 1 work, in covered/catalogue/works. Any program can use it.", "",
     ].join("\n"));
   });
 

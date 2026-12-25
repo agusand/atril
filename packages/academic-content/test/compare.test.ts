@@ -12,7 +12,7 @@ const ledger = (from: string, ...to: readonly (readonly [target: string, equival
   ...minimal.changes, changes: [{ from, to: to.map(([target, equivalence]) => ({ target, equivalence })), date: "2026-01-31", reason: "Better." }],
 });
 const compare = (before: readonly Fields[], after: readonly Fields[]) => compareVersions(loaded(...before), loaded(...after));
-const nothing: Comparison = { lost: [], retired: [], replaced: [], changed: [], moved: [], renamed: [], added: [] };
+const nothing: Comparison = { lost: [], replaced: [], split: [], retired: [], changed: [], moved: [], renamed: [], added: [] };
 const [a, b, c] = [task("a"), task("b"), task("c")];
 
 describe("comparing two versions", () => {
@@ -89,9 +89,13 @@ describe("comparing two versions", () => {
     });
   });
 
-  it("tells what each replacement is worth, for each part of a split and through a chain", () => {
-    const after = [b, c, ledger("activity:a", ["activity:b", "full"], ["activity:c", "none"])];
-    assert.deepEqual(compare([a], after).replaced, ['activity "a" (Title of a) -> activity "b" (Title of b): full; activity "c" (Title of c): none']);
+  it("tells a split apart from what one thing replaced, also when only one of its parts remains", () => {
+    const split = ledger("activity:a", ["activity:b", "full"], ["activity:c", "none"]);
+    assert.deepEqual(compare([a], [b, c, split]), { ...nothing, split: ['activity "a" (Title of a) -> activity "b" (Title of b): full; activity "c" (Title of c): none'] });
+    assert.deepEqual(compare([a], [b, split, ledger("activity:c")]), { ...nothing, split: ['activity "a" (Title of a) -> activity "b" (Title of b): full'] });
+  });
+
+  it("tells what a replacement is worth through a chain", () => {
     assert.deepEqual(compare([a], [c, ledger("activity:a", ["activity:b", "full"]), ledger("activity:b", ["activity:c", "partial"])]).replaced, [
       'activity "a" (Title of a) -> activity "c" (Title of c): partial',
     ]);

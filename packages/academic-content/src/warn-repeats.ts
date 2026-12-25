@@ -5,7 +5,7 @@ import { named, warning, type Loaded, type Warning } from "./warning.ts";
 
 /** Looks for chapters that two readings of the same route have, unless the second one says that it is on purpose. */
 export function warnAboutRepeats({ activities, routes, readings }: Loaded): Warning[] {
-  return routes.flatMap(({ stages }) => {
+  return routes.flatMap(({ program, stages }) => {
     /** Each part, with the first activity of the route that reads it. */
     const readBy = new Map<string, Activity>();
     return stages.flatMap(({ stretches }) => stretches.flatMap(({ steps }) => steps)).flatMap(({ activity: id }) => {
@@ -21,7 +21,7 @@ export function warnAboutRepeats({ activities, routes, readings }: Loaded): Warn
           repeated.set(first, (repeated.get(first) ?? new Set()).add(part));
         }
         return [...repeated].map(([first, parts]) => warning(
-          "repeated-reading", file, ["resources", index],
+          "repeated-reading", { file, program }, ["resources", index],
           `${named(document)} reads ${describe(parts, readings)}, which was already read in ${named(first)}.`,
           `If it is a mistake, take it out of one of them. If it is read again on purpose, say it with a prerequisite of this activity: ` +
             `{ target: activity:${first.id}, relation: review, note: <why it is worth reading again> }.`,

@@ -3,6 +3,7 @@ import type { Readings } from "./readings.ts";
 import type { Route } from "./route.ts";
 import type { Activity } from "./schema/activity.ts";
 import type { Exercise } from "./schema/exercise.ts";
+import type { Work } from "./schema/work.ts";
 
 /** What each kind of warning is about, and why it matters. The order is that of their importance. */
 export const warningKinds = {
@@ -26,6 +27,10 @@ export const warningKinds = {
     title: "Problems that no phase closes with",
     why: "The application shows the problems of phases and activities, so nobody will find this one.",
   },
+  "unchecked-reading": {
+    title: "Chapters and works that are read and nobody checked",
+    why: "Whoever opens the book could find another chapter, or none, because these come from memory or have no source.",
+  },
   "incomplete-phase": {
     title: "Phases with something missing",
     why: "Someone who studies it does not know what to read, what they should know at the end, or how to find out whether they do.",
@@ -42,6 +47,8 @@ export type WarningCode = keyof typeof warningKinds;
 export interface Warning {
   code: WarningCode;
   file: string;
+  /** The one that it is about. Something that no program uses is about none. */
+  program: string | undefined;
   /** Place in the file, such as `prerequisites[0].target`. */
   path: string;
   message: string;
@@ -55,12 +62,13 @@ export type Found<Document> = ReadonlyMap<string, { file: string; document: Docu
 export interface Loaded {
   activities: Found<Activity>;
   exercises: Found<Exercise>;
+  works: Found<Work>;
   routes: readonly (Route & { file: string; program: string })[];
   readings: Readings;
 }
 
-export function warning(code: WarningCode, file: string, path: Path, message: string, remedy: string): Warning {
-  return { code, file, path: formatPath(path), message, why: warningKinds[code].why, remedy };
+export function warning(code: WarningCode, about: { file: string; program?: string }, path: Path, message: string, remedy: string): Warning {
+  return { code, file: about.file, program: about.program, path: formatPath(path), message, why: warningKinds[code].why, remedy };
 }
 
 /** Names something in a message by its title and its identifier. */

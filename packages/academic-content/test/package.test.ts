@@ -27,6 +27,9 @@ describe("authoring guide", () => {
     const section = guide.split("## Minimal example")[1]?.split("\n## ")[0] ?? "";
     const files = [...section.matchAll(/```yaml\r?\n(# (\S+)[^]*?)```/g)].map(([, text = "", path = ""]) => ({ path, text }));
     assert.equal(files.length, 3);
+    // Whoever copies it to begin has to be able to do it next to any content.
+    const ids = files.flatMap(({ text }) => /^id: (.+)$/m.exec(text)?.[1] ?? []);
+    assert.deepEqual(ids.map((id) => id.startsWith("my-")), [true, true, true], ids.join(", "));
     const result = loadContent(files);
     assert.ok(result.ok, result.ok ? "" : JSON.stringify(result.problems, null, 2));
   });

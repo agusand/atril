@@ -11,9 +11,11 @@ const MAX_NAME = 80;
 export interface Comparison {
   /** Gone, and the ledger does not say what became of it. */
   lost: string[];
-  retired: string[];
-  /** With what each one became, and how much of the new one is covered. */
+  /** By one thing, with how much of the new one is covered. */
   replaced: string[];
+  /** Into several things, even if only one remains. No progress goes from one that was split to its parts. */
+  split: string[];
+  retired: string[];
   /** Readings that ask for other chapters under the same identifier. */
   changed: string[];
   moved: string[];
@@ -86,8 +88,8 @@ function versionOf(files: readonly LoadedFile[]): Version {
 }
 
 /** Tells what became of each thing that is gone. What is inside something that is gone too is told only when it had another end. */
-function followDepartures(gone: readonly string[], before: Version, after: Version): Pick<Comparison, "lost" | "retired" | "replaced"> & { successors: ReadonlySet<string> } {
-  const [lost, retired, replaced]: [string[], string[], string[]] = [[], [], []];
+function followDepartures(gone: readonly string[], before: Version, after: Version): Pick<Comparison, "lost" | "replaced" | "split" | "retired"> & { successors: ReadonlySet<string> } {
+  const [lost, replaced, split, retired]: [string[], string[], string[], string[]] = [[], [], [], []];
   const successors = new Set<string>();
   for (const reference of gone) {
     const outcome = after.ledger.resolve(reference);
@@ -99,13 +101,13 @@ function followDepartures(gone: readonly string[], before: Version, after: Versi
     const name = describe(before, reference);
     if (outcome === undefined) lost.push(name);
     else if (outcome.successors.length === 0) retired.push(name);
-    else replaced.push(`${name} -> ${outcome.successors.map((next) => `${describe(after, next.reference)}: ${next.equivalence}`).join("; ")}`);
+    else (outcome.split ? split : replaced).push(`${name} -> ${outcome.successors.map((next) => `${describe(after, next.reference)}: ${next.equivalence}`).join("; ")}`);
   }
   for (const { change: { from } } of before.ledger.entries) {
     if (before.names.has(from) || after.ledger.outcomeOf(from) !== undefined) continue;
     lost.push(`${describeReference(from)} (its entry in the ledger was deleted)`);
   }
-  return { lost, retired, replaced, successors };
+  return { lost, replaced, split, retired, successors };
 }
 
 function describeReadings(reference: string, before: Version, after: Version): string[] {
