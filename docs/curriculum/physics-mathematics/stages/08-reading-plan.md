@@ -379,7 +379,7 @@ Necesita la etapa 6 completa. Acá se paga lo que dejó pendiente Zwiebach III.
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 49 | Zwiebach III | 2.2, la ecuación de Pauli | La receta de la lectura 42, con un electrón. El imán del espín sale solo | No |
-| 50 | Littlejohn | [Nota 10](https://bohr.physics.berkeley.edu/classes/221/notes/magfield.pdf), *Charged Particles in Magnetic Fields*: 1 a 5 | La carga que da vueltas de la etapa 3 sólo puede tener ciertas energías | La 5, por arriba |
+| 50 | Littlejohn | [Nota 10](https://bohr.physics.berkeley.edu/classes/221/notes/magfield.pdf), *Charged Particles in Magnetic Fields*: 1 a 5, y 7, el efecto Aharonov–Bohm | La carga que da vueltas de la etapa 3 sólo puede tener ciertas energías. Y la cuenta completa de lo que Feynman II, 15 anunció en la etapa 6: un campo que actúa donde vale cero | La 5, por arriba. De la 6 hace falta sólo la definición del cuanto de flujo |
 | 51 | Tong, *Topics* | 4.1, efecto Stark | Un átomo en un campo eléctrico quieto | La 4.1.3, que es historia |
 | 52 | Tong, *Topics* | 4.3.1, oscilaciones de Rabi | Luz de un solo color: el átomo sube y baja, como el espín de la etapa 6 | No |
 | 53 | Zwiebach III | 4.5, luz y átomos | Luz de muchos colores: un ritmo parejo. Y el argumento de Einstein, que da la emisión sin cuantizar nada. Es el corazón de la fase | No |

@@ -33,6 +33,8 @@ Empezá por la [fase 1](#fase-1-ondas-que-llevan-energía): un capítulo de un l
 
 **Qué se pierde sin Zangwill ni Hecht.** Una sola voz para todo el electromagnetismo, los desarrollos largos y los problemas de Zangwill. De Hecht, el catálogo de aparatos y los cristales líquidos. Nada de eso hace falta para seguir.
 
+**Pantalla, inglés y papel.** 25 de las 61 lecturas salen enteras de tus libros. Las otras 36 usan un texto gratis en inglés, que se lee en pantalla, y 19 de ésas son de Peatross–Ware. Si la pantalla te cansa, ése es el que conviene imprimir o pedir. Probá antes con la lectura 26, en la fase 5: es la primera.
+
 ## Las diez fases
 
 | Fase | Lecturas | Qué vas a poder hacer | Problema de cierre (todos por escribir) |
@@ -53,8 +55,10 @@ Empezá por la [fase 1](#fase-1-ondas-que-llevan-energía): un capítulo de un l
 - **Una lectura por vez, de arriba hacia abajo.** La última columna dice cuáles se saltean y cómo darte cuenta.
 - **Las fases 2 y 4 son matemática.** Si querés leer Zill de corrido, la 3 puede esperar hasta después de la 4: no se necesitan entre ellas.
 - **Al terminar la fase 6 hay un buen lugar para parar.** Lo que sigue es óptica, más liviana y con mucho para mirar.
-- **Esta etapa no usa la cuántica.** Si la etapa 6 se te hizo larga, podés leer ésta entera en la pausa que hay después del capítulo 7 de Zwiebach II, y volver. La etapa 8 sí necesita las dos.
+- **Esta etapa no usa la cuántica: conviene leerla en la pausa de la [etapa 6](06-reading-plan.md),** al terminar su fase 9. Después volvés a la fase 10, el hidrógeno, y releés antes la notación de Dirac. Si venís de esa pausa, no saltees la lectura 14: los armónicos esféricos todavía no los viste. La etapa 8 necesita las dos terminadas.
+- **«Lo que tenés que saber al terminar» se lee dos veces:** antes de empezar la fase, y al cerrarla, con el libro cerrado.
 - **Ojo con un signo.** Peatross–Ware, Tong y Fitzpatrick escriben el tiempo como $e^{-i\omega t}$; Feynman, como $e^{i\omega t}$. Eso da vuelta el signo de la parte imaginaria de un índice de refracción. No es un error de nadie.
+- **Y con la transformada de Fourier.** Para ir de la función a su transformada, Skinner usa $e^{-ikx}$; Peatross–Ware y Tong, con el tiempo, $e^{+i\omega t}$. Además, Skinner y Tong ponen todo el $1/2\pi$ a la vuelta, y Peatross–Ware pone $1/\sqrt{2\pi}$ en cada sentido. Antes de comparar dos fórmulas, mirá cuál usa cada uno.
 - **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial. Acá figura nada más que la idea.
 
 ## Tus ediciones
@@ -86,6 +90,13 @@ Estas preguntas son para hacerse de memoria. Si una no sale, releé sólo lo que
 
 ## Fase 1. Ondas que llevan energía
 
+**Lo que tenés que saber al terminar**
+
+- Calcular cuánta energía y cuánto empuje lleva una onda.
+- Decir qué parte del campo de una carga acelerada llega lejos, y por qué.
+- Prever hacia dónde se refuerzan varias fuentes, y cómo girar esa dirección sin moverlas.
+- Decir qué decide el ancho de un haz.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 1 | Halliday–Resnick–Krane II | 38-3 a 38-7: ecuaciones de Maxwell, cómo se genera una onda, energía y presión de la radiación | Volver a Maxwell, ahora con números | Sí, si podés decir cuánta fuerza hace el Sol sobre un espejo |
@@ -113,6 +124,13 @@ Junta la radiación de una carga, la interferencia de muchas fuentes y el flujo 
 
 ## Fase 2. Funciones que casi no se pueden elegir
 
+**Lo que tenés que saber al terminar**
+
+- Decidir si una función compleja es derivable, y decir qué se le pide de más que en la recta.
+- Obtener un campo en un plano, donde no hay cargas, a partir de una función compleja.
+- Elegir una transformación que simplifique un borde, y decir dónde deja de respetar los ángulos.
+- Prever cómo cambia el campo cerca de una esquina de metal según su ángulo.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 8 | Zill–Shanahan | Cap. 1, números complejos y el plano; cap. 2, funciones y transformaciones. En lectura rápida | Una función compleja es un mapa: lleva un plano a otro | Lo que recuerdes de Apostol I, 9. El cap. 2, no |
@@ -120,7 +138,7 @@ Junta la radiación de una carga, la interferencia de muchas fuentes y el flujo 
 | 10 | Zill–Shanahan | 4.1 a 4.3: exponencial, logaritmo, potencias, seno y coseno | El logaritmo tiene infinitos valores. Hay que cortar el plano para elegir uno | No. La 4.4, sí |
 | 11 | Zill–Shanahan | 3.3 y 3.4: funciones armónicas, aplicaciones | Cada función compleja derivable trae dos soluciones de la ecuación de Laplace, sin esfuerzo | No |
 | 12 | Zill–Shanahan | 7.1, 7.2 y 7.5: transformaciones conformes, fraccionarias lineales, aplicaciones | Deformar un problema feo hasta que sea uno que ya sabés | No. La 7.3 y la 7.4, sólo si la 7.5 te manda ahí |
-| 13 | Feynman II | 7, El campo eléctrico en diversas circunstancias, continuación. La parte sobre campos en dos dimensiones | Un físico usando lo que acabás de leer | Sí. Es corta |
+| 13 | Feynman II | 7, El campo eléctrico en diversas circunstancias, continuación. La parte sobre campos en dos dimensiones | Un físico usando lo que acabás de leer | Sí. Es corta. Si la leíste en la etapa 3, donde era optativa, repasala: ahora sabés por qué funciona |
 
 **Por qué no cambiás de libro.** Zill va de corrido, con un cambio de orden: el logaritmo entra antes que las aplicaciones, porque el problema lo usa. Feynman cierra con cargas de verdad.
 
@@ -141,9 +159,16 @@ Junta una potencia compleja, una función armónica y el campo sobre un conducto
 
 El truco de la fase anterior vive en un plano. En el espacio hay que volver a separar variables.
 
+**Lo que tenés que saber al terminar**
+
+- Resumir una distribución de cargas en pocos números, y decir qué se ve de lejos.
+- Calcular la respuesta de una esfera a un campo parejo.
+- Decidir hacia dónde va un cuerpo neutro en un campo desparejo, según lo que lo rodea.
+- Trasladar un resultado eléctrico a uno magnético, y decir qué no se traslada.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 14 | Fitzpatrick (gratis) | 3.2 a 3.4: funciones de Legendre asociadas, armónicos esféricos, ecuación de Laplace en esféricas | Los polinomios de Legendre de Simmons, ahora para campos que también dependen del otro ángulo | Sí, si ya leíste los armónicos esféricos con la cuántica |
+| 14 | Fitzpatrick (gratis) | 3.2 a 3.4: funciones de Legendre asociadas, armónicos esféricos, ecuación de Laplace en esféricas | Los polinomios de Legendre de la etapa 3, los de Skinner y Simmons, ahora para campos que también dependen del otro ángulo | Sí, si ya leíste los armónicos esféricos con la cuántica |
 | 15 | Fitzpatrick (gratis) | 3.5 y 3.6: ecuación de Poisson, desarrollo multipolar | Resumir cualquier mancha de cargas en unos pocos números | No |
 | 16 | Fitzpatrick (gratis) | 4.1 a 4.3: polarización, condiciones en el borde, problemas con dieléctricos | Una esfera de vidrio en un campo parejo. Es el corazón de la fase | No |
 | 17 | Fitzpatrick (gratis) | 4.4 a 4.6: energía, fuerza, relación de Clausius–Mossotti | Por qué un papelito salta hacia un peine | La deducción de la 4.5, por arriba. El resultado, no |
@@ -161,10 +186,17 @@ El truco de la fase anterior vive en un plano. En el espacio hay que volver a se
 
 ### Problema 3. Separar células vivas de muertas
 
-**Por escribir.** Un laboratorio separa células vivas de muertas sin tocarlas: las pone en agua, entre dos electrodos de forma rara, y unas van a las puntas y otras se alejan. ¿Por qué? ¿Y qué tan rápido?
+**Por escribir.** Un laboratorio separa células vivas de muertas sin tocarlas: las pone en agua, entre dos electrodos de forma rara, y unas van a las puntas y otras se alejan. ¿Por qué? ¿Y qué tan rápido? La esfera que leíste estaba en el vacío: ¿qué cambia si la rodea el agua?
 Junta la esfera en un campo, la fuerza sobre un dipolo donde el campo no es parejo y el rozamiento en un líquido.
 
 ## Fase 4. Dar la vuelta para integrar
+
+**Lo que tenés que saber al terminar**
+
+- Decidir cuándo una integral en el plano no depende del camino.
+- Calcular una integral real con unos pocos residuos.
+- Elegir por qué lado cerrar la curva, y justificarlo.
+- Leer en los polos de un sistema lineal si su respuesta se apaga o crece, y cuál deja de apagarse primero.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -187,10 +219,17 @@ Junta la esfera en un campo, la fuerza sobre un dipolo donde el campo no es pare
 
 ### Problema 4. El micrófono que chilla
 
-**Por escribir.** Un micrófono cerca del parlante de pronto chilla. ¿Con qué volumen empieza, qué nota da, y por qué alejarse un paso la cambia?
+**Por escribir.** Un micrófono cerca del parlante de pronto chilla. ¿Con qué volumen empieza, qué nota da, y por qué alejarse un paso la cambia? El equipo no amplifica igual todas las notas: esa curva es un dato, y sin ella no habría una nota elegida.
 Junta la respuesta a un golpe, los polos de una transformada y qué pasa cuando uno cruza el eje.
 
 ## Fase 5. La materia contesta tarde
+
+**Lo que tenés que saber al terminar**
+
+- Explicar el índice de refracción como suma de la onda que llega y las que emite la materia.
+- Relacionar lo que un material absorbe con lo que desvía, y decir de qué principio sale.
+- Prever, con un modelo sencillo, a qué frecuencias un metal refleja y a cuáles deja pasar.
+- Decir a qué velocidad va un pulso, cuál no puede superar su frente, y por qué se ensancha.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -221,14 +260,21 @@ Junta el plasma, la velocidad de grupo y un pulso hecho de muchas frecuencias.
 
 ## Fase 6. Luz encerrada
 
+**Lo que tenés que saber al terminar**
+
+- Encontrar las frecuencias que admite una caja sencilla.
+- Decidir si una onda pasa por un tubo de metal de un tamaño dado, y qué hace si no pasa.
+- Distinguir en una guía la velocidad de la fase y la de la energía.
+- Reconocer cuándo un problema redondo pide funciones de Bessel.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 32 | Feynman II | 22, Circuitos de corriente alterna (*AC circuits*) | Resistencias, bobinas y condensadores con números complejos | Sí, si podés escribir la impedancia de los tres. El final, sobre filtros, mejor no |
 | 33 | Feynman II | 23, Cavidades resonantes (*Cavity resonators*) | Un condensador que se acelera hasta dejar de serlo. Las funciones de Bessel aparecen solas | No. Es el corazón de la fase |
-| 34 | Simmons | § 46 y 47, funciones de Bessel; cap. 8, apéndice B, la membrana que vibra | Lo que Feynman armó a mano, con nombre y propiedades. En un círculo hacen el papel de los senos | No. El § 47, por arriba |
-| 35 | Feynman II | 24, Guías de ondas (*Waveguides*) | Un tubo deja pasar sólo lo que oscila bastante rápido | No |
-| 36 | Fitzpatrick (gratis) | 10.2 a 10.6: bordes, cavidades, factor de calidad | Lo mismo para cualquier forma. El factor $Q$ es el de King 2 | La 10.6, sí |
-| 37 | Fitzpatrick (gratis) | 10.7 y 10.8: guías de ondas, guías dieléctricas | Del tubo de metal a la fibra óptica, donde la luz queda atrapada sin paredes | No. De la 10.8, el planteo y el resultado |
+| 34 | Simmons | § 29 y 30, series alrededor de un punto singular, por arriba; § 46 y 47, funciones de Bessel; cap. 8, apéndice B, la membrana que vibra | Lo que Feynman armó a mano, con nombre y propiedades. En un círculo hacen el papel de los senos | No. El § 47, por arriba. El § 29 y el 30, sí, si aceptás la serie que Feynman ya armó |
+| 35 | Feynman II | 24, Guías de ondas (*Waveguides*) | Un tubo deja pasar sólo lo que oscila bastante rápido | No. El comienzo, sobre la línea de transmisión, es repaso si lo leíste en la etapa 3 |
+| 36 | Fitzpatrick (gratis) | 10.2 a 10.6: bordes, cavidades, factor de calidad | Lo mismo para cualquier forma. El factor $Q$ es el de King 2 | No. La 10.6, sobre la caja redonda, la usan la 10.7 y el problema |
+| 37 | Fitzpatrick (gratis) | 10.7 y 10.8: guías de ondas, guías dieléctricas | La 10.7 toma de las cavidades la forma de cada onda. Del tubo de metal a la fibra óptica, donde la luz queda atrapada sin paredes | No. De la 10.8, el planteo y el resultado |
 
 **Por qué cambiás de libro.** Feynman llega a la función de Bessel por necesidad, y en ese momento conviene abrir Simmons. Fitzpatrick ordena los modos y agrega la fibra.
 
@@ -244,10 +290,17 @@ Junta el plasma, la velocidad de grupo y un pulso hecho de muchas frecuencias.
 
 ### Problema 6. La puerta del microondas
 
-**Por escribir.** Por la puerta del microondas ves la comida, y las microondas no salen. ¿Por qué los agujeros sirven para una cosa y no para la otra, cuánto se escapa igual, y por qué el plato tiene que girar?
+**Por escribir.** Por la puerta del microondas ves la comida, y las microondas no salen. ¿Por qué los agujeros sirven para una cosa y no para la otra, cuánto se escapa igual, y por qué el plato tiene que girar? Suponé un agujero solo y redondo. El grosor de la chapa es un dato.
 Junta los modos de una cavidad, una guía por debajo de su corte y la energía de una onda.
 
 ## Fase 7. Lo que pasa en el borde
+
+**Lo que tenés que saber al terminar**
+
+- Calcular cuánta luz rebota en una superficie, según la polarización.
+- Decir qué hay del otro lado cuando la reflexión es total.
+- Seguir la polarización de la luz a través de varios filtros y láminas.
+- Prever qué color refuerza una pila de capas, y cómo cambia al inclinarla.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -256,7 +309,7 @@ Junta los modos de una cavidad, una guía por debajo de su corte y la energía d
 | 40 | Peatross–Ware (gratis) | 6.1 a 6.7: polarización lineal, circular y elíptica, matrices de Jones | Cada filtro es una matriz de dos por dos. Es el álgebra del espín, con luz clásica | No. Los apéndices, sí |
 | 41 | Halliday y Peatross–Ware | Halliday 44-4 y 44-5: doble refracción, polarización circular; después, Peatross–Ware 5.1 a 5.4: cristales | Un cristal con dos índices a la vez, y por qué se ve doble a través de él | Peatross–Ware 5.4, sí |
 | 42 | Peatross–Ware (gratis) | 4.1 a 4.3: dos bordes seguidos, luz que atraviesa un hueco prohibido | Una burbuja, un anteojo, y el efecto túnel hecho con luz | No |
-| 43 | Peatross–Ware (gratis) | 4.4 a 4.8: Fabry–Perot, muchas capas | Multiplicar matrices hasta tener un espejo casi perfecto, sin nada de metal | De la 4.5, el armado del aparato |
+| 43 | Peatross–Ware (gratis) | 4.4 a 4.7: Fabry–Perot, muchas capas; de la 0.3, el teorema de Sylvester, que vuelve en la lectura 48; después, 4.8, capas que se repiten | Multiplicar matrices hasta tener un espejo casi perfecto, sin nada de metal | De la 4.5, el armado del aparato |
 
 **Por qué cambiás de libro.** Feynman muestra que la polarización importa. Peatross–Ware la calcula. Halliday entra una vez, porque la doble refracción hay que verla antes de escribir un tensor.
 
@@ -276,6 +329,13 @@ Junta los modos de una cavidad, una guía por debajo de su corte y la energía d
 Junta los coeficientes de Fresnel, la interferencia en muchas capas y las potencias de una matriz.
 
 ## Fase 8. Rayos
+
+**Lo que tenés que saber al terminar**
+
+- Decir cuándo una onda se puede reemplazar por rayos.
+- Pasar un sistema de lentes a una matriz, y sacar de ella dónde está la imagen.
+- Decidir si un rayo queda atrapado entre dos espejos.
+- Prever qué le pasa a una lente al cambiar el medio que la rodea.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -302,6 +362,13 @@ Junta los coeficientes de Fresnel, la interferencia en muchas capas y las potenc
 Junta la refracción en una superficie curva, las matrices de rayos y la formación de una imagen.
 
 ## Fase 9. Donde el rayo no alcanza
+
+**Lo que tenés que saber al terminar**
+
+- Prever la mancha lejana de una abertura a partir de su forma.
+- Estimar el detalle más chico que distingue un telescopio ideal.
+- Decir cómo conviene mandar un haz para que llegue angosto a una distancia dada.
+- Decidir si estás cerca o lejos de una abertura, a los fines de la difracción.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -331,6 +398,14 @@ Junta el haz gaussiano, un telescopio usado al revés y la difracción de cada e
 
 ## Fase 10. Cuánto orden hay en la luz
 
+**Lo que tenés que saber al terminar**
+
+- Distinguir el orden en el tiempo del orden a lo ancho, y decir qué mide cada uno.
+- Obtener un espectro a partir de franjas.
+- Sacar el tamaño de una fuente de cómo se pierden las franjas al separar dos aberturas.
+- Decir por qué dos lámparas comunes no dan franjas que se vean.
+- Decir qué le hace a unas franjas un atraso que cambia mientras se mira.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 56 | Halliday–Resnick–Krane II | 41-3, 41-5 y 41-6: coherencia, películas delgadas, el interferómetro de Michelson | Por qué dos lámparas no dan franjas | La 41-5, sí |
@@ -352,7 +427,7 @@ Junta el haz gaussiano, un telescopio usado al revés y la difracción de cada e
 
 ### Problema 10. Medir una estrella que no se ve redonda
 
-**Por escribir.** Ningún telescopio de los comunes ve el disco de una estrella. Con dos telescopios separados se miran las franjas, y a cierta distancia desaparecen. ¿Cuánto hay que separarlos, qué diámetro da eso y por qué el aire molesta menos?
+**Por escribir.** Ningún telescopio de los comunes ve el disco de una estrella. Con dos telescopios separados se miran las franjas, y a cierta distancia desaparecen. ¿Cuánto hay que separarlos y qué diámetro da eso? El aire atrasa la luz un poco distinto sobre cada telescopio, y cambia todo el tiempo. Cuánto, es un dato. ¿Qué arruina: el lugar de las franjas o su contraste? ¿Cómo sacarías la foto?
 Junta la coherencia espacial, la transformada de Fourier de un disco y el límite de un telescopio.
 
 ## Qué viene después

@@ -4,9 +4,24 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-6-7.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
+- **«Lo que tenés que saber al terminar»** (S24) parte de la propuesta del informe, con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos.
 - **Los diez problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E07 y conocimiento general. De los textos gratis se miraron por dentro sólo los lugares que dice este documento. Los libros en papel no se abrieron.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 61 lecturas, con los mismos números. Se abrieron los textos gratis que nombra cada fila.
+
+| Punto | Qué se hizo |
+|---|---|
+| La pausa | Se lee al terminar la fase 9 de la etapa 6. Está en los dos planes |
+| 8, la transformada | Confirmado en Skinner (8.3), Peatross–Ware (0.51) y Tong 7.5.4. Tong pone el $2\pi$ como Skinner. Aviso en «Cómo se usa» |
+| 9, repasos | Feynman II, 7 y el comienzo del 24 son optativos en la etapa 3: el plan dice «si lo leíste» |
+| 10, Fitzpatrick 10.7 | Confirmado: manda a las cavidades de la 10.5, y la redonda se resuelve en la 10.6. Ya no se saltea |
+| 10, Peatross–Ware 4.8 | Confirmado: usa el teorema de Sylvester, de la 0.3. También lo usa la 9.8 |
+
+**Se agregó algo que el informe no pedía:** Simmons § 29 y 30 en la lectura 34. El § 46 se apoya en ellos (de memoria), y con la etapa 6 más corta ya no los pide ninguna lectura anterior.
 
 ## Con qué libros se lee
 
@@ -54,8 +69,8 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 | Fitzpatrick 4.3 y 6.7 | Laplace en una esfera | Simmons 8, apéndice A; Fitzpatrick 3.2 a 3.4 |
 | Tong 7.5.4 | Residuos, polos, una curva que se cierra | Zill 5 y 6. Tong los usa por su nombre |
 | Fitzpatrick 7.9 y 7.10 | Residuos y cortes | Zill 6.5 y 6.6 |
-| Feynman II, 23 | Una serie que resulta ser la de Bessel | Simmons § 46 la pone en orden |
-| Peatross–Ware 4.7 y 4.8 | Matrices de dos por dos | Apostol II, 2 a 4 |
+| Feynman II, 23 | Una serie que resulta ser la de Bessel | Simmons § 46 la pone en orden, con el método de los § 29 y 30 |
+| Peatross–Ware 4.7 y 4.8 | Matrices de dos por dos; potencias de una matriz | Apostol II, 2 a 4; el repaso 0.3 del mismo libro |
 | Peatross–Ware 7 y 8 | Transformada de Fourier | Skinner 8; el repaso 0.4 del mismo libro |
 | Peatross–Ware 9.1 | Una superficie de fase constante | Hamilton–Jacobi, etapa 2 |
 | Peatross–Ware 10.5 | Bessel | Simmons § 46 |
@@ -88,12 +103,12 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 - **Alonso–Finn II:** su índice.
 - **Las ediciones propias** de Halliday, King y Simmons.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas de «Qué buscar» y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
+  - que Simmons § 46 se siga con los § 29 y 30 por arriba;
   - que Zill 7.5 se lea sin 7.3 ni 7.4;
   - que Zill 3.4 y 7.5 usen lo del capítulo 4 y no más;
   - que Halliday 41-6 y 44-5 se sigan sin el resto del capítulo;
   - que Peatross–Ware 5.1 a 5.4 se lea sin sus apéndices;
   - que Peatross–Ware 7.1 a 7.5 se lea con sólo el capítulo 2 antes;
-  - que Fitzpatrick 10.7 se siga sin la 10.6: usa la 10.5;
   - si Fitzpatrick 1.9 y 1.10 piden sus potenciales retardados. Por los títulos, no.
 - **El precio de Peatross–Ware impreso** y si llega a la Argentina.
 
@@ -101,14 +116,22 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 
 - **1, la antena.** Fitzpatrick 9.4 trata filas de antenas: mirarlo para no repetirlo. El plan no lo manda a leer. Hay que dar la frecuencia, el tamaño de la placa y la altura del satélite, con fuente o como inventados.
 - **2, la esquina.** La potencia que abre el ángulo da cómo crece el campo. En el borde ideal es infinito: el redondeo pone el límite. Dar el campo de ruptura del aire. Es un campo plano: decirlo.
-- **3, las células.** Modelo de dos extremos: la viva aísla, por su membrana; la muerta conduce. La respuesta real depende de la frecuencia. Dar la viscosidad y la fórmula de Stokes, que la etapa 5 no deduce.
-- **4, el micrófono.** Alcanza con un retardo y una ganancia. Hay infinitos polos: chilla el primero que cruza. Un equipo real no amplifica todas las frecuencias igual.
+- **3, las células.** Fitzpatrick 4.3 resuelve la esfera en el vacío, y la célula está en agua: dar el resultado con un medio afuera, o pedir que se rehaga. El signo de la fuerza sale de $(\varepsilon_1-\varepsilon_2)/(\varepsilon_1+2\varepsilon_2)$, con el 2 para el agua. Modelo de dos extremos: la viva aísla, por su membrana; la muerta conduce. La respuesta real depende de la frecuencia. Dar la viscosidad y la fórmula de Stokes, que la etapa 5 no deduce.
+- **4, el micrófono.** La idea anterior fallaba: con sólo un retardo $\tau$ y una ganancia $g$, los polos son $(\ln g+2\pi in)/\tau$, y todos cruzan el eje juntos, en $g=1$. No hay una nota elegida. Hay que dar una respuesta que dependa de la frecuencia. Con una resonancia sencilla, como la de King 3, centrada en 1000 Hz y con $Q=2$:
+
+| Distancia | Nota | Ganancia, donde más amplifica, para que empiece |
+|---|---|---|
+| 1 m | 1024 Hz | 1,004 |
+| 1,5 m | 926 Hz | 1,047 |
+| 2 m | 1026 Hz | 1,005 |
+
+  Al alejarse también llega menos sonido, y eso pide más volumen. La tabla no lo cuenta. El sonido va a 343 m/s.
 - **5, el púlsar.** Falta decir que el medio no es parejo: se mide la suma de electrones en el camino. Usar datos reales, con fuente, o decir que son inventados.
-- **6, el microondas.** Los agujeros son guías cortas por debajo de su corte. La malla real tiene además muchos agujeros juntos. Dar el tamaño, el grosor y la frecuencia.
+- **6, el microondas.** Se supone un agujero solo y redondo: es una guía corta por debajo de su corte. Con 1,5 mm de ancho, 1 mm de grueso y 2,45 GHz, la potencia baja unos 21 dB dentro del agujero. No cuenta cuánto entra por la boca. La malla real tiene muchos agujeros juntos. Dar el tamaño, el grosor y la frecuencia.
 - **7, el azul.** Son estructuras con capas de aire y quitina, y las alas reales no son capas perfectas. Pedir el color y cuántas capas, no el brillo exacto.
 - **8, bajo el agua.** Usar un ojo de una sola superficie. Feynman 36 y Halliday 40-6 pueden traer datos del ojo.
 - **9, la Luna.** El ancho del haz lo decide la atmósfera más que la difracción. Hacer primero la cuenta ideal y después dar el efecto del aire.
-- **10, la estrella.** Peatross–Ware 8.5 cuenta la idea y hace la cuenta en una dimensión. Lo propio del problema es el disco, que lleva a Bessel, y el efecto del aire. Un disco real es más oscuro en el borde.
+- **10, la estrella.** Peatross–Ware 8.5 cuenta la idea y hace la cuenta en una dimensión. Lo propio del problema es el disco, que lleva a Bessel, y el efecto del aire. Un disco real es más oscuro en el borde. «Por qué el aire molesta menos» no salía de lo leído. Ahora se pregunta qué arruina, y el atraso es un dato: del orden de unas micras, distinto sobre cada telescopio, que cambia en centésimas de segundo (de memoria: buscar una fuente). Con aberturas chicas y una foto corta corre las franjas sin borrarlas; una foto larga las borra.
 
 ## Dónde el plan se aparta de E07
 
@@ -129,17 +152,16 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 6. **En los [pendientes](../open-questions.md#e06-a-e10):** el 4 (Olver) deja de importar y el 5 (Zill) queda resuelto a medias.
 7. **En la cobertura:** las filas de funciones especiales, análisis complejo, propagación, medios materiales y óptica.
 
-## Sobre partir la etapa 6
+## La pausa de la etapa 6
 
-Sus notas preguntan si conviene partirla después de la fase 8. **Visto desde acá: no partirla ni renumerar, pero sí decir que la pausa puede llenarse con esta etapa.**
+La etapa 6 no se parte ni se renumera: se lee en dos tramos, con ésta en el medio. Los dos planes lo dicen.
 
-- La 7 no usa nada de las fases 9 a 15 de la 6. Lo único que le viene bien, los armónicos esféricos, se lee en Fitzpatrick 3.3.
-- Las fases 9 a 15 de la 6 tampoco usan la 7.
-- La 8 necesita las dos terminadas: residuos para la dispersión y perturbaciones para los átomos con luz.
-- Partirla obliga a cambiar números, direcciones y progreso guardado. La pausa da lo mismo gratis: 58 lecturas de cuántica, 61 de luz y 54 más de cuántica.
-- El costo es volver a la cuántica después de mucho. La primera lectura al volver, Feynman III, 3, sirve de reentrada.
-
-El plan ya lo ofrece en «Cómo se usa». **Propuesta:** decirlo también en el plan de la etapa 6.
+- **El corte es después de la fase 9,** no de la 8: la nota 9 de Littlejohn usa kets y el operador de evolución, que conviene tener frescos. La fase 10 empieza un tema nuevo y es mejor lugar para volver.
+- **La 7 no usa nada de las fases 10 a 15 de la 6.** Los armónicos esféricos se leen en Fitzpatrick 3.3: por eso quien venga de la pausa no saltea la lectura 14.
+- **Las fases 10 a 15 de la 6 tampoco usan la 7,** por lo que miró el informe.
+- **La 8 necesita las dos terminadas:** residuos para la dispersión y perturbaciones para los átomos con luz.
+- **Partirla** obligaría a cambiar números, direcciones y progreso guardado. La pausa da lo mismo gratis: 59 lecturas de cuántica, 61 de luz y 40 más de cuántica.
+- **El costo** es volver a la cuántica después de mucho. Para eso el plan manda releer Zwiebach II, 4.
 
 ## Qué tienen que recoger las etapas que siguen
 

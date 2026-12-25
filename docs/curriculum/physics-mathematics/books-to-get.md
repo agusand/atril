@@ -32,7 +32,8 @@ En la 1 y en la 5 no hace falta ninguno.
 | Etapa | Libro | Vale la pena porque |
 |---|---|---|
 | 3, 7 y 8 | **Tong, *Electromagnetism*,** Cambridge, 2025, tapa blanda, ISBN 9781009594653 | Son sus notas, ampliadas. Donde más sirve es en la 8 |
-| 6 y 8 | **Zwiebach, *Mastering Quantum Mechanics*,** MIT Press, 2022 | Es el curso que vas a leer gratis, terminado |
+| 6 y 8 | **Zwiebach, *Mastering Quantum Mechanics*,** MIT Press, 2022 | Es el curso que vas a leer gratis, terminado. **Probá antes** la pantalla con las lecturas 8 y 9 de la etapa 6 |
+| 6, fases 5, 7 y 11 | **Axler, *Linear Algebra Done Right*,** 4.ª edición, Springer, 2024, tapa dura, ISBN 9783031410253 | Es el mismo libro gratis, impreso. Sirve en catorce lecturas: menos que el de Zwiebach |
 | 7, desde la fase 5 | **Peatross y Ware, *Physics of Light and Optics*** | Es el mismo PDF gratis, impreso [a precio de costo](https://optics.byu.edu/textbook) |
 | 9 | **Carroll, *Spacetime and Geometry*,** Cambridge, 2019, tapa dura, ISBN 9781108488396 | Tiene casi el doble que sus notas gratis. Su último capítulo sirve en la 20 |
 | 10 y 18 | **Hall, *Lie Groups, Lie Algebras, and Representations*,** 2.ª edición, Springer, tapa blanda, ISBN 9783319374338 | Es la versión terminada de unas notas que ocupan tres fases |
