@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 90 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 91 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 79
+- adopted: 80
 - superseded: 3
 - revoked: 8
 - rejected: 0
@@ -128,3 +128,4 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0088: Stages 3 to 6 of content/ list the works of their reviewed reading plans](adr/0088-stages-3-to-6-of-content-list-the-works-of-their-reviewed-re.md) - adopted
 - [ADR 0089: Keep the works and their sections listed in the written stage 2, next to its 65 readings](adr/0089-keep-the-works-and-their-sections-listed-in-the-written-stag.md) - adopted
 - [ADR 0090: Keep the strokes of each book on the home from the service while its text is counted in the browser](adr/0090-keep-the-strokes-of-each-book-on-the-home-from-the-service-w.md) - adopted
+- [ADR 0091: Count a reading as optional in the whole programme when any of its routes marks it so](adr/0091-count-a-reading-as-optional-in-the-whole-programme-when-any.md) - adopted
