@@ -2419,3 +2419,7 @@ si
 <!-- L32 After the fast library was installed: yes to stage 1, and a repository in their GitHub | 2026-12-25 -->
 
 Ahh, si, madale a la etapa 1. cuando puedas con gh cli create un repo en mi gh (no en una organizacion, suelto). Podes dejarla publica
+
+<!-- L33 On what goes public: 1 private, 2 public as it is, 3 public and clean; told that their messages, the private address of Atril and their mail would be seen | 2026-12-25 -->
+
+2.
