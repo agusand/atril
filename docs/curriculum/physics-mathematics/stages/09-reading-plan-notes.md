@@ -4,10 +4,24 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-8-9.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los diez problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema.
+- **«Lo que tenés que saber al terminar»** (S24) sigue las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe buscó contraejemplos y puntos que adelantaran un problema; los cambios están hechos. Los puntos nuevos no los revisó nadie.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E09 y conocimiento general. De los textos gratis se miraron por dentro sólo los lugares que dice este documento. Los libros en papel no se abrieron.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 70 lecturas. Sólo la 35 y la 36 cambiaron de lugar entre sí. Se abrieron los textos que nombra cada fila.
+
+| Punto | Qué se hizo |
+|---|---|
+| 1, Tong, *GR*, 5.3.4 | Confirmado, con la fórmula y con una medición publicada: ver el problema 8. El plan avisa que no coincide y no da el número, para no adelantar la cuenta |
+| 2, Pols 8.1 | Confirmado: usa la ecuación (4.22). La masa de Chandrasekhar va antes |
+| 6, Tong, *Cosmo*, 3.4.2 | Confirmado: usa la (3.75). Entra la 3.4.1 |
+| 7, Carroll 139 y Tong 4.5.5 | Confirmado. La lectura empieza en «There is one more use», y el teorema se da por bueno |
+| 8, dos veces el anillo | Confirmado también en Carroll, 152 a 154. La 49 es una segunda mirada |
+| Problema 3 | Dice qué vuelta se cuenta |
+| Puntos de cada fase | Los dos cambios y los tres agregados. En la fase 4 se sacó además la pista que adelantaba la cáscara |
 
 ## Con qué libros se lee
 
@@ -41,7 +55,8 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 | Tong, *GR*, 1.3 | La métrica dada, sin curvatura | El texto dice que la deduce en su sección 6 |
 | Carroll 2 y 3 | Tensores en coordenadas cualesquiera | Littlejohn, apéndice E, etapa 8 |
 | Carroll 4, 109 a 113 | Bianchi; energía e impulso | Fase 3; Carroll 1, 25 a 30 |
-| Tong, *GR*, 4.5.5 | Vectores de Killing, teorema de la divergencia | Lectura 24. Remite a sus 3.2.4 y 3.2.5: ver «Sin comprobar» |
+| Tong, *GR*, 4.5.5 | Vectores de Killing, teorema de la divergencia | Lectura 24. El teorema es el de su 3.2.4: se da por bueno |
+| Pols 8.1 | Masa de Chandrasekhar, ecuación (4.22) | Pols 4.2.1, lectura 35 |
 | Pols 2 a 7 | Virial, gases, difusión, túnel | Etapas 5 y 6 |
 | Carroll 7, 187 a 216 | Schwarzschild, Killing | Fases 2 y 4 |
 | Carroll 6 | Curvatura, potencial retardado | Fase 3; Tong, *EM*, 6.1 |
@@ -66,6 +81,7 @@ Todo se vio el 24 de diciembre de 2026.
 | LIGO y Virgo, *Annalen der Physik* 529, 1600209 (2017) | [arXiv, 1608.01940](https://arxiv.org/abs/1608.01940) | Las secciones 1 a 6 y los apéndices A a C. Es de acceso abierto |
 | Carroll, el libro | [Primeras páginas](https://assets.cambridge.org/97811084/88396/frontmatter/9781108488396_frontmatter.pdf) y [ficha de Cambridge](https://www.cambridge.org/highereducation/books/spacetime-and-geometry/38EDABF9E2BADCE6FBCF2B22DC12BFFE) | Prefacio, títulos de los nueve capítulos, páginas e ISBN. No las secciones |
 | Maoz, 2.ª ed. | [Muestra de Princeton](https://pup-assets.imgix.net/onix/images/9780691164793/9780691164793.pdf?fm=pdf) | El índice entero. Los temas de 1 a 5 y 7 se compararon con el plan |
+| Weisberg y Huang, 2016, la pareja de Hulse y Taylor | [arXiv, 1606.02744](https://arxiv.org/abs/1606.02744) | El período, la excentricidad, las masas y cuánto se acorta el período, medido y calculado |
 | Marsden–Tromba, 6.ª ed. inglesa, 7.7 y 8.5 | [Página de R. Gardner, ETSU](https://faculty.etsu.edu/gardnerr/Vector-Calculus/Marsden-Tromba-notes-G.htm) | Los títulos. Es la lista de un profesor, no el índice del editor |
 | Feynman I, 7 y II, 42 | [Wikipedia en inglés](https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics) | Números y títulos. Es una fuente indirecta |
 
@@ -76,26 +92,33 @@ Todo se vio el 24 de diciembre de 2026.
 - **Las secciones del libro de Carroll.** El índice impreso no está en la muestra pública. Por eso el plan lo cita por capítulo.
 - **Goldstein 7.11.** Sale de las notas de la etapa 8.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
-  - si Tong, *GR*, 4.3.2 y 4.5.5 se siguen sin sus secciones 2 y 3;
+  - si Tong, *GR*, 4.3.2 se sigue sin sus secciones 2 y 3;
   - si Tong, *GR*, 6.1.2 y 6.3.3 piden algo de 4.3.3 y 4.4;
-  - si Carroll, 139 a 141, se entiende sin las diez páginas anteriores;
-  - si Pols 8.1 se sigue con la 4.1 leída después;
-  - si Tong, *Cosmo*, 2.5 se sigue sin la 2.4, y la 3.4.2 sin la 3.2.
+  - si Tong, *Cosmo*, 2.5 se sigue sin la 2.4, y la 3.4 sin el resto de la 3.2.
 - **Los números viejos.** Carroll da la constante de Hubble entre 40 y 90. Tong es de 2019. Pols es de 2011.
-- **Un número de Tong que parece mal.** *GR*, 5.3.4 dice que el período de la pareja de Hulse y Taylor se acorta unos 10 microsegundos por año. De memoria son unos 76. Hay que buscar una fuente antes de escribir el problema 8.
 
 ## Para quien escriba los problemas
 
-- **1, el satélite.** Los dos efectos tienen signo contrario. OpenStax 24.4 cuenta el caso: mirarlo para no repetirlo. Lo propio es la altura donde se cancelan. Dar el radio de la órbita. La rotación de la Tierra se puede despreciar, y decirlo.
+- **1, el satélite.** Los dos efectos tienen signo contrario. OpenStax 24.4 cuenta el caso: mirarlo para no repetirlo. Lo propio es la altura donde se cancelan. Dar el radio de la órbita. La rotación de la Tierra se puede despreciar, y decirlo. Control: en una órbita circular, y sin la rotación de la Tierra, es a un radio y medio del centro.
 - **2, el anillo.** La deflexión de Tong es para una masa concentrada; una galaxia no lo es. Decir qué masa se obtiene: la que está dentro del anillo, si es redonda. Dar ángulos y distancias reales, con fuente. Las distancias son las angulares: la fase 9 no se leyó, así que hay que darlas.
-- **3, el péndulo.** El plano se transporta en paralelo sobre el paralelo, que no es una geodésica. Pedir las dos cuentas: la de Coriolis y la del cono tangente. El día es el sideral.
+- **3, el péndulo.** El plano se transporta en paralelo sobre el paralelo, que no es una geodésica. Pedir las dos cuentas: la de Coriolis y la del cono tangente. El día es el sideral. A 34,6° de latitud el plano gira 204° respecto del piso; la cuenta del cono puede dar 156° para el otro lado, que es lo mismo: el giro se cuenta sin sumar vueltas. Y un plano se repite cada 180°: decir que se sigue una punta.
 - **4, la cáscara.** Birkhoff adentro necesita además que no haya nada en el centro. La continuidad del reloj a través de la cáscara hay que guiarla. Alcanza con gravedad débil.
 - **5, el Sol.** Es el signo de la capacidad calorífica y qué pasa cuando la presión no depende de la temperatura. Pols 2.3.1 y 7.5.2 dicen buena parte: el problema tiene que pedir la cuenta de cuánto se expande.
 - **6, los neutrinos.** OpenStax 23.3 da el número de partículas y el total emitido: el enunciado debe partir de la detección. Dar la masa de agua, la sección eficaz, la distancia y los tiempos, con fuente. La cota de masa sale del desparramo de llegada.
-- **7, la foto.** OpenStax 27.2 dice cuánto más grande que el horizonte es la sombra, para ese caso. Lo propio es deducirlo de la 1.3.5 de Tong, y el tamaño del telescopio. El agujero gira: decir que se lo trata como quieto.
-- **8, la pareja.** La órbita es muy excéntrica: dar el factor que corrige la fórmula. Los datos, con fuente.
+- **7, la foto.** OpenStax 27.2 dice cuánto más grande que el horizonte es la sombra, para ese caso. Lo propio es deducirlo de la 1.3.5 de Tong, y el tamaño del telescopio. El agujero gira: decir que se lo trata como quieto. Control, con 6500 millones de soles a 16,8 Mpc (de memoria): unos 40 microsegundos de arco, y un telescopio de unos 8000 km para ondas de 1,3 mm.
+- **8, la pareja.** La órbita es muy excéntrica: dar el factor que corrige la fórmula, que acá vale 11,9. Los datos están en [Weisberg y Huang](https://arxiv.org/abs/1606.02744): período 0,322997 días, excentricidad 0,61713, masas de 1,438 y 1,390 soles.
+
+| Cuánto se acorta el período | Por segundo | Por año |
+|---|---|---|
+| Medido | $2{,}423\times10^{-12}$ | 76 microsegundos |
+| Medido, sin el efecto de la Galaxia | $2{,}398\times10^{-12}$ | 76 microsegundos |
+| Fórmula del cuadrupolo, rehecha acá | $2{,}402\times10^{-12}$ | 76 microsegundos |
+| La misma, como si la órbita fuera redonda | $2{,}0\times10^{-13}$ | 6 microsegundos |
+| Tong, *GR*, 5.3.4 | — | «around 10» |
+
+  De dónde sale el número de Tong no se sabe. El tiempo que falta para que choquen, integrando el achique y el redondeo de la órbita, da unos 300 millones de años.
 - **9, las supernovas.** Usar pocos puntos, reales y con fuente. La otra explicación es el polvo, o que las viejas fueran distintas. OpenStax 29.3 puede contar la historia: el plan no la manda a leer.
-- **10, la regla.** Tong 3.4.3 dice la conclusión en una frase. Lo propio es la cuenta, con una integral que se puede hacer a mano sin energía oscura y después corregir.
+- **10, la regla.** Tong 3.4.3 dice la conclusión en una frase. Lo propio es la cuenta, con una integral que se puede hacer a mano sin energía oscura y después corregir. Control: sin energía oscura y con el sonido a $c/\sqrt3$ da 1,03°.
 
 ## Dónde el plan se aparta de E09
 

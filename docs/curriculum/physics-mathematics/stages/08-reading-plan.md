@@ -46,7 +46,7 @@ Empezá por la [fase 1](#fase-1-qué-es-al-mismo-tiempo): dos capítulos de un l
 | 2. La masa es energía quieta | 6 | Decidir qué choques pueden pasar y cuáles no | La partícula que no debería llegar |
 | 3. Un solo campo | 8 | Escribir a Maxwell de una forma que vale para todos los que se mueven parejo | Dos núcleos que no se tocan |
 | 4. Sacudir una carga | 7 | Calcular la radiación de una fuente chica | La radio que anda sin pila |
-| 5. Luz que rebota en la materia | 6 | Sacar de la luz dispersada el tamaño de lo que la dispersó | El humo que cambia de color |
+| 5. Luz que rebota en la materia | 6 | Sacar de la luz dispersada el tamaño de lo que la dispersó | El vaso de leche que se pone azul |
 | 6. Cargas casi tan rápidas como la luz | 7 | Decir cuánto pierde una carga rápida, y hacia dónde lo manda | La nebulosa que debería haberse apagado |
 | 7. La mecánica de un campo | 8 | Obtener las ecuaciones de un campo, y lo que conserva, de una sola función | La vuelta que viaja por una fila de péndulos |
 | 8. Átomos y luz | 9 | Calcular cuánto tarda un átomo en emitir, y decir qué es un fotón | Frenar átomos con luz |
@@ -108,7 +108,7 @@ Para las fases 8 a 10:
 **Lo que tenés que saber al terminar**
 
 - Decidir, de dos sucesos, si todos los que se mueven parejo coinciden en cuál pasó primero.
-- Distinguir cuándo pasó algo de cuándo se lo ve, y pasar de un dato al otro.
+- Pasar de las coordenadas de un suceso a lo que registra la cámara de un observador.
 - Escribir un cambio de punto de vista como una matriz, y decir qué combinación de distancia y tiempo deja igual.
 - Encontrar, en una paradoja, dónde alguien supuso que dos cosas lejanas pasaban a la vez.
 
@@ -145,7 +145,7 @@ Junta el dibujo del espacio-tiempo, el tiempo que tarda la luz y los efectos rel
 - Decidir si la energía alcanza para una desintegración o para crear algo en un choque.
 - Elegir desde dónde mirar un choque para que la cuenta sea corta, y volver al laboratorio.
 - Decir qué preguntas dejan de tener sentido para una partícula sin masa.
-- Contar un viaje con aceleración pareja para quien viaja, desde la nave y desde la Tierra.
+- Estimar hasta dónde llega algo que puede chocar con lo que llena el espacio.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -168,7 +168,7 @@ Junta el dibujo del espacio-tiempo, el tiempo que tarda la luz y los efectos rel
 
 ### Problema 2. La partícula que no debería llegar
 
-**Por escribir.** Muy de vez en cuando llega del espacio un protón con la energía de una pelota de tenis bien pegada. Pero el universo está lleno de una luz muy fría que, para él, no es tan fría. ¿A partir de qué energía le cuesta viajar, y desde qué distancia puede venir?
+**Por escribir.** Muy de vez en cuando llega del espacio un protón con la energía de una pelota de tenis bien pegada. Pero el universo está lleno de una luz muy fría que, para él, no es tan fría. ¿A partir de qué energía le cuesta viajar, y desde qué distancia puede venir? Un choque no lo frena del todo: ¿qué parte de su energía pierde en cada uno?
 Junta un choque que crea una partícula, la radiación térmica de la etapa 6 y el camino libre medio de la etapa 5.
 
 ## Fase 3. Un solo campo
@@ -179,6 +179,7 @@ Junta un choque que crea una partícula, la radiación térmica de la etapa 6 y 
 - Decidir, con dos números en los que todos coinciden, si alguien puede ver en un punto uno solo de los dos campos.
 - Reconocer por los índices si una ecuación está escrita para que valga igual para todos los que se mueven parejo.
 - Escribir las cuatro ecuaciones de Maxwell en dos renglones, y decir de cuál sale cada una.
+- Comparar lo que siente algo quieto cuando le pasa al lado una carga lenta y una muy rápida.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -219,8 +220,8 @@ Acá se demuestra lo que Feynman I, 28 te hizo creer en la etapa 7.
 - Decir qué momento del pasado de una fuente cuenta en el campo que medís ahora.
 - Señalar en qué paso de la cuenta se elige que la causa vaya antes que el efecto.
 - Separar el campo cercano de la radiación, y decir a qué distancia manda cada uno si la fuente es chica.
-- Prever cuánto cambia la potencia si se cambia la frecuencia, para una fuente mucho más chica que la longitud de onda.
-- Decidir si una fuente que se mueve irradia como un dipolo eléctrico, y qué mirar si no.
+- Prever cuánto cambia la potencia al cambiar la frecuencia de una fuente chica, y decir qué se dejó fijo.
+- Estimar cuánta potencia puede tomar una antena de una onda que pasa, y decir de qué depende.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -256,7 +257,7 @@ Junta la radiación de un dipolo, el área efectiva de una antena y la resonanci
 - Decir qué dos tamaños hay que comparar antes de elegir una fórmula de dispersión.
 - Decir qué es una sección eficaz, y dar un caso en que no se parece al tamaño del objeto.
 - Decir cómo queda polarizada la luz común que un objeto muy chico manda hacia el costado.
-- Escribir la onda que sale de una fuente como una suma, y decir qué término manda si la fuente es muy chica.
+- Escribir la onda que sale de una fuente como una suma, y decir qué término suele mandar si la fuente es muy chica, y cuándo no.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -281,10 +282,10 @@ Junta la radiación de un dipolo, el área efectiva de una antena y la resonanci
 
 **Fitzpatrick 11.10.** Seguí cuántos términos hacen falta según el tamaño de la esfera. La misma cuenta vuelve en la fase 9 con partículas.
 
-### Problema 5. El humo que cambia de color
+### Problema 5. El vaso de leche que se pone azul
 
-**Por escribir.** El humo que sube de un cigarrillo se ve azulado contra un fondo oscuro. El que alguien exhala es blanco. ¿Qué cambió, qué tamaño tienen las gotitas en cada caso y cómo se comprueba con un filtro polarizador?
-Junta la dispersión por cosas chicas, la de una esfera grande y la polarización.
+**Por escribir.** Echá unas gotas de leche en un vaso de agua y poné una linterna detrás. De costado el agua se ve azulada; la linterna, mirada a través, amarillenta. Con más leche, todo es blanco. ¿Por qué cada color? ¿Qué tamaño pueden tener las cosas que flotan, y qué muestra, de costado, un filtro polarizador?
+Junta la dispersión por cosas chicas, la de una esfera de cualquier tamaño, la polarización y el camino libre medio de la etapa 5. Se puede hacer en casa.
 
 ## Fase 6. Cargas casi tan rápidas como la luz
 
@@ -294,6 +295,7 @@ Junta la dispersión por cosas chicas, la de una esfera grande y la polarizació
 - Comparar lo que pierden por vuelta dos partículas de distinta masa, con la misma energía y en el mismo anillo.
 - Pasar del tiempo de la carga al de quien mira, y decir qué le hace eso a un destello.
 - Decir qué sale mal al calcular la fuerza de una carga puntual sobre sí misma, y qué conclusión se puede sacar.
+- Estimar en cuánto tiempo una carga que irradia pierde buena parte de su energía.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -319,7 +321,7 @@ Junta la dispersión por cosas chicas, la de una esfera grande y la polarizació
 
 ### Problema 6. La nebulosa que debería haberse apagado
 
-**Por escribir.** La nebulosa del Cangrejo brilla con una luz azulada que viene de electrones dando vueltas en un campo magnético. Al irradiar así, se frenan. ¿Cuánto duran, qué edad tiene la nebulosa, y quién paga la cuenta?
+**Por escribir.** La nebulosa del Cangrejo nació en una explosión que se vio en 1054. Brilla con luz visible y también con rayos X. Las dos vienen de electrones que dan vueltas en un campo magnético, y al irradiar así se frenan. ¿Cuánto dura un electrón que da luz visible, y cuánto uno que da rayos X? Compará con la edad de la nebulosa. ¿Quién paga la cuenta?
 Junta la radiación de sincrotrón, el tiempo de frenado y el imán que gira de la fase 4.
 
 ## Fase 7. La mecánica de un campo
@@ -331,7 +333,7 @@ Vuelve la etapa 2 entera, con un cambio: ahora hay una variable en cada punto de
 - Pasar de una fila de masas atadas a un campo, y decir en qué se convierte la diferencia entre vecinas.
 - Obtener la ecuación de un campo a partir de su lagrangiano.
 - Decir qué cantidad se conserva por cada simetría continua de la acción, y escribir cómo pasa de un lugar a otro.
-- Decir qué se le exige a un lagrangiano para que todos los que se mueven parejo obtengan las mismas ecuaciones.
+- Decir qué alcanza con pedirle a un lagrangiano para que todos los que se mueven parejo obtengan las mismas ecuaciones.
 - Distinguir una simetría de una descripción repetida, con el potencial electromagnético como ejemplo.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
@@ -374,19 +376,19 @@ Necesita la etapa 6 completa. Acá se paga lo que dejó pendiente Zwiebach III.
 - Decir cuándo un átomo con luz va y vuelve entre dos niveles, y cuándo salta a un ritmo parejo.
 - Decidir, por simetría, si una transición puede ocurrir por el dipolo eléctrico.
 - Contar la luz encerrada en una caja como osciladores, y decir qué es ahí un fotón.
-- Separar lo que se explica con un campo clásico de lo que pide un campo cuántico.
+- Dar un efecto que se explica con el átomo cuántico y la luz clásica, y uno para el que eso no alcanza.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 49 | Zwiebach III | 2.2, la ecuación de Pauli | La receta de la lectura 42, con un electrón. El imán del espín sale solo | No |
-| 50 | Littlejohn | [Nota 10](https://bohr.physics.berkeley.edu/classes/221/notes/magfield.pdf), *Charged Particles in Magnetic Fields*: 1 a 5, y 7, el efecto Aharonov–Bohm | La carga que da vueltas de la etapa 3 sólo puede tener ciertas energías. Y la cuenta completa de lo que Feynman II, 15 anunció en la etapa 6: un campo que actúa donde vale cero | La 5, por arriba. De la 6 hace falta sólo la definición del cuanto de flujo |
+| 50 | Littlejohn | [Nota 10](https://bohr.physics.berkeley.edu/classes/221/notes/magfield.pdf), *Charged Particles in Magnetic Fields*: 1 a 5, y 7, el efecto Aharonov–Bohm | La carga que da vueltas de la etapa 3 sólo puede tener ciertas energías. Y la cuenta completa de lo que Feynman II, 15 anunció en la etapa 6: un campo que actúa donde vale cero | Las cuentas de la 5. Quedate con su final: elegir otro potencial cambia la función, no lo que se mide. De la 6, sólo la definición del cuanto de flujo |
 | 51 | Tong, *Topics* | 4.1, efecto Stark | Un átomo en un campo eléctrico quieto | La 4.1.3, que es historia |
 | 52 | Tong, *Topics* | 4.3.1, oscilaciones de Rabi | Luz de un solo color: el átomo sube y baja, como el espín de la etapa 6 | No |
 | 53 | Zwiebach III | 4.5, luz y átomos | Luz de muchos colores: un ritmo parejo. Y el argumento de Einstein, que da la emisión sin cuantizar nada. Es el corazón de la fase | No |
-| 54 | Tong, *Topics* | 4.3.2 y 4.3.3: emisión espontánea, reglas de selección | El tiempo de vida del hidrógeno, y qué saltos están prohibidos | De la 4.3.2, lo que repita a Zwiebach |
+| 54 | Tong, *Topics* | De la 4.3.2, sólo las fórmulas (4.30) y (4.31); después, 4.3.3, reglas de selección | El tiempo de vida del hidrógeno, y qué saltos están prohibidos | No. El resto de la 4.3.2 repite a Zwiebach |
 | 55 | Littlejohn | [Nota 40](https://bohr.physics.berkeley.edu/classes/221/notes/classemf.pdf), *The Classical Electromagnetic Field Hamiltonian*: 1 a 15 | La luz en una caja es una colección de resortes. Es la fase 7, trabajando | De la 5 a la 8, y la 14, por arriba |
 | 56 | Littlejohn | [Nota 41](https://bohr.physics.berkeley.edu/classes/221/notes/quantemf.pdf), *The Quantized Electromagnetic Field*: 2 a 7 | Poner el oscilador cuántico en cada resorte. Un escalón es un fotón | No |
-| 57 | Littlejohn | [Nota 42](https://bohr.physics.berkeley.edu/classes/221/notes/radnmatt.pdf), *Emission and Absorption of Radiation*: 1 a 5 y 7 | La emisión espontánea, ahora calculada y no deducida del equilibrio | No |
+| 57 | Littlejohn | [Nota 42](https://bohr.physics.berkeley.edu/classes/221/notes/radnmatt.pdf), *Emission and Absorption of Radiation*: 1 a 5 y 7 | La emisión espontánea, ahora calculada y no deducida del equilibrio | No. Usa la notación de la nota 34: el estado inicial se llama $i$, y se suma sobre los finales, $n$ |
 
 **Por qué cambiás de libro.** Zwiebach y Tong tratan la luz como una onda dada. Littlejohn la cuantiza. Van en ese orden para que veas hasta dónde alcanza lo primero.
 
@@ -413,6 +415,7 @@ Junta el impulso de un fotón, el tiempo de vida de un nivel y la frecuencia que
 - Elegir entre sumar pocas ondas parciales y usar la aproximación de Born, y decir cuándo vale cada una.
 - Decir qué relación hay entre lo que se dispersa hacia todos lados y lo que le pasa al haz que sigue derecho.
 - Distinguir un estado ligado de una resonancia por el lugar donde está su polo.
+- Decir qué informa sobre un blanco la manera en que cambia la dispersión con el ángulo.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -450,7 +453,7 @@ Junta la aproximación de Born, el factor de forma y la energía relativista de 
 **Lo que tenés que saber al terminar**
 
 - Decir qué salía mal con la primera ecuación relativista, si describe una sola partícula, y cuál de esas cosas arregló Dirac.
-- Decir qué se le pidió a la ecuación para que hicieran falta matrices, y cuántas componentes le quedan a un electrón en tres dimensiones.
+- Decir qué se le pidió a la ecuación para que hicieran falta matrices, y por qué a un electrón con masa, en tres dimensiones, no le alcanzan las de Pauli.
 - Mostrar qué parte de la ecuación de Pauli reaparece cuando el electrón va lento.
 - Decir qué le hace a un espinor una vuelta entera, y qué le hace un espejo.
 - Defender por qué esta ecuación no alcanza si se la lee como la de un solo electrón.

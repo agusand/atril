@@ -143,7 +143,8 @@ Todavía no sabés de dónde sale la regla para medir alrededor de una estrella.
 - Escribir el movimiento alrededor de una estrella esférica como el de una partícula en una sola dimensión, y señalar el término que Newton no tenía.
 - Decir qué le pasa a una órbita que con Newton se cerraba.
 - Decidir si un planeta o un rayo de luz da la vuelta, queda girando o cae.
-- Nombrar tres mediciones hechas en el sistema solar que podrían haber desmentido la teoría.
+- Estimar cuánto se dobla la luz que pasa cerca de una masa, y decir de qué depende.
+- Elegir una medición del sistema solar, y decir qué resultado habría desmentido la teoría.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -201,7 +202,7 @@ Junta el ángulo que se dobla la luz, la geometría de una lente y una cuenta de
 
 ### Problema 3. El péndulo que no vuelve igual
 
-**Por escribir.** Un péndulo largo que se deja oscilar todo un día en Buenos Aires no termina en el plano en que empezó, aunque nadie lo torció. ¿Cuánto giró, por qué depende de la latitud y qué tiene que ver con la forma de la Tierra?
+**Por escribir.** Un péndulo largo oscila en Buenos Aires hasta que la Tierra da una vuelta completa, contada contra las estrellas. No termina en el plano en que empezó, aunque nadie lo torció. ¿Cuánto giró, visto desde el piso, por qué depende de la latitud y qué tiene que ver con la forma de la Tierra?
 Junta el transporte paralelo, la curvatura de una esfera y la fuerza de Coriolis de la etapa 2.
 
 ## Fase 4. La materia dice cómo
@@ -212,7 +213,7 @@ Junta el transporte paralelo, la curvatura de una esfera y la fuerza de Coriolis
 - Decir qué se le exige a la ecuación de Einstein, y qué término más admite.
 - Recuperar la gravedad de Newton, y decir qué hay que suponer para eso.
 - Decidir si la energía de una partícula libre se conserva en un espacio-tiempo dado.
-- Decir qué supone el teorema de Birkhoff sobre la materia, y qué no necesita suponer.
+- Enunciar el teorema de Birkhoff con sus hipótesis.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -221,8 +222,8 @@ Junta el transporte paralelo, la curvatura de una esfera y la fuerza de Coriolis
 | 21 | Carroll | 4, de la 109 a la 113: ecuación de Einstein | Se la busca por descarte. Es el corazón de la etapa | No |
 | 22 | Carroll | 4, de la 114 a la 121: acción de Hilbert, energía del vacío, otras teorías | La misma ecuación desde un principio variacional, y qué más se podría escribir | La variación, por arriba. De las otras teorías, la idea |
 | 23 | Carroll | 4, de la 122 a la 128: valores iniciales, causalidad | Si conocés todo ahora, ¿queda decidido el futuro? | Sí |
-| 24 | Carroll y Tong, *GR* | Carroll 5, de la 139 a la 141; después, *GR*, 4.3.2: simetrías y vectores de Killing | Noether para una métrica. Lo que usaste sin nombre en la fase 2 | No. Los «pullbacks» que nombra Carroll, por arriba |
-| 25 | Tong, *GR* | 4.5.4 y 4.5.5: fluidos, conservación de la energía | Por qué en un espacio-tiempo cualquiera no hay una energía total que se conserve | No. La fase 9 lo usa |
+| 24 | Carroll y Tong, *GR* | Carroll 5, de la 139, desde «There is one more use», a la 141; después, *GR*, 4.3.2: simetrías y vectores de Killing | Noether para una métrica. Lo que usaste sin nombre en la fase 2 | No. Los «pullbacks» que nombra Carroll, por arriba. Su $\mathcal{L}_V$ dice cuánto cambia algo al moverlo a lo largo de $V$: con eso alcanza |
+| 25 | Tong, *GR* | 4.5.4 y 4.5.5: fluidos, conservación de la energía | Por qué en un espacio-tiempo cualquiera no hay una energía total que se conserve | No. La fase 9 lo usa. El teorema que cita de su 3.2.4 tomalo como dado: es el de Gauss, en un espacio curvo |
 | 26 | Carroll | 7, de la 164 a la 171: la solución de Schwarzschild | La regla de la fase 2, deducida | Las componentes, sí. El argumento, no |
 
 **Por qué cambiás de libro.** Carroll sigue solo. Tong entra dos veces, donde pone más claro qué se conserva.
@@ -235,7 +236,7 @@ Junta el transporte paralelo, la curvatura de una esfera y la fuerza de Coriolis
 
 **Carroll, 114 a 121.** ¿Respecto de qué se varía? Compará con la acción de Maxwell de la etapa 8.
 
-**Carroll, 164 a 171.** Marcá cada vez que se usa que hay una esfera, y cada vez que se usa que afuera no hay nada. ¿En algún momento se pide que la estrella esté quieta?
+**Carroll, 164 a 171.** Marcá cada vez que se usa que hay una esfera, y cada vez que se usa que afuera no hay nada.
 
 ### Problema 4. La cáscara vacía
 
@@ -289,17 +290,18 @@ Junta el teorema del virial, las tres presiones y el ritmo de la fusión.
 - Decir de dónde sale la energía en cada una de las dos grandes clases de supernova.
 - Usar un cúmulo de estrellas para estimar su edad, y decir qué se supone al hacerlo.
 - Contar el camino de un átomo de carbono desde una estrella hasta otra.
+- Estimar cuánto emitió una fuente lejana a partir de lo poco que se detecta.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 34 | OpenStax | 22, de la adolescencia a la vejez | El relato: gigantes rojas, y cúmulos que sirven de reloj | No. Es rápido |
-| 35 | Pols | 8.1 y 8.2: el centro de una estrella, qué puede quemar | Todas las historias en un solo dibujo, ordenadas por masa. Es el corazón de la fase | No |
-| 36 | Pols | 4.1, 4.2.1 y 11.2.1: enanas blancas, masa de Chandrasekhar | La cuenta que en la etapa 6 hiciste a ojo | La 4.1, por arriba |
+| 35 | Pols | 4.1, 4.2.1 y 11.2.1: enanas blancas, masa de Chandrasekhar | La cuenta que en la etapa 6 hiciste a ojo | La 4.1, por arriba |
+| 36 | Pols | 8.1 y 8.2: el centro de una estrella, qué puede quemar | Todas las historias en un solo dibujo, ordenadas por masa. Es el corazón de la fase | No |
 | 37 | Pols | 13.1 a 13.3: supernovas | Un núcleo que cae, y una enana blanca que se quema entera. La segunda clase sirve de vara para medir en la fase 9 | De la 13.2.2, la idea: no está cerrado |
 | 38 | OpenStax | 23.3 a 23.5: supernovas observadas, púlsares, estrellas dobles | Qué se vio. El púlsar del Cangrejo ya lo conocés | Sí, salvo la 23.3 |
 | 39 | OpenStax | 20.1 a 20.5 y 21.1: lo que hay entre las estrellas, cómo nacen | Cierra el ciclo: de los restos salen las próximas | Sí |
 
-**Por qué cambiás de libro.** Se alternan el relato y la cuenta. El relato va primero, para que el dibujo de la 35 tenga personajes.
+**Por qué cambiás de libro.** Se alternan el relato y la cuenta. El relato va primero, para que el dibujo de la 36 tenga personajes. La masa de Chandrasekhar llega antes que ese dibujo, que la usa.
 
 ### Qué buscar
 
@@ -364,8 +366,8 @@ Junta las órbitas de la luz de la fase 2, el horizonte y la difracción de la e
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 47 | Carroll | 6, de la 142 a la 148: gravedad débil, libertad de elección | La ecuación de Einstein, vuelta lineal. Se parece mucho a Maxwell | No |
-| 48 | Carroll | 6, de la 148 a la 155: ondas planas, polarización | Dos maneras de temblar, y ninguna más | No |
-| 49 | Tong, *GR* | 5.2.2, flotar sobre las ondas | Qué se siente, y cómo lo mide un detector | No |
+| 48 | Carroll | 6, de la 148 a la 155: ondas planas, polarización | Dos maneras de temblar, y ninguna más | No. Las figuras del anillo de partículas vuelven en la que sigue |
+| 49 | Tong, *GR* | 5.2.2, flotar sobre las ondas | Una segunda mirada a lo que le hace una onda a un anillo de partículas, y cómo lo mide un detector | La parte del anillo, si con Carroll quedó clara. El detector, no |
 | 50 | Carroll | 6, de la 155 a la 160: la onda que emite una fuente | El potencial retardado de la etapa 8, con más índices | No. El ejemplo de las dos estrellas, menos |
 | 51 | Tong, *GR* | 5.3.3 y 5.3.4: comparación con la luz, fórmula del cuadrupolo | Cuánta energía se va, y por qué cuesta definirla. Es el corazón de la fase | De la 5.3.4, la parte final |
 | 52 | Tong, *GR* | 5.3.5, fuentes | Los órdenes de magnitud: vos, Júpiter, dos agujeros negros | No. Es corta |
@@ -374,6 +376,8 @@ Junta las órbitas de la luz de la fase 2, el horizonte y la difracción de la e
 **Por qué cambiás de libro.** Carroll deduce la onda. Tong discute la energía con más cuidado. El artículo la encuentra en los datos.
 
 **Una segunda mirada.** Carroll, 160 a 163, calcula la energía por otro camino.
+
+**Ojo con un número de Tong.** En la 5.3.4, después de la fórmula del cuadrupolo, dice cuánto se acorta por año el período de una pareja de estrellas. No coincide con la medición publicada, que es varias veces mayor. No lo uses para controlar el problema de esta fase.
 
 ### Qué buscar
 
@@ -430,7 +434,7 @@ Junta la distancia según el brillo, la ecuación de Friedmann y la vara de la f
 
 **Lo que tenés que saber al terminar**
 
-- Dar tres pruebas distintas de que hay materia que no se ve, y decir qué no dicen sobre ella.
+- Pasar de un ángulo en el cielo a un tamaño lejano, y decir qué hay que suponer.
 - Decir por qué los átomos no se formaron apenas la temperatura bajó de la energía que los une.
 - Decir por qué de los primeros minutos salió helio y casi nada más pesado.
 - Decir qué hace crecer una diferencia de densidad, y qué la frena.
@@ -445,7 +449,7 @@ Junta la distancia según el brillo, la ecuación de Friedmann y la vara de la f
 | 66 | Tong, *Cosmo* | 2.5.3, los primeros núcleos | La prueba más temprana que se pudo medir | No |
 | 67 | Tong, *Cosmo* | 1.5.1 y 1.5.2: dos enigmas, una fase acelerada | Qué no explica todo lo anterior. La inflación es la hipótesis principal; no está establecida | No |
 | 68 | Tong, *Cosmo* | 3.1.1 a 3.1.4: ondas, inestabilidad de Jeans, crecimiento | Cómo una sopa pareja se llenó de grumos | La 3.1.3, las cuentas |
-| 69 | Tong, *Cosmo* | 3.2.4, 3.4.2 y 3.4.3: ondas de sonido en las galaxias y en el fondo | Qué dicen las manchas de la luz más vieja | De la 3.4.2, la idea: los armónicos esféricos sobre el cielo |
+| 69 | Tong, *Cosmo* | 3.2.4, y 3.4.1 a 3.4.3: ondas de sonido en las galaxias, la luz que sale de un pozo, las manchas del fondo | Qué dicen las manchas de la luz más vieja | De la 3.4.2, la idea: los armónicos esféricos sobre el cielo |
 | 70 | OpenStax | 28.3 y 28.5: cómo se reparten las galaxias, cómo se formaron | El resultado, visto | Sí |
 
 **Por qué no cambiás de libro.** Es un solo relato, y la física ya la leíste en las etapas 5 y 6. La inflación se corrió: en Tong está antes, pero sus enigmas se entienden mejor después de ver el fondo.

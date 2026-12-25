@@ -4,10 +4,22 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-8-9.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los diez problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema.
+- **«Lo que tenés que saber al terminar»** (S24) sigue las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe buscó contraejemplos y puntos que adelantaran un problema; los cambios están hechos. Los puntos nuevos no los revisó nadie.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E08 y conocimiento general. De los textos gratis se miraron por dentro sólo los lugares que dice este documento. Los libros en papel no se abrieron.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 74 lecturas, con los mismos números. Se abrieron los textos que nombra cada fila.
+
+| Punto | Qué se hizo |
+|---|---|
+| 3, Littlejohn 10 | La lectura 50 pide 1 a 5 y 7. **La razón para leer la 5 no es la del informe:** la 7 nombra una ecuación parecida, pero no la resuelve: va por la integral de caminos. Es su final, sobre qué cambia y qué no al elegir otro potencial |
+| 4, Tong 4.3.2 | Repite a Zwiebach entero, no sólo el argumento de Einstein: también la cuenta del coeficiente. El tiempo de vida del hidrógeno está en la 4.3.3. Quedan dos fórmulas y la 4.3.3 |
+| 5, notación de la nota 34 | Confirmado en la introducción de la nota 42. Aviso en la lectura 57 |
+| Problemas 2, 5 y 6 | Rehechos: ver más abajo |
+| Puntos de cada fase | Los siete cambios y los cuatro agregados. Se precisaron dos: el átomo de la fase 8 es cuántico, y a un electrón **sin** masa sí le alcanzan las matrices de Pauli |
 
 ## Con qué libros se lee
 
@@ -82,7 +94,7 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 | Tong, volúmenes 1 y 3 | Índices en PDF del autor: [1](https://davidtong.org/pdfs/textbooks/1contents.pdf) y [3](https://davidtong.org/pdfs/textbooks/3contents.pdf) | Los capítulos que nombran estas notas |
 | Fitzpatrick, 27 de junio de 2014 | [Índice en HTML](https://farside.ph.utexas.edu/teaching/jk1/Electromagnetism/Electromagnetism.html) | Todas las citadas. Los números salen de contar en la lista, y algunos se ven en las referencias internas. En la 12 el tiempo es la cuarta coordenada y el espacio lleva signo más. La 11.10 llega al límite de la esfera chica. La 12.25 da la pérdida por vuelta |
 | Zwiebach III, 2, 4 y 7 | [Página del curso](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/pages/lecture-notes/) | Las secciones citadas, sacadas del texto. Usa unidades gaussianas en 2.2. La 4.5.4, sobre reglas de selección, está apenas enunciada: por eso va Tong 4.3.3. El 5 sigue sin publicarse |
-| Littlejohn, notas 10, 34, 40 a 42, 45, 46 y 50; apéndices A, B y E | [Página del curso](https://bohr.physics.berkeley.edu/classes/221/2122/221.html) y los PDF | Las secciones citadas. Métrica $(+,-,-,-)$ y unidades gaussianas. La nota 10 abre remitiendo a la 5, y la 34.17 usa fórmulas de la misma nota |
+| Littlejohn, notas 10, 34, 40 a 42, 45, 46 y 50; apéndices A, B y E | [Página del curso](https://bohr.physics.berkeley.edu/classes/221/2122/221.html) y los PDF | Las secciones citadas. Se leyeron la 5 y la 7 de la nota 10. Métrica $(+,-,-,-)$ y unidades gaussianas. La nota 10 abre remitiendo a la 5, y la 34.17 usa fórmulas de la misma nota |
 | Zwiebach, *Mastering Quantum Mechanics* | [Índice de MIT Press](https://mitp-content-server.mit.edu/books/content/sectbyfn?collid=books_pres_0&id=12259&fn=toc.pdf) | 24, 27.10 a 27.12, 29.4 y 30 |
 | Goldstein, 3.ª ed. | [Índice de Pearson](https://www.pearson.de/media/muster/toc/toc_9781292038933.pdf) | 7.1 a 7.11, 8.4 y 13.1 a 13.7 |
 | Zangwill, 20 a 24 | [Índice de Cambridge](https://assets.cambridge.org/97805218/96979/toc/9780521896979_toc.pdf) | Las secciones que nombran estas notas |
@@ -97,19 +109,26 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios, después te
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
   - si Littlejohn, apéndice E, 2 a 12 se sigue sin más;
   - si la nota 10 se lee sin la 5, con Zwiebach III 2.2 antes;
-  - si las notas 40 a 42 se siguen con las perturbaciones de Zwiebach III en lugar de su nota 34;
+  - si las notas 40 a 42, fuera de la notación, se siguen con las perturbaciones de Zwiebach III en lugar de su nota 34;
   - si Fitzpatrick 11.10 se entiende con la 11.6 y la 11.7 por arriba;
-  - si Tong, *QFT*, 4.1 pide algo de los capítulos 2 y 3;
-  - cuánto repiten entre sí las lecturas 53 y 54.
+  - si Tong, *QFT*, 4.1 pide algo de los capítulos 2 y 3.
 
 ## Para quien escriba los problemas
 
 - **1, el chorro.** Feynman I, 34 y Tong 7.6.2 rozan el tema: mirarlos para no repetir. El segundo chorro casi no se ve por el efecto Doppler y la dirección de la luz: la fórmula del brillo hay que darla o guiarla.
-- **2, el protón.** Dar la energía y la densidad de los fotones del fondo, las masas y una sección eficaz. El umbral de un choque de frente es más bajo que el típico. Hay eventos medidos por encima: decirlo sin prometer una explicación.
+- **2, el protón.** Dar la energía y la densidad de los fotones del fondo, las masas y una sección eficaz. El umbral de un choque de frente es más bajo que el típico. Con el fotón medio, $6{,}3\times10^{-4}$ eV, da $1{,}1\times10^{20}$ eV. Con 411 fotones por cm³ y $10^{-32}$ m² (de memoria), el camino libre es de unos 8 Mpc. En el umbral cada choque se lleva $m_\pi/(m_p+m_\pi)$, un 13 %: se puede pedir. La distancia hasta perder la energía es mucho mayor que el camino libre: [Berezinsky y otros](https://arxiv.org/abs/astro-ph/0410650) dan 135 Mpc a $10^{20}$ eV y 32 Mpc al doble. Hay eventos medidos por encima: decirlo sin prometer una explicación.
 - **3, los núcleos.** Fitzpatrick 12.19 dice que el pulso de una carga rápida se parece a una onda: es la idea, no la cuenta. Usar sólo órdenes de magnitud.
 - **4, la radio.** Hace falta la resistencia de radiación de una antena corta, el suelo como espejo y las pérdidas del circuito. Fitzpatrick 9.3 da el área efectiva. En la práctica mandan las pérdidas.
-- **5, el humo.** Que las gotitas crezcan con la humedad de los pulmones es conocimiento general, sin fuente. Las curvas de Mie hay que darlas. Si se quiere evitar el cigarrillo, sirve el agua con unas gotas de leche.
-- **6, el Cangrejo.** Tong 6.2.5 ya compara la energía del púlsar con el brillo. Lo propio es la vida de los electrones según el color. Dar el campo de la nebulosa y su edad, 1054, con fuente.
+- **5, la leche.** Reemplaza al humo: que las gotitas crezcan con la humedad de los pulmones no tenía fuente. Hay que separar dos cosas. El azul de costado viene de partículas más chicas que la onda; el blanco, con mucha leche, de que la luz rebota muchas veces, no de que las partículas crezcan. En la leche flotan proteínas en grupos de una décima de micra y grasa de alrededor de una micra (de memoria: buscar una fuente). Con leche descremada debería verse mejor. Las curvas de Mie hay que darlas. Nadie hizo la prueba.
+- **6, el Cangrejo.** Con luz visible la cuenta no sorprende: esos electrones duran más o menos lo que la nebulosa. Con rayos X, no. El campo medio que da un ajuste publicado es de 124 microgauss, o sea 12,4 nT ([Meyer, Horns y Zechlin, 2010](https://arxiv.org/abs/1008.4524)); la edad, desde 1054, está en el mismo artículo. Tiempo hasta perder la mitad de la energía, promediando direcciones:
+
+| Luz | Energía del fotón | Con 12,4 nT | Con 20 nT |
+|---|---|---|---|
+| Visible | 2,5 eV | 800 a 1500 años | 400 a 700 años |
+| Rayos X | 1 keV | 40 a 75 años | 20 a 36 años |
+| Rayos X | 10 keV | 13 a 23 años | 6 a 11 años |
+
+  El intervalo va de tomar el fotón en el máximo del espectro a tomarlo en la frecuencia crítica: decir en el enunciado cuál se usa. El campo no es parejo. Tong 6.2.5 ya compara la energía del púlsar con el brillo: lo propio es la vida de los electrones según el color.
 - **7, los péndulos.** Es la ecuación de seno-Gordon. Se puede comprobar una solución dada en vez de pedir que se la encuentre. La banda real roza: la vuelta se frena.
 - **8, los átomos.** Dar el tiempo de vida del nivel, la longitud de onda y la masa. La corrección es por el Doppler. No hace falta tratar el enfriamiento, sólo el frenado.
 - **9, el núcleo.** Los electrones de ese experimento son relativistas y Born es una aproximación floja con núcleos pesados: los ceros se llenan. Pedir el radio con una esfera pareja y discutir el borde.
