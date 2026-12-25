@@ -2415,3 +2415,7 @@ La parte de la biblioteca se re cuelga, esta poco performante
 <!-- L31 Whether to install the fast library alone, over the installed version, as soon as it passes its tests | 2026-12-25 -->
 
 si
+
+<!-- L32 After the fast library was installed: yes to stage 1, and a repository in their GitHub | 2026-12-25 -->
+
+Ahh, si, madale a la etapa 1. cuando puedas con gh cli create un repo en mi gh (no en una organizacion, suelto). Podes dejarla publica
