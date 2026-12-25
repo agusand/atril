@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 77 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 80 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 67
+- adopted: 70
 - superseded: 2
 - revoked: 8
 - rejected: 0
@@ -115,3 +115,6 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0075: The bar and the home both say 'dudas abiertas' but count them by different rules. The home uses openDoubts of the service, which has every unresolved doubt. The bar counts the doubts of notesOf, which](adr/0075-the-bar-and-the-home-both-say-dudas-abiertas-but-count-them.md) - adopted
 - [ADR 0076: Keep the markup of the texts from before beginning again in each of the three screens that show them](adr/0076-keep-the-markup-of-the-texts-from-before-beginning-again-in.md) - adopted
 - [ADR 0077: A cancel while the engine is being reset waits for that reset, up to replyMs](adr/0077-a-cancel-while-the-engine-is-being-reset-waits-for-that-rese.md) - adopted
+- [ADR 0078: Keep the E10 to E16 tables of the map and the related map documents as they are while the reading plans of stages 10 to 16 carry the choice and order of readings](adr/0078-keep-the-e10-to-e16-tables-of-the-map-and-the-related-map-do.md) - adopted
+- [ADR 0079: Keep the small plural helper in both cli.ts and coverage.ts](adr/0079-keep-the-small-plural-helper-in-both-cli-ts-and-coverage-ts.md) - adopted
+- [ADR 0080: Keep the E17 to E19 texts of the map and the related map documents as they are while the reading plans of stages 17 to 19 carry the choice and order of readings](adr/0080-keep-the-e17-to-e19-texts-of-the-map-and-the-related-map-doc.md) - adopted
