@@ -4,9 +4,30 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-2-3.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los nueve problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **El orden es criterio propio.** Se armó con los índices, lo que ya decía E02 y conocimiento general. No se releyeron los libros.
+- **«Lo que tenés que saber al terminar»** (S24) parte de la propuesta del informe, con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos.
+- **El orden es criterio propio.** Se armó con los índices, lo que ya decía E02 y conocimiento general. Los libros en papel no se releyeron; los tres gratuitos se abrieron en lo que se cita abajo.
+
+## Qué se hizo con la revisión
+
+La numeración pasó de 61 lecturas a 65. La 1 a la 21 no cambiaron de número.
+
+| Fila | Qué se hizo |
+|---|---|
+| 2, partes y sustitución | Van en la etapa 1, lectura 20, antes de Simmons § 1–5. Los números 5.6, 5.7 y 5.9 se vieron en el índice de Wiley |
+| 3, matrices | Marsden–Tromba 1.5 se sumó a la lectura 2. Que las matrices estén en 1.5 es de memoria: el índice sólo dice «espacio euclídeo de $n$ dimensiones», y 1.3 trata las de dos y tres |
+| 4, Tong 2.2 y 2.3 | Confirmado. Ya no se usan. Cline 6.3 deduce todo desde d'Alembert; los multiplicadores, en 6.5.3, esperan a la lectura 12 |
+| 5, orden de la fase 8 | Resuelto de otra manera: Tong 4.4 salió. Stewart 4.2 define los corchetes y demuestra la condición simpléctica sin nada previo, así que el orden es el mismo con libro y sin él |
+| 6, lo que se daba por perdido | Cline trae el virial (2.11), el vector (11.8.4), dos masas forzadas con rozamiento (ejemplo 10.1) y la acción abreviada (9.2.3). Apostol I, 14.20 no hizo falta |
+| 7, Goldstein 1.5 | Sólo la disipación. La parte magnética pasa a la lectura 42 de la etapa 3 |
+| 8, el $2\pi$ | Confirmado. Stewart 4.6 salió: Cline 15.5 y Tong 4.5 dividen los dos por $2\pi$. Queda un aviso en la fase 9, para quien compare |
+| 9, los nombres | Confirmado en Tong 4.7. Avisos en las lecturas 51 y 60 |
+| 16, Tong 3.5.3 y 3.1.2 | Salieron los dos. Los giros van con Stewart 2.1 y el apéndice D de Cline |
+| 17, capítulos enteros | Apostol II, 1, 2 y 5, y Marsden–Tromba 5 se partieron. Los capítulos 3 y 4 de Apostol quedaron enteros, por tema: son más cortos |
+| 18, Marsden–Tromba 3.4 | El aviso pasó al plan |
+
+**Lo que se corrigió de la propuesta de puntos.** Una matriz ortogonal con determinante −1 no siempre es un reflejo: dice «un giro con espejo». Las frecuencias piden las dos energías, no sólo la potencial. El rayo de luz conserva algo si el medio cambia en una sola dirección. Lo que no aparece en la integral también da algo conservado cuando la variable no es el tiempo, que es el caso de la soga.
 
 ## Con qué libros se lee
 
@@ -14,12 +35,31 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios. Uno que fal
 
 | Libro que faltaba | Decisión | Razón |
 |---|---|---|
-| **Goldstein**, 3.ª ed. | (c) Se queda, y es el primero para comprar | Ningún libro propio desarrolla la mecánica analítica: Simmons le dedica un apéndice. La persona prefiere conservarlo por su profundidad (pedido original, 29.6) y la [decisión 1](../decisions.md#1-entrada-a-la-mecánica) lo mantiene. Se usa en 44 lecturas acá y vuelve en E04 y E08 |
+| **Goldstein**, 3.ª ed. | (c) Se queda, y es el primero para comprar. Al lado hay un camino completo sin él | Ningún libro propio desarrolla la mecánica analítica: Simmons le dedica un apéndice. La persona prefiere conservarlo por su profundidad (pedido original, 29.6) y la [decisión 1](../decisions.md#1-entrada-a-la-mecánica) lo mantiene. Se usa en 44 lecturas acá y vuelve en E04 y E08 |
 | **Gelfand–Fomin**, Dover | (a) Lo reemplaza Simmons, cap. 12: § 66–68 y apéndice B. Queda «para ir más a fondo» | Goldstein sólo necesita la ecuación de Euler y las condiciones. El único tema de su capítulo 3 que usa la fase 9, el extremo que se mueve, está en Tong 4.7. El 4 era un repaso |
 
 **Qué se pierde sin Gelfand–Fomin:** los lemas demostrados y las clases de curvas, los extremos libres, las condiciones que ligan derivadas (§ 12), las esquinas y la forma canónica general. La idea de distancia entre curvas reaparece demostrada en la etapa 4. E08 pide el capítulo 7: hay que revisarlo con la misma regla al escribir ese plan.
 
-**Sin Goldstein** hay reemplazo gratis para casi todo, fase por fase, en el plan. No se encontró para 3.4 (virial), 3.8 (la posición de Kepler según el reloj), 6.5 con varios modos ni 8.6. Los problemas 3 y 6 tienen que dar esas herramientas en el enunciado. Se consultaron cuatro textos porque ninguno alcanza solo: en Tong no se encontró la separación de variables en Hamilton–Jacobi; Stewart no trata la dispersión.
+### El camino sin Goldstein
+
+**Cline sirve de hilo.** Se bajó la 3.ª edición del sitio de la universidad y se recorrieron los capítulos 6 a 9 y 11 a 15, más 2.10, 2.11, 5.7, 10.4 y los apéndices A y D. Se leyó el texto por arriba, sin las fórmulas; no se rehicieron las cuentas. De 2.2 a 2.8, 4.5 y 11.13 se miraron sólo los títulos.
+
+| Qué | Cómo está |
+|---|---|
+| 6, 7 y 8 | Siguen el orden del plan. 6.3 no necesita el cálculo de variaciones del capítulo 5, salvo la definición de vínculo, en 5.7.1 a 5.7.3 |
+| 9.2.1 a 9.2.3 | Corre los extremos, llega a Hamilton–Jacobi y a la acción abreviada. Es corto |
+| 11 | Completo para la fase 3. Enuncia el teorema de las órbitas cerradas sin demostrarlo. No da la posición según la hora |
+| 12 | Completo para la lectura 31. No tiene matrices ortogonales: están en el apéndice D, en cinco páginas |
+| 13 y 14 | Completos para las fases 5 y 6. El ejemplo 14.11 son dos masas con amortiguadores, el caso del problema 6 |
+| 15.2 | Mezcla los corchetes con la cuántica y dice, de cantidades clásicas, que no se pueden medir a la vez. Por eso van Stewart y Tong |
+| 15.3 a 15.5 | Completos para las fases 8 y 9 |
+| 15.7 | **No alcanza,** contra lo que proponía el informe: es una página, y dice que el libro no usa esa forma. El problema 8 la necesita: va Stewart 4.2 |
+
+**Por qué dos columnas.** Antes, cada fase cerraba con un párrafo de reemplazos sueltos. Ahora las dos personas tienen el mismo número de lectura, y cada una lee una sola columna. «Qué buscar» habla de la lectura y no de un libro.
+
+**Salieron** *Dynamics and Relativity*, de Tong, y Sussman–Wisdom: Cline cubre lo que daban acá.
+
+**Lo que sigue faltando:** Goldstein 3.8, la posición según la hora. Se buscó en los tres textos y en *Dynamics and Relativity*. Ningún problema la pide.
 
 Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan manda a Feynman I y Apostol I. Quien lo tenga puede usar, en la 2.ª edición: 2.9, 4.2–4.3, 5.7, 8.2 y 10.2.
 
@@ -32,18 +72,19 @@ Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan ma
 | Gelfand–Fomin, edición de Dover, capítulos | [Google Libros](https://books.google.com/books?vid=ISBN0486414485) y [ProofWiki](https://proofwiki.org/wiki/Book:I.M._Gelfand/Calculus_of_Variations) | Los ocho títulos. En Google, los capítulos 1, 2, 4 y 5 empiezan en las páginas 1, 34, 67 y 97, compatibles con las que da el catálogo para 1963 |
 | Marsden–Tromba, 6.ª ed. inglesa (Freeman, 2012), secciones | [Página de R. Gardner, ETSU](https://faculty.etsu.edu/gardnerr/Vector-Calculus/Marsden-Tromba-notes-G.htm) | Todas las citadas. Es la lista de un profesor, no el índice del editor |
 | Apostol II, capítulos 1 a 5 | [Ficha de una librería](https://libreriapensar.com/product/calculus-volumenes-i-y-ii-tom-apostol-editorial-reverte/) para la edición de Reverté | Números y títulos. Es una fuente indirecta |
-| Apostol II, 2.ª ed. inglesa, capítulos 1 y 2 | [Lecturas de MIT 18.024](https://ocw.mit.edu/courses/18-024-multivariable-calculus-with-theory-spring-2011/pages/readings/) | Coinciden los temas. El curso no da secciones de los capítulos 3 a 5 |
+| Apostol II, 2.ª ed. inglesa, capítulos 1 y 2 | [Lecturas de MIT 18.024](https://ocw.mit.edu/courses/18-024-multivariable-calculus-with-theory-spring-2011/pages/readings/) | Existen 1.1 a 1.8, 1.11, 1.12, 2.1 a 2.7, 2.10 y 2.11, con los temas que dice el plan. El curso no da secciones de los capítulos 3 a 5 |
 | Simmons, 3.ª ed. inglesa, § 6 y cap. 12 | [Vista previa del editor](https://api.pageplace.de/preview/DT0400.9781498702607_A28765081/preview-9781498702607_A28765081.pdf) | § 6, § 66–68 y apéndice B, sólo por sus títulos: la vista previa no llega a esas páginas |
 | Kleppner–Kolenkow, 2.ª ed. | [Índice de Cambridge](https://assets.cambridge.org/97805211/98110/toc/9780521198110_toc.pdf) | Todas las secciones. Cierra el pendiente 3 de E02 |
-| Notas de Tong | [PDF del autor](https://davidtong.org/pdfs/teaching/classical-dynamics/clas.pdf) | Todas las secciones citadas. De 4.7 se leyeron las dos primeras páginas: varían el punto y la hora de llegada, y llegan a la ecuación |
-| Tong, *Dynamics and Relativity* | [PDF del autor](https://davidtong.org/pdfs/teaching/dynamics-and-relativity/dynrel.pdf) | Todas las secciones citadas |
-| Stewart, MIT 8.09 | [PDF completo](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_full/) | Todas las secciones citadas. Se buscó por palabra: d'Alembert en 1.4, multiplicadores en 1.5, condición simpléctica en 4.2, separación en 4.4 |
-| Sussman y Wisdom, 2.ª ed. | [Índice en el sitio de la editorial](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/9579/sicm_edition_2.zip/toc.html) | Es de acceso libre ahí. El plan de la etapa 4 lo usa por secciones |
+| Cline, 3.ª ed. (2021, ISBN 978-0-9988372-3-9) | [Sitio de la Universidad de Rochester](http://classicalmechanics.lib.rochester.edu/) | Todas las secciones y los ejemplos citados. La licencia, en el mismo libro: CC BY-NC-SA 4.0 |
+| Notas de Tong | [PDF del autor](https://davidtong.org/pdfs/teaching/classical-dynamics/clas.pdf) | Todas las secciones citadas. Se leyeron 4.2, 4.3, 4.3.1, 4.5.2 a 4.5.4 y las dos primeras páginas de 4.7: varían el punto y la hora de llegada, y llegan a la ecuación |
+| Stewart, MIT 8.09 | [PDF completo](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_full/) | Todas las secciones citadas. Se leyeron 2.1, 4.2 y 4.3, y 4.5 por arriba |
 | Feynman I, 26 | [Wikipedia](https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics) | Número y título, por una fuente indirecta |
 | Goldstein en castellano | [Google Libros](https://books.google.com/books?vid=ISBN9788429143065&hl=es) | Reverté, 1987. No muestra títulos de capítulos |
 
 ## Sin comprobar
 
+- **Las secciones de Apostol II que el plan da por tema:** bases ortonormales y proyecciones, el producto de matrices y las inversas, y los capítulos 3 a 5. No se encontró un índice del editor. De memoria serían 1.14 y 1.15; 2.15 y 2.19; en el 5, las simétricas hasta 5.10 y las formas cuadráticas desde 5.12.
+- **Que Goldstein no divida por $2\pi$** en 10.6 y llame característica a la misma función que Stewart: es de memoria.
 - **Gelfand–Fomin, § de los capítulos 3 y 4.** No se encontró un índice por secciones del editor, del autor ni de una biblioteca. El plan cita los capítulos enteros y nombra los temas. El catálogo del repositorio trae sólo los § 20 (Noether) y 21.
 - **Marsden–Tromba en castellano.** No se vio su índice. Si la edición propia no es la 6.ª, los números pueden cambiar.
 - **Las ediciones propias** de Apostol II, Marsden–Tromba y Simmons. El cálculo de variaciones podría faltar en una edición vieja de Simmons.
@@ -55,9 +96,19 @@ Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan ma
   - que Simmons § 67 muestre dónde se pasa de la integral al integrando, y que el § 68 use un multiplicador constante;
   - que el apéndice B de Simmons llegue a las ecuaciones de Lagrange;
   - que Goldstein 8.6 se siga con sólo Tong 4.7 antes;
+  - que en Goldstein 1.5 la disipación se lea sola;
   - que Feynman I, 26 se lea sin 25 ni 27;
-  - que Marsden–Tromba 3.4 se lea sin 3.1–3.3. Si trae un criterio con derivadas segundas, se saltea.
+  - que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que el plan manda saltear.
 - **Los capítulos de Feynman I del diagnóstico.** Se eligieron por el título.
+
+## Para quien escriba los problemas
+
+- **2, la soga.** Con la forma exacta aparecen funciones que no se leyeron. Pedir la relación entre la tensión y la forma, y la curva sólo para poca panza. Decir que se desprecia el peso.
+- **3, el asteroide.** Alcanza la tercera ley. En una órbita casi circular, un cambio de velocidad $\Delta v$ a lo largo del movimiento corre la llegada unas $3\,\Delta v\,t$. Se rehízo la cuenta: da eso.
+- **5, el teléfono.** «Cada cuánto se da vuelta» depende del error inicial. Preguntar cuánto crece un error en una vuelta. Para una placa de 7,5 × 15 cm da $e^{2\pi\sqrt{0{,}6}}\approx130$. Se rehízo la cuenta.
+- **6, el rascacielos.** El amortiguador entre las dos masas mezcla los modos: no vale tratar cada uno por separado. Resolver las dos ecuaciones juntas a una frecuencia. Dar la masa y comparar dos rozamientos, sin pedir el mejor. Cline, ejemplo 14.11, plantea el caso sin resolverlo: no tiene la fuerza ni la respuesta.
+- **7, el espejismo.** Feynman 26 ya lo cuenta con un dibujo (de memoria). Pedir el ángulo. Dar cómo cambia el índice del aire con la temperatura.
+- **9, el cubito.** Tiene que resbalar: una bolita que rueda es un vínculo no holónomo. Casi todo tazón da integrales sin fórmula, así que un área se mide en un gráfico. Para controlar: en el paraboloide $z=r^2/2R$, cerca del círculo de radio $r_0$, la frecuencia de ida y vuelta dividida la de giro da $2/\sqrt{1+r_0^2/R^2}$. Cuenta hecha a mano. Cline, ejemplo 6.13, plantea ese tazón; el plan no lo manda leer.
 
 ## Dónde queda la unidad de principios variacionales
 
@@ -80,27 +131,31 @@ Al pasar la etapa a `content/`:
 - **Marsden–Tromba 3.4 va antes de Simmons § 68.** Tampoco tiene paso.
 - **Cuatro pasos principales remiten a Gelfand–Fomin** en sus preguntas o prerrequisitos: `goldstein-constraints` (§ 12), `symmetries-and-energy` (§ 4 y el problema 6 del capítulo 2), `noether-theorem` (§ 9) y `hamilton-principle` (la tabla de nombres). Hay que apuntarlos a Simmons o al concepto. El § 12 trata condiciones que Simmons quizá no cubra; ese prerrequisito debería pasar a recomendable.
 - **`unit-closing`, el ejercicio de la braquistócrona y las evaluaciones** se escribieron para quien leyó todo. Hay que revisar qué preguntan sobre Gelfand–Fomin.
-- Los pasos principales suponen Goldstein 1.3 y 1.4: es la lectura 4.
+- Los pasos principales suponen Goldstein 1.3 y 1.4: es la lectura 4. **Y sólo citan a Goldstein:** `hamilton-principle`, `goldstein-constraints` y `symmetries-and-energy` necesitan una versión, o un recurso alternativo, para quien va con Cline.
 - La unidad ya tiene ejercicios sobre la braquistócrona, el aro que gira, el patín y tres simetrías. El problema 2 no los repite.
 
 ## Dónde el plan se aparta de E02
 
 - **Gelfand–Fomin sale del camino principal.** Entran Simmons § 6, § 66–68 y su apéndice B, y dos páginas de Tong.
 - **Se adelanta Feynman I, 26,** optativo, que E07 lee con la luz. El problema 7 lo usa: antes se apoyaba en las curvas con esquinas de Gelfand–Fomin 3; ahora, en la refracción como camino más rápido.
-- **Marsden–Tromba se reparte en cinco lecturas.** E02 lo pone en bloque al principio. Así, cada parte llega cuando se usa.
+- **Marsden–Tromba se reparte en siete lecturas.** E02 lo pone en bloque al principio. Así, cada parte llega cuando se usa.
 - **Apostol II se intercala con Goldstein 4 y 5.** E02 pide los cinco capítulos seguidos antes de Goldstein 4.
 - **La etapa empieza por Goldstein 1.1,** que casi no pide matemática nueva.
 
 ## Qué cambiaría en E02
 
 1. **La tabla del recorrido:** reemplazarla por las nueve fases, o al menos partir las filas 1, 5, 6 y 8 como en este plan.
-2. **«Diferencial N, por tema»** ya tiene números: Marsden–Tromba 1.4, 2.3, 2.5, 2.6 y 3.1–3.4. El capítulo 5 y las secciones 6.1–6.3 completan lo que hace falta; la 6.4 no se usa acá.
+2. **«Diferencial N, por tema»** ya tiene números: Marsden–Tromba 1.4, las matrices de 1.5, 2.3, 2.5, 2.6 y 3.1–3.4. El capítulo 5 y las secciones 6.1–6.3 completan lo que hace falta; la 6.4 no se usa acá.
 3. **Decir qué secciones de Goldstein se postergan:** 4.5 hasta E06 y 8.4 hasta E08. Hoy sólo nombra capítulos enteros. E06 y E08 tendrían que recogerlas.
 4. **Reemplazar las filas 3 y 8,** de Gelfand–Fomin, por Simmons cap. 12, y dejar a Gelfand–Fomin en «para profundizar».
 5. **Sumar el texto de Noether** entre Goldstein 2 y 3.
 6. **Diagnóstico:** agregar los números de Kleppner–Kolenkow (2, leyes de Newton; 4, momento; 5, energía) y una alternativa con los libros que ya están.
-7. **Avisar que falta Goldstein,** cómo seguir sin él, y que la traducción de Reverté es anterior a la 3.ª edición.
+7. **Avisar que falta Goldstein,** que Cline es el camino gratis, y que la traducción de Reverté es anterior a la 3.ª edición.
 8. **Quitar «si querés llegar antes a Goldstein»:** el orden nuevo ya lo resuelve.
 9. **Los controles de salida** después de Goldstein 3 y 6 se vuelven los problemas de las fases 3 y 6, cuando estén escritos.
-10. **En la [bibliografía](../bibliography.md):** pasar Gelfand–Fomin del tronco a la segunda mirada, y sumar los textos gratis. En la decisión 1, «se resuelve con Gelfand–Fomin» pasa a ser con Simmons.
+10. **En la [bibliografía](../bibliography.md):** pasar Gelfand–Fomin del tronco a la segunda mirada, y sumar los textos gratis: Cline, Tong y Stewart. En la decisión 1, «se resuelve con Gelfand–Fomin» pasa a ser con Simmons.
 11. **E07** vuelve a leer Feynman I, 26: que lo sepa.
+
+## Qué cambia en los planes que siguen
+
+- **E05, notas:** dicen que, sin Goldstein, la pista de la fase 10 sobre el virial pierde el apoyo. Ya no: está en Cline 2.11.

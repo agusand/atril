@@ -29,7 +29,16 @@ Los dos primeros informes usan números viejos. El tercero usa los actuales.
 | 10, las cuerdas y el puente | Parte del 5 | 6 | Una frase del punto 5: cuántas frecuencias muestra el sensor. Y la fuerza sobre cada modo, en el 2: la pidió el segundo informe, y el tercero no la menciona |
 | 11, la octava | Parte del 5 | 7 | Una frase: $B'=4B$ es exacto |
 
-Para pasar del segundo informe a lo actual, sumá 4 a fases y problemas y 16 a lecturas.
+Para pasar del segundo informe a lo actual, sumá 4 a fases y problemas. A las lecturas, 16 si caen en la fase 5 y 17 si vienen después. Dentro de la fase 5 cambió el orden: guiate por el título.
+
+## La lectura que se agregó
+
+El 25 de diciembre de 2026 entró la lectura 20, Apostol I, 5.6, 5.7 y 5.9: sustitución e integración por partes. La pidió la [revisión de las etapas 2 y 3](../../../../odd/research/review-order-stages-2-3.md), porque la ecuación de Euler sale integrando por partes.
+
+- **Hace falta antes.** Simmons § 4 y 5 separa variables e integra, y con el péndulo cambia de variable. Se leyó en la vista previa del editor. También usa la conservación de la energía.
+- **Por eso Simmons § 1–5 pasó a la 21,** detrás de Feynman 13 y del teorema fundamental. Antes era la 18, y las otras dos, la 19 y la 20.
+- **Ninguna lectura cambió de identificador, de contenido ni de sentido.** La nueva es `math.integration-by-substitution-and-parts`. Quien ya leyó Simmons no tiene que volver.
+- **Los logaritmos.** Simmons § 4 usa la derivada de $\log x$, que la etapa no enseña. El plan manda a Apostol I, 6.3 y 6.7, a quien le falte.
 
 ## Por qué once fases
 
@@ -66,7 +75,7 @@ La etapa 1 lee 1 a 25 y 47 a 52. Estos son los demás. Los lugares salen de los 
 | Feynman I, números y títulos de los 52 capítulos | [Wikipedia en inglés](https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics) y [en alemán](https://de.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics) | Las dos listas coinciden. Es una fuente indirecta |
 | Que una edición puede venir partida | La misma página alemana | 1–25 y 26–52. La numeración siguió de largo en una edición y volvió a empezar en otra |
 | Que hay una edición de Fondo de Cultura Económica | [FCE Argentina](https://fce.com.ar/tienda/ciencia-y-tecnologia/lecciones-de-fisica-de-feynman-i/) | *Lecciones de física de Feynman I*. La ficha no trae el índice |
-| Apostol I, 2.ª ed., capítulos y secciones | [Índice en PDF de Wiley](https://media.wiley.com/product_data/excerpt/51/04710000/0471000051-34.pdf), desde la [página del libro](https://www.wiley.com/en-us/shop/general-introductory-mathematics/calculus-volume-1-2nd-edition-p-9781119496731) | Todas las secciones citadas |
+| Apostol I, 2.ª ed., capítulos y secciones | [Índice en PDF de Wiley](https://media.wiley.com/product_data/excerpt/51/04710000/0471000051-34.pdf), desde la [página del libro](https://www.wiley.com/en-us/shop/general-introductory-mathematics/calculus-volume-1-2nd-edition-p-9781119496731) | Todas las secciones citadas. 5.6, 5.7, 5.9, 6.3 y 6.7, con sus títulos |
 | Simmons, 3.ª ed. inglesa, capítulos y § | [Vista previa del editor](https://api.pageplace.de/preview/DT0400.9781498702607_A28765081/preview-9781498702607_A28765081.pdf) | Todos los citados. El prefacio de la 2.ª edición dice que ahí se agregaron Fourier, ecuaciones en derivadas parciales, y las partes de orden superior y de operadores del capítulo 3 |
 | King, 1.ª ed. | [Biblioteca del Congreso](https://catdir.loc.gov/catdir/enhancements/fy0912/2009007660-t.html) | Capítulos 1 a 8 y las secciones citadas |
 | Números de las soluciones | Programas fuera del repositorio | Coinciden con lo escrito. Controlan las cuentas, no los planteos |

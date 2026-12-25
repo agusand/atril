@@ -10,11 +10,11 @@
 | **Dos** | Goldstein y **Strogatz** |
 | **Más** | Ninguno por adelantado. Cuando llegues a una etapa, un destino o una rama y te canse la pantalla, mirá [su fila](#para-leer-en-papel) |
 
-En las etapas, estos dos son los únicos que lo gratis no reemplaza del todo:
+En las etapas, estos dos son los que más se notan si faltan:
 
 | Libro | Cuándo | Por qué vale la pena |
 |---|---|---|
-| **Goldstein, Poole y Safko, *Classical Mechanics*,** 3.ª edición, en inglés | Al empezar la etapa 2. Vuelve en la 4 y en la 8 | Ninguno de los tuyos llega a esa mecánica |
+| **Goldstein, Poole y Safko, *Classical Mechanics*,** 3.ª edición, en inglés | Al empezar la etapa 2. Vuelve en la 4 y en la 8 | Ninguno de los tuyos llega a esa mecánica. Hay un camino gratis completo, con Cline; Goldstein va más hondo y sirve en tres etapas |
 | **Strogatz, *Nonlinear Dynamics and Chaos*,** 3.ª edición. La 2.ª sirve; le falta el último capítulo | Al empezar la etapa 4 | En los tuyos no hay nada sobre caos |
 
 **Ojo con el Goldstein en castellano.** El que se encontró es de 1987, más viejo: sirve para la etapa 2, no para todo.
@@ -111,8 +111,9 @@ Lo publican sus autores o su editorial. **No hace falta bajar nada antes:** cada
 
 | Etapa | Texto | Dónde |
 |---|---|---|
+| 2 | Cline, *Variational Principles in Classical Mechanics*. Es el hilo de la etapa, si no comprás Goldstein | [Universidad de Rochester](http://classicalmechanics.lib.rochester.edu/) |
 | 2, 4 y 5 | Tong, *Classical Dynamics* | [su sitio](https://davidtong.org/teaching/classical-dynamics/) |
-| 2 y 8 | Tong, *Dynamics and Relativity* | [su sitio](https://davidtong.org/teaching/dynamics-and-relativity/) |
+| 8 | Tong, *Dynamics and Relativity* | [su sitio](https://davidtong.org/teaching/dynamics-and-relativity/) |
 | 2 y 4 | Stewart, mecánica clásica | [MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/) |
 | 3 y 6 a 14 | Feynman II, y III para la 6, la 10, la 11, la 13 y la 14 | [Caltech](https://www.feynmanlectures.caltech.edu/) |
 | 3, 7 y 8 | Tong, *Electromagnetism* | [su sitio](https://davidtong.org/teaching/electromagnetism/) |

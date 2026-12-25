@@ -73,6 +73,9 @@ editions:
           - { id: ch05-s2, type: section, number: '5.2' }
           - { id: ch05-s3, type: section, number: '5.3' }
           - { id: ch05-s4, type: section, number: '5.4' }
+          - { id: ch05-s6, type: section, number: '5.6' }
+          - { id: ch05-s7, type: section, number: '5.7' }
+          - { id: ch05-s9, type: section, number: '5.9' }
       - id: ch06
         type: chapter
         number: '6'

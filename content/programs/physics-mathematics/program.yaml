@@ -182,9 +182,10 @@ route:
             - Encontrar de qué depende un resultado, y de qué no, antes de poner los números.
           steps:
             - activity: physics.characteristics-of-force
-            - activity: math.first-order-equations
             - activity: physics.work-and-potential-energy
             - activity: math.fundamental-theorem-of-calculus
+            - activity: math.integration-by-substitution-and-parts
+            - activity: math.first-order-equations
             - activity: math.partial-derivatives
             - activity: physics.potential-energy-and-fields
           closing: physics.climbers-rope

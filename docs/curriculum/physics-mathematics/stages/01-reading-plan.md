@@ -1,6 +1,6 @@
 # Etapa 1: qué leer, libro en mano
 
-La etapa empieza en **Feynman I, capítulo 1**, y termina en el 52. **Saltea del 26 al 46:** son luz, cuántica y calor, y tienen su lugar en las etapas 5 a 7. En el camino entran Apostol I, Simmons y King, cada uno donde ayuda. Son 58 lecturas en once fases.
+La etapa empieza en **Feynman I, capítulo 1**, y termina en el 52. **Saltea del 26 al 46:** son luz, cuántica y calor, y tienen su lugar en las etapas 5 a 7. En el camino entran Apostol I, Simmons y King, cada uno donde ayuda. Son 59 lecturas en once fases.
 
 Empezá por la [fase 1](#fase-1-de-qué-está-hecho-todo): cuatro capítulos de Feynman seguidos y un problema.
 
@@ -12,7 +12,7 @@ Empezá por la [fase 1](#fase-1-de-qué-está-hecho-todo): cuatro capítulos de 
 | 2. Medir lo que no se ve | 3 | Dar un resultado junto con cuánto se le puede creer | La edad de un fogón |
 | 3. Describir un movimiento | 6 | Predecir un movimiento a partir de una ley, aunque no haya fórmula | Si la Luna se detuviera |
 | 4. Lo que no cambia en un choque | 3 | Usar el momento y los vectores para saltear los detalles | La sonda que le roba velocidad a Júpiter |
-| 5. Qué hace una fuerza | 6 | Elegir entre fuerzas y energía, y decir qué se pierde y dónde | La cuerda que frena a un escalador |
+| 5. Qué hace una fuerza | 7 | Elegir entre fuerzas y energía, y decir qué se pierde y dónde | La cuerda que frena a un escalador |
 | 6. El espacio y el tiempo juntos | 5 | Calcular viajes y energías cerca de la velocidad de la luz sin caer en paradojas | Un viaje a Alfa Centauri a 1 g |
 | 7. Lo que gira | 5 | Usar el momento angular para saber cómo termina un sistema | La Luna que se aleja |
 | 8. Lo que vuelve solo | 6 | Decir qué fija el ritmo de algo que oscila, y qué lo cambia | El reloj que adelanta cuando se ensucia |
@@ -507,13 +507,16 @@ Un empujón que suma $w$ a una velocidad $v$ aumenta la energía por kilo en $vw
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 17 | Feynman I | 12, Características de la fuerza (*Characteristics of force*) | Preguntarte qué es una fuerza antes de seguir usándola | No |
-| 18 | Simmons | Cap. 1, § 1–5 | Las fuerzas que dependen de la velocidad piden una ecuación diferencial. Los § 4 y 5 son crecimiento y caída con resistencia | Sí, si podés deducir la velocidad límite de un cuerpo que cae en el aire |
-| 19 | Feynman I | 13, Trabajo y energía potencial, A (*Work and potential energy*) | Ver nacer la energía de la ley de Newton | No |
-| 20 | Apostol I | 2.14; 4.14; 5.1–5.4 | Lo que acabás de leer, visto como teorema. La energía se conserva porque una derivada nula obliga a que la función sea constante, y eso se demuestra. Buen lugar para volver a leer una prueba | Sí, si podés demostrar el teorema fundamental del cálculo |
-| 21 | Apostol I | 4.22, Derivadas parciales | Herramienta mínima para obtener una fuerza a partir de un potencial | Sí, si te suena familiar |
-| 22 | Feynman I | 14, Trabajo y energía potencial, conclusión | Cuándo existe una energía potencial y qué es un campo | No |
+| 18 | Feynman I | 13, Trabajo y energía potencial, A (*Work and potential energy*) | Ver nacer la energía de la ley de Newton | No |
+| 19 | Apostol I | 2.14; 4.14; 5.1–5.4 | Lo que acabás de leer, visto como teorema. La energía se conserva porque una derivada nula obliga a que la función sea constante, y eso se demuestra. Buen lugar para volver a leer una prueba | Sí, si podés demostrar el teorema fundamental del cálculo |
+| 20 | Apostol I | 5.6, 5.7 y 5.9: la notación de Leibniz, integrar por sustitución, integrar por partes | Resolver una ecuación diferencial termina en una integral. Son las dos maneras de deshacerla, y la segunda sostiene toda la etapa 2 | Sí, si podés integrar $x\cos(x^2)$ y $x\cos x$, y decir de qué regla de derivar sale cada cuenta |
+| 21 | Simmons | Cap. 1, § 1–5 | Las fuerzas que dependen de la velocidad piden una ecuación diferencial. Los § 4 y 5 son crecimiento y caída con resistencia | Sí, si podés deducir la velocidad límite de un cuerpo que cae en el aire |
+| 22 | Apostol I | 4.22, Derivadas parciales | Herramienta mínima para obtener una fuerza a partir de un potencial | Sí, si te suena familiar |
+| 23 | Feynman I | 14, Trabajo y energía potencial, conclusión | Cuándo existe una energía potencial y qué es un campo | No |
 
 **Si te quedaste con ganas.** Simmons § 6 usa la conservación de la energía para hallar la curva de descenso más rápido; anticipa la etapa 2. Si 5.1 se te hace cuesta arriba, volvé a las lecturas de Apostol de la fase 3.
+
+**Por qué Simmons va después de Apostol.** Separa variables, integra y, con el péndulo, cambia de variable y usa la energía. Eso acaba de llegar. También usa que la derivada de $\log x$ es $1/x$: si no la tenés, está en Apostol I, 6.3 y 6.7.
 
 ### Qué buscar en los capítulos 12, 13 y 14
 
@@ -650,11 +653,11 @@ Pasan casi 2 m. Si se lleva esa cuenta, la fuerza sobre el escalador baja a unos
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 23 | Apostol I | 7.1–7.6, polinomios de Taylor y su error | La relatividad se compara con Newton aproximando para velocidades chicas. Acá aprendés a decir cuán buena es una aproximación | Sí, si sabés acotar el error de $\sqrt{1+x}\approx1+x/2$ |
-| 24 | Feynman I | 15, La teoría especial de la relatividad | Qué se mantiene y qué se abandona de lo leído hasta ahora | No |
-| 25 | Feynman I | 16, Energía y momento relativistas | Reencontrar la energía de la fase 5, cambiada | No |
-| 26 | Apostol I | 6.18, Funciones hiperbólicas; 6.20, derivadas de inversas | Son dos lecturas cortas. En el espacio-tiempo hacen el papel de seno y coseno | Sí, si conocés $\cosh^2-\sinh^2=1$ |
-| 27 | Feynman I | 17, Espacio-tiempo (*Space-time*) | La geometría que ordena los dos capítulos anteriores | No |
+| 24 | Apostol I | 7.1–7.6, polinomios de Taylor y su error | La relatividad se compara con Newton aproximando para velocidades chicas. Acá aprendés a decir cuán buena es una aproximación | Sí, si sabés acotar el error de $\sqrt{1+x}\approx1+x/2$ |
+| 25 | Feynman I | 15, La teoría especial de la relatividad | Qué se mantiene y qué se abandona de lo leído hasta ahora | No |
+| 26 | Feynman I | 16, Energía y momento relativistas | Reencontrar la energía de la fase 5, cambiada | No |
+| 27 | Apostol I | 6.18, Funciones hiperbólicas; 6.20, derivadas de inversas | Son dos lecturas cortas. En el espacio-tiempo hacen el papel de seno y coseno | Sí, si conocés $\cosh^2-\sinh^2=1$ |
+| 28 | Feynman I | 17, Espacio-tiempo (*Space-time*) | La geometría que ordena los dos capítulos anteriores | No |
 
 King y Simmons descansan: acá no ayudan.
 
@@ -760,13 +763,13 @@ No: la de popa marca más. Es una puerta a la gravitación.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 28 | Feynman I | 18, Rotación en dos dimensiones | Torque y momento angular desde la ley de Newton | No |
-| 29 | Feynman I | 19, Centro de masa; momento de inercia | Tratar un cuerpo grande como si fuera simple | No |
-| 30 | Apostol I | 13.9–13.12, producto vectorial | El capítulo que sigue escribe los giros con productos vectoriales | Sí, si podés decir hacia dónde apunta $\mathbf a\times\mathbf b$ y por qué cambia de signo |
-| 31 | Feynman I | 20, Rotación en el espacio | El momento angular como vector y las cosas raras que hace | No |
-| 32 | Apostol I | 13.18–13.20, cónicas; 14.6, velocidad y aceleración; 14.16, 14.17 y 14.20, movimiento planetario | Las órbitas deducidas con cálculo vectorial. Cierra lo que Feynman 7 contó sin toda la cuenta | Sí, si podés deducir las tres leyes de Kepler |
+| 29 | Feynman I | 18, Rotación en dos dimensiones | Torque y momento angular desde la ley de Newton | No |
+| 30 | Feynman I | 19, Centro de masa; momento de inercia | Tratar un cuerpo grande como si fuera simple | No |
+| 31 | Apostol I | 13.9–13.12, producto vectorial | El capítulo que sigue escribe los giros con productos vectoriales | Sí, si podés decir hacia dónde apunta $\mathbf a\times\mathbf b$ y por qué cambia de signo |
+| 32 | Feynman I | 20, Rotación en el espacio | El momento angular como vector y las cosas raras que hace | No |
+| 33 | Apostol I | 13.18–13.20, cónicas; 14.6, velocidad y aceleración; 14.16, 14.17 y 14.20, movimiento planetario | Las órbitas deducidas con cálculo vectorial. Cierra lo que Feynman 7 contó sin toda la cuenta | Sí, si podés deducir las tres leyes de Kepler |
 
-Si Feynman 7, de la fase 3, te quedó lejos, hojealo antes de la lectura 32. Simmons también deduce las órbitas, en el § 21, pero usa ecuaciones de segundo orden: queda para la fase 9, y ahí vas a ver el mismo resultado con otra herramienta.
+Si Feynman 7, de la fase 3, te quedó lejos, hojealo antes de la lectura 33. Simmons también deduce las órbitas, en el § 21, pero usa ecuaciones de segundo orden: queda para la fase 9, y ahí vas a ver el mismo resultado con otra herramienta.
 
 ### Problema 7. La Luna que se aleja
 
@@ -896,12 +899,12 @@ Dan unos 10 000 y 1 600 millones de años. La Tierra tiene unos 4 500: ninguna d
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 33 | Feynman I | 21, El oscilador armónico | El fenómeno, y la ecuación resuelta de dos maneras | No |
-| 34 | King | Cap. 1, completo | El mismo oscilador en resortes, péndulos y circuitos. Es la parte paciente que Feynman no hace | Sus § 1.2 y 1.3, si Feynman 21 te alcanzó |
-| 35 | Feynman I | 22, Álgebra | Lectura de placer: de contar a los números complejos | No. Es el puente hacia todo lo que sigue |
-| 36 | Apostol I | 9.1–9.9, Números complejos | La versión con demostraciones de donde te dejó Feynman | Sí, si te resulta natural escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$ |
-| 37 | Simmons | Cap. 2, § 10 y 13; cap. 3, § 14–17 | Qué quiere decir «la solución general». Los complejos que acabás de leer resuelven el § 17 | Los § 10 y 13, si sabés resolver $y'+ky=f$ |
-| 38 | King | Cap. 2, Oscilador amortiguado | Poner a trabajar los § 14–17 de Simmons; el factor $Q$ | No |
+| 34 | Feynman I | 21, El oscilador armónico | El fenómeno, y la ecuación resuelta de dos maneras | No |
+| 35 | King | Cap. 1, completo | El mismo oscilador en resortes, péndulos y circuitos. Es la parte paciente que Feynman no hace | Sus § 1.2 y 1.3, si Feynman 21 te alcanzó |
+| 36 | Feynman I | 22, Álgebra | Lectura de placer: de contar a los números complejos | No. Es el puente hacia todo lo que sigue |
+| 37 | Apostol I | 9.1–9.9, Números complejos | La versión con demostraciones de donde te dejó Feynman | Sí, si te resulta natural escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$ |
+| 38 | Simmons | Cap. 2, § 10 y 13; cap. 3, § 14–17 | Qué quiere decir «la solución general». Los complejos que acabás de leer resuelven el § 17 | Los § 10 y 13, si sabés resolver $y'+ky=f$ |
+| 39 | King | Cap. 2, Oscilador amortiguado | Poner a trabajar los § 14–17 de Simmons; el factor $Q$ | No |
 
 ### Problema 8. El reloj que adelanta cuando se ensucia
 
@@ -1031,12 +1034,12 @@ Atrasa unos 5,2 s por día el día más cálido: tanto como los otros efectos. H
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 39 | Feynman I | 23, Resonancia | Qué pasa cuando se empuja con ritmo | No |
-| 40 | Simmons | § 18 y 20 | La solución particular, y la resonancia vista por un matemático | El § 20, si después King 3 te alcanza |
-| 41 | King | Cap. 3, Oscilaciones forzadas | Potencia, ancho de la resonancia y transitorios, con todo el detalle | No |
-| 42 | Feynman I | 24, Transitorios | Lo que ocurre antes de que se instale el ritmo | No |
-| 43 | Simmons | § 21, Gravitación y movimiento de los planetas | Volver a Kepler: la órbita sale de la ecuación del oscilador | Sí. Es un gusto, no un requisito |
-| 44 | Feynman I | 25, Sistemas lineales y repaso | Por qué la misma ecuación sirve en todos lados. Buen cierre | No |
+| 40 | Feynman I | 23, Resonancia | Qué pasa cuando se empuja con ritmo | No |
+| 41 | Simmons | § 18 y 20 | La solución particular, y la resonancia vista por un matemático | El § 20, si después King 3 te alcanza |
+| 42 | King | Cap. 3, Oscilaciones forzadas | Potencia, ancho de la resonancia y transitorios, con todo el detalle | No |
+| 43 | Feynman I | 24, Transitorios | Lo que ocurre antes de que se instale el ritmo | No |
+| 44 | Simmons | § 21, Gravitación y movimiento de los planetas | Volver a Kepler: la órbita sale de la ecuación del oscilador | Sí. Es un gusto, no un requisito |
+| 45 | Feynman I | 25, Sistemas lineales y repaso | Por qué la misma ecuación sirve en todos lados. Buen cierre | No |
 
 ### Problema 9. El auto en la ruta ondulada y en el serrucho
 
@@ -1168,11 +1171,11 @@ Es una pregunta abierta para vos: acá no hay solución controlada.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 45 | King | Cap. 4, Osciladores acoplados | Dos cosas que oscilan juntas, y los modos normales | No |
-| 46 | Simmons | § 22; cap. 10, § 54–56 | El mismo problema como sistema de ecuaciones. Los modos son sus soluciones simples | El § 22, si King 4 te quedó claro |
-| 47 | King | Cap. 5, Ondas viajeras | Muchos osciladores acoplados se vuelven un medio continuo | No |
-| 48 | Feynman I | 47, Sonido. La ecuación de onda (*Sound. The wave equation*) | La misma ecuación, deducida en el aire. Si usa resultados de gases que todavía no leíste, aceptalos: llegan en la etapa 5 | No |
-| 49 | King | Cap. 6, Ondas estacionarias | Los modos de una cuerda y su suma | No |
+| 46 | King | Cap. 4, Osciladores acoplados | Dos cosas que oscilan juntas, y los modos normales | No |
+| 47 | Simmons | § 22; cap. 10, § 54–56 | El mismo problema como sistema de ecuaciones. Los modos son sus soluciones simples | El § 22, si King 4 te quedó claro |
+| 48 | King | Cap. 5, Ondas viajeras | Muchos osciladores acoplados se vuelven un medio continuo | No |
+| 49 | Feynman I | 47, Sonido. La ecuación de onda (*Sound. The wave equation*) | La misma ecuación, deducida en el aire. Si usa resultados de gases que todavía no leíste, aceptalos: llegan en la etapa 5 | No |
+| 50 | King | Cap. 6, Ondas estacionarias | Los modos de una cuerda y su suma | No |
 
 ### Problema 10. Dos cuerdas y un puente
 
@@ -1334,15 +1337,15 @@ Es la fase más larga, pero las dos últimas lecturas pueden ir después del pro
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 50 | Feynman I | 49, Modos | Los modos más allá de la cuerda | No |
-| 51 | Simmons | Cap. 4, § 24–25 | Por qué los ceros de las soluciones se intercalan, sin resolver la ecuación. Mirá de nuevo los nodos de los modos | Sí |
-| 52 | Apostol I | 10.5–10.8 y 10.11–10.18, series; 11.1–11.6, series de funciones | Feynman va a sumar infinitas oscilaciones. ¿Cuándo está permitido? | Sí, si podés explicar qué es la convergencia uniforme |
-| 53 | Feynman I | 50, Armónicos | Timbre, series de Fourier y su energía | No |
-| 54 | Feynman I | 48, Pulsaciones (*Beats*) | Sumar dos frecuencias apenas distintas. Va después del 50 para que quede pegado a la lectura que sigue. Si nombra óptica o cuántica que no leíste, seguí de largo: llegan en las etapas 6 y 7 | No |
-| 55 | King | Cap. 8, Dispersión | Velocidad de fase y de grupo, con cuentas | No |
-| 56 | Feynman I | 51, Ondas (*Waves*) | Ondas en el mundo real, donde la ecuación simple ya no alcanza | No |
-| 57 | King | Cap. 7, Interferencia y difracción | Prepara la cuántica y la óptica. El problema no lo necesita | No, pero podés leerlo después del problema |
-| 58 | Feynman I | 52, Simetría en las leyes físicas | Epílogo: mirar todo el camino desde arriba | Sí, pero sería una pena |
+| 51 | Feynman I | 49, Modos | Los modos más allá de la cuerda | No |
+| 52 | Simmons | Cap. 4, § 24–25 | Por qué los ceros de las soluciones se intercalan, sin resolver la ecuación. Mirá de nuevo los nodos de los modos | Sí |
+| 53 | Apostol I | 10.5–10.8 y 10.11–10.18, series; 11.1–11.6, series de funciones | Feynman va a sumar infinitas oscilaciones. ¿Cuándo está permitido? | Sí, si podés explicar qué es la convergencia uniforme |
+| 54 | Feynman I | 50, Armónicos | Timbre, series de Fourier y su energía | No |
+| 55 | Feynman I | 48, Pulsaciones (*Beats*) | Sumar dos frecuencias apenas distintas. Va después del 50 para que quede pegado a la lectura que sigue. Si nombra óptica o cuántica que no leíste, seguí de largo: llegan en las etapas 6 y 7 | No |
+| 56 | King | Cap. 8, Dispersión | Velocidad de fase y de grupo, con cuentas | No |
+| 57 | Feynman I | 51, Ondas (*Waves*) | Ondas en el mundo real, donde la ecuación simple ya no alcanza | No |
+| 58 | King | Cap. 7, Interferencia y difracción | Prepara la cuántica y la óptica. El problema no lo necesita | No, pero podés leerlo después del problema |
+| 59 | Feynman I | 52, Simetría en las leyes físicas | Epílogo: mirar todo el camino desde arriba | Sí, pero sería una pena |
 
 ### Problema 11. La octava que no es el doble
 
