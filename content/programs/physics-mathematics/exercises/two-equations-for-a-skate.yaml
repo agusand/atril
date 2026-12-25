@@ -85,8 +85,8 @@ solution:
     $\varphi$ recorre todo un intervalo, así que $P\,\mathrm{sen}\,\varphi = Q\cos\varphi$ en él sólo si $P = Q = 0$, y entonces $v = 0$.
     Contradicción. **El movimiento real no cumple estas ecuaciones con ninguna $\mu(t)$.**
 
-    La diferencia está en la tercera ecuación. El torque $\mu v$ es el término que falta entre (2.26) y (2.27) en Goldstein. Un contacto
-    ideal en el centro de masa no puede ejercerlo.
+    La diferencia está en la tercera ecuación. El torque $\mu v$ es el término de más que aparece al sumar a la acción un vínculo que
+    ata velocidades. En Goldstein falta: tendría que estar entre (2.26) y (2.27). Un contacto ideal en el centro de masa no puede ejercerlo.
 
     *Otra manera de verlo, sin multiplicadores.* Dejá girar al patín una vuelta completa, $T = 2\pi/|\omega_0|$, con $\varphi = \omega_0t$ y
     cualquier rapidez constante $v$. Todos esos círculos cumplen el vínculo, y empiezan y terminan en el origen con el mismo ángulo. Su

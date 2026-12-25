@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.triple-integrals
+type: reading
+title: Integrales triples
+objectives:
+  - Ir del dibujo de un cuerpo a los límites de una integral triple.
+  - Decir qué da la integral triple de una densidad, y qué unidades tiene.
+  - Decidir cuál variable conviene integrar primero en un cuerpo dado.
+motivation: 'Un cuerpo tiene masa en todo su volumen: para describirlo hay que sumarla.'
+skipIf: podés calcular el volumen de una esfera con una integral triple.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch05-s5]
+    note: 5.5, integrales triples.

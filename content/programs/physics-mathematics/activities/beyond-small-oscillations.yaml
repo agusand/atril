@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.beyond-small-oscillations
+type: reading
+title: Más allá de las oscilaciones chicas
+objectives:
+  - Decir por qué, cuando los ángulos no son chicos, la suma de dos soluciones deja de ser solución.
+  - Contar qué movimientos puede tener un péndulo empujado y con rozamiento que un resorte no tiene.
+motivation: Qué pasa cuando los resortes dejan de ser resortes. Anticipa la etapa 4.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 6.6, más allá de las oscilaciones chicas.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch04-s5]
+    note: 4.5, el péndulo empujado y con rozamiento.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch06-s6]
+    role: alternative

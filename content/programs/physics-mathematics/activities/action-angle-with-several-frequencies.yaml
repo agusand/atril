@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.action-angle-with-several-frequencies
+type: reading
+title: Variables acción-ángulo en sistemas separables
+objectives:
+  - Decir qué cantidades hacen falta para tener estas variables con varios grados de libertad.
+  - Explicar por qué un movimiento puede no repetirse nunca aunque cada una de sus partes vaya y vuelva.
+motivation: Lo mismo con varias frecuencias. Es lo que la etapa 4 va a perturbar.
+instructions: '**Si vas con Goldstein,** en lugar de Cline y Tong leé 10.7, variables acción-ángulo en sistemas separables.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch15-s5-1]
+    note: 15.5.1, el resto.
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s5-2]
+    note: Después, 4.5.2.
+    attention:
+      - { note: 'Ni esta sección ni la de Cline dicen cuándo se repite el movimiento. Se repite sólo si los cocientes entre las frecuencias son fracciones. Si no, vuelve a pasar tan cerca como quieras de donde estuvo, sin repetirse.' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch10-s7]
+    role: alternative
+prerequisites:
+  - { target: activity:physics.action-angle-with-one-frequency, relation: review, note: 'De Cline 15.5.1 leíste hasta el final del oscilador. Ahora, el resto.' }

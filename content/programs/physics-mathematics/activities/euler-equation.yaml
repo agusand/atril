@@ -9,7 +9,7 @@ objectives:
   - Deducir la ecuación de Euler e indicar qué hipótesis entra en cada paso.
   - Usar una integral primera sin inventar soluciones.
   - Explicar de dónde salen las condiciones naturales cuando un extremo queda libre.
-motivation: En mecánica va a llevar el nombre de Lagrange. Conviene conocerla primero sin física, para distinguir lo que se demuestra de lo que la naturaleza parece hacer.
+motivation: Ya la usaste, y en mecánica lleva el nombre de Lagrange. Acá la ves sin física, para distinguir lo que se demuestra de lo que la naturaleza parece hacer.
 prompts:
   - id: at-an-extremum
     role: recall
@@ -68,7 +68,7 @@ prompts:
     answer: De la misma condición $\delta J = 0$. El término de borde ya no se anula solo, y obliga a que $F_{y'} = 0$ ahí.
   - id: rebuild-euler
     role: close
-    text: Rehacé la deducción de la ecuación de Euler. Si vas a retener una sola de toda la unidad, que sea esta.
+    text: Rehacé la deducción de la ecuación de Euler. Si vas a retener una sola deducción, que sea esta.
     length: { amount: 8, unit: lines }
     answer: |
       Con $F$ de clase $C^2$ e $y$ de clase $C^1$, cambio $y$ por $y + h$, con $h$ de clase $C^1$ y nula en los extremos. Si $y$ es un extremo, la parte lineal del cambio vale cero para toda $h$:
@@ -93,7 +93,7 @@ resources:
     skippable:
       - parts: [s04]
         pages: { from: 16, to: 16 }
-        note: El teorema de Bernstein. No se usa en esta unidad.
+        note: El teorema de Bernstein. No se usa en esta etapa.
       - parts: [s05]
         pages: { from: 22, to: 25 }
         note: Varias variables independientes. Perdés el primer contacto con las ecuaciones de campo, que vuelven más adelante.
@@ -108,6 +108,9 @@ resources:
           locator: §§ 4 a 8, págs. 14–31, y § 12 para el uso de la derivada variacional
       note: Se cotejó lo que se dice del contenido. La selección es un juicio.
 prerequisites:
+  - target: activity:math.extremals-and-euler-equation
+    relation: review
+    note: Es la misma ecuación, ahora con cada hipótesis a la vista.
   - target: activity:variational.functionals-and-first-variation
     relation: strict
     note: La deducción usa el teorema 2 y el lema 4 de la sección 3.
@@ -131,7 +134,7 @@ concepts:
 connections:
   later:
     - target: activity:variational.symmetries-and-energy
-      note: La integral primera $F - y'F_{y'} = C$ es, salvo el signo, la función energía de Goldstein.
+      note: La integral primera $F - y'F_{y'} = C$ es, salvo el signo, la función energía de la mecánica.
 understandingCriteria:
   - Podés deducir la ecuación y decir cuánta regularidad le pediste a la curva.
   - Podés decir, con un ejemplo, qué falta saber después de resolver la ecuación.

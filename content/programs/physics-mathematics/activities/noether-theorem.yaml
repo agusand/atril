@@ -4,12 +4,12 @@ kind: activity
 id: variational.noether-theorem
 type: proof
 title: El teorema de Noether, con todas sus hipótesis
-summary: El enunciado y la demostración que las lecturas de esta unidad dejan afuera.
+summary: La versión completa. En esta parte, los dos libros cuentan sólo algunos casos.
 objectives:
   - Enunciar el teorema sin omitir hipótesis y demostrarlo en una página.
   - Encontrar la cantidad conservada que le corresponde a una simetría.
-  - Decir qué versión dan Gelfand–Fomin 20 y Goldstein 2.6, y qué deja afuera cada una.
-motivation: Goldstein lo deja para el capítulo de campos y Gelfand–Fomin para el 4. No hace falta esperar, porque con la ecuación de Euler y la regla de la cadena alcanza.
+  - Decir qué simetrías se te escapan si sólo mirás qué coordenadas faltan en $L$.
+motivation: Cline lo usa sin demostrarlo entero, y Goldstein lo deja para el capítulo de campos. No hace falta esperar, porque con la ecuación de Euler y la regla de la cadena alcanza.
 instructions: |
   Hoy no hay libro: el texto es este. Si querés dos sesiones, pará al terminar la demostración.
 
@@ -39,7 +39,7 @@ prompts:
   - id: total-derivative-again
     role: recall
     text: A $L$ le sumás $\frac{d}{dt}F(q, t)$. ¿Qué cambia en las ecuaciones de movimiento?
-    revisit: [part:gelfand-fomin-calculus-of-variations/revised-english/s09, concept:lagrangian]
+    revisit: [concept:lagrangian]
   - id: missing-coordinate
     role: recall
     text: ¿Qué se conserva si una coordenada no aparece en $L$?
@@ -101,7 +101,7 @@ debrief: |
 
   ### ¿Y la energía?
 
-  Correr el tiempo no es una transformación $h_s(q, t)$ de las que usa el teorema. La salida corta es la de Goldstein 2.7: $\dot h = -\partial L/\partial t$, con
+  Correr el tiempo no es una transformación $h_s(q, t)$ de las que usa el teorema. La salida corta es la de la lectura sobre la energía: $\dot h = -\partial L/\partial t$, con
   $h = p\cdot\dot q - L$. La general admite también $t \to t + s\,\tau(q, t)$ a primer orden y pide que $L\,dt$ cambie en una diferencial
   total. Para todos los $q$, $\dot q$, $t$,
 
@@ -115,12 +115,13 @@ debrief: |
 
   Con $\xi = 0$, $\tau = 1$ y $L$ sin tiempo explícito sale $-h$, y por lo tanto se conserva $h$.
 
-  ### Los dos libros
+  ### Qué dicen los libros
 
   | | Transformaciones | Qué pide | Qué deja afuera |
   | --- | --- | --- | --- |
   | Este texto | de $q$ y $t$ | $L\,dt$ igual, salvo diferencial total | las que dependen de $\dot q$ |
   | Gelfand–Fomin 20 | de $x$, $y$, también con $y'$ | integral idéntica | el tren, en su forma habitual |
+  | Cline 7.3 y 7.4 | correr una coordenada; girar | que $L$ no cambie | la derivada total: el tren |
   | Goldstein 2.6 | correr una coordenada | que no esté en $L$ | simetrías que tus coordenadas no muestran |
   | Goldstein 13.7 | de campos | misma forma, misma integral | la derivada total: la menciona, no la usa |
 
@@ -138,7 +139,7 @@ resources:
     parts: [s20]
     role: supplementary
     note: |
-      Optativo ahora; se lee más adelante. La demostración usa una fórmula de la sección 13.
+      Optativo, para ir más a fondo. La demostración usa una fórmula de la sección 13.
     verification: &versions
       status: verified
       checkedOn: "2026-12-23"
@@ -157,9 +158,9 @@ prerequisites:
   - target: activity:variational.symmetries-and-energy
     relation: strict
     note: La prueba necesita sólo $p$ y las ecuaciones de Lagrange; lo demás le da sentido.
-  - target: part:gelfand-fomin-calculus-of-variations/revised-english/s09
-    relation: strict
-    note: La observación 1 trata de integrandos equivalentes.
+  - target: activity:variational.several-functions-and-constraints
+    relation: recommended
+    note: Es optativa. La observación 1 de Gelfand y Fomin § 9 trata de integrandos equivalentes.
   - target: part:gelfand-fomin-calculus-of-variations/revised-english/s20
     relation: deepened-later
 concepts:

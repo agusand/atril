@@ -2,12 +2,11 @@
 format: 1
 kind: program
 id: physics-mathematics
-version: 0.3.0
+version: 0.4.0
 title: Física y Matemática
 description: |
-  Un recorrido de lectura por la física teórica y la matemática que la sostiene. Están escritas la primera
-  etapa completa y, dentro de la segunda, la unidad de principios variacionales. El resto está planeado: qué se lee, en qué orden y para
-  qué.
+  Un recorrido de lectura por la física teórica y la matemática que la sostiene. Están escritas las dos primeras
+  etapas. El resto está planeado: qué se lee, en qué orden y para qué.
 disciplines: [Física, Matemática]
 pedagogy:
   generalObjectives:
@@ -305,76 +304,303 @@ route:
         note: Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden salen de conocimiento general, no de releer los libros. En particular, falta comprobar que Feynman 1 hable de evaporación, el 5 de relojes radiactivos, el 6 de fluctuaciones y el 9 de cálculo paso a paso; que el 7 no use cálculo; que el 6 use un signo de integral y que Apostol 3.4 traiga un resultado sobre integrales; que Feynman 15 use la aproximación para velocidades chicas, que el 47 use resultados de gases, que el 48 nombre óptica y cuántica, y que Simmons § 17 use exponenciales complejas.
     - id: analytical-mechanics
       title: Mecánica analítica
+      summary: Lagrange, Hamilton, cuerpo rígido, espacio de fases. Variaciones, varias variables, matrices.
       purpose: |
-        Reformular la mecánica con principios variacionales, simetrías y espacio de fases. Es el lenguaje de casi todo lo que sigue:
-        cuántica, mecánica estadística, campos y relatividad general. Se empieza con Goldstein 1.3 y 1.4 ya leídos: vínculos, d'Alembert y
-        ecuaciones de Lagrange.
+        Reformular la mecánica con principios variacionales, simetrías y espacio de fases. Es el lenguaje de casi todo lo que sigue: cuántica, mecánica estadística, campos y relatividad general.
+
+        Al terminar vas a poder mirar un mismo movimiento de tres maneras: con fuerzas, como una curva elegida entre todas y como un flujo en el espacio de fases.
+      whyHere: |
+        La etapa cuenta la mecánica entera, de Lagrange a Hamilton–Jacobi. Marsden–Tromba, Apostol II, Simmons y Feynman I entran justo antes de que haga falta su matemática.
+
+        **Un libro la lleva de punta a punta, y podés elegir cuál: Goldstein, si lo comprás, o Cline, que es gratis.** Las lecturas son las mismas para los dos caminos. Cada una nombra lo que se lee sin Goldstein, y en «Si vas con Goldstein» dice qué leer en su lugar si lo tenés. Leé siempre el mismo camino y olvidate del otro. Si no nombra a Goldstein, esa lectura es igual para los dos.
+
+        | | Con Goldstein | Sin Goldstein |
+        |---|---|---|
+        | Qué es | *Classical Mechanics*, 3.ª edición, en papel | *Variational Principles in Classical Mechanics*, de Douglas Cline, 3.ª edición. [Se baja gratis](http://classicalmechanics.lib.rochester.edu/) de la Universidad de Rochester |
+        | Cómo es | Denso y preciso. Una sola voz, que vuelve en las etapas 4 y 8 | Más llano, con muchos ejemplos resueltos y dibujos |
+        | Qué lo completa | Dos páginas de Tong, gratis, en la lectura sobre el punto de llegada | Tong y Stewart, también gratis, donde Cline pasa rápido: sobre todo en las fases 4 y 8 |
+        | Qué se pierde | — | La posición de un planeta según la hora (3.8) y la demostración de cuáles son las órbitas que siempre se cierran (3.6). Ningún problema las pide |
+
+        **Si vas a comprar un solo libro, que sea Goldstein.** Ningún otro de los que se leen en papel llega a esta mecánica: Simmons le dedica un apéndice. Pero la etapa se hace entera sin él, y los problemas se resuelven igual por los dos caminos. Los tres gratuitos están en inglés.
+
+        **La mecánica se lee despacio.** Diez páginas pueden ser una buena sesión. Si una cuenta te frena, marcala, leé el resultado y seguí.
+
+        **Qué viene después.** La etapa 3 vuelve a Marsden–Tromba, en 4.3, y sigue con electricidad y magnetismo. No pide comprar ningún libro. Goldstein no se terminó: los capítulos 11 y 12 van en la etapa 4, y el 7 y el 13, en la 8. Sin Goldstein, la etapa 4 ya dice qué leer gratis; la 8 lo va a decir cuando se escriban sus fases.
+      resources:
+        - edition: cline-variational-principles/third
+          parts: [ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10, ch02-s11, ch04-s5, ch05-s7-1, ch05-s7-2, ch05-s7-3, ch06-s3, ch06-s4, ch06-s5-1, ch06-s5-2, ch06-s5-3, ch06-s5-4, ch06-s6, ch06-s8, ch06-s9, ch06-s11, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch07-s7, ch07-s8, ch07-s9, ch07-s10, ch07-s11, ch08-s2, ch08-s3, ch08-s5, ch08-s6, ch09-s2-1, ch09-s2-2, ch09-s2-3, ch10-s4, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch11-s6, ch11-s7, ch11-s8-1, ch11-s8-2, ch11-s8-3, ch11-s8-4, ch11-s10, ch11-s11, ch11-s12, ch11-s13, ch12-s2, ch12-s3, ch12-s4, ch12-s5, ch12-s7, ch12-s8, ch12-s10, ch12-s11, ch13-s2, ch13-s3, ch13-s4, ch13-s5, ch13-s6, ch13-s7, ch13-s8, ch13-s10, ch13-s11, ch13-s12, ch13-s13, ch13-s14, ch13-s15, ch13-s17, ch13-s20-1, ch13-s21, ch13-s22, ch13-s23, ch14-s6-1, ch14-s6-2, ch14-s6-3, ch14-s6-4, ch14-s6-5, ch14-s6-6, ch14-s7, ch14-s9, ch14-s11, ch15-s3, ch15-s4-1, ch15-s4-2, ch15-s4-3, ch15-s5-1, ch15-ex15, app-d-s2-1, app-d-s2-2, app-d-s2-3, app-d-s2-4]
+          note: Gratis. El hilo, si no tenés Goldstein.
+        - edition: goldstein-classical-mechanics/third
+          parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch01-s5, ch01-s6, ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s6, ch03-s7, ch03-s8, ch03-s9, ch03-s10, ch03-s11, ch03-s12, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s6, ch04-s7, ch04-s8, ch04-s9, ch04-s10, ch05-s1, ch05-s2, ch05-s3, ch05-s4, ch05-s5, ch05-s6, ch05-s7, ch05-s8, ch05-s9, ch06-s1, ch06-s2, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch08-s1, ch08-s2, ch08-s3, ch08-s5, ch08-s6, ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch09-s7, ch09-s8, ch09-s9, ch10-s1, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch10-s6, ch10-s7, ch10-s8, ch13-s7]
+          role: alternative
+          note: El hilo de casi toda la mecánica, si lo comprás. Va en lugar de Cline, de Stewart y de casi todo Tong.
+        - edition: marsden-tromba-vector-calculus/sixth-english
+          parts: [ch01-s4, ch01-s5, ch02-s3, ch02-s5, ch02-s6, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch05-s1, ch05-s2, ch05-s3, ch05-s4, ch05-s5, ch06-s1, ch06-s2, ch06-s3]
+          note: Varias variables, multiplicadores, integrales múltiples.
+        - edition: simmons-differential-equations/third-english
+          parts: [s06, s66, s67, s68, ch12-appendix-b]
+          note: El cálculo de variaciones.
+        - edition: tong-classical-dynamics/online
+          parts: [ch02-s1, ch03-s6-4, ch04-s1-5, ch04-s2, ch04-s3, ch04-s3-1, ch04-s5-2, ch04-s5-3, ch04-s5-4, ch04-s7]
+          note: Gratis. La lectura sobre el punto de llegada, para los dos caminos. Sin Goldstein, además, partes de las fases 2, 5, 7, 8 y 9.
+        - edition: apostol-calculus-2/second
+          parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch01-s5, ch01-s6, ch01-s7, ch01-s8, ch01-s11, ch01-s12, ch01-projections, ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s10, ch02-s11, ch02-matrix-product, ch03, ch04, ch05]
+          note: Matrices y autovalores.
+        - edition: stewart-classical-mechanics-notes/mit-2014
+          parts: [ch02-s1, ch04-s2, ch04-s3, ch04-s5]
+          note: 'Gratis. Sólo sin Goldstein: los giros como matrices, las transformaciones canónicas y Kepler, en las fases 4, 8 y 9.'
+        - edition: feynman-lectures-1/english
+          parts: [ch26]
+          note: La luz que elige el camino más rápido.
+        - edition: gelfand-fomin-calculus-of-variations/revised-english
+          parts: [s01, s02, s03, s04, s06, s07, s08, s09, s12, ch03, ch04, s20]
+          role: supplementary
+          note: 'No hace falta. Para ir más a fondo: los lemas demostrados, los extremos libres, qué quiere decir que dos curvas estén cerca.'
       prerequisites:
-        - { target: concept:newtons-second-law, relation: strict, treatments: [applied] }
-        - { target: concept:differential-equations, relation: strict, treatments: [applied] }
-        - target: part:goldstein-classical-mechanics/third/ch01-s3
-          relation: strict
-          note: Vínculos. Es parte de esta etapa y todavía no está escrito como actividad.
-        - target: part:goldstein-classical-mechanics/third/ch01-s4
-          relation: strict
-          note: D'Alembert y las ecuaciones de Lagrange. Mismo caso.
-      steps:
-        - activity: variational.functionals-and-first-variation
-          note: |
-            La unidad supone leídas las secciones 1.3 y 1.4 de Goldstein, que este programa todavía no tiene como paso. Se empieza por
-            Gelfand–Fomin para que la matemática llegue antes que la física.
-        - activity: variational.euler-equation
-        - activity: variational.several-functions-and-constraints
-          note: Último tramo de Gelfand–Fomin por ahora. Recién al terminarlo se abre Goldstein.
-        - activity: variational.hamilton-principle
-        - activity: variational.goldstein-constraints
-        - activity: variational.symmetries-and-energy
-        - activity: variational.noether-theorem
-          note: Texto propio. Cubre lo que las dos lecturas dejan para más adelante.
-        - activity: variational.unit-closing
-          optional: true
-      elaboration: [designed, researched, bibliography-selected]
+        - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: 'La mecánica, las ecuaciones diferenciales y los osciladores acoplados. Las preguntas que siguen son para hacerse de memoria: si una no sale, releé sólo lo que dice. No frenan nada.' }
+        - { target: concept:newtons-second-law, relation: review }
+        - { target: concept:differential-equations, relation: review }
+        - { target: activity:physics.newtons-laws, relation: review, note: '¿Cómo se mueve un bloque sobre una cuña que también resbala? Si no sale: Feynman I, 9 y 12.' }
+        - { target: activity:physics.momentum-conservation, relation: review, note: '¿Por qué las fuerzas internas no mueven el centro de masa? Si no sale: Feynman I, 10 y 18.' }
+        - { target: activity:physics.potential-energy-and-fields, relation: review, note: 'Con un dibujo de la energía potencial, ¿dónde hay equilibrio y dónde rebota la partícula? Si no sale: Feynman I, 13 y 14.' }
+        - { target: activity:math.integration-by-substitution-and-parts, relation: review, note: '¿Cómo se integra por partes, y qué les pasa a los extremos? Si no sale: Apostol I, 5.9.' }
+        - { target: activity:physics.rotation-in-space, relation: review, note: '¿Cuándo no apuntan igual el momento angular y la velocidad angular? Si no sale: Feynman I, 20.' }
+        - { target: activity:math.conics-and-planetary-motion, relation: review, note: '¿Por qué una fuerza central conserva el momento angular? Si no sale: Apostol I, 14.16, 14.17 y 14.20.' }
+      phases:
+        - id: choosing-coordinates
+          title: Elegir las coordenadas
+          outcome: Escribir las ecuaciones de un sistema atado sin calcular las fuerzas que lo atan.
+          objectives:
+            - Decir cuántas coordenadas necesita un sistema atado, y elegirlas.
+            - Escribir las ecuaciones de movimiento sin nombrar las fuerzas que sólo sostienen.
+            - Decir qué hay que suponer sobre las fuerzas de vínculo para poder ignorarlas.
+            - Decidir qué cambia en las ecuaciones cuando el soporte se mueve de una manera dada.
+          steps:
+            - activity: physics.newton-for-many-particles
+              note: Sirve para acostumbrarte al autor.
+            - activity: math.curvilinear-coordinates-and-matrices
+              note: '**Por qué cambiás de libro.** Empezás por la física, para saber qué falta. Marsden–Tromba entra enseguida porque, desde los vínculos, las coordenadas dejan de ser $x$, $y$, $z$.'
+            - activity: math.chain-rule-and-gradient
+            - activity: physics.constraints-and-lagrange-equations
+            - activity: physics.dissipation-function
+            - activity: physics.first-lagrangian-examples
+          closing: physics.crane-without-sway
+        - id: choosing-among-curves
+          title: Elegir entre todas las curvas
+          outcome: Pasar de «esto es mínimo» a una ecuación, y de una simetría a algo que se conserva.
+          objectives:
+            - Pasar de «esta integral es estacionaria» a una ecuación diferencial, y justificar cada paso.
+            - Decir qué mide un multiplicador en un problema concreto.
+            - Encontrar qué se conserva a partir de lo que no aparece en la integral, aunque la variable no sea el tiempo.
+            - Decidir si la función energía se conserva y, aparte, si es la energía.
+            - Reconocer un vínculo que no se puede sumar a la acción.
+          steps:
+            - activity: math.extremals-and-euler-equation
+              note: La matemática sale de Simmons. La mecánica vuelve cuando la ecuación de Euler está en la mano. **Por qué cambiás de libro.** La mecánica necesita el cálculo de variaciones y lo explica rápido. Simmons lo arma con calma y con problemas que se pueden dibujar.
+            - activity: math.lagrange-multipliers
+              note: Marsden–Tromba se mete en el medio para que los multiplicadores no aparezcan de la nada.
+            - activity: math.isoperimetric-problems
+            - activity: physics.from-euler-equation-to-motion
+            - activity: variational.hamilton-principle
+            - activity: variational.goldstein-constraints
+            - activity: variational.symmetries-and-energy
+            - activity: variational.noether-theorem
+            - activity: variational.unit-closing
+              optional: true
+            - activity: variational.functionals-and-first-variation
+              optional: true
+              note: '**Para ir más a fondo.** Si algún día tenés Gelfand y Fomin, los capítulos 1 y 2 tratan con todo el rigor el paso de una integral nula a un integrando nulo, y en qué sentido dos curvas están cerca. Agregan los extremos libres.'
+            - activity: variational.euler-equation
+              optional: true
+              note: Para ir más a fondo, con Gelfand y Fomin.
+            - activity: variational.several-functions-and-constraints
+              optional: true
+              note: Para ir más a fondo, con Gelfand y Fomin.
+          closing: physics.skipping-rope
+        - id: two-bodies
+          title: Dos cuerpos
+          outcome: Clasificar órbitas sin resolverlas, y decir qué las cambia.
+          objectives:
+            - Reducir dos cuerpos que sólo se atraen entre sí a un problema de una dimensión.
+            - Decidir con un dibujo si algo queda atrapado, choca o se escapa.
+            - Traducir una puntería y una velocidad lejanas en la distancia mínima de paso.
+            - Decir qué le hace a una órbita un cambio chico de velocidad, y cuándo se nota.
+          steps:
+            - activity: physics.two-bodies-and-effective-potential
+              note: '**Por qué no cambiás de libro.** La matemática que hace falta ya la leíste: derivadas parciales, la ecuación del oscilador y las cónicas. Los otros libros descansan.'
+            - activity: physics.virial-theorem
+            - activity: physics.orbit-equation-and-closed-orbits
+            - activity: physics.kepler-problem
+            - activity: physics.laplace-runge-lenz-vector
+            - activity: physics.scattering
+            - activity: physics.three-body-problem
+              optional: true
+          closing: physics.asteroid-on-its-way
+        - id: a-rotation-is-a-matrix
+          title: Girar es una matriz
+          outcome: Componer giros y describir lo que se ve desde algo que gira.
+          objectives:
+            - Decidir si una matriz es un giro, un giro con espejo o algo que deforma.
+            - Encontrar el eje y el ángulo de un giro del espacio a partir de su matriz.
+            - Decir cuándo importa el orden de dos giros.
+            - Pasar una velocidad de un sistema quieto a uno que gira, y volver.
+          steps:
+            - activity: math.linear-spaces-and-bases
+              note: '**Es la fase más larga, y casi la mitad es álgebra.** Si las matrices te quedaron cerca, esta lectura, la de proyecciones y la de determinantes se saltean. **Por qué cambiás de libro.** Apostol da la herramienta y la mecánica la usa enseguida. Son cambios seguidos, pero cada uno cierra algo: matrices antes de girar, determinantes antes de separar giros de reflejos, autovalores antes de buscar el eje.'
+            - activity: math.orthogonality-and-projections
+            - activity: math.linear-transformations
+            - activity: math.matrices-and-their-product
+            - activity: physics.rotation-as-a-matrix
+            - activity: math.determinants
+            - activity: physics.which-matrices-are-rotations
+            - activity: math.eigenvalues-and-eigenvectors
+            - activity: physics.finite-and-infinitesimal-rotations
+            - activity: physics.rotating-frames-and-coriolis
+          closing: physics.telescope-changing-target
+        - id: the-body-that-turns
+          title: El cuerpo que gira
+          outcome: Prever cómo se mueve un cuerpo rígido, y cuándo es estable.
+          objectives:
+            - Calcular el tensor de inercia de un cuerpo sencillo y elegir los ejes que lo simplifican.
+            - Decir cuándo el momento angular y el eje de giro no apuntan igual.
+            - Decidir si un giro libre alrededor de un eje principal es estable y, si no lo es, cuánto crece un error chico.
+            - Contar el mismo movimiento desde afuera y desde el cuerpo.
+          steps:
+            - activity: math.double-integrals
+              note: '**Por qué cambiás de libro.** Las integrales van antes porque el tensor de inercia es una integral de volumen.'
+            - activity: math.triple-integrals
+            - activity: math.change-of-variables-in-integrals
+            - activity: physics.inertia-tensor
+            - activity: math.diagonalizing-symmetric-matrices
+              note: El capítulo 5 de Apostol va después, cuando ya tenés una matriz simétrica en la mano y querés saber qué hacer con ella.
+            - activity: physics.principal-axes
+            - activity: physics.free-rigid-body
+            - activity: physics.heavy-top
+            - activity: physics.precession-in-the-sky-and-in-atoms
+              optional: true
+              note: La parte magnética vuelve en la etapa 3, con Feynman II.
+          closing: physics.phone-that-flips
+        - id: everything-vibrates-near-equilibrium
+          title: Todo vibra cerca del equilibrio
+          outcome: Encontrar los modos de cualquier sistema cerca del equilibrio.
+          objectives:
+            - Pasar de las energías cinética y potencial a las frecuencias, cerca de un equilibrio estable.
+            - Decir en qué sentido son independientes los modos, y qué hace que dejen de serlo.
+            - Interpretar un modo de frecuencia cero.
+            - Prever la respuesta de un sistema de dos masas con rozamiento a una fuerza que se repite.
+          steps:
+            - activity: math.second-derivatives-and-extrema
+              note: '**Por qué cambiás de libro.** Marsden–Tromba y Apostol entran una vez, al principio, para justificar la aproximación con la que arranca todo lo demás.'
+            - activity: math.quadratic-forms
+            - activity: physics.small-oscillations
+            - activity: physics.normal-modes-and-coordinates
+            - activity: physics.linear-triatomic-molecule
+            - activity: physics.forced-modes-and-damping
+            - activity: physics.beyond-small-oscillations
+              optional: true
+          closing: physics.skyscraper-and-steel-ball
+        - id: phase-space
+          title: El espacio de fases
+          outcome: Pasar de Lagrange a Hamilton y leer un movimiento como un dibujo.
+          objectives:
+            - Pasar de velocidades a momentos y decir de qué variables depende cada función.
+            - Leer en un dibujo del espacio de fases qué movimientos son posibles.
+            - Decir cuánto cambia la acción si se corre apenas el lugar o la hora de llegada.
+            - Usar una cantidad conservada para seguir un rayo de luz en un medio que cambia de a poco en una sola dirección.
+          steps:
+            - activity: physics.hamilton-equations
+            - activity: physics.cyclic-coordinates-and-routh
+            - activity: physics.hamilton-equations-from-the-action
+            - activity: physics.action-and-the-end-point
+              note: '**Por qué cambiás de libro.** Hasta acá las curvas comparadas empezaban y terminaban en los mismos puntos. Al final de esta fase eso deja de pedirse, y la fase 9 vive de ahí. Tong lo muestra en dos páginas.'
+            - activity: physics.abbreviated-action
+            - activity: physics.least-time-and-brachistochrone
+              note: Feynman 26 se adelanta desde la etapa 7, porque es el mismo principio con luz en vez de masa.
+          closing: physics.mirage-on-the-road
+        - id: changing-variables-without-breaking
+          title: Cambiar de variables sin romper nada
+          outcome: Reconocer qué cambios conservan la mecánica, y qué dejan igual.
+          objectives:
+            - Decidir si un cambio de coordenadas y momentos conserva la forma de las ecuaciones de Hamilton, sea cual sea el sistema.
+            - Decir qué movimiento genera una cantidad dada, y qué significa que se conserve.
+            - Decir qué le puede pasar a una nube de estados y qué no, si no hay rozamiento.
+            - Decidir si repetir muchas veces un mismo paso lineal mantiene todo acotado.
+          steps:
+            - activity: physics.canonical-transformations
+              note: '**Sin Goldstein, esta fase se reparte entre tres textos.** Cline casi no usa matrices acá, y mezcla los corchetes con la cuántica: dice que dos cantidades clásicas «no se pueden medir a la vez». En mecánica clásica eso no pasa. Por eso los corchetes van con Stewart y con Tong.'
+            - activity: physics.symplectic-condition
+              note: '**Por qué no hace falta más matemática.** Ya está: matrices y autovalores de Apostol II y jacobianos de Marsden–Tromba 6.2. Tenelos a mano para esta lectura y para la del teorema de Liouville.'
+            - activity: physics.poisson-brackets
+            - activity: physics.infinitesimal-canonical-transformations
+            - activity: physics.symmetry-groups-in-mechanics
+              optional: true
+              note: Los grupos vuelven con calma en la etapa 10.
+            - activity: physics.liouville-theorem
+          closing: physics.beam-that-resists-squeezing
+        - id: solving-without-following-the-motion
+          title: Resolver sin seguir el movimiento
+          outcome: Obtener las frecuencias de un sistema sin calcular su trayectoria.
+          objectives:
+            - Decir qué es la incógnita de la ecuación de Hamilton–Jacobi y de qué depende.
+            - Decidir si un problema se separa en las coordenadas elegidas.
+            - Obtener una frecuencia a partir de áreas en el espacio de fases, en un movimiento acotado.
+            - Decir qué tienen que cumplir dos frecuencias para que una órbita se cierre.
+          steps:
+            - activity: physics.hamilton-jacobi-equation
+              note: '**Por qué no cambiás de libro.** Es un solo argumento, de punta a punta, y toda su matemática ya apareció. Sin Goldstein, Stewart rehace Kepler después de Cline, y Tong entra en las tres últimas: Kepler con variables acción-ángulo se lee sólo ahí.'
+            - activity: physics.separation-of-variables
+            - activity: physics.kepler-with-hamilton-jacobi
+            - activity: physics.action-angle-with-one-frequency
+            - activity: physics.action-angle-with-several-frequencies
+            - activity: physics.kepler-with-action-angle
+          closing: physics.ice-cube-in-a-bowl
+      elaboration: [designed, researched, bibliography-selected, exercises-included]
       reviews:
         - reviewer: Agente revisor de física y matemática
           reviewedOn: "2026-12-23"
           note: Unidad de principios variacionales, antes de la ronda de correcciones. No tuvo acceso a los libros.
         - reviewer: Agente revisor de física y matemática
           reviewedOn: "2026-12-23"
-          note: Segunda lectura, sólo de las cinco deducciones agregadas en las correcciones.
+          note: Segunda lectura de esa unidad, sólo de las cinco deducciones agregadas en las correcciones.
         - reviewer: Agente revisor de fuentes y enseñanza
           reviewedOn: "2026-12-23"
           note: La misma unidad, antes de las correcciones. No rehízo las cuentas ni vio los libros.
+        - reviewer: Agente que recorrió el orden como quien estudia
+          reviewedOn: "2026-12-25"
+          note: El orden de las lecturas, antes de las correcciones. No es una persona experta, y nadie leyó el resultado corregido.
+        - reviewer: Agente revisor del contenido de la etapa
+          reviewedOn: "2026-12-25"
+          note: Leyó los puntos de las lecturas y de las fases, con Cline, Tong y Stewart abiertos y los otros libros de memoria. Pidió catorce correcciones, sobre todo en el camino gratis. No es una persona experta, y no volvió a leer lo corregido.
       verification:
         status: unverified
-        note: |
-          Sólo están escritos los pasos de la unidad de principios variacionales, que corresponden a los bloques 3 y 4 de la etapa, y del
-          bloque 4 sólo el capítulo 2 de Goldstein. El orden es un criterio de diseño, contrastado con el contenido de los dos libros.
+        note: 'Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden, las pistas de «Mirá bien» y lo que se puede saltear salen de títulos y de conocimiento general, salvo en las lecturas de la unidad de principios variacionales. Falta mirar con el libro abierto: que Goldstein 4.3 use determinantes y 4.6, autovalores; que Goldstein 4.6 se lea sin 4.5, y 8.5 y 8.6 sin 8.4; que Simmons § 67 muestre dónde se pasa de la integral al integrando, y que el § 68 use un multiplicador constante; que el apéndice B de Simmons llegue a las ecuaciones de Lagrange; que Goldstein 8.6 se siga con sólo Tong 4.7 antes; que en Goldstein 1.5 la disipación se lea sola; que Feynman I, 26 se lea sin 25 ni 27; que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que se saltea, y los capítulos de Feynman I del repaso, que se eligieron por el título. De Cline se leyó el texto por arriba, sin rehacer las cuentas. Goldstein quizá no divida por $2\pi$ en 10.6: es de memoria. Lo que hay que saber al terminar cada lectura lo escribió una IA, con Cline, Tong y Stewart abiertos; para Goldstein y los otros libros en papel sale de conocimiento general. Otra IA leyó esos puntos con los tres abiertos: odd/research/review-stage-2-content.md. Lo que se corrigió después no lo leyó nadie más. **Nadie comprobó** que esos puntos salgan también de Goldstein y de los otros libros en papel, ni qué dice Feynman I, 26 del espejismo.'
     - id: fields-and-fourier
       title: Campos, potenciales y Fourier
       summary: Electromagnetismo hasta Maxwell. Teoremas integrales, derivadas parciales, Green.
       purpose: 'Pensar con campos: reconstruir electricidad y magnetismo hasta Maxwell y estudiar en serio series de Fourier, ecuaciones en derivadas parciales y funciones de Green.'
-      whyHere: Después de una etapa muy formal conviene cambiar de fenómeno. Los teoremas integrales se repasan justo antes de Gauss y Ampère, y Olver aparece cuando la ecuación de Laplace ya planteó el problema.
+      whyHere: Después de una etapa muy formal conviene cambiar de fenómeno. Los teoremas que unen un borde con lo que pasa adentro van justo antes de las cargas quietas, que los usan enseguida. Las series de Fourier llegan cuando ya hay una ecuación que las pide, y la respuesta a una fuente puntual cierra la etapa, porque con ella se arma cualquier otra. También se lee acá la fuerza magnética con lagrangiano, que la etapa 2 dejó pendiente.
       resources:
         - edition: marsden-tromba-vector-calculus/sixth-english
-          parts: [ch04-s3, ch04-s4, ch07, ch08]
-          note: Poder pasar entre la forma integral y la diferencial de Maxwell. Campos vectoriales, divergencia y rotor; integrales de línea y superficie, Green, Stokes, Gauss.
-        - edition: griffiths-electrodynamics/fifth
-          parts: [ch01, ch02, ch03]
-          note: Primera pasada física. Vectores, electrostática, potenciales.
-        - edition: olver-pdes/springer-2014
-          parts: [ch01, ch02, ch03, ch04]
-          note: Teoría para la separación cartesiana de Griffiths 3. La esférica, con Legendre, llega con Olver 12 en la etapa 7. Ondas, series de Fourier, separación de variables.
-          skippable:
-            - { parts: [ch01, ch02], note: Alcanza con una lectura rápida. }
-        - edition: griffiths-electrodynamics/fifth
-          parts: [ch04, ch05, ch06, ch07]
-          note: Llegar a Maxwell. Medios, magnetostática, electrodinámica.
+          parts: [ch04-s3, ch04-s4, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch08-s1, ch08-s2, ch08-s3, ch08-s4]
+          note: Los teoremas de Green, Stokes y Gauss.
         - edition: feynman-lectures-2/english
-          parts: [ch15, ch19]
-          note: Otra mirada, con el formalismo fresco. El 15 es el potencial vector y el 19, la mínima acción.
-        - edition: olver-pdes/springer-2014
-          parts: [ch06, ch07]
-          note: Fuente puntual y respuesta; base de Zangwill y de la cuántica. Distribuciones, funciones de Green, transformada de Fourier.
+          parts: [ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch24, ch34, ch36]
+          note: 'Gratis. El hilo: del campo eléctrico a Maxwell. El 7 y el 12 son optativos; del 24, sólo el comienzo.'
+        - edition: halliday-resnick-krane-physics-2/fifth-english
+          parts: [ch25, ch26, ch27, ch29-s6, ch30, ch31-s1, ch31-s2, ch32, ch33, ch34, ch35, ch36-s1, ch36-s2, ch36-s3, ch36-s4]
+          note: Los fenómenos y los aparatos, antes de la teoría. En su lugar sirve Alonso–Finn II, por tema.
+        - edition: tong-electromagnetism/online
+          parts: [ch02-s2-1, ch02-s2-2, ch02-s2-3, ch02-s4, ch03-s2, ch03-s3, ch04-s3, ch04-s3-1, ch05-s5-1, ch07-s1, ch07-s2, ch07-s3, ch07-s3-1]
+          note: 'Gratis. Lo que Feynman cuenta, escrito como teoría: unicidad, potencial vector, campos en la materia.'
+        - edition: apostol-calculus-2/second
+          parts: [ch09-s1, ch09-s2, ch09-s4]
+          note: La ecuación de onda, resuelta en una línea.
+        - edition: simmons-differential-equations/third-english
+          parts: [s33, s34, s35, s36, s37, s38, ch06-appendix-a, s39, s40, s41, s42, s43, s45, ch08-appendix-a, s48, s49, s50, s52, s53]
+          note: Series de Fourier, calor, cuerda, Laplace.
+        - edition: skinner-mathematical-methods/online
+          parts: [ch01-s3, ch01-s4, ch03-s3, ch03-s3-1, ch04-s1, ch04-s2, ch04-s2-1, ch06, ch07-s1, ch07-s2, ch07-s3, ch07-s5, ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch09-s2-1, ch10-s1, ch10-s3, ch10-s4]
+          note: Gratis. Los polinomios de Legendre, distribuciones, funciones de Green, transformada de Fourier.
       prerequisites:
         - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: 'Derivadas parciales, integrales múltiples y álgebra lineal.' }
         - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: Ecuaciones diferenciales. }
@@ -382,183 +608,234 @@ route:
       elaboration: [designed, researched, bibliography-selected]
       verification:
         status: unverified
-        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+        note: Son las obras del plan de lectura de la etapa, con los capítulos y las secciones que usa. El orden lo propuso una IA y ninguna persona experta lo revisó. Las fases y sus problemas todavía no están escritos acá.
     - id: order-chaos-and-real-analysis
       title: Orden, caos y análisis real
       summary: Dinámica no lineal. Topología y funciones.
       purpose: Ver qué pasa cuando un sistema deja de ser integrable y hacer el primer bloque largo de matemática por sí misma.
-      whyHere: Goldstein 12 usa series de Fourier, ya vistas en la etapa 3. Strogatz es la lectura más amable del tramo y equilibra a Pugh. La pregunta «¿existe solución y es única?» da un motivo natural para el análisis riguroso.
+      whyHere: 'La etapa 2 resolvió los movimientos que se dejan resolver. Acá se pregunta qué hacen los demás, y mucho se contesta con un dibujo. La pregunta «¿existe solución y es única?» da un motivo natural para el análisis riguroso: cada teorema llega cuando hay algo que merece demostrarse. El final vuelve a la mecánica, a un empujón chico que dura mucho, y usa las series de Fourier de la etapa 3.'
       resources:
         - edition: strogatz-nonlinear-dynamics/third
-          parts: [ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12]
-          note: Bifurcaciones, plano de fases, Lorenz, mapas, fractales.
-        - edition: goldstein-classical-mechanics/third
-          parts: [ch11, ch12]
-          note: Caos hamiltoniano; qué sobrevive de la integrabilidad. Caos y perturbaciones canónicas.
-        - edition: pugh-real-mathematical-analysis/second
-          parts: [ch02, ch04]
-          note: '**Matemática por sí misma.** Base de las etapas 11 y 15. Topología y espacios de funciones.'
+          parts: [ch01, ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s6, ch03-s7, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch06-s1, ch06-s2, ch06-s6, ch06-s7, ch06-s8, ch07-s1, ch07-s2, ch07-s5, ch07-s6, ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch08-s5, ch08-s6, ch08-s7, ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch10-s1, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch10-s6, ch10-s7, ch11-s1, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch12-s1, ch12-s2, ch12-s3, ch12-s4, ch12-s5, ch13]
+          note: 'El hilo: bifurcaciones, caos, fractales. Son 28 de las 70 lecturas, y es el que conviene comprar. Si no lo tenés, cada fase dice qué leer gratis en su lugar.'
+        - edition: rothman-chaos-notes/mit-2022
+          parts: [l01, l02, l03, l04, l05, l08, l09, l10, l11, l15, l16, l19, l20, l21, l22, l23, l24, l25, l26, l27]
+          role: alternative
+          note: Gratis. Sin Strogatz, casi todo lo que él cuenta.
+        - edition: simmons-differential-equations/third-english
+          parts: [s33, s35, s36, s58, s59, s60, s61, s62, s63, s64, s69, s70]
+          note: El plano de fases, la estabilidad, los ciclos, el teorema de Picard, Fourier.
+        - edition: lebl-basic-analysis/online
+          parts: [ch00-s3-5, ch01-s1, ch01-s2, ch01-s4, ch02-s1, ch02-s3, ch02-s4, ch06-s1, ch06-s2, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch10-ex3-8, ch11-s6, ch11-s7]
+          note: Gratis. El análisis real de las fases 3 y 4.
         - edition: teschl-ode/preliminary
-          parts: [ch02, ch03-s1, ch03-s2, ch06]
-          note: Demostrar lo que Strogatz muestra. Existencia, sistemas lineales, sistemas dinámicos.
+          parts: [ch02-s1, ch02-s2, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch03-s1, ch03-s2, ch03-s4, ch03-s6, ch03-s7, ch06-s1, ch06-s2, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch07-s3, ch08-s1, ch08-s2, ch08-s4, ch08-s6, ch10-s2, ch11-s3, ch11-s4, ch11-s5]
+          note: Gratis. Las demostraciones.
+        - edition: goldstein-classical-mechanics/third
+          parts: [ch10-s6, ch10-s7, ch11-s1, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch11-s6, ch11-s7, ch11-s8, ch11-s9, ch12-s1, ch12-s2, ch12-s3, ch12-s4, ch12-s5]
+          role: alternative
+          note: Perturbaciones y caos sin rozamiento, en las fases 8 y 9, si lo compraste para la etapa 2. Esas dos fases tienen también un camino gratis.
+        - edition: stewart-classical-mechanics-notes/mit-2014
+          parts: [ch04-s6, ch05-s1, ch05-s2, ch05-s3, ch07-s1, ch07-s2, ch07-s4, ch07-s5, ch07-s6]
+          note: Gratis. Sin Goldstein, las perturbaciones. El capítulo 7 es para quien no tiene Strogatz.
+        - edition: tong-classical-dynamics/online
+          parts: [ch04-s5, ch04-s6]
+          note: Gratis. Sin Goldstein, las variables acción-ángulo y los invariantes adiabáticos.
+        - edition: sussman-wisdom-classical-mechanics/second
+          parts: [ch03-s6, ch03-s6-3, ch03-s6-4, ch04-s1, ch04-s4, ch04-s6]
+          note: Gratis. Sin Goldstein, el caos sin rozamiento.
+        - edition: cline-variational-principles/third
+          parts: [ch06-ex20, ch14-s12]
+          note: Gratis. Sin Goldstein, el péndulo con el soporte que sube y baja; sin Strogatz, el modelo de Kuramoto.
       prerequisites:
         - target: stage:physics-mathematics/analytical-mechanics
           relation: strict
-          note: Goldstein 8–10 y álgebra lineal.
+          note: Mecánica hamiltoniana, variables acción-ángulo y álgebra lineal.
           neededFor:
             - part:goldstein-classical-mechanics/third/ch12
+            - part:stewart-classical-mechanics-notes/mit-2014/ch05
+            - part:sussman-wisdom-classical-mechanics/second/ch03
+            - part:sussman-wisdom-classical-mechanics/second/ch04
         - target: stage:physics-mathematics/fields-and-fourier
           relation: strict
           note: Series de Fourier.
           neededFor:
             - part:goldstein-classical-mechanics/third/ch12
+            - part:stewart-classical-mechanics-notes/mit-2014/ch05
         - target: stage:physics-mathematics/reading-physics-again
           relation: strict
           note: Cálculo y demostraciones.
           neededFor:
-            - part:pugh-real-mathematical-analysis/second/ch02
-            - part:pugh-real-mathematical-analysis/second/ch04
+            - part:lebl-basic-analysis/online/ch06
+            - part:lebl-basic-analysis/online/ch07
       elaboration: [designed, researched, bibliography-selected]
       verification:
         status: unverified
-        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+        note: Son las obras del plan de lectura de la etapa, con los capítulos y las secciones que usa. El orden lo propuso una IA y ninguna persona experta lo revisó. Las fases y sus problemas todavía no están escritos acá.
     - id: heat-chance-and-classical-statistics
       title: Calor y azar
       summary: Termodinámica, estadística clásica. Probabilidad, inferencia.
       purpose: Entender la termodinámica como teoría axiomática, la probabilidad como matemática y la mecánica estadística como el puente entre ambas.
-      whyHere: El espacio de fases ya está (etapa 2), y la parte clásica no necesita cuántica. Leerla antes permite que los fallos clásicos motiven la etapa 6. La parte cuántica de Kardar espera a Shankar.
+      whyHere: El espacio de fases ya está (etapa 2), y la parte clásica no necesita cuántica. Leerla antes permite que los fallos clásicos motiven la etapa 6. La parte cuántica espera a esa etapa.
       resources:
         - edition: feynman-lectures-1/english
           parts: [ch39, ch40, ch41, ch42, ch43, ch44, ch45, ch46]
-          note: Intuición antes de los postulados. Teoría cinética y termodinámica.
-          verification:
-            status: unverified
-            note: La elección de los capítulos sale de sus títulos.
-        - edition: callen-thermodynamics/second
-          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10]
-          note: La formulación por postulados y la segunda ley en uso. Postulados, equilibrio, procesos reversibles y máquinas, Legendre, principios extremales, Maxwell, estabilidad, transiciones de fase.
-          skippable:
-            - { parts: [ch10], note: Es optativo. }
+          note: Abre cada tema. Son los capítulos que la etapa 1 salteó.
+        - edition: sears-salinger-statistical-thermodynamics/third-english
+          parts: [ch09, ch10, ch11, ch12]
+          note: Los gases y la primera manera de contar estados.
+        - edition: adkins-equilibrium-thermodynamics/third-english
+          parts: [ch01, ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch03, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s6, ch04-s7, ch04-s8, ch04-s9, ch05-s1, ch05-s2, ch05-s3, ch05-s4, ch05-s5, ch05-s6, ch06-s1, ch06-s2, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch08-s6, ch08-s8, ch08-s9, ch09-s1, ch09-s2, ch09-s3, ch10-s1, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch10-s6, ch10-s7, ch10-s8, ch10-s9, ch11-s1, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch12-s1, ch12-s2, ch12-s3]
+          note: El hilo de las fases 2 a 5.
+        - edition: zemansky-heat-and-thermodynamics/any
+          note: 'El laboratorio: con qué se mide todo esto. Se busca por tema, termómetros y termómetro de gas, y es optativo.'
+        - edition: simmons-differential-equations/third-english
+          parts: [s08, s09]
+          note: Una sola lectura, que explica qué es la temperatura para un matemático.
+        - edition: kardar-statistical-mechanics-notes/mit-2013
+          parts: [l04, l05, l06, l07, l08, l09, l10, l11, l17]
+          note: Gratis. De contar moléculas a la irreversibilidad y la condensación.
+        - edition: apostol-calculus-2/second
+          parts: [ch13, ch14]
+          note: La probabilidad.
         - edition: blitzstein-hwang-probability/second
-          parts: [ch01, ch02, ch03, ch04, ch05, ch07, ch10, ch11]
-          note: Probabilidad en serio, antes de los ensambles. Condicionamiento, variables aleatorias, esperanza, variables continuas, distribuciones conjuntas, teoremas límite, cadenas de Markov.
-          skippable:
-            - { parts: [ch01], note: Alcanza con una lectura rápida. }
-        - edition: kardar-statistical-physics-of-particles/cambridge-2007
-          parts: [ch01, ch02, ch03, ch04, ch05]
-          note: Teoría cinética, ensambles clásicos, partículas en interacción.
-          skippable:
-            - { parts: [ch01, ch02], note: Es un repaso. }
-        - edition: wasserman-all-of-statistics/springer
-          parts: [ch06, ch07, ch08, ch09, ch10, ch11]
-          note: 'Leer datos e incertidumbres: inferencia. Cierra la etapa, pero no la condiciona: podés leerlo cuando tengas datos que mirar.'
+          parts: [ch02-s3, ch02-s7, ch02-s8, ch11-s1, ch11-s2, ch11-s3, ch11-s4]
+          note: Gratis en línea. Condicionar para resolver, y cadenas de Markov.
+        - edition: orloff-kamrin-probability-and-statistics/mit-2022
+          parts: [l07b, l10a, l10b, l11, l12a, l12b, l13a, l13b, l14, l17a, l17b, l18, l19, l20, l22, l23a, l23b, l24, l26]
+          note: Gratis. Covarianza y, en la última fase, leer datos.
+        - edition: tong-statistical-physics/spanish
+          parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch02-s1, ch02-s2-1, ch02-s2-2, ch02-s2-3, ch02-s2-4, ch02-s3, ch02-s4, ch02-s5-1, ch02-s5-2, ch02-s5-3, ch02-s6, ch05-s1, ch05-s1-3]
+          note: Gratis y en castellano. Cómo sale todo eso de contar moléculas.
+        - edition: tong-classical-dynamics/online
+          parts: [ch04-s2]
+          note: Gratis. El teorema de Liouville y la recurrencia de Poincaré.
       prerequisites:
         - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Cálculo de varias variables y espacio de fases hamiltoniano. }
         - { target: stage:physics-mathematics/fields-and-fourier, relation: recommended, note: Fourier. }
       elaboration: [designed, researched, bibliography-selected]
       verification:
         status: unverified
-        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+        note: Son las obras del plan de lectura de la etapa, con los capítulos y las secciones que usa. El orden lo propuso una IA y ninguna persona experta lo revisó. Las fases y sus problemas todavía no están escritos acá.
     - id: quantum-mechanics
       title: Cuántica I
       summary: Formalismo, espín, interpretaciones. Álgebra lineal abstracta.
       purpose: Primera pasada amplia por la cuántica no relativista, con su álgebra lineal estudiada como matemática y sus problemas de interpretación planteados de frente.
-      whyHere: 'Ya están el hamiltoniano, los corchetes de Poisson, las ondas y Fourier. La electrodinámica avanzada no hace falta para los capítulos 1–17 de Shankar, y postergar la cuántica hasta terminarla sería una cadena artificial. La pasada no queda completa: radiación, dispersión y Dirac cierran en la etapa 8.'
+      whyHere: 'Ya están el hamiltoniano, los corchetes de Poisson, las ondas y Fourier, y la etapa 5 dejó tres cosas que la física clásica no explica: la luz encerrada, los gases de dos átomos y el cero absoluto. La electrodinámica avanzada no hace falta para empezar, y postergar la cuántica hasta terminarla sería una cadena artificial. **Conviene hacerla en dos tramos:** al terminar la fase 9, pasá a la etapa 7, hacela entera y volvé a la fase 10. La pasada no queda completa: los átomos con luz, la dispersión en tres dimensiones y la ecuación de Dirac llegan en la etapa 8.'
       resources:
+        - edition: halliday-resnick-krane-physics-2/fifth-english
+          parts: [ch45-s1, ch45-s2, ch45-s3, ch45-s4, ch45-s5, ch45-s6, ch46-s1, ch46-s2, ch46-s3, ch46-s7, ch48-s1, ch48-s2, ch48-s3, ch48-s4, ch48-s5, ch48-s6, ch50-s4]
+          note: 'Los experimentos: fotones, ondas de materia, átomos.'
         - edition: feynman-lectures-1/english
-          parts: [ch37, ch38]
-          note: El problema antes del formalismo. Comportamiento cuántico; ondas y partículas.
-          verification: { status: unverified, note: La elección de los capítulos sale de sus títulos. }
-        - edition: axler-linear-algebra-done-right/fourth
-          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch09]
-          note: '**Matemática por sí misma** y teorema espectral en dimensión finita.'
-          skippable:
-            - { parts: [ch01, ch02, ch03], note: Alcanza con una lectura rápida. }
+          parts: [ch37, ch38, ch41, ch42]
+          note: Los capítulos 37 y 38, y la luz de 41 y 42 que quedó pendiente.
+        - edition: zwiebach-quantum-physics-1/mit-2016
+          parts: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l20, l21, l22]
+          note: 'Gratis. El hilo de la física: ondas en una dimensión, el oscilador, las barreras y el hidrógeno.'
+        - edition: skinner-mathematical-methods/online
+          parts: [ch08-s1, ch08-s2]
+          note: Gratis. Un repaso de Fourier.
         - edition: simmons-differential-equations/third-english
-          parts: [ch05]
-          note: 'Soluciones en serie: el oscilador y el hidrógeno las usan.'
-        - edition: shankar-quantum-mechanics/second
-          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10]
-          note: Postulados, problemas en una dimensión, oscilador, integral de camino, varias partículas.
-          skippable:
-            - { parts: [ch02], note: Alcanza con una lectura rápida. }
-        - edition: shankar-quantum-mechanics/second
-          parts: [ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18]
-          note: 'Simetrías, momento angular, hidrógeno, espín, métodos aproximados. Del 18, sólo la parte que no usa electromagnetismo: perturbación dependiente del tiempo.'
-          verification:
-            status: unverified
-            note: 'El corte del capítulo 18 va por tema: no se confirmó en qué sección entra el campo electromagnético.'
-        - edition: kardar-statistical-physics-of-particles/cambridge-2007
-          parts: [ch06, ch07]
-          note: Estadística cuántica y gases ideales cuánticos.
-        - edition: norsen-foundations-of-quantum-mechanics/springer-2017
-          note: Medición, localidad, Bell y formulaciones alternativas. Se lee completo.
-          verification:
-            status: unverified
-            note: Se verificó el contenido, no la numeración.
+          parts: [s26, s28]
+          note: Las series de potencias, que el oscilador necesita.
+        - edition: zwiebach-quantum-physics-3/mit-2018
+          parts: [ch01, ch02, ch03, ch04, ch06, ch08]
+          note: Gratis. El hilo, en lo que no se resuelve exacto y en las partículas idénticas.
+        - edition: tong-topics-in-quantum-mechanics/online
+          parts: [ch02-s1-1, ch02-s1-2, ch02-s2-4, ch03-s1-6, ch03-s2-2, ch05-s1-3, ch05-s1-4, ch05-s1-5, ch05-s3, ch05-s4-1, ch05-s5-1, ch05-s5-2]
+          note: Gratis. Átomos con más de un electrón y, al final, qué dice todo esto del mundo.
+        - edition: axler-linear-algebra-done-right/fourth
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch09-sa, ch09-sb, ch09-sd]
+          note: Gratis, entero. El hilo de la matemática, en las fases 5, 7 y 11.
+        - edition: zwiebach-quantum-physics-2/mit-2013
+          parts: [ch01, ch02, ch04, ch05, ch06, ch07, ch08, ch09, ch10]
+          note: 'Gratis. El hilo de la física: espín, notación de Dirac, momento angular, entrelazamiento.'
+        - edition: feynman-lectures-2/english
+          parts: [ch15, ch35]
+          note: Gratis. Un campo que cambia algo donde vale cero, y la resonancia magnética.
+        - edition: littlejohn-quantum-mechanics-notes/berkeley-2021
+          parts: [l09, l12, l18]
+          note: Gratis. Giros, integral de caminos y suma de momentos angulares.
+        - edition: feynman-lectures-3/english
+          parts: [ch03, ch04]
+          note: Gratis. Amplitudes de probabilidad y partículas idénticas.
+        - edition: tong-statistical-physics/spanish
+          parts: [ch02-s1-1, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s6-1, ch03-s6-2, ch03-s6-3, ch03-s6-5]
+          note: Gratis y en castellano. La luz encerrada, los metales y el cero absoluto.
+        - edition: kardar-statistical-mechanics-notes/mit-2013
+          parts: [l21, l22, l23]
+          note: Gratis. Contar estados cuánticos.
+        - edition: goldstein-classical-mechanics/third
+          parts: [ch03-s9, ch09-s5, ch10-s6, ch12-s5]
+          role: alternative
+          note: 'Sólo si lo compraste para la etapa 2: secciones en repaso. Cada una tiene reemplazo gratis.'
+        - edition: cline-variational-principles/third
+          parts: [ch11-s8-4, ch15-s5-1]
+          note: Gratis. Lo mismo, en repaso, para quien fue con Cline.
+        - edition: stanford-encyclopedia-of-philosophy/online
+          note: 'Gratis. Tres entradas, sólo en la última fase: el teorema de Bell, el problema de la medición y una interpretación.'
+        - edition: zwiebach-mastering-quantum-mechanics/mit-press-2022
+          role: alternative
+          note: 'No hace falta: son las mismas notas de Zwiebach, terminadas y en papel. Si vas a comprar uno, que sea éste.'
       prerequisites:
         - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Formalismo hamiltoniano. }
         - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: Ecuaciones diferenciales. }
         - target: stage:physics-mathematics/heat-chance-and-classical-statistics
           relation: strict
-          note: Kardar 1–5.
+          note: La mecánica estadística clásica.
           neededFor:
-            - part:kardar-statistical-physics-of-particles/cambridge-2007/ch06
-            - part:kardar-statistical-physics-of-particles/cambridge-2007/ch07
+            - part:tong-statistical-physics/spanish/ch03
         - { target: stage:physics-mathematics/fields-and-fourier, relation: recommended, note: Transformada de Fourier. }
         - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: Ondas. }
       elaboration: [designed, researched, bibliography-selected]
       verification:
         status: unverified
-        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
+        note: Son las obras del plan de lectura de la etapa, con los capítulos y las secciones que usa. El orden lo propuso una IA y ninguna persona experta lo revisó. Las fases y sus problemas todavía no están escritos acá.
     - id: electrodynamics-and-optics
       title: Electrodinámica y óptica
       summary: Medios, ondas, luz. Variable compleja, funciones especiales.
       purpose: Subir el electromagnetismo a nivel de posgrado y seguir la luz desde Maxwell hasta la coherencia.
-      whyHere: 'Zangwill se dirige a quien ya hizo un primer curso serio: Griffiths y tu carrera cumplen ese papel. Variable compleja se repasa entre los campos estáticos y las ondas, justo antes de los medios dispersivos, que la usan.'
+      whyHere: 'Las ecuaciones de Maxwell ya están, desde la etapa 3: ahora se las sigue hasta la luz y dentro de la materia. La variable compleja va en dos partes, cada una pegada a su uso: los campos en un plano, la primera; por qué la materia contesta tarde, la segunda. No usa la cuántica, así que conviene leerla en la pausa de la etapa 6, al terminar su fase 9. La etapa 8 necesita las dos terminadas.'
       resources:
-        - edition: olver-pdes/springer-2014
-          parts: [ch11, ch12]
-          note: Funciones especiales donde nacen, con Legendre en la 12.2. Problemas en el plano y en tres dimensiones. La 11.3 repasa Simmons 5; la 12.7 repasa el hidrógeno.
-        - edition: zangwill-modern-electrodynamics/cambridge-2013
-          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13]
-          note: Multipolos, dieléctricos, Laplace y Poisson, materia magnética. El 1 trata índices, teorema de Helmholtz y funciones generalizadas.
-          attention:
-            - { parts: [ch04, ch06, ch07, ch08, ch11, ch12, ch13], note: Piden una lectura atenta. }
-          skippable:
-            - { parts: [ch01], note: Alcanza con una lectura rápida. }
-            - { parts: [ch02, ch03, ch05, ch09, ch10], note: Es un repaso. }
-        - edition: zill-shanahan-complex-analysis/third-english
-          parts: [ch01, ch02, ch03, ch04, ch05, ch06]
-          note: Repaso de funciones analíticas, Cauchy y residuos. La integración está en el 5 y los residuos, en el 6.
-          skippable:
-            - { parts: [ch01, ch02], note: Alcanza con una lectura rápida. }
-        - edition: zangwill-modern-electrodynamics/cambridge-2013
-          parts: [ch14, ch15, ch16, ch17, ch18, ch19]
-          note: Campos cuasiestáticos y generales, ondas en vacío y en medios, guías.
+        - edition: halliday-resnick-krane-physics-2/fifth-english
+          parts: [ch38-s3, ch38-s4, ch38-s5, ch38-s6, ch38-s7, ch40, ch41-s3, ch41-s5, ch41-s6, ch42, ch43-s1, ch43-s2, ch43-s3, ch43-s4, ch44-s4, ch44-s5]
+          note: Los aparatos y los experimentos de la óptica. Si te falta algo, Alonso–Finn II, por tema.
+        - edition: feynman-lectures-2/english
+          parts: [ch07, ch20, ch22, ch23, ch24, ch27]
+          note: Gratis. Ondas en el vacío, energía del campo, cavidades y guías.
+        - edition: fitzpatrick-classical-electromagnetism/texas-2014
+          parts: [ch01-s9, ch01-s10, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s6, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s6, ch06-s4, ch06-s5, ch06-s6, ch06-s7, ch06-s8, ch07-s9, ch07-s10, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch10-s6, ch10-s7, ch10-s8]
+          note: 'Gratis. El electromagnetismo de posgrado: cuerpos en un campo, guías, señales.'
         - edition: feynman-lectures-1/english
           parts: [ch26, ch27, ch28, ch29, ch30, ch31, ch32, ch33, ch34, ch35, ch36]
-          skippable: [{ parts: [ch35, ch36], note: 'Son optativos: la visión del color y sus mecanismos.' }]
-          note: Volver al fenómeno. Luz y óptica.
-          verification:
-            status: unverified
-            note: La elección de los capítulos sale de sus títulos.
-        - edition: hecht-optics/fifth
-          parts: [ch05, ch06, ch08, ch10, ch11, ch12]
-          note: Óptica geométrica, polarización, difracción, óptica de Fourier, coherencia.
-        - edition: hecht-optics/fifth
-          parts: [ch04, ch07, ch09]
-          role: reference
-          note: 'Son repaso de Zangwill y King: sólo si te hacen falta.'
+          note: El fenómeno, antes de la cuenta. El 35 y el 36 son optativos.
+        - edition: zill-shanahan-complex-analysis/third-english
+          parts: [ch01, ch02, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch04-s1, ch04-s2, ch04-s3, ch05-s1, ch05-s2, ch05-s3, ch05-s4, ch05-s5, ch06-s1, ch06-s2, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch06-s7, ch07-s1, ch07-s2, ch07-s5]
+          note: La variable compleja, en las fases 2 y 4.
+        - edition: peatross-ware-physics-of-light/byu-2015
+          parts: [ch00-s3, ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s6, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s6, ch04-s7, ch04-s8, ch05-s1, ch05-s2, ch05-s3, ch05-s4, ch06-s1, ch06-s2, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch06-s7, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch08-s5, ch08-sa, ch08-sb, ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch09-s7, ch09-s8, ch09-sa, ch10-s1, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch11-s1, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch11-s6, ch11-s7, ch12-s1, ch12-s2, ch12-s3, ch12-s4]
+          note: Gratis. El hilo de la óptica, desde la fase 5. Es el que conviene tener en papel, si querés uno.
+        - edition: tong-electromagnetism/online
+          parts: [ch07-s5, ch07-s5-4, ch07-s6-1, ch07-s6-2, ch07-s6-3]
+          note: Gratis. Por qué la materia tarda en contestar.
+        - edition: king-vibrations-and-waves/first
+          parts: [ch08]
+          note: En repaso.
+        - edition: simmons-differential-equations/third-english
+          parts: [s29, s30, s46, s47, ch08-appendix-b]
+          note: Las funciones de Bessel.
       prerequisites:
-        - { target: stage:physics-mathematics/fields-and-fourier, relation: strict, note: 'Griffiths 1–7, separación de variables y funciones de Green.' }
+        - { target: stage:physics-mathematics/fields-and-fourier, relation: strict, note: 'Maxwell, separación de variables y funciones de Green.' }
         - { target: stage:physics-mathematics/quantum-mechanics, relation: recommended, note: 'Axler, como madurez y no como herramienta.' }
       elaboration: [designed, researched, bibliography-selected]
+      verification:
+        status: unverified
+        note: Son las obras del plan de lectura de la etapa, con los capítulos y las secciones que usa. El orden lo propuso una IA y ninguna persona experta lo revisó. Las fases y sus problemas todavía no están escritos acá.
     - id: relativity-radiation-and-classical-fields
       title: Relatividad y campos
       summary: Radiación, campos, Dirac. Tensores.
       purpose: Unir mecánica y electromagnetismo en una teoría relativista de campos y completar la primera pasada cuántica con la luz y con Dirac.
-      whyHere: 'Es el punto donde tres hilos abiertos se cierran juntos: los capítulos pendientes de Goldstein, los de Zangwill y los de Shankar.'
+      whyHere: 'Es el punto donde tres hilos se juntan: la mecánica analítica de la etapa 2, la luz de la 7 y la cuántica de la 6.'
       resources:
         - edition: goldstein-classical-mechanics/third
           parts: [ch07]
@@ -584,9 +861,12 @@ route:
       prerequisites:
         - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Mecánica analítica. }
         - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: 'Potenciales y ondas. Para dispersión, también la integración en el plano complejo.' }
-        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Shankar 1–17 y la primera parte del 18. }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: 'La cuántica no relativista, con espín y perturbaciones.' }
         - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: El bloque de relatividad de Feynman I. }
       elaboration: [designed, researched, bibliography-selected]
+      verification:
+        status: unverified
+        note: 'Estas obras son las del mapa inicial. Hay un plan de lectura más nuevo, que usa primero tus libros y textos gratis y cambia varias de ellas. No consigas ninguna todavía: la lista se va a actualizar cuando se escriban las fases de esta etapa.'
     - id: general-relativity
       title: Relatividad general I
       summary: Curvatura, astrofísica. Geometría en uso.
@@ -614,7 +894,7 @@ route:
       title: Simetrías y cuántica II
       summary: Dispersión, átomos, información. Grupos y Lie.
       purpose: 'Estudiar los grupos como matemática y volver a la cuántica con más madurez: simetrías, dispersión general, radiación cuantizada, entrelazamiento, átomos.'
-      whyHere: 'Después de usar espín y momento angular en la etapa 6, la teoría de representaciones explica por qué eran así. Weinberg no repite a Shankar: cambia el punto de vista hacia las simetrías y prepara la teoría cuántica de campos.'
+      whyHere: 'Después de usar espín y momento angular en la etapa 6, la teoría de representaciones explica por qué eran así. Weinberg no repite la etapa 6: cambia el punto de vista hacia las simetrías y prepara la teoría cuántica de campos.'
       resources:
         - edition: artin-algebra/second
           parts: [ch02, ch06, ch07, ch10]
@@ -636,8 +916,8 @@ route:
           skippable:
             - { parts: [ch02], note: Alcanza con una lectura rápida. }
       prerequisites:
-        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: Shankar 1–17 y álgebra lineal. }
-        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict, note: 'El cierre de Shankar, 18–20.' }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: La cuántica no relativista y álgebra lineal. }
+        - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict, note: Dispersión y la ecuación de Dirac. }
         - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: recommended, note: Radiación clásica. }
       elaboration: [designed, researched, bibliography-selected]
     - id: modern-analysis
@@ -688,7 +968,7 @@ route:
           parts: [ch01, ch02, ch03, ch04]
           note: Langevin, Fokker–Planck, fluctuaciones, respuesta lineal.
           skippable:
-            - { parts: [ch01], note: 'Repasa Kardar, *Particles* 3.' }
+            - { parts: [ch01], note: Repasa la teoría cinética de la etapa 5. }
       prerequisites:
         - { target: stage:physics-mathematics/relativity-radiation-and-classical-fields, relation: strict, note: Cálculo tensorial y campos clásicos. }
         - { target: stage:physics-mathematics/heat-chance-and-classical-statistics, relation: strict, note: Teoría cinética. }
@@ -744,8 +1024,8 @@ route:
           parts: [ch12, ch13, ch17, ch19, ch20]
           note: Tres fenómenos colectivos completos. Efecto Hall cuántico, fase de Berry y topología, magnetismo, superconductividad.
       prerequisites:
-        - { target: stage:physics-mathematics/heat-chance-and-classical-statistics, relation: strict, note: 'Kardar, *Particles*.' }
-        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: 'Kardar, *Particles*, e integrales de camino de Shankar 8.' }
+        - { target: stage:physics-mathematics/heat-chance-and-classical-statistics, relation: strict, note: La mecánica estadística clásica. }
+        - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: La estadística cuántica y la integral de caminos. }
         - { target: stage:physics-mathematics/solids-molecules-and-nuclei, relation: strict, note: Sólidos. }
         - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: Residuos. }
         - { target: stage:physics-mathematics/modern-analysis, relation: recommended, note: Distribuciones. }

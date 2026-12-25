@@ -63,7 +63,7 @@ questions:
 
         $$\int_a^b (F_yh + F_{y'}h')\,dx = 0 .$$
 
-        El lema 4 de Gelfand–Fomin me da dos cosas: que $F_{y'}$ se puede derivar, y que su derivada es $F_y$. O sea, $F_y - \frac{d}{dx}F_{y'} = 0$. Si integrara por partes, estaría suponiendo la primera.
+        Integro por partes el segundo término, suponiendo que $F_{y'}$ se puede derivar. El borde se anula, y como $h$ es cualquiera queda $F_y - \frac{d}{dx}F_{y'} = 0$. El lema 4 de Gelfand–Fomin ahorra esa suposición: da a la vez que $F_{y'}$ es derivable y que su derivada es $F_y$.
       criteria:
         - description: 'justificaste el paso de la integral a la ecuación, con un lema o porque $h$ es cualquiera.'
           dimension: formal-understanding
@@ -165,7 +165,7 @@ questions:
         - "**Superficial:** «con velocidades no se puede»."
         - "Confundir «no holónomo» con «rueda»."
       followUps:
-        - Gelfand y Fomin dicen que el multiplicador funciona con condiciones que tienen derivadas. ¿Se equivocan?
+        - 'Si leíste a Gelfand y Fomin: dicen que el multiplicador funciona con condiciones que tienen derivadas. ¿Se equivocan?'
         - ¿Y un aro que baja rodando derecho por la pendiente?
         - ¿Qué medirías para decidir entre los dos métodos?
     verification:
@@ -284,8 +284,8 @@ oralGuide:
   conduct: |
     **Preparación.** Elegí cuatro o cinco preguntas. Un buen recorrido es empezar por `what-the-principle-says`, seguir con una
     demostración (`rebuild-euler` o `noether-hypotheses`), después `least-action` o `constraint-inside-the-action`, y terminar con
-    `arm-on-a-turning-pivot`, que no está resuelta en la unidad. Preguntá antes qué leyó: si salteó Goldstein 2.4 o la actividad de
-    Noether, no uses esas preguntas. Preguntá también si abrió las explicaciones de cada actividad: ahí están, por ejemplo, el oscilador
+    `arm-on-a-turning-pivot`, que no está resuelta en la unidad. Preguntá antes qué leyó: si salteó la lectura sobre
+    los multiplicadores o la de Noether, no uses esas preguntas. Preguntá también si abrió las explicaciones de cada actividad: ahí están, por ejemplo, el oscilador
     y el disco.
 
     **Durante.** Una pregunta por vez. Dejá pensar y dejá escribir. No confirmes ni corrijas hasta que la respuesta esté completa.
@@ -304,20 +304,21 @@ oralGuide:
 
     **Para discutir.** En `constraint-inside-the-action` conviene defender la propuesta equivocada y ver si la persona sostiene su posición.
 
-    **Lo que ya leyó.** Goldstein 1.3, 1.4 (supuestas por la unidad) y 2; Gelfand–Fomin, secciones 1 a 4, 6 a 9 y 12, y el texto propio
-    sobre Noether.
+    **Lo que ya leyó.** Simmons, § 66 a 68 y el apéndice B del capítulo 12; el texto propio sobre Noether, y uno de estos dos caminos:
+    Goldstein 1 y 2, o Tong 2.1 con partes de Cline 5.7, 6 y 7. Preguntá cuál, y no cites números del otro. Gelfand–Fomin, secciones 1 a 4, 6 a 9 y 12,
+    es optativo.
 
     **Lo que todavía no estudió, y no podés dar por sabido:**
 
     - el formalismo hamiltoniano, el espacio de fases y los corchetes de Poisson; $h$ es función de $q$, $\dot q$ y $t$, y no la llames
-      hamiltoniano;
+      hamiltoniano. Quien fue con Cline ya vio ese nombre, sin el método;
     - la segunda variación y las condiciones suficientes. Conoce el ejemplo del oscilador si abrió la explicación; el de la esfera y la prueba de que la
       braquistócrona es un mínimo, sólo si hizo ese ejercicio;
-    - la solución completa del problema de Kepler con el método de Goldstein 3; puede usar las leyes de Kepler como dato;
+    - la solución completa del problema de Kepler, que viene en la fase 3; puede usar las leyes de Kepler como dato;
     - Noether para campos, las integrales de camino y la relatividad;
     - los vínculos no lineales en las velocidades, y los nombres «vakonómico» o «Chetaev».
 
-    Gelfand–Fomin 5, 10 y 11, los circuitos de Goldstein 2.5 y los ejercicios eran optativos. Preguntá antes de usarlos.
+    También eran optativos los circuitos de Goldstein 2.5 y los ejercicios. Preguntá antes de usarlos.
   probes:
     - listenFor: Dice «mínimo» en lugar de «estacionario».
       ask: ¿Mínimo entre cuáles? ¿Cómo sabés que no hay otro camino vecino con menos acción?

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.newton-for-many-particles
+type: reading
+title: Una partícula y muchas partículas
+objectives:
+  - Explicar por qué las fuerzas internas no cambian el momento total, y qué más hay que pedirles para que tampoco cambien el momento angular.
+  - Separar el momento angular y la energía cinética de muchas partículas en lo que hace el centro de masa y lo que pasa alrededor de él.
+  - Decir cuándo una fuerza tiene energía potencial, y qué más hace falta para que la energía total se conserve.
+motivation: 'Newton, dicho con el idioma del libro. Fijate qué supone de las fuerzas internas. Del rotor alcanza con la idea: el tema llega en la etapa 3.'
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 1.1 y 1.2: una partícula, muchas partículas.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10]
+    note: '2.2 a 2.10: una partícula, muchas partículas.'
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch01-s1, ch01-s2]
+    role: alternative

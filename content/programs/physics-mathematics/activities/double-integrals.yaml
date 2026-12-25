@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.double-integrals
+type: reading
+title: Integrales dobles
+objectives:
+  - Decir qué suma una integral doble, y por qué se puede calcular con dos integrales de una variable.
+  - Describir una región de dos maneras y pasar de un orden de integración al otro, si la función es continua.
+  - Decidir en qué orden conviene integrar, y por qué.
+motivation: Sumar sobre una superficie, en el orden que convenga.
+skipIf: podés cambiar el orden de una integral doble.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch05-s1, ch05-s2, ch05-s3, ch05-s4]
+    note: 5.1–5.4, integrales dobles.

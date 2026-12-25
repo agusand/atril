@@ -29,7 +29,7 @@ Empezá por elegir el libro, acá abajo, y seguí con la [fase 1](#fase-1-elegir
 | Feynman I | Sí | La luz que elige el camino más rápido |
 | **Goldstein** | No | El hilo, en 44 de las 65 lecturas |
 | **Cline** | **Gratis** | El hilo, si no tenés Goldstein |
-| Tong, [*Classical Dynamics*](https://davidtong.org/teaching/classical-dynamics/) | **Gratis** | La lectura 51, para los dos caminos. Sin Goldstein, además, partes de las fases 2, 5, 8 y 9 |
+| Tong, [*Classical Dynamics*](https://davidtong.org/teaching/classical-dynamics/) | **Gratis** | La lectura 51, para los dos caminos. Sin Goldstein, además, partes de las fases 2, 5, 7, 8 y 9 |
 | Stewart, [notas de mecánica clásica del MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/) | **Gratis** | Sólo sin Goldstein: los giros como matrices, las transformaciones canónicas y Kepler, en las fases 4, 8 y 9 |
 | Gelfand y Fomin | No. No hace falta | Para ir más a fondo: los lemas demostrados, los extremos libres, qué quiere decir que dos curvas estén cerca |
 
@@ -274,8 +274,8 @@ La matemática sale de Simmons, que ya tenés. La mecánica vuelve cuando la ecu
 | 10 | **Simmons** cap. 12, apéndice B, el principio de Hamilton y sus consecuencias | Lo mismo | El puente: la ecuación de Euler, aplicada a un movimiento | No. Es corto |
 | 11 | **Goldstein** 2.1–2.3, principio de Hamilton | **Tong** 2.1, el principio de mínima acción; después, **Cline** 6.4 | La mecánica entera en una frase, ahora con varias coordenadas. Volvés a las ecuaciones de la fase 1 por otro camino | No. En Goldstein, la deducción del comienzo de 2.2, sí: es la del § 67 |
 | 12 | **Goldstein** 2.4, sistemas con vínculos. **La segunda mitad tiene un error**: mirá abajo | **Cline** 6.5.3 y 6.5.4; de 6.8, los ejemplos 6.4 y 6.12; de 6.9, el 6.16 | Los multiplicadores son las fuerzas de vínculo | No |
-| 13 | **Goldstein** 2.5–2.7, ventajas del método, simetrías y energía | **Cline** 7.2, 7.3 y 7.5 a 7.10: momento generalizado, simetrías, energía | Leer lo que se conserva sin resolver el movimiento | No. En Goldstein, los circuitos de 2.5, sí. En Cline, el ejemplo 7.1, que usa magnetismo, sí |
-| 14 | [El teorema de Noether, con todas sus hipótesis](../../../../content/programs/physics-mathematics/activities/noether-theorem.yaml), texto propio | Lo mismo | La versión completa. Los dos libros, en esta parte, cuentan un caso | No |
+| 13 | **Goldstein** 2.5–2.7, ventajas del método, simetrías y energía | **Cline** 7.2 a 7.10: momento generalizado, simetrías, energía | Leer lo que se conserva sin resolver el movimiento | No. En Goldstein, los circuitos de 2.5, sí. En Cline, los ejemplos 7.1, que usa magnetismo, y 7.4, sobre moléculas, sí |
+| 14 | [El teorema de Noether, con todas sus hipótesis](../../../../content/programs/physics-mathematics/activities/noether-theorem.yaml), texto propio | Lo mismo | La versión completa. En esta parte, los dos libros cuentan sólo algunos casos | No |
 
 **Por qué cambiás de libro.** La mecánica necesita el cálculo de variaciones y lo explica rápido. Simmons lo arma con calma y con problemas que se pueden dibujar. Marsden–Tromba se mete en el medio para que los multiplicadores no aparezcan de la nada.
 
@@ -287,9 +287,9 @@ La matemática sale de Simmons, que ya tenés. La mecánica vuelve cuando la ecu
 
 **Lectura 9, el § 68.** El multiplicador es un número, no una función. Preguntate por qué, y comparalo con la lectura 12.
 
-**Lectura 11, la acción.** Fijate si dice «mínimo» o «estacionario». No es un detalle.
+**Lectura 11, la acción.** Fijate si dice «mínimo» o «estacionario». No es un detalle. **Cline, en 6.4, promete de más:** el principio, como está escrito, pide fuerzas que deriven de un potencial y coordenadas independientes. No vale para cualquier vínculo.
 
-**Lectura 12, los multiplicadores.** Con vínculos que son una ecuación entre coordenadas, todo vale. Otra cosa es un vínculo que ata velocidades y no se puede integrar: marcá con qué argumento lo trata tu libro. **En Goldstein 2.4 esa deducción es incorrecta.** El texto cambió entre impresiones, así que el tuyo puede ser distinto. La [lectura guiada](../../../../content/programs/physics-mathematics/activities/goldstein-constraints.yaml) dice dónde falla y cómo se corrige.
+**Lectura 12, los multiplicadores.** Con vínculos que son una ecuación entre coordenadas, todo vale. Otra cosa es un vínculo que ata velocidades y no se puede integrar: marcá con qué argumento lo trata tu libro. Cline suma a la acción sólo los primeros, y ahí está bien. **En Goldstein 2.4 esa deducción es incorrecta.** El texto cambió entre impresiones, así que el tuyo puede ser distinto. La [lectura guiada](../../../../content/programs/physics-mathematics/activities/goldstein-constraints.yaml) dice dónde falla y cómo se corrige. Sirve por los dos caminos.
 
 **Lectura 13, la energía.** Hacé dos preguntas por separado: si la función energía se conserva y si es la energía.
 
@@ -432,6 +432,10 @@ Sí. La tensión crece con el cuadrado del ritmo y la estira: la panza crece. Po
 ### Qué buscar
 
 **Lectura 15, el potencial efectivo.** Dibujalo antes que el libro. Marcá en él los tres destinos posibles: chocar, quedar atrapado, irse. Después probá con una fuerza que caiga más rápido que la gravedad.
+
+**Lectura 16, el virial.** El ejemplo del gas usa el teorema de la divergencia, que es de la etapa 3. En un recipiente esférico sale sin él: la pared está siempre a distancia $R$ del centro, y $R\cdot4\pi R^2=3V$.
+
+**Lectura 17, las órbitas cerradas.** En 11.10, Cline pide un número entero para que la órbita se cierre. Alcanza con una fracción, como dijo en 11.7: si se acerca y se aleja cinco veces en tres vueltas, también se cierra.
 
 **Lectura 20, la dispersión.** Seguí con el dedo una sola partícula, desde su parámetro de impacto hasta su ángulo de salida. La sección eficaz es contar muchas de ésas.
 
@@ -885,11 +889,11 @@ Para la media vuelta, cualquier estimación entre 1,5 y 2,5 vueltas bien defendi
 
 </details>
 
-**Para ir más lejos.** Un satélite largo y fino se lanza girando alrededor de su eje largo, que es estable. Adentro tiene antenas flexibles que se doblan y se calientan. ¿Sigue siendo estable, con los años?
+**Para ir más lejos.** ¿Y si el teléfono fuera cuadrado, de 11 cm de lado y 8 mm de espesor? Lo tirás alrededor de una línea paralela a un borde, con el eje corrido 1°. ¿Da lo mismo hacia dónde está corrido?
 
 <details><summary>Adónde lleva</summary>
 
-No. Pierde energía, pero no momento angular. Con $L$ fijo, la energía $L^2/2I$ es mínima en el eje de mayor inercia: termina girando de través. Le pasó al primer satélite de Estados Unidos, el Explorer 1.
+No. Dos momentos de inercia son iguales, así que cualquier línea de la pantalla que pase por el centro es un eje principal. Si el error está dentro de la pantalla, no pasa nada. Si apunta hacia afuera de ella, el eje de giro se pasea por la pantalla unos 6° por vuelta. Crece parejo, no se multiplica: tarda unas 14 vueltas y media en apartarse 90°. El rectangular ya se apartó muchísimo en la primera.
 
 </details>
 
@@ -920,7 +924,7 @@ No. Pierde energía, pero no momento angular. Con $L$ fijo, la energía $L^2/2I$
 
 **Lectura 45, la molécula.** Antes de leer, adiviná los modos moviendo tres dedos. Uno tiene frecuencia cero. ¿Qué movimiento es?
 
-**Lectura 46, el rozamiento.** Fijate qué se le pide al rozamiento para que cada modo siga por su cuenta.
+**Lectura 46, el rozamiento.** Fijate qué se le pide al rozamiento para que cada modo siga por su cuenta. Cuando eso falla, Cline manda a resolver con números. Si la fuerza lleva un solo ritmo, no hace falta: probá con lo que ya hiciste para un solo oscilador empujado.
 
 ### Problema 6. El rascacielos y la bola de acero
 
@@ -1075,7 +1079,7 @@ A unos 3,6 cm: baja casi como la raíz de la masa. A media altura el edificio se
 |---|---|---|---|---|
 | 48 | **Goldstein** 8.1, transformación de Legendre y ecuaciones de Hamilton | **Cline** 8.2 y 8.3; de 8.5, los ejemplos 8.2 y 8.3 | Cambiar velocidades por momentos. Una ecuación de segundo orden se vuelve dos de primero | No |
 | 49 | **Goldstein** 8.2 y 8.3: coordenadas cíclicas, método de Routh | **Cline** 7.11, coordenadas cíclicas; después, 8.6, método de Routh | Lo que se conserva sale del problema y lo achica | El método de Routh, sí. Pero mirá un ejemplo |
-| 50 | **Goldstein** 8.5, las ecuaciones de Hamilton desde un principio variacional | **Cline** 9.2.1 y 9.2.2 | El principio de la fase 2, con el doble de variables. La fase 8 empieza en este punto | No. En Goldstein, la 8.4 queda para la etapa 8, con la relatividad |
+| 50 | **Goldstein** 8.5, las ecuaciones de Hamilton desde un principio variacional | **Tong** 4.1.5, el principio con posiciones y momentos; después, **Cline** 9.2.1 y 9.2.2, por arriba | El principio de la fase 2, con el doble de variables. La fase 8 empieza en este punto | No. En Goldstein, la 8.4 queda para la etapa 8, con la relatividad |
 | 51 | **Tong** 4.7, sólo las dos primeras páginas, hasta la ecuación de Hamilton–Jacobi | Lo mismo | Cuánto cambia la acción cuando se corre el punto de llegada, y cuándo se llega | No. Son dos páginas y sostienen la fase 9 |
 | 52 | **Goldstein** 8.6, principio de mínima acción | **Cline** 9.2.3, la acción abreviada | Una variación donde también cambia el tiempo. Con lo anterior fresco, se entiende qué queda fijo | No |
 | 53 | **Feynman I** 26, Óptica: el principio del tiempo mínimo; después, **Simmons** § 6, la braquistócrona, Fermat y los Bernoulli | Lo mismo | La luz también elige entre caminos. De ahí sacó Hamilton la idea de esta fase | Sí, si podés deducir la ley de la refracción buscando el camino más rápido |
@@ -1089,6 +1093,8 @@ A unos 3,6 cm: baja casi como la raíz de la masa. A media altura el edificio se
 **Lectura 48, las variables.** Escribí de qué variables depende cada función, en cada renglón. La mitad de los errores con Hamilton salen de derivar dejando fijo lo que no era.
 
 **Lectura 51, el punto de llegada.** Al mover el punto aparece una cantidad; al mover la hora, otra. Reconocelas: son el momento y, con signo cambiado, la función de Hamilton. **Ojo con las letras:** lo que Tong llama $W$ es la $S$ de Goldstein, de Cline y de Stewart.
+
+**Lectura 53, Feynman 26.** El título dice «tiempo mínimo». Preguntate si el camino de la luz es siempre el más rápido, y qué se puede asegurar.
 
 **Lectura 53, el § 6.** Seguí cómo un problema de una bolita se resuelve con una ley de la luz. Fijate qué pasa cuando las capas de aire se hacen infinitas.
 
@@ -1191,7 +1197,7 @@ $$c\,\Delta t=-\frac{\theta^2}2D+2\left(1{,}4\,\theta+\frac{\theta^3}{3\kappa}\r
 - **A primer orden se compensa.** Los costados quedan menos inclinados y el camino se acorta $2\theta\varepsilon\approx0{,}25$ mm. El arco va por aire de mayor índice y pierde lo mismo: $\kappa\varepsilon$ a lo largo de $2\theta/\kappa$ metros. Eso es ser estacionario.
 - **A segundo orden gana.** Las dos puntas del arco salen de la capa, y por encima de los 10 cm el índice ya no crece: ahí no se paga lo que se había contado. Se ahorra $\kappa\varepsilon^2/\theta\approx0{,}015$ mm. Los costados devuelven $\varepsilon^2\theta/1{,}4\approx0{,}002$ mm.
 
-Quedan **unos 0,013 mm menos**: hay un camino vecino más rápido. En cambio, si ondulás el rayo con ondas cortas, el tiempo sube, porque alargan el camino y el índice medio casi no cambia. No es mínimo ni máximo. Fermat, bien dicho, pide sólo que sea estacionario.
+Quedan **unos 0,013 mm menos**: hay un camino vecino más rápido. En cambio, si ondulás el rayo con ondas cortas, el tiempo sube, porque alargan el camino y el índice medio casi no cambia. No es mínimo ni máximo. Fermat, bien dicho, pide sólo que sea estacionario. «Tiempo mínimo», el título del capítulo de Feynman, promete un poco de más.
 
 *Control con la llegada.* Si el camión retrocede 1 m, el tiempo por cada camino crece en $-H/c=n_1\cos\theta/c$ por metro, el ángulo en la llegada. No hace falta buscar el rayo nuevo.
 
@@ -1244,7 +1250,7 @@ El índice crece hacia abajo y los rayos se curvan hacia abajo, como la Tierra. 
 | 56 | **Goldstein** 9.5, corchetes de Poisson | **Tong** 4.3, antes de 4.3.1 | Una operación que no depende de las variables elegidas. En la etapa 6 se vuelve un conmutador | No |
 | 57 | **Goldstein** 9.6 y 9.7: transformaciones infinitesimales, conservación, momento angular | **Stewart** 4.3; después, **Tong** 4.3.1, la parte del momento angular | Simetría y conservación, otra vez, en una línea. El momento angular genera los giros | No |
 | 58 | **Goldstein** 9.8, grupos de simetría | **Tong** 4.3.1, la parte del vector de Runge–Lenz | Por qué el vector de la lectura 19 no era una casualidad | Sí. Los grupos vuelven con calma en la etapa 10 |
-| 59 | **Goldstein** 9.9, teorema de Liouville | **Tong** 4.2, hasta 4.2.1, teorema de Liouville | El volumen en el espacio de fases no cambia. Es la puerta a la mecánica estadística, en la etapa 5 | No |
+| 59 | **Goldstein** 9.9, teorema de Liouville | **Tong** 4.2 y 4.2.1: el teorema de Liouville y su ecuación. Pará antes de 4.2.2 | El volumen en el espacio de fases no cambia. Es la puerta a la mecánica estadística, en la etapa 5 | No |
 
 **Sin Goldstein, esta fase se reparte entre tres textos.** Cline casi no usa matrices acá, y mezcla los corchetes con la cuántica: dice que dos cantidades clásicas «no se pueden medir a la vez». En mecánica clásica eso no pasa. Por eso los corchetes van con Stewart y con Tong.
 
@@ -1376,6 +1382,8 @@ Un cuidado más: con lentes imperfectas, que no son lineales, el área se conser
 
 Si empezaste la repetición en otro lugar de la fila, tu matriz es distinta, pero la traza y la conclusión son las mismas. Si tomaste el haz que entra a mitad de un tramo, el máximo cambia: el enunciado lo hace entrar justo antes de una lente que enfoca en horizontal. Si diste anchos completos, son el doble.
 
+Si en el punto 5 contestaste con el enfriamiento estocástico, que cuenta Tong, está bien. No contradice a Liouville: aprovecha que el haz son puntos sueltos, y mueve los huecos entre ellos.
+
 **Errores habituales.** Multiplicar las matrices en el orden en que aparecen: la primera que actúa va a la derecha. Creer que con determinante 1 alcanza para que nada crezca. Confundir área conservada con forma conservada. Decir que Liouville prohíbe enfocar.
 
 </details>
@@ -1395,7 +1403,7 @@ Existe: intercambiar $(x,p_x)$ con $(y,p_y)$ cumple la condición simpléctica. 
 - Decir qué es la incógnita de la ecuación de Hamilton–Jacobi y de qué depende.
 - Decidir si un problema se separa en las coordenadas elegidas.
 - Obtener una frecuencia a partir de áreas en el espacio de fases, en un movimiento acotado.
-- Decidir si una órbita con dos frecuencias se cierra.
+- Decir qué tienen que cumplir dos frecuencias para que una órbita se cierre.
 
 | N.º | Con Goldstein | Sin Goldstein | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -1415,6 +1423,10 @@ Existe: intercambiar $(x,p_x)$ con $(y,p_y)$ cumple la condición simpléctica. 
 **Lectura 60, la incógnita.** Es una función de las coordenadas y del tiempo. Relacionala con la lectura 51: es la acción, vista como función del punto de llegada. **Ojo con los nombres:** «función característica» de Goldstein, Cline y Stewart es, en Tong, «función principal».
 
 **Lectura 63, el área.** Dibujá la curva cerrada en el espacio de fases y sombreá el área. Después seguí cómo una derivada de esa área da el período, sin resolver el movimiento.
+
+**Lectura 64, cuándo se repite.** Ni Cline ni Tong lo dicen ahí. El movimiento se repite sólo si los cocientes entre las frecuencias son fracciones. Si no, vuelve a pasar tan cerca como quieras de donde estuvo, sin repetirse.
+
+**Lectura 65, las órbitas cerradas.** Al final, Tong dice que sólo el potencial $1/r$ las da. Falta el resorte, que también las cierra todas.
 
 **Ojo con un $2\pi$.** Cline y Tong dividen el área por $2\pi$, y la derivada da la frecuencia angular $\omega$. Goldstein y Stewart no dividen, y les da la cantidad de vueltas por segundo. Stewart, encima, la llama $\omega$. Si comparás dos libros, esa es la diferencia.
 

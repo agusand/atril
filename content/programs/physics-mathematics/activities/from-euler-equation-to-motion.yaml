@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.from-euler-equation-to-motion
+type: reading
+title: El principio de Hamilton y sus consecuencias
+objectives:
+  - Decir qué integral es estacionaria en el movimiento de una partícula con energía potencial, y con qué movimientos se la compara.
+  - Pasar de esa integral a la ley de Newton.
+  - Decir qué ventaja tiene una ley que no nombra coordenadas.
+motivation: 'El puente: la ecuación de Euler, aplicada a un movimiento. Es corto.'
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [ch12-appendix-b]
+    note: Cap. 12, apéndice B, el principio de Hamilton y sus consecuencias.
+concepts:
+  - { concept: hamiltons-principle, treatments: [intuitive] }

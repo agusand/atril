@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.action-angle-with-one-frequency
+type: reading
+title: Variables acción-ángulo con un grado de libertad
+objectives:
+  - Señalar en el espacio de fases qué es la variable de acción, y decir por qué no cambia durante el movimiento.
+  - Explicar por qué derivar la energía respecto de la acción da un ritmo.
+  - Decir cómo avanza el ángulo que la acompaña, aunque el movimiento no sea parejo.
+  - Decir qué se le pide a un movimiento para poder usar estas variables.
+motivation: Un área en el espacio de fases da la frecuencia.
+instructions: '**Si vas con Goldstein,** en lugar de Cline y Tong leé 10.6, variables acción-ángulo con un grado de libertad.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch15-s5-1]
+    note: 15.5.1, hasta el final del oscilador.
+    attention:
+      - { note: Dibujá la curva cerrada en el espacio de fases y sombreá el área. }
+      - { note: 'Después seguí cómo una derivada de esa área da el período, sin resolver el movimiento.' }
+      - { note: '**Ojo con un $2\pi$.** Cline y Tong dividen el área por $2\pi$, y la derivada da la frecuencia angular $\omega$. Goldstein y Stewart no dividen, y les da la cantidad de vueltas por segundo. Stewart, encima, la llama $\omega$. Si comparás dos libros, esa es la diferencia.' }
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s5-3]
+    note: Después, 4.5.3.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch10-s6]
+    role: alternative

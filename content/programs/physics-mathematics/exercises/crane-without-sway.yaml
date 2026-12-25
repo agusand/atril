@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.crane-without-sway
+title: La grúa que frena sin que la carga se hamaque
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 4 y 6 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  En un galpón, un carro corre por un riel recto y horizontal pegado al techo. De él cuelga una carga de 2 toneladas. Desde el carro hasta el centro de la carga hay 10 m de cable.
+
+  Carro y carga vienen juntos a 2 m/s: la carga cuelga vertical, sin hamacarse. Hay que detenerse con la carga quieta, justo debajo del carro. Un motor obliga al carro a moverse como diga el programa, tire lo que tire la carga.
+
+  Tratá la carga como un punto y el cable como una barra sin peso que no se estira. Todo ocurre en el plano vertical del riel, sin aire. Tomá $g=9{,}8\ \mathrm{m/s^2}$.
+
+  1. ¿Cuántas coordenadas hacen falta? Escribí la ecuación de movimiento para un movimiento cualquiera del carro, sin calcular cuánto tira el cable. ¿Qué supusiste sobre esa fuerza?
+  2. El carro se clava de golpe. ¿Hasta qué ángulo sube la carga? ¿Cuánto se adelanta?
+  3. Ahora el carro frena parejo, con una desaceleración constante, hasta detenerse. ¿Cuánto queda hamacándose la carga, según lo que dure la frenada? ¿Cuál es la frenada pareja más corta que la deja quieta, y cuántos metros ocupa?
+  4. Otro carro tiene un freno que sólo sabe hacer dos cosas: sacarle 1 m/s de velocidad por segundo, o nada. Encontrá una manera de usarlo que deje la carga quieta en menos tiempo que la del punto 3. Después, controlá las dos maneras: ¿qué pasa si el programa se hizo para 10 m y en realidad hay 11?
+  5. La carga venía con energía de movimiento y terminó quieta, a la misma altura. ¿Quién se llevó esa energía, y cuánta es? ¿Contradice lo que supusiste en el punto 1?
+prerequisites:
+  - { target: activity:physics.constraints-and-lagrange-equations, relation: strict, note: "Los vínculos, d'Alembert y las ecuaciones de Lagrange, con un soporte que se mueve." }
+  - { target: activity:physics.first-lagrangian-examples, relation: strict, note: 'Las ecuaciones de Lagrange, con un soporte que se mueve.' }
+  - { target: activity:physics.forced-oscillations, relation: strict, note: El oscilador empujado. }
+  - { target: activity:physics.transients, relation: strict, note: Los transitorios. }
+  - { target: activity:physics.work-and-potential-energy, relation: strict, note: La energía. }
+hints:
+  - Escribí la posición de la carga vista desde el galpón, no desde el carro. ¿Qué es incógnita ahí, y qué es dato?
+  - Mientras el carro frena parejo, ¿alrededor de qué ángulo se hamaca la carga? Pensá en qué posición quedaría colgada si la frenada no terminara nunca.
+  - 'Dibujá el estado como un punto del plano: ángulo en un eje, velocidad angular dividida por $\omega$ en el otro. Con el freno puesto gira alrededor de un centro; con el freno suelto, alrededor de otro. ¿Cómo hacés para que termine en el origen?'
+solution:
+  answer: Clavarlo deja la carga subiendo hasta 11,6°. Una frenada pareja que dure justo un vaivén del péndulo, 6,3 s y 6,3 m, la deja quieta. Con el freno de 1 m/s², dos toques de 1 s separados de comienzo a comienzo por medio vaivén tardan 4,2 s.
+  reasoning: |
+    **1. La ecuación.** Alcanza una coordenada: el ángulo $\theta$ del cable con la vertical, positivo hacia adelante. La posición $X(t)$ del carro es un dato. La carga está en $(X+\ell\sin\theta,\ -\ell\cos\theta)$, y
+
+    $$L=\tfrac m2\left(\dot X^2+2\ell\dot X\dot\theta\cos\theta+\ell^2\dot\theta^2\right)+mg\ell\cos\theta.$$
+
+    La ecuación de Lagrange da
+
+    $$\ell\ddot\theta+g\sin\theta=-\ddot X\cos\theta.$$
+
+    Sólo entra la aceleración del carro, no su velocidad. La masa desaparece.
+
+    Se supuso que el cable no trabaja en un desplazamiento virtual: con el tiempo congelado, el carro está quieto, la carga sólo puede correrse sobre un arco, y el cable tira perpendicular a ese arco.
+
+    Para ángulos chicos, con $a=-\ddot X$ y $\omega=\sqrt{g/\ell}\approx0{,}990\ \mathrm{s^{-1}}$,
+
+    $$\ddot\theta+\omega^2\theta=\frac a\ell.$$
+
+    El vaivén dura $T=2\pi/\omega\approx6{,}35$ s.
+
+    **2. De golpe.** El carro queda quieto y la carga sigue a 2 m/s. Se conserva su energía: sube $v^2/2g\approx0{,}204$ m, así que $1-\cos\theta=0{,}0204$ y $\theta\approx$ **11,6°**. Se adelanta $\ell\sin\theta\approx2{,}0$ m.
+
+    **3. Frenada pareja.** Si dura $t_f$, $a=v/t_f$. La carga arranca en $\theta=0$, quieta respecto del carro:
+
+    $$\theta(t)=\frac ag\,(1-\cos\omega t).$$
+
+    Se hamaca alrededor de $a/g$, hacia **adelante**. Cuando el carro se detiene, sigue con la amplitud
+
+    $$A=\frac{2v}{g\,t_f}\left|\sin\frac{\omega t_f}2\right|.$$
+
+    Queda quieta si $t_f$ es un número entero de vaivenes. El más corto es $t_f=T\approx$ **6,35 s**. Con $a\approx0{,}315\ \mathrm{m/s^2}$, el carro recorre $\tfrac12vt_f\approx$ **6,35 m**. En el camino la carga llega a adelantarse $2a/g$, unos 3,7°.
+
+    No alcanza con frenar despacio. Una frenada de 9,5 s, un vaivén y medio, deja 2,5° de hamaca.
+
+    **4. Dos toques.** Hacen falta 2 s de freno en total. Todos juntos dejan 9,8° de hamaca. Partilos en dos toques de 1 s. Cada uno, solo, dejaría la misma oscilación. Si el segundo empieza **medio vaivén después** que el primero, su oscilación es la opuesta y las dos se cancelan.
+
+    Freno de 0 a 1 s; suelto hasta 3,17 s; freno de 3,17 a 4,17 s. Son **4,17 s** y 4,17 m. La carga se aparta como mucho $\dfrac{2a}g\sin\dfrac{\omega\cdot1\ \text{s}}2\approx5{,}6°$.
+
+    *Otra manera.* En el plano de la pista 3, cada toque es un giro de 57° alrededor de $a/g$, y el tramo suelto, un giro alrededor del origen. El dibujo es simétrico y vuelve al origen. En general, sirve cualquier programa que quite 2 m/s y cumpla
+
+    $$\int a(t)\cos\omega t\,dt=\int a(t)\sin\omega t\,dt=0.$$
+
+    *¿Se puede en menos?* No, con este freno y ángulos chicos. Contá el tiempo desde la mitad de la maniobra. Lo que más ayuda a anular la integral del coseno es frenar en las dos puntas, donde el coseno es más chico. Si dura menos de 4,17 s, ni así alcanza: queda positiva.
+
+    *Con 11 m.* La frecuencia verdadera es $\omega'\approx0{,}944\ \mathrm{s^{-1}}$ y los tiempos ya no calzan.
+
+    | Manera | Duración | Queda hamacándose |
+    |---|---|---|
+    | Pareja | 6,35 s | 0,53°, unos 10 cm hacia cada lado |
+    | Dos toques | 4,17 s | 0,78°, unos 15 cm hacia cada lado |
+
+    Sigue siendo muchísimo mejor que el golpe. Pero la manera rápida perdona menos.
+
+    **5. La energía.** Eran $\tfrac12mv^2=$ **4 000 J**. Se los llevó el carro, a través del cable, y terminaron como calor en el freno o de vuelta en el motor. Mientras frena, la carga va adelantada: el cable tira de ella hacia atrás y del carro hacia adelante. El freno tiene que detener a los dos.
+
+    No hay contradicción. El trabajo que se supuso nulo es el **virtual**, con el carro congelado. En el movimiento real el carro avanza, el arco se corre y el cable sí trabaja: en total, $-4\,000$ J sobre la carga.
+
+    **Qué se dejó afuera.** Usar $\sin\theta\approx\theta$: con 5,6°, el vaivén se alarga $\theta^2/16$, seis partes en diez mil. El cable real pesa y se estira, y el aire frena un poco.
+
+    **Control.** Un programa integró la ecuación completa, sin ángulos chicos: quedan 0,002° en la frenada pareja y 0,009° con los dos toques. Con 11 m, los valores de la tabla. También sumó el trabajo del cable: $-2{,}00$ J por kilo, o sea $-4\,000$ J.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: el argumento sobre si se puede tardar menos, en el punto 4, y la respuesta de «para ir más lejos».'
+criteria:
+  - { description: 'el movimiento del carro tratado como dato, no como otra incógnita' }
+  - { description: 'la hipótesis sobre el cable dicha con la palabra «virtual», o con la misma idea' }
+  - { description: 'la carga adelantándose al frenar, no atrasándose' }
+  - { description: 'una razón para el momento del segundo toque, no sólo el número' }
+  - { description: las dos maneras comparadas por tiempo y por cuánto perdonan }
+  - { description: 'En el punto 4 hay muchas respuestas. Más toques, repartidos de otro modo, también sirven. Para comprobar la tuya, usá las dos integrales. Si en el punto 3 dijiste que cualquier cantidad entera de vaivenes sirve, está completo: el más corto es uno.' }
+frequentMistakes:
+  - Agregar la tensión del cable a la ecuación de Lagrange.
+  - Tomar la velocidad del carro como si inclinara el cable.
+  - Usar la frecuencia en vueltas por segundo dentro del coseno.
+  - Creer que cuanto más suave, mejor, dure lo que dure.
+further:
+  question: 'Mientras el carro frena, además suben la carga: el cable se acorta de a poco. ¿Se conserva lo que quedaba de hamaca, crece o se achica? Miralo en grados y también en centímetros. Escribí la ecuación con $\ell(t)$ dado y mirá qué término nuevo aparece.'
+  answer: |
+    Aparece $2\dot\ell\dot\theta/\ell$, que al acortar el cable empuja en el sentido del movimiento: **en grados, crece**. Es lo que hace quien se hamaca parándose en el punto más bajo.
+
+    **En centímetros, si el cable se acorta despacio, se achica un poco.** El ángulo va como $\ell^{-3/4}$ y lo que se aparta de costado, como $\ell^{1/4}$. Con el cable a la mitad, el ángulo se multiplica por 1,68 y el apartamiento por 0,84. Un programa que acortó el cable de 10 m a 5 en diez minutos dio lo mismo. De dónde salen esas potencias lo vas a poder contestar con las áreas de la fase 9.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

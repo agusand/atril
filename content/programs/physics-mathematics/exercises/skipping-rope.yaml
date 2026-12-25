@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.skipping-rope
+title: La forma de una soga de saltar
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 2. Es una estimación: nadie lo probó.'
+statement: |
+  Dos personas hacen girar una soga de saltar. Las manos sostienen las puntas quietas, a la misma altura y a 3 m una de otra: la recta entre ellas es el eje de giro. La soga mide 3,3 m, no se estira y pesa lo mismo en toda su extensión, 80 g por metro. Da 2 vueltas por segundo.
+
+  Una vez que tomó su forma, la soga entera está en un plano que gira parejo. Despreciá su peso y el aire. Llamá $x$ a la distancia a lo largo del eje e $y(x)$ a la distancia de la soga al eje.
+
+  1. Compará todas las curvas de 3,3 m que unen las manos y giran con ese ritmo. Según el principio de Hamilton, ¿qué integral tiene que ser estacionaria? Escribila con su condición y su multiplicador.
+  2. La $x$ no aparece. ¿Qué se conserva a lo largo de la soga? ¿Qué mide el multiplicador? ¿Dónde tira más la soga, en las manos o en la panza, y cuál es la diferencia? Controlalo con las fuerzas sobre un pedacito.
+  3. Suponé que la panza es chica comparada con los 3 m. ¿Qué curva es? ¿Cuánto mide la panza, y cuánto tira la soga en el medio y en las manos?
+  4. Duplican el ritmo sin mover las manos. ¿Qué cambia en la forma y qué cambia en la fuerza? Contestá sin suponer panza chica. ¿Era razonable despreciar el peso?
+  5. Con la misma soga y el mismo ritmo, ¿hay otras formas que cumplan la condición del punto 1? Con panza chica, ¿la forma del punto 3 hace máxima la integral, la hace mínima o ninguna de las dos? ¿Y las otras?
+prerequisites:
+  - { target: activity:math.extremals-and-euler-equation, relation: strict, note: La ecuación de Euler. }
+  - { target: activity:math.isoperimetric-problems, relation: strict, note: Los problemas isoperimétricos. }
+  - { target: activity:math.lagrange-multipliers, relation: strict, note: Los multiplicadores. }
+  - { target: activity:variational.goldstein-constraints, relation: strict, note: Los multiplicadores. }
+  - { target: activity:physics.from-euler-equation-to-motion, relation: strict, note: El principio de Hamilton. }
+  - { target: activity:variational.hamilton-principle, relation: strict, note: El principio de Hamilton. }
+  - { target: activity:variational.symmetries-and-energy, relation: strict, note: Lo que se conserva cuando falta una variable. }
+  - { target: activity:variational.noether-theorem, relation: strict, note: Lo que se conserva cuando falta una variable. }
+  - { target: activity:math.taylor-polynomials, relation: strict, note: La aproximación de Taylor. }
+  - { target: activity:physics.standing-waves, relation: strict, note: Los modos de una cuerda. }
+hints:
+  - ¿Qué energía tiene un pedacito de soga de largo $ds$ a distancia $y$ del eje? ¿Hay alguna energía potencial?
+  - En mecánica, si el tiempo no aparece, hay una combinación de $L$ y sus derivadas que no cambia. Acá la variable es $x$. Escribí la misma combinación y dibujá el ángulo de la soga con el eje.
+  - 'Con panza chica podés olvidar el cuadrado de la pendiente al buscar la curva. No lo olvides al calcular el largo: es lo único que distingue 3,3 m de 3.'
+solution:
+  answer: 'La soga tira más en las manos y menos en la panza. Lo que no cambia es la parte de esa fuerza que va a lo largo del eje. Con panza chica la curva es medio seno: 60 cm de panza, 11,5 N en el medio y 13,8 N en las manos. Girar más rápido no cambia la forma.'
+  reasoning: |
+    **1. La integral.** El giro está dado; lo que se compara son formas. Un pedacito $ds$ va a velocidad $\omega y$ y no hay energía potencial: el lagrangiano es la energía cinética. Con largo fijo, hay que hacer estacionaria
+
+    $$\int_0^D\left(\tfrac12\mu\omega^2y^2-\lambda\right)\sqrt{1+y'^2}\,dx,\qquad\text{con}\quad\int_0^D\sqrt{1+y'^2}\,dx=\mathcal L.$$
+
+    El multiplicador $\lambda$ es un número: hay una sola condición, sobre toda la soga.
+
+    **2. Lo que se conserva.** Llamá $F$ al integrando. Como $x$ no aparece, $F-y'\,\partial F/\partial y'$ es constante:
+
+    $$\frac{\lambda-\tfrac12\mu\omega^2y^2}{\sqrt{1+y'^2}}=H.$$
+
+    $1/\sqrt{1+y'^2}$ es el coseno del ángulo $\alpha$ entre la soga y el eje. Definí
+
+    $$\tau(y)=\lambda-\tfrac12\mu\omega^2y^2.$$
+
+    Entonces $\tau\cos\alpha=H$. Si $\tau$ es lo que tira la soga, dice que **la parte de esa fuerza a lo largo del eje es la misma en todos lados**. Y $\lambda$ es lo que tira en $y=0$: **en las manos**.
+
+    Tira más en las manos y menos en la panza, aunque la panza sea lo que más rápido se mueve. La diferencia es $\tfrac12\mu\omega^2b^2$, con $b$ la panza.
+
+    *Con las fuerzas.* A un pedacito $ds$ lo tiran sus dos vecinos. No acelera a lo largo del eje: $d(\tau\cos\alpha)=0$. Hacia el eje acelera $\omega^2y$: $d(\tau\sin\alpha)=-\mu\omega^2y\,ds$. Multiplicá la primera por $\cos\alpha$, la segunda por $\sin\alpha$ y sumá. Queda $d\tau=-\mu\omega^2y\,dy$, que es la $\tau(y)$ de arriba. Eso confirma que $\tau$ es la tensión.
+
+    **3. Panza chica.** Con $\tau\approx H$ y sin $y'^2$, la segunda ecuación queda
+
+    $$y''=-\frac{\mu\omega^2}H\,y.$$
+
+    Es la del oscilador, con $x$ en lugar del tiempo. Para que valga cero en las dos manos, con una sola panza,
+
+    $$y=b\,\sin\frac{\pi x}D,\qquad H=\frac{\mu\omega^2D^2}{\pi^2}.$$
+
+    La fuerza $H$ no depende del largo de la soga. La panza sale del largo, donde el cuadrado de la pendiente sí cuenta:
+
+    $$\mathcal L-D\approx\tfrac12\int_0^Dy'^2dx=\frac{\pi^2b^2}{4D}\quad\Rightarrow\quad b=\frac2\pi\sqrt{D(\mathcal L-D)}\approx\mathbf{0{,}60\ m}.$$
+
+    Con $\omega=4\pi\ \mathrm{s^{-1}}$, $\mu\omega^2\approx12{,}6\ \mathrm{N/m^2}$. En el medio tira $H\approx$ **11,5 N**. En las manos, $H+\tfrac12\mu\omega^2b^2\approx$ **13,8 N**, a unos 32° del eje.
+
+    *¿Cuánto creerle?* La pendiente en las manos es 0,63: no es tan chica. Con la forma exacta, un programa da 0,62 m, 12,1 N y 14,5 N. La panza estaba 3 % corta y las fuerzas, un 5 %.
+
+    **4. El doble de rápido.** Dividí la ecuación de $H$ por $\mu\omega^2$. Quedan $\lambda/\mu\omega^2$ y $H/\mu\omega^2$, dos números que se ajustan para que la curva una las manos y mida $\mathcal L$. En esas condiciones no aparece $\omega$. **La forma es exactamente la misma y todas las fuerzas se multiplican por 4.** Una soga más pesada tampoco cambia la forma.
+
+    *El peso.* Compará $g$ con la aceleración hacia el eje en la panza, $\omega^2b\approx95\ \mathrm{m/s^2}$. Es un 10 %: abajo la soga tira algo más y arriba algo menos, en cada vuelta. Sirve como primera cuenta. Al doble de ritmo es un 2,6 %.
+
+    **5. Otras formas.** También sirve $y=b_n\sin(n\pi x/D)$, con $n$ panzas. La fuerza es $n^2$ veces menor: con dos panzas, 2,9 N, y cada una mide la mitad, 30 cm. Son los modos de una cuerda.
+
+    Con panza chica, escribí cualquier curva como suma de senos, $y=\sum a_n\sin(n\pi x/D)$. El largo fija $\sum n^2a_n^2$, y la integral de la energía es proporcional a $\sum a_n^2$. Con el primer total dado, el segundo es máximo si todo está en $n=1$. **Una sola panza da el máximo.**
+
+    La de dos panzas no es máximo ni mínimo: si le mezclás un poco de $n=1$, la integral sube; si le mezclás $n=3$, baja. Es sólo estacionaria, y con eso le alcanza para ser un movimiento posible. Por eso el principio de Hamilton no dice «mínimo».
+
+    **Control.** Un programa siguió las fuerzas pedacito a pedacito desde una mano, con la tensión que da la fórmula: a los 3,3 m de soga llegó a la otra mano, y la panza coincidió. La forma exacta salió aparte, de la cantidad conservada.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: una de las respuestas que se aceptan en el punto 3 y el ejemplo de «para ir más lejos». Lo que se dice en el punto 5 está probado sólo para panza chica.'
+criteria:
+  - { description: 'el multiplicador identificado como una fuerza en un lugar, no sólo como un número' }
+  - { description: la cantidad conservada leída en un dibujo }
+  - { description: la tensión comprobada con Newton }
+  - { description: 'el cuadrado de la pendiente usado en el largo y despreciado en la curva, a propósito' }
+  - { description: la palabra «estacionaria» distinguida de «máxima» y de «mínima» }
+  - { description: 'Si pusiste el multiplicador con el otro signo, está bien: cambia de signo, pero la tensión en las manos es la misma. Si llamaste energía potencial a $-\tfrac12\mu\omega^2y^2$, en un sistema que gira con la soga, también. Si para las manos dividiste $H$ por el coseno del ángulo, te dio 13,6 N en lugar de 13,8: es igual de bueno, porque la panza chica es una aproximación.' }
+frequentMistakes:
+  - Decir que tira más en la panza porque va más rápido.
+  - Poner un multiplicador distinto en cada punto.
+  - Tomar 3,3 m como distancia entre las manos.
+  - Creer que al girar más rápido la panza crece.
+  - Usar 2 en lugar de $4\pi$ para $\omega$.
+further:
+  question: Si la soga fuera de goma, ¿cambiaría la forma al girar más rápido?
+  answer: 'Sí. La tensión crece con el cuadrado del ritmo y la estira: la panza crece. Por ejemplo, con una goma que mide 3,3 m sin estirar y pide 300 N para duplicar su largo, la panza pasa de 0,78 m a 1,20 al duplicar el ritmo. La forma no dependía del ritmo porque el largo estaba fijo.'
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

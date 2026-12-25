@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.which-matrices-are-rotations
+type: reading
+title: Qué matrices son giros, y cómo está puesto un cuerpo
+objectives:
+  - Contar cuántos números hacen falta para decir dónde está un cuerpo rígido y cómo está puesto.
+  - Decir cómo se llega a cualquier orientación con tres giros sucesivos.
+  - Explicar por qué un cuerpo rígido no puede llegar moviéndose a una posición con determinante −1.
+motivation: Tres números para decir cómo está puesto un cuerpo.
+instructions: '**Si vas con Goldstein,** en lugar de Stewart leé 4.3 y 4.4, propiedades de la matriz y ángulos de Euler.'
+resources:
+  - edition: stewart-classical-mechanics-notes/mit-2014
+    parts: [ch02-s1]
+    note: 2.1, hasta donde descarta las matrices con determinante −1.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch04-s3, ch04-s4]
+    role: alternative

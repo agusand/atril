@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: sussman-wisdom-classical-mechanics
+type: book
+title: Structure and Interpretation of Classical Mechanics
+authors: [Sussman, Wisdom]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    publisher: MIT Press
+    url: https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/9579/sicm_edition_2.zip/toc.html
+    access:
+      cost: free
+    note: 'Su notación es propia: $\partial_1H$ es derivar respecto de la posición y $\partial_2H$, respecto del momento. Los programas se saltean.'
+    contents:
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s6, type: section, number: '3.6' }
+          - { id: ch03-s6-3, type: section, number: '3.6.3' }
+          - { id: ch03-s6-4, type: section, number: '3.6.4' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s6, type: section, number: '4.6' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Índice en el sitio de la editorial
+          url: https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/9579/sicm_edition_2.zip/toc.html
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

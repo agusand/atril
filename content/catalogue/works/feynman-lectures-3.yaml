@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: feynman-lectures-3
+type: book
+title: The Feynman Lectures on Physics, Volume III
+authors: [Feynman, Leighton, Sands]
+editions:
+  - id: english
+    designation: Original en inglés
+    language: en
+    url: https://www.feynmanlectures.caltech.edu/
+    access:
+      cost: free
+    contents:
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: The Feynman Lectures on Physics, Wikipedia en inglés, lista de capítulos
+          url: https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics
+      note: Números y títulos, contando en la lista. Es una fuente indirecta.

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: zemansky-heat-and-thermodynamics
+type: book
+title: Calor y Termodinámica
+authors: [Zemansky]
+editions:
+  - id: any
+    designation: Cualquier edición
+    note: Sin números, porque cambian mucho de una edición a otra. Se cita por tema.
+    verification:
+      status: unverified
+      note: No se encontró un índice completo.

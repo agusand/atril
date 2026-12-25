@@ -27,7 +27,8 @@ concepts:
   - { concept: euler-lagrange-equation, treatments: [applied, proof] }
   - { concept: first-variation, treatments: [formal] }
 prerequisites:
-  - { target: activity:variational.euler-equation, relation: strict }
+  - { target: activity:math.extremals-and-euler-equation, relation: strict }
+  - { target: activity:variational.euler-equation, relation: recommended, note: 'Es optativa, con Gelfand y Fomin. Demuestra la ecuación y dice qué no asegura.' }
   - target: concept:cauchy-schwarz-inequality
     relation: recommended
     note: En el punto 3, para vectores del plano.

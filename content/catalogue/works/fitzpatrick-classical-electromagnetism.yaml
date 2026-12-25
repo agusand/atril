@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: fitzpatrick-classical-electromagnetism
+type: course
+title: Classical Electromagnetism
+authors: [Fitzpatrick]
+editions:
+  - id: texas-2014
+    designation: Notas del 27 de junio de 2014
+    language: en
+    url: https://farside.ph.utexas.edu/teaching/jk1/jk1.html
+    access:
+      cost: free
+    contents:
+      - id: ch01
+        type: chapter
+        number: '1'
+        parts:
+          - { id: ch01-s9, type: section, number: '1.9' }
+          - { id: ch01-s10, type: section, number: '1.10' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s3, type: section, number: '3.3' }
+          - { id: ch03-s4, type: section, number: '3.4' }
+          - { id: ch03-s5, type: section, number: '3.5' }
+          - { id: ch03-s6, type: section, number: '3.6' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s6, type: section, number: '4.6' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s4, type: section, number: '6.4' }
+          - { id: ch06-s5, type: section, number: '6.5' }
+          - { id: ch06-s6, type: section, number: '6.6' }
+          - { id: ch06-s7, type: section, number: '6.7' }
+          - { id: ch06-s8, type: section, number: '6.8' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s9, type: section, number: '7.9' }
+          - { id: ch07-s10, type: section, number: '7.10' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s2, type: section, number: '10.2' }
+          - { id: ch10-s3, type: section, number: '10.3' }
+          - { id: ch10-s4, type: section, number: '10.4' }
+          - { id: ch10-s5, type: section, number: '10.5' }
+          - { id: ch10-s6, type: section, number: '10.6' }
+          - { id: ch10-s7, type: section, number: '10.7' }
+          - { id: ch10-s8, type: section, number: '10.8' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Página del curso, Universidad de Texas
+          url: https://farside.ph.utexas.edu/teaching/jk1/jk1.html
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

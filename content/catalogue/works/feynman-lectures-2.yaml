@@ -10,8 +10,31 @@ editions:
     designation: Original en inglés
     language: en
     contents:
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+      - { id: ch13, type: chapter, number: '13' }
+      - { id: ch14, type: chapter, number: '14' }
       - { id: ch15, type: chapter, number: '15' }
+      - { id: ch16, type: chapter, number: '16' }
+      - { id: ch17, type: chapter, number: '17' }
+      - { id: ch18, type: chapter, number: '18' }
       - { id: ch19, type: chapter, number: '19' }
+      - { id: ch20, type: chapter, number: '20' }
+      - { id: ch22, type: chapter, number: '22' }
+      - { id: ch23, type: chapter, number: '23' }
+      - { id: ch24, type: chapter, number: '24' }
+      - { id: ch27, type: chapter, number: '27' }
+      - { id: ch34, type: chapter, number: '34' }
+      - { id: ch35, type: chapter, number: '35' }
+      - { id: ch36, type: chapter, number: '36' }
     contentsVerification:
       status: verified
       checkedOn: "2026-12-24"
@@ -21,3 +44,6 @@ editions:
         - citation: The Feynman Lectures on Physics, Wikipedia en alemán, lista de capítulos
           url: https://de.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics
       note: 'Números y títulos de capítulo. Las dos listas coinciden, pero son una fuente indirecta: el índice de Caltech rechazó el acceso automático.'
+    url: https://www.feynmanlectures.caltech.edu/II_toc.html
+    access:
+      cost: free

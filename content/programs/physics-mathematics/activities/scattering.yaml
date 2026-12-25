@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.scattering
+type: reading
+title: Dispersión
+objectives:
+  - Explicar qué mide una sección eficaz, y por qué es un área.
+  - Pasar de cómo se desvía una partícula a cuántas salen en cada dirección.
+  - Decir qué cuentan las desviaciones grandes sobre el tamaño de lo que las produce.
+  - Decir por qué el ángulo que se mide en el laboratorio no es el del centro de masa.
+motivation: Tirar partículas y deducir la fuerza por cómo se desvían. Vuelve en las etapas 8 y 10.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.10 y 3.11, dispersión.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch11-s12, ch11-s13]
+    note: 11.12 y 11.13, dispersión y cinemática de un choque.
+    attention:
+      - { note: 'Seguí con el dedo una sola partícula, desde su parámetro de impacto hasta su ángulo de salida.' }
+      - { note: La sección eficaz es contar muchas de ésas. }
+    skippable:
+      - { parts: [ch11-s13], note: Alcanza con leerla por arriba. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch03-s10, ch03-s11]
+    role: alternative

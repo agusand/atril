@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.virial-theorem
+type: reading
+title: El teorema del virial
+objectives:
+  - Enunciar el teorema del virial, y decir qué se les pide a las posiciones y a las velocidades para que valga en un tiempo largo.
+  - Decir cómo se reparten en promedio la energía cinética y la potencial en un resorte y en una órbita atada por la gravedad.
+  - Usarlo para decir algo de un sistema entero, como la presión de un gas, y decir qué se supuso.
+motivation: Saber cuánta energía hay en promedio sin conocer el movimiento. Vuelve con los gases y las estrellas.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.4, teorema del virial.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch02-s11]
+    note: 2.11, teorema del virial.
+    attention:
+      - { note: 'El ejemplo del gas usa el teorema de la divergencia, que es de la etapa 3. En un recipiente esférico sale sin él: la pared está siempre a distancia $R$ del centro, y $R\cdot4\pi R^2=3V$.' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch03-s4]
+    role: alternative

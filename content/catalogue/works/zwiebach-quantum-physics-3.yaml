@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: zwiebach-quantum-physics-3
+type: course
+title: Quantum Physics III
+authors: [Zwiebach]
+editions:
+  - id: mit-2018
+    designation: Notas del curso 8.06 del MIT
+    language: en
+    url: https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/pages/lecture-notes/
+    access:
+      cost: free
+    note: También están las clases filmadas.
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch08, type: chapter, number: '8' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Notas del curso, MIT
+          url: https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/pages/lecture-notes/
+      note: Los capítulos 1 a 4 y 6 a 8. El 5 figura como no disponible.

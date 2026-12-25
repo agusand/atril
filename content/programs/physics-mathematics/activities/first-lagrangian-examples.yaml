@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.first-lagrangian-examples
+type: reading
+title: Aplicaciones sencillas de las ecuaciones de Lagrange
+objectives:
+  - Ir de un dibujo a la ecuación de movimiento, y decir en qué orden se hacen los pasos.
+  - Escribir la energía cinética de algo sostenido por una pieza que también se mueve, y decir de dónde sale cada término.
+  - Reconocer en una ecuación los términos que vienen de las coordenadas elegidas y no de una fuerza.
+motivation: Ver la receta funcionando.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 1.6, aplicaciones sencillas.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch06-s6, ch06-s8, ch06-s11]
+    note: 6.6 y, de 6.8, los ejemplos 6.5, 6.7, 6.9 y 6.10; después, 6.11, un soporte que sube y baja.
+    attention:
+      - { note: 'Antes de cada ejemplo, elegí vos las coordenadas y contá cuántas hacen falta.' }
+      - { note: Después compará. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch01-s6]
+    role: alternative

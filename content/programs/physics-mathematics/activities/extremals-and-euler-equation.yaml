@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.extremals-and-euler-equation
+type: reading
+title: La ecuación de Euler para un extremo
+objectives:
+  - 'Plantear como una integral la pregunta por la mejor curva: la más corta, la más rápida, la que genera menos superficie al girar.'
+  - Deducir la ecuación de Euler, y decir qué hay que poder elegir para pasar de una integral nula a un integrando nulo.
+  - Decir qué asegura la ecuación de Euler sobre un mínimo, y qué no.
+  - Decir qué se simplifica cuando en el integrando falta una de las variables.
+motivation: Derivar respecto de una curva entera. La ecuación que sale es la que en mecánica se llama de Lagrange. Es el corazón de la fase.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s66, s67]
+    note: '§ 66 y 67: los problemas típicos, la ecuación de Euler para un extremo.'
+    attention:
+      - { note: Buscá el paso que va de una integral nula a un integrando nulo. ¿Qué curvas de comparación hacen falta para que valga? Ahí está el teorema. }
+      - { note: 'Y una pregunta para guardar hasta la etapa 4: ¿qué quiere decir que dos curvas estén cerca, que se parezcan sus alturas o también sus pendientes?' }
+concepts:
+  - { concept: functional, treatments: [intuitive] }
+  - { concept: first-variation, treatments: [applied] }
+  - { concept: euler-lagrange-equation, treatments: [formal, applied] }

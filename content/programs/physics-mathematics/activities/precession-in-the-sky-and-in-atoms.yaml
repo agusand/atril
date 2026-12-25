@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.precession-in-the-sky-and-in-atoms
+type: reading
+title: La precesión en el cielo y en los átomos
+objectives:
+  - Explicar por qué el eje de la Tierra cambia de dirección, y qué tiene que ver que no sea una esfera.
+  - Decir qué cambia en el cielo por esa precesión, y en qué escala de tiempo.
+motivation: El trompo, en el cielo y en los átomos.
+instructions: '**Si vas con Goldstein,** en lugar de Tong leé 5.8 y 5.9: equinoccios, satélites y cargas en un campo magnético.'
+resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch03-s6-4]
+    note: 3.6.4, la precesión de los equinoccios.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch05-s8, ch05-s9]
+    role: alternative

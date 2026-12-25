@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.normal-modes-and-coordinates
+type: reading
+title: Frecuencias y coordenadas normales
+objectives:
+  - Explicar por qué pedir que todo oscile al mismo ritmo lleva a un determinante igual a cero.
+  - Decir qué queda fijado en un modo y qué queda libre.
+  - Decir qué papel hace la energía cinética cuando se dice que los modos son perpendiculares.
+  - Escribir un movimiento cualquiera como suma de modos, y decir de dónde salen las amplitudes y las fases.
+motivation: Los modos de King, para cualquier sistema.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 6.2 y 6.3: ecuación de autovalores, frecuencias y coordenadas normales.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch14-s6-3, ch14-s6-4, ch14-s6-5, ch14-s6-6, ch14-s7]
+    note: 14.6.3 a 14.6.6; de 14.7, los ejemplos 14.2 y 14.5.
+    attention:
+      - { note: 'Hay dos matrices, la de la energía cinética y la de la potencial.' }
+      - { note: Buscá cómo se diagonalizan las dos a la vez y en qué sentido son perpendiculares los modos. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch06-s2, ch06-s3]
+    role: alternative

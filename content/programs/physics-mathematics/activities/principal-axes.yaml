@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.principal-axes
+type: reading
+title: Ejes principales
+objectives:
+  - Decir qué es un eje principal comparando el eje de giro con el momento angular.
+  - Reconocer ejes principales por la simetría de un cuerpo, sin hacer integrales.
+  - Explicar por qué buscar los ejes principales es un problema de autovalores.
+  - Pasar de un eje por el centro de masa a otro paralelo, y decir cuál de los dos tiene menor momento de inercia.
+motivation: Todo cuerpo, por raro que sea, tiene tres ejes en los que gira de manera simple.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 5.4, ejes principales.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch13-s6, ch13-s7, ch13-s8, ch13-s10]
+    note: '13.6 a 13.8 y 13.10: ejes principales, ejes paralelos.'
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch05-s4]
+    role: alternative

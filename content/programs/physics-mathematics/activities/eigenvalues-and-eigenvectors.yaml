@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.eigenvalues-and-eigenvectors
+type: reading
+title: Autovalores y autovectores
+objectives:
+  - Decir qué le hace una transformación a sus autovectores, y qué dice el autovalor.
+  - Explicar por qué los autovalores son los ceros de un polinomio, y por qué con números reales puede no haber ninguno.
+  - Explicar por qué los autovectores de autovalores distintos son independientes.
+  - Decir qué tienen en común dos matrices semejantes, y qué hace falta para que una sea semejante a otra diagonal.
+motivation: El eje de un giro es la dirección que el giro no mueve. Eso es un autovector.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch04]
+    note: 'Cap. 4: autovalores y autovectores, polinomio característico, matrices semejantes.'

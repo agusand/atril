@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.diagonalizing-symmetric-matrices
+type: reading
+title: Diagonalizar una matriz simétrica
+objectives:
+  - Decir qué base asegura el teorema para una matriz simétrica real, y qué forma toma la matriz en ella.
+  - Explicar por qué los autovectores de autovalores distintos salen perpendiculares, y señalar dónde se usa la simetría.
+  - Decir qué tiene de especial la matriz que arman esos autovectores ortonormales, y por qué su inversa sale gratis.
+motivation: La matriz de inercia es simétrica. Acá se demuestra lo que eso garantiza. Es el teorema más usado de la etapa.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch05]
+    note: Cap. 5, hasta la diagonalización de una matriz simétrica. Si dice «hermitiana», leé «simétrica»
+    attention:
+      - { note: Buscá el teorema que asegura una base ortonormal de autovectores. }
+      - { note: Marcá dónde se usa que la matriz es simétrica. }
+      - { note: Volvé a él en las fases 6 y 8. }

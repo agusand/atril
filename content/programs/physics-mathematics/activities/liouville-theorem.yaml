@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.liouville-theorem
+type: reading
+title: El teorema de Liouville
+objectives:
+  - Demostrar, de una de las maneras, que el volumen en el espacio de fases no cambia.
+  - Decir dónde se usan las ecuaciones de Hamilton en la demostración.
+  - Explicar para qué sirve seguir una nube de estados en vez de uno solo.
+motivation: El volumen en el espacio de fases no cambia. Es la puerta a la mecánica estadística, en la etapa 5.
+instructions: '**Si vas con Goldstein,** en lugar de Tong leé 9.9, teorema de Liouville.'
+resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s2]
+    note: '4.2 y 4.2.1: el teorema de Liouville y su ecuación. Pará antes de 4.2.2.'
+    attention:
+      - { note: 'Preguntate qué se conserva, el volumen o la forma.' }
+      - { note: Una gota puede estirarse en un hilo finísimo sin perder volumen. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch09-s9]
+    role: alternative

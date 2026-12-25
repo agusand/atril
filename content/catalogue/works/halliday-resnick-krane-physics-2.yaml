@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: halliday-resnick-krane-physics-2
+type: book
+title: Física II, versión ampliada
+authors: [Halliday, Resnick, Krane]
+editions:
+  - id: fifth-english
+    designation: 5.ª edición inglesa
+    language: en
+    publisher: Wiley
+    note: Los números son los de la 5.ª edición inglesa. En ella la electricidad empieza en el capítulo 25. Si la tuya empieza en otro, guiate por el título. **Fijate que llegue a los fotones y los átomos:** los usa la etapa 6.
+    contents:
+      - { id: ch25, type: chapter, number: '25' }
+      - { id: ch26, type: chapter, number: '26' }
+      - { id: ch27, type: chapter, number: '27' }
+      - id: ch29
+        type: chapter
+        number: '29'
+        parts:
+          - { id: ch29-s6, type: section, number: 29-6 }
+      - { id: ch30, type: chapter, number: '30' }
+      - id: ch31
+        type: chapter
+        number: '31'
+        parts:
+          - { id: ch31-s1, type: section, number: 31-1 }
+          - { id: ch31-s2, type: section, number: 31-2 }
+      - { id: ch32, type: chapter, number: '32' }
+      - { id: ch33, type: chapter, number: '33' }
+      - { id: ch34, type: chapter, number: '34' }
+      - { id: ch35, type: chapter, number: '35' }
+      - id: ch36
+        type: chapter
+        number: '36'
+        parts:
+          - { id: ch36-s1, type: section, number: 36-1 }
+          - { id: ch36-s2, type: section, number: 36-2 }
+          - { id: ch36-s3, type: section, number: 36-3 }
+          - { id: ch36-s4, type: section, number: 36-4 }
+      - id: ch38
+        type: chapter
+        number: '38'
+        parts:
+          - { id: ch38-s3, type: section, number: 38-3 }
+          - { id: ch38-s4, type: section, number: 38-4 }
+          - { id: ch38-s5, type: section, number: 38-5 }
+          - { id: ch38-s6, type: section, number: 38-6 }
+          - { id: ch38-s7, type: section, number: 38-7 }
+      - { id: ch40, type: chapter, number: '40' }
+      - id: ch41
+        type: chapter
+        number: '41'
+        parts:
+          - { id: ch41-s3, type: section, number: 41-3 }
+          - { id: ch41-s5, type: section, number: 41-5 }
+          - { id: ch41-s6, type: section, number: 41-6 }
+      - { id: ch42, type: chapter, number: '42' }
+      - id: ch43
+        type: chapter
+        number: '43'
+        parts:
+          - { id: ch43-s1, type: section, number: 43-1 }
+          - { id: ch43-s2, type: section, number: 43-2 }
+          - { id: ch43-s3, type: section, number: 43-3 }
+          - { id: ch43-s4, type: section, number: 43-4 }
+      - id: ch44
+        type: chapter
+        number: '44'
+        parts:
+          - { id: ch44-s4, type: section, number: 44-4 }
+          - { id: ch44-s5, type: section, number: 44-5 }
+      - id: ch45
+        type: chapter
+        number: '45'
+        parts:
+          - { id: ch45-s1, type: section, number: 45-1 }
+          - { id: ch45-s2, type: section, number: 45-2 }
+          - { id: ch45-s3, type: section, number: 45-3 }
+          - { id: ch45-s4, type: section, number: 45-4 }
+          - { id: ch45-s5, type: section, number: 45-5 }
+          - { id: ch45-s6, type: section, number: 45-6 }
+      - id: ch46
+        type: chapter
+        number: '46'
+        parts:
+          - { id: ch46-s1, type: section, number: 46-1 }
+          - { id: ch46-s2, type: section, number: 46-2 }
+          - { id: ch46-s3, type: section, number: 46-3 }
+          - { id: ch46-s7, type: section, number: 46-7 }
+      - id: ch48
+        type: chapter
+        number: '48'
+        parts:
+          - { id: ch48-s1, type: section, number: 48-1 }
+          - { id: ch48-s2, type: section, number: 48-2 }
+          - { id: ch48-s3, type: section, number: 48-3 }
+          - { id: ch48-s4, type: section, number: 48-4 }
+          - { id: ch48-s5, type: section, number: 48-5 }
+          - { id: ch48-s6, type: section, number: 48-6 }
+      - id: ch50
+        type: chapter
+        number: '50'
+        parts:
+          - { id: ch50-s4, type: section, number: 50-4 }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Página de Wiley para la 5.ª edición
+          url: https://www.wiley.com/en-us/Physics%2C+Volume+2%2C+5th+Edition-p-9780471401940
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

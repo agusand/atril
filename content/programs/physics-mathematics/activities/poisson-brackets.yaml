@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.poisson-brackets
+type: reading
+title: Corchetes de Poisson
+objectives:
+  - Decir cuánto valen los corchetes entre las coordenadas y los momentos.
+  - Decir cómo cambia en el tiempo una cantidad cualquiera, a partir de un corchete.
+  - Explicar cómo dos cantidades conservadas pueden dar una tercera, y decir qué propiedad se usa.
+motivation: Una operación que no depende de las variables elegidas. En la etapa 6 se vuelve un conmutador.
+instructions: '**Si vas con Goldstein,** en lugar de Tong leé 9.5, corchetes de Poisson.'
+resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s3]
+    note: 4.3, antes de 4.3.1.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch09-s5]
+    role: alternative

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.finite-and-infinitesimal-rotations
+type: reading
+title: El teorema de Euler, giros finitos e infinitesimales
+objectives:
+  - Enunciar el teorema de Euler, y contar por qué un giro del espacio deja alguna dirección quieta.
+  - Explicar por qué los giros muy chicos se suman como vectores y los grandes no.
+  - Decir cómo aparece la velocidad angular a partir de giros muy chicos.
+motivation: Todo movimiento con un punto fijo es un giro, y los giros muy chicos se suman como vectores.
+instructions: '**Si vas con Goldstein,** en lugar de Stewart y Cline leé 4.6–4.8: teorema de Euler, giros finitos e infinitesimales.'
+resources:
+  - edition: stewart-classical-mechanics-notes/mit-2014
+    parts: [ch02-s1]
+    note: '2.1, el resto: el teorema de Euler.'
+    attention:
+      - { note: Agarrá un libro y hacé dos giros de un cuarto de vuelta en un orden y después en el otro. }
+      - { note: Buscá en el texto qué cambia cuando los giros son muy chicos. }
+  - edition: cline-variational-principles/third
+    parts: [app-d-s2-2, app-d-s2-3, app-d-s2-4]
+    note: Después, D.2.2 a D.2.4.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch04-s6, ch04-s7, ch04-s8]
+    role: alternative
+    skippable:
+      - { parts: [ch04-s5], note: 'Vuelve con el espín, en la etapa 6.' }
+prerequisites:
+  - { target: activity:physics.which-matrices-are-rotations, relation: review, note: 'De Stewart 2.1 leíste hasta donde descarta las matrices con determinante −1. Ahora, el resto.' }

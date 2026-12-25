@@ -11,17 +11,36 @@ editions:
     language: en
     contents:
       - { id: ch01, type: chapter, number: '1' }
-      - { id: ch02, type: chapter, number: '2' }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s7, type: section, number: '2.7' }
+          - { id: ch02-s8, type: section, number: '2.8' }
       - { id: ch03, type: chapter, number: '3' }
       - { id: ch04, type: chapter, number: '4' }
       - { id: ch05, type: chapter, number: '5' }
       - { id: ch07, type: chapter, number: '7' }
       - { id: ch10, type: chapter, number: '10' }
-      - { id: ch11, type: chapter, number: '11' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: ch11-s1, type: section, number: '11.1' }
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s4, type: section, number: '11.4' }
     contentsVerification:
       status: verified
-      checkedOn: "2026-12-23"
+      checkedOn: "2026-12-25"
       sources:
         - citation: Índice, prefacio o listado del editor o del autor
           url: https://www.oreilly.com/library/view/introduction-to-probability/9780429766732/xhtml/07_Contents.xhtml
-      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.
+        - citation: Índice de la 1.ª edición, con números, copia archivada
+          url: https://web.archive.org/web/2022/https://www.oreilly.com/library/view/introduction-to-probability/9781466575578/
+      note: 'La investigación del programa lo comprobó. Los números de las secciones salen de la 1.ª edición: la 2.ª tiene los mismos apartados en el mismo orden. No cubre lo que trata cada uno.'
+    url: http://probabilitybook.net
+    access:
+      cost: free
+      terms: Los autores dejan leerlo en línea, no descargarlo.

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.determinants
+type: reading
+title: Determinantes
+objectives:
+  - Decir qué se le pide a un determinante para que haya uno solo.
+  - Decir qué mide el determinante en el plano y en el espacio, y qué significa su signo.
+  - Decir qué le pasa al determinante si se aplica una transformación después de otra.
+  - Decidir con un determinante si unos vectores son independientes.
+motivation: Un número distingue un giro de un reflejo en el espejo. La lectura que sigue lo usa.
+skipIf: podés decir qué mide un determinante y por qué el del producto es el producto.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch03]
+    note: 'Cap. 3, determinantes: qué se les pide, cómo se calculan, el determinante de un producto.'
+    skippable:
+      - { note: 'La prueba de que hay uno solo, siempre.' }

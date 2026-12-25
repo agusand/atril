@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.kepler-problem
+type: reading
+title: El problema de Kepler
+objectives:
+  - Decir qué cónica corresponde a cada energía, y qué hace el momento angular con la forma.
+  - Señalar en la solución el foco, el punto más cercano y la excentricidad.
+  - Decir qué fija el eje mayor de una órbita atada, y qué no influye en él.
+motivation: Kepler por tercera vez, ahora desde el potencial efectivo.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.7 y 3.8: el problema de Kepler y su movimiento en el tiempo.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch11-s8-1, ch11-s8-2, ch11-s8-3]
+    note: '11.8, hasta 11.8.3: el problema de Kepler.'
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch03-s7, ch03-s8]
+    role: alternative
+    skippable:
+      - { parts: [ch03-s8], note: Ningún problema la pide. }

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.rotation-as-a-matrix
+type: reading
+title: Un giro es una matriz
+objectives:
+  - Decir por qué la matriz de un giro del espacio tiene nueve números y sólo tres libres.
+  - Decir qué conserva una matriz ortogonal, y con qué cuenta se comprueba.
+  - Averiguar si una matriz está girando el vector o los ejes, y decir qué cambia entre una lectura y la otra.
+motivation: 'Usar enseguida lo que acabás de leer: un giro es una matriz.'
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 4.1 y 4.2, coordenadas de un cuerpo rígido y transformaciones ortogonales.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [app-d-s2-1]
+    note: D.2.1, la matriz de un giro.
+    attention:
+      - { note: Una misma matriz puede girar el vector o girar los ejes. }
+      - { note: 'Anotá cuál usa el libro en cada caso: es la fuente más común de signos cambiados.' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch04-s1, ch04-s2]
+    role: alternative

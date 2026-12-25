@@ -3,28 +3,30 @@ format: 1
 kind: activity
 id: variational.goldstein-constraints
 type: reading
-title: Leer con cuidado Goldstein 2.4
-summary: Una sección corta con un error instructivo. Dónde está y qué método corresponde a cada clase de vínculo.
+title: Los multiplicadores son las fuerzas de vínculo
+summary: Cuándo se puede sumar un vínculo a la acción y cuándo no.
 objectives:
   - Usar multiplicadores para vínculos holónomos y leer en ellos la fuerza de vínculo.
-  - Encontrar el paso en que la deducción del libro deja de valer.
+  - Decidir si un vínculo se puede sumar a la acción, y decir qué falla cuando no.
   - Escribir las ecuaciones correctas para un vínculo lineal en las velocidades.
-motivation: Es la única sección del capítulo que no podés leer confiando en el texto. Vale la pena, porque ubicar el error obliga a precisar qué es una variación.
+motivation: 'Los multiplicadores son las fuerzas de vínculo. Con los vínculos que atan velocidades hay que tener cuidado: averiguar por qué obliga a precisar qué es una variación.'
 instructions: |
-  **Mirá tu ejemplar: el texto cambió entre impresiones.** Si (2.20) es una integral con $\sum_\alpha \lambda_\alpha f_\alpha$, tenés el
+  **Si vas con Goldstein,** en lugar de Cline leé 2.4, sistemas con vínculos. **La segunda mitad tiene un error**: es la única sección del
+  capítulo que no podés leer confiando en el texto. Y mirá tu ejemplar, porque cambió entre impresiones. Si (2.20) es una integral con $\sum_\alpha \lambda_\alpha f_\alpha$, tenés el
   texto reescrito, que es el que sigue esta sesión. Si es una condición $f_\alpha(q, \dot q) = 0$, tenés uno anterior: cambian los números
   de las ecuaciones, no el problema.
+
+  Cline suma a la acción sólo vínculos holónomos, y ahí está bien. Qué pasa con los que atan velocidades lo contestan las preguntas y la
+  explicación de esta sesión, no el libro.
 prompts:
   - id: velocities-but-holonomic
     role: recall
     text: Un vínculo tiene velocidades. ¿Puede ser holónomo igual?
-    revisit: [concept:holonomic-constraint, part:goldstein-classical-mechanics/third/ch01-s3]
+    revisit: [concept:holonomic-constraint, activity:physics.constraints-and-lagrange-equations]
   - id: remark-one
     role: recall
-    text: Un funcional se minimiza con una condición que contiene derivadas. ¿Entre qué curvas se busca el mínimo?
-    revisit:
-      - part:gelfand-fomin-calculus-of-variations/revised-english/s12
-      - activity:variational.several-functions-and-constraints
+    text: Buscás la mejor curva con una condición que cumplir. ¿Entre qué curvas se la busca?
+    revisit: [concept:variational-constraints, activity:math.isoperimetric-problems]
   - id: shifted-skate
     role: try
     text: |
@@ -38,17 +40,17 @@ prompts:
   - id: missing-term
     role: guide
     text: |
-      Tomá un vínculo $f = \sum_j a_j(q)\,\dot q_j$. En (2.26), Goldstein usa $L + \mu(t) f$ como lagrangiano. ¿Su ecuación de Euler es la que
-      él escribe en (2.27)?
+      Tomá un vínculo $f = \sum_j a_j(q)\,\dot q_j$ y usá $L + \mu(t) f$ como lagrangiano. En su ecuación de Euler, ¿el segundo miembro es sólo
+      $-\mu\,a_k$?
     where: part:goldstein-classical-mechanics/third/ch02-s4
     pages: { from: 47, to: 47 }
     answer: |
-      No. Él escribe $-\mu\,a_k$ en el segundo miembro. La cuenta da
+      No. Goldstein, en (2.27), escribe sólo $-\mu\,a_k$. La cuenta da
 
       $$\frac{d}{dt}\frac{\partial L}{\partial \dot q_k} - \frac{\partial L}{\partial q_k}
       = -\dot\mu\,a_k + \mu\sum_j\left(\frac{\partial a_j}{\partial q_k} - \frac{\partial a_k}{\partial q_j}\right)\dot q_j .$$
 
-      Que aparezca $\dot\mu$ en lugar de $\mu$ sólo cambia el nombre de una incógnita. **El segundo término falta en el libro.**
+      Que aparezca $\dot\mu$ en lugar de $\mu$ sólo cambia el nombre de una incógnita. **El segundo término falta en Goldstein.**
   - id: rolling-hoop
     role: guide
     text: Un aro baja rodando, y su vínculo tiene velocidades. ¿Por qué con él sí se puede usar el multiplicador en la acción?
@@ -56,8 +58,8 @@ prompts:
     pages: { from: 49, to: 50 }
     answer: |
       Porque $r\dot\theta = \dot x$ se integra: es $r\theta - x = \text{cte}$, un vínculo holónomo. Si $a_k = \partial\Phi/\partial q_k$, el
-      término que falta en (2.27) vale cero. Con un factor integrante no se anula, pero queda proporcional a $a_k$ y lo absorbe el
-      multiplicador.
+      segundo término de la pregunta anterior, el de las derivadas cruzadas de $a$, vale cero. Con un factor integrante no se
+      anula, pero queda proporcional a $a_k$ y lo absorbe el multiplicador.
   - id: what-is-compared
     role: close
     text: Hay dos métodos para un vínculo no holónomo, sumarlo a la acción con un multiplicador o usar d'Alembert. ¿Qué compara cada uno?
@@ -73,11 +75,11 @@ debrief: |
 
   $$\frac{d}{dt}\frac{\partial L}{\partial \dot q_k} - \frac{\partial L}{\partial q_k} = \sum_\alpha \lambda_\alpha\,a_{\alpha k},$$
 
-  más los vínculos, que se imponen **sólo al movimiento real**. Es la ecuación (2.27) del libro, con otro nombre
+  más los vínculos, que se imponen **sólo al movimiento real**. Es la ecuación (2.27) de Goldstein, con otro nombre
   para el multiplicador.
 
-  El multiplicador da la fuerza de vínculo. En la semiesfera de la pág. 47, con $f = r - a$, si la masa parte del reposo arriba, la
-  superficie empuja hacia afuera con $\lambda = Mg(3\cos\theta - 2)$. En cero, la masa se despega.
+  El multiplicador da la fuerza de vínculo. Una masa resbala por afuera de una semiesfera de radio $a$, como en el ejemplo 6.16 de Cline y en la
+  pág. 47 de Goldstein. Con $f = r - a$, si parte del reposo arriba, la superficie empuja hacia afuera con $\lambda = Mg(3\cos\theta - 2)$. En cero, la masa se despega.
 
   ### Qué vínculos se pueden sumar a la acción
 
@@ -86,7 +88,8 @@ debrief: |
   | $f(q, t) = 0$, aunque se mueva | Sí |
   | Con velocidades pero integrable | Sí |
   | Lineal en las velocidades y no integrable | No: usá d'Alembert |
-  | Desigualdades; no lineal en las velocidades | Fuera de esta unidad |
+  | De un solo lado, como el de una masa apoyada en una semiesfera | Mientras se tocan, sí. Después se separan y ya no hay vínculo |
+  | No lineal en las velocidades | Fuera de esta unidad |
 
   ### Un disco en una pendiente
 
@@ -116,8 +119,15 @@ debrief: |
   una mesa giratoria. Leímos sólo su resumen: las ecuaciones de d'Alembert concuerdan razonablemente, con una fricción
   adecuada.
 resources:
+  - edition: cline-variational-principles/third
+    parts: [ch06-s5-3, ch06-s5-4, ch06-s8, ch06-s9]
+    note: 6.5.3 y 6.5.4; de 6.8, los ejemplos 6.4 y 6.12; de 6.9, el 6.16.
+    attention:
+      - { note: 'Con vínculos que son una ecuación entre coordenadas, todo vale. Otra cosa es un vínculo que ata velocidades y no se puede integrar: marcá con qué argumento lo trata tu libro.' }
+      - { parts: [ch06-s9], note: 'Acá Cline llama no holónomos a vínculos de un solo lado: la masa puede despegarse. Al que ata velocidades, el del disco que rueda y gira, lo presentó en 5.7.3 y no lo resuelve.' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch02-s4]
+    role: alternative
     skippable:
       - parts: [ch02-s4]
         pages: { from: 49, to: 49 }
@@ -164,13 +174,22 @@ prerequisites:
       sources:
         - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
           locator: § 2.4, págs. 45–46
-  - target: part:goldstein-classical-mechanics/third/ch01-s3
+  - target: activity:physics.constraints-and-lagrange-equations
     relation: strict
-    note: 2.4 parte de los vínculos holónomos de la ecuación (1.37), que está en 1.3.
+    note: Se parte de los vínculos holónomos. En Goldstein son los de la ecuación (1.37), que está en 1.3.
     verification: *s24
-  - target: part:gelfand-fomin-calculus-of-variations/revised-english/s12
+  - target: activity:math.lagrange-multipliers
     relation: strict
-    note: El teorema 2 y la observación 1 permiten ver qué parte de 2.4 es un teorema.
+    note: El multiplicador es el mismo, ahora con un vínculo en cada instante.
+  - target: activity:math.isoperimetric-problems
+    relation: recommended
+    note: Allá el multiplicador era un número. Acá es una función del tiempo.
+  - target: activity:physics.first-lagrangian-examples
+    relation: review
+    note: De Cline 6.8 leíste otros ejemplos. Ahora, el 6.4 y el 6.12.
+  - target: activity:variational.several-functions-and-constraints
+    relation: recommended
+    note: Es optativa. El teorema 2 y la observación 1 de Gelfand y Fomin § 12 permiten ver qué parte de Goldstein 2.4 es un teorema.
 concepts:
   - { concept: holonomic-constraint, treatments: [formal, applied] }
   - { concept: nonholonomic-constraint, treatments: [formal, applied] }
@@ -180,7 +199,7 @@ connections:
     - target: activity:variational.noether-theorem
       note: Con un vínculo no holónomo, el teorema de Noether pide mirar una condición más.
 understandingCriteria:
-  - Podés mostrar, con la cuenta delante, dónde se rompe la deducción del libro.
+  - Podés mostrar, con la cuenta delante, qué término sobra al sumar a la acción un vínculo que ata velocidades.
   - Dado un vínculo, decidís si es seguro ponerlo dentro de la acción y das el motivo.
 difficulty: challenging
 exercises: [variational.two-equations-for-a-skate]

@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.mirage-on-the-road
+title: El espejismo en la ruta
+origin: original
+materials: [Papel y lápiz, Una calculadora de muchas cifras]
+time: 'Entre 6 y 8 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  Un día de calor vas por una ruta recta y plana. Lejos, el asfalto parece mojado: ves el cielo reflejado donde no hay agua.
+
+  Tus ojos están a 1,5 m del asfalto. El aire está a 30 °C desde los 10 cm de altura hacia arriba. En los últimos 10 cm se calienta, y su índice de refracción baja de manera pareja hasta el valor que corresponde a 60 °C, al tocar el asfalto. A la presión de ese día,
+
+  $$n=1+\frac{0{,}079}{T},$$
+
+  con $T$ en kelvin (sumá 273 a los grados). La luz va a $c/n$. Tomá $c=3{,}0\times10^8$ m/s y medí los ángulos desde la horizontal.
+
+  1. La luz elige, entre las curvas $y(x)$ que unen dos puntos, una que hace estacionario su tiempo. Escribí ese tiempo como una integral en $x$ y tratá a $x$ como si fuera el tiempo de la mecánica. Encontrá el momento y la función de Hamilton. ¿Qué se conserva, por qué, y qué quiere decir en un dibujo del rayo?
+  2. ¿Hasta qué ángulo por debajo del horizonte se ve el charco? Prolongá derecho la mirada hasta el asfalto: ¿a qué distancia parece empezar? Otro día, también con 30 °C arriba, empieza a 300 m. ¿A cuánto está el aire que toca el asfalto?
+  3. Suponé que el aire cambia de golpe: 30 °C por encima de los 10 cm y 60 °C por debajo. ¿Cambia el ángulo? ¿Qué sí cambia?
+  4. Volvé a la capa que cambia de a poco. Dibujá, con la altura en un eje y el momento en el otro, los rayos que bajan hacia el asfalto. ¿Qué curva separa a los que vuelven de los que chocan? ¿Qué movimiento de la mecánica es igual a éste? ¿Qué forma tiene el rayo dentro de la capa?
+  5. De frente, a 500 m, hay un camión con un faro a 1,5 m de altura. Te llega su luz por dos caminos. ¿Bajo qué ángulo ves el reflejo? ¿Cuál de los dos caminos es más lento, y por cuánto? ¿Es el del espejismo el camino más rápido, al menos entre los parecidos?
+prerequisites:
+  - { target: activity:physics.hamilton-equations, relation: strict, note: La transformación de Legendre y las ecuaciones de Hamilton. }
+  - { target: activity:physics.cyclic-coordinates-and-routh, relation: strict, note: Las coordenadas cíclicas. }
+  - { target: activity:physics.action-and-the-end-point, relation: strict, note: La acción según el punto de llegada. }
+  - { target: activity:physics.abbreviated-action, relation: strict, note: La acción abreviada. }
+  - { target: activity:physics.least-time-and-brachistochrone, relation: strict, note: El principio de Fermat. }
+  - { target: activity:variational.hamilton-principle, relation: strict, note: La palabra «estacionario». }
+hints:
+  - Un pedacito de camino mide $\sqrt{1+y'^2}\,dx$. ¿De qué variables depende el integrando, y cuál falta?
+  - El último rayo que vuelve apenas roza el asfalto. ¿Qué ángulo tiene en ese punto? Compará los dos extremos y no mires lo que pasa en el medio.
+  - Los ángulos son chiquísimos y $n$ casi no se aparta de 1. Aproximá la función de Hamilton hasta el cuadrado del momento. ¿No la viste antes, con una piedra? Para lo último del punto 5, corré apenas una parte del camino y mirá si el tiempo sube o baja.
+solution:
+  answer: Se conserva $n\cos\theta$. El charco se ve hasta 0,39° por debajo del horizonte, y parece empezar a unos 220 m. Que el cambio sea de golpe o de a poco no mueve ese ángulo. El reflejo del camión se ve a 0,36°; su luz llega 28 billonésimas de segundo después que la directa, y su camino es estacionario, pero no el más rápido.
+  reasoning: |
+    **1. La luz como mecánica.** El tiempo es $\dfrac1c\displaystyle\int n(y)\sqrt{1+y'^2}\,dx$. Sin el factor $1/c$, el «lagrangiano» es $L(y,y')=n(y)\sqrt{1+y'^2}$. Entonces
+
+    $$p=\frac{\partial L}{\partial y'}=\frac{n\,y'}{\sqrt{1+y'^2}}=n\,\sin\,\theta,\qquad H=p\,y'-L=-\frac n{\sqrt{1+y'^2}}=-n\cos\theta.$$
+
+    En sus variables, $H(y,p)=-\sqrt{n(y)^2-p^2}$. Como $x$ no aparece, $H$ se conserva: **a lo largo de cada rayo, $n\cos\theta$ no cambia**. El aire es igual en todos los lugares de la ruta y cambia sólo con la altura.
+
+    **2. El ángulo.** El aire de arriba tiene $n_1=1+0{,}079/303$ y el de abajo, $n_0=1+0{,}079/333$. La diferencia es
+
+    $$\Delta n=0{,}079\left(\frac1{303}-\frac1{333}\right)\approx2{,}35\times10^{-5}.$$
+
+    El último rayo que vuelve llega horizontal al asfalto: $n_1\cos\theta_c=n_0$. Con ángulos chicos, $\cos\theta\approx1-\theta^2/2$ y
+
+    $$\theta_c\approx\sqrt{2\Delta n}\approx6{,}85\times10^{-3}\ \text{rad}\approx\mathbf{0{,}39°}.$$
+
+    Es menos que el ancho de la Luna en el cielo. Más abajo se ve el asfalto. El charco parece empezar a $1{,}5/\theta_c\approx$ **220 m**, y sigue hasta el horizonte. Si te acercás, se aleja con vos.
+
+    *Al revés.* A 300 m, $\theta_c=0{,}005$ y $\Delta n=\theta_c^2/2=1{,}25\times10^{-5}$. Entonces $1/T_0=1/303-\Delta n/0{,}079$ y $T_0\approx318$ K: **45 °C**. Una foto alcanza para tomarle la temperatura al asfalto.
+
+    El ángulo va con la raíz de la diferencia de temperatura: la mitad de diferencia baja el ángulo un 30 %, no un 50.
+
+    **3. De golpe.** Para el último rayo la ley de la refracción dice $n_1\cos\theta_c=n_0\cos0$. Es la misma cuenta: **el ángulo no cambia**. Con muchas capas finas, $n\cos\theta$ pasa intacto de una a la otra, y en el resultado sólo quedan la primera y la última.
+
+    Cambia el camino. Con el salto, el rayo dobla en un punto, a 10 cm del suelo, como en un espejo: para ángulos menores que $\theta_c$ se refleja todo. Con la capa gradual se curva sin quebrarse, y cerca de $\theta_c$ avanza casi 60 m dentro de ella.
+
+    **4. El dibujo.** Con ángulos chicos y $n\approx1$,
+
+    $$H\approx-n(y)+\tfrac12p^2,\qquad p\approx\theta.$$
+
+    Es una partícula de masa 1 con energía potencial $-n(y)$. Arriba de los 10 cm no hay fuerza: rectas horizontales en el dibujo, a $p$ constante. En la capa, el índice crece hacia arriba con pendiente $\kappa=\Delta n/0{,}10\approx2{,}35\times10^{-4}$ por metro, y la «fuerza» $\kappa$ apunta **hacia arriba**: $p^2=\theta^2-2\kappa(0{,}10-y)$, arcos de parábola.
+
+    - Si $\theta<\theta_c$, el punto entra con $p=-\theta$, frena hasta $p=0$ por encima del asfalto y sale con $p=+\theta$.
+    - Si $\theta>\theta_c$, llega a $y=0$ con $p<0$: choca.
+    - **Los separa la curva que llega justo a $y=0$, $p=0$:** entra con $p=-\theta_c$.
+
+    Es una piedra tirada hacia arriba contra un techo, dado vuelta. El rayo dentro de la capa es una **parábola**, y en total dobla $2\theta$. En el caso límite, desde tus ojos avanza 204 m derecho y 29 m más curvándose, y roza el asfalto a 233 m.
+
+    **5. El camión.** El camino es simétrico: en 250 m baja hasta su punto más bajo. Derecho, 1,4 m con pendiente $\theta$; después, dentro de la capa, hasta quedar horizontal:
+
+    $$\frac{1{,}4}\theta+\frac\theta\kappa=250\quad\Rightarrow\quad\theta\approx6{,}27\times10^{-3}\ \text{rad}\approx\mathbf{0{,}36°}.$$
+
+    La otra raíz, 0,052, es mayor que $\theta_c$: ese rayo chocaría. El rayo baja hasta 1,6 cm del asfalto.
+
+    *El tiempo.* De $H=py'-L$ sale $\int L\,dx=\int p\,dy-HD$. Es la acción abreviada más el término de la «hora» de llegada, con $x$ en el papel del tiempo. Con $-H=n_1\cos\theta\approx n_1-\theta^2/2$ y restando $n_1D$, el camino directo:
+
+    $$c\,\Delta t=-\frac{\theta^2}2D+2\left(1{,}4\,\theta+\frac{\theta^3}{3\kappa}\right)\approx-9{,}8+18{,}3=8{,}4\ \text{mm}.$$
+
+    **El del espejismo es más lento, por $2{,}8\times10^{-11}$ s.** Va por aire más rápido, pero da más vuelta.
+
+    *¿El más rápido?* El directo lo es. El del espejismo es **sólo estacionario**. Para verlo, levantá $\varepsilon=2$ cm, sin deformarlo, todo el arco que va dentro de la capa, y uní sus puntas con rectas a tus ojos y al faro. Medí los cambios como largos, igual que antes.
+
+    - **A primer orden se compensa.** Los costados quedan menos inclinados y el camino se acorta $2\theta\varepsilon\approx0{,}25$ mm. El arco va por aire de mayor índice y pierde lo mismo: $\kappa\varepsilon$ a lo largo de $2\theta/\kappa$ metros. Eso es ser estacionario.
+    - **A segundo orden gana.** Las dos puntas del arco salen de la capa, y por encima de los 10 cm el índice ya no crece: ahí no se paga lo que se había contado. Se ahorra $\kappa\varepsilon^2/\theta\approx0{,}015$ mm. Los costados devuelven $\varepsilon^2\theta/1{,}4\approx0{,}002$ mm.
+
+    Quedan **unos 0,013 mm menos**: hay un camino vecino más rápido. En cambio, si ondulás el rayo con ondas cortas, el tiempo sube, porque alargan el camino y el índice medio casi no cambia. No es mínimo ni máximo. Fermat, bien dicho, pide sólo que sea estacionario. «Tiempo mínimo», el título del capítulo de Feynman, promete un poco de más.
+
+    *Control con la llegada.* Si el camión retrocede 1 m, el tiempo por cada camino crece en $-H/c=n_1\cos\theta/c$ por metro, el ángulo en la llegada. No hace falta buscar el rayo nuevo.
+
+    **Qué se dejó afuera.** El aire caliente se mueve y tiembla; por eso el charco titila. La capa real no cambia de manera pareja: la distancia de 233 m depende de eso, el ángulo no. La Tierra curva, en 500 m, son 5 mm.
+
+    **Control.** Un programa siguió los rayos con la ecuación completa: los que salen a $0{,}999\,\theta_c$ vuelven y los de $1{,}001\,\theta_c$ chocan, a 232 m. El atraso, sumado a lo largo del rayo, da 8,43 mm. Levantar 2 cm la parte de abajo lo acorta 0,014 mm; ondularlo 4 mm lo alarga.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: el último argumento del punto 5, el final de la pista 3, los grados por metro de «para ir más lejos» y una frase sobre el título de Feynman.'
+criteria:
+  - { description: dicho qué hace de tiempo y qué hace de energía }
+  - { description: "la función de Hamilton escrita con $p$, no con $y'$" }
+  - { description: 'el ángulo obtenido de los dos extremos, y la razón por la que el medio no importa' }
+  - { description: el dibujo con las dos familias y la curva que las separa }
+  - { description: «estacionario» en lugar de «mínimo» para el reflejo }
+  - { description: 'Con el signo de $H$ cambiado, o con el factor $1/c$ adentro, da lo mismo. Si mediste los ángulos desde la vertical, lo que se conserva es $n\,\sin$ de ese ángulo. Si dijiste que el charco empieza a 233 m, contestaste dónde roza el rayo, y está bien pensado; la pregunta era adónde apunta la mirada.' }
+  - { description: 'Si calculaste el atraso con la forma que cambia de golpe, te da unos 7,8 mm, con un ángulo de 0,32°: está bien para ese aire. El enunciado pide la capa que cambia de a poco.' }
+frequentMistakes:
+  - Redondear $n$ a 1,0003 y perder la diferencia.
+  - Usar grados Celsius.
+  - Decir que la luz «rebota en el asfalto».
+  - Medir el ángulo desde la vertical y olvidarlo.
+  - Dar por hecho que Fermat elige siempre el camino más corto en tiempo.
+further:
+  question: 'Sobre el mar frío pasa al revés: el aire de abajo es el más frío. ¿Hacia dónde se curvan los rayos, y qué se puede ver que debería estar tapado?'
+  answer: |
+    El índice crece hacia abajo y los rayos se curvan hacia abajo, como la Tierra. Se ven barcos o costas que están detrás del horizonte, a veces como si flotaran.
+
+    ¿Cuánto hace falta? Un rayo casi horizontal se curva $dn/dy$ por metro, y la Tierra, $1/6{,}37\times10^6$. Con la fórmula del enunciado, el aire tendría que calentarse unos 0,16 °C por cada metro que subís. Pero la presión también baja con la altura, y eso ya curva el rayo un poco: contándola, alcanza con **unos 0,12 o 0,13 °C por metro**.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. Ya conocía por el encargo la palabra que cierra el punto 5: ahí confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+verification:
+  status: unverified
+  note: 'El índice del aire sale de tomar $2{,}7\times10^{-4}$ a 20 °C, de memoria. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

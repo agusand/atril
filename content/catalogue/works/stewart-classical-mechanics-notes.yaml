@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: stewart-classical-mechanics-notes
+type: course
+title: Notas de mecánica clásica del MIT (8.09)
+titleToConfirm: true
+authors: [Stewart]
+editions:
+  - id: mit-2014
+    designation: Notas de clase, otoño de 2014
+    language: en
+    url: https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/
+    access:
+      cost: free
+    contents:
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s6, type: section, number: '4.6' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1' }
+          - { id: ch05-s2, type: section, number: '5.2' }
+          - { id: ch05-s3, type: section, number: '5.3' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s4, type: section, number: '7.4' }
+          - { id: ch07-s5, type: section, number: '7.5' }
+          - { id: ch07-s6, type: section, number: '7.6' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: PDF completo de las notas
+          url: https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_full/
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

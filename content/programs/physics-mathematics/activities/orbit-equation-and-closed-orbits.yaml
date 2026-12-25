@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.orbit-equation-and-closed-orbits
+type: reading
+title: La ecuación de la órbita y las órbitas cerradas
+objectives:
+  - Explicar qué se gana al cambiar $r$ por $1/r$ y el tiempo por el ángulo.
+  - Decidir si una órbita circular aguanta un empujón chico, cuando la fuerza es una potencia de la distancia.
+  - Decir qué comparación entre acercarse y girar decide si una órbita se cierra.
+  - Enunciar qué fuerzas centrales cierran todas sus órbitas atadas.
+motivation: Por qué casi ninguna fuerza da órbitas que se cierran.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.5 y 3.6: ecuación de la órbita, órbitas cerradas.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch11-s5, ch11-s10]
+    note: '11.5 y 11.10: ecuación de la órbita, estabilidad de las órbitas cerradas.'
+    attention:
+      - { parts: [ch11-s10], note: 'Para que la órbita se cierre, acá Cline pide un número entero. Alcanza con una fracción, como dijo en 11.7: si se acerca y se aleja cinco veces en tres vueltas, también se cierra.' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch03-s5, ch03-s6]
+    role: alternative
+    skippable:
+      - { note: La demostración de 3.6. Quedate con el enunciado. }

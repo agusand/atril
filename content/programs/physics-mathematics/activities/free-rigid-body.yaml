@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.free-rigid-body
+type: reading
+title: Ecuaciones de Euler y movimiento sin torque
+objectives:
+  - Explicar por qué las ecuaciones de Euler se escriben desde el cuerpo, y de dónde salen los productos de velocidades.
+  - Decir qué se conserva cuando no hay torque, y desde dónde se lo ve quieto.
+  - Contar qué hace el eje de giro en un cuerpo libre que es simétrico alrededor de un eje.
+motivation: Qué hace un cuerpo tirado al aire.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 5.5 y 5.6: ecuaciones de Euler, movimiento sin torque.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch13-s17, ch13-s20-1, ch13-s21, ch13-s22]
+    note: '13.17, 13.20.1, 13.21 y 13.22: ecuaciones de Euler, movimiento sin torque.'
+    attention:
+      - { note: 'Hay dos maneras de contar el mismo movimiento: desde afuera y desde el cuerpo.' }
+      - { note: 'En cada dibujo, preguntate cuál es.' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch05-s5, ch05-s6]
+    role: alternative

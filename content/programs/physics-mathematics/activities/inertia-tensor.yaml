@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.inertia-tensor
+type: reading
+title: Momento angular y tensor de inercia
+objectives:
+  - Explicar, mirando los pedacitos de un cuerpo, por qué el momento angular puede apuntar para otro lado que el eje de giro.
+  - Decir qué mide la diagonal del tensor de inercia y qué cuentan los otros elementos.
+  - Decir qué cambia en el tensor si se elige otro punto u otros ejes.
+  - Separar la energía cinética de un cuerpo en avance y giro, y decir qué punto hay que elegir.
+motivation: Por qué el momento angular no siempre apunta para donde gira el cuerpo.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 5.1–5.3: momento angular, tensores, tensor de inercia.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch13-s2, ch13-s3, ch13-s4, ch13-s5, ch13-s11, ch13-s12]
+    note: '13.2 a 13.5, 13.11 y 13.12: momento angular, tensores, tensor de inercia.'
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch05-s1, ch05-s2, ch05-s3]
+    role: alternative

@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 86 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 88 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,8 +33,8 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 76
-- superseded: 2
+- adopted: 77
+- superseded: 3
 - revoked: 8
 - rejected: 0
 
@@ -97,7 +97,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0057: Keep the E05 table of 01-05.md and the related map documents as they are while the stage 5 reading plan carries the choice and order of readings](adr/0057-keep-the-e05-table-of-01-05-md-and-the-related-map-documents.md) - adopted
 - [ADR 0058: Keep the E06 table of 06-10.md and the related map documents as they are while the stage 6 reading plan carries the choice and order of readings](adr/0058-keep-the-e06-table-of-06-10-md-and-the-related-map-documents.md) - adopted
 - [ADR 0059: Keep the numbers of stages and phases written in the texts of the program](adr/0059-keep-the-numbers-of-stages-and-phases-written-in-the-texts-o.md) - adopted
-- [ADR 0060: Stages 3 to 6 enter content/ with the works of the old map tables (Griffiths and Olver; Pugh; Callen, Kardar, Blitzstein–Hwang and Wasserman; Shankar, Kardar and Norsen). Their newer reading plans say](adr/0060-stages-3-to-6-enter-content-with-the-works-of-the-old-map-ta.md) - adopted
+- [ADR 0060: Stages 3 to 6 enter content/ with the works of the old map tables (Griffiths and Olver; Pugh; Callen, Kardar, Blitzstein–Hwang and Wasserman; Shankar, Kardar and Norsen). Their newer reading plans say](adr/0060-stages-3-to-6-enter-content-with-the-works-of-the-old-map-ta.md) - superseded by [ADR 0088](adr/0088-stages-3-to-6-of-content-list-the-works-of-their-reviewed-re.md)
 - [ADR 0061: Give the browser a light index and load each session and each problem as a module of its own](adr/0061-give-the-browser-a-light-index-and-load-each-session-and-eac.md) - adopted
 - [ADR 0062: Keep the list of the person's own books in packages/web/build/own-books.ts until the study service has a place for it](adr/0062-keep-the-list-of-the-person-s-own-books-in-packages-web-buil.md) - adopted
 - [ADR 0063: Keep the styles of the phases, the light reading and the whole library in problem.css until the new look](adr/0063-keep-the-styles-of-the-phases-the-light-reading-and-the-whol.md) - revoked
@@ -124,3 +124,5 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0084: Let load.ts own the page size of the history in the web](adr/0084-let-load-ts-own-the-page-size-of-the-history-in-the-web.md) - adopted
 - [ADR 0085: Keep the E20 text, the destinations and branches document and the related map documents as they are while the new reading plans carry the choice and order of readings](adr/0085-keep-the-e20-text-the-destinations-and-branches-document-and.md) - adopted
 - [ADR 0086: Keep the claim of outgoing questions inside talk.ts now that it has 543 lines](adr/0086-keep-the-claim-of-outgoing-questions-inside-talk-ts-now-that.md) - adopted
+- [ADR 0087: Keep the threads text and the related map documents as they are while the plans of H1 to H3 carry the choice and order of readings](adr/0087-keep-the-threads-text-and-the-related-map-documents-as-they.md) - adopted
+- [ADR 0088: Stages 3 to 6 of content/ list the works of their reviewed reading plans](adr/0088-stages-3-to-6-of-content-list-the-works-of-their-reviewed-re.md) - adopted

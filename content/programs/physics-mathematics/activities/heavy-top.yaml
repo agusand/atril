@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.heavy-top
+type: reading
+title: El trompo pesado
+objectives:
+  - Decir qué ángulo cuenta la precesión, cuál el cabeceo y cuál el giro propio.
+  - Decir qué se conserva en un trompo simétrico sin rozamiento, y cómo el problema queda con un solo ángulo.
+  - Leer en el potencial efectivo entre qué inclinaciones cabecea.
+  - Decir qué tiene que pasar para que precese sin cabecear.
+motivation: Un cuerpo de tres ángulos reducido a una sola dimensión, como en Kepler.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 5.7, el trompo pesado.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch13-s13, ch13-s14, ch13-s15, ch13-s23]
+    note: 13.13 a 13.15, ángulos de Euler en movimiento; después, 13.23, el trompo pesado.
+    attention:
+      - { note: 'Compará con los dos cuerpos que se vuelven uno. Qué se conserva, qué queda como potencial efectivo, qué significan los puntos donde rebota.' }
+    skippable:
+      - { note: El ejemplo 13.13. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch05-s7]
+    role: alternative

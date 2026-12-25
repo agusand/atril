@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.cyclic-coordinates-and-routh
+type: reading
+title: Coordenadas cíclicas y método de Routh
+objectives:
+  - Explicar por qué una coordenada cíclica achica más el problema con Hamilton que con Lagrange.
+  - Decir qué hace la función de Routh con las coordenadas cíclicas y qué con las demás.
+motivation: Lo que se conserva sale del problema y lo achica.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 8.2 y 8.3: coordenadas cíclicas, método de Routh.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch07-s11, ch08-s6]
+    note: 7.11, coordenadas cíclicas; después, 8.6, método de Routh.
+    skippable:
+      - { parts: [ch08-s6], note: El método de Routh. Pero mirá un ejemplo. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch08-s2, ch08-s3]
+    role: alternative
+    skippable:
+      - { parts: [ch08-s3], note: El método de Routh. Pero mirá un ejemplo. }

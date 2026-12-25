@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.phone-that-flips
+title: El teléfono que da media vuelta de más
+origin: original
+materials: [Papel y lápiz, Calculadora, 'Un libro cerrado con una banda elástica, para probar sobre una cama']
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  Tirás un teléfono al aire girando y lo atajás. Si gira alrededor de su eje largo, o de lado como un frisbee, vuelve como salió. Si lo tirás de punta, para que dé una voltereta alrededor del ancho, casi siempre vuelve dado vuelta.
+
+  El teléfono mide 15 cm de largo, 7,5 cm de ancho y 8 mm de espesor, y pesa 180 g repartidos por igual. En el aire no hay torque respecto del centro de masa. «Una vuelta» es el tiempo en que el teléfono daría un giro completo a la velocidad angular con que salió.
+
+  1. Calculá el tensor de inercia respecto del centro, con los ejes a lo largo, a lo ancho y a través del espesor. ¿Cuánto error cometés si ignorás el espesor?
+  2. ¿Alrededor de cuáles de los tres ejes es estable un giro libre? Donde no lo es, ¿por cuánto se multiplica en una vuelta la parte del error que crece? ¿Ayuda tirarlo con más fuerza?
+  3. Lo tirás alrededor del ancho, pero al salir el eje de giro está corrido 1°, dentro del plano de la pantalla, hacia el largo. Llamá error al ángulo entre el eje de giro y la línea del ancho. ¿Cuánto vale después de una vuelta? ¿Hasta cuándo podés creerle a la cuenta? Estimá en cuántas vueltas el eje del ancho termina apuntando al revés. ¿Con qué precisión habría que tirarlo para que, después de una vuelta, el error no pase de 10°?
+  4. Ahora le pegás dos monedas de 6 g en dos esquinas opuestas. Tratalas como puntos y al teléfono como una lámina sin espesor. ¿Cuáles son los nuevos ejes principales, dentro del plano de la pantalla? Si lo hacés girar exactamente alrededor de la línea del ancho, ¿apunta el momento angular en esa dirección? ¿Qué va a pasar?
+  5. Contá la media vuelta de más dos veces: vista desde el piso y vista por alguien montado en el teléfono. ¿Qué se queda quieto en cada relato?
+prerequisites:
+  - { target: activity:math.double-integrals, relation: strict, note: Las integrales de volumen. }
+  - { target: activity:math.triple-integrals, relation: strict, note: Las integrales de volumen. }
+  - { target: activity:math.change-of-variables-in-integrals, relation: strict, note: Las integrales de volumen. }
+  - { target: activity:physics.inertia-tensor, relation: strict, note: El tensor de inercia. }
+  - { target: activity:physics.principal-axes, relation: strict, note: Los ejes principales. }
+  - { target: activity:math.diagonalizing-symmetric-matrices, relation: strict, note: La diagonalización de una matriz simétrica. }
+  - { target: activity:physics.free-rigid-body, relation: strict, note: Las ecuaciones de Euler sin torque. }
+  - { target: activity:math.general-solution-of-linear-equations, relation: strict, note: Las ecuaciones lineales y sus exponenciales. }
+hints:
+  - Ordená los tres momentos de inercia de menor a mayor. Después escribí las ecuaciones de Euler para un giro casi puro alrededor de uno cualquiera, con las otras dos componentes chicas.
+  - 'Si dos cantidades chicas se alimentan una a la otra, derivá una vez más y quedate con una sola. Importa un signo: ¿el del oscilador o el contrario?'
+  - En el instante de salida, una de las dos componentes chicas vale cero. ¿Qué combinación de $e^{\Lambda t}$ y $e^{-\Lambda t}$ arranca así? ¿Qué parte del error es la que crece?
+solution:
+  answer: 'El ancho es el eje del medio, y girar alrededor de él es inestable: en cada vuelta la parte que crece se multiplica por unas 130. Un error de 1° ya es enorme después de una vuelta. Con las monedas el eje principal se corre 6,3°: aunque lo tires perfecto, ya le erraste.'
+  reasoning: |
+    **1. El tensor.** Llamá 1 al largo ($a=15$ cm), 2 al ancho ($b=7{,}5$ cm) y 3 al espesor ($c=0{,}8$ cm). Los productos de inercia, como $-\int\rho\,x_1x_2\,dV$, son cero: a cada pedacito le corresponde otro con un signo cambiado. Los ejes de simetría son principales. La integral de $x_2^2$ da $mb^2/12$, y las otras igual:
+
+    | Eje | Fórmula | Valor, en $10^{-5}\ \mathrm{kg\,m^2}$ | Sin espesor |
+    |---|---|---|---|
+    | 1, largo | $m(b^2+c^2)/12$ | 8,53 | 8,44 |
+    | 2, ancho | $m(a^2+c^2)/12$ | 33,85 | 33,75 |
+    | 3, a través | $m(a^2+b^2)/12$ | 42,19 | 42,19 |
+
+    Ignorar el espesor cambia un 1 %, en el peor caso. Sin espesor, $I_3=I_1+I_2$.
+
+    **2. La estabilidad.** Cerca del eje 2, con velocidad $\Omega$ y las otras dos chicas,
+
+    $$I_1\dot\omega_1=(I_2-I_3)\,\Omega\,\omega_3,\qquad I_3\dot\omega_3=(I_1-I_2)\,\Omega\,\omega_1.$$
+
+    Derivando la primera y usando la segunda,
+
+    $$\ddot\omega_1=\Lambda^2\omega_1,\qquad\Lambda^2=\Omega^2\,\frac{(I_3-I_2)(I_2-I_1)}{I_1I_3}.$$
+
+    $I_2$ es el del medio, así que $\Lambda^2>0$: hay una exponencial que crece. **Inestable.** Para los otros dos ejes el producto cambia de signo y queda un oscilador: **estables**. El error va y viene, 0,77 veces por vuelta en el largo y una vez por vuelta en el de frisbee.
+
+    Sin espesor, $\Lambda^2/\Omega^2=\dfrac{a^2-b^2}{a^2+b^2}=0{,}6$. En una vuelta, $\Omega t=2\pi$:
+
+    $$e^{2\pi\sqrt{0{,}6}}\approx\mathbf{130}.$$
+
+    Con el espesor da 123. No aparecen la masa ni la velocidad: tirarlo más fuerte hace que todo pase más rápido, pero en cada vuelta el error crece lo mismo. Empeora, si da más vueltas antes de que lo atajes.
+
+    **3. Un grado.** Al salir, $\omega_1=\varepsilon\,\Omega$ con $\varepsilon=1°$, y $\omega_3=0$. Entonces
+
+    $$\omega_1=\varepsilon\,\Omega\cosh\Lambda t,\qquad\frac{\omega_3}{\omega_1}=-\sqrt{\frac{I_1(I_2-I_1)}{I_3(I_3-I_2)}}\,\tanh\Lambda t\approx-0{,}77\tanh\Lambda t.$$
+
+    La mitad del error crece y la otra mitad se apaga: por eso el factor de $\omega_1$ es $\cosh4{,}87\approx65$ y no 130. Con las dos componentes juntas es $65\sqrt{1{,}6}\approx82$. Después de una vuelta da **unos 80°** si leés $\omega_\perp/\Omega\approx1{,}43$ como un ángulo en radianes, y **unos 55°** si lo tratás como la tangente del ángulo. Para ángulos chicos es lo mismo. Que acá difieran tanto avisa que la cuenta ya no vale: supuso ángulos chicos, y se rompe alrededor de los 20° o 30°. Lo que dice con seguridad es que, a la vuelta, **el error ya es enorme**.
+
+    *¿Cuándo termina de darse vuelta?* La cuenta llega a un radián cuando $1°\cdot\sqrt{1{,}6}\,\cosh\Lambda t=57{,}3°$, a las 0,93 vueltas. Alejarse del eje y acercarse al opuesto son el mismo movimiento al revés, y tardan lo mismo: **unas dos vueltas**. Con las ecuaciones completas, un programa da 65° a la vuelta, entre las dos lecturas, y 2,2 vueltas para quedar al revés.
+
+    *La precisión.* Para 10° hace falta $10°/82\approx$ **0,12°**. Ninguna mano lo hace.
+
+    **4. Las monedas.** Poné las esquinas en $(\tfrac a2;\tfrac b2)$ y $(-\tfrac a2;-\tfrac b2)$. El centro de masa no se mueve. Con $\mu=6$ g y todo en $10^{-5}\ \mathrm{kg\,m^2}$:
+
+    $$I_{11}=8{,}44+\frac{\mu b^2}2=10{,}13,\qquad I_{22}=33{,}75+\frac{\mu a^2}2=40{,}50,\qquad I_{12}=-\frac{\mu ab}2=-3{,}38.$$
+
+    Los autovectores de la matriz están girados un ángulo $\beta$ con
+
+    $$\tan2\beta=\frac{2\cdot3{,}38}{40{,}50-10{,}13}\approx0{,}222\quad\Rightarrow\quad\beta\approx\mathbf{6{,}3°}.$$
+
+    El eje de menor inercia se inclina **hacia las monedas**; el del medio, en el mismo sentido, se aleja de ellas. Los momentos principales son 9,75 y 40,87.
+
+    Si gira alrededor de la línea del ancho, $\mathbf L=(I_{12},\ I_{22})\,\Omega$: apunta a $\arctan(3{,}38/40{,}50)\approx$ **4,8°** de esa línea. No coincide. Como $\mathbf L$ queda fijo en el espacio, el eje de giro no puede quedarse quieto.
+
+    Y esa línea está a 6,3° del eje inestable: es como tirarlo con ese error. $\Lambda/\Omega$ casi no cambió, 0,78. La cuenta de errores chicos llega a un radián en algo más de media vuelta. **Se da vuelta aunque la mano no falle nada:** según un programa, en una vuelta y media.
+
+    **5. Los dos relatos.** *Desde el piso,* se queda quieto $\mathbf L$. El teléfono da volteretas alrededor de $\mathbf L$ y, mientras tanto, rota sobre su largo. El eje de giro sí se aparta: en medio de la media vuelta llega a unos 38° de $\mathbf L$, y después vuelve. Cuando el eje del ancho terminó de pasar al otro lado, el borde izquierdo está donde iba el derecho.
+
+    *Desde el teléfono,* el teléfono está quieto y es $\mathbf L$ el que se pasea. Se conservan su largo y la energía. Las dos condiciones lo obligan a seguir la curva en que se cortan una esfera y un elipsoide. Cerca de los ejes 1 y 3 esas curvas son lazos chicos. Cerca del 2 se cruzan, como los senderos en un paso de montaña: una sale hacia el polo opuesto. La media vuelta de más es ese viaje.
+
+    Nada se frena ni gana energía. El teléfono pasa casi todo el tiempo cerca de un eje o de su opuesto, y cruza rápido.
+
+    **Qué se dejó afuera.** El aire, y que un teléfono real tiene la batería y las cámaras: sus ejes no son exactamente los de los bordes. Con las monedas viste cuánto importa eso.
+
+    **Control.** Se integraron las ecuaciones de Euler completas y la posición en el espacio, con espesor y sin él. De ahí salen los 65°, los 38°, las 2,2 vueltas y la vuelta y media con monedas.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: las dos maneras de leer el error, en el punto 3, y una frase del 5. En esa frase, la revisión y la cuenta rehecha difieren en menos de un grado. La pregunta de «para ir más lejos» es posterior: la propuso otra IA, y las dos integraron las ecuaciones de Euler por separado. Dieron lo mismo: 6,3° de error en la primera vuelta y 90° a las 14,5.'
+criteria:
+  - { description: 'los productos de inercia anulados con un argumento de simetría, y no olvidados' }
+  - { description: 'el signo que separa los dos casos, explicado con el orden de los momentos' }
+  - { description: 'el crecimiento por vuelta, que no depende de la fuerza con que lo tirás' }
+  - { description: dicho dónde deja de valer la cuenta de errores chicos }
+  - { description: 'el eje del punto 4 obtenido de la matriz, y comparado con el del ancho' }
+  - { description: 'Entre 120 y 130 por vuelta está bien, según qué hagas con el espesor. En el punto 3, si seguiste sólo la componente hacia el largo, te dio 65° y una precisión de 0,15°: también está bien. Si pasaste de componentes a ángulo con la tangente, te dio unos 55°, o 49° con una sola componente: también está bien, y la precisión casi no cambia. Si usaste 130, tomaste todo el error como si creciera: el razonamiento está casi completo, falta mirar cómo arranca. Tu precisión da 0,08°.' }
+  - { description: 'Para la media vuelta, cualquier estimación entre 1,5 y 2,5 vueltas bien defendida sirve.' }
+frequentMistakes:
+  - Decir que es inestable porque «el teléfono no es simétrico».
+  - Medir los momentos desde una esquina.
+  - Tomar los 80° o los 55° como un resultado exacto.
+  - Creer que las monedas sólo agregan peso.
+  - Decir que el momento angular se da vuelta.
+further:
+  question: ¿Y si el teléfono fuera cuadrado, de 11 cm de lado y 8 mm de espesor? Lo tirás alrededor de una línea paralela a un borde, con el eje corrido 1°. ¿Da lo mismo hacia dónde está corrido?
+  answer: 'No. Dos momentos de inercia son iguales, así que cualquier línea de la pantalla que pase por el centro es un eje principal. Si el error está dentro de la pantalla, no pasa nada. Si apunta hacia afuera de ella, el eje de giro se pasea por la pantalla unos 6° por vuelta. Crece parejo, no se multiplica: tarda unas 14 vueltas y media en apartarse 90°. El rectangular ya se apartó muchísimo en la primera.'
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. Pidió corregir las respuestas que acepta el punto 3 y una frase del 5 antes de usar el problema. Ya conocía por el encargo los números que se aceptan en el punto 2: ahí confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+verification:
+  status: unverified
+  note: 'El teléfono es inventado y verosímil. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

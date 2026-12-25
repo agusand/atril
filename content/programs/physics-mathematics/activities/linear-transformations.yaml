@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.linear-transformations
+type: reading
+title: Transformaciones lineales, núcleo e imagen, inversas
+objectives:
+  - Explicar por qué alcanza con saber qué le hace una transformación lineal a una base.
+  - Decir qué son el núcleo y la imagen, y qué relación hay entre sus dimensiones si el espacio de partida es de dimensión finita.
+  - Decidir, mirando el núcleo, si dos vectores distintos pueden terminar en el mismo lugar.
+motivation: Qué le hace una transformación a un espacio, todavía sin tablas de números.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7]
+    note: '2.1 a 2.7: transformaciones lineales, núcleo e imagen, inversas.'
+    attention:
+      - { note: No te quedes en las cuentas con filas y columnas. }
+      - { note: 'En cada teorema, preguntate qué dice sobre la transformación, aunque cambies de base.' }
+    skippable:
+      - { parts: [ch02-s6, ch02-s7], note: 'Las pruebas, por arriba.' }

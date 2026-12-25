@@ -19,7 +19,13 @@ editions:
       - { id: ch05, type: chapter, number: '5' }
       - { id: ch06, type: chapter, number: '6' }
       - { id: ch07, type: chapter, number: '7' }
-      - { id: ch09, type: chapter, number: '9' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-sa, type: section, number: '9A' }
+          - { id: ch09-sb, type: section, number: '9B' }
+          - { id: ch09-sd, type: section, number: '9D' }
     contentsVerification:
       status: verified
       checkedOn: "2026-12-23"

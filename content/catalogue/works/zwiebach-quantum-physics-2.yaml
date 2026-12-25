@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: zwiebach-quantum-physics-2
+type: course
+title: Quantum Physics II
+authors: [Zwiebach]
+editions:
+  - id: mit-2013
+    designation: Notas del curso 8.05 del MIT
+    language: en
+    url: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/
+    access:
+      cost: free
+    note: También están las clases filmadas.
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - { id: ch02, type: chapter, number: '2' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - { id: ch06, type: chapter, number: '6' }
+      - { id: ch07, type: chapter, number: '7' }
+      - { id: ch08, type: chapter, number: '8' }
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Notas del curso, MIT
+          url: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/
+      note: La investigación del programa vio los índices de los diez capítulos. El 10 está incompleto.

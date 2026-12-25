@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.linear-spaces-and-bases
+type: reading
+title: Espacios lineales, independencia y bases
+objectives:
+  - Decidir si unos objetos, flechas o funciones, forman un espacio lineal, y si una parte de ellos es un subespacio.
+  - Decir qué asegura la independencia sobre las maneras de escribir un vector como combinación de otros.
+  - Explicar por qué dos bases de un espacio de dimensión finita tienen la misma cantidad de elementos.
+motivation: La base de todo lo que sigue. Una flecha y una función son la misma clase de objeto.
+skipIf: podés decir qué es una base y por qué todas tienen el mismo tamaño.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch01-s5, ch01-s6, ch01-s7, ch01-s8]
+    note: '1.1 a 1.8: espacios lineales, subespacios, independencia, bases. En lectura rápida.'

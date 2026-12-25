@@ -66,6 +66,16 @@ editions:
           - { id: s10, type: section, number: "10", pages: { from: 38, to: 40 }, title: Variational Problems in Parametric Form }
           - { id: s11, type: section, number: "11", pages: { from: 40, to: 42 }, title: Functionals Depending on Higher-Order Derivatives }
           - { id: s12, type: section, number: "12", pages: { from: 42, to: 50 }, title: Variational Problems with Subsidiary Conditions }
+      - id: ch03
+        type: chapter
+        number: '3'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: Índice en ProofWiki
+              url: https://proofwiki.org/wiki/Book:I.M._Gelfand/Calculus_of_Variations
+          note: El número del capítulo, no sus secciones.
       - id: ch04
         type: chapter
         number: "4"

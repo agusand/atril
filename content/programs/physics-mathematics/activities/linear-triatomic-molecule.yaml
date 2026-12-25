@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.linear-triatomic-molecule
+type: reading
+title: La molécula triatómica lineal
+objectives:
+  - Describir los movimientos propios de tres átomos en línea, a lo largo de ella, y decir qué hace el del medio en cada uno.
+  - Decir de qué masas depende cada ritmo, y explicarlo con el dibujo del movimiento.
+  - Decir cómo se saca del problema el movimiento que no es una vibración.
+motivation: El método completo en un caso que se puede tocar.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 6.4, la molécula triatómica lineal.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch14-s9]
+    note: 14.9, el ejemplo 14.9.
+    attention:
+      - { note: 'Antes de leer, adiviná los modos moviendo tres dedos.' }
+      - { note: Uno tiene frecuencia cero. ¿Qué movimiento es? }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch06-s4]
+    role: alternative

@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.skyscraper-and-steel-ball
+title: El rascacielos y la bola de acero
+origin: original
+materials: [Papel cuadriculado y lápiz, Calculadora]
+time: 'Entre 7 y 10 horas. Es el más largo de la etapa: conviene hacerlo en tres sentadas o más. Hay buenos cortes después de los puntos 2 y 3. Es una estimación: nadie lo probó.'
+statement: |
+  El viento empuja un edificio alto con un ritmo parejo, y el edificio se hamaca. Para calmarlo le cuelgan arriba, de unos cables, una bola de acero de 660 toneladas. Entre la bola y el edificio hay un amortiguador.
+
+  En su movimiento más lento, y visto desde el último piso, el edificio se comporta como una masa de 33 000 toneladas unida al suelo por un resorte. Solo, va y viene en 7 s. El viento hace una fuerza que se repite, de 133 kN hacia cada lado como máximo. Sin la bola, cuando el viento lleva justo el ritmo del edificio, la punta se mueve 25 cm hacia cada lado: lo limita su propio rozamiento.
+
+  Con la bola puesta, ignorá ese rozamiento propio. El amortiguador hace una fuerza proporcional a la velocidad de la bola **respecto del edificio**. Tomá $g=9{,}8\ \mathrm{m/s^2}$ y ángulos chicos. En todos los puntos, el movimiento ya se instaló.
+
+  1. ¿Cuánto movería al edificio la misma fuerza, si estuviera quieta? ¿Por cuánto la multiplica el ritmo? Después, escribí las dos ecuaciones de movimiento con la bola colgada.
+  2. Primero, sin amortiguador, y con una bola que sola también iría y vendría en 7 s. Si el viento sopla con ese ritmo, ¿qué hace cada uno? ¿Por qué esa solución no alcanza?
+  3. Con amortiguador. Mostrá que hay dos ritmos del viento en que el edificio se mueve lo mismo, **sea cual sea** el rozamiento. ¿Qué ritmo propio le conviene a la bola, si querés que el peor de esos dos casos sea lo menos malo posible? ¿Cuánto miden los cables?
+  4. Con ese ritmo, compará un amortiguador flojo, de 24 kN por cada m/s, con uno duro, de 355 kN por cada m/s, cuando el viento va y viene en tiempos de entre 6 y 8,5 s. ¿Cuánto se mueve el edificio en el peor caso de cada uno? ¿Por qué demasiado rozamiento también es malo?
+  5. ¿Podrías haber tratado cada modo por separado, con su propio rozamiento? ¿Adónde va la energía que entrega el viento?
+prerequisites:
+  - { target: activity:physics.small-oscillations, relation: strict, note: De la energía a dos ecuaciones acopladas. }
+  - { target: activity:physics.normal-modes-and-coordinates, relation: strict, note: De la energía a dos ecuaciones acopladas. }
+  - { target: activity:physics.forced-modes-and-damping, relation: strict, note: La respuesta forzada con rozamiento. }
+  - { target: activity:physics.dissipation-function, relation: strict, note: La función de disipación. }
+  - { target: activity:physics.resonance, relation: strict, note: La resonancia. }
+  - { target: activity:math.complex-numbers, relation: strict, note: Los números complejos. }
+hints:
+  - Elegí como coordenadas lo que se mueve la punta del edificio y lo que se aparta la bola **respecto de él**. ¿Cuál de las energías se complica, y cuál se simplifica?
+  - 'Buscá soluciones que lleven todas el ritmo del viento, con amplitudes complejas. Medí todo en unidades del edificio: su ritmo propio, su masa y lo que cede ante una fuerza quieta.'
+  - 'El cuadrado de la amplitud tiene la forma $\dfrac{P+c^2Q}{R+c^2S}$. ¿Cuándo no depende de $c$? Ayuda mirar los dos extremos: sin rozamiento y con la bola trabada.'
+solution:
+  answer: 'A la bola le conviene ser un poco más lenta que el edificio: 7,14 s, con cables de 12,7 m. En los dos ritmos que no dependen del rozamiento, el edificio se mueve 5 cm. Con el amortiguador flojo hay ritmos en que llega a 13 cm; con el duro, a 15. Uno intermedio lo deja en 5.'
+  reasoning: |
+    **1. Las ecuaciones.** Con $M=3{,}3\times10^7$ kg y $\omega_0=2\pi/7\approx0{,}898\ \mathrm{s^{-1}}$, el resorte vale $K=M\omega_0^2\approx2{,}66\times10^7$ N/m. La fuerza quieta movería $x_s=F_0/K\approx$ **0,5 cm**. El ritmo la multiplica por **50**.
+
+    Sea $x$ lo que se mueve la punta e $y$ lo que se aparta la bola respecto de ella. Con cables de largo $\ell$ y ángulos chicos, la bola sube $y^2/2\ell$:
+
+    $$T=\tfrac12M\dot x^2+\tfrac12m(\dot x+\dot y)^2,\qquad V=\tfrac12Kx^2+\tfrac12\frac{mg}\ell y^2,\qquad\mathcal F=\tfrac12c\dot y^2.$$
+
+    Con $\kappa=mg/\ell$ salen
+
+    $$M\ddot x+Kx=\kappa y+c\dot y+F_0\cos\omega t,\qquad m(\ddot x+\ddot y)+c\dot y+\kappa y=0.$$
+
+    El rozamiento está sólo en $y$: por eso conviene la coordenada relativa.
+
+    *En unidades del edificio.* Con $r=\omega/\omega_0$, $f=\sqrt{g/\ell}\,/\omega_0$, $\mu=m/M=0{,}02$ y $\zeta=c/(2m\omega_0)$, las amplitudes complejas cumplen
+
+    $$(1-r^2)X-\mu(f^2+2i\zeta r)Y=x_s,\qquad(f^2-r^2+2i\zeta r)\,Y=r^2X.$$
+
+    Eliminando $Y$,
+
+    $$\left|\frac X{x_s}\right|^2=\frac{(f^2-r^2)^2+(2\zeta r)^2}{\left[(1-r^2)(f^2-r^2)-\mu f^2r^2\right]^2+(2\zeta r)^2\left[1-(1+\mu)r^2\right]^2}.$$
+
+    **2. Sin amortiguador.** Con $\zeta=0$, $f=1$ y $r=1$, el numerador se anula: **el edificio queda quieto**. La bola se aparta $|Y|=x_s/\mu\approx$ **25 cm**, y tira de él con una fuerza igual y opuesta a la del viento en cada instante.
+
+    No alcanza, porque el sistema ahora tiene dos ritmos propios. Salen de $(1-r^2)^2=\mu r^2$: $r\approx0{,}932$ y $1{,}073$, o sea **7,5 s y 6,5 s**. Si el viento cambia medio segundo, hay resonancia otra vez, y sin nada que la frene.
+
+    **3. Dos ritmos que no ven el rozamiento.** El cociente no depende de $\zeta$ si las partes con $\zeta$ y sin $\zeta$ están en la misma proporción:
+
+    $$\left|\frac{f^2-r^2}{(1-r^2)(f^2-r^2)-\mu f^2r^2}\right|=\left|\frac1{1-(1+\mu)r^2}\right|.$$
+
+    Con el mismo signo sólo sale $r=0$. Con signos opuestos,
+
+    $$(2+\mu)\,r^4-2\left[1+(1+\mu)f^2\right]r^2+2f^2=0.$$
+
+    Hay dos soluciones, y en ellas la amplitud es la de la derecha: $x_s/|1-(1+\mu)r^2|$. Con $f=1$ son $r\approx0{,}949$ y $1{,}049$, con amplitudes 12,3 y 8,2 veces $x_s$.
+
+    Al cambiar $f$, una baja y la otra sube. La peor es lo menos mala posible cuando son iguales. Como los signos son opuestos, eso pide $(1+\mu)(r_1^2+r_2^2)=2$. La suma de las raíces se lee en la ecuación, y queda
+
+    $$f=\frac1{1+\mu}\approx0{,}980.$$
+
+    La bola sola va y viene en $7\times1{,}02=$ **7,14 s**. Los cables miden $\ell=g/(f\omega_0)^2\approx$ **12,7 m**. Con ese $f$, los dos ritmos son $r\approx0{,}940$ y $1{,}038$, 7,45 s y 6,74 s, y en los dos
+
+    $$|X|=x_s\sqrt{1+\frac2\mu}\approx10\,x_s\approx\mathbf{5{,}0\ cm}.$$
+
+    **4. Flojo y duro.** $\zeta\approx0{,}020$ y $0{,}30$. Amplitudes del edificio, en cm:
+
+    | El viento va y viene en | Flojo | Duro |
+    |---|---|---|
+    | 6,0 s | 1,7 | 1,4 |
+    | 6,59 s | **13,3** | 3,4 |
+    | 6,74 s | 5,0 | 5,0 |
+    | 7,07 s | 1,2 | **15,4** |
+    | 7,45 s | 5,0 | 5,0 |
+    | 7,59 s | 11,8 | 3,9 |
+    | 8,5 s | 1,8 | 1,7 |
+
+    - **Flojo:** quedan los dos picos del sistema sin rozamiento, en 6,6 y 7,6 s. En el medio es excelente.
+    - **Duro:** la bola casi no se mueve respecto del edificio. Los dos son una sola masa, de 33 660 t, que resuena en $7\sqrt{1+\mu}\approx7{,}07$ s. Un amortiguador trabado no disipa nada: **no se mueve**.
+
+    En el peor caso el flojo da **unos 13 cm** y el duro **unos 15**. Los dos mejoran los 25 cm de antes, y ninguno llega cerca de 5. Todas las curvas pasan por los dos puntos fijos, así que ningún amortiguador baja el peor caso de 5,0 cm. Uno intermedio, de unos 100 kN por m/s, prácticamente lo logra: 5,03 cm.
+
+    **5. Los modos y la energía.** Sin amortiguador hay dos modos independientes, y en los dos se aparta la bola. La fuerza del amortiguador depende de $\dot y$, que es la suma de lo que aporta cada uno. El movimiento de un modo empuja al otro. En las coordenadas normales, la matriz del rozamiento tiene un término cruzado. No es una combinación de la de masas y la de resortes, que es el caso típico en que los modos siguen separados.
+
+    El rozamiento mezcla poco si es muy flojo. Acá no: los dos ritmos difieren un 15 %, y con el amortiguador intermedio el ancho de cada resonancia es comparable. **Hay que resolver las dos ecuaciones juntas.**
+
+    La energía entra por el edificio y sale como calor en el amortiguador. Con el intermedio y viento de 7 s, la bola se aparta unos 26 cm hacia cada lado y se disipan $\tfrac12c\,\omega^2|Y|^2\approx2{,}6$ kW. Es lo mismo que entrega el viento, promedio de su fuerza por la velocidad de la punta.
+
+    **Qué se dejó afuera.** El rozamiento propio del edificio. Con él, los peores casos bajan a 8,6 cm con el flojo y 9,6 con el duro, y el intermedio a 4,4: el orden no cambia. Con el amortiguador flojo la bola llega a apartarse 87 cm; en 12,7 m son 4°, un ángulo chico. Un edificio real tiene otros modos, y un viento real no lleva un solo ritmo.
+
+    **Control.** Un programa siguió el movimiento desde el reposo durante 250 vaivenes del viento, con los tres amortiguadores: 13,3 cm con el flojo a 6,59 s, 15,4 con el duro a 7,07 y 4,4 con el intermedio a 7 s, como la fórmula. La potencia disipada coincide con la que entrega el viento.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: lo que se dice de un tercer amortiguador, en los puntos 4 y 5.'
+criteria:
+  - { description: la energía cinética de la bola con la velocidad vista desde el suelo }
+  - { description: por qué un edificio quieto a un solo ritmo no es una solución }
+  - { description: 'los dos ritmos encontrados con un argumento, no probando números' }
+  - { description: los dos extremos del rozamiento explicados con palabras }
+  - { description: la energía seguida hasta el final }
+  - { description: 'Si usaste como coordenada la posición de la bola respecto del suelo, da lo mismo. Si para el punto 4 calculaste otros ritmos y no caíste justo en el pico, tu peor caso será menor: está bien si tenés un valor cerca de cada ritmo propio.' }
+  - { description: 'Si en el punto 2 te dio que la bola conviene en 7 s, es verdad **para un viento de 7 s**. El punto 3 pregunta otra cosa.' }
+frequentMistakes:
+  - Amortiguar la velocidad de la bola respecto del suelo.
+  - Tomar 25 cm como lo que movería una fuerza quieta.
+  - Creer que más rozamiento siempre calma.
+  - Sumar las amplitudes sin sus fases.
+further:
+  question: Si pudieras duplicar la masa de la bola, ¿cuánto bajarían los 5 cm? ¿Y si la pusieras en la mitad de la altura del edificio?
+  answer: 'A unos 3,6 cm: baja casi como la raíz de la masa. A media altura el edificio se mueve menos, y la bola toma menos energía. Si ahí se mueve la mitad, vale como una masa cuatro veces menor, y los 5 cm suben a unos 10.'
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'El edificio y la bola son inventados y verosímiles. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

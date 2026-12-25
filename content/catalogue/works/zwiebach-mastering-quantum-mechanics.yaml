@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: zwiebach-mastering-quantum-mechanics
+type: book
+title: Mastering Quantum Mechanics
+authors: [Zwiebach]
+editions:
+  - id: mit-press-2022
+    language: en
+    publisher: MIT Press
+    year: 2022
+    isbn:
+      - '9780262046138'
+    verification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Índice en PDF de MIT Press
+          url: https://mitp-content-server.mit.edu/books/content/sectbyfn?collid=books_pres_0&id=12259&fn=toc.pdf
+      note: La investigación del programa vio el índice y la página del libro.

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.matrices-and-their-product
+type: reading
+title: La matriz de una transformación, el producto y las inversas
+objectives:
+  - Armar la matriz de una transformación en unas bases dadas, y decir qué cambia si se eligen otras.
+  - Explicar por qué el producto de matrices se define como se define.
+  - Decir qué significa que una matriz cuadrada tenga inversa, dicho sobre la transformación.
+motivation: Que una matriz es una transformación escrita en una base, y que multiplicar es aplicar una después de otra.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch02-s10, ch02-s11, ch02-matrix-product]
+    note: 2.10 y 2.11, la matriz de una transformación; después, el producto de matrices y las inversas.
+    attention:
+      - { note: No te quedes en las cuentas con filas y columnas. }
+      - { note: 'En cada teorema, preguntate qué dice sobre la transformación, aunque cambies de base.' }
+    skippable:
+      - { note: Los sistemas de ecuaciones. }

@@ -12,17 +12,72 @@ editions:
     year: 2012
     note: 'Los números son los de la 6.ª edición inglesa. Tu edición puede diferir: si algo no coincide, buscá por tema.'
     contents:
+      - id: ch01
+        type: chapter
+        number: '1'
+        parts:
+          - { id: ch01-s4, type: section, number: '1.4' }
+          - { id: ch01-s5, type: section, number: '1.5' }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s5, type: section, number: '2.5' }
+          - { id: ch02-s6, type: section, number: '2.6' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s3, type: section, number: '3.3' }
+          - { id: ch03-s4, type: section, number: '3.4' }
       - id: ch04
         type: chapter
         number: '4'
         parts:
           - { id: ch04-s3, type: section, number: '4.3' }
           - { id: ch04-s4, type: section, number: '4.4' }
-      - { id: ch07, type: chapter, number: '7' }
-      - { id: ch08, type: chapter, number: '8' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1' }
+          - { id: ch05-s2, type: section, number: '5.2' }
+          - { id: ch05-s3, type: section, number: '5.3' }
+          - { id: ch05-s4, type: section, number: '5.4' }
+          - { id: ch05-s5, type: section, number: '5.5' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1' }
+          - { id: ch06-s2, type: section, number: '6.2' }
+          - { id: ch06-s3, type: section, number: '6.3' }
+          - { id: ch06-s4, type: section, number: '6.4' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s3, type: section, number: '7.3' }
+          - { id: ch07-s4, type: section, number: '7.4' }
+          - { id: ch07-s5, type: section, number: '7.5' }
+          - { id: ch07-s6, type: section, number: '7.6' }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: ch08-s1, type: section, number: '8.1' }
+          - { id: ch08-s2, type: section, number: '8.2' }
+          - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s4, type: section, number: '8.4' }
     contentsVerification:
-      status: unverified
+      status: verified
+      checkedOn: "2026-12-25"
       sources:
-        - citation: Página consultada, sin ver el índice completo
+        - citation: Página de R. Gardner, ETSU, para la 6.ª edición
           url: https://faculty.etsu.edu/gardnerr/Vector-Calculus/Marsden-Tromba-notes-G.htm
-      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.
+      note: Las secciones citadas. Es la lista de un profesor, no el índice del editor. Que las matrices estén en 1.5 es de memoria.

@@ -13,17 +13,107 @@ editions:
     year: 2024
     isbn: [ '9780367026509' ]
     contents:
-      - { id: ch02, type: chapter, number: '2' }
-      - { id: ch03, type: chapter, number: '3' }
-      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch01, type: chapter, number: '1' }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+          - { id: ch02-s2, type: section, number: '2.2' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s4, type: section, number: '2.4' }
+          - { id: ch02-s5, type: section, number: '2.5' }
+          - { id: ch02-s6, type: section, number: '2.6' }
+          - { id: ch02-s7, type: section, number: '2.7' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s3, type: section, number: '3.3' }
+          - { id: ch03-s4, type: section, number: '3.4' }
+          - { id: ch03-s5, type: section, number: '3.5' }
+          - { id: ch03-s6, type: section, number: '3.6' }
+          - { id: ch03-s7, type: section, number: '3.7' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s5, type: section, number: '4.5' }
       - { id: ch05, type: chapter, number: '5' }
-      - { id: ch06, type: chapter, number: '6' }
-      - { id: ch07, type: chapter, number: '7' }
-      - { id: ch08, type: chapter, number: '8' }
-      - { id: ch09, type: chapter, number: '9' }
-      - { id: ch10, type: chapter, number: '10' }
-      - { id: ch11, type: chapter, number: '11' }
-      - { id: ch12, type: chapter, number: '12' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1' }
+          - { id: ch06-s2, type: section, number: '6.2' }
+          - { id: ch06-s6, type: section, number: '6.6' }
+          - { id: ch06-s7, type: section, number: '6.7' }
+          - { id: ch06-s8, type: section, number: '6.8' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s5, type: section, number: '7.5' }
+          - { id: ch07-s6, type: section, number: '7.6' }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: ch08-s1, type: section, number: '8.1' }
+          - { id: ch08-s2, type: section, number: '8.2' }
+          - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s4, type: section, number: '8.4' }
+          - { id: ch08-s5, type: section, number: '8.5' }
+          - { id: ch08-s6, type: section, number: '8.6' }
+          - { id: ch08-s7, type: section, number: '8.7' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-s1, type: section, number: '9.1' }
+          - { id: ch09-s2, type: section, number: '9.2' }
+          - { id: ch09-s3, type: section, number: '9.3' }
+          - { id: ch09-s4, type: section, number: '9.4' }
+          - { id: ch09-s5, type: section, number: '9.5' }
+          - { id: ch09-s6, type: section, number: '9.6' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s1, type: section, number: '10.1' }
+          - { id: ch10-s2, type: section, number: '10.2' }
+          - { id: ch10-s3, type: section, number: '10.3' }
+          - { id: ch10-s4, type: section, number: '10.4' }
+          - { id: ch10-s5, type: section, number: '10.5' }
+          - { id: ch10-s6, type: section, number: '10.6' }
+          - { id: ch10-s7, type: section, number: '10.7' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: ch11-s1, type: section, number: '11.1' }
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s4, type: section, number: '11.4' }
+          - { id: ch11-s5, type: section, number: '11.5' }
+      - id: ch12
+        type: chapter
+        number: '12'
+        parts:
+          - { id: ch12-s1, type: section, number: '12.1' }
+          - { id: ch12-s2, type: section, number: '12.2' }
+          - { id: ch12-s3, type: section, number: '12.3' }
+          - { id: ch12-s4, type: section, number: '12.4' }
+          - { id: ch12-s5, type: section, number: '12.5' }
+      - { id: ch13, type: chapter, number: '13' }
     contentsVerification:
       status: verified
       checkedOn: "2026-12-23"
@@ -31,3 +121,4 @@ editions:
         - citation: Índice, prefacio o listado del editor o del autor
           url: https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509
       note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada capítulo.
+    note: 'El capítulo 13 es nuevo en esta edición. Si conseguís la 2.ª, sirve para el resto: guiate por los títulos.'

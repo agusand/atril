@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.dissipation-function
+type: reading
+title: La función de disipación
+objectives:
+  - Escribir un rozamiento proporcional a la velocidad como la derivada de una función, y sumarlo a las ecuaciones de Lagrange.
+  - Decir qué relación hay entre esa función y la energía que se pierde por segundo.
+  - Decir qué rozamientos salen de una función de Rayleigh cuadrática en las velocidades, y dar uno que quede afuera.
+motivation: Hasta dónde llega el método cuando hay rozamiento.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 1.5, sólo la función de disipación. La parte magnética de 1.5 usa potenciales de la etapa 3: ahí la vas a leer.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch10-s4]
+    note: '10.4, hasta 10.4.3: la función de disipación de Rayleigh.'
+    skippable:
+      - { note: Alcanza con una lectura rápida. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch01-s5]
+    role: alternative

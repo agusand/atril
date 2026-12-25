@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.asteroid-on-its-way
+title: El asteroide que puede pegar
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 6 y 8 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  Un asteroide chico viene hacia la Tierra. Cuando todavía está tan lejos que la Tierra no lo desvió, se acerca a 15 km/s, medidos desde la Tierra. Si siguiera derecho, pasaría a 7 500 km del centro.
+
+  | Dato | Valor |
+  |---|---|
+  | Radio de la Tierra | 6 371 km |
+  | $GM$ de la Tierra | $3{,}986\times10^5\ \mathrm{km^3/s^2}$ |
+  | Velocidad de la Tierra alrededor del Sol, en un círculo | 29,8 km/s |
+  | Velocidad del asteroide alrededor del Sol, donde se cruza con la Tierra | 35 km/s |
+
+  Cuenta como golpe que toque la superficie; no cuentes la atmósfera. Cerca de la Tierra, ignorá al Sol. Usá 1 año $=3{,}156\times10^7$ s.
+
+  1. Son dos cuerpos, y los dos se mueven. ¿Por qué podés seguir uno solo, y en una sola dimensión? Dibujá la energía potencial efectiva y decí qué finales son posibles.
+  2. ¿Pega? Si pega, ¿a qué velocidad?
+  3. ¿Hasta qué distancia de la línea recta al centro hay peligro? Al principio sólo se sabía que esa línea cruzaría en algún lugar de un disco de 50 000 km de radio con la Tierra en el centro, y todos sus puntos eran igual de probables. ¿Cuál era la probabilidad de golpe? ¿Y si viniera a 5 km/s?
+  4. Volvé a los 7 500 km. No se sabe **de qué lado** del centro pasa la línea. ¿Cuánto hay que correrla, en una dirección elegida de antemano, para estar seguros de que no pega? ¿Cuánto alcanzaría si se supiera el lado?
+  5. El asteroide pasa por ese cruce en cada vuelta alrededor del Sol. Una nave puede empujarlo ahí, hacia adelante, una cantidad entera de vueltas antes del golpe. ¿Qué cambio de velocidad hace falta para correr la línea lo que pediste primero en el punto 4? Hacelo para una vuelta antes y para cinco. Compará con enterarse 30 días antes y empujarlo de costado a la línea por la que llega, vista desde la Tierra. Ignorá lo que la Tierra le haga en las vueltas anteriores.
+prerequisites:
+  - { target: activity:physics.two-bodies-and-effective-potential, relation: strict, note: La reducción de dos cuerpos a uno y el potencial efectivo. }
+  - { target: activity:physics.kepler-problem, relation: strict, note: El problema de Kepler. }
+  - { target: activity:physics.scattering, relation: strict, note: El parámetro de impacto y la sección eficaz. }
+  - { target: activity:physics.vectors-in-physics, relation: strict, note: La suma de velocidades. }
+  - { target: activity:math.conics-and-planetary-motion, relation: strict, note: Las órbitas. }
+hints:
+  - Lejos, el asteroide tiene toda su energía en movimiento. ¿Cuánto vale ahí su momento angular respecto del centro de la Tierra? Las dos cosas siguen valiendo cuando está cerca.
+  - 'Un empujón a lo largo del movimiento no cambia el lugar por donde pasa: vuelve al mismo punto. ¿Qué cambia, entonces?'
+  - 'Llegar tarde corre al asteroide hacia atrás sobre su propio camino. Visto desde la Tierra, parte de ese corrimiento va a lo largo de la línea de llegada y no sirve. Dibujá el triángulo de las tres velocidades: 35, 29,8 y 15.'
+solution:
+  answer: 'Pega, a 18,7 km/s: la Tierra lo atrae y dobla su camino. Hay peligro hasta 7 950 km. Para estar seguros sin saber el lado hay que correr la línea 15 450 km. Alcanza con unos 8 mm/s diez años antes, 4 cm/s dos años antes, o 6 m/s un mes antes.'
+  reasoning: |
+    **1. De dos a uno.** Sin otras fuerzas, el centro de masa va parejo, y la separación $\mathbf r$ se mueve como un solo cuerpo. Un asteroide chico no mueve a la Tierra, así que $\mathbf r$ es su posición vista desde ella. El momento angular se conserva: el movimiento queda en un plano y el ángulo se elimina. Por kilo de asteroide, con velocidad lejana $u$ y parámetro de impacto $b$,
+
+    $$\tfrac12\dot r^2+U(r)=\tfrac12u^2,\qquad U(r)=-\frac{GM}r+\frac{b^2u^2}{2r^2}.$$
+
+    $U$ es muy alta cerca del centro, baja, se hace negativa, llega a un mínimo y vuelve a cero por debajo. La energía es positiva: el asteroide entra, rebota una vez en la pared de $U$ y se va. **No puede quedar atrapado.** Los finales son dos: el rebote ocurre afuera de la Tierra y pasa, o la superficie está antes y pega.
+
+    **2. ¿Pega?** En el punto más cercano, $U(r)=\tfrac12u^2$. Con $k=GM/u^2\approx1\,772$ km,
+
+    $$r^2+2kr-b^2=0\quad\Rightarrow\quad r_{\min}=-k+\sqrt{k^2+b^2}\approx\mathbf{5\,930\ km}.$$
+
+    Es menos que 6 371: **pega**. En línea recta habría pasado a más de 1 100 km de altura.
+
+    Al tocar la superficie ganó la energía de la caída. Con la velocidad de escape, $v_e=\sqrt{2GM/R}\approx11{,}2$ km/s,
+
+    $$v=\sqrt{u^2+v_e^2}\approx\mathbf{18{,}7\ km/s}.$$
+
+    *Otra manera.* La órbita es una hipérbola con semieje $k$ y excentricidad $e=\sqrt{1+b^2/k^2}\approx4{,}35$. Su punto más cercano está a $k(e-1)\approx5\,930$ km.
+
+    **3. La sección eficaz.** El caso límite roza: $r_{\min}=R$. Del momento angular, $b_cu=Rv$:
+
+    $$b_c=R\sqrt{1+\frac{v_e^2}{u^2}}\approx\mathbf{7\,950\ km}.$$
+
+    La Tierra se comporta como un blanco de área $\pi b_c^2$, un 56 % más grande que ella. La probabilidad es $(7\,950/50\,000)^2\approx$ **2,5 %**. A 5 km/s, $b_c\approx15\,600$ km y sube a **9,7 %**: el lento da más tiempo a que lo atraigan.
+
+    **4. Cuánto correrla.** Si corrés la línea una distancia $s$, en el peor caso la corrés hacia el centro y tiene que salir por el otro lado:
+
+    $$s=7\,500+7\,950\approx\mathbf{15\,450\ km}.$$
+
+    Conociendo el lado alcanzaría con $7\,950-7\,500\approx$ **450 km**. Saber de qué lado pasa vale por un factor 34. Por eso, antes de empujar, se mide.
+
+    **5. El empujón.** *La órbita.* La energía alrededor del Sol, por kilo, es $\tfrac12V^2-GM_\odot/\rho=-GM_\odot/2a$. En el cruce, $\rho$ es la distancia de la Tierra al Sol, y $GM_\odot=V_T^2\rho$. Entonces
+
+    $$\frac\rho a=2-\frac{V^2}{V_T^2}\approx0{,}62,\qquad a\approx1{,}61\,\rho.$$
+
+    Por la tercera ley, da una vuelta en $1{,}61^{3/2}\approx2{,}05$ años. Las órbitas del asteroide y de la Tierra no se parecen.
+
+    *El atraso.* Un $\Delta V$ hacia adelante le da más energía, una órbita más grande y una vuelta más larga. Llega **tarde**. Derivando la energía y la tercera ley,
+
+    $$\frac{\Delta a}a=\frac{2aV\,\Delta V}{V_T^2\,\rho},\qquad\frac{\Delta T}T=\frac32\frac{\Delta a}a=3\,\frac a\rho\,\frac{V\,\Delta V}{V_T^2}.$$
+
+    Después de un tiempo $t$ de vueltas enteras, el atraso es $t\,\Delta T/T$. A la hora de la cita está atrás sobre su camino en
+
+    $$V\,t\,\frac{\Delta T}T=3\,\frac a\rho\left(\frac V{V_T}\right)^2\Delta V\,t\approx6{,}7\,\Delta V\,t.$$
+
+    *Qué parte sirve.* Las velocidades $\mathbf V$, $\mathbf V_T$ y $\mathbf u=\mathbf V-\mathbf V_T$ forman un triángulo de lados 35, 29,8 y 15. Con el teorema del coseno, el ángulo entre $\mathbf V$ y $\mathbf u$ es de 57,6°. El corrimiento va a lo largo de $\mathbf V$; la línea de llegada, a lo largo de $\mathbf u$. Sirve la parte perpendicular: $\sin57{,}6°\approx0{,}84$. El asteroide tiene que atrasarse $15\,450/0{,}845\approx18\,300$ km.
+
+    | Cuándo | Cambio de velocidad |
+    |---|---|
+    | Cinco vueltas antes, 10,2 años | 8,5 mm/s |
+    | Una vuelta antes, 2,05 años | 4,2 cm/s |
+    | 30 días antes, de costado a la línea de llegada | 6,0 m/s |
+
+    En 30 días casi va derecho: el corrimiento es $\Delta v\,t$, y $15\,450\ \text{km}/30\ \text{días}\approx6{,}0$ m/s. La primera fila es más lenta que una hormiga.
+
+    **Qué se dejó afuera.** El Sol durante el encuentro, que dura unos días. Los otros planetas, y los pasos anteriores cerca de la Tierra. La atmósfera agranda el blanco en unos 100 km, menos del 2 %.
+
+    **Control.** Un programa siguió el encuentro paso a paso: da 5 935 km de distancia mínima con 7 500, y roza con 7 947. Otro siguió la órbita empujada alrededor del Sol: los corrimientos coinciden con la fórmula al uno por mil.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: qué quiere decir «de costado» en el punto 5, las respuestas que acepta ese punto y la última cuenta de «para ir más lejos».'
+criteria:
+  - { description: 'el dibujo de la energía efectiva con los dos finales, y por qué no hay un tercero' }
+  - { description: la diferencia entre la puntería y la distancia mínima }
+  - { description: 'la probabilidad como cociente de áreas, no de radios' }
+  - { description: que empujar hacia adelante hace llegar más tarde }
+  - { description: dicho qué parte del atraso sirve }
+  - { description: 'En los 30 días, también está bien haber empujado en otra dirección, si contaste qué parte sirve. A lo largo de su propio movimiento sirve $\sin57{,}6°$ y hacen falta 7,1 m/s. De costado a su propio movimiento, dentro del plano de las órbitas, sirve sólo $\cos57{,}6°\approx0{,}54$: unos 11 m/s. Si diste además lo que hace falta conociendo el lado, son 34 veces menos: unos 0,25 mm/s cinco vueltas antes.' }
+  - { description: 'Si usaste $3\,\Delta V\,t$, es la cuenta para una órbita casi circular. Ésta no lo es: a la misma distancia del Sol va más rápido que la Tierra. El orden de magnitud queda bien; falta un factor 2.' }
+frequentMistakes:
+  - Comparar 7 500 con 6 371 y decir que pasa.
+  - Usar 35 km/s dentro del encuentro con la Tierra.
+  - Creer que el empujón corre el lugar del cruce.
+  - Tomar 450 km sin haber visto que el lado no se conoce.
+further:
+  question: El asteroide mide 100 m y tiene 3 000 kg por metro cúbico. Una nave de 600 kg lo choca a 6 km/s y queda incrustada. ¿Cuánto le cambia la velocidad? ¿Cuántos años antes tendría que llegar?
+  answer: 'Le cambia 2,3 mm/s. Para correr la línea 15 450 km harían falta 18,5 vueltas. Tienen que ser enteras: 19 vueltas, unos **39 años**. Conociendo el lado, alcanzaría con hacerlo una vuelta antes. En un choque real, además, salta material hacia atrás, y eso empuja más que la nave sola.'
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. Pidió corregir el punto 5, en el enunciado y en las respuestas que acepta, antes de usar el problema. Ya conocía por el encargo un factor del punto 5: ahí confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+verification:
+  status: unverified
+  note: 'Los datos de la Tierra y del Sol están citados de memoria. El asteroide es inventado y verosímil. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

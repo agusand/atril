@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.ice-cube-in-a-bowl
+title: El cubito de hielo en el tazón
+origin: original
+materials: [Papel milimetrado y lápiz, Calculadora]
+time: 'Entre 7 y 9 horas. Se puede hacer en varias sentadas; hay buenos cortes después de los puntos 2 y 3. Es una estimación: nadie lo probó.'
+statement: |
+  Un cubito de hielo resbala sin rozar dentro de un tazón. A una distancia $r$ del eje, la superficie está a una altura
+
+  $$z=\frac{r^2}{2R},\qquad R=20\ \text{cm}.$$
+
+  Lo lanzás de costado y da vueltas, acercándose y alejándose del eje. En cada vaivén, su distancia al eje va de 10 cm a 20 cm. Visto desde arriba, el recorrido dibuja una flor. Tomá $g=9{,}8\ \mathrm{m/s^2}$ y tratá al cubito como un punto.
+
+  1. Escribí la función de Hamilton en las coordenadas $r$ y $\varphi$. Mostrá que la ecuación de Hamilton–Jacobi se separa. ¿Vale para cualquier tazón redondo, o sólo para éste?
+  2. ¿Qué energía y qué momento angular tiene, por kilo? ¿A qué velocidad pasa por los 10 cm y por los 20?
+  3. Dibujá $p_r$ en función de $r$ para este movimiento. Sin resolver el movimiento, y sólo con áreas medidas en gráficos como ése, encontrá cuánto tarda en ir y volver, y cuánto gira alrededor del eje mientras tanto. ¿Qué dos frecuencias tiene?
+  4. ¿Se cierra esta flor? ¿Podés contestarlo con un área medida? Decí qué tiene que cumplir el recorrido para cerrarse.
+  5. Encontrá las dos frecuencias para movimientos casi circulares, a cualquier distancia del eje. ¿A qué distancia tiene la flor tres pétalos en dos vueltas? ¿Qué dibujo sale muy cerca del fondo? Compará con las órbitas de un planeta: ¿por qué aquéllas se cierran todas y éstas casi nunca?
+prerequisites:
+  - { target: activity:physics.hamilton-jacobi-equation, relation: strict, note: La ecuación de Hamilton–Jacobi. }
+  - { target: activity:physics.separation-of-variables, relation: strict, note: La separación de variables. }
+  - { target: activity:physics.action-angle-with-one-frequency, relation: strict, note: Las variables acción-ángulo con una frecuencia. }
+  - { target: activity:physics.action-angle-with-several-frequencies, relation: strict, note: Las variables acción-ángulo con dos frecuencias. }
+  - { target: activity:physics.kepler-with-hamilton-jacobi, relation: strict, note: El caso de Kepler. }
+  - { target: activity:physics.kepler-with-action-angle, relation: strict, note: El caso de Kepler. }
+  - { target: activity:physics.two-bodies-and-effective-potential, relation: strict, note: El potencial efectivo. }
+  - { target: activity:physics.orbit-equation-and-closed-orbits, relation: strict, note: Las órbitas que se cierran. }
+hints:
+  - El cubito también sube y baja. ¿Cómo entra eso en la energía cinética si sólo usás $r$ y $\varphi$? ¿Qué coordenada no aparece?
+  - 'Conviene medir las distancias en $R$ y los tiempos en $\sqrt{R/g}$. En los extremos del vaivén, $p_r=0$: son dos condiciones para dos incógnitas.'
+  - Dibujá, en el mismo gráfico, dos curvas de energía apenas distinta y el mismo momento angular. ¿Qué te dice el área del **anillo** que queda entre ellas? Después, cambiá lo otro.
+solution:
+  answer: 'Va y vuelve en 0,57 s, y mientras tanto gira 220°. Las frecuencias son 11,0 y 6,7 radianes por segundo. Su cociente, 1,64, no es una fracción sencilla: la flor no se cierra enseguida, y ninguna medición puede asegurar que se cierre. Cerca del círculo de 17,6 cm la flor tiene tres pétalos en dos vueltas.'
+  reasoning: |
+    **1. Separar.** Con $\dot z=r\dot r/R$, por kilo de cubito,
+
+    $$T=\tfrac12\left(1+\frac{r^2}{R^2}\right)\dot r^2+\tfrac12r^2\dot\varphi^2,\qquad H=\frac{p_r^2}{2(1+r^2/R^2)}+\frac{p_\varphi^2}{2r^2}+\frac{g\,r^2}{2R}.$$
+
+    Ni $t$ ni $\varphi$ aparecen. Con $S=-Et+l\varphi+W(r)$, la ecuación queda
+
+    $$\frac{W'(r)^2}{2(1+r^2/R^2)}+\frac{l^2}{2r^2}+\frac{g\,r^2}{2R}=E.$$
+
+    Una sola variable: se separó. Sólo se usó que el tazón es redondo. Con cualquier perfil $z(r)$ vale, con $1+z'(r)^2$ en lugar de $1+r^2/R^2$ y $gz(r)$ en lugar del último término. La energía y $l$ son las dos constantes.
+
+    **2. Las constantes.** De acá en más, distancias en $R=0{,}20$ m, tiempos en $\sqrt{R/g}=0{,}143$ s y velocidades en $\sqrt{gR}=1{,}4$ m/s. Los extremos son $r=0{,}5$ y $r=1$. Ahí $p_r=0$:
+
+    $$2E=\frac{l^2}{r^2}+r^2\quad\Rightarrow\quad r_1^2+r_2^2=2E,\quad r_1r_2=l.$$
+
+    Entonces $E=0{,}625$ y $l=0{,}5$: por kilo, 1,23 J y 0,14 m²/s. En los extremos va de costado, a $l/r$: **1,4 m/s a los 10 cm y 0,7 m/s a los 20**.
+
+    **3. Las áreas.** Despejando,
+
+    $$p_r=\pm\sqrt{(1+r^2)\left(2E-\frac{l^2}{r^2}-r^2\right)}.$$
+
+    | $r$ | 0,50 | 0,55 | 0,60 | 0,70 | 0,80 | 0,90 | 0,95 | 1,00 |
+    |---|---|---|---|---|---|---|---|---|
+    | $\lvert p_r\rvert$ | 0 | 0,40 | 0,52 | 0,61 | 0,60 | 0,49 | 0,37 | 0 |
+
+    Es una curva cerrada, más empinada del lado de adentro. Sea $J(E,l)$ su área.
+
+    *El tiempo.* A $l$ fijo, si la energía sube en $dE$, el borde de la curva se corre $dp_r=dE\,/\,(\partial H/\partial p_r)=dE/\dot r$. Al sumar alrededor, $dJ=dE\oint dr/\dot r$: **el área del anillo dividida por $dE$ es el tiempo de ida y vuelta**.
+
+    *El giro.* A $E$ fija, el mismo argumento da $dp_r=-dl\,\dot\varphi/\dot r$, y entonces $-\partial J/\partial l$ es el ángulo que gira en una ida y vuelta.
+
+    Con cuatro curvas más alcanza. Las áreas, medidas en el gráfico:
+
+    | | $E$ | $l$ | Extremos | $J$ |
+    |---|---|---|---|---|
+    | La nuestra | 0,625 | 0,5 | 0,50 y 1,00 | 0,490 |
+    | Más energía | 0,675 | 0,5 | 0,47 y 1,06 | 0,691 |
+    | Menos energía | 0,575 | 0,5 | 0,54 y 0,93 | 0,292 |
+    | Más giro | 0,625 | 0,55 | 0,57 y 0,96 | 0,297 |
+    | Menos giro | 0,625 | 0,45 | 0,44 y 1,03 | 0,680 |
+
+    $$T_r=\frac{0{,}691-0{,}292}{0{,}10}\approx3{,}99\to\mathbf{0{,}57\ s},\qquad\Delta\varphi=\frac{0{,}680-0{,}297}{0{,}10}\approx3{,}83\ \text{rad}\approx\mathbf{220°}.$$
+
+    Las frecuencias son
+
+    $$\omega_r=\frac{2\pi}{T_r}\approx11{,}0\ \mathrm{s^{-1}},\qquad\omega_\varphi=\frac{\Delta\varphi}{T_r}\approx6{,}7\ \mathrm{s^{-1}}.$$
+
+    La segunda es un promedio: gira más rápido cerca del eje. Contando cuadraditos de 0,05 de lado, con cuidado, las áreas de los anillos salen con un error de 3 o 4 %.
+
+    *Si querés más precisión,* no midas: con $r^2=E+\sqrt{E^2-l^2}\cos u$, el área es $\displaystyle\int_0^\pi\frac{\sqrt{1+r^2}\,(E^2-l^2)\,\sin^2u}{r^2}\,du$, y sumar seis tramos iguales ya da cuatro cifras.
+
+    **4. ¿Se cierra?** El recorrido se cierra si después de una cantidad entera $N$ de vaivenes completó una cantidad entera $K$ de vueltas: $N\,\Delta\varphi=2\pi K$. Es lo mismo que pedir
+
+    $$\frac{\omega_r}{\omega_\varphi}=\frac NK,$$
+
+    una fracción. Acá da **1,64**, entre 5/3 y 8/5: la flor se parece a una de cinco pétalos en tres vueltas que rota de a poco. En cinco vaivenes gira 1 099°, 19° más que tres vueltas.
+
+    **Un área medida no alcanza para decidir.** Con cualquier margen, por chico que sea, hay fracciones adentro y números que no son fracciones. Midiendo a mano ni siquiera se distingue 5/3 de 8/5. Con la integral de arriba el cociente es 1,6384, y con eso se descarta que se cierre en diez vueltas o menos. Nada más.
+
+    Cambiando de a poco el lanzamiento, el cociente cambia de a poco. Con 10 cm del lado de adentro, vale justo 5/3 si el extremo de afuera está a 17,8 cm, y 8/5 si está a 23,2. Pasa por todas las fracciones del medio, pero la mayoría de los lanzamientos no cae en ninguna.
+
+    **5. Casi círculos.** En un círculo de radio $r_0$, en nuestras unidades, $l^2=r_0^4$: gira con $\omega_\varphi=l/r_0^2=1$. **En este tazón todos los círculos tardan lo mismo**, y $\omega_\varphi=\sqrt{g/R}=7\ \mathrm{s^{-1}}$.
+
+    Para el vaivén, el potencial efectivo $U=\tfrac12(l^2/r^2+r^2)$ tiene derivada segunda $3l^2/r_0^4+1=4$. La «masa» del movimiento radial es $1+r_0^2$. Entonces
+
+    $$\omega_r=\sqrt{\frac gR}\,\frac2{\sqrt{1+r_0^2/R^2}},\qquad\frac{\omega_r}{\omega_\varphi}=\frac2{\sqrt{1+r_0^2/R^2}}.$$
+
+    *Tres pétalos en dos vueltas* piden 3/2: $r_0^2/R^2=\tfrac79$, **$r_0\approx17{,}6$ cm**.
+
+    *Cerca del fondo* el cociente tiende a 2: en cada vuelta se aleja dos veces. Es una **elipse con el centro en el eje**, la del resorte igual en todas las direcciones.
+
+    *Los planetas.* En Kepler $\omega_r$ y $\omega_\varphi$ son iguales para **todas** las órbitas acotadas: la energía depende de las dos acciones sólo a través de su suma. No hay que acertarle a nada. Pasa también con el resorte, con cociente 2. En el tazón el cociente cambia con el lanzamiento, y cerrarse es una coincidencia.
+
+    *Control.* Nuestro 1,64 cae donde debe: con $r_0$ entre 0,5 y 1, la fórmula de los casi círculos va de 1,79 a 1,41.
+
+    **Qué se dejó afuera.** Un hielo roza un poco: va perdiendo altura, el cociente se acerca a 2 y la flor se vuelve elipse. Que se derrita no importa, si suelta el agua sin empujarse: la masa no aparece.
+
+    **Control.** Un programa siguió al cubito en tres dimensiones, con la fuerza del tazón, sin usar $r$ y $\varphi$: 0,570 s y 219,7° por vaivén, igual que las áreas. Las velocidades del punto 2 y los casi círculos coinciden también.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: una frase de «para ir más lejos», sobre el tazón que se cierra.'
+criteria:
+  - { description: la subida y la bajada metidas en la energía cinética }
+  - { description: 'la razón por la que un anillo da un tiempo, no sólo la fórmula' }
+  - { description: 'las dos frecuencias separadas, y la de giro entendida como promedio' }
+  - { description: dicho por qué medir no alcanza para saber si se cierra }
+  - { description: lo que distingue a Kepler de una coincidencia }
+  - { description: 'Un tiempo entre 0,53 y 0,61 s y un giro entre 205° y 235° son buenos para un área medida a mano. Con eso el cociente queda entre 1,5 y 1,75: no alcanza para distinguir 8/5 de 5/3, y decirlo es parte de la respuesta.' }
+  - { description: 'Si definiste la acción dividida por $2\pi$, la derivada te dio $\omega_r$ directamente: es la misma cuenta. Si usaste curvas con otras diferencias de energía, también, mientras sean chicas y a los dos lados.' }
+frequentMistakes:
+  - Usar la fórmula del plano y olvidar $1+r^2/R^2$.
+  - Restar dos áreas grandes medidas con apuro.
+  - Creer que gira a velocidad constante.
+  - Decir que se cierra porque 1,64 «es una fracción».
+  - Tomar 20 cm como el radio del borde del tazón.
+further:
+  question: Mientras el cubito gira, el tazón se vuelve muy de a poco más cerrado, sin dejar de ser redondo. ¿Qué cantidades del movimiento apostarías que no cambian?
+  answer: El momento angular, exactamente, porque el tazón sigue siendo redondo. Y el área $J$ del gráfico, muy aproximadamente, si el cambio es lento comparado con el vaivén. Con un programa, si $R$ baja un 30 % a lo largo de unos 20 vaivenes, $J$ cambia menos de una parte en diez mil. Vuelve en la etapa 4.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

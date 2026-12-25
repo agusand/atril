@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.isoperimetric-problems
+type: reading
+title: Problemas isoperimétricos
+objectives:
+  - Escribir la ecuación de una curva que es la mejor entre las que tienen fija otra integral.
+  - Explicar por qué ahí el multiplicador es un número y no una función.
+  - Contar cómo se llega a la curva de largo dado que encierra más área.
+motivation: Elegir la mejor curva cuando hay una condición que cumplir.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s68]
+    note: § 68, problemas isoperimétricos.
+    attention:
+      - { note: 'El multiplicador es un número, no una función.' }
+      - { note: 'Preguntate por qué, y comparalo con los multiplicadores de la mecánica, que vienen enseguida.' }
+concepts:
+  - { concept: variational-constraints, treatments: [applied] }

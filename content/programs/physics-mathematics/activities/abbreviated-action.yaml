@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.abbreviated-action
+type: reading
+title: El principio de mínima acción y la acción abreviada
+objectives:
+  - Decir qué se deja fijo y qué se deja variar acá, comparado con el principio de Hamilton.
+  - Decir qué cuenta este principio del movimiento y qué no cuenta.
+  - Decir a qué se reduce cuando ninguna fuerza actúa.
+motivation: Una variación donde también cambia el tiempo. Con lo anterior fresco, se entiende qué queda fijo.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 8.6, principio de mínima acción.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch09-s2-3]
+    note: 9.2.3, la acción abreviada.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch08-s6]
+    role: alternative
+  - edition: gelfand-fomin-calculus-of-variations/revised-english
+    parts: [ch03]
+    role: supplementary
+    note: Para ir más a fondo. El capítulo 3 de Gelfand y Fomin hace la variación con extremos móviles para cualquier funcional, y estudia las curvas con esquinas.

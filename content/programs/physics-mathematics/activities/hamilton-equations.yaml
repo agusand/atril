@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.hamilton-equations
+type: reading
+title: Transformación de Legendre y ecuaciones de Hamilton
+objectives:
+  - Explicar cómo se cambia una variable por la derivada respecto de ella sin perder información, y qué hay que poder despejar.
+  - Escribir la función de Hamilton de un sistema y sus ecuaciones, y decir cuántas son y de qué orden.
+  - Decir cuándo podés escribirla directamente como energía cinética más potencial.
+motivation: Cambiar velocidades por momentos. Una ecuación de segundo orden se vuelve dos de primero.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 8.1, transformación de Legendre y ecuaciones de Hamilton.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch08-s2, ch08-s3, ch08-s5]
+    note: 8.2 y 8.3; de 8.5, los ejemplos 8.2 y 8.3.
+    attention:
+      - { note: 'Escribí de qué variables depende cada función, en cada renglón. La mitad de los errores con Hamilton salen de derivar dejando fijo lo que no era.' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch08-s1]
+    role: alternative

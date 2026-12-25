@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: cline-variational-principles
+type: book
+title: Variational Principles in Classical Mechanics
+authors: [Douglas Cline]
+editions:
+  - id: third
+    designation: 3.ª edición
+    language: en
+    year: 2021
+    isbn:
+      - '9780998837239'
+    url: http://classicalmechanics.lib.rochester.edu/
+    access:
+      cost: free
+      terms: CC BY-NC-SA 4.0
+    note: |
+      Se baja gratis de la Universidad de Rochester. Las letras, como D.2, son los apéndices del final.
+
+      Tené en cuenta cuatro cosas:
+
+      - La $L$ cursiva es el lagrangiano y la $\mathbf L$ derecha, el momento angular.
+      - En las fuerzas centrales, su constante $k$ es **negativa** cuando la fuerza atrae. Casi todos los demás libros hacen lo contrario.
+      - Dice muchas veces que la acción es mínima. Donde lo leas, pensá «estacionaria».
+      - De los ejemplos, elegí dos o tres por lectura. Son muchos, y no hacen falta todos.
+    contents:
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s2, type: section, number: '2.2' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s4, type: section, number: '2.4' }
+          - { id: ch02-s5, type: section, number: '2.5' }
+          - { id: ch02-s6, type: section, number: '2.6' }
+          - { id: ch02-s7, type: section, number: '2.7' }
+          - { id: ch02-s8, type: section, number: '2.8' }
+          - { id: ch02-s9, type: section, number: '2.9' }
+          - { id: ch02-s10, type: section, number: '2.10' }
+          - { id: ch02-s11, type: section, number: '2.11' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s5, type: section, number: '4.5' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s7-1, type: section, number: '5.7.1' }
+          - { id: ch05-s7-2, type: section, number: '5.7.2' }
+          - { id: ch05-s7-3, type: section, number: '5.7.3' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s3, type: section, number: '6.3' }
+          - { id: ch06-s4, type: section, number: '6.4' }
+          - { id: ch06-s5-1, type: section, number: '6.5.1' }
+          - { id: ch06-s5-2, type: section, number: '6.5.2' }
+          - { id: ch06-s5-3, type: section, number: '6.5.3' }
+          - { id: ch06-s5-4, type: section, number: '6.5.4' }
+          - { id: ch06-s6, type: section, number: '6.6' }
+          - { id: ch06-s8, type: section, number: '6.8' }
+          - { id: ch06-s9, type: section, number: '6.9' }
+          - { id: ch06-s11, type: section, number: '6.11' }
+          - { id: ch06-ex20, type: other, number: ejemplo 6.20 }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s3, type: section, number: '7.3' }
+          - { id: ch07-s4, type: section, number: '7.4' }
+          - { id: ch07-s5, type: section, number: '7.5' }
+          - { id: ch07-s6, type: section, number: '7.6' }
+          - { id: ch07-s7, type: section, number: '7.7' }
+          - { id: ch07-s8, type: section, number: '7.8' }
+          - { id: ch07-s9, type: section, number: '7.9' }
+          - { id: ch07-s10, type: section, number: '7.10' }
+          - { id: ch07-s11, type: section, number: '7.11' }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: ch08-s2, type: section, number: '8.2' }
+          - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s5, type: section, number: '8.5' }
+          - { id: ch08-s6, type: section, number: '8.6' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-s2-1, type: section, number: '9.2.1' }
+          - { id: ch09-s2-2, type: section, number: '9.2.2' }
+          - { id: ch09-s2-3, type: section, number: '9.2.3' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s4, type: section, number: '10.4' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s4, type: section, number: '11.4' }
+          - { id: ch11-s5, type: section, number: '11.5' }
+          - { id: ch11-s6, type: section, number: '11.6' }
+          - { id: ch11-s7, type: section, number: '11.7' }
+          - { id: ch11-s8-1, type: section, number: '11.8.1' }
+          - { id: ch11-s8-2, type: section, number: '11.8.2' }
+          - { id: ch11-s8-3, type: section, number: '11.8.3' }
+          - { id: ch11-s8-4, type: section, number: '11.8.4' }
+          - { id: ch11-s10, type: section, number: '11.10' }
+          - { id: ch11-s11, type: section, number: '11.11' }
+          - { id: ch11-s12, type: section, number: '11.12' }
+          - { id: ch11-s13, type: section, number: '11.13' }
+      - id: ch12
+        type: chapter
+        number: '12'
+        parts:
+          - { id: ch12-s2, type: section, number: '12.2' }
+          - { id: ch12-s3, type: section, number: '12.3' }
+          - { id: ch12-s4, type: section, number: '12.4' }
+          - { id: ch12-s5, type: section, number: '12.5' }
+          - { id: ch12-s7, type: section, number: '12.7' }
+          - { id: ch12-s8, type: section, number: '12.8' }
+          - { id: ch12-s10, type: section, number: '12.10' }
+          - { id: ch12-s11, type: section, number: '12.11' }
+      - id: ch13
+        type: chapter
+        number: '13'
+        parts:
+          - { id: ch13-s2, type: section, number: '13.2' }
+          - { id: ch13-s3, type: section, number: '13.3' }
+          - { id: ch13-s4, type: section, number: '13.4' }
+          - { id: ch13-s5, type: section, number: '13.5' }
+          - { id: ch13-s6, type: section, number: '13.6' }
+          - { id: ch13-s7, type: section, number: '13.7' }
+          - { id: ch13-s8, type: section, number: '13.8' }
+          - { id: ch13-s10, type: section, number: '13.10' }
+          - { id: ch13-s11, type: section, number: '13.11' }
+          - { id: ch13-s12, type: section, number: '13.12' }
+          - { id: ch13-s13, type: section, number: '13.13' }
+          - { id: ch13-s14, type: section, number: '13.14' }
+          - { id: ch13-s15, type: section, number: '13.15' }
+          - { id: ch13-s17, type: section, number: '13.17' }
+          - { id: ch13-s20-1, type: section, number: '13.20.1' }
+          - { id: ch13-s21, type: section, number: '13.21' }
+          - { id: ch13-s22, type: section, number: '13.22' }
+          - { id: ch13-s23, type: section, number: '13.23' }
+      - id: ch14
+        type: chapter
+        number: '14'
+        parts:
+          - { id: ch14-s2, type: section, number: '14.2' }
+          - { id: ch14-s3, type: section, number: '14.3' }
+          - { id: ch14-s4, type: section, number: '14.4' }
+          - { id: ch14-s5, type: section, number: '14.5' }
+          - { id: ch14-s6-1, type: section, number: '14.6.1' }
+          - { id: ch14-s6-2, type: section, number: '14.6.2' }
+          - { id: ch14-s6-3, type: section, number: '14.6.3' }
+          - { id: ch14-s6-4, type: section, number: '14.6.4' }
+          - { id: ch14-s6-5, type: section, number: '14.6.5' }
+          - { id: ch14-s6-6, type: section, number: '14.6.6' }
+          - { id: ch14-s7, type: section, number: '14.7' }
+          - { id: ch14-s9, type: section, number: '14.9' }
+          - { id: ch14-s11, type: section, number: '14.11' }
+          - { id: ch14-s12, type: section, number: '14.12' }
+      - id: ch15
+        type: chapter
+        number: '15'
+        parts:
+          - { id: ch15-s3, type: section, number: '15.3' }
+          - { id: ch15-s4-1, type: section, number: '15.4.1' }
+          - { id: ch15-s4-2, type: section, number: '15.4.2' }
+          - { id: ch15-s4-3, type: section, number: '15.4.3' }
+          - { id: ch15-s5-1, type: section, number: '15.5.1' }
+          - { id: ch15-ex15, type: other, number: ejemplo 15.15 }
+      - id: app-d
+        type: appendix
+        number: D
+        parts:
+          - { id: app-d-s2-1, type: section, number: D.2.1 }
+          - { id: app-d-s2-2, type: section, number: D.2.2 }
+          - { id: app-d-s2-3, type: section, number: D.2.3 }
+          - { id: app-d-s2-4, type: section, number: D.2.4 }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Sitio de la Universidad de Rochester, 3.ª edición
+          url: http://classicalmechanics.lib.rochester.edu/
+      note: La investigación del programa comprobó las secciones y los ejemplos citados. El texto se leyó por arriba, sin las fórmulas. De 2.2 a 2.8, 4.5 y 11.13 se miraron sólo los títulos.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: tong-classical-dynamics
+type: other
+title: Classical Dynamics
+authors: [Tong]
+editions:
+  - id: online
+    designation: Notas en el sitio del autor
+    language: en
+    url: https://davidtong.org/teaching/classical-dynamics/
+    access:
+      cost: free
+    contents:
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s6-4, type: section, number: '3.6.4' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1-5, type: section, number: '4.1.5' }
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s3-1, type: section, number: '4.3.1' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s5-2, type: section, number: '4.5.2' }
+          - { id: ch04-s5-3, type: section, number: '4.5.3' }
+          - { id: ch04-s5-4, type: section, number: '4.5.4' }
+          - { id: ch04-s6, type: section, number: '4.6' }
+          - { id: ch04-s7, type: section, number: '4.7' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: PDF del autor
+          url: https://davidtong.org/pdfs/teaching/classical-dynamics/clas.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

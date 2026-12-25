@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: stanford-encyclopedia-of-philosophy
+type: website
+title: Enciclopedia de filosofía de Stanford
+editions:
+  - id: online
+    language: en
+    url: https://plato.stanford.edu/entries/qt-issues/
+    access:
+      cost: free
+    verification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Las entradas que enlaza el plan
+          url: https://plato.stanford.edu/entries/qt-issues/
+      note: La investigación del programa vio los números y los títulos de sus secciones.

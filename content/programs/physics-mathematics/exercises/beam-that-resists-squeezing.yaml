@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.beam-that-resists-squeezing
+title: El haz que no se deja apretar
+origin: original
+materials: [Papel y lápiz, Una calculadora sencilla]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |
+  En un acelerador, las partículas de un haz avanzan casi derechas y todas con la misma rapidez. Cada una se aparta del eje una distancia $x$, en milímetros, y su dirección forma con el eje un ángulo $x'$, en miliradianes. Hacia arriba pasa lo mismo, con $y$ e $y'$.
+
+  - **Un tramo vacío** de $d$ metros no cambia el ángulo y corre la posición: $x\to x+d\,x'$.
+  - **Una lente** es un imán muy corto. No cambia la posición y corrige el ángulo: $x'\to x'-x/f$, con $f$ en metros. Pero un imán así, si enfoca en horizontal, **desenfoca** en vertical, $y'\to y'+y/f$. Girado un cuarto de vuelta, hace lo contrario.
+
+  Al entrar, los estados $(x,x')$ llenan una elipse de semiejes 2 mm y 0,5 mrad, con los ejes derechos. En vertical, lo mismo. Las partículas no se empujan entre sí, no rozan con nada y nadie las acelera, salvo en el punto 5.
+
+  1. Escribí la matriz de una lente y la de un tramo. ¿Qué tienen en común todas las matrices que se arman con ellas? ¿Qué le pasa al área de la elipse? ¿Por qué eso no es una casualidad de las lentes, sino algo que exige la mecánica?
+  2. Alguien quiere un haz de 0,1 mm de semiancho. ¿Se puede? ¿Qué ángulo tendrá, como mínimo, y cuánto medirá un metro más allá?
+  3. Un vendedor ofrece dos aparatos, sin rozamiento y sin acelerar nada. El primero reduce a la mitad la posición **y** el ángulo en horizontal, y no toca el vertical. El segundo reduce $x$ a la mitad sin tocar $x'$ y, a cambio, duplica $y$ sin tocar $y'$. ¿Puede existir alguno?
+  4. Una fila larga repite siempre lo mismo: lente que enfoca en horizontal, tramo de longitud $d$, lente que desenfoca en horizontal, tramo de longitud $d$. Todas con $f=1$ m. ¿Para qué valores de $d$ queda el haz acotado para siempre, en las dos direcciones? Para $d=1$ m, ¿qué semiancho llega a tener a lo largo de la fila? Para $d=2{,}5$ m, ¿qué predice la cuenta después de cinco repeticiones?
+  5. Después aceleran el haz hasta duplicar la cantidad de movimiento hacia adelante, sin tocar la transversal. Los ángulos bajan a la mitad y el haz se vuelve más parejo. ¿No era imposible? ¿Qué haría falta para apretar un haz **de verdad**?
+prerequisites:
+  - { target: activity:physics.canonical-transformations, relation: strict, note: La condición simpléctica. }
+  - { target: activity:physics.symplectic-condition, relation: strict, note: La condición simpléctica. }
+  - { target: activity:physics.poisson-brackets, relation: strict, note: Los corchetes de Poisson. }
+  - { target: activity:physics.liouville-theorem, relation: strict, note: El teorema de Liouville. }
+  - { target: activity:math.eigenvalues-and-eigenvectors, relation: strict, note: Los autovalores. }
+  - { target: activity:math.determinants, relation: strict, note: Los determinantes. }
+hints:
+  - La cantidad de movimiento hacia el costado es casi $p_0x'$, con $p_0$ la que lleva hacia adelante. ¿Qué par de variables forman entonces $x$ y $x'$?
+  - Un área puede quedar igual con la elipse acostada. ¿Qué forma tiene la elipse en el lugar donde el haz es más fino? Para el segundo aparato, mirá cada pareja por separado.
+  - Repetir una matriz muchas veces es fácil en la dirección de sus autovectores. ¿Cuánto tiene que valer el producto de los dos autovalores? ¿Qué números cumplen eso sin que ninguno pase de tamaño 1?
+solution:
+  answer: 'Fino sí, y parejo sí, pero no las dos cosas a la vez: el producto del semiancho por el semiángulo no baja de 1 mm·mrad. Ninguno de los dos aparatos puede existir. La fila sirve si $d<2f$. Con 1 m el haz no pasa de 4,3 mm; con 2,5 m se multiplica por 4 en cada repetición.'
+  reasoning: |
+    **1. Las matrices.** Sobre la columna $(x,x')$,
+
+    $$\text{lente: }\begin{pmatrix}1&0\\-1/f&1\end{pmatrix},\qquad\text{tramo: }\begin{pmatrix}1&d\\0&1\end{pmatrix}.$$
+
+    Las dos tienen determinante 1, y el de un producto es el producto: **toda fila tiene determinante 1**. El determinante es el factor por el que cambian las áreas. La elipse se estira, se achata y se inclina, pero su área sigue siendo $\pi\cdot2\cdot0{,}5=\pi$ mm·mrad.
+
+    No es casualidad. $x$ y $p_x\approx p_0x'$ son una coordenada y su momento. Sin rozamiento, lo que pasa entre la entrada y la salida es un movimiento de Hamilton, o sea una transformación canónica. En una pareja, la condición simpléctica $M^{\mathsf T}JM=J$ dice justo $\det M=1$. Es el teorema de Liouville, para cualquier campo que se invente.
+
+    **2. A 0,1 mm.** Se puede. Una elipse con semiancho $A$ y semiángulo $B$ entra en un rectángulo, y su área es a lo sumo $\pi AB$; vale justo eso si tiene los ejes derechos. Entonces
+
+    $$AB\ge1\ \text{mm·mrad}\quad\Rightarrow\quad B\ge\mathbf{10\ mrad}.$$
+
+    En el lugar más fino, con la elipse derecha, cada punto $(x,x')$ pasa a $x+x'$ un metro después. El mayor valor es $\sqrt{0{,}1^2+10^2}\approx$ **10 mm**: cinco veces más ancho que al entrar. Cuanto más fino, menos dura.
+
+    *Cómo.* Una lente de $f=20$ cm lo hace: 20 cm después, $x$ vale $0{,}2\,x'$ de la entrada, 0,1 mm como mucho. En vertical esa misma lente desenfoca: para afinar las dos direcciones hace falta más de una.
+
+    **3. El vendedor.** *El primero* tiene determinante $\tfrac14$ en la horizontal: reduce el área cuatro veces. **Imposible** sin rozamiento.
+
+    *El segundo* multiplica por $\tfrac12$ y por 2: el volumen total, en cuatro dimensiones, no cambia. Liouville no lo prohíbe. Pero **tampoco puede existir**. Con $\tilde x=x/2$ y $\tilde p_x=p_x$, el corchete es $\{\tilde x,\tilde p_x\}=\tfrac12$, y tiene que valer 1. Lo mismo falla en vertical, donde da 2. La condición simpléctica pide más que conservar el volumen: no deja compensar una pareja con la otra.
+
+    Sí podría existir uno que reduzca $x$ a la mitad y duplique $x'$.
+
+    **4. La fila.** Una repetición, en horizontal, empezando justo antes de la lente que enfoca, es
+
+    $$M=\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1/f&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1/f&1\end{pmatrix},\qquad\operatorname{tr}M=2-\frac{d^2}{f^2}.$$
+
+    Los autovalores tienen producto 1 y suma $\operatorname{tr}M$.
+
+    - **Si $|\operatorname{tr}M|<2$,** son complejos conjugados de módulo 1, $e^{\pm i\phi}$ con $2\cos\phi=\operatorname{tr}M$. Cada repetición es un giro, visto en otros ejes. Nada crece.
+    - **Si $|\operatorname{tr}M|>2$,** son reales, y uno pasa de 1 en tamaño: casi todo estado crece sin límite.
+    - **Si vale $-2$,** con $d=2f$, hay un solo autovector y el resto crece de a poco.
+
+    La condición es $\mathbf{d<2f}=2$ m. En vertical el signo de $f$ se invierte, y la traza depende de $f^2$: **sirve la misma**. Cada lente arruina una dirección, y alternándolas se sostienen las dos. La razón es que el haz está más ancho en la lente que enfoca que en la que desenfoca.
+
+    *Con $d=1$ m.* En horizontal,
+
+    $$M=\begin{pmatrix}-1&3\\-1&2\end{pmatrix},\quad M^2=\begin{pmatrix}-2&3\\-1&1\end{pmatrix},\quad M^3=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}.$$
+
+    A las tres repeticiones el haz es el mismo, dado vuelta. Alcanza con mirar tres. Si a un lugar se llega con $x\to\alpha x+\beta x'$, el semiancho ahí es $\sqrt{(2\alpha)^2+(0{,}5\beta)^2}$. Entre dos lentes todo va derecho y el semiancho es mayor en alguna punta, así que alcanza con mirar en las lentes:
+
+    | Repetición | Horizontal, en la 1.ª lente | En la 2.ª | Vertical, en la 1.ª lente | En la 2.ª |
+    |---|---|---|---|---|
+    | 1 | 2 mm | 0,5 mm | 2 mm | 4,0 mm |
+    | 2 | 2,5 mm | 2,2 mm | 2,1 mm | 2,2 mm |
+    | 3 | **4,3 mm** | 2,1 mm | 0,5 mm | 2,1 mm |
+
+    El haz no pasa de **4,3 mm** en horizontal, $\sqrt{4^2+1{,}5^2}$, ni de 4,0 mm en vertical. Para siempre.
+
+    *Con $d=2{,}5$ m.* La traza es $-4{,}25$ y los autovalores, $-4$ y $-\tfrac14$. En cada repetición la parte que crece se multiplica por 4. Después de cinco, la cuenta da un semiancho de **4,4 m** en horizontal y 1,4 m en vertical: el haz se perdió contra el caño mucho antes.
+
+    **5. Acelerar.** Nada se violó. Lo que se conserva es el área en las variables de Hamilton, $(x,p_x)$. Los ángulos bajan porque $x'=p_x/p_0$ y $p_0$ se duplicó. El área en $(x,x')$ se redujo a la mitad; la de $(x,p_x)$, no. En el punto 1 las dos eran proporcionales porque $p_0$ no cambiaba.
+
+    Para apretar de verdad hay que salir de las hipótesis: que las partículas entreguen energía a otra cosa, con una fuerza que dependa de su velocidad, como un rozamiento. También se puede tapar el borde del haz, pero eso es tirar partículas.
+
+    Un cuidado más: con lentes imperfectas, que no son lineales, el área se conserva igual, pero la elipse se deforma en hilos. La elipse más chica que los contiene es cada vez más grande. El haz empeora aunque el volumen no cambie.
+
+    **Qué se dejó afuera.** El largo de las lentes, que las partículas no tienen todas la misma energía y que se repelen. Los ángulos son de milésimas: confundir el ángulo con su seno cambia menos de una parte en diez mil.
+
+    **Control.** Un programa multiplicó las matrices en las dos direcciones, midió el semiancho cada centímetro durante tres repeticiones, 4,27 y 4,03 mm como máximo, y siguió cinco con $d=2{,}5$ m. Los autovalores salieron aparte.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Después de esa revisión sólo se agregó, en los criterios, la respuesta del enfriamiento estocástico. La pidió otra IA, con Tong abierto.'
+criteria:
+  - { description: "dicho por qué $x$ y $x'$ forman una coordenada y un momento, y cuándo dejan de formarlo" }
+  - { description: «no se puede» separado de «no se puede sin pagar» }
+  - { description: el segundo aparato rechazado con algo más que el volumen }
+  - { description: la condición de la fila explicada con autovalores }
+  - { description: las dos direcciones controladas }
+  - { description: 'Si empezaste la repetición en otro lugar de la fila, tu matriz es distinta, pero la traza y la conclusión son las mismas. Si tomaste el haz que entra a mitad de un tramo, el máximo cambia: el enunciado lo hace entrar justo antes de una lente que enfoca en horizontal. Si diste anchos completos, son el doble.' }
+  - { description: 'Si en el punto 5 contestaste con el enfriamiento estocástico, que cuenta Tong, está bien. No contradice a Liouville: aprovecha que el haz son puntos sueltos, y mueve los huecos entre ellos.' }
+frequentMistakes:
+  - 'Multiplicar las matrices en el orden en que aparecen: la primera que actúa va a la derecha.'
+  - Creer que con determinante 1 alcanza para que nada crezca.
+  - Confundir área conservada con forma conservada.
+  - Decir que Liouville prohíbe enfocar.
+further:
+  question: ¿Y un aparato que cambie el papel de las dos direcciones, y saque en horizontal lo que entró en vertical? Si el haz es más desparejo en una que en la otra, ¿serviría de algo?
+  answer: 'Existe: intercambiar $(x,p_x)$ con $(y,p_y)$ cumple la condición simpléctica. No mejora el haz: pasa el problema de una dirección a la otra. Sirve cuando el experimento necesita que una sola sea fina.'
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros.
+verification:
+  status: unverified
+  note: 'El haz es inventado y verosímil. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

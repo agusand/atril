@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: littlejohn-quantum-mechanics-notes
+type: course
+title: Notas de mecánica cuántica de Berkeley (221)
+titleToConfirm: true
+authors: [Littlejohn]
+editions:
+  - id: berkeley-2021
+    designation: Curso 2021–22
+    language: en
+    url: https://bohr.physics.berkeley.edu/classes/221/2122/221.html
+    access:
+      cost: free
+    note: Son de posgrado, pero claras. Se buscan por número de nota.
+    contents:
+      - { id: l09, type: lecture, number: '9' }
+      - { id: l12, type: lecture, number: '12' }
+      - { id: l18, type: lecture, number: '18' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Página del curso
+          url: https://bohr.physics.berkeley.edu/classes/221/2122/221.html
+      note: La investigación del programa vio las secciones de estas tres notas.

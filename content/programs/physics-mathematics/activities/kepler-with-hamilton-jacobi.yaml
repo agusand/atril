@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.kepler-with-hamilton-jacobi
+type: reading
+title: Coordenadas ignorables y Kepler
+objectives:
+  - Contar cómo se separan los ángulos y el radio en una fuerza central, y qué significa cada constante.
+  - Señalar qué parte de la cuenta es la del potencial efectivo de la fase 3, y qué hizo distinto este camino.
+motivation: Kepler otra vez, para probar el método donde ya sabés el resultado.
+instructions: '**Si vas con Goldstein,** en lugar de Cline y Stewart leé 10.5, coordenadas ignorables y Kepler.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch15-ex15]
+    note: El ejemplo 15.15.
+  - edition: stewart-classical-mechanics-notes/mit-2014
+    parts: [ch04-s5]
+    note: Después, 4.5.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch10-s5]
+    role: alternative

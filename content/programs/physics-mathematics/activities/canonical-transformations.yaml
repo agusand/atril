@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.canonical-transformations
+type: reading
+title: Transformaciones canónicas
+objectives:
+  - Decir qué tiene que conservar un cambio de variables para llamarse canónico, y qué puede cambiar.
+  - Decir de qué variables depende una función generatriz, y cómo sale de ella el cambio.
+  - Dar un cambio canónico en el que posiciones y momentos se intercambian, y decir qué enseña sobre esos nombres.
+  - Contar cómo un cambio bien elegido deja resuelto el oscilador.
+motivation: Qué cambios de coordenadas y momentos dejan en pie las ecuaciones de Hamilton.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 9.1–9.3: transformaciones canónicas, ejemplos, el oscilador.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch15-s3]
+    note: '15.3: funciones generatrices, ejemplos, el oscilador.'
+    attention:
+      - { note: 'Las cuatro clases no son cuatro teorías: son la misma, con distinta elección de variables.' }
+      - { note: Seguí una sola hasta el final y deducí otra por tu cuenta. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch09-s1, ch09-s2, ch09-s3]
+    role: alternative

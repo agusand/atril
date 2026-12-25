@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.lagrange-multipliers
+type: reading
+title: Extremos con condiciones y multiplicadores de Lagrange
+objectives:
+  - Explicar con un dibujo por qué en un extremo con una condición los dos gradientes quedan paralelos, si el de la condición no se anula.
+  - Plantear un extremo con una o dos condiciones, y contar si hay tantas ecuaciones como incógnitas.
+  - Decir qué puntos hay que revisar aparte, porque el método no los ve.
+motivation: El § 68 hace lo mismo con curvas. Conviene verlo antes con puntos.
+skipIf: podés decir por qué los dos gradientes quedan paralelos.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch03-s4]
+    note: 3.4, extremos con condiciones y multiplicadores de Lagrange.
+    skippable:
+      - { note: 'El criterio con derivadas segundas, si aparece: llega en la fase 6.' }
+concepts:
+  - { concept: constrained-extrema, treatments: [formal, applied] }

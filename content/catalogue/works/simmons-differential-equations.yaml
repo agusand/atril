@@ -13,6 +13,8 @@ editions:
       Los números son los de la 3.ª edición inglesa. Si algo no coincide con tu libro, buscá por tema.
 
       **Si el tuyo no tiene un capítulo de series de Fourier,** es la primera edición: le falta el § 22 y los números altos no coinciden. Buscá los sistemas de ecuaciones por título; King 4 cubre el resto.
+
+      **Si tu libro no llega al capítulo 12,** es una edición más vieja: buscá «cálculo de variaciones» en el índice.
     contents:
       - id: ch01
         type: chapter
@@ -28,6 +30,8 @@ editions:
         type: chapter
         number: '2'
         parts:
+          - { id: s08, type: section, number: '8' }
+          - { id: s09, type: section, number: '9' }
           - { id: s10, type: section, number: '10' }
           - { id: s13, type: section, number: '13' }
       - id: ch03
@@ -48,7 +52,52 @@ editions:
         parts:
           - { id: s24, type: section, number: '24' }
           - { id: s25, type: section, number: '25' }
-      - { id: ch05, type: chapter, number: '5' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: s26, type: section, number: '26' }
+          - { id: s28, type: section, number: '28' }
+          - { id: s29, type: section, number: '29' }
+          - { id: s30, type: section, number: '30' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: s33, type: section, number: '33' }
+          - { id: s34, type: section, number: '34' }
+          - { id: s35, type: section, number: '35' }
+          - { id: s36, type: section, number: '36' }
+          - { id: s37, type: section, number: '37' }
+          - { id: s38, type: section, number: '38' }
+          - { id: ch06-appendix-a, type: appendix, number: apéndice A }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: s39, type: section, number: '39' }
+          - { id: s40, type: section, number: '40' }
+          - { id: s41, type: section, number: '41' }
+          - { id: s42, type: section, number: '42' }
+          - { id: s43, type: section, number: '43' }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: s45, type: section, number: '45' }
+          - { id: s46, type: section, number: '46' }
+          - { id: s47, type: section, number: '47' }
+          - { id: ch08-appendix-a, type: appendix, number: apéndice A }
+          - { id: ch08-appendix-b, type: appendix, number: apéndice B }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: s48, type: section, number: '48' }
+          - { id: s49, type: section, number: '49' }
+          - { id: s50, type: section, number: '50' }
+          - { id: s52, type: section, number: '52' }
+          - { id: s53, type: section, number: '53' }
       - id: ch10
         type: chapter
         number: '10'
@@ -56,6 +105,31 @@ editions:
           - { id: s54, type: section, number: '54' }
           - { id: s55, type: section, number: '55' }
           - { id: s56, type: section, number: '56' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: s58, type: section, number: '58' }
+          - { id: s59, type: section, number: '59' }
+          - { id: s60, type: section, number: '60' }
+          - { id: s61, type: section, number: '61' }
+          - { id: s62, type: section, number: '62' }
+          - { id: s63, type: section, number: '63' }
+          - { id: s64, type: section, number: '64' }
+      - id: ch12
+        type: chapter
+        number: '12'
+        parts:
+          - { id: s66, type: section, number: '66' }
+          - { id: s67, type: section, number: '67' }
+          - { id: s68, type: section, number: '68' }
+          - { id: ch12-appendix-b, type: appendix, number: apéndice B }
+      - id: ch13
+        type: chapter
+        number: '13'
+        parts:
+          - { id: s69, type: section, number: '69' }
+          - { id: s70, type: section, number: '70' }
     contentsVerification:
       status: verified
       checkedOn: "2026-12-24"

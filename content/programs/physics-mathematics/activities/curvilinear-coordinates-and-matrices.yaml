@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.curvilinear-coordinates-and-matrices
+type: reading
+title: Coordenadas cilíndricas y esféricas, y qué es una matriz
+objectives:
+  - Pasar un punto a cilíndricas y a esféricas, y decir qué superficie queda si dejás fija una sola coordenada.
+  - Decir en qué puntos las esféricas no son únicas, y por qué.
+  - Decir cuándo se pueden multiplicar dos matrices, y si da lo mismo el orden.
+motivation: Las coordenadas que vienen se usan sin presentarlas. Y la lectura que sigue escribe la derivada como una matriz.
+skipIf: podés escribir $x$, $y$, $z$ en esféricas y multiplicar dos matrices.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch01-s4, ch01-s5]
+    note: '1.4, coordenadas cilíndricas y esféricas; de 1.5, la parte de matrices: qué son y cómo se multiplican.'

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.change-of-variables-in-integrals
+type: reading
+title: Cambio de variables en una integral
+objectives:
+  - Explicar con un dibujo por qué aparece el jacobiano, y por qué en valor absoluto.
+  - Obtener de ahí el factor que va en polares, en cilíndricas y en esféricas.
+  - Decidir qué coordenadas convienen, mirando la región y lo que se integra.
+  - Plantear como integrales el centro de masa y el momento de inercia de un cuerpo.
+motivation: Integrar en las coordenadas que convienen. El jacobiano vuelve en la fase 8.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch06-s1, ch06-s2, ch06-s3]
+    note: 6.1–6.3, cambio de variables y aplicaciones.
+    skippable:
+      - { parts: [ch06-s4], note: No se usa en esta etapa. }

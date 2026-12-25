@@ -18,6 +18,7 @@ For agents that write in `content/`. The file format is in [`packages/academic-c
 - **The identifier is the subject,** such as `math.partial-derivatives`. Never the number, the phase or the book: the reading will move.
 - **Do not number other readings.** Name them: "la lectura sobre la integral". Their number changes.
 - **A chapter number belongs to one edition** and has its verification in the catalogue. What nobody checked says so.
+- **Two books for the same reading are one activity,** so progress stays if the person changes of book. The one that anybody can read, such as a free one, is what is studied; the other has the role `alternative`, and `instructions` has a paragraph of its own for it, which begins exactly "**Si vas con Goldstein,**", with the surname of its first author: "**Si vas con Goldstein,** en lugar de Cline leé…". The application shows it apart, closed, with the sections, stops and errata of that book. What does not begin so is read by everybody, with either book.
 - **One work for each book.** Look for it in `catalogue/works/` first. The application recognises the books of the person by title and first author, so give a book they have the title that they know.
 
 ## What one must know at the end

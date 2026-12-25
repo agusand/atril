@@ -8,7 +8,7 @@ summary: Qué es un funcional, qué significa que dos curvas estén cerca y por 
 objectives:
   - Explicar por qué la noción de curvas cercanas hay que elegirla, y qué cambia según la elección.
   - Demostrar que en un extremo se anula la primera variación.
-motivation: Goldstein deja el lema central del cálculo de variaciones en manos de la intuición. Acá lo ves demostrado, con el mismo plan que el cálculo de una variable.
+motivation: Es para ir más a fondo, si tenés Gelfand y Fomin. El paso de una integral nula a un integrando nulo suele quedar en manos de la intuición. Acá lo ves demostrado, con el mismo plan que el cálculo de una variable.
 prompts:
   - id: differential
     role: recall

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.symmetry-groups-in-mechanics
+type: reading
+title: Grupos de simetría
+objectives:
+  - Decir qué tiene de especial el potencial $1/r$ para el vector de Laplace–Runge–Lenz, dicho con corchetes.
+  - Explicar por qué se habla de una simetría escondida.
+motivation: Por qué el vector de Laplace–Runge–Lenz no era una casualidad.
+instructions: '**Si vas con Goldstein,** en lugar de Tong leé 9.8, grupos de simetría.'
+resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s3-1]
+    note: 4.3.1, la parte del vector de Runge–Lenz.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch09-s8]
+    role: alternative
+prerequisites:
+  - { target: activity:physics.infinitesimal-canonical-transformations, relation: review, note: 'De 4.3.1 leíste la parte del momento angular. Ahora, la del vector de Runge–Lenz.' }

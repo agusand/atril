@@ -4,7 +4,7 @@ kind: activity
 id: variational.several-functions-and-constraints
 type: reading
 title: Varias funciones y condiciones
-summary: Lo último que falta antes de volver a la física. Una ecuación por función, integrandos equivalentes y multiplicadores.
+summary: Una ecuación por función, integrandos equivalentes y multiplicadores.
 objectives:
   - Escribir el sistema de Euler para varias funciones y justificar por qué se separa.
   - Reconocer integrandos distintos que dan las mismas ecuaciones.
@@ -44,7 +44,7 @@ prompts:
     text: La observación 1 admite condiciones con derivadas. ¿Entre qué curvas busca el extremo?
     where: part:gelfand-fomin-calculus-of-variations/revised-english/s12
     pages: { from: 48, to: 48 }
-    answer: Entre las que cumplen la condición en todo punto. Guardá esta respuesta para Goldstein 2.4.
+    answer: Entre las que cumplen la condición en todo punto. Comparalo con lo que viste en mecánica, con los multiplicadores.
   - id: total-derivative
     role: close
     text: Explicá por qué $F$ y $F + \frac{d}{dx}\Phi(x, y)$ dan la misma ecuación de Euler.
@@ -84,7 +84,7 @@ resources:
         note: Derivadas de orden superior. Perdés la herramienta del ejercicio 12 de Goldstein 2.
     stops:
       - { parts: [s09], note: Si querés dos sesiones. La próxima salta a la sección 12. }
-      - { parts: [s12], note: Acá se cierra Gelfand–Fomin por ahora. El próximo libro es Goldstein. }
+      - { parts: [s12], note: Acá se cierra Gelfand–Fomin por ahora. }
     verification:
       status: verified
       checkedOn: "2026-12-23"

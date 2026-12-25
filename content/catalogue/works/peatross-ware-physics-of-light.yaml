@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: peatross-ware-physics-of-light
+type: book
+title: Physics of Light and Optics
+authors: [Peatross, Ware]
+editions:
+  - id: byu-2015
+    designation: Edición 2015, revisión de enero de 2025
+    language: en
+    url: https://optics.byu.edu/textbook
+    access:
+      cost: free
+    note: Los autores lo venden impreso a precio de costo, con enlace en esa página.
+    contents:
+      - id: ch00
+        type: chapter
+        number: '0'
+        parts:
+          - { id: ch00-s3, type: section, number: '0.3' }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+          - { id: ch02-s2, type: section, number: '2.2' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s4, type: section, number: '2.4' }
+          - { id: ch02-s5, type: section, number: '2.5' }
+          - { id: ch02-s6, type: section, number: '2.6' }
+          - { id: ch02-s7, type: section, number: '2.7' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s3, type: section, number: '3.3' }
+          - { id: ch03-s4, type: section, number: '3.4' }
+          - { id: ch03-s5, type: section, number: '3.5' }
+          - { id: ch03-s6, type: section, number: '3.6' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s6, type: section, number: '4.6' }
+          - { id: ch04-s7, type: section, number: '4.7' }
+          - { id: ch04-s8, type: section, number: '4.8' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1' }
+          - { id: ch05-s2, type: section, number: '5.2' }
+          - { id: ch05-s3, type: section, number: '5.3' }
+          - { id: ch05-s4, type: section, number: '5.4' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1' }
+          - { id: ch06-s2, type: section, number: '6.2' }
+          - { id: ch06-s3, type: section, number: '6.3' }
+          - { id: ch06-s4, type: section, number: '6.4' }
+          - { id: ch06-s5, type: section, number: '6.5' }
+          - { id: ch06-s6, type: section, number: '6.6' }
+          - { id: ch06-s7, type: section, number: '6.7' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s3, type: section, number: '7.3' }
+          - { id: ch07-s4, type: section, number: '7.4' }
+          - { id: ch07-s5, type: section, number: '7.5' }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: ch08-s1, type: section, number: '8.1' }
+          - { id: ch08-s2, type: section, number: '8.2' }
+          - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s4, type: section, number: '8.4' }
+          - { id: ch08-s5, type: section, number: '8.5' }
+          - { id: ch08-sa, type: appendix, number: '8.A' }
+          - { id: ch08-sb, type: appendix, number: '8.B' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-s1, type: section, number: '9.1' }
+          - { id: ch09-s2, type: section, number: '9.2' }
+          - { id: ch09-s3, type: section, number: '9.3' }
+          - { id: ch09-s4, type: section, number: '9.4' }
+          - { id: ch09-s5, type: section, number: '9.5' }
+          - { id: ch09-s6, type: section, number: '9.6' }
+          - { id: ch09-s7, type: section, number: '9.7' }
+          - { id: ch09-s8, type: section, number: '9.8' }
+          - { id: ch09-sa, type: appendix, number: '9.A' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s1, type: section, number: '10.1' }
+          - { id: ch10-s2, type: section, number: '10.2' }
+          - { id: ch10-s3, type: section, number: '10.3' }
+          - { id: ch10-s4, type: section, number: '10.4' }
+          - { id: ch10-s5, type: section, number: '10.5' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: ch11-s1, type: section, number: '11.1' }
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s4, type: section, number: '11.4' }
+          - { id: ch11-s5, type: section, number: '11.5' }
+          - { id: ch11-s6, type: section, number: '11.6' }
+          - { id: ch11-s7, type: section, number: '11.7' }
+      - id: ch12
+        type: chapter
+        number: '12'
+        parts:
+          - { id: ch12-s1, type: section, number: '12.1' }
+          - { id: ch12-s2, type: section, number: '12.2' }
+          - { id: ch12-s3, type: section, number: '12.3' }
+          - { id: ch12-s4, type: section, number: '12.4' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Página del libro, BYU, y su PDF
+          url: https://optics.byu.edu/textbook
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: apostol-calculus-2
+type: book
+title: Calculus II
+authors: [Apostol]
+editions:
+  - id: second
+    designation: 2.ª edición
+    language: en
+    note: Los números son los de la 2.ª edición. Donde no hay número, o si algo no coincide con tu libro, buscá por el tema.
+    contents:
+      - id: ch01
+        type: chapter
+        number: '1'
+        parts:
+          - { id: ch01-s1, type: section, number: '1.1' }
+          - { id: ch01-s2, type: section, number: '1.2' }
+          - { id: ch01-s3, type: section, number: '1.3' }
+          - { id: ch01-s4, type: section, number: '1.4' }
+          - { id: ch01-s5, type: section, number: '1.5' }
+          - { id: ch01-s6, type: section, number: '1.6' }
+          - { id: ch01-s7, type: section, number: '1.7' }
+          - { id: ch01-s8, type: section, number: '1.8' }
+          - { id: ch01-s11, type: section, number: '1.11' }
+          - { id: ch01-s12, type: section, number: '1.12' }
+          - { id: ch01-projections, type: section, title: bases ortonormales y proyecciones, verification: { status: unverified, note: 'Va hasta el final del capítulo. Se cita por tema: no se encontró un índice por secciones. De memoria serían 1.14 y 1.15.' } }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+          - { id: ch02-s2, type: section, number: '2.2' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s4, type: section, number: '2.4' }
+          - { id: ch02-s5, type: section, number: '2.5' }
+          - { id: ch02-s6, type: section, number: '2.6' }
+          - { id: ch02-s7, type: section, number: '2.7' }
+          - { id: ch02-s10, type: section, number: '2.10' }
+          - { id: ch02-s11, type: section, number: '2.11' }
+          - { id: ch02-matrix-product, type: section, title: el producto de matrices y las inversas, verification: { status: unverified, note: 'Se cita por tema: no se encontró un índice por secciones. De memoria serían 2.15 y 2.19.' } }
+      - { id: ch03, type: chapter, number: '3' }
+      - { id: ch04, type: chapter, number: '4' }
+      - { id: ch05, type: chapter, number: '5' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-s1, type: section, number: '9.1' }
+          - { id: ch09-s2, type: section, number: '9.2' }
+          - { id: ch09-s4, type: section, number: '9.4' }
+        verification:
+          status: unverified
+          note: 'El capítulo sale de contar los títulos en la página de Wiley. Los números 9.1, 9.2 y 9.4 son de memoria: no se encontró un índice por secciones.'
+      - { id: ch13, type: chapter, number: '13' }
+      - { id: ch14, type: chapter, number: '14' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Lecturas del curso 18.024 del MIT
+          url: https://ocw.mit.edu/courses/18-024-multivariable-calculus-with-theory-spring-2011/pages/readings/
+          locator: capítulos 1 y 2
+        - citation: Ficha de una librería para la edición de Reverté
+          url: https://libreriapensar.com/product/calculus-volumenes-i-y-ii-tom-apostol-editorial-reverte/
+          locator: capítulos 1 a 5
+        - citation: Página de Reverté
+          url: https://www.reverte.com/libro/calculus-volumen-2-calculo-con-funciones-de-varias-variables-y-algebra-lineal-con-aplicaciones-a-las-ecuaciones-diferenciales-y-a-las-probabilidades_89204/
+          locator: capítulos 13 y 14
+      note: 'Los capítulos salen de fuentes indirectas. Reverté da los títulos en orden, sin números: el 13 y el 14 salen de contar. De los capítulos 3, 4 y 5 no se vieron las secciones.'

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.two-bodies-and-effective-potential
+type: reading
+title: Dos cuerpos que se vuelven uno, y el potencial efectivo
+objectives:
+  - Decir qué es la masa reducida, y cómo se vuelve de la separación al movimiento de cada cuerpo.
+  - Explicar por qué el movimiento queda en un plano y barre áreas iguales en tiempos iguales, sea cual sea la fuerza central.
+  - Decir de dónde sale la barrera centrífuga, y qué fuerzas de atracción pueden vencerla.
+  - Ubicar los puntos de retorno para una energía dada, y decir qué parte de la velocidad se anula ahí.
+motivation: Dos cuerpos se vuelven uno, y tres dimensiones se vuelven una.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.1–3.3: reducción a un cuerpo, integrales primeras, clasificación de órbitas.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch11-s2, ch11-s3, ch11-s4, ch11-s6, ch11-s7]
+    note: '11.2 a 11.4, 11.6 y 11.7: reducción a un cuerpo, integrales primeras, clasificación de órbitas.'
+    attention:
+      - { note: 'Dibujá el potencial efectivo antes que el libro. Marcá en él los tres destinos posibles: chocar, quedar atrapado, irse.' }
+      - { note: Después probá con una fuerza que caiga más rápido que la gravedad. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch03-s1, ch03-s2, ch03-s3]
+    role: alternative

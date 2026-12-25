@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.three-body-problem
+type: reading
+title: El problema de tres cuerpos
+objectives:
+  - Decir por qué con tres cuerpos no alcanzan las cantidades conservadas.
+  - Decir qué se simplifica si el tercer cuerpo casi no pesa, y desde dónde conviene mirarlo.
+  - Decir qué se equilibra en los puntos de Lagrange, y en cuáles puede quedarse algo.
+motivation: Lo que cambia al agregar uno más. Anticipa el caos de la etapa 4.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.12, el problema de tres cuerpos.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch11-s11]
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch03-s12]
+    role: alternative

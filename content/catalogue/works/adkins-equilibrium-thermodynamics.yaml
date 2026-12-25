@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: adkins-equilibrium-thermodynamics
+type: book
+title: Termodinámica del Equilibrio
+authors: [Adkins]
+editions:
+  - id: third-english
+    designation: 3.ª edición inglesa
+    language: en
+    publisher: Cambridge
+    year: 1983
+    note: Los números son los de la 3.ª edición inglesa. **La de Reverté es de 1977, anterior:** guiate por los títulos.
+    contents:
+      - { id: ch01, type: chapter, number: '1' }
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+          - { id: ch02-s2, type: section, number: '2.2' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s4, type: section, number: '2.4' }
+          - { id: ch02-s5, type: section, number: '2.5' }
+          - { id: ch02-s6, type: section, number: '2.6' }
+      - { id: ch03, type: chapter, number: '3' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s6, type: section, number: '4.6' }
+          - { id: ch04-s7, type: section, number: '4.7' }
+          - { id: ch04-s8, type: section, number: '4.8' }
+          - { id: ch04-s9, type: section, number: '4.9' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1' }
+          - { id: ch05-s2, type: section, number: '5.2' }
+          - { id: ch05-s3, type: section, number: '5.3' }
+          - { id: ch05-s4, type: section, number: '5.4' }
+          - { id: ch05-s5, type: section, number: '5.5' }
+          - { id: ch05-s6, type: section, number: '5.6' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1' }
+          - { id: ch06-s2, type: section, number: '6.2' }
+          - { id: ch06-s3, type: section, number: '6.3' }
+          - { id: ch06-s4, type: section, number: '6.4' }
+          - { id: ch06-s5, type: section, number: '6.5' }
+          - { id: ch06-s6, type: section, number: '6.6' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s3, type: section, number: '7.3' }
+          - { id: ch07-s4, type: section, number: '7.4' }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: ch08-s1, type: section, number: '8.1' }
+          - { id: ch08-s2, type: section, number: '8.2' }
+          - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s4, type: section, number: '8.4' }
+          - { id: ch08-s6, type: section, number: '8.6' }
+          - { id: ch08-s8, type: section, number: '8.8' }
+          - { id: ch08-s9, type: section, number: '8.9' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-s1, type: section, number: '9.1' }
+          - { id: ch09-s2, type: section, number: '9.2' }
+          - { id: ch09-s3, type: section, number: '9.3' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s1, type: section, number: '10.1' }
+          - { id: ch10-s2, type: section, number: '10.2' }
+          - { id: ch10-s3, type: section, number: '10.3' }
+          - { id: ch10-s4, type: section, number: '10.4' }
+          - { id: ch10-s5, type: section, number: '10.5' }
+          - { id: ch10-s6, type: section, number: '10.6' }
+          - { id: ch10-s7, type: section, number: '10.7' }
+          - { id: ch10-s8, type: section, number: '10.8' }
+          - { id: ch10-s9, type: section, number: '10.9' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: ch11-s1, type: section, number: '11.1' }
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s4, type: section, number: '11.4' }
+          - { id: ch11-s5, type: section, number: '11.5' }
+      - id: ch12
+        type: chapter
+        number: '12'
+        parts:
+          - { id: ch12-s1, type: section, number: '12.1' }
+          - { id: ch12-s2, type: section, number: '12.2' }
+          - { id: ch12-s3, type: section, number: '12.3' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Índice en PDF de Cambridge
+          url: https://assets.cambridge.org/97805212/74562/toc/9780521274562_toc.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.second-derivatives-and-extrema
+type: reading
+title: Derivadas segundas, Taylor y extremos en varias variables
+objectives:
+  - Decir cuándo no importa el orden de dos derivadas parciales.
+  - Aproximar una función cerca de un punto hasta el segundo orden, y decir qué términos quedan si el punto es crítico.
+  - Decir cuándo las derivadas segundas no alcanzan para decidir qué clase de punto crítico es.
+motivation: Cerca de un mínimo estable, casi cualquier energía potencial parece una suma de resortes.
+skipIf: podés decidir si un punto crítico es un mínimo mirando la matriz de derivadas segundas.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch03-s1, ch03-s2, ch03-s3]
+    note: '3.1–3.3: derivadas segundas, Taylor en varias variables, extremos.'

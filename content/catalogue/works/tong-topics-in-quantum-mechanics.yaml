@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: tong-topics-in-quantum-mechanics
+type: other
+title: Topics in Quantum Mechanics
+authors: [Tong]
+editions:
+  - id: online
+    designation: Notas en el sitio del autor
+    language: en
+    url: https://davidtong.org/teaching/topics-in-quantum-mechanics/
+    access:
+      cost: free
+    contents:
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1-1, type: section, number: '2.1.1' }
+          - { id: ch02-s1-2, type: section, number: '2.1.2' }
+          - { id: ch02-s2-4, type: section, number: '2.2.4' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1-6, type: section, number: '3.1.6' }
+          - { id: ch03-s2-2, type: section, number: '3.2.2' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1-3, type: section, number: '5.1.3' }
+          - { id: ch05-s1-4, type: section, number: '5.1.4' }
+          - { id: ch05-s1-5, type: section, number: '5.1.5' }
+          - { id: ch05-s3, type: section, number: '5.3' }
+          - { id: ch05-s4-1, type: section, number: '5.4.1' }
+          - { id: ch05-s5-1, type: section, number: '5.5.1' }
+          - { id: ch05-s5-2, type: section, number: '5.5.2' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: PDF del autor
+          url: https://davidtong.org/pdfs/teaching/topics-in-quantum-mechanics/topicsinqm.pdf
+      note: La investigación del programa lo comprobó. Cubre los números, no lo que trata cada sección.

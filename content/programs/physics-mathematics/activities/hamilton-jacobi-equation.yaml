@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.hamilton-jacobi-equation
+type: reading
+title: La ecuación de Hamilton–Jacobi
+objectives:
+  - Decir qué se busca al pedir que, en las variables nuevas, la función de Hamilton sea cero.
+  - Decir cuántas constantes trae una solución completa, y qué se hace con ellas para obtener el movimiento.
+  - Separar el tiempo cuando la función de Hamilton no depende de él, y decir qué significa la constante que aparece.
+motivation: Buscar las variables en las que no se mueve nada. La acción de la fase 7 resulta ser la respuesta.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 10.1 y 10.2: ecuación de Hamilton–Jacobi, el oscilador.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch15-s4-1, ch15-s4-2]
+    note: 15.4, hasta 15.4.2.
+    attention:
+      - { note: 'La incógnita es una función de las coordenadas y del tiempo. Relacionala con la lectura de Tong sobre el punto de llegada: es la acción, vista como función del punto de llegada.' }
+      - { note: '**Ojo con los nombres:** «función característica» de Goldstein, Cline y Stewart es, en Tong, «función principal».' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch10-s1, ch10-s2]
+    role: alternative

@@ -2377,3 +2377,9 @@ Ok, mejoro mucho, se ve lindo, creo que vamos por bunen camino. No se si hay, pe
 <!-- L23 After being told that 94 % of the weekly quota was used | 2026-12-24 -->
 
 Mandale , no te frenes por el proveedor
+
+<!-- L24 Whether decision 60 (stages 3 to 6 keep the works of the old map, with a warning) is fulfilled now that the plans are reviewed, and whether to update the installed Atril when stage 2 is finished and all tests pass | 2026-12-25 -->
+
+(¿Damos esa decisión por cumplida?) Sí, está cumplida
+
+(¿Actualizo tu Atril?) Sí, actualizalo cuando esté

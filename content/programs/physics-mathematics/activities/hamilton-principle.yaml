@@ -10,27 +10,30 @@ objectives:
   - Deducir las ecuaciones de Lagrange y señalar dónde se usa que los vínculos son holónomos.
   - Explicar qué relación hay entre este principio y las leyes de Newton.
 motivation: |
-  En Goldstein 1.4 las ecuaciones de Lagrange salían de mirar un instante por vez. Ahora salen de comparar historias completas. Ese punto
-  de partida es el que sobrevive en teoría de campos y en cuántica.
+  La mecánica entera en una frase, ahora con varias coordenadas. Volvés a las ecuaciones de la fase 1 por otro camino. Allá salían de mirar
+  un instante por vez; ahora salen de comparar historias completas. Ese punto de partida es el que sobrevive en teoría de campos y en
+  cuántica.
 instructions: |
-  **Volvés a Goldstein.** La notación cambia, la matemática no:
+  **Si vas con Goldstein,** en lugar de Tong y Cline leé 2.1–2.3, principio de Hamilton.
 
-  | Gelfand–Fomin | $x$ | $y_i(x)$ | $F(x, y, y')$ | $J$ | $h$ |
+  **Volvés a la mecánica.** La notación cambia, la matemática no:
+
+  | Entre curvas | $x$ | $y(x)$ | el integrando, con $x$, $y$ e $y'$ | la integral | un cambio chico de la curva |
   | --- | --- | --- | --- | --- | --- |
-  | Goldstein, en mecánica | $t$ | $q_i(t)$ | $L(q, \dot q, t)$ | $I$ | $\delta q$ |
+  | En mecánica | $t$ | $q_i(t)$ | $L(q, \dot q, t)$ | la acción | $\delta q_i$ |
 prompts:
   - id: holonomic
     role: recall
     text: ¿Qué es un vínculo holónomo?
-    revisit: [concept:holonomic-constraint, part:goldstein-classical-mechanics/third/ch01-s3]
+    revisit: [concept:holonomic-constraint, activity:physics.constraints-and-lagrange-equations]
   - id: dalembert
     role: recall
     text: ¿Qué trabajo suponés nulo en el principio de d'Alembert?
-    revisit: [concept:dalembert-principle, part:goldstein-classical-mechanics/third/ch01-s4]
+    revisit: [concept:dalembert-principle, activity:physics.constraints-and-lagrange-equations]
   - id: lagrange-equation
     role: recall
     text: ¿Cómo se escribe la ecuación de Lagrange para $q_j$?
-    revisit: [concept:euler-lagrange-equation, part:goldstein-classical-mechanics/third/ch01-s4]
+    revisit: [concept:euler-lagrange-equation, activity:physics.constraints-and-lagrange-equations]
   - id: free-particle
     role: try
     text: |
@@ -53,10 +56,10 @@ prompts:
       real no es un mínimo ni un máximo. Por eso el principio dice *estacionaria*: un cambio chico del camino no la altera a primer orden.
   - id: independent-variations
     role: guide
-    text: ¿En qué renglón de 2.3 se usa que las variaciones $\delta q_i$ son independientes?
+    text: Al deducir las ecuaciones de Lagrange, ¿en qué paso se usa que las variaciones $\delta q_i$ son independientes?
     where: part:goldstein-classical-mechanics/third/ch02-s3
     pages: { from: 44, to: 44 }
-    answer: Donde se pide que se anule por separado cada coeficiente de $\delta y_i$, justo antes de (2.18).
+    answer: Donde se pide que se anule por separado cada coeficiente de $\delta q_i$. En Goldstein 2.3 es justo antes de (2.18).
   - id: knows-the-end
     role: guide
     text: El principio pide conocer la llegada para determinar el camino. ¿Significa que la partícula «sabe» adónde va?
@@ -64,7 +67,7 @@ prompts:
     pages: { from: 34, to: 35 }
     answer: |
       No. Es la misma ecuación diferencial con otros datos: dos posiciones en lugar de posición y velocidad iniciales. Ni siquiera
-      fijan siempre un solo movimiento.
+      fijan siempre un solo movimiento: Tong dice que uno solo de los caminos es el verdadero, y a veces hay varios.
   - id: same-equations
     role: guide
     text: $L$ y $5L$ dan las mismas ecuaciones. ¿También las dan $\dot x\dot y$ y $\tfrac12(\dot x^2 + \dot y^2)$?
@@ -79,8 +82,8 @@ prompts:
     length: { amount: 2, unit: minutes }
     answer: |
       Se compara el movimiento real con caminos vecinos, que unen las mismas dos configuraciones entre los mismos dos instantes. En el real, la
-      integral de $L$ es estacionaria: un cambio chico del camino no la altera a primer orden. Vale para sistemas monogénicos, cuyas fuerzas,
-      salvo las de vínculo, derivan de un potencial. Con coordenadas independientes, equivale a las ecuaciones de Lagrange.
+      integral de $L$ es estacionaria: un cambio chico del camino no la altera a primer orden. Vale para sistemas cuyas fuerzas, salvo las de
+      vínculo, derivan de un potencial: Goldstein los llama monogénicos. Con coordenadas independientes, equivale a las ecuaciones de Lagrange.
 debrief: |
   **La cuenta del oscilador.** Es la partícula atada al resorte: $L = \tfrac12 m(\dot x^2 - \omega^2x^2)$, con período $2\pi/\omega$. Al movimiento
   real, que dura $\tau$, sumale $\eta = \epsilon\,\mathrm{sen}(k\pi t/\tau)$, que se anula en los extremos. El término lineal desaparece y la acción cambia en
@@ -93,8 +96,19 @@ debrief: |
   reformulan las de Newton: las pruebas y los límites son los de la mecánica clásica. Lo que agrega es una forma que no depende de las
   coordenadas, exhibe las simetrías y se deja generalizar.
 resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch02-s1]
+    note: 2.1, el principio de mínima acción.
+    attention:
+      - { note: Fijate si dice «mínimo» o «estacionario». No es un detalle. }
+  - edition: cline-variational-principles/third
+    parts: [ch06-s4]
+    note: Después, 6.4.
+    attention:
+      - { note: 'Acá Cline promete de más. La acción es estacionaria, no siempre mínima. Y el principio, como está escrito, pide fuerzas que deriven de un potencial y coordenadas independientes: no vale para cualquier vínculo. La lectura que sigue muestra uno que no entra.' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch02-s1, ch02-s2, ch02-s3]
+    role: alternative
     attention:
       - parts: [ch02-s1]
         pages: { from: 34, to: 35 }
@@ -109,7 +123,7 @@ resources:
       - parts: [ch02-s2]
         pages: { from: 36, to: 38 }
         note: |
-          Ya hiciste esa deducción con más rigor. Mirá sólo cómo define $\delta y$ con el parámetro $\alpha$, porque el resto del libro usa
+          Es la deducción del § 67 de Simmons. Mirá sólo cómo define $\delta y$ con el parámetro $\alpha$, porque el resto del libro usa
           esa notación.
     stops:
       - { parts: [ch02-s1], note: Si querés dos sesiones. }
@@ -136,24 +150,23 @@ resources:
           url: https://www.eftaylor.com/pub/Gray&TaylorAJP.pdf
           locator: resumen y sección II
 prerequisites:
-  - target: part:goldstein-classical-mechanics/third/ch01-s4
+  - target: activity:physics.constraints-and-lagrange-equations
     relation: strict
-    note: El capítulo 2 empieza comparándose con la deducción de 1.4 y no vuelve a hacerla.
-    verification: &g2
+    note: |
+      El principio se compara con la deducción que parte de d'Alembert. Goldstein no vuelve a hacerla, y en 2.3 exige vínculos holónomos sin
+      definirlos.
+    verification:
       status: verified
       checkedOn: "2026-12-23"
       sources:
         - citation: "Goldstein, Poole y Safko, Classical Mechanics, 3.ª ed., reimpresión india de 2011"
           locator: §§ 2.1 y 2.3, págs. 34–36 y 44–45
-  - target: part:goldstein-classical-mechanics/third/ch01-s3
+  - target: activity:math.extremals-and-euler-equation
     relation: strict
-    note: La sección 2.3 exige vínculos holónomos y no los define.
-    verification: *g2
+    note: Las ecuaciones de Lagrange son la de Euler, con el tiempo en el lugar de $x$ y una por coordenada.
   - target: activity:variational.several-functions-and-constraints
-    relation: strict
-    note: |
-      Goldstein deduce lo que necesita, pero deja el lema fundamental sin demostrar. En rigor alcanza con la
-      sección 9.
+    relation: recommended
+    note: Es optativa. Ahí se justifica con cuidado por qué sale una ecuación por función.
   - target: concept:second-variation
     relation: deepened-later
     note: Lleva más lejos la pregunta de antes de leer.
@@ -165,7 +178,7 @@ connections:
     - target: concept:dalembert-principle
       note: Uno mira desplazamientos virtuales en un instante y el otro compara historias enteras. Con vínculos holónomos dan lo mismo.
 understandingCriteria:
-  - Podés enunciar el principio con sus tres condiciones (sistema monogénico, extremos y tiempos fijos, coordenadas independientes).
+  - Podés enunciar el principio con sus tres condiciones (fuerzas que derivan de un potencial, extremos y tiempos fijos, coordenadas independientes).
   - Podés justificar con un ejemplo cada palabra que elegiste para enunciarlo.
 difficulty: moderate
 elaboration: [designed, researched, bibliography-selected, chapters-verified, prerequisites-reviewed]

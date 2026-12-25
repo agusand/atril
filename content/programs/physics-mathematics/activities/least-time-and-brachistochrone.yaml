@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.least-time-and-brachistochrone
+type: reading
+title: El tiempo mínimo, la braquistócrona y Fermat
+objectives:
+  - Explicar la reflexión y la refracción con un mismo principio.
+  - Decir con precisión qué pide el principio de Fermat, y con qué caminos se compara el de la luz.
+  - Contar cómo una ley de la luz resuelve el problema de la bajada más rápida.
+motivation: La luz también elige entre caminos. De ahí sacó Hamilton la idea de esta fase.
+skipIf: podés deducir la ley de la refracción buscando el camino más rápido.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch26]
+    note: '26, Óptica: el principio del tiempo mínimo.'
+    attention:
+      - { note: 'El título dice «tiempo mínimo». Preguntate si el camino de la luz es siempre el más rápido, y qué se puede asegurar.' }
+      - { note: Seguí cómo un problema de una bolita se resuelve con una ley de la luz. }
+      - { note: Fijate qué pasa cuando las capas de aire se hacen infinitas. }
+  - edition: simmons-differential-equations/third-english
+    parts: [s06]
+    note: Después, § 6, la braquistócrona, Fermat y los Bernoulli.
+prerequisites:
+  - { target: activity:math.first-order-equations, relation: review, note: En la etapa 1 el § 6 de Simmons era optativo. Acá se lee con el principio de Fermat al lado. }

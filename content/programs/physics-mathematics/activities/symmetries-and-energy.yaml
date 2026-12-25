@@ -9,7 +9,12 @@ objectives:
   - Leer cantidades conservadas en un lagrangiano sin resolver el movimiento.
   - Decidir por separado si $h$ se conserva y si $h$ es la energía.
   - Justificar cómo una coordenada cíclica de traslación o de rotación conserva el momento lineal o el angular.
-motivation: Es la recompensa física del capítulo. También marca hasta dónde se llega mirando coordenadas.
+motivation: Leer lo que se conserva sin resolver el movimiento. Es la recompensa física de lo que venís haciendo. También marca hasta dónde se llega mirando coordenadas.
+instructions: |
+  **Si vas con Goldstein,** en lugar de Cline leé 2.5–2.7, ventajas del método, simetrías y energía.
+
+  **Los nombres.** Lo que acá es la función energía, $h$, en Cline es la energía generalizada. La misma cantidad, escrita con los momentos en lugar
+  de las velocidades, es el hamiltoniano: vuelve en la fase 7.
 prompts:
   - id: newton-momentum
     role: recall
@@ -18,7 +23,8 @@ prompts:
   - id: first-integral
     role: recall
     text: Si $F(y, y')$ no contiene a $x$, ¿qué expresión es constante a lo largo de una extremal?
-    revisit: [part:gelfand-fomin-calculus-of-variations/revised-english/s04]
+    answer: $F - y'F_{y'}$. Su derivada es $y'$ multiplicada por la ecuación de Euler, que ahí vale cero.
+    revisit: [concept:euler-lagrange-equation, activity:math.extremals-and-euler-equation]
   - id: turning-wire
     role: try
     text: |
@@ -62,8 +68,17 @@ debrief: |
   | **$h$ es la energía** | un péndulo común | una partícula en $V(x, t)$; un péndulo con rozamiento |
   | **$h$ no es la energía** | la cuenta en el alambre | la misma, si el motor cambia de velocidad |
 resources:
+  - edition: cline-variational-principles/third
+    parts: [ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch07-s7, ch07-s8, ch07-s9, ch07-s10]
+    note: '7.2 a 7.10: momento generalizado, simetrías, energía.'
+    attention:
+      - { note: 'Hacé dos preguntas por separado: si la función energía se conserva y si es la energía.' }
+    skippable:
+      - { note: 'El ejemplo 7.1, que usa magnetismo.' }
+      - { note: 'El ejemplo 7.4, sobre moléculas.' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch02-s5, ch02-s6, ch02-s7]
+    role: alternative
     attention:
       - parts: [ch02-s6]
         pages: { from: 56, to: 56 }
@@ -88,7 +103,7 @@ resources:
 prerequisites:
   - target: activity:variational.hamilton-principle
     relation: strict
-    note: 2.6 y 2.7 parten de las ecuaciones de Lagrange de 2.3, con coordenadas independientes.
+    note: Se parte de las ecuaciones de Lagrange, con coordenadas independientes. En Goldstein, 2.6 y 2.7 parten de las de 2.3.
     verification: &s26
       status: verified
       checkedOn: "2026-12-23"
@@ -99,8 +114,8 @@ prerequisites:
     relation: strict
     neededFor: [part:goldstein-classical-mechanics/third/ch02-s7]
     note: |
-      En 2.7 se usa el teorema de Euler sobre funciones homogéneas. Si no lo recordás, demostralo derivando
-      $f(\lambda x) = \lambda^k f(x)$ respecto de $\lambda$ (es el problema 6 de Gelfand–Fomin 2).
+      En Goldstein 2.7 se usa el teorema de Euler sobre funciones homogéneas. Si no lo recordás, demostralo derivando
+      $f(\lambda x) = \lambda^k f(x)$ respecto de $\lambda$.
     verification: *s26
   - target: activity:variational.goldstein-constraints
     relation: recommended
@@ -113,7 +128,7 @@ connections:
     - target: concept:newtons-second-law
       note: La conservación del momento lineal reaparece como falta de dependencia en la posición.
   later:
-    - target: part:goldstein-classical-mechanics/third/ch03
+    - target: activity:physics.two-bodies-and-effective-potential
       note: El ángulo cíclico y la energía constante reducen la fuerza central a una dimensión.
 understandingCriteria:
   - Dado un sistema, contestás por separado si $h$ se conserva y si $h$ es la energía.

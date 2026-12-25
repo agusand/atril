@@ -4,6 +4,9 @@ kind: activity
 id: variational.unit-closing
 type: assessment
 title: Cierre de la unidad
+objectives:
+  - Separar lo que podés reconstruir con el libro cerrado de lo que sólo reconocés al leerlo.
+  - De cada resultado de la fase, nombrar una hipótesis y decir qué se rompe si falta.
 summary: Una conversación para ver qué quedó firme y cuatro preguntas para dentro de unas semanas.
 motivation: Terminar de leer deja una sensación de claridad que no siempre coincide con lo que podés reconstruir. Esto sirve para averiguarlo.
 instructions: |

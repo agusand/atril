@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.kepler-with-action-angle
+type: reading
+title: Kepler con variables acción-ángulo
+objectives:
+  - Decir qué acción va con la vuelta y cuál con el acercarse y alejarse.
+  - Decir qué se ve en la energía, escrita con las acciones, que explica cómo son las órbitas de Kepler.
+motivation: 'Por qué la órbita de Kepler se cierra: sus frecuencias coinciden.'
+instructions: '**Si vas con Goldstein,** en lugar de Tong leé 10.8, Kepler con variables acción-ángulo.'
+resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s5-4]
+    attention:
+      - { note: 'Al final, Tong dice que sólo el potencial $1/r$ da órbitas cerradas. Falta el resorte, que también las cierra todas, como viste en la fase 3.' }
+    skippable:
+      - { note: Las integrales. Leé el planteo y el resultado. }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch10-s8]
+    role: alternative
+    skippable:
+      - { note: Las integrales. Leé el planteo y el resultado. }
+  - edition: gelfand-fomin-calculus-of-variations/revised-english
+    parts: [ch04]
+    role: supplementary
+    note: Para ir más a fondo. El capítulo 4 de Gelfand y Fomin cuenta el recorrido de las fases 7 a 9 como matemática pura. Muestra qué era física y qué valía para cualquier funcional.
+prerequisites:
+  - { target: activity:variational.noether-theorem, relation: review, note: 'El § 20 de Gelfand y Fomin, que es de su capítulo 4, ya aparecía ahí como optativo.' }

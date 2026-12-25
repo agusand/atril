@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: orloff-kamrin-probability-and-statistics
+type: course
+title: Introducción a la probabilidad y la estadística del MIT (18.05)
+titleToConfirm: true
+authors: [Orloff, Kamrin]
+editions:
+  - id: mit-2022
+    designation: Lecturas de clase, primavera de 2022
+    language: en
+    url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials/
+    access:
+      cost: free
+    note: Se buscan por número de clase, donde dice *Reading*.
+    contents:
+      - { id: l07b, type: lecture, number: '7b' }
+      - { id: l10a, type: lecture, number: '10a' }
+      - { id: l10b, type: lecture, number: '10b' }
+      - { id: l11, type: lecture, number: '11' }
+      - { id: l12a, type: lecture, number: '12a' }
+      - { id: l12b, type: lecture, number: '12b' }
+      - { id: l13a, type: lecture, number: '13a' }
+      - { id: l13b, type: lecture, number: '13b' }
+      - { id: l14, type: lecture, number: '14' }
+      - { id: l17a, type: lecture, number: '17a' }
+      - { id: l17b, type: lecture, number: '17b' }
+      - { id: l18, type: lecture, number: '18' }
+      - { id: l19, type: lecture, number: '19' }
+      - { id: l20, type: lecture, number: '20' }
+      - { id: l22, type: lecture, number: '22' }
+      - { id: l23a, type: lecture, number: '23a' }
+      - { id: l23b, type: lecture, number: '23b' }
+      - { id: l24, type: lecture, number: '24' }
+      - { id: l26, type: lecture, number: '26' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Página del curso, MIT
+          url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials/
+      note: La investigación del programa vio los títulos de todas las clases citadas.

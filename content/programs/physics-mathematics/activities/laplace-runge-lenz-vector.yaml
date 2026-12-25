@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.laplace-runge-lenz-vector
+type: reading
+title: El vector de Laplace–Runge–Lenz
+objectives:
+  - Decir qué indican la dirección y el tamaño del vector.
+  - Mostrar que se conserva, y señalar el paso que sólo vale si la fuerza va como $1/r^2$.
+  - Obtener la forma de la órbita a partir de él, sin resolver una ecuación diferencial.
+  - Decir por qué energía, momento angular y este vector no son siete datos independientes.
+motivation: Una cantidad conservada que no salta a la vista. Vuelve en la fase 8 y en la cuántica.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.9, vector de Laplace–Runge–Lenz.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch11-s8-4]
+    note: 11.8.4, donde se llama vector excentricidad.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch03-s9]
+    role: alternative

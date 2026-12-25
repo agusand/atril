@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.hamilton-equations-from-the-action
+type: reading
+title: Las ecuaciones de Hamilton desde un principio variacional
+objectives:
+  - Deducir las ecuaciones de Hamilton pidiendo que una integral sea estacionaria.
+  - Decir qué se varía acá por separado que en el principio de la fase 2 no.
+  - Decir qué hay que dejar fijo en los extremos, y qué no hace falta.
+motivation: El principio de la fase 2, con el doble de variables. La fase 8 empieza en este punto.
+instructions: '**Si vas con Goldstein,** en lugar de Tong y Cline leé 8.5, las ecuaciones de Hamilton desde un principio variacional.'
+resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s1-5]
+    note: 4.1.5, el principio de mínima acción con posiciones y momentos.
+  - edition: cline-variational-principles/third
+    parts: [ch09-s2-1, ch09-s2-2]
+    note: Después, 9.2.1 y 9.2.2, por arriba.
+    attention:
+      - { parts: [ch09-s2-2], note: 'Cline empieza corriendo la llegada, que es la lectura siguiente. Qué se varía por separado y qué se deja fijo lo dice Tong.' }
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch08-s5]
+    role: alternative
+    skippable:
+      - { parts: [ch08-s4], note: 'Queda para la etapa 8, con la relatividad.' }

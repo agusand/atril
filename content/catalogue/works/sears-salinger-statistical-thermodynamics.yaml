@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: sears-salinger-statistical-thermodynamics
+type: book
+title: Termodinámica, teoría cinética y termodinámica estadística
+authors: [Sears, Salinger]
+editions:
+  - id: third-english
+    designation: 3.ª edición inglesa
+    language: en
+    note: Se cita por capítulo, con los números de la 3.ª edición inglesa. La de Reverté trae los mismos temas en el mismo orden.
+    contents:
+      - { id: ch09, type: chapter, number: '9' }
+      - { id: ch10, type: chapter, number: '10' }
+      - { id: ch11, type: chapter, number: '11' }
+      - { id: ch12, type: chapter, number: '12' }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Página de Narosa, editorial de la reimpresión india, copia archivada
+          url: https://web.archive.org/web/2020/https://narosa.com/books_display.asp?catgcode=978-81-85015-71-2
+      note: Los capítulos. Las secciones no se vieron.

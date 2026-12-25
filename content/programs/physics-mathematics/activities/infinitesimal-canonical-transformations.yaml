@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.infinitesimal-canonical-transformations
+type: reading
+title: Transformaciones infinitesimales, conservación y momento angular
+objectives:
+  - Decir qué cambio chico producen el momento lineal, el momento angular y la función de Hamilton.
+  - Explicar en un renglón por qué una cantidad que no depende explícitamente del tiempo se conserva justo cuando el cambio que genera no toca la función de Hamilton.
+  - Decir qué da el corchete entre dos componentes del momento angular, y qué pasa si se conservan dos.
+motivation: Simetría y conservación, otra vez, en una línea. El momento angular genera los giros.
+instructions: '**Si vas con Goldstein,** en lugar de Stewart y Tong leé 9.6 y 9.7: transformaciones infinitesimales, conservación, momento angular.'
+resources:
+  - edition: stewart-classical-mechanics-notes/mit-2014
+    parts: [ch04-s3]
+    attention:
+      - { note: Compará con el teorema de Noether de la fase 2. ¿Qué hace acá el papel del generador? }
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s3-1]
+    note: Después, 4.3.1, la parte del momento angular.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch09-s6, ch09-s7]
+    role: alternative

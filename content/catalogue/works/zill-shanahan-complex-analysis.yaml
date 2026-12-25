@@ -3,24 +3,62 @@ format: 1
 kind: work
 id: zill-shanahan-complex-analysis
 type: book
-title: Análisis Complejo
-titleToConfirm: true
+title: Introducción al Análisis Complejo
 authors: [Zill, Shanahan]
 editions:
   - id: third-english
     designation: 3.ª edición inglesa
     language: en
-    note: 'Los números son los de la 3.ª edición inglesa. Tu edición puede diferir: si algo no coincide, buscá por tema.'
+    note: 'Los capítulos son los mismos siete en las tres ediciones inglesas. Los números de las secciones son los de la 1.ª y pueden correrse: guiate por los títulos.'
     contents:
       - { id: ch01, type: chapter, number: '1' }
       - { id: ch02, type: chapter, number: '2' }
-      - { id: ch03, type: chapter, number: '3' }
-      - { id: ch04, type: chapter, number: '4' }
-      - { id: ch05, type: chapter, number: '5' }
-      - { id: ch06, type: chapter, number: '6' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1', verification: &first { status: unverified, note: Es el número de la 1.ª edición inglesa. Las secciones pueden correrse en las siguientes. } }
+          - { id: ch03-s2, type: section, number: '3.2', verification: *first }
+          - { id: ch03-s3, type: section, number: '3.3', verification: *first }
+          - { id: ch03-s4, type: section, number: '3.4', verification: *first }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1', verification: *first }
+          - { id: ch04-s2, type: section, number: '4.2', verification: *first }
+          - { id: ch04-s3, type: section, number: '4.3', verification: *first }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1', verification: *first }
+          - { id: ch05-s2, type: section, number: '5.2', verification: *first }
+          - { id: ch05-s3, type: section, number: '5.3', verification: *first }
+          - { id: ch05-s4, type: section, number: '5.4', verification: *first }
+          - { id: ch05-s5, type: section, number: '5.5', verification: *first }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1', verification: *first }
+          - { id: ch06-s2, type: section, number: '6.2', verification: *first }
+          - { id: ch06-s3, type: section, number: '6.3', verification: *first }
+          - { id: ch06-s4, type: section, number: '6.4', verification: *first }
+          - { id: ch06-s5, type: section, number: '6.5', verification: *first }
+          - { id: ch06-s6, type: section, number: '6.6', verification: *first }
+          - { id: ch06-s7, type: section, number: '6.7', verification: *first }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1', verification: *first }
+          - { id: ch07-s2, type: section, number: '7.2', verification: *first }
+          - { id: ch07-s5, type: section, number: '7.5', verification: *first }
     contentsVerification:
-      status: unverified
+      status: verified
+      checkedOn: "2026-12-25"
       sources:
-        - citation: Página consultada, sin ver el índice completo
+        - citation: Catálogo del editor para la 3.ª edición
           url: https://cdn2.hubspot.net/hubfs/2885881/Catalogs/2018/9781284157253_CTGX_18MathCat_WEB.pdf
-      note: Los números vienen de un resumen de búsqueda, un listado secundario o una copia de curso. Hay que confirmarlos con el libro.
+      note: Los siete capítulos, en el mismo orden que en la 1.ª y la 2.ª.

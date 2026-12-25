@@ -1,12 +1,12 @@
-<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:60@1 -->
+<!-- oa-origin: architecture:14d5f8cf-d900-4c45-9702-eb586e6e668d:decision:60@2 -->
 <!-- Derived from the Organic Architecture store. Do not edit by hand: change the store and run `organic-architecture docs publish`. -->
 
 # ADR 0060: Stages 3 to 6 enter content/ with the works of the old map tables (Griffiths and Olver; Pugh; Callen, Kardar, Blitzstein–Hwang and Wasserman; Shankar, Kardar and Norsen). Their newer reading plans say
 
 ## Status
 
-- Status: adopted
-- Revision: 1
+- Status: superseded by [ADR 0088](0088-stages-3-to-6-of-content-list-the-works-of-their-reviewed-re.md)
+- Revision: 2
 
 ## Context
 
@@ -52,7 +52,7 @@ No policy applies: The architect's question cites design principles, not enginee
 ## Supersession chain
 
 - Supersedes: none
-- Superseded by: none
+- Superseded by: [ADR 0088](0088-stages-3-to-6-of-content-list-the-works-of-their-reviewed-re.md)
 
 ## Provenance
 

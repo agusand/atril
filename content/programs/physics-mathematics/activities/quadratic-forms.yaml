@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.quadratic-forms
+type: reading
+title: Formas cuadráticas
+objectives:
+  - Escribir una forma cuadrática con una matriz simétrica, y decir por qué siempre se puede.
+  - Explicar por qué, al elegir bien los ejes, se van los términos cruzados, y qué números quedan.
+  - Decir qué curva es, en el plano, mirando los signos de esos números.
+motivation: Una energía cerca del equilibrio es una forma cuadrática. Elegir bien los ejes le saca los términos cruzados.
+skipIf: podés dibujar $5x^2+4xy+2y^2=1$.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch05]
+    note: Cap. 5, la parte de formas cuadráticas y cómo se reducen a una suma de cuadrados.
+prerequisites:
+  - { target: activity:math.diagonalizing-symmetric-matrices, relation: review, note: 'Del capítulo 5 leíste hasta la diagonalización de una matriz simétrica. Ahora, las formas cuadráticas.' }

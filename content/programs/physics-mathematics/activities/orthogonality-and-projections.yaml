@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.orthogonality-and-projections
+type: reading
+title: Producto interior, ortogonalidad y proyecciones
+objectives:
+  - Definir largo y ángulo a partir de un producto interior, y decir qué desigualdad permite hablar de ángulo.
+  - Explicar por qué en una base ortonormal las componentes salen sin resolver ecuaciones.
+  - Contar cómo se fabrica una base ortogonal a partir de otra cualquiera.
+  - Explicar por qué la proyección sobre un subespacio de dimensión finita es lo más cercano que hay en él.
+motivation: Largos, ángulos y sombras. La etapa 3 vive de las proyecciones.
+skipIf: podés proyectar un vector sobre un plano.
+resources:
+  - edition: apostol-calculus-2/second
+    parts: [ch01-s11, ch01-s12, ch01-projections]
+    note: 1.11 y 1.12, producto interior y ortogonalidad; después, bases ortonormales y proyecciones, hasta el final del cap. 1.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.small-oscillations
+type: reading
+title: 'Oscilaciones chicas: el planteo'
+objectives:
+  - Decir cuándo un equilibrio es estable, y qué se tira al quedarse con movimientos chicos.
+  - Decir de dónde sale cada una de las dos matrices, y por qué se calculan en el equilibrio.
+  - Decir qué términos no pueden aparecer cerca de un equilibrio, y por qué.
+motivation: De una energía cualquiera a dos matrices.
+instructions: '**Si vas con Goldstein,** en lugar de Cline leé 6.1, planteo del problema.'
+resources:
+  - edition: cline-variational-principles/third
+    parts: [ch14-s6-1, ch14-s6-2]
+    note: 14.6.1 y 14.6.2. Si King 4 te quedó lejos, antes, 14.2 a 14.5.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch06-s1]
+    role: alternative
+  - edition: cline-variational-principles/third
+    parts: [ch14-s2, ch14-s3, ch14-s4, ch14-s5]
+    role: reference
+    note: Antes, si King 4 te quedó lejos.

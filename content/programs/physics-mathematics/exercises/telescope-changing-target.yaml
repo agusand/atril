@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.telescope-changing-target
+title: El telescopio que cambia de blanco
+origin: original
+materials: [Papel y lápiz, Calculadora, Ayuda una caja de fósforos con los tres ejes marcados]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 2. Es una estimación: nadie lo probó.'
+statement: |
+  Un telescopio espacial flota con el centro quieto respecto de las estrellas. Tiene pintados tres ejes propios, perpendiculares: $x$, hacia donde mira; $y$; y $z=x\times y$. Al empezar coinciden con tres direcciones fijas a las estrellas, $X$, $Y$ y $Z$.
+
+  El manual cambia de blanco con dos giros, siempre alrededor de ejes **del telescopio**, que se mueven con él:
+
+  - **Primero,** un cuarto de vuelta alrededor de su $z$. La mira pasa de $X$ a $Y$.
+  - **Después,** 60° alrededor de su $y$, tal como quedó. La mira se acerca a $Z$.
+
+  El Sol está en la dirección $(0{,}6;\ 0{,}8;\ 0)$ de los ejes fijos. La mira nunca puede acercarse a menos de 30° de él.
+
+  1. Escribí la matriz que dice dónde termina cada eje del telescopio. ¿Cómo sabés que es un giro? ¿Adónde queda mirando? ¿Y si hacen los dos giros en el otro orden, primero 60° alrededor de su $y$ y después el cuarto de vuelta alrededor de su $z$, cada uno en el mismo sentido que antes?
+  2. ¿Puede un solo giro llevarlo a la misma posición final? Encontrá el eje y el ángulo.
+  3. Si sólo importa hacia dónde mira, ¿cuál es el giro más corto? ¿En qué se diferencia el telescopio al final? De las tres maneras, la del manual, la del punto 2 y ésta, ¿cuáles respetan al Sol?
+  4. Hacen el giro del punto 2 a ritmo parejo, en 20 minutos. Desde adentro, ¿a qué velocidad se escapa de la mira la estrella que estaban viendo? Afuera hay un tornillo suelto, quieto respecto de las estrellas, a 2 m del eje de giro. ¿Qué velocidad y qué aceleración le mide una cámara fija al telescopio? Explicá esa aceleración sin que nadie empuje al tornillo.
+  5. Para corregir la puntería hacen dos giros de 0,1°, uno alrededor de su $z$ y otro alrededor de su $y$. ¿Cuánto cambia la posición final según el orden, y alrededor de qué eje? ¿Le importa a la mira?
+prerequisites:
+  - { target: activity:math.matrices-and-their-product, relation: strict, note: La matriz de una transformación y el producto. }
+  - { target: activity:physics.rotation-as-a-matrix, relation: strict, note: Los giros como matrices. }
+  - { target: activity:physics.which-matrices-are-rotations, relation: strict, note: Los giros como matrices. }
+  - { target: activity:math.determinants, relation: strict, note: Determinantes. }
+  - { target: activity:math.eigenvalues-and-eigenvectors, relation: strict, note: Autovectores. }
+  - { target: activity:physics.finite-and-infinitesimal-rotations, relation: strict, note: El teorema de Euler. }
+  - { target: activity:physics.rotating-frames-and-coriolis, relation: strict, note: La velocidad en un sistema que gira. }
+hints:
+  - Agarrá la caja y hacé los dos giros. Después de cada uno, anotá hacia dónde apunta cada eje, en términos de $X$, $Y$ y $Z$. ¿Qué lugar ocupan esas tres listas en la matriz?
+  - El eje de un giro es lo que el giro no mueve. Y el ángulo tiene que poder leerse en algo que no dependa de los ejes elegidos.
+  - 'Mientras gira parejo alrededor de un eje, la mira mantiene siempre el mismo ángulo con él: dibuja un cono. Para el Sol, compará el ángulo del Sol con el eje y el de la mira con el eje.'
+solution:
+  answer: 'Sí: un solo giro de 104,5° alrededor de un eje inclinado, en vez de 150° en dos partes. En el otro orden, la mira termina a 60° del blanco. La manera del manual cruza justo por el Sol; el giro único lo esquiva por 32° y el más corto, por 44°.'
+  reasoning: |
+    **1. La matriz.** Seguí cada eje.
+
+    | | Dónde está $x$, la mira | Dónde está $y$ | Dónde está $z$ |
+    |---|---|---|---|
+    | Después del primero | $Y$ | $-X$ | $Z$ |
+    | Después del segundo | $\tfrac12Y+\tfrac{\sqrt3}2Z$ | $-X$ | $-\tfrac{\sqrt3}2Y+\tfrac12Z$ |
+
+    La última fila de la tabla da las columnas de la matriz:
+
+    $$R=\begin{pmatrix}0&-1&0\\[2pt]\tfrac12&0&-\tfrac{\sqrt3}2\\[2pt]\tfrac{\sqrt3}2&0&\tfrac12\end{pmatrix}.$$
+
+    Las columnas tienen largo 1 y son perpendiculares: $R^{\mathsf T}R=1$, no deforma. El determinante es $+1$: es un giro, sin espejo. La mira queda en $(0;\ 0{,}5;\ 0{,}866)$, a 60° de $Y$ y a 30° de $Z$.
+
+    *Con matrices.* $R=R_z\,R_y$, el primer giro a la **izquierda**, porque el segundo es alrededor de un eje que ya se movió.
+
+    *En el otro orden.* El primer giro levanta la mira hacia $Z$. El segundo, un cuarto de vuelta alrededor de la nueva $z$, la lleva adonde apunta la nueva $y$, que sigue siendo $Y$. Termina en $(0;\ 1;\ 0)$: **a 60° del blanco**.
+
+    **2. Un solo giro.** Por el teorema de Euler, existe. La traza de un giro de ángulo $\varphi$ es $1+2\cos\varphi$ en cualquier base:
+
+    $$1+2\cos\varphi=\tfrac12\quad\Rightarrow\quad\cos\varphi=-\tfrac14,\qquad\varphi\approx\mathbf{104{,}5°}.$$
+
+    El eje es el autovector de autovalor 1. De $R\mathbf n=\mathbf n$: la primera fila da $-n_y=n_x$, y la tercera, $\tfrac{\sqrt3}2n_x=\tfrac12n_z$. Entonces
+
+    $$\mathbf n=\frac{(1;\ -1;\ \sqrt3)}{\sqrt5}\approx(0{,}447;\ -0{,}447;\ 0{,}775).$$
+
+    El sentido es el de la mano derecha alrededor de $\mathbf n$. *Control:* la mira final tiene que quedar del lado de $\mathbf n\times X=(0;\ 0{,}775;\ 0{,}447)$, y su producto escalar con ella es positivo. Es menos que los 150° del manual.
+
+    **3. Sólo la mira.** Las dos direcciones de la mira, $X$ y $(0;\ 0{,}5;\ 0{,}866)$, son perpendiculares. El giro más corto es de **90°**, alrededor de la perpendicular a las dos: $(0;\ -0{,}866;\ 0{,}5)$.
+
+    El telescopio mira al mismo lugar, pero queda girado sobre su propia línea de mira. La $y$ termina en $(-0{,}5;\ 0{,}75;\ -0{,}433)$, en lugar de en $-X$. El producto escalar entre las dos es 0,5: le faltan **60°** alrededor de la mira. Una dirección se fija con dos números; una posición completa, con tres.
+
+    *El Sol.*
+
+    - **El manual:** en el primer giro la mira barre de $X$ a $Y$ y pasa por $(0{,}6;\ 0{,}8;\ 0)$. **Apunta justo al Sol.**
+    - **El giro único:** la mira está siempre a $\arccos0{,}447\approx63{,}4°$ del eje. El Sol está a $\arccos(-0{,}089)\approx95{,}1°$. Lo más cerca que pasan es a **31,7°**: respeta, por poco.
+    - **El más corto:** la mira barre el plano perpendicular a $(0;\ -0{,}866;\ 0{,}5)$. El Sol se aparta de ese plano $\arcsin0{,}693\approx$ **43,9°**: respeta. Los 60° que faltan se pueden hacer al final, sin mover la mira.
+
+    El giro único no lleva a la mira por el camino más corto. En su cono recorre $104{,}5°\times\sin63{,}4°\approx93{,}4°$, no 90°.
+
+    **4. Desde adentro.** $\omega=1{,}824/1\,200\approx1{,}52\times10^{-3}\ \mathrm{s^{-1}}$.
+
+    *La estrella.* Desde el telescopio, lo que está quieto afuera gira al revés: $-\boldsymbol\omega\times\mathbf r$. La estrella está a 63,4° del eje, así que su dirección cambia a $\omega\sin63{,}4°\approx1{,}36\times10^{-3}$ radianes por segundo: **4,7° por minuto**. Se escapa hacia el lado contrario al que se mueve la mira.
+
+    *El tornillo.* La cámara lo ve dar un círculo de 2 m a $\omega d\approx$ **3,0 mm/s**, al revés del giro. Su aceleración es la de cualquier círculo, $\omega^2d\approx$ **$4{,}6\times10^{-6}\ \mathrm{m/s^2}$, hacia el eje**.
+
+    ¿Qué lo tira hacia el eje, si no lo toca nadie? En el sistema que gira se suman dos términos:
+
+    - el centrífugo, $\omega^2d$ hacia **afuera**;
+    - el de Coriolis, $-2\boldsymbol\omega\times\mathbf v'$, con $\mathbf v'=-\boldsymbol\omega\times\mathbf r$. Vale $2\omega^2d$, hacia el **eje**.
+
+    La resta da $\omega^2d$ hacia el eje. No es una fuerza sobre el tornillo: es lo que cuesta describir algo quieto desde un sistema que gira.
+
+    **5. Correcciones chicas.** Un giro chico es $1+\varepsilon A$, y el producto de dos es $1+\alpha A+\beta B+\alpha\beta AB$. Cambiar el orden cambia sólo el último término. La diferencia es $\alpha\beta(AB-BA)$: un giro de ángulo $\alpha\beta$ alrededor del **tercer** eje, la mira. Con $\alpha=\beta=0{,}1°=1{,}75\times10^{-3}$, vale $3{,}0\times10^{-6}$ radianes, **0,6 segundos de arco**.
+
+    Como es alrededor de la mira, casi no cambia hacia dónde apunta: la imagen rota apenas. La mira difiere recién en el orden siguiente, menos de una milésima de segundo de arco. Con giros de 1° la diferencia es cien veces mayor, un minuto de arco. Con 90° y 60° ya viste lo que pasa.
+
+    **Control.** Un programa multiplicó las matrices, siguió la mira en 2 000 pasos por cada camino y midió el ángulo mínimo con el Sol: 0°, 31,7° y 43,9°. Los órdenes cambiados difieren en 0,63 segundos de arco, alrededor de la mira.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-2-problems.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: la respuesta de «para ir más lejos».'
+criteria:
+  - { description: 'la matriz controlada con las dos condiciones, no sólo con el determinante' }
+  - { description: 'el eje obtenido como lo que no se mueve, y el sentido del giro controlado' }
+  - { description: la diferencia entre dirección y posición completa }
+  - { description: el Sol resuelto con ángulos y no a ojo }
+  - { description: 'Coriolis el doble que el centrífugo, y con signo contrario' }
+  - { description: 'Si escribiste la matriz traspuesta, con las direcciones viejas vistas desde el telescopio, está bien: tiene el mismo ángulo y el eje con el sentido cambiado. Lo mismo si diste $-\mathbf n$ y $-104{,}5°$, o un giro de 255,5° para el otro lado.' }
+frequentMistakes:
+  - Multiplicar en el orden de los ejes fijos y obtener el resultado del orden cambiado.
+  - Quedarse con $\cos\varphi$ sin decidir el sentido.
+  - Decir que el giro único es el más corto para la mira.
+  - Creer que el tornillo se aleja porque «la fuerza centrífuga lo tira hacia afuera».
+further:
+  question: ¿Cualquier cambio de posición se puede hacer con un giro de 180° o menos? ¿Hay alguno que tenga más de un eje posible?
+  answer: 'Sí: si el ángulo pasa de 180°, conviene ir para el otro lado. El eje es siempre una sola recta, salvo con 0°: si no cambió nada, sirve cualquiera. Con 180° justos la recta también es una, pero se puede girar en los dos sentidos: $\mathbf n$ y $-\mathbf n$ dan lo mismo.'
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 2
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'

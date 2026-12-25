@@ -6,7 +6,7 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 - **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-2-3.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los nueve problemas están escritos,** el 25 de diciembre de 2026, con la forma de los de la etapa 1. La misma IA que los escribió controló las cuentas por dos caminos. Otra, que no los escribió, los resolvió a partir de los enunciados: [informe](../../../../odd/research/review-stage-2-problems.md). No encontró errores en los resultados principales; pidió corregir el 3 y el 5 antes de usarlos. **Las correcciones no las leyó nadie más.** [Qué falta leer](#los-problemas).
-- **«Lo que tenés que saber al terminar»** (S24) parte de la propuesta del informe, con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos.
+- **«Lo que tenés que saber al terminar»** (S24) parte de la propuesta del informe, con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Otra IA los leyó: [qué se corrigió](#qué-se-hizo-con-la-revisión-del-contenido).
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E02 y conocimiento general. Los libros en papel no se releyeron; los tres gratuitos se abrieron en lo que se cita abajo.
 
 ## Qué se hizo con la revisión
@@ -29,6 +29,27 @@ La numeración pasó de 61 lecturas a 65. La 1 a la 21 no cambiaron de número.
 
 **Lo que se corrigió de la propuesta de puntos.** Una matriz ortogonal con determinante −1 no siempre es un reflejo: dice «un giro con espejo». Las frecuencias piden las dos energías, no sólo la potencial. El rayo de luz conserva algo si el medio cambia en una sola dirección. Lo que no aparece en la integral también da algo conservado cuando la variable no es el tiempo, que es el caso de la soga.
 
+## Qué se hizo con la revisión del contenido
+
+Otra IA leyó los puntos de cada lectura y de cada fase, ya en `content/`, con Cline, Tong y Stewart abiertos: [informe](../../../../odd/research/review-stage-2-content.md). Pidió catorce correcciones. Quien escribió el plan abrió otra vez los tres textos, las confirmó y las hizo. **Lo corregido no lo leyó nadie más.** Estas cambian el plan:
+
+| Lectura | Qué dice o calla el texto gratuito | Qué se hizo |
+|---|---|---|
+| 11 | Cline 6.4: la acción es mínima, y el principio da las ecuaciones con cualquier vínculo | Aviso |
+| 12 | Cline 6.5.3 suma a la acción sólo vínculos holónomos | Aviso. Los otros los explica la sesión de `content/` |
+| 13 | Faltaba Cline 7.4, la rotación y el momento angular | Entró |
+| 16 | Cline usa el teorema de la divergencia, de la etapa 3 | Aviso, con el recipiente esférico |
+| 17 | Cline 11.10 pide un entero para que la órbita se cierre. Se contradice con 11.7 | Aviso |
+| 46 | Cline 14.11 manda a la computadora si los modos no se separan | Aviso |
+| 50 | Cline 9.2.2 no dice que posiciones y momentos se varían por separado, ni qué queda fijo | Va primero Tong 4.1.5, que dice las dos cosas |
+| 59 | «Hasta 4.2.1» no decía si la 4.2.1 entra | Entra. Se para antes de 4.2.2 |
+| 64 | Ni Cline 15.5.1 ni Tong 4.5.2 dicen cuándo se repite el movimiento | Aviso, y otro punto 4 de la fase 9 |
+| 65 | Tong 4.5.4: sólo $1/r$ da órbitas cerradas | Aviso: falta el resorte |
+
+**En qué se apartó del informe.** Tres avisos regalaban parte de un problema. En el 17, el ejemplo de tres vaivenes en dos vueltas está en el problema 9: ahora son cinco en tres. En el 65 no se dice el cociente 2 del resorte, que también es del 9. En el 46 no se nombran las amplitudes complejas, que son la pista 2 del problema 6.
+
+**Feynman I, 26.** No se pudo abrir: el sitio rechaza la descarga. Es seguro que el título dice «tiempo mínimo» y que el rayo del espejismo es sólo estacionario, por la cuenta del problema 7. Si el capítulo cuenta el espejismo como el camino más rápido, y si después lo corrige, nadie lo comprobó: el plan no lo dice.
+
 ## Con qué libros se lee
 
 Regla del 24 de diciembre de 2026 (S20): primero los libros propios. Uno que falta entra sólo si ninguno propio da lo que la etapa necesita, y el plan dice cómo seguir sin él. La lista de los trece está en `odd/brief.md`, L18.
@@ -47,7 +68,7 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios. Uno que fal
 | Qué | Cómo está |
 |---|---|
 | 6, 7 y 8 | Siguen el orden del plan. 6.3 no necesita el cálculo de variaciones del capítulo 5, salvo la definición de vínculo, en 5.7.1 a 5.7.3 |
-| 9.2.1 a 9.2.3 | Corre los extremos, llega a Hamilton–Jacobi y a la acción abreviada. Es corto |
+| 9.2.1 a 9.2.3 | Corre los extremos, llega a Hamilton–Jacobi y a la acción abreviada. Es corto. No dice qué se varía por separado: por eso va antes Tong 4.1.5 |
 | 11 | Completo para la fase 3. Enuncia el teorema de las órbitas cerradas sin demostrarlo. No da la posición según la hora |
 | 12 | Completo para la lectura 31. No tiene matrices ortogonales: están en el apéndice D, en cinco páginas |
 | 13 y 14 | Completos para las fases 5 y 6. El ejemplo 14.11 son dos masas con amortiguadores, el caso del problema 6 |
@@ -76,7 +97,7 @@ Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan ma
 | Simmons, 3.ª ed. inglesa, § 6 y cap. 12 | [Vista previa del editor](https://api.pageplace.de/preview/DT0400.9781498702607_A28765081/preview-9781498702607_A28765081.pdf) | § 6, § 66–68 y apéndice B, sólo por sus títulos: la vista previa no llega a esas páginas |
 | Kleppner–Kolenkow, 2.ª ed. | [Índice de Cambridge](https://assets.cambridge.org/97805211/98110/toc/9780521198110_toc.pdf) | Todas las secciones. Cierra el pendiente 3 de E02 |
 | Cline, 3.ª ed. (2021, ISBN 978-0-9988372-3-9) | [Sitio de la Universidad de Rochester](http://classicalmechanics.lib.rochester.edu/) | Todas las secciones y los ejemplos citados. La licencia, en el mismo libro: CC BY-NC-SA 4.0 |
-| Notas de Tong | [PDF del autor](https://davidtong.org/pdfs/teaching/classical-dynamics/clas.pdf) | Todas las secciones citadas. Se leyeron 4.2, 4.3, 4.3.1, 4.5.2 a 4.5.4 y las dos primeras páginas de 4.7: varían el punto y la hora de llegada, y llegan a la ecuación |
+| Notas de Tong | [PDF del autor](https://davidtong.org/pdfs/teaching/classical-dynamics/clas.pdf) | Todas las secciones citadas. Se leyeron 4.1.5, 4.2, 4.2.1, 4.3, 4.3.1, 4.5.2 a 4.5.4 y las dos primeras páginas de 4.7: varían el punto y la hora de llegada, y llegan a la ecuación |
 | Stewart, MIT 8.09 | [PDF completo](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_full/) | Todas las secciones citadas. Se leyeron 2.1, 4.2 y 4.3, y 4.5 por arriba |
 | Feynman I, 26 | [Wikipedia](https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics) | Número y título, por una fuente indirecta |
 | Goldstein en castellano | [Google Libros](https://books.google.com/books?vid=ISBN9788429143065&hl=es) | Reverté, 1987. No muestra títulos de capítulos |
@@ -99,6 +120,8 @@ Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan ma
   - que en Goldstein 1.5 la disipación se lea sola;
   - que Feynman I, 26 se lea sin 25 ni 27;
   - que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que el plan manda saltear.
+- **Que los puntos de cada lectura salgan también de los libros en papel.** Se escribieron y se revisaron con Cline, Tong y Stewart abiertos; para los demás, de memoria.
+- **Qué dice Feynman I, 26 del espejismo.**
 - **Los capítulos de Feynman I del diagnóstico.** Se eligieron por el título.
 
 ## Los problemas
@@ -111,10 +134,10 @@ Los resultados principales salieron de una cuenta y de un programa que sigue el 
 | 2, la soga | Manos quietas sobre el eje, sin peso, no se estira. La forma exacta no se pide | Cualquier signo del multiplicador; el sistema que gira | Los 13,6 N y el ejemplo de la goma. El máximo del punto 5 está probado sólo para panza chica |
 | 3, el asteroide | De qué lado pasa la línea; que el empujón es en el mismo cruce, en vueltas enteras; sin atmósfera | Conocer el lado; en los 30 días, empujar a lo largo o de costado a su movimiento; el 3 de la órbita circular, con su factor 2 | «De costado a la línea por la que llega», en el enunciado; los 11 m/s; los 39 años |
 | 4, el telescopio | Los ejes son los del telescopio y se mueven con él. Los sentidos están dichos por adónde va la mira | La matriz traspuesta; el eje opuesto | La respuesta de «para ir más lejos»: con 180° el eje es una sola recta |
-| 5, el teléfono | Qué es «una vuelta», qué es «error» y hacia dónde está el grado inicial | 123 o 130 por vuelta; seguir una sola componente; pasar a ángulo con la tangente; una media vuelta entre 1,5 y 2,5 vueltas | Los 80° y los 55° en el punto 3, y los 38° entre el giro y $\mathbf L$ en el 5. El informe da 37°; al rehacer la cuenta salen 37,8° sin espesor y 37,4° con él |
+| 5, el teléfono | Qué es «una vuelta», qué es «error» y hacia dónde está el grado inicial | 123 o 130 por vuelta; seguir una sola componente; pasar a ángulo con la tangente; una media vuelta entre 1,5 y 2,5 vueltas | Los 80° y los 55° en el punto 3, y los 38° entre el giro y $\mathbf L$ en el 5. El informe da 37°; al rehacer la cuenta salen 37,8° sin espesor y 37,4° con él. «Para ir más lejos» es nueva: Cline 13.22 cuenta la respuesta de la anterior, el Explorer 1. La propuso otra IA y las dos la calcularon por separado, con el mismo resultado |
 | 6, el rascacielos | El amortiguador ve la velocidad relativa; el rozamiento propio se ignora con la bola; qué quiere decir «conviene» | Coordenada absoluta o relativa; no caer justo en el pico | El amortiguador de 100 kN por m/s y lo que cambia con él: 5,03 cm, 2,6 kW y 4,4 cm. En «Qué buscar», la lectura 46 perdió una pregunta que regalaba el punto 5 |
-| 7, el espejismo | Desde dónde se mide el ángulo; qué es «dónde empieza»; a qué altura termina el aire caliente | Dónde roza el rayo; el ángulo desde la vertical; el signo de $H$ | Por qué levantar el arco ahorra 0,013 mm, en el punto 5, y el agregado a la pista 3. Los grados por metro, con presión y sin ella |
-| 8, el haz | Semiejes y no anchos; dónde entra el haz; que nadie acelera hasta el punto 5 | Empezar la repetición en otro lugar | Nada |
+| 7, el espejismo | Desde dónde se mide el ángulo; qué es «dónde empieza»; a qué altura termina el aire caliente | Dónde roza el rayo; el ángulo desde la vertical; el signo de $H$ | Por qué levantar el arco ahorra 0,013 mm, en el punto 5, y el agregado a la pista 3. Los grados por metro, con presión y sin ella. La frase sobre el título de Feynman |
+| 8, el haz | Semiejes y no anchos; dónde entra el haz; que nadie acelera hasta el punto 5 | Empezar la repetición en otro lugar; el enfriamiento estocástico, que cuenta Tong 4.2.1 | Que se acepte el enfriamiento estocástico |
 | 9, el cubito | Resbala, es un punto, y $R$ es del perfil, no del borde | Con $2\pi$ o sin él; áreas a mano con 4 % de error | El área $J$ cuando el tazón se cierra |
 
 **De dónde salen los datos.** Los de la Tierra y el Sol están citados de memoria. El índice del aire, $0{,}079/T$, sale de tomar $2{,}7\times10^{-4}$ a 20 °C, de memoria. El edificio, la bola, el asteroide, el teléfono y el haz son inventados y verosímiles.

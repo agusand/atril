@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.chain-rule-and-gradient
+type: reading
+title: Derivada en varias variables, regla de la cadena y gradiente
+objectives:
+  - Escribir la derivada de una función de varias variables como una matriz, y decir qué aproxima.
+  - Decir por qué no alcanza con que existan las derivadas parciales para que esa aproximación valga.
+  - Derivar algo a lo largo de una trayectoria cuando además depende del tiempo, y decir de dónde sale cada término.
+  - Decir hacia dónde apunta el gradiente, donde no se anula, y por qué es perpendicular a las superficies de nivel.
+motivation: La lectura que sigue es una regla de la cadena de punta a punta.
+skipIf: podés derivar $f(q_1(t), q_2(t), t)$ respecto de $t$.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch02-s3, ch02-s5, ch02-s6]
+    note: '2.3, 2.5 y 2.6: derivada en varias variables, regla de la cadena, gradiente.'
+concepts:
+  - { concept: multivariable-differentiation, treatments: [formal, applied] }

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.action-and-the-end-point
+type: reading
+title: La acción según el punto de llegada
+objectives:
+  - Distinguir la acción que depende de todo un camino de la que depende sólo de adónde y cuándo se llega.
+  - Explicar por qué, al correr apenas la llegada de un movimiento real, sólo cuenta lo que pasa en el extremo.
+  - Contar cómo sale de ahí una ecuación para la acción.
+motivation: Cuánto cambia la acción cuando se corre el punto de llegada, y cuándo se llega. Son dos páginas y sostienen la fase 9.
+resources:
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s7]
+    note: 4.7, sólo las dos primeras páginas, hasta la ecuación de Hamilton–Jacobi.
+    attention:
+      - { note: 'Al mover el punto de llegada aparece una cantidad; al mover la hora, otra. Reconocelas: son el momento y, con signo cambiado, la función de Hamilton.' }
+      - { note: '**Ojo con las letras:** lo que Tong llama $W$ es la $S$ de Goldstein, de Cline y de Stewart.' }
