@@ -1,8 +1,8 @@
 # Simmons, *Differential Equations with Applications and Historical Notes* (3.ª edición inglesa)
 
-Sólo los § que pide la etapa 1. Qué quieren decir *abierto*, *índice*, *reseña* y *memoria*: [README](README.md).
+Los § que pide la etapa 1 y, al final, [los de la etapa 2](#etapa-2). Qué quieren decir *abierto*, *índice*, *reseña* y *memoria*: [README](README.md).
 
-| De los 21 § | Cuántos | Cuáles |
+| De los 21 § de la etapa 1 | Cuántos | Cuáles |
 |---|---|---|
 | Se leyó el texto | 6 | 1 a 6 |
 | Curso | 0 | |
@@ -39,7 +39,12 @@ Pasar de una familia de curvas a su ecuación, y hallar las que la cortan en án
 - 13 ejercicios. Da por sabida la conservación de la energía: la enuncia, no la deduce.
 
 ### § 6. La braquistócrona (págs. 40–50) — *abierto*
-La curva por la que se baja más rápido, con la refracción de la luz como guía: **trabajado**. La etapa 1 no la pide; la 2, sí. 6 ejercicios.
+La curva por la que se baja más rápido, con la refracción de la luz como guía. La etapa 1 no la pide; la 2, sí, en la lectura 53. 6 ejercicios.
+- Ley de la refracción, buscando el camino de tiempo mínimo entre dos medios: **trabajado**.
+- **Muchas capas** (pág. 42): $\operatorname{sen}\alpha/v$ es igual en todas, y sigue constante cuando las capas se hacen infinitas. **Trabajado**. Es el corazón de los puntos 2 y 3 del problema 7. El ángulo va desde la **vertical**; el problema mide desde la horizontal.
+- La ecuación $y[1+(y')^2]=c$ y su solución, la cicloide: **trabajado**.
+
+Escribe $ds$ con $\sqrt{1+(y')^2}$. **No** dice que la luz que no puede seguir vuelve, ni si el camino es de verdad el más rápido.
 
 **Problemas variados del capítulo 1** (págs. 48–51) — *abierto*. Son 17. El **13** es la soga que da vueltas a un poste y roza: cuenta de dónde sale $\Delta T\approx\mu T\,\Delta\theta$ y pide la ecuación y su solución. El plan no lo menciona: ningún problema de la etapa lo usa.
 
@@ -100,9 +105,32 @@ Combinar dos soluciones y su wronskiano: **trabajado** (*memoria*). Dos ecuacion
 ### § 56. Coeficientes constantes (págs. 498–506) — *índice*
 Probar $x=Ae^{mt}$, $y=Be^{mt}$ y los tres casos: **trabajado** (*memoria*). **No consta** un ejemplo con dos osciladores: eso sería un sistema de cuatro ecuaciones, y está en el § 22 por otro camino.
 
+## Etapa 2
+
+Las págs. son del índice de la editorial. **Nadie leyó estos §.**
+
+### § 66. Introducción. Problemas típicos (págs. 581–584) — *índice*
+Tres páginas. Qué clase de problema es buscar una curva. *Memoria*: la distancia más corta, la braquistócrona y la superficie mínima.
+
+### § 67. La ecuación de Euler (págs. 584–595) — *índice*
+Once páginas, con ejercicios. El § 6 anuncia que el capítulo 12 da «un método general» para estas ecuaciones (*abierto*). Un lector cita un ejercicio: las curvas más cortas sobre un cono, que al desplegarlo son rectas ([4731078](https://math.stackexchange.com/q/4731078)), *reseña*. *Memoria*: los casos en que falta $x$ o falta $y$. **De respaldo:** Cline 5.2 y 5.6, *abierto*.
+
+### § 68. Problemas isoperimétricos (págs. 595–606) — *índice*
+Once páginas. Mejor curva con una condición. *Memoria*: multiplicadores, y el arco de círculo que encierra más área. **De respaldo:** Cline 5.9.2, *abierto*, que resuelve la cadena que cuelga y la reina Dido.
+
+### Cap. 12, apéndice B. El principio de Hamilton (págs. 608–620) — *índice*
+Unas doce páginas, como dice el plan. *Memoria*: de la acción a las ecuaciones de Lagrange, y la cuerda que vibra. **De respaldo:** Tong 2.1, *abierto*.
+
+### Qué piden los cierres de la etapa 2 y no consta acá
+- **Problema 2:** todo lo central, la condición de largo fijo y lo que queda constante sin $x$, es *índice* y *memoria*. Por eso el plan suma [Cline](cline-variational-principles.md) 5.2, 5.6 y 5.9.2. Con eso alcanza.
+- **Problema 2, punto 5:** decidir si es máximo o mínimo. No consta.
+- **Problema 7:** el § 6 alcanza para la luz. La función de Hamilton la da Cline.
+
+**Qué preguntar:** § 67, ¿demuestra el paso de la integral nula al integrando nulo? § 68, ¿aclara que el multiplicador es un número? ¿Trae la cadena que cuelga?
+
 ## Lo que queda abierto
 
-**§ con nada mejor que índice y memoria:** 10, 13, 16, 18, 20, 21, 22, 25, 54, 55 y 56.
+**§ con nada mejor que índice y memoria:** 10, 13, 16, 18, 20, 21, 22, 25, 54, 55 y 56. De la etapa 2: 66, 68 y el apéndice B; del 67 consta un ejercicio.
 
 Qué sostiene cada cierre de la etapa 1: [la prueba de los cierres](../stages/01-reading-plan-notes.md#la-prueba-de-los-cierres).
 

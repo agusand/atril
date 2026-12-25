@@ -11,7 +11,7 @@ statement: |
 
   Una vez que tomó su forma, la soga entera está en un plano que gira parejo. Despreciá su peso y el aire. Llamá $x$ a la distancia a lo largo del eje e $y(x)$ a la distancia de la soga al eje.
 
-  1. Compará todas las curvas de 3,3 m que unen las manos y giran con ese ritmo. Según el principio de Hamilton, ¿qué integral tiene que ser estacionaria? Escribila con su condición y su multiplicador.
+  1. Compará todas las curvas de 3,3 m que unen las manos y giran con ese ritmo. El giro es parejo, así que nada cambia con el tiempo: la acción es el lagrangiano de la soga entera por lo que dura, y alcanza con comparar formas. Según el principio de Hamilton, ¿qué integral tiene que ser estacionaria? Escribila con su condición y su multiplicador.
   2. La $x$ no aparece. ¿Qué se conserva a lo largo de la soga? ¿Qué mide el multiplicador? ¿Dónde tira más la soga, en las manos o en la panza, y cuál es la diferencia? Controlalo con las fuerzas sobre un pedacito.
   3. Suponé que la panza es chica comparada con los 3 m. ¿Qué curva es? ¿Cuánto mide la panza, y cuánto tira la soga en el medio y en las manos?
   4. Duplican el ritmo sin mover las manos. ¿Qué cambia en la forma y qué cambia en la fuerza? Contestá sin suponer panza chica. ¿Era razonable despreciar el peso?
@@ -31,6 +31,7 @@ hints:
   - ¿Qué energía tiene un pedacito de soga de largo $ds$ a distancia $y$ del eje? ¿Hay alguna energía potencial?
   - En mecánica, si el tiempo no aparece, hay una combinación de $L$ y sus derivadas que no cambia. Acá la variable es $x$. Escribí la misma combinación y dibujá el ángulo de la soga con el eje.
   - 'Con panza chica podés olvidar el cuadrado de la pendiente al buscar la curva. No lo olvides al calcular el largo: es lo único que distingue 3,3 m de 3.'
+  - 'Para el punto 5, escribí la curva como suma de los modos de una cuerda, igual que en la etapa 1. ¿Qué suma queda fija cuando el largo está dado? ¿Y cuál es la integral?'
 solution:
   answer: 'La soga tira más en las manos y menos en la panza. Lo que no cambia es la parte de esa fuerza que va a lo largo del eje. Con panza chica la curva es medio seno: 60 cm de panza, 11,5 N en el medio y 13,8 N en las manos. Girar más rápido no cambia la forma.'
   reasoning: |
@@ -76,7 +77,7 @@ solution:
 
     **5. Otras formas.** También sirve $y=b_n\sin(n\pi x/D)$, con $n$ panzas. La fuerza es $n^2$ veces menor: con dos panzas, 2,9 N, y cada una mide la mitad, 30 cm. Son los modos de una cuerda.
 
-    Con panza chica, escribí cualquier curva como suma de senos, $y=\sum a_n\sin(n\pi x/D)$. El largo fija $\sum n^2a_n^2$, y la integral de la energía es proporcional a $\sum a_n^2$. Con el primer total dado, el segundo es máximo si todo está en $n=1$. **Una sola panza da el máximo.**
+    Con panza chica, escribí cualquier curva como suma de senos, $y=\sum a_n\sin(n\pi x/D)$. El largo fija $\sum n^2a_n^2$, y la integral de la energía es proporcional a $\sum a_n^2$. Con el primer total dado, el segundo es máximo si todo está en $n=1$. **Una sola panza da el máximo.** Tong dice que una acción nunca es máxima, y no se contradice: él deja ondular la soga también en el tiempo, y eso siempre la sube. Acá se comparan sólo formas que giran parejo.
 
     La de dos panzas no es máximo ni mínimo: si le mezclás un poco de $n=1$, la integral sube; si le mezclás $n=3$, baja. Es sólo estacionaria, y con eso le alcanza para ser un movimiento posible. Por eso el principio de Hamilton no dice «mínimo».
 
@@ -86,6 +87,8 @@ solution:
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-1-5.md
     note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: una de las respuestas que se aceptan en el punto 3 y el ejemplo de «para ir más lejos». Lo que se dice en el punto 5 está probado sólo para panza chica.'
 criteria:
   - { description: 'el multiplicador identificado como una fuerza en un lugar, no sólo como un número' }
@@ -107,6 +110,9 @@ reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: por qué alcanza con comparar formas, en el enunciado; la pista 4; y una frase sobre Tong en el punto 5.'
 verification:
   status: unverified
-  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

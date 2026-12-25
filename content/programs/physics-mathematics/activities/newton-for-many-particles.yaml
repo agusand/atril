@@ -14,6 +14,8 @@ resources:
   - edition: cline-variational-principles/third
     parts: [ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10]
     note: '2.2 a 2.10: una partícula, muchas partículas.'
+    attention:
+      - { parts: [ch02-s10], note: 'Donde aparezca $\nabla U$, leelo como las tres derivadas de $U$. Llega en la lectura sobre el gradiente.' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch01-s1, ch01-s2]
     role: alternative

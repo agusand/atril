@@ -2,11 +2,11 @@
 
 Qué quieren decir *abierto* y *trabajado*: [README](README.md). El libro es gratis, en inglés: [PDF en el curso 8.03SC](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_textbook/).
 
-El hilo de ondas es [King](king-vibrations-and-waves.md). De Georgi se suman cuatro lecturas cortas, y conviene una quinta de página y media: 3.3.3. El resto va en una línea.
+El hilo de ondas es [King](king-vibrations-and-waves.md). De Georgi se suman cuatro lecturas cortas, y conviene una quinta de página y media: 3.3.3. El resto va en una línea. **La etapa 2 usa otra, la 3.5**, sin Goldstein.
 
-| De las 9 fichas | Cuántas | Cuáles |
+| De las 10 fichas | Cuántas | Cuáles |
 |---|---|---|
-| Se leyó el texto de la sección que se usa | 5 | 3.3.3, 4.1, 5.1–5.2, 7.3, 8.2 |
+| Se leyó el texto de la sección que se usa | 6 | 3.3.3, 3.5, 4.1, 5.1–5.2, 7.3, 8.2 |
 | Se abrió sólo el índice y los problemas | 4 | 1, 2, 3 y 6 |
 
 **Todo el libro.** Más matemático que King. Trabaja con exponenciales complejas y, desde el 3, con **matrices** (las enseña en 3.2, 9 págs.). Cada capítulo abre con un resumen y cierra con una lista de lo que tenés que poder hacer. Trae problemas, **sin soluciones**. Nombra programas de un disco que no vino.
@@ -16,6 +16,15 @@ El hilo de ondas es [King](king-vibrations-and-waves.md). De Georgi se suman cua
 ### 3.3.3. Dos osciladores cualesquiera (págs. 75–76, página y media) — *abierto*
 Dos masas y resortes **distintos**: da las dos frecuencias en una fórmula, (3.96), y cuánto se mueve cada masa en cada modo. **Trabajado**, en letras. De la fórmula se ve que las dos frecuencias no pueden coincidir mientras haya unión; el libro no lo comenta.
 **Lo usa el problema 12**, el de las dos masas distintas: King sólo consta con osciladores iguales. **Da por sabido** escribir dos ecuaciones como matriz y pedir que el determinante sea cero (3.2–3.3.1, 12 págs.); con King 4 se puede llegar a la misma fórmula eliminando una incógnita.
+
+### 3.5. Dos osciladores empujados, con rozamiento (págs. 82–86, 5 págs.) — *abierto*
+**Para la etapa 2, lectura 46 y problema 6.**
+- Prueba $Z=We^{-i\omega t}$, con $W$ un vector de **amplitudes complejas**, y despeja $W$ con la matriz inversa: (3.131) a (3.133). Vale para cualquier rozamiento proporcional a la velocidad. **Trabajado**.
+- Ejemplo: dos péndulos iguales con un resorte, rozamiento parejo y una fuerza doble sobre uno. Invierte la matriz a mano y llega a las amplitudes. **Trabajado**.
+- La potencia media que se pierde, con dos picos. **Trabajado**. Se rehízo y está bien.
+
+**De (3.135) a (3.139)** supone que el rozamiento es igual para todos y separa los modos: en el problema 6 eso no vale. Se saltea. **Da por sabido** la matriz inversa de 2×2 (3.2) y un oscilador empujado con complejos (cap. 2). No se le encontraron erratas.
+**No da** dos masas distintas con un amortiguador **entre** ellas, que es el caso del rascacielos: sólo el método. Tampoco los dos ritmos donde el rozamiento no importa.
 
 ### 4.1. Simetrías (págs. 93–104, 11 págs.) — *abierto*
 - Dos péndulos iguales con un resorte: halla los modos **sin resolver ecuaciones**, sólo porque el sistema es igual visto en un espejo. **Trabajado**.
@@ -106,6 +115,8 @@ Dos osciladores distintos unidos, usar la simetría para hallar modos, por qué 
 La lista es de mecánica: Georgi no la toca. De los problemas de oscilaciones y ondas de la etapa, no da:
 - **Problema 10, el reloj**: período con amplitud. Está en [Dourmashkin 24A](dourmashkin-classical-mechanics.md). El empujón fuera de tiempo, en ninguno: lo da el enunciado.
 - **Problema 14, la octava**: la cuerda rígida. El enunciado da la ecuación; Georgi 5.2 enseña qué hacer con ella.
+
+**De la etapa 2,** el problema 6 pide además comparar dos ritmos y elegir el resorte que iguala los picos. Nadie lo enseña: lo dan la pista 3 y la solución.
 
 ## Fuentes
 

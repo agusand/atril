@@ -10,6 +10,7 @@ objectives:
   - Decir qué asegura la ecuación de Euler sobre un mínimo, y qué no.
   - Decir qué se simplifica cuando en el integrando falta una de las variables.
 motivation: Derivar respecto de una curva entera. La ecuación que sale es la que en mecánica se llama de Lagrange. Es el corazón de la fase.
+instructions: '**Si ya la habías leído,** lo nuevo son las páginas de Cline. Son gratis, en inglés, y para los dos caminos. El problema de la fase las usa.'
 resources:
   - edition: simmons-differential-equations/third-english
     parts: [s66, s67]
@@ -17,6 +18,11 @@ resources:
     attention:
       - { note: Buscá el paso que va de una integral nula a un integrando nulo. ¿Qué curvas de comparación hacen falta para que valga? Ahí está el teorema. }
       - { note: 'Y una pregunta para guardar hasta la etapa 4: ¿qué quiere decir que dos curvas estén cerca, que se parezcan sus alturas o también sus pendientes?' }
+  - edition: cline-variational-principles/third
+    parts: [ch05-s2, ch05-s6]
+    note: 'Después, 5.2 y 5.6, dos páginas y media: la misma deducción, y qué queda constante cuando falta la variable.'
+    attention:
+      - { parts: [ch05-s6], note: 'Dice qué queda constante cuando $x$ no aparece en la integral. Guardala: con las simetrías vuelve, con el tiempo en lugar de $x$, y se llama energía.' }
 concepts:
   - { concept: functional, treatments: [intuitive] }
   - { concept: first-variation, treatments: [applied] }

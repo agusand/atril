@@ -22,7 +22,7 @@ editions:
       Tené en cuenta cuatro cosas:
 
       - La $L$ cursiva es el lagrangiano y la $\mathbf L$ derecha, el momento angular.
-      - En las fuerzas centrales, su constante $k$ es **negativa** cuando la fuerza atrae. Casi todos los demás libros hacen lo contrario.
+      - En las fuerzas centrales, su constante $k$ es **negativa** cuando la fuerza atrae. Casi todos los demás libros hacen lo contrario. El mismo libro la cambia en 11.8: está en las erratas.
       - Dice muchas veces que la acción es mínima. Donde lo leas, pensá «estacionaria».
       - De los ejemplos, elegí dos o tres por lectura. Son muchos, y no hacen falta todos.
     contents:
@@ -49,9 +49,12 @@ editions:
         type: chapter
         number: '5'
         parts:
+          - { id: ch05-s2, type: section, number: '5.2', pages: { from: 104, to: 105 } }
+          - { id: ch05-s6, type: section, number: '5.6', pages: { from: 113, to: 113 } }
           - { id: ch05-s7-1, type: section, number: '5.7.1' }
           - { id: ch05-s7-2, type: section, number: '5.7.2' }
           - { id: ch05-s7-3, type: section, number: '5.7.3' }
+          - { id: ch05-s9-2, type: section, number: '5.9.2', pages: { from: 120, to: 122 } }
       - id: ch06
         type: chapter
         number: '6'
@@ -87,6 +90,7 @@ editions:
         parts:
           - { id: ch08-s2, type: section, number: '8.2' }
           - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s4-1, type: section, number: '8.4.1' }
           - { id: ch08-s5, type: section, number: '8.5' }
           - { id: ch08-s6, type: section, number: '8.6' }
       - id: ch09
@@ -189,10 +193,150 @@ editions:
           - { id: app-d-s2-2, type: section, number: D.2.2 }
           - { id: app-d-s2-3, type: section, number: D.2.3 }
           - { id: app-d-s2-4, type: section, number: D.2.4 }
+    errata:
+      - parts: [ch06-s3]
+        pages: { from: 128, to: 128 }
+        says: 'where the forces of constraint are zero'
+        correction: 'Lo que vale cero es su **trabajo** en un desplazamiento virtual, como dice después de (6.19).'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: renglón anterior a (6.25)
+          note: 'Se leyó la página.'
+      - parts: [ch06-s11]
+        pages: { from: 160, to: 160 }
+        correction: 'Dice que el péndulo es estable, o no, según el signo de $g-A\omega^2\cos\omega t$. Ese signo cambia a cada instante: no decide nada.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: final del ejemplo 6.20
+          note: 'Se leyó la página. El criterio que vale no está en esta etapa.'
+      - parts: [ch06-s5-3]
+        pages: { from: 133, to: 133 }
+        says: '$L''=L+\sum\lambda_k\,\partial g_k/\partial q_j$'
+        correction: 'En (6.55) se suma el vínculo, no su derivada: $L''=L+\sum_k\lambda_k\,g_k$. La derivada aparece después, y de (6.56) a (6.60) está bien.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ecuaciones (6.55) a (6.60)
+          note: 'Se leyó la página. Al derivar lo corregido sale (6.56).'
+      - parts: [ch07-s10]
+        pages: { from: 176, to: 176 }
+        says: '$\left(p+mr^2\omega\right)/r^2$'
+        correction: 'En el ejemplo 7.6, el $H''$ del sistema que gira está mal. Con $p=mr^2(\dot\phi''+\omega)$, va $H''=\dfrac{p_r^2}{2m}+\dfrac{p^2}{2mr^2}-\omega p+U$. La conclusión vale: se conserva y no es la energía. Más arriba, en los momentos, $r$ y $\dot r$ están cambiadas.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ejemplo 7.6
+          note: 'Se leyó la página y se rehízo la cuenta.'
+      - parts: [ch11-s8-1]
+        pages: { from: 239, to: 239 }
+        correction: 'En (11.66) y (11.67) falta un signo menos: con su regla, $k$ negativa si atrae, darían semiejes negativos.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ecuaciones (11.64) a (11.67)
+          note: 'Se leyó la página y se comparó con las dos ecuaciones anteriores.'
+      - parts: [ch11-s8-2]
+        pages: { from: 240, to: 240 }
+        correction: 'En (11.73), (11.74) y (11.75) el signo de $k$ cambia sin aviso: ahí es **positiva** cuando la fuerza atrae.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ecuaciones (11.73) a (11.75)
+          note: 'Se leyó la página. Con la regla de (11.52), una órbita cerrada daría energía positiva.'
+      - parts: [ch11-s12]
+        pages: { from: 256, to: 256 }
+        correction: '(11.156) y (11.157), la distancia mínima, valen para una fuerza que **repele**. Si atrae, sacala de la energía, con $\dot r=0$, como en 11.7.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ecuaciones (11.149) a (11.157)
+          note: 'Se leyeron las páginas y se comparó con la cuenta desde la energía.'
+      - parts: [ch14-s11]
+        pages: { from: 366, to: 366 }
+        says: '$\dot q_2^2-\dot q_1^2$'
+        correction: 'En la función de disipación, (c), va $(\dot q_2-\dot q_1)^2$. Lo que sigue en el renglón y las dos ecuaciones de abajo están bien.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ejemplo 14.11
+          note: 'Se leyó la página y se desarrolló el cuadrado.'
+      - parts: [ch15-s4-3]
+        pages: { from: 395, to: 395 }
+        says: '$\tfrac1{2m}\nabla^2S$'
+        correction: 'En (A) va $\tfrac1{2m}(\nabla S)^2$, el cuadrado de las derivadas primeras.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ejemplo 15.12
+          note: 'Se leyó la página. Sale de poner $\mathbf p=\nabla S$, que está un renglón antes.'
+      - parts: [ch15-ex15]
+        pages: { from: 398, to: 398 }
+        says: '$U(r)+E$'
+        correction: 'En la segunda fórmula de la página va $U(r)-E$. Lo que sigue está bien.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ejemplo 15.15
+          note: 'Se leyó la página y se pasó el término.'
+      - parts: [ch15-s5-1]
+        pages: { from: 404, to: 404 }
+        correction: 'A (15.128) le falta un signo menos. Sin él, el corchete da $-1$ y no 1, y no coincide con (15.125).'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ecuaciones (15.125) a (15.128)
+          note: 'Se leyó la página y se rehízo el corchete.'
+      - parts: [ch15-s5-1]
+        pages: { from: 405, to: 405 }
+        says: '$\partial H/\partial J_i=2\pi\omega_i$'
+        correction: 'En (15.141) va $\omega_i/2\pi$: ahí $J$ es el área sin dividir. Por lo mismo, en (15.145) va $\delta_{ij}$, sin $2\pi$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: 3.ª edición, en el sitio de la Universidad de Rochester
+              url: http://classicalmechanics.lib.rochester.edu/
+              locator: ecuaciones (15.138) a (15.146)
+          note: 'Se leyeron las páginas 405 y 406. La (15.145) es la derivada de (15.138) respecto de $J_i$.'
     contentsVerification:
       status: verified
       checkedOn: "2026-12-25"
       sources:
         - citation: Sitio de la Universidad de Rochester, 3.ª edición
           url: http://classicalmechanics.lib.rochester.edu/
-      note: La investigación del programa comprobó las secciones y los ejemplos citados. El texto se leyó por arriba, sin las fórmulas. De 2.2 a 2.8, 4.5 y 11.13 se miraron sólo los títulos.
+      note: 'La investigación del programa comprobó las secciones y los ejemplos citados. El texto se leyó por arriba, sin las fórmulas. De 2.2 a 2.8, 4.5 y 11.13 se miraron sólo los títulos. Dos IA hicieron después de estudiantes y leyeron la mayor parte de lo que se pide, con las fórmulas: odd/research/student-stage-2-phases-1-5.md y student-stage-2-phases-6-9.md.'

@@ -12,7 +12,7 @@ Empezá por elegir el libro, acá abajo, y seguí con la [fase 1](#fase-1-elegir
 |---|---|---|
 | Qué es | *Classical Mechanics*, 3.ª edición, en papel | *Variational Principles in Classical Mechanics*, de Douglas Cline, 3.ª edición. [Se baja gratis](http://classicalmechanics.lib.rochester.edu/) de la Universidad de Rochester |
 | Cómo es | Denso y preciso. Una sola voz, que vuelve en las etapas 4 y 8 | Más llano, con muchos ejemplos resueltos y dibujos |
-| Qué lo completa | Dos páginas de Tong, gratis, en la lectura 51 | Tong y Stewart, también gratis, donde Cline pasa rápido: sobre todo en las fases 4 y 8 |
+| Qué lo completa | Gratis: unas cinco páginas de Cline en la fase 2 y dos de Tong en la lectura 51 | Tong y Stewart, también gratis, donde Cline pasa rápido: sobre todo en las fases 4, 8 y 9. Y cinco páginas de Georgi en la 6 |
 | Qué se pierde | — | La posición de un planeta según la hora (3.8) y la demostración de cuáles son las órbitas que siempre se cierran (3.6). Ningún problema las pide |
 
 **Si vas a comprar un solo libro, que sea Goldstein.** Ninguno de los tuyos llega a esta mecánica: Simmons le dedica un apéndice. Pero la etapa se hace entera sin él.
@@ -28,12 +28,13 @@ Empezá por elegir el libro, acá abajo, y seguí con la [fase 1](#fase-1-elegir
 | Simmons | Sí | El cálculo de variaciones |
 | Feynman I | Sí | La luz que elige el camino más rápido |
 | **Goldstein** | No | El hilo, en 44 de las 65 lecturas |
-| **Cline** | **Gratis** | El hilo, si no tenés Goldstein |
+| **Cline** | **Gratis** | El hilo, si no tenés Goldstein. Unas páginas de la fase 2 son para los dos caminos |
 | Tong, [*Classical Dynamics*](https://davidtong.org/teaching/classical-dynamics/) | **Gratis** | La lectura 51, para los dos caminos. Sin Goldstein, además, partes de las fases 2, 5, 7, 8 y 9 |
-| Stewart, [notas de mecánica clásica del MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/) | **Gratis** | Sólo sin Goldstein: los giros como matrices, las transformaciones canónicas y Kepler, en las fases 4, 8 y 9 |
+| Stewart, [notas de mecánica clásica del MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/) | **Gratis** | Sólo sin Goldstein: los giros como matrices, las transformaciones canónicas, Kepler y las frecuencias, en las fases 4, 8 y 9 |
+| Georgi, [*The Physics of Waves*](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_textbook/), el de la etapa 1 | **Gratis** | Sólo sin Goldstein: dos masas con rozamiento y una fuerza que se repite, en la fase 6 |
 | Gelfand y Fomin | No. No hace falta | Para ir más a fondo: los lemas demostrados, los extremos libres, qué quiere decir que dos curvas estén cerca |
 
-Los tres gratuitos están en inglés.
+Los cuatro gratuitos están en inglés.
 
 ## Las nueve fases
 
@@ -56,13 +57,14 @@ Los tres gratuitos están en inglés.
 - **La mecánica se lee despacio.** Diez páginas pueden ser una buena sesión. Si una cuenta te frena, marcala, leé el resultado y seguí.
 - **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial.
 - **Los problemas son largos.** Se hacen en varias sentadas. Los tiempos son estimaciones; nadie los probó.
+- **Si ya habías empezado:** el 25 de diciembre de 2026 ganaron páginas las lecturas 7, 9, 46, 48, 55 y 63; la 64 cambió de libro en el camino gratis, y el aviso del $2\pi$ de la fase 9, que estaba mal, es otro.
 - **Lo que da pistas está plegado:** qué temas junta, las ayudas, la solución y cómo juzgar tu respuesta. Se resuelven igual por los dos caminos.
-- **Ninguna persona experta revisó las soluciones.** Las escribió una IA y controló las cuentas con programas. Otra, que no las escribió, resolvió los nueve problemas a partir de los enunciados: no encontró errores en los resultados principales, pero sí frases falsas y respuestas buenas que la solución no aceptaba. Se corrigieron, y esas correcciones no las revisó nadie. Si algo no te cierra, puede que tengas razón vos.
+- **Ninguna persona experta revisó las soluciones.** Las escribió una IA y controló las cuentas con programas. Otra resolvió los nueve problemas con sólo los enunciados. Otras dos hicieron de estudiantes por el camino gratis, con sólo lo que enseñan las lecturas. Ninguna encontró errores en los resultados principales, pero sí frases falsas, respuestas buenas que la solución no aceptaba y pasos que ninguna lectura enseñaba. Se corrigieron, y esas correcciones no las revisó nadie. Si algo no te cierra, puede que tengas razón vos.
 
 **Si vas con Cline,** tené en cuenta cuatro cosas:
 
 - La $L$ cursiva es el lagrangiano y la $\mathbf L$ derecha, el momento angular.
-- En las fuerzas centrales, su constante $k$ es **negativa** cuando la fuerza atrae. Casi todos los demás libros hacen lo contrario.
+- En las fuerzas centrales, su constante $k$ es **negativa** cuando la fuerza atrae. Casi todos los demás libros hacen lo contrario. Hay una excepción: mirá la [lectura 18](#qué-buscar-2).
 - Dice muchas veces que la acción es mínima. Donde lo leas, pensá «estacionaria».
 - De los ejemplos, elegí dos o tres por lectura. Son muchos, y no hacen falta todos.
 
@@ -76,10 +78,12 @@ Los tres gratuitos están en inglés.
 | Apostol, *Calculus* II | 2.ª. Donde no hay número, buscá por el tema |
 | Simmons, *Ecuaciones diferenciales* | 3.ª en inglés |
 | Feynman I | El original en inglés |
-| Tong y Stewart | Los archivos que publican sus autores |
+| Tong, Stewart y Georgi | Los archivos que publican sus autores o el MIT |
 | Gelfand y Fomin, *Calculus of Variations*, optativo | La inglesa, que publica Dover. Los § siguen de largo de un capítulo a otro |
 
 Los títulos en castellano son traducción propia. Si algo no coincide con tu libro, buscá por tema.
+
+**Si Marsden–Tromba te frena,** OpenStax, [*Cálculo volumen 3*](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/1-introduccion), trata casi lo mismo en castellano y gratis: 2.7, 4.3 a 4.8 y 5.1 a 5.7. Le faltan las matrices de la lectura 2, que están en Georgi 3.2, de la etapa 1, y el Taylor de la 41. En esféricas usa $\theta$ y $\varphi$ al revés que Cline.
 
 **Si tu Simmons no llega al capítulo 12,** es una edición más vieja: buscá «cálculo de variaciones» en el índice.
 
@@ -120,15 +124,17 @@ La etapa cuenta con la mecánica, las ecuaciones diferenciales y los osciladores
 
 ### Qué buscar
 
-**Lectura 4, los vínculos.** Separalos en dos: los que son una ecuación entre coordenadas y los que no se pueden escribir así. Buscá la palabra «virtual» y preguntate qué se deja quieto en ese desplazamiento. Marcá la hipótesis sobre el trabajo de las fuerzas de vínculo: todo depende de ella.
+**Lectura 1, Cline 2.10.** Donde aparezca $\nabla U$, leelo como las tres derivadas de $U$: llega en la lectura 3.
 
-**Lectura 6, los ejemplos.** Antes de cada uno, elegí vos las coordenadas y contá cuántas hacen falta. Después compará.
+**Lectura 4, los vínculos.** Separalos en dos: los que son una ecuación entre coordenadas y los que no se pueden escribir así. Buscá la palabra «virtual» y preguntate qué se deja quieto en ese desplazamiento. Marcá la hipótesis sobre el trabajo de las fuerzas de vínculo: todo depende de ella. **Ojo en Cline,** antes de (6.25): dice que esas fuerzas valen cero. Lo que vale cero es su **trabajo** en un desplazamiento virtual, como dijo después de (6.19).
+
+**Lectura 6, los ejemplos.** Antes de cada uno, elegí vos las coordenadas y contá cuántas hacen falta. Después compará. En Cline, el final de 6.11, sobre cuándo es estable el péndulo, no lo creas: esa condición cambia a cada instante, así que no decide nada.
 
 ### Problema 1. La grúa que frena sin que la carga se hamaque
 
 En un galpón, un carro corre por un riel recto y horizontal pegado al techo. De él cuelga una carga de 2 toneladas. Desde el carro hasta el centro de la carga hay 10 m de cable.
 
-Carro y carga vienen juntos a 2 m/s: la carga cuelga vertical, sin hamacarse. Hay que detenerse con la carga quieta, justo debajo del carro. Un motor obliga al carro a moverse como diga el programa, tire lo que tire la carga.
+Carro y carga vienen juntos a 2 m/s: la carga cuelga vertical, sin hamacarse. Hay que detenerse con la carga quieta, justo debajo del carro. Un motor obliga al carro a moverse como diga el programa, tire lo que tire la carga. Cuando el freno aparece o desaparece, la aceleración del carro cambia de golpe; el ángulo de la carga y lo rápido que ese ángulo cambia, no.
 
 Tratá la carga como un punto y el cable como una barra sin peso que no se estira. Todo ocurre en el plano vertical del riel, sin aire. Tomá $g=9{,}8\ \mathrm{m/s^2}$.
 
@@ -186,7 +192,7 @@ $$\ddot\theta+\omega^2\theta=\frac a\ell.$$
 
 El vaivén dura $T=2\pi/\omega\approx6{,}35$ s.
 
-**2. De golpe.** El carro queda quieto y la carga sigue a 2 m/s. Se conserva su energía: sube $v^2/2g\approx0{,}204$ m, así que $1-\cos\theta=0{,}0204$ y $\theta\approx$ **11,6°**. Se adelanta $\ell\sin\theta\approx2{,}0$ m.
+**2. De golpe.** El carro queda quieto y la carga sigue a 2 m/s: el cable está vertical y no puede frenarla. Desde ahí se conserva su energía: sube $v^2/2g\approx0{,}204$ m, así que $1-\cos\theta=0{,}0204$ y $\theta\approx$ **11,6°**. Se adelanta $\ell\sin\theta\approx2{,}0$ m.
 
 **3. Frenada pareja.** Si dura $t_f$, $a=v/t_f$. La carga arranca en $\theta=0$, quieta respecto del carro:
 
@@ -208,9 +214,11 @@ Freno de 0 a 1 s; suelto hasta 3,17 s; freno de 3,17 a 4,17 s. Son **4,17 s** y 
 
 $$\int a(t)\cos\omega t\,dt=\int a(t)\sin\omega t\,dt=0.$$
 
+Cada instante de freno deja una hamaca chica, y lo que queda al final es la suma. Las dos integrales piden que esa suma sea cero.
+
 *¿Se puede en menos?* No, con este freno y ángulos chicos. Contá el tiempo desde la mitad de la maniobra. Lo que más ayuda a anular la integral del coseno es frenar en las dos puntas, donde el coseno es más chico. Si dura menos de 4,17 s, ni así alcanza: queda positiva.
 
-*Con 11 m.* La frecuencia verdadera es $\omega'\approx0{,}944\ \mathrm{s^{-1}}$ y los tiempos ya no calzan.
+*Con 11 m.* La frecuencia verdadera es $\omega'\approx0{,}944\ \mathrm{s^{-1}}$ y los tiempos ya no calzan. Para la pareja sirve la fórmula del punto 3. Dos toques de 1 s, separados de comienzo a comienzo por $\Delta=3{,}17$ s, dejan $\dfrac{4a}g\left|\sin\dfrac{\omega'\cdot1\ \text{s}}2\,\cos\dfrac{\omega'\Delta}2\right|$.
 
 | Manera | Duración | Queda hamacándose |
 |---|---|---|
@@ -226,6 +234,8 @@ No hay contradicción. El trabajo que se supuso nulo es el **virtual**, con el c
 **Qué se dejó afuera.** Usar $\sin\theta\approx\theta$: con 5,6°, el vaivén se alarga $\theta^2/16$, seis partes en diez mil. El cable real pesa y se estira, y el aire frena un poco.
 
 **Control.** Un programa integró la ecuación completa, sin ángulos chicos: quedan 0,002° en la frenada pareja y 0,009° con los dos toques. Con 11 m, los valores de la tabla. También sumó el trabajo del cable: $-2{,}00$ J por kilo, o sea $-4\,000$ J. Ninguna persona experta revisó esta solución.
+
+**Para practicar, de un curso real.** Optativo, en inglés. MIT 8.223, [hoja 2](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223iap17_pset2/), n.º 16: el regulador de bolas de la etapa 1, ahora sin nombrar una sola fuerza de las varillas. [Solución](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223_iap17_pset2_sol_pdf/), págs. 4 y 5. Rehicimos la cuenta y no le encontramos errores.
 
 </details>
 
@@ -268,12 +278,12 @@ La matemática sale de Simmons, que ya tenés. La mecánica vuelve cuando la ecu
 
 | N.º | Con Goldstein | Sin Goldstein | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 7 | **Simmons** § 66 y 67: los problemas típicos, la ecuación de Euler para un extremo | Lo mismo | Derivar respecto de una curva entera. La ecuación que sale es la que en mecánica se llama de Lagrange | No. Es el corazón de la fase |
+| 7 | **Simmons** § 66 y 67: los problemas típicos, la ecuación de Euler para un extremo. Después, **Cline** (gratis) 5.2 y 5.6, dos páginas y media: la misma deducción, y qué queda constante cuando falta la variable | Lo mismo | Derivar respecto de una curva entera. La ecuación que sale es la que en mecánica se llama de Lagrange | No. Es el corazón de la fase |
 | 8 | **Marsden–Tromba** 3.4, extremos con condiciones y multiplicadores de Lagrange. Si aparece un criterio con derivadas segundas, salteálo: llega en la fase 6 | Lo mismo | El § 68 hace lo mismo con curvas. Conviene verlo antes con puntos | Sí, si podés decir por qué los dos gradientes quedan paralelos |
-| 9 | **Simmons** § 68, problemas isoperimétricos | Lo mismo | Elegir la mejor curva cuando hay una condición que cumplir | No |
-| 10 | **Simmons** cap. 12, apéndice B, el principio de Hamilton y sus consecuencias | Lo mismo | El puente: la ecuación de Euler, aplicada a un movimiento | No. Es corto |
+| 9 | **Simmons** § 68, problemas isoperimétricos. Después, **Cline** (gratis) 5.9.2, con los ejemplos 5.8 y 5.9, dos páginas: una cadena que cuelga y la reina Dido | Lo mismo | Elegir la mejor curva cuando hay una condición que cumplir | No |
+| 10 | **Simmons** cap. 12, apéndice B, el principio de Hamilton y sus consecuencias | Lo mismo | El puente: la ecuación de Euler, aplicada a un movimiento | No. Son unas doce páginas |
 | 11 | **Goldstein** 2.1–2.3, principio de Hamilton | **Tong** 2.1, el principio de mínima acción; después, **Cline** 6.4 | La mecánica entera en una frase, ahora con varias coordenadas. Volvés a las ecuaciones de la fase 1 por otro camino | No. En Goldstein, la deducción del comienzo de 2.2, sí: es la del § 67 |
-| 12 | **Goldstein** 2.4, sistemas con vínculos. **La segunda mitad tiene un error**: mirá abajo | **Cline** 6.5.3 y 6.5.4; de 6.8, los ejemplos 6.4 y 6.12; de 6.9, el 6.16 | Los multiplicadores son las fuerzas de vínculo | No |
+| 12 | **Goldstein** 2.4, sistemas con vínculos. **La segunda mitad tiene un error**: mirá abajo | **Cline** 6.5.3 y 6.5.4; de 6.8, los ejemplos 6.4 y 6.12; de 6.9, el 6.16 | Los multiplicadores son las fuerzas de vínculo. El último punto de la fase sale de la [lectura guiada](../../../../content/programs/physics-mathematics/activities/goldstein-constraints.yaml), por los dos caminos | No |
 | 13 | **Goldstein** 2.5–2.7, ventajas del método, simetrías y energía | **Cline** 7.2 a 7.10: momento generalizado, simetrías, energía | Leer lo que se conserva sin resolver el movimiento | No. En Goldstein, los circuitos de 2.5, sí. En Cline, los ejemplos 7.1, que usa magnetismo, y 7.4, sobre moléculas, sí |
 | 14 | [El teorema de Noether, con todas sus hipótesis](../../../../content/programs/physics-mathematics/activities/noether-theorem.yaml), texto propio | Lo mismo | La versión completa. En esta parte, los dos libros cuentan sólo algunos casos | No |
 
@@ -285,13 +295,15 @@ La matemática sale de Simmons, que ya tenés. La mecánica vuelve cuando la ecu
 
 **Lectura 7, el § 67.** Buscá el paso que va de una integral nula a un integrando nulo. ¿Qué curvas de comparación hacen falta para que valga? Ahí está el teorema. Y una pregunta para guardar hasta la etapa 4: ¿qué quiere decir que dos curvas estén cerca, que se parezcan sus alturas o también sus pendientes?
 
+**Lectura 7, Cline 5.6.** Dice qué queda constante cuando $x$ no aparece en la integral. Guardala: en la lectura 13 vuelve con el tiempo en lugar de $x$, y se llama energía.
+
 **Lectura 9, el § 68.** El multiplicador es un número, no una función. Preguntate por qué, y comparalo con la lectura 12.
 
 **Lectura 11, la acción.** Fijate si dice «mínimo» o «estacionario». No es un detalle. **Cline, en 6.4, promete de más:** el principio, como está escrito, pide fuerzas que deriven de un potencial y coordenadas independientes. No vale para cualquier vínculo.
 
-**Lectura 12, los multiplicadores.** Con vínculos que son una ecuación entre coordenadas, todo vale. Otra cosa es un vínculo que ata velocidades y no se puede integrar: marcá con qué argumento lo trata tu libro. Cline suma a la acción sólo los primeros, y ahí está bien. **En Goldstein 2.4 esa deducción es incorrecta.** El texto cambió entre impresiones, así que el tuyo puede ser distinto. La [lectura guiada](../../../../content/programs/physics-mathematics/activities/goldstein-constraints.yaml) dice dónde falla y cómo se corrige. Sirve por los dos caminos.
+**Lectura 12, los multiplicadores.** Con vínculos que son una ecuación entre coordenadas, todo vale. Otra cosa es un vínculo que ata velocidades y no se puede integrar: marcá con qué argumento lo trata tu libro. Cline suma a la acción sólo los primeros, y ahí está bien. Pero (6.55) está mal escrita: lo que se suma es el vínculo, $L'=L+\sum_k\lambda_k\,g_k$, y no su derivada. Lo que sigue está bien. **En Goldstein 2.4 esa deducción es incorrecta.** El texto cambió entre impresiones, así que el tuyo puede ser distinto. La [lectura guiada](../../../../content/programs/physics-mathematics/activities/goldstein-constraints.yaml) dice dónde falla y cómo se corrige. Sirve por los dos caminos.
 
-**Lectura 13, la energía.** Hacé dos preguntas por separado: si la función energía se conserva y si es la energía.
+**Lectura 13, la energía.** Hacé dos preguntas por separado: si la función energía se conserva y si es la energía. El ejemplo 7.6 de Cline contesta bien las dos, pero su $H'$ está mal. Si $p=mr^2(\dot\phi'+\omega)$, va $H'=\dfrac{p_r^2}{2m}+\dfrac{p^2}{2mr^2}-\omega p+U$.
 
 ### Problema 2. La forma de una soga de saltar
 
@@ -299,7 +311,7 @@ Dos personas hacen girar una soga de saltar. Las manos sostienen las puntas quie
 
 Una vez que tomó su forma, la soga entera está en un plano que gira parejo. Despreciá su peso y el aire. Llamá $x$ a la distancia a lo largo del eje e $y(x)$ a la distancia de la soga al eje.
 
-1. Compará todas las curvas de 3,3 m que unen las manos y giran con ese ritmo. Según el principio de Hamilton, ¿qué integral tiene que ser estacionaria? Escribila con su condición y su multiplicador.
+1. Compará todas las curvas de 3,3 m que unen las manos y giran con ese ritmo. El giro es parejo, así que nada cambia con el tiempo: la acción es el lagrangiano de la soga entera por lo que dura, y alcanza con comparar formas. Según el principio de Hamilton, ¿qué integral tiene que ser estacionaria? Escribila con su condición y su multiplicador.
 2. La $x$ no aparece. ¿Qué se conserva a lo largo de la soga? ¿Qué mide el multiplicador? ¿Dónde tira más la soga, en las manos o en la panza, y cuál es la diferencia? Controlalo con las fuerzas sobre un pedacito.
 3. Suponé que la panza es chica comparada con los 3 m. ¿Qué curva es? ¿Cuánto mide la panza, y cuánto tira la soga en el medio y en las manos?
 4. Duplican el ritmo sin mover las manos. ¿Qué cambia en la forma y qué cambia en la fuerza? Contestá sin suponer panza chica. ¿Era razonable despreciar el peso?
@@ -328,6 +340,12 @@ En mecánica, si el tiempo no aparece, hay una combinación de $L$ y sus derivad
 <details><summary>Pista 3</summary>
 
 Con panza chica podés olvidar el cuadrado de la pendiente al buscar la curva. No lo olvides al calcular el largo: es lo único que distingue 3,3 m de 3.
+
+</details>
+
+<details><summary>Pista 4</summary>
+
+Para el punto 5, escribí la curva como suma de los modos de una cuerda, igual que en la etapa 1. ¿Qué suma queda fija cuando el largo está dado? ¿Y cuál es la integral?
 
 </details>
 
@@ -377,7 +395,7 @@ Con $\omega=4\pi\ \mathrm{s^{-1}}$, $\mu\omega^2\approx12{,}6\ \mathrm{N/m^2}$. 
 
 **5. Otras formas.** También sirve $y=b_n\sin(n\pi x/D)$, con $n$ panzas. La fuerza es $n^2$ veces menor: con dos panzas, 2,9 N, y cada una mide la mitad, 30 cm. Son los modos de una cuerda.
 
-Con panza chica, escribí cualquier curva como suma de senos, $y=\sum a_n\sin(n\pi x/D)$. El largo fija $\sum n^2a_n^2$, y la integral de la energía es proporcional a $\sum a_n^2$. Con el primer total dado, el segundo es máximo si todo está en $n=1$. **Una sola panza da el máximo.**
+Con panza chica, escribí cualquier curva como suma de senos, $y=\sum a_n\sin(n\pi x/D)$. El largo fija $\sum n^2a_n^2$, y la integral de la energía es proporcional a $\sum a_n^2$. Con el primer total dado, el segundo es máximo si todo está en $n=1$. **Una sola panza da el máximo.** Tong dice que una acción nunca es máxima, y no se contradice: él deja ondular la soga también en el tiempo, y eso siempre la sube. Acá se comparan sólo formas que giran parejo.
 
 La de dos panzas no es máximo ni mínimo: si le mezclás un poco de $n=1$, la integral sube; si le mezclás $n=3$, baja. Es sólo estacionaria, y con eso le alcanza para ser un movimiento posible. Por eso el principio de Hamilton no dice «mínimo».
 
@@ -437,7 +455,11 @@ Sí. La tensión crece con el cuadrado del ritmo y la estira: la panza crece. Po
 
 **Lectura 17, las órbitas cerradas.** En 11.10, Cline pide un número entero para que la órbita se cierre. Alcanza con una fracción, como dijo en 11.7: si se acerca y se aleja cinco veces en tres vueltas, también se cierra.
 
-**Lectura 20, la dispersión.** Seguí con el dedo una sola partícula, desde su parámetro de impacto hasta su ángulo de salida. La sección eficaz es contar muchas de ésas.
+**Lectura 18, un empujón chico.** La velocidad en un punto decide el tamaño de la órbita, y el tamaño decide el período: en Cline son (11.74) y (11.71). Si en ese punto la velocidad cambia un poco, la órbita nueva vuelve a pasar por ahí, pero tarda otro tiempo. La diferencia se suma en cada vuelta. ¿Cuándo se empieza a notar?
+
+**Lectura 18, el signo de Cline.** Desde (11.66) hasta (11.75), salvo en las cuentas del período, $k$ cambia de signo sin aviso: ahí es **positiva** cuando la fuerza atrae. Con la regla de siempre, una órbita cerrada te daría energía positiva.
+
+**Lectura 20, la dispersión.** Seguí con el dedo una sola partícula, desde su parámetro de impacto hasta su ángulo de salida. La sección eficaz es contar muchas de ésas. **Ojo en Cline** con (11.156), la distancia mínima: vale para una fuerza que **repele**. Si atrae, no la uses. Sacala de la energía, con $\dot r=0$, como en 11.7.
 
 ### Problema 3. El asteroide que puede pegar
 
@@ -448,15 +470,15 @@ Un asteroide chico viene hacia la Tierra. Cuando todavía está tan lejos que la
 | Radio de la Tierra | 6 371 km |
 | $GM$ de la Tierra | $3{,}986\times10^5\ \mathrm{km^3/s^2}$ |
 | Velocidad de la Tierra alrededor del Sol, en un círculo | 29,8 km/s |
-| Velocidad del asteroide alrededor del Sol, donde se cruza con la Tierra | 35 km/s |
+| Velocidad del asteroide alrededor del Sol, donde se cruza con la Tierra, sin contar lo que ella lo acelera | 35 km/s |
 
 Cuenta como golpe que toque la superficie; no cuentes la atmósfera. Cerca de la Tierra, ignorá al Sol. Usá 1 año $=3{,}156\times10^7$ s.
 
 1. Son dos cuerpos, y los dos se mueven. ¿Por qué podés seguir uno solo, y en una sola dimensión? Dibujá la energía potencial efectiva y decí qué finales son posibles.
 2. ¿Pega? Si pega, ¿a qué velocidad?
 3. ¿Hasta qué distancia de la línea recta al centro hay peligro? Al principio sólo se sabía que esa línea cruzaría en algún lugar de un disco de 50 000 km de radio con la Tierra en el centro, y todos sus puntos eran igual de probables. ¿Cuál era la probabilidad de golpe? ¿Y si viniera a 5 km/s?
-4. Volvé a los 7 500 km. No se sabe **de qué lado** del centro pasa la línea. ¿Cuánto hay que correrla, en una dirección elegida de antemano, para estar seguros de que no pega? ¿Cuánto alcanzaría si se supiera el lado?
-5. El asteroide pasa por ese cruce en cada vuelta alrededor del Sol. Una nave puede empujarlo ahí, hacia adelante, una cantidad entera de vueltas antes del golpe. ¿Qué cambio de velocidad hace falta para correr la línea lo que pediste primero en el punto 4? Hacelo para una vuelta antes y para cinco. Compará con enterarse 30 días antes y empujarlo de costado a la línea por la que llega, vista desde la Tierra. Ignorá lo que la Tierra le haga en las vueltas anteriores.
+4. Volvé a los 7 500 km. Ahora se conoce esa distancia y nada más: la línea puede pasar por **cualquier punto** de un círculo de 7 500 km alrededor del centro. ¿Cuánto hay que correrla, en una dirección elegida de antemano, para estar seguros de que no pega? ¿Cuánto alcanzaría si se supiera por dónde pasa y se pudiera elegir hacia dónde correrla?
+5. El asteroide pasa por ese cruce en cada vuelta alrededor del Sol. Una nave puede empujarlo ahí, hacia adelante, una cantidad entera de vueltas antes del golpe. Si después llega al cruce antes o más tarde, a la hora de la cita está un poco adelante o un poco atrás sobre su propio camino: eso es lo que corre la línea. ¿Qué cambio de velocidad hace falta para correr la línea lo que pediste primero en el punto 4? Hacelo para una vuelta antes y para cinco. Compará con enterarse 30 días antes y empujarlo de costado a la línea por la que llega, vista desde la Tierra; en esos 30 días, tomá que el corrimiento es el cambio de velocidad por el tiempo. Ignorá lo que la Tierra le haga en las vueltas anteriores.
 
 **Tiempo y materiales.** Entre 6 y 8 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
 
@@ -486,7 +508,7 @@ Llegar tarde corre al asteroide hacia atrás sobre su propio camino. Visto desde
 
 <details><summary>Solución completa</summary>
 
-**En corto.** Pega, a 18,7 km/s: la Tierra lo atrae y dobla su camino. Hay peligro hasta 7 950 km. Para estar seguros sin saber el lado hay que correr la línea 15 450 km. Alcanza con unos 8 mm/s diez años antes, 4 cm/s dos años antes, o 6 m/s un mes antes.
+**En corto.** Pega, a 18,7 km/s: la Tierra lo atrae y dobla su camino. Hay peligro hasta 7 950 km. Para estar seguros sin saber por dónde pasa hay que correr la línea 15 450 km. Alcanza con unos 8 mm/s diez años antes, 4 cm/s dos años antes, o 6 m/s un mes antes.
 
 **1. De dos a uno.** Sin otras fuerzas, el centro de masa va parejo, y la separación $\mathbf r$ se mueve como un solo cuerpo. Un asteroide chico no mueve a la Tierra, así que $\mathbf r$ es su posición vista desde ella. El momento angular se conserva: el movimiento queda en un plano y el ángulo se elimina. Por kilo de asteroide, con velocidad lejana $u$ y parámetro de impacto $b$,
 
@@ -516,7 +538,7 @@ La Tierra se comporta como un blanco de área $\pi b_c^2$, un 56 % más grande q
 
 $$s=7\,500+7\,950\approx\mathbf{15\,450\ km}.$$
 
-Conociendo el lado alcanzaría con $7\,950-7\,500\approx$ **450 km**. Saber de qué lado pasa vale por un factor 34. Por eso, antes de empujar, se mide.
+Sabiendo por dónde pasa, alcanzaría con correrla hacia afuera $7\,950-7\,500\approx$ **450 km**. Saberlo vale por un factor 34. Por eso, antes de empujar, se mide.
 
 **5. El empujón.** *La órbita.* La energía alrededor del Sol, por kilo, es $\tfrac12V^2-GM_\odot/\rho=-GM_\odot/2a$. En el cruce, $\rho$ es la distancia de la Tierra al Sol, y $GM_\odot=V_T^2\rho$. Entonces
 
@@ -540,7 +562,7 @@ $$V\,t\,\frac{\Delta T}T=3\,\frac a\rho\left(\frac V{V_T}\right)^2\Delta V\,t\ap
 | Una vuelta antes, 2,05 años | 4,2 cm/s |
 | 30 días antes, de costado a la línea de llegada | 6,0 m/s |
 
-En 30 días casi va derecho: el corrimiento es $\Delta v\,t$, y $15\,450\ \text{km}/30\ \text{días}\approx6{,}0$ m/s. La primera fila es más lenta que una hormiga.
+En 30 días casi va derecho: el corrimiento es $\Delta v\,t$, y $15\,450\ \text{km}/30\ \text{días}\approx6{,}0$ m/s. Siguiendo los dos caminos alrededor del Sol con un programa, el corrimiento es un 2 % menor. La primera fila es más lenta que una hormiga.
 
 **Qué se dejó afuera.** El Sol durante el encuentro, que dura unos días. Los otros planetas, y los pasos anteriores cerca de la Tierra. La atmósfera agranda el blanco en unos 100 km, menos del 2 %.
 
@@ -557,11 +579,13 @@ En 30 días casi va derecho: el corrimiento es $\Delta v\,t$, y $15\,450\ \text{
 - que empujar hacia adelante hace llegar más tarde;
 - dicho qué parte del atraso sirve.
 
-En los 30 días, también está bien haber empujado en otra dirección, si contaste qué parte sirve. A lo largo de su propio movimiento sirve $\sin57{,}6°$ y hacen falta 7,1 m/s. De costado a su propio movimiento, dentro del plano de las órbitas, sirve sólo $\cos57{,}6°\approx0{,}54$: unos 11 m/s. Si diste además lo que hace falta conociendo el lado, son 34 veces menos: unos 0,25 mm/s cinco vueltas antes.
+En los 30 días, también está bien haber empujado en otra dirección, si contaste qué parte sirve. A lo largo de su propio movimiento sirve $\sin57{,}6°$ y hacen falta 7,1 m/s. De costado a su propio movimiento, dentro del plano de las órbitas, sirve sólo $\cos57{,}6°\approx0{,}54$: unos 11 m/s. Si diste además lo que hace falta sabiendo por dónde pasa, son 34 veces menos: unos 0,25 mm/s cinco vueltas antes.
 
 Si usaste $3\,\Delta V\,t$, es la cuenta para una órbita casi circular. Ésta no lo es: a la misma distancia del Sol va más rápido que la Tierra. El orden de magnitud queda bien; falta un factor 2.
 
-**Errores habituales.** Comparar 7 500 con 6 371 y decir que pasa. Usar 35 km/s dentro del encuentro con la Tierra. Creer que el empujón corre el lugar del cruce. Tomar 450 km sin haber visto que el lado no se conoce.
+Si en el punto 4 pensaste que sólo podía pasar de un lado o del opuesto, corriéndola en ángulo recto a esa dirección alcanza con unos 2 630 km. Está bien pensado, pero el enunciado pide cubrir todo el círculo.
+
+**Errores habituales.** Comparar 7 500 con 6 371 y decir que pasa. Usar 35 km/s dentro del encuentro con la Tierra. Creer que el empujón corre el lugar del cruce. Tomar 450 km sin haber visto que no se sabe por dónde pasa.
 
 </details>
 
@@ -569,7 +593,7 @@ Si usaste $3\,\Delta V\,t$, es la cuenta para una órbita casi circular. Ésta n
 
 <details><summary>Adónde lleva</summary>
 
-Le cambia 2,3 mm/s. Para correr la línea 15 450 km harían falta 18,5 vueltas. Tienen que ser enteras: 19 vueltas, unos **39 años**. Conociendo el lado, alcanzaría con hacerlo una vuelta antes. En un choque real, además, salta material hacia atrás, y eso empuja más que la nave sola.
+Le cambia 2,3 mm/s. Para correr la línea 15 450 km harían falta 18,5 vueltas. Tienen que ser enteras: 19 vueltas, unos **39 años**. Sabiendo por dónde pasa la línea, alcanzaría con hacerlo una vuelta antes. En un choque real, además, salta material hacia atrás, y eso empuja más que la nave sola.
 
 </details>
 
@@ -605,7 +629,9 @@ Le cambia 2,3 mm/s. Para correr la línea 15 450 km harían falta 18,5 vueltas. 
 
 **Lectura 26, los dos sentidos.** Una misma matriz puede girar el vector o girar los ejes. Anotá cuál usa el libro en cada caso: es la fuente más común de signos cambiados.
 
-**Lectura 30, el orden.** Agarrá un libro y hacé dos giros de un cuarto de vuelta en un orden y después en el otro. Buscá en el texto qué cambia cuando los giros son muy chicos.
+**Lectura 30, el orden.** Agarrá un libro y hacé dos giros de un cuarto de vuelta en un orden y después en el otro. Buscá en el texto qué cambia cuando los giros son muy chicos. En Cline D.2.3, fijate qué términos tira: el problema pregunta por ellos.
+
+**Lectura 30, hacia qué lado.** El autovector te da una recta. Los otros dos autovalores, $e^{\pm i\varphi}$, dan el tamaño del ángulo. Ninguno de los dos dice hacia dónde gira. Para saberlo, probá con un vector $\mathbf v$ perpendicular al eje $\mathbf n$: si gira con la mano derecha, va hacia $\mathbf n\times\mathbf v$.
 
 ### Problema 4. El telescopio que cambia de blanco
 
@@ -650,6 +676,12 @@ Mientras gira parejo alrededor de un eje, la mira mantiene siempre el mismo áng
 
 </details>
 
+<details><summary>Pista 4</summary>
+
+Para girar un vector alrededor de un eje cualquiera, partilo en dos. Lo que va a lo largo del eje no cambia. Lo perpendicular gira en su plano, y con un cuarto de vuelta termina en $\mathbf n\times\mathbf v$. Sirve también para saber hacia qué lado es un giro.
+
+</details>
+
 <details><summary>Solución completa</summary>
 
 **En corto.** Sí: un solo giro de 104,5° alrededor de un eje inclinado, en vez de 150° en dos partes. En el otro orden, la mira termina a 60° del blanco. La manera del manual cruza justo por el Sol; el giro único lo esquiva por 32° y el más corto, por 44°.
@@ -675,15 +707,17 @@ Las columnas tienen largo 1 y son perpendiculares: $R^{\mathsf T}R=1$, no deform
 
 $$1+2\cos\varphi=\tfrac12\quad\Rightarrow\quad\cos\varphi=-\tfrac14,\qquad\varphi\approx\mathbf{104{,}5°}.$$
 
+*Sin la traza.* Los otros dos autovalores son $e^{\pm i\varphi}$. De $\det(R-\lambda)=0$, sacando el factor $\lambda-1$, queda $\lambda^2+\tfrac12\lambda+1=0$: la parte real es $-\tfrac14$.
+
 El eje es el autovector de autovalor 1. De $R\mathbf n=\mathbf n$: la primera fila da $-n_y=n_x$, y la tercera, $\tfrac{\sqrt3}2n_x=\tfrac12n_z$. Entonces
 
 $$\mathbf n=\frac{(1;\ -1;\ \sqrt3)}{\sqrt5}\approx(0{,}447;\ -0{,}447;\ 0{,}775).$$
 
 El sentido es el de la mano derecha alrededor de $\mathbf n$. *Control:* la mira final tiene que quedar del lado de $\mathbf n\times X=(0;\ 0{,}775;\ 0{,}447)$, y su producto escalar con ella es positivo. Es menos que los 150° del manual.
 
-**3. Sólo la mira.** Las dos direcciones de la mira, $X$ y $(0;\ 0{,}5;\ 0{,}866)$, son perpendiculares. El giro más corto es de **90°**, alrededor de la perpendicular a las dos: $(0;\ -0{,}866;\ 0{,}5)$.
+**3. Sólo la mira.** Las dos direcciones de la mira, $X$ y $(0;\ 0{,}5;\ 0{,}866)$, son perpendiculares. El giro más corto es de **90°**, alrededor de la perpendicular a las dos: $(0;\ -0{,}866;\ 0{,}5)$. Con cualquier otro eje la mira dibuja un cono y hay que girar más. Si el cono se abre un ángulo $\beta$, llevarla 90° pide $\sin45°=\sin\beta\,\sin(\varphi/2)$.
 
-El telescopio mira al mismo lugar, pero queda girado sobre su propia línea de mira. La $y$ termina en $(-0{,}5;\ 0{,}75;\ -0{,}433)$, en lugar de en $-X$. El producto escalar entre las dos es 0,5: le faltan **60°** alrededor de la mira. Una dirección se fija con dos números; una posición completa, con tres.
+El telescopio mira al mismo lugar, pero queda girado sobre su propia línea de mira. Para girar la $y$, partila en dos: lo que va a lo largo del eje no cambia, y lo perpendicular, con un cuarto de vuelta, va a $\mathbf n\times\mathbf y$. Termina en $(-0{,}5;\ 0{,}75;\ -0{,}433)$, en lugar de en $-X$. El producto escalar entre las dos es 0,5: le faltan **60°** alrededor de la mira. Una dirección se fija con dos números; una posición completa, con tres.
 
 *El Sol.*
 
@@ -706,7 +740,7 @@ El giro único no lleva a la mira por el camino más corto. En su cono recorre $
 
 La resta da $\omega^2d$ hacia el eje. No es una fuerza sobre el tornillo: es lo que cuesta describir algo quieto desde un sistema que gira.
 
-**5. Correcciones chicas.** Un giro chico es $1+\varepsilon A$, y el producto de dos es $1+\alpha A+\beta B+\alpha\beta AB$. Cambiar el orden cambia sólo el último término. La diferencia es $\alpha\beta(AB-BA)$: un giro de ángulo $\alpha\beta$ alrededor del **tercer** eje, la mira. Con $\alpha=\beta=0{,}1°=1{,}75\times10^{-3}$, vale $3{,}0\times10^{-6}$ radianes, **0,6 segundos de arco**.
+**5. Correcciones chicas.** Un giro chico es $1+\varepsilon A$, y el producto de dos es $1+\alpha A+\beta B+\alpha\beta AB$. Cambiar el orden cambia sólo el último término. (Cada giro trae además un término con su ángulo al cuadrado, del mismo tamaño, pero es igual en los dos órdenes.) La diferencia es $\alpha\beta(AB-BA)$: un giro de ángulo $\alpha\beta$ alrededor del **tercer** eje, la mira. Con $\alpha=\beta=0{,}1°=1{,}75\times10^{-3}$, vale $3{,}0\times10^{-6}$ radianes, **0,6 segundos de arco**.
 
 Como es alrededor de la mira, casi no cambia hacia dónde apunta: la imagen rota apenas. La mira difiere recién en el orden siguiente, menos de una milésima de segundo de arco. Con giros de 1° la diferencia es cien veces mayor, un minuto de arco. Con 90° y 60° ya viste lo que pasa.
 
@@ -806,6 +840,12 @@ En el instante de salida, una de las dos componentes chicas vale cero. ¿Qué co
 
 </details>
 
+<details><summary>Pista 4</summary>
+
+Mirá el dibujo de las curvas que recorre $\mathbf L$ visto desde el cuerpo; en Cline está en 13.21. Alejarse de un eje y acercarse al opuesto son el mismo camino, recorrido al revés. ¿Cuánto tarda cada mitad?
+
+</details>
+
 <details><summary>Solución completa</summary>
 
 **En corto.** El ancho es el eje del medio, y girar alrededor de él es inestable: en cada vuelta la parte que crece se multiplica por unas 130. Un error de 1° ya es enorme después de una vuelta. Con las monedas el eje principal se corre 6,3°: aunque lo tires perfecto, ya le erraste.
@@ -870,6 +910,11 @@ Nada se frena ni gana energía. El teléfono pasa casi todo el tiempo cerca de u
 
 **Control.** Se integraron las ecuaciones de Euler completas y la posición en el espacio, con espesor y sin él. De ahí salen los 65°, los 38°, las 2,2 vueltas y la vuelta y media con monedas. Ninguna persona experta revisó esta solución.
 
+**Para practicar, de un curso real.** Optativos, en inglés, del curso Ph205 de Princeton.
+
+- [Hoja 9](https://kirkmcd.princeton.edu/examples/ph205set9.pdf), n.º 3(a), pág. 4 del archivo: una moneda que se bambolea en el aire, ¿cuándo no se da vuelta nunca? Es corto. Solución, pág. 16; no le encontramos errores.
+- [Hoja 10](https://kirkmcd.princeton.edu/examples/ph205set10.pdf), n.º 5, págs. 9 y 10: el movimiento exacto de un eje a su opuesto, que acá sólo estimamos. El enunciado ya muestra el resultado. Solución, págs. 27 y 28, con dos subíndices mal en el medio: en (78), el segundo término lleva $I_2^2I_3$; en (79), a la izquierda va $I_3-I_1$. Lo que sigue está bien.
+
 </details>
 
 <details><summary>Para juzgar tu respuesta</summary>
@@ -913,7 +958,7 @@ No. Dos momentos de inercia son iguales, así que cualquier línea de la pantall
 | 43 | **Goldstein** 6.1, planteo del problema | **Cline** 14.6.1 y 14.6.2. Si King 4 te quedó lejos, antes, 14.2 a 14.5 | De una energía cualquiera a dos matrices | No |
 | 44 | **Goldstein** 6.2 y 6.3: ecuación de autovalores, frecuencias y coordenadas normales | **Cline** 14.6.3 a 14.6.6; de 14.7, los ejemplos 14.2 y 14.5 | Los modos de King, para cualquier sistema | No |
 | 45 | **Goldstein** 6.4, la molécula triatómica lineal | **Cline** 14.9, el ejemplo 14.9 | El método completo en un caso que se puede tocar | No |
-| 46 | **Goldstein** 6.5, vibraciones forzadas y disipación | **Cline** ejemplo 10.1, al final de 10.4; después, 14.11, modos con rozamiento | La resonancia, ahora con más de un modo. Es lo que usa el problema | No |
+| 46 | **Goldstein** 6.5, vibraciones forzadas y disipación. Si te queda corto, Georgi 3.5, que está al lado | **Cline** ejemplo 10.1, al final de 10.4; después, 14.11, modos con rozamiento; después, **Georgi** 3.5, cinco páginas: dos osciladores con rozamiento y una fuerza que se repite | La resonancia, ahora con más de un modo. Es lo que usa el problema | No |
 | 47 | **Goldstein** 6.6, más allá de las oscilaciones chicas | **Cline** 4.5, el péndulo empujado y con rozamiento | Qué pasa cuando los resortes dejan de ser resortes. Anticipa la etapa 4 | Sí |
 
 **Por qué cambiás de libro.** Marsden–Tromba y Apostol entran una vez, al principio, para justificar la aproximación con la que arranca todo lo demás.
@@ -924,7 +969,9 @@ No. Dos momentos de inercia son iguales, así que cualquier línea de la pantall
 
 **Lectura 45, la molécula.** Antes de leer, adiviná los modos moviendo tres dedos. Uno tiene frecuencia cero. ¿Qué movimiento es?
 
-**Lectura 46, el rozamiento.** Fijate qué se le pide al rozamiento para que cada modo siga por su cuenta. Cuando eso falla, Cline manda a resolver con números. Si la fuerza lleva un solo ritmo, no hace falta: probá con lo que ya hiciste para un solo oscilador empujado.
+**Lectura 46, el rozamiento.** Fijate qué se le pide al rozamiento para que cada modo siga por su cuenta. Cuando eso falla, Cline manda a resolver con números. Si la fuerza lleva un solo ritmo, no hace falta: Georgi escribe la respuesta en tres renglones, de (3.131) a (3.133), para cualquier rozamiento proporcional a las velocidades.
+
+**Lectura 46, Georgi.** Es lo que hiciste con un solo oscilador, con matrices en lugar de números. Salteá de la (3.135) a la (3.139). Escribe $e^{-i\omega t}$; con el otro signo da lo mismo. **Ojo en Cline,** ejemplo 14.11: en la función de disipación va $(\dot q_2-\dot q_1)^2$, no $\dot q_2^2-\dot q_1^2$. Las dos ecuaciones de abajo están bien.
 
 ### Problema 6. El rascacielos y la bola de acero
 
@@ -966,6 +1013,12 @@ El cuadrado de la amplitud tiene la forma $\dfrac{P+c^2Q}{R+c^2S}$. ¿Cuándo no
 
 </details>
 
+<details><summary>Pista 4</summary>
+
+Al cambiar el ritmo propio de la bola, uno de esos dos casos empeora y el otro mejora. ¿Cuándo es lo menos malo posible el peor de los dos? Para el punto 4 no hacen falta muchas cuentas: hacelas cerca de los ritmos propios, los dos del sistema sin rozamiento y el que queda con la bola trabada.
+
+</details>
+
 <details><summary>Solución completa</summary>
 
 **En corto.** A la bola le conviene ser un poco más lenta que el edificio: 7,14 s, con cables de 12,7 m. En los dos ritmos que no dependen del rozamiento, el edificio se mueve 5 cm. Con el amortiguador flojo hay ritmos en que llega a 13 cm; con el duro, a 15. Uno intermedio lo deja en 5.
@@ -976,7 +1029,7 @@ Sea $x$ lo que se mueve la punta e $y$ lo que se aparta la bola respecto de ella
 
 $$T=\tfrac12M\dot x^2+\tfrac12m(\dot x+\dot y)^2,\qquad V=\tfrac12Kx^2+\tfrac12\frac{mg}\ell y^2,\qquad\mathcal F=\tfrac12c\dot y^2.$$
 
-Con $\kappa=mg/\ell$ salen
+El viento empuja sólo al edificio. Si se corre $y$ y no $x$, no trabaja: por eso $F_0\cos\omega t$ va únicamente en la ecuación de $x$. Con $\kappa=mg/\ell$, y restando una ecuación de la otra, quedan
 
 $$M\ddot x+Kx=\kappa y+c\dot y+F_0\cos\omega t,\qquad m(\ddot x+\ddot y)+c\dot y+\kappa y=0.$$
 
@@ -1077,12 +1130,12 @@ A unos 3,6 cm: baja casi como la raíz de la masa. A media altura el edificio se
 
 | N.º | Con Goldstein | Sin Goldstein | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 48 | **Goldstein** 8.1, transformación de Legendre y ecuaciones de Hamilton | **Cline** 8.2 y 8.3; de 8.5, los ejemplos 8.2 y 8.3 | Cambiar velocidades por momentos. Una ecuación de segundo orden se vuelve dos de primero | No |
+| 48 | **Goldstein** 8.1, transformación de Legendre y ecuaciones de Hamilton | **Cline** 8.2 y 8.3; 8.4.1, dos coordenadas o más; de 8.5, los seis pasos del comienzo y los ejemplos 8.2 y 8.3 | Cambiar velocidades por momentos. Una ecuación de segundo orden se vuelve dos de primero | No |
 | 49 | **Goldstein** 8.2 y 8.3: coordenadas cíclicas, método de Routh | **Cline** 7.11, coordenadas cíclicas; después, 8.6, método de Routh | Lo que se conserva sale del problema y lo achica | El método de Routh, sí. Pero mirá un ejemplo |
 | 50 | **Goldstein** 8.5, las ecuaciones de Hamilton desde un principio variacional | **Tong** 4.1.5, el principio con posiciones y momentos; después, **Cline** 9.2.1 y 9.2.2, por arriba | El principio de la fase 2, con el doble de variables. La fase 8 empieza en este punto | No. En Goldstein, la 8.4 queda para la etapa 8, con la relatividad |
 | 51 | **Tong** 4.7, sólo las dos primeras páginas, hasta la ecuación de Hamilton–Jacobi | Lo mismo | Cuánto cambia la acción cuando se corre el punto de llegada, y cuándo se llega | No. Son dos páginas y sostienen la fase 9 |
 | 52 | **Goldstein** 8.6, principio de mínima acción | **Cline** 9.2.3, la acción abreviada | Una variación donde también cambia el tiempo. Con lo anterior fresco, se entiende qué queda fijo | No |
-| 53 | **Feynman I** 26, Óptica: el principio del tiempo mínimo; después, **Simmons** § 6, la braquistócrona, Fermat y los Bernoulli | Lo mismo | La luz también elige entre caminos. De ahí sacó Hamilton la idea de esta fase | Sí, si podés deducir la ley de la refracción buscando el camino más rápido |
+| 53 | **Feynman I** 26, Óptica: el principio del tiempo mínimo; después, **Simmons** § 6, la braquistócrona, Fermat y los Bernoulli | Lo mismo | La luz también elige entre caminos. De ahí sacó Hamilton la idea de esta fase | Feynman, sí, si podés deducir la ley de la refracción buscando el camino más rápido. El § 6, no: sus capas de aire son las del problema |
 
 **Por qué cambiás de libro.** Hasta acá las curvas comparadas empezaban y terminaban en los mismos puntos. Al final de esta fase eso deja de pedirse, y la fase 9 vive de ahí. Tong lo muestra en dos páginas. Feynman 26 se adelanta desde la etapa 7, porque es el mismo principio con luz en vez de masa.
 
@@ -1090,13 +1143,13 @@ A unos 3,6 cm: baja casi como la raíz de la masa. A media altura el edificio se
 
 ### Qué buscar
 
-**Lectura 48, las variables.** Escribí de qué variables depende cada función, en cada renglón. La mitad de los errores con Hamilton salen de derivar dejando fijo lo que no era.
+**Lectura 48, las variables.** Escribí de qué variables depende cada función, en cada renglón. La mitad de los errores con Hamilton salen de derivar dejando fijo lo que no era. **Ojo:** en todos los ejemplos, la función de Hamilton es la energía cinética más la potencial. En el problema no. Ahí van los seis pasos, y hay que despejar la velocidad de verdad.
 
 **Lectura 51, el punto de llegada.** Al mover el punto aparece una cantidad; al mover la hora, otra. Reconocelas: son el momento y, con signo cambiado, la función de Hamilton. **Ojo con las letras:** lo que Tong llama $W$ es la $S$ de Goldstein, de Cline y de Stewart.
 
 **Lectura 53, Feynman 26.** El título dice «tiempo mínimo». Preguntate si el camino de la luz es siempre el más rápido, y qué se puede asegurar.
 
-**Lectura 53, el § 6.** Seguí cómo un problema de una bolita se resuelve con una ley de la luz. Fijate qué pasa cuando las capas de aire se hacen infinitas.
+**Lectura 53, el § 6.** Seguí cómo un problema de una bolita se resuelve con una ley de la luz. Fijate qué queda igual al pasar de una capa de aire a otra, y qué pasa cuando las capas se hacen infinitas. Mide los ángulos desde la vertical.
 
 ### Problema 7. El espejismo en la ruta
 
@@ -1106,11 +1159,11 @@ Tus ojos están a 1,5 m del asfalto. El aire está a 30 °C desde los 10 cm de a
 
 $$n=1+\frac{0{,}079}{T},$$
 
-con $T$ en kelvin (sumá 273 a los grados). La luz va a $c/n$. Tomá $c=3{,}0\times10^8$ m/s y medí los ángulos desde la horizontal.
+con $T$ en kelvin (sumá 273 a los grados). La luz va a $c/n$. Tomá $c=3{,}0\times10^8$ m/s y medí los ángulos desde la horizontal. Para saber qué se ve en una dirección, seguí el rayo al revés, desde tu ojo: el camino es el mismo.
 
 1. La luz elige, entre las curvas $y(x)$ que unen dos puntos, una que hace estacionario su tiempo. Escribí ese tiempo como una integral en $x$ y tratá a $x$ como si fuera el tiempo de la mecánica. Encontrá el momento y la función de Hamilton. ¿Qué se conserva, por qué, y qué quiere decir en un dibujo del rayo?
 2. ¿Hasta qué ángulo por debajo del horizonte se ve el charco? Prolongá derecho la mirada hasta el asfalto: ¿a qué distancia parece empezar? Otro día, también con 30 °C arriba, empieza a 300 m. ¿A cuánto está el aire que toca el asfalto?
-3. Suponé que el aire cambia de golpe: 30 °C por encima de los 10 cm y 60 °C por debajo. ¿Cambia el ángulo? ¿Qué sí cambia?
+3. Suponé que el aire cambia de golpe: 30 °C por encima de los 10 cm y 60 °C por debajo. Donde la luz no puede seguir, vuelve como en un espejo. ¿Cambia el ángulo? ¿Qué sí cambia?
 4. Volvé a la capa que cambia de a poco. Dibujá, con la altura en un eje y el momento en el otro, los rayos que bajan hacia el asfalto. ¿Qué curva separa a los que vuelven de los que chocan? ¿Qué movimiento de la mecánica es igual a éste? ¿Qué forma tiene el rayo dentro de la capa?
 5. De frente, a 500 m, hay un camión con un faro a 1,5 m de altura. Te llega su luz por dos caminos. ¿Bajo qué ángulo ves el reflejo? ¿Cuál de los dos caminos es más lento, y por cuánto? ¿Es el del espejismo el camino más rápido, al menos entre los parecidos?
 
@@ -1246,7 +1299,7 @@ El índice crece hacia abajo y los rayos se curvan hacia abajo, como la Tierra. 
 | N.º | Con Goldstein | Sin Goldstein | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 54 | **Goldstein** 9.1–9.3: transformaciones canónicas, ejemplos, el oscilador | **Cline** 15.3: funciones generatrices, ejemplos, el oscilador | Qué cambios de coordenadas y momentos dejan en pie las ecuaciones de Hamilton | No |
-| 55 | **Goldstein** 9.4, el enfoque simpléctico | **Stewart** 4.2: los corchetes y la condición simpléctica | La misma condición escrita con una matriz. Es la que más lejos llega: vuelve en la etapa 15 | No |
+| 55 | **Goldstein** 9.4, el enfoque simpléctico | **Stewart** 4.2: los corchetes y la condición simpléctica; después, **Tong** 4.5.1, dos páginas: la misma condición, puesta a prueba en un cambio concreto | La misma condición escrita con una matriz. Es la que más lejos llega: vuelve en la etapa 15 | No |
 | 56 | **Goldstein** 9.5, corchetes de Poisson | **Tong** 4.3, antes de 4.3.1 | Una operación que no depende de las variables elegidas. En la etapa 6 se vuelve un conmutador | No |
 | 57 | **Goldstein** 9.6 y 9.7: transformaciones infinitesimales, conservación, momento angular | **Stewart** 4.3; después, **Tong** 4.3.1, la parte del momento angular | Simetría y conservación, otra vez, en una línea. El momento angular genera los giros | No |
 | 58 | **Goldstein** 9.8, grupos de simetría | **Tong** 4.3.1, la parte del vector de Runge–Lenz | Por qué el vector de la lectura 19 no era una casualidad | Sí. Los grupos vuelven con calma en la etapa 10 |
@@ -1259,6 +1312,12 @@ El índice crece hacia abajo y los rayos se curvan hacia abajo, como la Tierra. 
 ### Qué buscar
 
 **Lectura 54, las generatrices.** Las cuatro clases no son cuatro teorías: son la misma, con distinta elección de variables. Seguí una sola hasta el final y deducí otra por tu cuenta.
+
+**Lectura 55, repetir un paso.** Esto no está en los libros de la etapa. Si aplicás $n$ veces una matriz de dos por dos, cada autovector queda multiplicado por $\lambda^n$. El producto de los dos autovalores es el determinante. Cuando vale 1 hay dos casos, y un borde entre ellos:
+
+- **Si son $e^{\pm i\phi}$,** la matriz es un giro visto en otros ejes, y nada crece. Es un resorte mirado cada medio segundo.
+- **Si son reales y distintos,** uno pasa de 1 en tamaño y casi todo crece. Es un péndulo parado de cabeza.
+- **En el borde** los dos valen 1, o los dos −1. Salvo que la matriz sólo multiplique por ese número, casi todo crece de a poco.
 
 **Lectura 57, el generador.** Compará con el teorema de Noether de la fase 2. ¿Qué hace acá el papel del generador?
 
@@ -1305,6 +1364,12 @@ Repetir una matriz muchas veces es fácil en la dirección de sus autovectores. 
 
 </details>
 
+<details><summary>Pista 4</summary>
+
+La suma de los dos autovalores es la suma de la diagonal de la matriz. Si su producto es 1 y ninguno pasa de tamaño 1, ¿entre qué valores puede estar esa suma?
+
+</details>
+
 <details><summary>Solución completa</summary>
 
 **En corto.** Fino sí, y parejo sí, pero no las dos cosas a la vez: el producto del semiancho por el semiángulo no baja de 1 mm·mrad. Ninguno de los dos aparatos puede existir. La fila sirve si $d<2f$. Con 1 m el haz no pasa de 4,3 mm; con 2,5 m se multiplica por 4 en cada repetición.
@@ -1317,7 +1382,7 @@ Las dos tienen determinante 1, y el de un producto es el producto: **toda fila t
 
 No es casualidad. $x$ y $p_x\approx p_0x'$ son una coordenada y su momento. Sin rozamiento, lo que pasa entre la entrada y la salida es un movimiento de Hamilton, o sea una transformación canónica. En una pareja, la condición simpléctica $M^{\mathsf T}JM=J$ dice justo $\det M=1$. Es el teorema de Liouville, para cualquier campo que se invente.
 
-**2. A 0,1 mm.** Se puede. Una elipse con semiancho $A$ y semiángulo $B$ entra en un rectángulo, y su área es a lo sumo $\pi AB$; vale justo eso si tiene los ejes derechos. Entonces
+**2. A 0,1 mm.** Se puede. Una elipse con semiancho $A$ y semiángulo $B$ entra en un rectángulo, y su área es a lo sumo $\pi AB$; vale justo eso si tiene los ejes derechos. Inclinada es $x=A\cos u$, $x'=B\sin(u+\delta)$, y su área es $\pi AB\cos\delta$. Entonces
 
 $$AB\ge1\ \text{mm·mrad}\quad\Rightarrow\quad B\ge\mathbf{10\ mrad}.$$
 
@@ -1347,7 +1412,7 @@ La condición es $\mathbf{d<2f}=2$ m. En vertical el signo de $f$ se invierte, y
 
 $$M=\begin{pmatrix}-1&3\\-1&2\end{pmatrix},\quad M^2=\begin{pmatrix}-2&3\\-1&1\end{pmatrix},\quad M^3=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}.$$
 
-A las tres repeticiones el haz es el mismo, dado vuelta. Alcanza con mirar tres. Si a un lugar se llega con $x\to\alpha x+\beta x'$, el semiancho ahí es $\sqrt{(2\alpha)^2+(0{,}5\beta)^2}$. Entre dos lentes todo va derecho y el semiancho es mayor en alguna punta, así que alcanza con mirar en las lentes:
+A las tres repeticiones el haz es el mismo, dado vuelta. Alcanza con mirar tres. Si a un lugar se llega con $x\to\alpha x+\beta x'$, el semiancho ahí es $\sqrt{(2\alpha)^2+(0{,}5\beta)^2}$: en el borde del haz, $x=2\cos u$ y $x'=0{,}5\sin u$, y ésa es la amplitud de la suma. Entre dos lentes todo va derecho y el semiancho es mayor en alguna punta, así que alcanza con mirar en las lentes:
 
 | Repetición | Horizontal, en la 1.ª lente | En la 2.ª | Vertical, en la 1.ª lente | En la 2.ª |
 |---|---|---|---|---|
@@ -1368,6 +1433,8 @@ Un cuidado más: con lentes imperfectas, que no son lineales, el área se conser
 **Qué se dejó afuera.** El largo de las lentes, que las partículas no tienen todas la misma energía y que se repelen. Los ángulos son de milésimas: confundir el ángulo con su seno cambia menos de una parte en diez mil.
 
 **Control.** Un programa multiplicó las matrices en las dos direcciones, midió el semiancho cada centímetro durante tres repeticiones, 4,27 y 4,03 mm como máximo, y siguió cinco con $d=2{,}5$ m. Los autovalores salieron aparte. Ninguna persona experta revisó esta solución.
+
+**Para practicar, de un curso real.** Optativo, en inglés. MIT 8.223, [hoja 4](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223iap17_pset4/): el n.º 38 (b) y (c), decidir si un cambio es canónico y hallar su generatriz; y el n.º 39, una masa en una cuerda que se enrosca, donde la función de Hamilton no es la de siempre. [Solución](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223_iap17_pset4_sol_pdf/), págs. 7 a 9; rehicimos las cuentas y no le encontramos errores. Su corchete tiene el signo contrario al de Stewart y Tong: ahí $[p,q]=1$.
 
 </details>
 
@@ -1410,11 +1477,11 @@ Existe: intercambiar $(x,p_x)$ con $(y,p_y)$ cumple la condición simpléctica. 
 | 60 | **Goldstein** 10.1 y 10.2: ecuación de Hamilton–Jacobi, el oscilador | **Cline** 15.4, hasta 15.4.2 | Buscar las variables en las que no se mueve nada. La acción de la fase 7 resulta ser la respuesta | No |
 | 61 | **Goldstein** 10.3 y 10.4: función característica, separación de variables | **Cline** 15.4.3, con los ejemplos 15.12 a 15.14 | Cuándo una ecuación en derivadas parciales se parte en varias ordinarias | No |
 | 62 | **Goldstein** 10.5, coordenadas ignorables y Kepler | **Cline**, el ejemplo 15.15; después, **Stewart** 4.5 | Kepler otra vez, para probar el método donde ya sabés el resultado | No |
-| 63 | **Goldstein** 10.6, variables acción-ángulo con un grado de libertad | **Cline** 15.5.1, hasta el final del oscilador; después, **Tong** 4.5.3 | Un área en el espacio de fases da la frecuencia | No |
-| 64 | **Goldstein** 10.7, variables acción-ángulo en sistemas separables | **Cline** 15.5.1, el resto; después, **Tong** 4.5.2 | Lo mismo con varias frecuencias. Es lo que la etapa 4 va a perturbar | No |
+| 63 | **Goldstein** 10.6, variables acción-ángulo con un grado de libertad | **Cline** 15.5.1, hasta el final del oscilador; después, **Tong** 4.5.3; después, **Stewart** 4.6, hasta «Multiple Variables», págs. 83 a 87 | Un área en el espacio de fases da la frecuencia | No |
+| 64 | **Goldstein** 10.7, variables acción-ángulo en sistemas separables | **Stewart** 4.6, de «Multiple Variables» a «Kepler Problem Example», págs. 87 y 88; después, **Tong** 4.5.2 | Lo mismo con varias frecuencias. Es lo que la etapa 4 va a perturbar | No |
 | 65 | **Goldstein** 10.8, Kepler con variables acción-ángulo | **Tong** 4.5.4 | Por qué la órbita de Kepler se cierra: sus frecuencias coinciden | Las integrales, sí. Leé el planteo y el resultado |
 
-**Por qué no cambiás de libro.** Es un solo argumento, de punta a punta, y toda su matemática ya apareció. Sin Goldstein, Stewart rehace Kepler en la lectura 62, y Tong entra en las tres últimas: la 65 se lee sólo ahí.
+**Por qué no cambiás de libro.** Es un solo argumento, de punta a punta, y toda su matemática ya apareció. Sin Goldstein, Stewart entra en la lectura 62, donde rehace Kepler, y Tong en la 63. En las dos últimas ya no está Cline.
 
 **Para ir más a fondo.** El capítulo 4 de Gelfand y Fomin cuenta el recorrido de las fases 7 a 9 como matemática pura. Muestra qué era física y qué valía para cualquier funcional.
 
@@ -1422,13 +1489,19 @@ Existe: intercambiar $(x,p_x)$ con $(y,p_y)$ cumple la condición simpléctica. 
 
 **Lectura 60, la incógnita.** Es una función de las coordenadas y del tiempo. Relacionala con la lectura 51: es la acción, vista como función del punto de llegada. **Ojo con los nombres:** «función característica» de Goldstein, Cline y Stewart es, en Tong, «función principal».
 
-**Lectura 63, el área.** Dibujá la curva cerrada en el espacio de fases y sombreá el área. Después seguí cómo una derivada de esa área da el período, sin resolver el movimiento.
+**Lecturas 61 y 62, dos erratas de Cline.** En el ejemplo 15.12, ecuación (A), va $(\nabla S)^2$, el cuadrado de las derivadas primeras, y no $\nabla^2S$. En el 15.15, en la segunda fórmula de la página 398, va $U(r)-E$ y no $U(r)+E$.
 
-**Lectura 64, cuándo se repite.** Ni Cline ni Tong lo dicen ahí. El movimiento se repite sólo si los cocientes entre las frecuencias son fracciones. Si no, vuelve a pasar tan cerca como quieras de donde estuvo, sin repetirse.
+**Lectura 63, el área.** Dibujá la curva cerrada en el espacio de fases y sombreá el área. Después seguí cómo una derivada de esa área da el período, sin resolver el movimiento. Stewart lo hace con un gráfico, para el péndulo. En Cline, a (15.128) le falta un signo menos.
+
+**Lectura 64, cuándo se repite.** Stewart lo dice en una línea, con dos resortes. El movimiento se repite sólo si los cocientes entre las frecuencias son fracciones. Si no, vuelve a pasar tan cerca como quieras de donde estuvo, sin repetirse.
 
 **Lectura 65, las órbitas cerradas.** Al final, Tong dice que sólo el potencial $1/r$ las da. Falta el resorte, que también las cierra todas.
 
-**Ojo con un $2\pi$.** Cline y Tong dividen el área por $2\pi$, y la derivada da la frecuencia angular $\omega$. Goldstein y Stewart no dividen, y les da la cantidad de vueltas por segundo. Stewart, encima, la llama $\omega$. Si comparás dos libros, esa es la diferencia.
+**Ojo con un $2\pi$.** Si el área se divide por $2\pi$, derivar la energía respecto de ella da la frecuencia angular, $\omega$. Si no se divide, da las vueltas por segundo, $\nu=\omega/2\pi$.
+
+- **Tong** divide.
+- **Stewart** no. Y lo que llama $\omega$ es el **ángulo**, no una frecuencia. Goldstein tampoco divide, pero eso es de memoria.
+- **Cline** divide en la parte que leés. En el resto de 15.5.1, que no se pide, deja de hacerlo y se equivoca: en (15.141) escribe $\partial H/\partial J=2\pi\omega$, y va $\omega/2\pi$.
 
 ### Problema 9. El cubito de hielo en el tazón
 
@@ -1500,7 +1573,7 @@ $$p_r=\pm\sqrt{(1+r^2)\left(2E-\frac{l^2}{r^2}-r^2\right)}.$$
 
 Es una curva cerrada, más empinada del lado de adentro. Sea $J(E,l)$ su área.
 
-*El tiempo.* A $l$ fijo, si la energía sube en $dE$, el borde de la curva se corre $dp_r=dE\,/\,(\partial H/\partial p_r)=dE/\dot r$. Al sumar alrededor, $dJ=dE\oint dr/\dot r$: **el área del anillo dividida por $dE$ es el tiempo de ida y vuelta**.
+*El tiempo.* A $l$ fijo, si la energía sube en $dE$, el borde de la curva se corre $dp_r=dE\,/\,(\partial H/\partial p_r)=dE/\dot r$. Al sumar alrededor, $dJ=dE\oint dr/\dot r$: **el área del anillo dividida por $dE$ es el tiempo de ida y vuelta**. Los extremos también se corren, pero ahí $p_r=0$ y lo que falta es mucho más chico que $dE$, como muestra Tong. Su cuenta usa $p=m\dot q$. Acá la «masa» cambia con $r$, y por eso conviene hacerla así.
 
 *El giro.* A $E$ fija, el mismo argumento da $dp_r=-dl\,\dot\varphi/\dot r$, y entonces $-\partial J/\partial l$ es el ángulo que gira en una ida y vuelta.
 
@@ -1551,6 +1624,8 @@ $$\omega_r=\sqrt{\frac gR}\,\frac2{\sqrt{1+r_0^2/R^2}},\qquad\frac{\omega_r}{\om
 **Qué se dejó afuera.** Un hielo roza un poco: va perdiendo altura, el cociente se acerca a 2 y la flor se vuelve elipse. Que se derrita no importa, si suelta el agua sin empujarse: la masa no aparece.
 
 **Control.** Un programa siguió al cubito en tres dimensiones, con la fuerza del tazón, sin usar $r$ y $\varphi$: 0,570 s y 219,7° por vaivén, igual que las áreas. Las velocidades del punto 2 y los casi círculos coinciden también. Ninguna persona experta revisó esta solución.
+
+**Para practicar, de un curso real.** Optativo, en inglés. Princeton, Ph205, [hoja 5](https://kirkmcd.princeton.edu/examples/ph205set5.pdf), n.º 3, pág. 4 del archivo: el punto 5, en un cono en vez de un tazón. Es más sencillo, porque la «masa» del vaivén no cambia con el lugar. Solución, págs. 16 y 17; rehicimos la cuenta y no le encontramos errores.
 
 </details>
 

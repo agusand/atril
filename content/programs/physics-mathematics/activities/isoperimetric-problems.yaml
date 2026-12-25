@@ -9,6 +9,7 @@ objectives:
   - Explicar por qué ahí el multiplicador es un número y no una función.
   - Contar cómo se llega a la curva de largo dado que encierra más área.
 motivation: Elegir la mejor curva cuando hay una condición que cumplir.
+instructions: '**Si ya la habías leído,** lo nuevo son dos páginas de Cline. Son gratis, en inglés, y para los dos caminos. El problema de la fase las usa.'
 resources:
   - edition: simmons-differential-equations/third-english
     parts: [s68]
@@ -16,5 +17,8 @@ resources:
     attention:
       - { note: 'El multiplicador es un número, no una función.' }
       - { note: 'Preguntate por qué, y comparalo con los multiplicadores de la mecánica, que vienen enseguida.' }
+  - edition: cline-variational-principles/third
+    parts: [ch05-s9-2]
+    note: 'Después, 5.9.2, con los ejemplos 5.8 y 5.9, dos páginas: una cadena que cuelga y la reina Dido.'
 concepts:
   - { concept: variational-constraints, treatments: [applied] }

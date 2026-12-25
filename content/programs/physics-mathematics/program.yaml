@@ -469,18 +469,18 @@ route:
         |---|---|---|
         | Qué es | *Classical Mechanics*, 3.ª edición, en papel | *Variational Principles in Classical Mechanics*, de Douglas Cline, 3.ª edición. [Se baja gratis](http://classicalmechanics.lib.rochester.edu/) de la Universidad de Rochester |
         | Cómo es | Denso y preciso. Una sola voz, que vuelve en las etapas 4 y 8 | Más llano, con muchos ejemplos resueltos y dibujos |
-        | Qué lo completa | Dos páginas de Tong, gratis, en la lectura sobre el punto de llegada | Tong y Stewart, también gratis, donde Cline pasa rápido: sobre todo en las fases 4 y 8 |
+        | Qué lo completa | Gratis: unas cinco páginas de Cline en la fase 2 y dos de Tong en la lectura sobre el punto de llegada | Tong y Stewart, también gratis, donde Cline pasa rápido: sobre todo en las fases 4, 8 y 9. Y cinco páginas de Georgi en la 6 |
         | Qué se pierde | — | La posición de un planeta según la hora (3.8) y la demostración de cuáles son las órbitas que siempre se cierran (3.6). Ningún problema las pide |
 
-        **Si vas a comprar un solo libro, que sea Goldstein.** Ningún otro de los que se leen en papel llega a esta mecánica: Simmons le dedica un apéndice. Pero la etapa se hace entera sin él, y los problemas se resuelven igual por los dos caminos. Los tres gratuitos están en inglés.
+        **Si vas a comprar un solo libro, que sea Goldstein.** Ningún otro de los que se leen en papel llega a esta mecánica: Simmons le dedica un apéndice. Pero la etapa se hace entera sin él, y los problemas se resuelven igual por los dos caminos. Los cuatro gratuitos están en inglés.
 
         **La mecánica se lee despacio.** Diez páginas pueden ser una buena sesión. Si una cuenta te frena, marcala, leé el resultado y seguí.
 
         **Qué viene después.** La etapa 3 vuelve a Marsden–Tromba, en 4.3, y sigue con electricidad y magnetismo. No pide comprar ningún libro. Goldstein no se terminó: los capítulos 11 y 12 van en la etapa 4, y el 7 y el 13, en la 8. Sin Goldstein, la etapa 4 ya dice qué leer gratis; la 8 lo va a decir cuando se escriban sus fases.
       resources:
         - edition: cline-variational-principles/third
-          parts: [ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10, ch02-s11, ch04-s5, ch05-s7-1, ch05-s7-2, ch05-s7-3, ch06-s3, ch06-s4, ch06-s5-1, ch06-s5-2, ch06-s5-3, ch06-s5-4, ch06-s6, ch06-s8, ch06-s9, ch06-s11, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch07-s7, ch07-s8, ch07-s9, ch07-s10, ch07-s11, ch08-s2, ch08-s3, ch08-s5, ch08-s6, ch09-s2-1, ch09-s2-2, ch09-s2-3, ch10-s4, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch11-s6, ch11-s7, ch11-s8-1, ch11-s8-2, ch11-s8-3, ch11-s8-4, ch11-s10, ch11-s11, ch11-s12, ch11-s13, ch12-s2, ch12-s3, ch12-s4, ch12-s5, ch12-s7, ch12-s8, ch12-s10, ch12-s11, ch13-s2, ch13-s3, ch13-s4, ch13-s5, ch13-s6, ch13-s7, ch13-s8, ch13-s10, ch13-s11, ch13-s12, ch13-s13, ch13-s14, ch13-s15, ch13-s17, ch13-s20-1, ch13-s21, ch13-s22, ch13-s23, ch14-s6-1, ch14-s6-2, ch14-s6-3, ch14-s6-4, ch14-s6-5, ch14-s6-6, ch14-s7, ch14-s9, ch14-s11, ch15-s3, ch15-s4-1, ch15-s4-2, ch15-s4-3, ch15-s5-1, ch15-ex15, app-d-s2-1, app-d-s2-2, app-d-s2-3, app-d-s2-4]
-          note: Gratis. El hilo, si no tenés Goldstein.
+          parts: [ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10, ch02-s11, ch04-s5, ch05-s2, ch05-s6, ch05-s7-1, ch05-s7-2, ch05-s7-3, ch05-s9-2, ch06-s3, ch06-s4, ch06-s5-1, ch06-s5-2, ch06-s5-3, ch06-s5-4, ch06-s6, ch06-s8, ch06-s9, ch06-s11, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch07-s7, ch07-s8, ch07-s9, ch07-s10, ch07-s11, ch08-s2, ch08-s3, ch08-s4-1, ch08-s5, ch08-s6, ch09-s2-1, ch09-s2-2, ch09-s2-3, ch10-s4, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch11-s6, ch11-s7, ch11-s8-1, ch11-s8-2, ch11-s8-3, ch11-s8-4, ch11-s10, ch11-s11, ch11-s12, ch11-s13, ch12-s2, ch12-s3, ch12-s4, ch12-s5, ch12-s7, ch12-s8, ch12-s10, ch12-s11, ch13-s2, ch13-s3, ch13-s4, ch13-s5, ch13-s6, ch13-s7, ch13-s8, ch13-s10, ch13-s11, ch13-s12, ch13-s13, ch13-s14, ch13-s15, ch13-s17, ch13-s20-1, ch13-s21, ch13-s22, ch13-s23, ch14-s6-1, ch14-s6-2, ch14-s6-3, ch14-s6-4, ch14-s6-5, ch14-s6-6, ch14-s7, ch14-s9, ch14-s11, ch15-s3, ch15-s4-1, ch15-s4-2, ch15-s4-3, ch15-s5-1, ch15-ex15, app-d-s2-1, app-d-s2-2, app-d-s2-3, app-d-s2-4]
+          note: Gratis. El hilo, si no tenés Goldstein. Unas páginas de la fase 2 son para los dos caminos.
         - edition: goldstein-classical-mechanics/third
           parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch01-s5, ch01-s6, ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch03-s6, ch03-s7, ch03-s8, ch03-s9, ch03-s10, ch03-s11, ch03-s12, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s6, ch04-s7, ch04-s8, ch04-s9, ch04-s10, ch05-s1, ch05-s2, ch05-s3, ch05-s4, ch05-s5, ch05-s6, ch05-s7, ch05-s8, ch05-s9, ch06-s1, ch06-s2, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch08-s1, ch08-s2, ch08-s3, ch08-s5, ch08-s6, ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch09-s7, ch09-s8, ch09-s9, ch10-s1, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch10-s6, ch10-s7, ch10-s8, ch13-s7]
           role: alternative
@@ -492,14 +492,17 @@ route:
           parts: [s06, s66, s67, s68, ch12-appendix-b]
           note: El cálculo de variaciones.
         - edition: tong-classical-dynamics/online
-          parts: [ch02-s1, ch03-s6-4, ch04-s1-5, ch04-s2, ch04-s3, ch04-s3-1, ch04-s5-2, ch04-s5-3, ch04-s5-4, ch04-s7]
+          parts: [ch02-s1, ch03-s6-4, ch04-s1-5, ch04-s2, ch04-s3, ch04-s3-1, ch04-s5-1, ch04-s5-2, ch04-s5-3, ch04-s5-4, ch04-s7]
           note: Gratis. La lectura sobre el punto de llegada, para los dos caminos. Sin Goldstein, además, partes de las fases 2, 5, 7, 8 y 9.
         - edition: apostol-calculus-2/second
           parts: [ch01-s1, ch01-s2, ch01-s3, ch01-s4, ch01-s5, ch01-s6, ch01-s7, ch01-s8, ch01-s11, ch01-s12, ch01-projections, ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s10, ch02-s11, ch02-matrix-product, ch03, ch04, ch05]
           note: Matrices y autovalores.
         - edition: stewart-classical-mechanics-notes/mit-2014
-          parts: [ch02-s1, ch04-s2, ch04-s3, ch04-s5]
-          note: 'Gratis. Sólo sin Goldstein: los giros como matrices, las transformaciones canónicas y Kepler, en las fases 4, 8 y 9.'
+          parts: [ch02-s1, ch04-s2, ch04-s3, ch04-s5, ch04-s6]
+          note: 'Gratis. Sólo sin Goldstein: los giros como matrices, las transformaciones canónicas, Kepler y las frecuencias, en las fases 4, 8 y 9.'
+        - edition: georgi-physics-of-waves/mit-2016
+          parts: [ch03-s5]
+          note: 'Gratis. Sólo sin Goldstein: dos masas con rozamiento y una fuerza que se repite, en la fase 6.'
         - edition: feynman-lectures-1/english
           parts: [ch26]
           note: La luz que elige el camino más rápido.
@@ -698,7 +701,7 @@ route:
             - Decir qué tienen que cumplir dos frecuencias para que una órbita se cierre.
           steps:
             - activity: physics.hamilton-jacobi-equation
-              note: '**Por qué no cambiás de libro.** Es un solo argumento, de punta a punta, y toda su matemática ya apareció. Sin Goldstein, Stewart rehace Kepler después de Cline, y Tong entra en las tres últimas: Kepler con variables acción-ángulo se lee sólo ahí.'
+              note: '**Por qué no cambiás de libro.** Es un solo argumento, de punta a punta, y toda su matemática ya apareció. Sin Goldstein, Stewart y Tong completan a Cline desde Kepler, y en las dos últimas lecturas ocupan su lugar.'
             - activity: physics.separation-of-variables
             - activity: physics.kepler-with-hamilton-jacobi
             - activity: physics.action-angle-with-one-frequency
@@ -722,9 +725,15 @@ route:
         - reviewer: Agente revisor del contenido de la etapa
           reviewedOn: "2026-12-25"
           note: Leyó los puntos de las lecturas y de las fases, con Cline, Tong y Stewart abiertos y los otros libros de memoria. Pidió catorce correcciones, sobre todo en el camino gratis. No es una persona experta, y no volvió a leer lo corregido.
+        - reviewer: Agente que hizo de estudiante, fases 1 a 5
+          reviewedOn: "2026-12-25"
+          note: Resolvió los cinco problemas por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. No es una persona experta y no volvió a leer lo que se corrigió después.
+        - reviewer: Agente que hizo de estudiante, fases 6 a 9
+          reviewedOn: "2026-12-25"
+          note: Lo mismo con los otros cuatro.
       verification:
         status: unverified
-        note: 'Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden, las pistas de «Mirá bien» y lo que se puede saltear salen de títulos y de conocimiento general, salvo en las lecturas de la unidad de principios variacionales. Falta mirar con el libro abierto: que Goldstein 4.3 use determinantes y 4.6, autovalores; que Goldstein 4.6 se lea sin 4.5, y 8.5 y 8.6 sin 8.4; que Simmons § 67 muestre dónde se pasa de la integral al integrando, y que el § 68 use un multiplicador constante; que el apéndice B de Simmons llegue a las ecuaciones de Lagrange; que Goldstein 8.6 se siga con sólo Tong 4.7 antes; que en Goldstein 1.5 la disipación se lea sola; que Feynman I, 26 se lea sin 25 ni 27; que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que se saltea, y el capítulo 20 de Feynman I del repaso, que se eligió por el título. De Cline se leyó el texto por arriba, sin rehacer las cuentas. Goldstein quizá no divida por $2\pi$ en 10.6: es de memoria. Lo que hay que saber al terminar cada lectura lo escribió una IA, con Cline, Tong y Stewart abiertos; para Goldstein y los otros libros en papel sale de conocimiento general. Otra IA leyó esos puntos con los tres abiertos: odd/research/review-stage-2-content.md. Lo que se corrigió después no lo leyó nadie más. **Nadie comprobó** que esos puntos salgan también de Goldstein y de los otros libros en papel, ni qué dice Feynman I, 26 del espejismo.'
+        note: 'Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden, las pistas de «Mirá bien» y lo que se puede saltear salen de títulos y de conocimiento general, salvo en las lecturas de la unidad de principios variacionales. Falta mirar con el libro abierto: que Goldstein 4.3 use determinantes y 4.6, autovalores; que Goldstein 4.6 se lea sin 4.5, y 8.5 y 8.6 sin 8.4; que Simmons § 67 muestre dónde se pasa de la integral al integrando, y que el § 68 use un multiplicador constante, aunque ahora Cline 5.2, 5.6 y 5.9.2 lo dan; que el apéndice B de Simmons llegue a las ecuaciones de Lagrange; que Goldstein 8.6 se siga con sólo Tong 4.7 antes; que en Goldstein 1.5 la disipación se lea sola; que Feynman I, 26 se lea sin 25 ni 27; que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que se saltea, y el capítulo 20 de Feynman I del repaso, que se eligió por el título. Dos IA hicieron de estudiantes por el camino gratis y resolvieron los nueve problemas. Qué necesita cada uno, quién lo enseña y cómo se sabe está en docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md, «La prueba de los cierres». De Marsden–Tromba, Apostol II y los § 66 a 68 de Simmons consta el índice o que un curso los usa: nadie los abrió. Goldstein quizá no divida por $2\pi$ en 10.6: es de memoria. Lo que hay que saber al terminar cada lectura lo escribió una IA, con Cline, Tong y Stewart abiertos; para Goldstein y los otros libros en papel sale de conocimiento general. Otra IA leyó esos puntos con los tres abiertos: odd/research/review-stage-2-content.md. Lo que se corrigió después no lo leyó nadie más. **Nadie comprobó** que esos puntos salgan también de Goldstein y de los otros libros en papel, ni qué dice Feynman I, 26 del espejismo.'
     - id: fields-and-fourier
       title: Campos, potenciales y Fourier
       summary: Electromagnetismo hasta Maxwell. Teoremas integrales, derivadas parciales, Green.

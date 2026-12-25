@@ -8,18 +8,22 @@ objectives:
   - Decir qué cantidades hacen falta para tener estas variables con varios grados de libertad.
   - Explicar por qué un movimiento puede no repetirse nunca aunque cada una de sus partes vaya y vuelva.
 motivation: Lo mismo con varias frecuencias. Es lo que la etapa 4 va a perturbar.
-instructions: '**Si vas con Goldstein,** en lugar de Cline y Tong leé 10.7, variables acción-ángulo en sistemas separables.'
+instructions: |
+  **Si vas con Goldstein,** en lugar de Stewart y Tong leé 10.7, variables acción-ángulo en sistemas separables.
+
+  **Si ya la habías leído con Cline,** acá va ahora Stewart. En el resto de 15.5.1, Cline deja de dividir por $2\pi$ y se equivoca en (15.141).
 resources:
-  - edition: cline-variational-principles/third
-    parts: [ch15-s5-1]
-    note: 15.5.1, el resto.
+  - edition: stewart-classical-mechanics-notes/mit-2014
+    parts: [ch04-s6]
+    note: '4.6, de «Multiple Variables» a «Kepler Problem Example», págs. 87 y 88.'
+    attention:
+      - { note: 'En una línea, con dos resortes, dice cuándo se repite el movimiento: sólo si los cocientes entre las frecuencias son fracciones.' }
+      - { note: 'Si no lo son, vuelve a pasar tan cerca como quieras de donde estuvo, sin repetirse.' }
   - edition: tong-classical-dynamics/online
     parts: [ch04-s5-2]
     note: Después, 4.5.2.
-    attention:
-      - { note: 'Ni esta sección ni la de Cline dicen cuándo se repite el movimiento. Se repite sólo si los cocientes entre las frecuencias son fracciones. Si no, vuelve a pasar tan cerca como quieras de donde estuvo, sin repetirse.' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch10-s7]
     role: alternative
 prerequisites:
-  - { target: activity:physics.action-angle-with-one-frequency, relation: review, note: 'De Cline 15.5.1 leíste hasta el final del oscilador. Ahora, el resto.' }
+  - { target: activity:physics.action-angle-with-one-frequency, relation: review, note: 'De Stewart 4.6 leíste hasta «Multiple Variables». Ahora, lo que sigue.' }

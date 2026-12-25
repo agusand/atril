@@ -10,7 +10,12 @@ objectives:
   - Decir cómo avanza el ángulo que la acompaña, aunque el movimiento no sea parejo.
   - Decir qué se le pide a un movimiento para poder usar estas variables.
 motivation: Un área en el espacio de fases da la frecuencia.
-instructions: '**Si vas con Goldstein,** en lugar de Cline y Tong leé 10.6, variables acción-ángulo con un grado de libertad.'
+instructions: |
+  **Si vas con Goldstein,** en lugar de Cline, Tong y Stewart leé 10.6, variables acción-ángulo con un grado de libertad.
+
+  **Si ya la habías leído,** lo nuevo es Stewart, y el aviso que sigue: el que había estaba mal.
+
+  **Ojo con un $2\pi$.** Si el área se divide por $2\pi$, derivar la energía respecto de ella da la frecuencia angular, $\omega$. Si no se divide, da las vueltas por segundo, $\nu=\omega/2\pi$. Cline, en esta parte, y Tong dividen. Stewart no, y lo que llama $\omega$ es el ángulo, no una frecuencia. Goldstein tampoco divide, pero eso es de memoria.
 resources:
   - edition: cline-variational-principles/third
     parts: [ch15-s5-1]
@@ -18,10 +23,12 @@ resources:
     attention:
       - { note: Dibujá la curva cerrada en el espacio de fases y sombreá el área. }
       - { note: 'Después seguí cómo una derivada de esa área da el período, sin resolver el movimiento.' }
-      - { note: '**Ojo con un $2\pi$.** Cline y Tong dividen el área por $2\pi$, y la derivada da la frecuencia angular $\omega$. Goldstein y Stewart no dividen, y les da la cantidad de vueltas por segundo. Stewart, encima, la llama $\omega$. Si comparás dos libros, esa es la diferencia.' }
   - edition: tong-classical-dynamics/online
     parts: [ch04-s5-3]
     note: Después, 4.5.3.
+  - edition: stewart-classical-mechanics-notes/mit-2014
+    parts: [ch04-s6]
+    note: 'Después, 4.6, hasta «Multiple Variables», págs. 83 a 87: la frecuencia del péndulo, sacada de un gráfico.'
   - edition: goldstein-classical-mechanics/third
     parts: [ch10-s6]
     role: alternative

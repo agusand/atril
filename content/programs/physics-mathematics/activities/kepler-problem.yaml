@@ -8,12 +8,18 @@ objectives:
   - Decir qué cónica corresponde a cada energía, y qué hace el momento angular con la forma.
   - Señalar en la solución el foco, el punto más cercano y la excentricidad.
   - Decir qué fija el eje mayor de una órbita atada, y qué no influye en él.
+  - Decir qué le hace a una órbita un cambio chico de velocidad en un punto, y cuándo se nota.
 motivation: Kepler por tercera vez, ahora desde el potencial efectivo.
-instructions: '**Si vas con Goldstein,** en lugar de Cline leé 3.7 y 3.8: el problema de Kepler y su movimiento en el tiempo.'
+instructions: |
+  **Si vas con Goldstein,** en lugar de Cline leé 3.7 y 3.8: el problema de Kepler y su movimiento en el tiempo.
+
+  **Un empujón chico** (es nuevo, si ya la habías leído). La velocidad en un punto decide el tamaño de la órbita, y el tamaño decide el período. Si en ese punto la velocidad cambia un poco, la órbita nueva vuelve a pasar por ahí, pero tarda otro tiempo. La diferencia se suma en cada vuelta. ¿Cuándo se empieza a notar?
 resources:
   - edition: cline-variational-principles/third
     parts: [ch11-s8-1, ch11-s8-2, ch11-s8-3]
     note: '11.8, hasta 11.8.3: el problema de Kepler.'
+    attention:
+      - { parts: [ch11-s8-2], note: 'Lo que decide la velocidad en un punto es (11.74). El período sale de (11.71).' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch03-s7, ch03-s8]
     role: alternative

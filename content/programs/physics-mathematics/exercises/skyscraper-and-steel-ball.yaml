@@ -29,6 +29,7 @@ hints:
   - Elegí como coordenadas lo que se mueve la punta del edificio y lo que se aparta la bola **respecto de él**. ¿Cuál de las energías se complica, y cuál se simplifica?
   - 'Buscá soluciones que lleven todas el ritmo del viento, con amplitudes complejas. Medí todo en unidades del edificio: su ritmo propio, su masa y lo que cede ante una fuerza quieta.'
   - 'El cuadrado de la amplitud tiene la forma $\dfrac{P+c^2Q}{R+c^2S}$. ¿Cuándo no depende de $c$? Ayuda mirar los dos extremos: sin rozamiento y con la bola trabada.'
+  - 'Al cambiar el ritmo propio de la bola, uno de esos dos casos empeora y el otro mejora. ¿Cuándo es lo menos malo posible el peor de los dos? Para el punto 4 no hacen falta muchas cuentas: hacelas cerca de los ritmos propios, los dos del sistema sin rozamiento y el que queda con la bola trabada.'
 solution:
   answer: 'A la bola le conviene ser un poco más lenta que el edificio: 7,14 s, con cables de 12,7 m. En los dos ritmos que no dependen del rozamiento, el edificio se mueve 5 cm. Con el amortiguador flojo hay ritmos en que llega a 13 cm; con el duro, a 15. Uno intermedio lo deja en 5.'
   reasoning: |
@@ -38,7 +39,7 @@ solution:
 
     $$T=\tfrac12M\dot x^2+\tfrac12m(\dot x+\dot y)^2,\qquad V=\tfrac12Kx^2+\tfrac12\frac{mg}\ell y^2,\qquad\mathcal F=\tfrac12c\dot y^2.$$
 
-    Con $\kappa=mg/\ell$ salen
+    El viento empuja sólo al edificio. Si se corre $y$ y no $x$, no trabaja: por eso $F_0\cos\omega t$ va únicamente en la ecuación de $x$. Con $\kappa=mg/\ell$, y restando una ecuación de la otra, quedan
 
     $$M\ddot x+Kx=\kappa y+c\dot y+F_0\cos\omega t,\qquad m(\ddot x+\ddot y)+c\dot y+\kappa y=0.$$
 
@@ -105,6 +106,8 @@ solution:
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-6-9.md
     note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: lo que se dice de un tercer amortiguador, en los puntos 4 y 5.'
 criteria:
   - { description: la energía cinética de la bola con la velocidad vista desde el suelo }
@@ -126,6 +129,9 @@ reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+  - reviewer: Agente que hizo de estudiante, fases 6 a 9
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: por qué el viento va en una sola ecuación, y la pista 4.'
 verification:
   status: unverified
-  note: 'El edificio y la bola son inventados y verosímiles. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'El edificio y la bola son inventados y verosímiles. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

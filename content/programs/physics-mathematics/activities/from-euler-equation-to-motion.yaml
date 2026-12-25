@@ -8,7 +8,7 @@ objectives:
   - Decir qué integral es estacionaria en el movimiento de una partícula con energía potencial, y con qué movimientos se la compara.
   - Pasar de esa integral a la ley de Newton.
   - Decir qué ventaja tiene una ley que no nombra coordenadas.
-motivation: 'El puente: la ecuación de Euler, aplicada a un movimiento. Es corto.'
+motivation: 'El puente: la ecuación de Euler, aplicada a un movimiento. Son unas doce páginas.'
 resources:
   - edition: simmons-differential-equations/third-english
     parts: [ch12-appendix-b]

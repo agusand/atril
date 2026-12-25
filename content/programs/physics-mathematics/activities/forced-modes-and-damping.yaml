@@ -8,17 +8,29 @@ objectives:
   - Decir cómo entra en las ecuaciones un rozamiento proporcional a las velocidades.
   - Decir cerca de qué ritmos responde mucho un sistema con varios modos y poco rozamiento, y qué decide cuánto se despierta cada modo.
   - Decir qué se puede hacer cuando el rozamiento no deja separar los modos.
+  - Escribir las amplitudes de dos masas con rozamiento, empujadas con un solo ritmo.
 motivation: La resonancia, ahora con más de un modo. Es lo que usa el problema.
-instructions: '**Si vas con Goldstein,** en lugar de Cline leé 6.5, vibraciones forzadas y disipación.'
+instructions: |
+  **Si vas con Goldstein,** en lugar de Cline y Georgi leé 6.5, vibraciones forzadas y disipación. Si te queda corto, Georgi 3.5, cinco páginas.
+
+  **Si ya la habías leído,** lo nuevo es Georgi. El problema de la fase lo usa.
 resources:
   - edition: cline-variational-principles/third
     parts: [ch10-s4, ch14-s11]
     note: El ejemplo 10.1, al final de 10.4; después, 14.11, modos con rozamiento.
     attention:
       - { note: Fijate qué se le pide al rozamiento para que cada modo siga por su cuenta. }
-      - { parts: [ch14-s11], note: 'Cuando los modos no se separan, Cline manda a resolver con números. Si la fuerza lleva un solo ritmo, no hace falta: probá con lo que ya hiciste para un solo oscilador empujado.' }
+      - { parts: [ch14-s11], note: 'Cuando los modos no se separan, Cline manda a resolver con números. Si la fuerza lleva un solo ritmo, no hace falta: mirá Georgi.' }
+  - edition: georgi-physics-of-waves/mit-2016
+    parts: [ch03-s5]
+    note: 'Después, 3.5, cinco páginas: dos osciladores con rozamiento y una fuerza que se repite.'
+    attention:
+      - { note: 'De (3.131) a (3.133) está la respuesta, para cualquier rozamiento proporcional a las velocidades. Es lo de un solo oscilador, con matrices en lugar de números.' }
+    skippable:
+      - { note: 'De la (3.135) a la (3.139).' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch06-s5]
     role: alternative
 prerequisites:
   - { target: activity:physics.dissipation-function, relation: review, note: 'De 10.4 leíste la función de disipación. Ahora, el ejemplo del final.' }
+  - { target: activity:physics.normal-modes-with-matrices, relation: review, note: 'Las matrices de Georgi, 3.1 a 3.3, en la etapa 1.' }

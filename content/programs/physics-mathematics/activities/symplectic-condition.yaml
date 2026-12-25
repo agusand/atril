@@ -8,12 +8,25 @@ objectives:
   - Escribir todas las ecuaciones de Hamilton en un solo renglón, con una matriz, y decir qué hace esa matriz.
   - Enunciar la condición simpléctica, y decir de dónde salen los números de la matriz que se pone a prueba.
   - Decir qué le pide la condición a un solo par de variables, y cómo se lee cuando hay varios.
+  - Decidir, con los autovalores de una matriz de determinante 1, si repetirla mantiene todo acotado.
 motivation: 'La misma condición escrita con una matriz. Es la que más lejos llega: vuelve en la etapa 15.'
-instructions: '**Si vas con Goldstein,** en lugar de Stewart leé 9.4, el enfoque simpléctico.'
+instructions: |
+  **Si vas con Goldstein,** en lugar de Stewart y Tong leé 9.4, el enfoque simpléctico.
+
+  **Si ya la habías leído,** lo nuevo es Tong 4.5.1 y lo que sigue. El problema de la fase usa las dos cosas.
+
+  **Repetir un paso.** Esto no está en los libros de la etapa. Si aplicás $n$ veces una matriz de dos por dos, cada autovector queda multiplicado por $\lambda^n$. El producto de los dos autovalores es el determinante. Cuando vale 1 hay dos casos, y un borde entre ellos:
+
+  - **Si son $e^{\pm i\phi}$,** la matriz es un giro visto en otros ejes, y nada crece. Es un resorte mirado cada medio segundo.
+  - **Si son reales y distintos,** uno pasa de 1 en tamaño y casi todo crece. Es un péndulo parado de cabeza.
+  - **En el borde** los dos valen 1, o los dos −1. Salvo que la matriz sólo multiplique por ese número, casi todo crece de a poco.
 resources:
   - edition: stewart-classical-mechanics-notes/mit-2014
     parts: [ch04-s2]
     note: '4.2: los corchetes y la condición simpléctica.'
+  - edition: tong-classical-dynamics/online
+    parts: [ch04-s5-1]
+    note: 'Después, 4.5.1, dos páginas: la misma condición, puesta a prueba en un cambio concreto.'
   - edition: goldstein-classical-mechanics/third
     parts: [ch09-s4]
     role: alternative

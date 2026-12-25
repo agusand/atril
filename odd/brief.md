@@ -2411,3 +2411,7 @@ Dale, ahi le pedi, no dejemos de cubrir todos los temas
 <!-- L30 On the installed version 269aef0 | 2026-12-25 -->
 
 La parte de la biblioteca se re cuelga, esta poco performante
+
+<!-- L31 Whether to install the fast library alone, over the installed version, as soon as it passes its tests | 2026-12-25 -->
+
+si

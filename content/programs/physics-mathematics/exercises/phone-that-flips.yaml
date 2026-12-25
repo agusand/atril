@@ -29,6 +29,7 @@ hints:
   - Ordená los tres momentos de inercia de menor a mayor. Después escribí las ecuaciones de Euler para un giro casi puro alrededor de uno cualquiera, con las otras dos componentes chicas.
   - 'Si dos cantidades chicas se alimentan una a la otra, derivá una vez más y quedate con una sola. Importa un signo: ¿el del oscilador o el contrario?'
   - En el instante de salida, una de las dos componentes chicas vale cero. ¿Qué combinación de $e^{\Lambda t}$ y $e^{-\Lambda t}$ arranca así? ¿Qué parte del error es la que crece?
+  - 'Mirá el dibujo de las curvas que recorre $\mathbf L$ visto desde el cuerpo; en Cline está en 13.21. Alejarse de un eje y acercarse al opuesto son el mismo camino, recorrido al revés. ¿Cuánto tarda cada mitad?'
 solution:
   answer: 'El ancho es el eje del medio, y girar alrededor de él es inestable: en cada vuelta la parte que crece se multiplica por unas 130. Un error de 1° ya es enorme después de una vuelta. Con las monedas el eje principal se corre 6,3°: aunque lo tires perfecto, ya le erraste.'
   reasoning: |
@@ -91,11 +92,18 @@ solution:
     **Qué se dejó afuera.** El aire, y que un teléfono real tiene la batería y las cámaras: sus ejes no son exactamente los de los bordes. Con las monedas viste cuánto importa eso.
 
     **Control.** Se integraron las ecuaciones de Euler completas y la posición en el espacio, con espesor y sin él. De ahí salen los 65°, los 38°, las 2,2 vueltas y la vuelta y media con monedas.
+
+    **Para practicar, de un curso real.** Optativos, en inglés, del curso Ph205 de Princeton.
+
+    - [Hoja 9](https://kirkmcd.princeton.edu/examples/ph205set9.pdf), n.º 3(a), pág. 4 del archivo: una moneda que se bambolea en el aire, ¿cuándo no se da vuelta nunca? Es corto. Solución, pág. 16; no le encontramos errores.
+    - [Hoja 10](https://kirkmcd.princeton.edu/examples/ph205set10.pdf), n.º 5, págs. 9 y 10: el movimiento exacto de un eje a su opuesto, que acá sólo estimamos. El enunciado ya muestra el resultado. Solución, págs. 27 y 28, con dos subíndices mal en el medio: en (78), el segundo término lleva $I_2^2I_3$; en (79), a la izquierda va $I_3-I_1$. Lo que sigue está bien.
   verification:
     status: unverified
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-1-5.md
     note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: las dos maneras de leer el error, en el punto 3, y una frase del 5. En esa frase, la revisión y la cuenta rehecha difieren en menos de un grado. La pregunta de «para ir más lejos» es posterior: la propuso otra IA, y las dos integraron las ecuaciones de Euler por separado. Dieron lo mismo: 6,3° de error en la primera vuelta y 90° a las 14,5.'
 criteria:
   - { description: 'los productos de inercia anulados con un argumento de simetría, y no olvidados' }
@@ -118,6 +126,9 @@ reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: 'Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. Pidió corregir las respuestas que acepta el punto 3 y una frase del 5 antes de usar el problema. Ya conocía por el encargo los números que se aceptan en el punto 2: ahí confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: la pista 4.'
 verification:
   status: unverified
-  note: 'El teléfono es inventado y verosímil. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'El teléfono es inventado y verosímil. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

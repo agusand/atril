@@ -9,7 +9,7 @@ time: 'Entre 4 y 6 horas. Se puede hacer en varias sentadas; hay un buen corte d
 statement: |
   En un galpón, un carro corre por un riel recto y horizontal pegado al techo. De él cuelga una carga de 2 toneladas. Desde el carro hasta el centro de la carga hay 10 m de cable.
 
-  Carro y carga vienen juntos a 2 m/s: la carga cuelga vertical, sin hamacarse. Hay que detenerse con la carga quieta, justo debajo del carro. Un motor obliga al carro a moverse como diga el programa, tire lo que tire la carga.
+  Carro y carga vienen juntos a 2 m/s: la carga cuelga vertical, sin hamacarse. Hay que detenerse con la carga quieta, justo debajo del carro. Un motor obliga al carro a moverse como diga el programa, tire lo que tire la carga. Cuando el freno aparece o desaparece, la aceleración del carro cambia de golpe; el ángulo de la carga y lo rápido que ese ángulo cambia, no.
 
   Tratá la carga como un punto y el cable como una barra sin peso que no se estira. Todo ocurre en el plano vertical del riel, sin aire. Tomá $g=9{,}8\ \mathrm{m/s^2}$.
 
@@ -49,7 +49,7 @@ solution:
 
     El vaivén dura $T=2\pi/\omega\approx6{,}35$ s.
 
-    **2. De golpe.** El carro queda quieto y la carga sigue a 2 m/s. Se conserva su energía: sube $v^2/2g\approx0{,}204$ m, así que $1-\cos\theta=0{,}0204$ y $\theta\approx$ **11,6°**. Se adelanta $\ell\sin\theta\approx2{,}0$ m.
+    **2. De golpe.** El carro queda quieto y la carga sigue a 2 m/s: el cable está vertical y no puede frenarla. Desde ahí se conserva su energía: sube $v^2/2g\approx0{,}204$ m, así que $1-\cos\theta=0{,}0204$ y $\theta\approx$ **11,6°**. Se adelanta $\ell\sin\theta\approx2{,}0$ m.
 
     **3. Frenada pareja.** Si dura $t_f$, $a=v/t_f$. La carga arranca en $\theta=0$, quieta respecto del carro:
 
@@ -71,9 +71,11 @@ solution:
 
     $$\int a(t)\cos\omega t\,dt=\int a(t)\sin\omega t\,dt=0.$$
 
+    Cada instante de freno deja una hamaca chica, y lo que queda al final es la suma. Las dos integrales piden que esa suma sea cero.
+
     *¿Se puede en menos?* No, con este freno y ángulos chicos. Contá el tiempo desde la mitad de la maniobra. Lo que más ayuda a anular la integral del coseno es frenar en las dos puntas, donde el coseno es más chico. Si dura menos de 4,17 s, ni así alcanza: queda positiva.
 
-    *Con 11 m.* La frecuencia verdadera es $\omega'\approx0{,}944\ \mathrm{s^{-1}}$ y los tiempos ya no calzan.
+    *Con 11 m.* La frecuencia verdadera es $\omega'\approx0{,}944\ \mathrm{s^{-1}}$ y los tiempos ya no calzan. Para la pareja sirve la fórmula del punto 3. Dos toques de 1 s, separados de comienzo a comienzo por $\Delta=3{,}17$ s, dejan $\dfrac{4a}g\left|\sin\dfrac{\omega'\cdot1\ \text{s}}2\,\cos\dfrac{\omega'\Delta}2\right|$.
 
     | Manera | Duración | Queda hamacándose |
     |---|---|---|
@@ -89,11 +91,15 @@ solution:
     **Qué se dejó afuera.** Usar $\sin\theta\approx\theta$: con 5,6°, el vaivén se alarga $\theta^2/16$, seis partes en diez mil. El cable real pesa y se estira, y el aire frena un poco.
 
     **Control.** Un programa integró la ecuación completa, sin ángulos chicos: quedan 0,002° en la frenada pareja y 0,009° con los dos toques. Con 11 m, los valores de la tabla. También sumó el trabajo del cable: $-2{,}00$ J por kilo, o sea $-4\,000$ J.
+
+    **Para practicar, de un curso real.** Optativo, en inglés. MIT 8.223, [hoja 2](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223iap17_pset2/), n.º 16: el regulador de bolas de la etapa 1, ahora sin nombrar una sola fuerza de las varillas. [Solución](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223_iap17_pset2_sol_pdf/), págs. 4 y 5. Rehicimos la cuenta y no le encontramos errores.
   verification:
     status: unverified
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-1-5.md
     note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: el argumento sobre si se puede tardar menos, en el punto 4, y la respuesta de «para ir más lejos».'
 criteria:
   - { description: 'el movimiento del carro tratado como dato, no como otra incógnita' }
@@ -117,6 +123,9 @@ reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: que los ángulos no saltan cuando el freno aparece, en el enunciado; la fórmula de los 11 m y dos frases de la solución.'
 verification:
   status: unverified
-  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

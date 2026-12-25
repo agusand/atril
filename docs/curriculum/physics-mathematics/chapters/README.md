@@ -6,12 +6,25 @@ Varios libros están en papel y quien arma el programa no puede abrirlos. Una **
 |---|---|---|
 | [King, *Vibrations and Waves*](king-vibrations-and-waves.md) | 8 | Capítulos 1 a 8 |
 | [Apostol, *Calculus I*](apostol-calculus-1.md) | 21 | Las secciones que pide la etapa 1 |
-| [Simmons, *Differential Equations*](simmons-differential-equations.md) | 21 | Los § que pide la etapa 1 |
+| [Simmons, *Differential Equations*](simmons-differential-equations.md) | 25 | Los § que piden las etapas 1 y 2 |
 | [Feynman, *Lectures* I](feynman-lectures-1.md) | 31 | Capítulos 1 a 25 y 47 a 52 |
 | [Dourmashkin, *Classical Mechanics*](dourmashkin-classical-mechanics.md) | 30 | El libro entero, gratis |
 | [Kleppner y Kolenkow, *An Introduction to Mechanics*](kleppner-kolenkow-mechanics.md) | 14 | Los catorce capítulos |
-| [Georgi, *The Physics of Waves*](georgi-physics-of-waves.md) | 9 | Lo que se suma a King, y problemas de MIT 8.03 |
+| [Georgi, *The Physics of Waves*](georgi-physics-of-waves.md) | 10 | Lo que se suma a King, problemas de MIT 8.03, y la 3.5 para la etapa 2 |
 | [Problemas de MIT 8.012](mit-8-012-problems.md) | 18 | Los que conviene usar, con sus soluciones y los errores que tienen |
+
+**Etapa 2.** Acá la unidad es la sección o la lectura, no el capítulo.
+
+| Libro | Partes que cubre | Certeza |
+|---|---|---|
+| [Cline, *Variational Principles*](cline-variational-principles.md) | Lo que pide la etapa por el camino gratis, y **sus erratas** | *abierto* |
+| [Tong, *Classical Dynamics*](tong-classical-dynamics.md) | Las secciones que pide la etapa | *abierto* |
+| [Stewart, notas de MIT 8.09](stewart-8-09-notes.md) | 2.1 y el capítulo 4 | *abierto* |
+| [OpenStax, *Cálculo volumen 3*](openstax-calculo-volumen-3.md) | El respaldo en castellano de Marsden–Tromba | *abierto* |
+| [Goldstein, *Classical Mechanics*](goldstein-classical-mechanics.md) | Las secciones que pide la etapa | *curso* e *índice* |
+| [Marsden y Tromba, *Vector Calculus*](marsden-tromba-vector-calculus.md) | Las secciones que pide la etapa | *curso* y *reseña* |
+| [Apostol, *Calculus II*](apostol-calculus-2.md) | Capítulos 1 a 5 | *curso* hasta el 2; después, casi nada |
+| [Problemas de MIT 8.223 y Princeton Ph205](mit-8-223-princeton-ph205-problems.md) | Seis para poner al lado de los nuestros, y sus errores | *abierto* |
 
 ## La regla
 

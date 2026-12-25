@@ -14,15 +14,15 @@ statement: |
   | Radio de la Tierra | 6 371 km |
   | $GM$ de la Tierra | $3{,}986\times10^5\ \mathrm{km^3/s^2}$ |
   | Velocidad de la Tierra alrededor del Sol, en un círculo | 29,8 km/s |
-  | Velocidad del asteroide alrededor del Sol, donde se cruza con la Tierra | 35 km/s |
+  | Velocidad del asteroide alrededor del Sol, donde se cruza con la Tierra, sin contar lo que ella lo acelera | 35 km/s |
 
   Cuenta como golpe que toque la superficie; no cuentes la atmósfera. Cerca de la Tierra, ignorá al Sol. Usá 1 año $=3{,}156\times10^7$ s.
 
   1. Son dos cuerpos, y los dos se mueven. ¿Por qué podés seguir uno solo, y en una sola dimensión? Dibujá la energía potencial efectiva y decí qué finales son posibles.
   2. ¿Pega? Si pega, ¿a qué velocidad?
   3. ¿Hasta qué distancia de la línea recta al centro hay peligro? Al principio sólo se sabía que esa línea cruzaría en algún lugar de un disco de 50 000 km de radio con la Tierra en el centro, y todos sus puntos eran igual de probables. ¿Cuál era la probabilidad de golpe? ¿Y si viniera a 5 km/s?
-  4. Volvé a los 7 500 km. No se sabe **de qué lado** del centro pasa la línea. ¿Cuánto hay que correrla, en una dirección elegida de antemano, para estar seguros de que no pega? ¿Cuánto alcanzaría si se supiera el lado?
-  5. El asteroide pasa por ese cruce en cada vuelta alrededor del Sol. Una nave puede empujarlo ahí, hacia adelante, una cantidad entera de vueltas antes del golpe. ¿Qué cambio de velocidad hace falta para correr la línea lo que pediste primero en el punto 4? Hacelo para una vuelta antes y para cinco. Compará con enterarse 30 días antes y empujarlo de costado a la línea por la que llega, vista desde la Tierra. Ignorá lo que la Tierra le haga en las vueltas anteriores.
+  4. Volvé a los 7 500 km. Ahora se conoce esa distancia y nada más: la línea puede pasar por **cualquier punto** de un círculo de 7 500 km alrededor del centro. ¿Cuánto hay que correrla, en una dirección elegida de antemano, para estar seguros de que no pega? ¿Cuánto alcanzaría si se supiera por dónde pasa y se pudiera elegir hacia dónde correrla?
+  5. El asteroide pasa por ese cruce en cada vuelta alrededor del Sol. Una nave puede empujarlo ahí, hacia adelante, una cantidad entera de vueltas antes del golpe. Si después llega al cruce antes o más tarde, a la hora de la cita está un poco adelante o un poco atrás sobre su propio camino: eso es lo que corre la línea. ¿Qué cambio de velocidad hace falta para correr la línea lo que pediste primero en el punto 4? Hacelo para una vuelta antes y para cinco. Compará con enterarse 30 días antes y empujarlo de costado a la línea por la que llega, vista desde la Tierra; en esos 30 días, tomá que el corrimiento es el cambio de velocidad por el tiempo. Ignorá lo que la Tierra le haga en las vueltas anteriores.
 prerequisites:
   - { target: activity:physics.two-bodies-and-effective-potential, relation: strict, note: La reducción de dos cuerpos a uno y el potencial efectivo. }
   - { target: activity:physics.kepler-problem, relation: strict, note: El problema de Kepler. }
@@ -34,7 +34,7 @@ hints:
   - 'Un empujón a lo largo del movimiento no cambia el lugar por donde pasa: vuelve al mismo punto. ¿Qué cambia, entonces?'
   - 'Llegar tarde corre al asteroide hacia atrás sobre su propio camino. Visto desde la Tierra, parte de ese corrimiento va a lo largo de la línea de llegada y no sirve. Dibujá el triángulo de las tres velocidades: 35, 29,8 y 15.'
 solution:
-  answer: 'Pega, a 18,7 km/s: la Tierra lo atrae y dobla su camino. Hay peligro hasta 7 950 km. Para estar seguros sin saber el lado hay que correr la línea 15 450 km. Alcanza con unos 8 mm/s diez años antes, 4 cm/s dos años antes, o 6 m/s un mes antes.'
+  answer: 'Pega, a 18,7 km/s: la Tierra lo atrae y dobla su camino. Hay peligro hasta 7 950 km. Para estar seguros sin saber por dónde pasa hay que correr la línea 15 450 km. Alcanza con unos 8 mm/s diez años antes, 4 cm/s dos años antes, o 6 m/s un mes antes.'
   reasoning: |
     **1. De dos a uno.** Sin otras fuerzas, el centro de masa va parejo, y la separación $\mathbf r$ se mueve como un solo cuerpo. Un asteroide chico no mueve a la Tierra, así que $\mathbf r$ es su posición vista desde ella. El momento angular se conserva: el movimiento queda en un plano y el ángulo se elimina. Por kilo de asteroide, con velocidad lejana $u$ y parámetro de impacto $b$,
 
@@ -64,7 +64,7 @@ solution:
 
     $$s=7\,500+7\,950\approx\mathbf{15\,450\ km}.$$
 
-    Conociendo el lado alcanzaría con $7\,950-7\,500\approx$ **450 km**. Saber de qué lado pasa vale por un factor 34. Por eso, antes de empujar, se mide.
+    Sabiendo por dónde pasa, alcanzaría con correrla hacia afuera $7\,950-7\,500\approx$ **450 km**. Saberlo vale por un factor 34. Por eso, antes de empujar, se mide.
 
     **5. El empujón.** *La órbita.* La energía alrededor del Sol, por kilo, es $\tfrac12V^2-GM_\odot/\rho=-GM_\odot/2a$. En el cruce, $\rho$ es la distancia de la Tierra al Sol, y $GM_\odot=V_T^2\rho$. Entonces
 
@@ -88,7 +88,7 @@ solution:
     | Una vuelta antes, 2,05 años | 4,2 cm/s |
     | 30 días antes, de costado a la línea de llegada | 6,0 m/s |
 
-    En 30 días casi va derecho: el corrimiento es $\Delta v\,t$, y $15\,450\ \text{km}/30\ \text{días}\approx6{,}0$ m/s. La primera fila es más lenta que una hormiga.
+    En 30 días casi va derecho: el corrimiento es $\Delta v\,t$, y $15\,450\ \text{km}/30\ \text{días}\approx6{,}0$ m/s. Siguiendo los dos caminos alrededor del Sol con un programa, el corrimiento es un 2 % menor. La primera fila es más lenta que una hormiga.
 
     **Qué se dejó afuera.** El Sol durante el encuentro, que dura unos días. Los otros planetas, y los pasos anteriores cerca de la Tierra. La atmósfera agranda el blanco en unos 100 km, menos del 2 %.
 
@@ -98,6 +98,8 @@ solution:
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-1-5.md
     note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: qué quiere decir «de costado» en el punto 5, las respuestas que acepta ese punto y la última cuenta de «para ir más lejos».'
 criteria:
   - { description: 'el dibujo de la energía efectiva con los dos finales, y por qué no hay un tercero' }
@@ -105,20 +107,24 @@ criteria:
   - { description: 'la probabilidad como cociente de áreas, no de radios' }
   - { description: que empujar hacia adelante hace llegar más tarde }
   - { description: dicho qué parte del atraso sirve }
-  - { description: 'En los 30 días, también está bien haber empujado en otra dirección, si contaste qué parte sirve. A lo largo de su propio movimiento sirve $\sin57{,}6°$ y hacen falta 7,1 m/s. De costado a su propio movimiento, dentro del plano de las órbitas, sirve sólo $\cos57{,}6°\approx0{,}54$: unos 11 m/s. Si diste además lo que hace falta conociendo el lado, son 34 veces menos: unos 0,25 mm/s cinco vueltas antes.' }
+  - { description: 'En los 30 días, también está bien haber empujado en otra dirección, si contaste qué parte sirve. A lo largo de su propio movimiento sirve $\sin57{,}6°$ y hacen falta 7,1 m/s. De costado a su propio movimiento, dentro del plano de las órbitas, sirve sólo $\cos57{,}6°\approx0{,}54$: unos 11 m/s. Si diste además lo que hace falta sabiendo por dónde pasa, son 34 veces menos: unos 0,25 mm/s cinco vueltas antes.' }
   - { description: 'Si usaste $3\,\Delta V\,t$, es la cuenta para una órbita casi circular. Ésta no lo es: a la misma distancia del Sol va más rápido que la Tierra. El orden de magnitud queda bien; falta un factor 2.' }
+  - { description: 'Si en el punto 4 pensaste que sólo podía pasar de un lado o del opuesto, corriéndola en ángulo recto a esa dirección alcanza con unos 2 630 km. Está bien pensado, pero el enunciado pide cubrir todo el círculo.' }
 frequentMistakes:
   - Comparar 7 500 con 6 371 y decir que pasa.
   - Usar 35 km/s dentro del encuentro con la Tierra.
   - Creer que el empujón corre el lugar del cruce.
-  - Tomar 450 km sin haber visto que el lado no se conoce.
+  - Tomar 450 km sin haber visto que no se sabe por dónde pasa.
 further:
   question: El asteroide mide 100 m y tiene 3 000 kg por metro cúbico. Una nave de 600 kg lo choca a 6 km/s y queda incrustada. ¿Cuánto le cambia la velocidad? ¿Cuántos años antes tendría que llegar?
-  answer: 'Le cambia 2,3 mm/s. Para correr la línea 15 450 km harían falta 18,5 vueltas. Tienen que ser enteras: 19 vueltas, unos **39 años**. Conociendo el lado, alcanzaría con hacerlo una vuelta antes. En un choque real, además, salta material hacia atrás, y eso empuja más que la nave sola.'
+  answer: 'Le cambia 2,3 mm/s. Para correr la línea 15 450 km harían falta 18,5 vueltas. Tienen que ser enteras: 19 vueltas, unos **39 años**. Sabiendo por dónde pasa la línea, alcanzaría con hacerlo una vuelta antes. En un choque real, además, salta material hacia atrás, y eso empuja más que la nave sola.'
 reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: 'Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. Pidió corregir el punto 5, en el enunciado y en las respuestas que acepta, antes de usar el problema. Ya conocía por el encargo un factor del punto 5: ahí confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: los puntos 4 y 5 del enunciado y lo que acepta el punto 4.'
 verification:
   status: unverified
-  note: 'Los datos de la Tierra y del Sol están citados de memoria. El asteroide es inventado y verosímil. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'Los datos de la Tierra y del Sol están citados de memoria. El asteroide es inventado y verosímil. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

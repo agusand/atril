@@ -33,6 +33,7 @@ hints:
   - Agarrá la caja y hacé los dos giros. Después de cada uno, anotá hacia dónde apunta cada eje, en términos de $X$, $Y$ y $Z$. ¿Qué lugar ocupan esas tres listas en la matriz?
   - El eje de un giro es lo que el giro no mueve. Y el ángulo tiene que poder leerse en algo que no dependa de los ejes elegidos.
   - 'Mientras gira parejo alrededor de un eje, la mira mantiene siempre el mismo ángulo con él: dibuja un cono. Para el Sol, compará el ángulo del Sol con el eje y el de la mira con el eje.'
+  - 'Para girar un vector alrededor de un eje cualquiera, partilo en dos. Lo que va a lo largo del eje no cambia. Lo perpendicular gira en su plano, y con un cuarto de vuelta termina en $\mathbf n\times\mathbf v$. Sirve también para saber hacia qué lado es un giro.'
 solution:
   answer: 'Sí: un solo giro de 104,5° alrededor de un eje inclinado, en vez de 150° en dos partes. En el otro orden, la mira termina a 60° del blanco. La manera del manual cruza justo por el Sol; el giro único lo esquiva por 32° y el más corto, por 44°.'
   reasoning: |
@@ -57,15 +58,17 @@ solution:
 
     $$1+2\cos\varphi=\tfrac12\quad\Rightarrow\quad\cos\varphi=-\tfrac14,\qquad\varphi\approx\mathbf{104{,}5°}.$$
 
+    *Sin la traza.* Los otros dos autovalores son $e^{\pm i\varphi}$. De $\det(R-\lambda)=0$, sacando el factor $\lambda-1$, queda $\lambda^2+\tfrac12\lambda+1=0$: la parte real es $-\tfrac14$.
+
     El eje es el autovector de autovalor 1. De $R\mathbf n=\mathbf n$: la primera fila da $-n_y=n_x$, y la tercera, $\tfrac{\sqrt3}2n_x=\tfrac12n_z$. Entonces
 
     $$\mathbf n=\frac{(1;\ -1;\ \sqrt3)}{\sqrt5}\approx(0{,}447;\ -0{,}447;\ 0{,}775).$$
 
     El sentido es el de la mano derecha alrededor de $\mathbf n$. *Control:* la mira final tiene que quedar del lado de $\mathbf n\times X=(0;\ 0{,}775;\ 0{,}447)$, y su producto escalar con ella es positivo. Es menos que los 150° del manual.
 
-    **3. Sólo la mira.** Las dos direcciones de la mira, $X$ y $(0;\ 0{,}5;\ 0{,}866)$, son perpendiculares. El giro más corto es de **90°**, alrededor de la perpendicular a las dos: $(0;\ -0{,}866;\ 0{,}5)$.
+    **3. Sólo la mira.** Las dos direcciones de la mira, $X$ y $(0;\ 0{,}5;\ 0{,}866)$, son perpendiculares. El giro más corto es de **90°**, alrededor de la perpendicular a las dos: $(0;\ -0{,}866;\ 0{,}5)$. Con cualquier otro eje la mira dibuja un cono y hay que girar más. Si el cono se abre un ángulo $\beta$, llevarla 90° pide $\sin45°=\sin\beta\,\sin(\varphi/2)$.
 
-    El telescopio mira al mismo lugar, pero queda girado sobre su propia línea de mira. La $y$ termina en $(-0{,}5;\ 0{,}75;\ -0{,}433)$, en lugar de en $-X$. El producto escalar entre las dos es 0,5: le faltan **60°** alrededor de la mira. Una dirección se fija con dos números; una posición completa, con tres.
+    El telescopio mira al mismo lugar, pero queda girado sobre su propia línea de mira. Para girar la $y$, partila en dos: lo que va a lo largo del eje no cambia, y lo perpendicular, con un cuarto de vuelta, va a $\mathbf n\times\mathbf y$. Termina en $(-0{,}5;\ 0{,}75;\ -0{,}433)$, en lugar de en $-X$. El producto escalar entre las dos es 0,5: le faltan **60°** alrededor de la mira. Una dirección se fija con dos números; una posición completa, con tres.
 
     *El Sol.*
 
@@ -88,7 +91,7 @@ solution:
 
     La resta da $\omega^2d$ hacia el eje. No es una fuerza sobre el tornillo: es lo que cuesta describir algo quieto desde un sistema que gira.
 
-    **5. Correcciones chicas.** Un giro chico es $1+\varepsilon A$, y el producto de dos es $1+\alpha A+\beta B+\alpha\beta AB$. Cambiar el orden cambia sólo el último término. La diferencia es $\alpha\beta(AB-BA)$: un giro de ángulo $\alpha\beta$ alrededor del **tercer** eje, la mira. Con $\alpha=\beta=0{,}1°=1{,}75\times10^{-3}$, vale $3{,}0\times10^{-6}$ radianes, **0,6 segundos de arco**.
+    **5. Correcciones chicas.** Un giro chico es $1+\varepsilon A$, y el producto de dos es $1+\alpha A+\beta B+\alpha\beta AB$. Cambiar el orden cambia sólo el último término. (Cada giro trae además un término con su ángulo al cuadrado, del mismo tamaño, pero es igual en los dos órdenes.) La diferencia es $\alpha\beta(AB-BA)$: un giro de ángulo $\alpha\beta$ alrededor del **tercer** eje, la mira. Con $\alpha=\beta=0{,}1°=1{,}75\times10^{-3}$, vale $3{,}0\times10^{-6}$ radianes, **0,6 segundos de arco**.
 
     Como es alrededor de la mira, casi no cambia hacia dónde apunta: la imagen rota apenas. La mira difiere recién en el orden siguiente, menos de una milésima de segundo de arco. Con giros de 1° la diferencia es cien veces mayor, un minuto de arco. Con 90° y 60° ya viste lo que pasa.
 
@@ -98,6 +101,8 @@ solution:
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-1-5.md
     note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: la respuesta de «para ir más lejos».'
 criteria:
   - { description: 'la matriz controlada con las dos condiciones, no sólo con el determinante' }
@@ -118,6 +123,9 @@ reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: el ángulo sin la traza, por qué el giro más corto es ése, cómo se gira la $y$, una frase del punto 5 y la pista 4.'
 verification:
   status: unverified
-  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

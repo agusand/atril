@@ -60,7 +60,7 @@ solution:
 
     Es una curva cerrada, más empinada del lado de adentro. Sea $J(E,l)$ su área.
 
-    *El tiempo.* A $l$ fijo, si la energía sube en $dE$, el borde de la curva se corre $dp_r=dE\,/\,(\partial H/\partial p_r)=dE/\dot r$. Al sumar alrededor, $dJ=dE\oint dr/\dot r$: **el área del anillo dividida por $dE$ es el tiempo de ida y vuelta**.
+    *El tiempo.* A $l$ fijo, si la energía sube en $dE$, el borde de la curva se corre $dp_r=dE\,/\,(\partial H/\partial p_r)=dE/\dot r$. Al sumar alrededor, $dJ=dE\oint dr/\dot r$: **el área del anillo dividida por $dE$ es el tiempo de ida y vuelta**. Los extremos también se corren, pero ahí $p_r=0$ y lo que falta es mucho más chico que $dE$, como muestra Tong. Su cuenta usa $p=m\dot q$. Acá la «masa» cambia con $r$, y por eso conviene hacerla así.
 
     *El giro.* A $E$ fija, el mismo argumento da $dp_r=-dl\,\dot\varphi/\dot r$, y entonces $-\partial J/\partial l$ es el ángulo que gira en una ida y vuelta.
 
@@ -111,11 +111,15 @@ solution:
     **Qué se dejó afuera.** Un hielo roza un poco: va perdiendo altura, el cociente se acerca a 2 y la flor se vuelve elipse. Que se derrita no importa, si suelta el agua sin empujarse: la masa no aparece.
 
     **Control.** Un programa siguió al cubito en tres dimensiones, con la fuerza del tazón, sin usar $r$ y $\varphi$: 0,570 s y 219,7° por vaivén, igual que las áreas. Las velocidades del punto 2 y los casi círculos coinciden también.
+
+    **Para practicar, de un curso real.** Optativo, en inglés. Princeton, Ph205, [hoja 5](https://kirkmcd.princeton.edu/examples/ph205set5.pdf), n.º 3, pág. 4 del archivo: el punto 5, en un cono en vez de un tazón. Es más sencillo, porque la «masa» del vaivén no cambia con el lugar. Solución, págs. 16 y 17; rehicimos la cuenta y no le encontramos errores.
   verification:
     status: unverified
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-6-9.md
     note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Lo que se corrigió después de esa revisión no lo leyó nadie más: una frase de «para ir más lejos», sobre el tazón que se cierra.'
 criteria:
   - { description: la subida y la bajada metidas en la energía cinética }
@@ -138,6 +142,9 @@ reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros. No volvió a leer lo que se corrigió después.
+  - reviewer: Agente que hizo de estudiante, fases 6 a 9
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: por qué no cuentan los extremos, en el punto 3.'
 verification:
   status: unverified
-  note: 'Los datos son valores elegidos para el problema, no mediciones. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'Los datos son valores elegidos para el problema, no mediciones. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

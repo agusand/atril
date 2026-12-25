@@ -30,6 +30,7 @@ hints:
   - La cantidad de movimiento hacia el costado es casi $p_0x'$, con $p_0$ la que lleva hacia adelante. ¿Qué par de variables forman entonces $x$ y $x'$?
   - Un área puede quedar igual con la elipse acostada. ¿Qué forma tiene la elipse en el lugar donde el haz es más fino? Para el segundo aparato, mirá cada pareja por separado.
   - Repetir una matriz muchas veces es fácil en la dirección de sus autovectores. ¿Cuánto tiene que valer el producto de los dos autovalores? ¿Qué números cumplen eso sin que ninguno pase de tamaño 1?
+  - 'La suma de los dos autovalores es la suma de la diagonal de la matriz. Si su producto es 1 y ninguno pasa de tamaño 1, ¿entre qué valores puede estar esa suma?'
 solution:
   answer: 'Fino sí, y parejo sí, pero no las dos cosas a la vez: el producto del semiancho por el semiángulo no baja de 1 mm·mrad. Ninguno de los dos aparatos puede existir. La fila sirve si $d<2f$. Con 1 m el haz no pasa de 4,3 mm; con 2,5 m se multiplica por 4 en cada repetición.'
   reasoning: |
@@ -41,7 +42,7 @@ solution:
 
     No es casualidad. $x$ y $p_x\approx p_0x'$ son una coordenada y su momento. Sin rozamiento, lo que pasa entre la entrada y la salida es un movimiento de Hamilton, o sea una transformación canónica. En una pareja, la condición simpléctica $M^{\mathsf T}JM=J$ dice justo $\det M=1$. Es el teorema de Liouville, para cualquier campo que se invente.
 
-    **2. A 0,1 mm.** Se puede. Una elipse con semiancho $A$ y semiángulo $B$ entra en un rectángulo, y su área es a lo sumo $\pi AB$; vale justo eso si tiene los ejes derechos. Entonces
+    **2. A 0,1 mm.** Se puede. Una elipse con semiancho $A$ y semiángulo $B$ entra en un rectángulo, y su área es a lo sumo $\pi AB$; vale justo eso si tiene los ejes derechos. Inclinada es $x=A\cos u$, $x'=B\sin(u+\delta)$, y su área es $\pi AB\cos\delta$. Entonces
 
     $$AB\ge1\ \text{mm·mrad}\quad\Rightarrow\quad B\ge\mathbf{10\ mrad}.$$
 
@@ -71,7 +72,7 @@ solution:
 
     $$M=\begin{pmatrix}-1&3\\-1&2\end{pmatrix},\quad M^2=\begin{pmatrix}-2&3\\-1&1\end{pmatrix},\quad M^3=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}.$$
 
-    A las tres repeticiones el haz es el mismo, dado vuelta. Alcanza con mirar tres. Si a un lugar se llega con $x\to\alpha x+\beta x'$, el semiancho ahí es $\sqrt{(2\alpha)^2+(0{,}5\beta)^2}$. Entre dos lentes todo va derecho y el semiancho es mayor en alguna punta, así que alcanza con mirar en las lentes:
+    A las tres repeticiones el haz es el mismo, dado vuelta. Alcanza con mirar tres. Si a un lugar se llega con $x\to\alpha x+\beta x'$, el semiancho ahí es $\sqrt{(2\alpha)^2+(0{,}5\beta)^2}$: en el borde del haz, $x=2\cos u$ y $x'=0{,}5\sin u$, y ésa es la amplitud de la suma. Entre dos lentes todo va derecho y el semiancho es mayor en alguna punta, así que alcanza con mirar en las lentes:
 
     | Repetición | Horizontal, en la 1.ª lente | En la 2.ª | Vertical, en la 1.ª lente | En la 2.ª |
     |---|---|---|---|---|
@@ -92,12 +93,16 @@ solution:
     **Qué se dejó afuera.** El largo de las lentes, que las partículas no tienen todas la misma energía y que se repelen. Los ángulos son de milésimas: confundir el ángulo con su seno cambia menos de una parte en diez mil.
 
     **Control.** Un programa multiplicó las matrices en las dos direcciones, midió el semiancho cada centímetro durante tres repeticiones, 4,27 y 4,03 mm como máximo, y siguió cinco con $d=2{,}5$ m. Los autovalores salieron aparte.
+
+    **Para practicar, de un curso real.** Optativo, en inglés. MIT 8.223, [hoja 4](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223iap17_pset4/): el n.º 38 (b) y (c), decidir si un cambio es canónico y hallar su generatriz; y el n.º 39, una masa en una cuerda que se enrosca, donde la función de Hamilton no es la de siempre. [Solución](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/resources/mit8_223_iap17_pset4_sol_pdf/), págs. 7 a 9; rehicimos las cuentas y no le encontramos errores. Su corchete tiene el signo contrario al de Stewart y Tong: ahí $[p,q]=1$.
   verification:
     status: unverified
     sources:
       - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
         locator: odd/research/review-stage-2-problems.md
-    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Después de esa revisión sólo se agregó, en los criterios, la respuesta del enfriamiento estocástico. La pidió otra IA, con Tong abierto.'
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-2-phases-6-9.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y con programas que no están en el repositorio: controlan los números, no los planteos. Otra IA, que no la escribió, resolvió el problema a partir del enunciado y no encontró errores en los resultados principales. Ninguna persona experta la revisó. Después de esa revisión se agregó, en los criterios, la respuesta del enfriamiento estocástico, que pidió otra IA con Tong abierto. Después de la prueba como estudiante se agregaron el área de una elipse inclinada, el semiancho de la suma, la pista 4 y la práctica de un curso real: eso no lo leyó nadie más.'
 criteria:
   - { description: "dicho por qué $x$ y $x'$ forman una coordenada y un momento, y cuándo dejan de formarlo" }
   - { description: «no se puede» separado de «no se puede sin pagar» }
@@ -118,6 +123,9 @@ reviews:
   - reviewer: Agente revisor de los problemas de la etapa 2
     reviewedOn: "2026-12-25"
     note: Lo resolvió antes de abrir las pistas y la solución. No es una persona experta y no abrió los libros.
+  - reviewer: Agente que hizo de estudiante, fases 6 a 9
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: el área de una elipse inclinada, el semiancho de la suma y la pista 4.'
 verification:
   status: unverified
-  note: 'El haz es inventado y verosímil. Falta comprobar que los libros den justo lo que el problema pide: quien lo escribió y quien lo resolvió trabajaron sin abrirlos.'
+  note: 'El haz es inventado y verosímil. Qué lectura enseña cada cosa que hace falta está en las notas de la etapa: docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md. De los libros en papel, salvo Simmons § 6, consta el índice o que un curso los usa: nadie los abrió.'

@@ -32,6 +32,7 @@ editions:
           - { id: ch04-s3, type: section, number: '4.3' }
           - { id: ch04-s3-1, type: section, number: '4.3.1' }
           - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s5-1, type: section, number: '4.5.1' }
           - { id: ch04-s5-2, type: section, number: '4.5.2' }
           - { id: ch04-s5-3, type: section, number: '4.5.3' }
           - { id: ch04-s5-4, type: section, number: '4.5.4' }

@@ -8,8 +8,12 @@ objectives:
   - Enunciar el teorema de Euler, y contar por qué un giro del espacio deja alguna dirección quieta.
   - Explicar por qué los giros muy chicos se suman como vectores y los grandes no.
   - Decir cómo aparece la velocidad angular a partir de giros muy chicos.
+  - Encontrar el eje, el ángulo y el sentido de un giro a partir de su matriz.
 motivation: Todo movimiento con un punto fijo es un giro, y los giros muy chicos se suman como vectores.
-instructions: '**Si vas con Goldstein,** en lugar de Stewart y Cline leé 4.6–4.8: teorema de Euler, giros finitos e infinitesimales.'
+instructions: |
+  **Si vas con Goldstein,** en lugar de Stewart y Cline leé 4.6–4.8: teorema de Euler, giros finitos e infinitesimales.
+
+  **Hacia qué lado** (es nuevo, si ya la habías leído). El autovector te da una recta. Los otros dos autovalores, $e^{\pm i\varphi}$, dan el tamaño del ángulo. Ninguno de los dos dice hacia dónde gira. Probá con un vector $\mathbf v$ perpendicular al eje $\mathbf n$: si gira con la mano derecha, va hacia $\mathbf n\times\mathbf v$.
 resources:
   - edition: stewart-classical-mechanics-notes/mit-2014
     parts: [ch02-s1]
@@ -20,6 +24,8 @@ resources:
   - edition: cline-variational-principles/third
     parts: [app-d-s2-2, app-d-s2-3, app-d-s2-4]
     note: Después, D.2.2 a D.2.4.
+    attention:
+      - { parts: [app-d-s2-3], note: 'Fijate qué términos tira: el problema de la fase pregunta por ellos.' }
   - edition: goldstein-classical-mechanics/third
     parts: [ch04-s6, ch04-s7, ch04-s8]
     role: alternative
