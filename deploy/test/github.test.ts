@@ -5,7 +5,7 @@ import { once } from "node:events";
 import { closeSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { text } from "node:stream/consumers";
-import { describe, it, type TestContext } from "node:test";
+import { describe, type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { alone, ask } from "../src/control.ts";
 import { bring } from "../src/github/bring.ts";
@@ -21,6 +21,7 @@ import { homeFrom, writeJson, type Home } from "../src/home.ts";
 import { supervise } from "../src/supervisor.ts";
 import { activate, place, pretend, repository, served, until } from "./fixtures.ts";
 import { git, pretendGithub, putSomethingElse } from "./github-fixture.ts";
+import { it } from "./it.ts";
 import { studyIn } from "./study-fixture.ts";
 
 const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url));

@@ -4,6 +4,8 @@ import { mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { MIGRATIONS } from "../../packages/server/src/personal-schema.ts";
 import { folderOf, Problem, readRelease, readReleases, releasesIn, writeJson, type Home, type Release } from "./home.ts";
+import { isLate, run } from "./run.ts";
+import { sayTime } from "./spanish.ts";
 
 /** The active one, the one before, and another. */
 const KEPT = 3;
@@ -19,6 +21,8 @@ const EVERYWHERE = ["package-lock.json", "tsconfig.base.json"];
 
 /** Lines of what a check says when it fails. The end has the summary. */
 const LONGEST_COMPLAINT = 60;
+/** For what is asked to Git, which only reads and takes less than a second. */
+const GIT_MS = 2 * 60_000;
 
 /** Not needed to run a package. */
 const LEFT_OUT = new Set(["node_modules", "test", "dist"]);
@@ -39,7 +43,7 @@ export interface Assembly {
 }
 
 /** Writes a whole release: its code, what it needs to run, the content and the built application. */
-export function assemble(home: Home, { repository, web, now, tested }: Assembly): Release {
+export async function assemble(home: Home, { repository, web, now, tested }: Assembly, signal: AbortSignal): Promise<Release> {
   const commit = git(repository, "rev-parse", "HEAD").trim();
   const id = `${now.toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}-${commit.slice(0, 7)}`;
   const folder = folderOf(home, id);
@@ -49,7 +53,7 @@ export function assemble(home: Home, { repository, web, now, tested }: Assembly)
   copyInto(join(repository, "deploy", "src"), join(folder, "deploy", "src"));
   copyInto(join(repository, "content"), join(folder, "content"));
   copyInto(web, join(folder, "web"));
-  copyDependencies(repository, folder);
+  await copyDependencies(repository, folder, signal);
   // Node reads the kind of module of `deploy` here, as in the repository.
   writeJson(join(folder, "package.json"), { private: true, type: "module" });
   // For whoever asks which release is answering.
@@ -98,9 +102,9 @@ export function discardOld(home: Home): void {
  * network. The packages of this repository go to the same place as in it, with a link, because Node does not run TypeScript
  * inside `node_modules`.
  */
-function copyDependencies(repository: string, folder: string): void {
+async function copyDependencies(repository: string, folder: string, signal: AbortSignal): Promise<void> {
   const root = realpathSync.native(repository);
-  const listed = npm(repository, "ls", "--omit=dev", "--workspace", "server", "--all", "--parseable").split(/\r?\n/).filter((line) => line !== "");
+  const listed = (await npm(repository, signal, "ls", "--omit=dev", "--workspace", "server", "--all", "--parseable")).split(/\r?\n/).filter((line) => line !== "");
   for (const path of listed) {
     const real = realpathSync.native(path);
     const place = relative(root, real);
@@ -138,21 +142,23 @@ function digestOf(file: string): Buffer {
 }
 
 function git(repository: string, ...args: string[]): string {
-  return output("git", ["-C", repository, ...args]);
+  const { status, stdout, stderr, error } = spawnSync("git", ["-C", repository, ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, windowsHide: true, timeout: GIT_MS });
+  if (isLate(error)) throw new Problem(`Git no contestó en ${sayTime(GIT_MS)}, así que no seguí. La computadora puede estar muy ocupada, u otro programa puede estar usando el proyecto. Probá de nuevo en un rato.`);
+  if (error !== undefined) throw error;
+  return wellOr(status, stdout, stderr);
 }
 
-/** The npm that is running this, without a shell in between. */
-export function npm(repository: string, ...args: string[]): string {
-  return output(process.execPath, [npmCli(), "--prefix", repository, ...args]);
+/** The npm that is running this, without a shell in between. The signal ends it, with all that it started. */
+export async function npm(repository: string, signal: AbortSignal, ...args: string[]): Promise<string> {
+  const { status, stdout, stderr } = await run(process.execPath, [npmCli(), "--prefix", repository, ...args], { signal });
+  return wellOr(status, stdout, stderr);
 }
 
 function npmCli(): string {
   return process.env["npm_execpath"] ?? join(dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js");
 }
 
-function output(program: string, args: readonly string[]): string {
-  const { status, stdout, stderr, error } = spawnSync(program, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, windowsHide: true });
-  if (error !== undefined) throw error;
+function wellOr(status: number | null, stdout: string, stderr: string): string {
   if (status !== 0) throw new Problem((stdout + stderr).trim().split(/\r?\n/).slice(-LONGEST_COMPLAINT).join("\n"));
   return stdout;
 }

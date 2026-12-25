@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, it, type TestContext } from "node:test";
+import { describe, type TestContext } from "node:test";
 import { changeRelease, ensureRunning, stop } from "../src/change.ts";
 import { readConfig } from "../src/config.ts";
 import { ask } from "../src/control.ts";
@@ -10,6 +10,7 @@ import { filesOf } from "../src/github/connection.ts";
 import { folderOf, Problem, readReleases, writeJson } from "../src/home.ts";
 import { copyStudy } from "../src/service.ts";
 import { activate, place, pretend, served, until, type Pretended } from "./fixtures.ts";
+import { it } from "./it.ts";
 
 /** An installation with the release "old" running and "new" ready. */
 async function installed(t: TestContext, { old, next }: { old?: Pretended; next?: Pretended }) {
@@ -148,7 +149,7 @@ describe("a change of release", () => {
       backupSays: "Copy: nothing is recorded yet.\nAttention: a copy of January 15, 2027, with 6 changes, has 6 that this study does not have.\n" +
         'If you put an older study back on purpose, run this and it is not said again:\n  node "cli.ts" keep personal-2027-01-15T08-01-40-000Z.db',
     });
-    assert.equal(copyStudy(home, "one", { dataDirectory: data, port: 1, publicAddress: null, second: null, startsWithWindows: null }), null);
+    assert.equal(await copyStudy(home, "one", { dataDirectory: data, port: 1, publicAddress: null, second: null, startsWithWindows: null }), null);
   });
 
   for (const [startsWithWindows, after] of [[true, "new"], [false, undefined]] as const) {

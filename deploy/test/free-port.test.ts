@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createServer, Server } from "node:net";
-import { describe, it } from "node:test";
+import { describe } from "node:test";
 import { checkPortIsFree, freePort } from "../src/free-port.ts";
 import { Problem } from "../src/home.ts";
+import { it } from "./it.ts";
 
 describe("a port that cannot be used", () => {
   it("is of another program, which can be closed", async (t) => {

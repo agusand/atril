@@ -1,3 +1,4 @@
+import { once } from "node:events";
 import { rmSync } from "node:fs";
 import { setTimeout } from "node:timers/promises";
 import type { Config } from "./config.ts";
@@ -11,25 +12,26 @@ const PATIENCE_MS = 120_000;
 
 /**
  * Starts a release with a copy of the study, in another folder and port, while the active one goes on. So a release that does not
- * start, or that cannot bring the study to its tables, is found before it touches anything. Fails with the reason.
+ * start, or that cannot bring the study to its tables, is found before it touches anything. Fails with the
+ * reason, or with that of the signal, and leaves nothing running.
  */
-export async function rehearse(home: Home, config: Config, id: string, copy: string | null): Promise<void> {
+export async function rehearse(home: Home, config: Config, id: string, copy: string | null, signal: AbortSignal): Promise<void> {
   const folder = folderOf(home, id);
   discardRehearsal(home);
   try {
     if (copy !== null) {
-      const { isWell, stderr } = runCommand(folder, ["restore", copy, "--data", home.rehearsal]);
+      const { isWell, stderr } = await runCommand(folder, ["restore", copy, "--data", home.rehearsal], { signal });
       if (!isWell) throw new Problem(`${CANNOT_USE} ${reasonIn(stderr)}`);
     }
-    await startOnce(home, id, { ...config, dataDirectory: home.rehearsal, second: null }, copy === null);
+    await startOnce(home, id, { ...config, dataDirectory: home.rehearsal, second: null }, copy === null, signal);
   } finally {
     discardRehearsal(home);
   }
 }
 
 /** The first time. The scheduled task never creates a study, because that would hide the loss of one. */
-export async function createStudy(home: Home, config: Config, id: string): Promise<void> {
-  await startOnce(home, id, config, true);
+export async function createStudy(home: Home, config: Config, id: string, signal: AbortSignal): Promise<void> {
+  await startOnce(home, id, config, true, signal);
 }
 
 /** What an interrupted one left has a copy of the study. */
@@ -38,18 +40,22 @@ export function discardRehearsal({ rehearsal }: Home): void {
 }
 
 /** Starts a release in a free port, waits until it answers well and stops it. */
-async function startOnce(home: Home, id: string, config: Config, isNew: boolean): Promise<void> {
+async function startOnce(home: Home, id: string, config: Config, isNew: boolean, signal: AbortSignal): Promise<void> {
   const folder = folderOf(home, id);
   const port = await freePort();
+  signal.throwIfAborted();
   const service = launch(home, folder, [...startArguments(home, folder, { ...config, port }), ...(isNew ? ["--create"] : [])]);
   try {
     let fallen: string | undefined;
     void service.ended.then(({ said }) => { fallen = said; });
     const look = followStart(`http://127.0.0.1:${port}/`, id);
+    const cut = once(signal, "abort").then(() => { throw signal.reason; });
+    // It can also come when nobody waits for it any more.
+    cut.catch(() => undefined);
     const begun = Date.now();
     for (;;) {
       if (fallen !== undefined) throw new Problem(`${CANNOT_USE} ${reasonIn(fallen)}`);
-      const seen = await look();
+      const seen = await Promise.race([look(), cut]);
       if (seen.status === "well") return;
       if (seen.status === "wrong" || Date.now() - begun > PATIENCE_MS) throw new Problem(`${CANNOT_USE} ${seen.why}`);
       await setTimeout(100);

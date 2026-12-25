@@ -3,10 +3,11 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, it, type TestContext } from "node:test";
+import { describe, type TestContext } from "node:test";
 import { howTo, writeCommand } from "../src/command.ts";
 import { homeFrom, type Home } from "../src/home.ts";
 import { activate, place, pretend, served, until } from "./fixtures.ts";
+import { it } from "./it.ts";
 
 function installedIn(t: TestContext, name: string): Home {
   const root = mkdtempSync(join(tmpdir(), "atril-command-"));

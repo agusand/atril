@@ -4,8 +4,8 @@ import { once } from "node:events";
 import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { it } from "node:test";
 import { readJson, writeJson } from "../src/home.ts";
+import { it } from "./it.ts";
 
 it("writes a file that another program is reading, as an antivirus does", async (t) => {
   const folder = mkdtempSync(join(tmpdir(), "atril-home-"));

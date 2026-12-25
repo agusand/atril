@@ -22,7 +22,8 @@ function remedy(home: Home, page: string): string {
 export async function isPublic({ api }: Pick<Connection, "api">): Promise<boolean> {
   let status: number;
   try {
-    const answer = await fetch(api, { headers: { accept: "application/vnd.github+json", "user-agent": "atril" }, signal: AbortSignal.timeout(ANSWER_MS) });
+    // A connection of its own each time. While Git sends, nothing else runs here, so one that GitHub closed meanwhile would seem open.
+    const answer = await fetch(api, { headers: { accept: "application/vnd.github+json", "user-agent": "atril", connection: "close" }, signal: AbortSignal.timeout(ANSWER_MS) });
     await answer.body?.cancel();
     ({ status } = answer);
   } catch (cause) {

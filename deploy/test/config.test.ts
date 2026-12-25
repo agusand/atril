@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, it, type TestContext } from "node:test";
+import { describe, type TestContext } from "node:test";
 import { changeConfig, readConfig } from "../src/config.ts";
 import { homeFrom, writeWhole } from "../src/home.ts";
 import { repository } from "./fixtures.ts";
+import { it } from "./it.ts";
 
 const LOCALAPPDATA = "C:\\Users\\ana\\AppData\\Local";
 const environment = { LOCALAPPDATA, OneDrive: "C:\\Users\\ana\\OneDrive" };

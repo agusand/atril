@@ -1,9 +1,11 @@
 import { createHash } from "node:crypto";
 import { once } from "node:events";
-import { connect, createServer, type Server } from "node:net";
+import { connect, createServer, type Server, type Socket } from "node:net";
 import { createInterface } from "node:readline";
 import { text } from "node:stream/consumers";
 import { fieldsOf, isStringOrNull, Problem, type Home } from "./home.ts";
+import { within } from "./run.ts";
+import { sayTime } from "./spanish.ts";
 
 // How the commands speak with the process that keeps the service running: a named pipe of Windows. The system takes it away when
 // that process ends in any way, so nothing is left that says that it is running when it is not, and there is never a second one.
@@ -21,9 +23,21 @@ export type Order = "status" | "stop";
 
 const orders: readonly string[] = ["status", "stop"] satisfies Order[];
 
-/** Undefined when nobody is there. For `stop`, the answer comes when the service has ended. */
-export async function ask(home: Home, order: Order): Promise<Status | undefined> {
+/** It says how it is at once. To stop, the service has ten seconds, and then it is ended. The rest is for a busy computer. */
+const LIMIT_MS: Readonly<Record<Order, number>> = { status: 30_000, stop: 120_000 };
+
+/** Undefined when nobody is there. For `stop`, the answer comes when the service has ended. Fails if somebody is there and does not answer. */
+export async function ask(home: Home, order: Order, limitMs = LIMIT_MS[order]): Promise<Status | undefined> {
   const socket = connect(pipeOf(home, "service"));
+  try {
+    return await within(limitMs, talk(socket, order), () => new Problem(`Atril ${order === "stop" ? "no terminó de apagarse" : "no contestó"} en ${sayTime(limitMs)}. ` +
+      "La computadora puede estar muy ocupada: esperá un rato y probá de nuevo. Si sigue igual, reiniciala. Lo que anotaste ya está guardado."));
+  } finally {
+    socket.destroy();
+  }
+}
+
+async function talk(socket: Socket, order: Order): Promise<Status | undefined> {
   try {
     await once(socket, "connect");
   } catch (error) {

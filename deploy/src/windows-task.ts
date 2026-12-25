@@ -3,8 +3,10 @@ import { createHash } from "node:crypto";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Problem, type Home } from "./home.ts";
+import { isLate } from "./run.ts";
 
 const system = join(process.env["SystemRoot"] ?? "C:\\Windows", "System32");
+const PATIENCE_MS = 60_000;
 
 /** An installation in another folder, as those of tests, never touches the task of the person. */
 export function taskName({ folder, isUsual }: Home): string {
@@ -68,11 +70,11 @@ export function deleteTask(home: Home): void {
 }
 
 function schtasks(...args: string[]) {
-  return spawnSync(join(system, "schtasks.exe"), args, { encoding: "latin1", windowsHide: true });
+  return spawnSync(join(system, "schtasks.exe"), args, { encoding: "latin1", windowsHide: true, timeout: PATIENCE_MS });
 }
 
-function orFail({ status, stderr }: { status: number | null; stderr: string }, what: string): void {
-  if (status !== 0) throw new Problem(`${what} ${stderr.trim()}`);
+function orFail({ status, stderr, error }: ReturnType<typeof schtasks>, what: string): void {
+  if (status !== 0) throw new Problem(`${what} ${isLate(error) ? "No contestó en 1 minuto. Probá de nuevo en un rato." : stderr.trim()}`);
 }
 
 function escaped(text: string): string {

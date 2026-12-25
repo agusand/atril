@@ -38,7 +38,8 @@ export async function place(t: TestContext): Promise<Place> {
   copyFileSync(new URL("../src/launcher.mjs", import.meta.url), home.launcher);
   t.after(async () => {
     await ask(home, "stop");
-    rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    // What sends the copies ends by itself, and Windows does not delete the folder in which it works. In a busy computer that takes a while.
+    rmSync(root, { recursive: true, force: true, maxRetries: 25, retryDelay: 200 });
   });
   const start = () => { spawn(process.execPath, [home.launcher, "supervise"], { cwd: home.folder, detached: true, stdio: "ignore", windowsHide: true }).unref(); };
   return { home, data, url: `http://127.0.0.1:${port}/`, start };
@@ -121,6 +122,15 @@ export async function served(url: string): Promise<string | undefined> {
     return typeof answer === "object" && answer !== null && "id" in answer && typeof answer.id === "string" ? answer.id : undefined;
   } catch {
     return undefined;
+  }
+}
+
+/** Whether a process is there, by its number. */
+export function isAlive(pid: number): boolean {
+  try {
+    return process.kill(pid, 0);
+  } catch {
+    return false;
   }
 }
 

@@ -49,6 +49,8 @@ export async function pretendGithub(t: TestContext, root: string) {
     response.end("{}", () => { github.afterAsking(); });
   }).listen(0, "127.0.0.1");
   await once(server, "listening");
+  // If another cleaning fails, nobody closes it, and it must not keep the tests waiting for ever.
+  server.unref();
   t.after(() => { server.closeAllConnections(); server.close(); });
   const address = server.address();
   if (address === null || typeof address === "string") throw new Error("There is no port.");

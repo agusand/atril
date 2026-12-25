@@ -14,12 +14,15 @@ import { createStudy, discardRehearsal, rehearse } from "./rehearse.ts";
 import { copyStudy } from "./service.ts";
 import { explain } from "./spanish.ts";
 import { nameRelease } from "./state.ts";
+import { step, type Pace } from "./step.ts";
 import { deleteTask, registerTask, runTask } from "./windows-task.ts";
 
 export interface UpdateOptions {
   /** Creates the study. Only the person knows that there was none. */
   isFirst: boolean;
   skipTests: boolean;
+  /** How long each step has. */
+  pace?: Partial<Pace>;
 }
 
 const repository = fileURLToPath(new URL("../..", import.meta.url));
@@ -37,23 +40,32 @@ export async function update(home: Home, config: Config, options: UpdateOptions)
   const note = ({ id, commit }: Release) => noteContent(config.dataDirectory, { release: id, folder: folderOf(home, id), commit, now: new Date() });
   const release = await orSayNothingChanged(home, async () => {
     const prepared = await prepare(home, before === undefined ? undefined : readRelease(folderOf(home, before.active)), options);
-    await tryWithCopy(home, config, prepared.id, before?.active ?? prepared.id, options.isFirst);
+    await tryWithCopy(home, config, prepared.id, before?.active ?? prepared.id, options);
     if (!options.isFirst) await note(prepared);
     return prepared;
   });
-  if (options.isFirst) {
-    await step("Creo el estudio", async () => {
-      await createStudy(home, config, release.id);
+  const prepareStart = () => step("Preparo cómo se prende", () => {
+    copyFileSync(new URL("launcher.mjs", import.meta.url), home.launcher);
+    writeCommand(home);
+    registerTask(home, config.startsWithWindows === true);
+    writeMenu(home, menuOf(home));
+  }, options.pace);
+  if (!options.isFirst) await orSayNothingChanged(home, prepareStart);
+  else {
+    await step("Creo el estudio", async (signal) => {
+      await createStudy(home, config, release.id, signal);
       await note(release);
-    }).catch((error: unknown) => {
+    }, options.pace).then(prepareStart).catch((error: unknown) => {
       throw new Problem(`${explain(error)}\n\nAtril no quedó instalado. Si el estudio llegó a crearse, seguí con: ${howToDeploy()}`, { cause: error });
     });
   }
-  copyFileSync(new URL("launcher.mjs", import.meta.url), home.launcher);
-  writeCommand(home);
-  registerTask(home, config.startsWithWindows === true);
-  writeMenu(home, menuOf(home));
-  const changed = await step("Cambio a la versión nueva y miro que conteste", () => changeRelease(home, { to: release.id, start: () => runTask(home) }), ({ status }) => status === "changed");
+  const changed = await step("Cambio a la versión nueva y miro que conteste", () => changeRelease(home, { to: release.id, start: () => runTask(home) }), {
+    // Each thing that it waits for has a limit, and ending it in the middle would leave the person without Atril.
+    ...options.pace, limitMs: null, isWell: ({ status }) => status === "changed",
+  }).catch((error: unknown) => {
+    const isAsBefore = before !== undefined && readReleases(home)?.active === before.active;
+    throw new Problem(`${explain(error)}\n\n${isAsBefore ? "No cambié la versión: sigue puesta la de antes. " : ""}Fijate cómo quedó con: ${howTo(home, "estado")}`, { cause: error });
+  });
   if (changed.status === "nothing-before") {
     deleteTask(home);
     removeMenu(menuOf(home));
@@ -74,32 +86,35 @@ function checkContentIsCommitted(): void {
     "Si se usaran así, más adelante nadie podría saber qué decía una respuesta cuando la viste. Hay que guardarlos en Git (git commit) y probar de nuevo.\nAtril sigue como estaba.");
 }
 
-async function prepare(home: Home, active: Release | undefined, { skipTests }: UpdateOptions): Promise<Release> {
+async function prepare(home: Home, active: Release | undefined, { skipTests, pace }: UpdateOptions): Promise<Release> {
   const sources = sourcesOf(repository);
-  await step("Reviso los tipos", () => npm(repository, "run", "typecheck") + npm(repository, "run", "typecheck:deploy"));
-  await step("Reviso el contenido", () => npm(repository, "run", "check:content"));
+  await step("Reviso los tipos", async (signal) => {
+    await npm(repository, signal, "run", "typecheck");
+    await npm(repository, signal, "run", "typecheck:deploy");
+  }, pace);
+  await step("Reviso el contenido", (signal) => npm(repository, signal, "run", "check:content"), pace);
   if (skipTests) console.log("· Pruebas: salteadas, como pediste.");
   else for (const part of changedParts(sources, active?.tested)) {
-    await step(`Pruebo ${part}`, () => part === "deploy" ? npm(repository, "run", "test:deploy") : npm(repository, "run", "test", "--workspace", part));
+    await step(`Pruebo ${part}`, (signal) => part === "deploy" ? npm(repository, signal, "run", "test:deploy") : npm(repository, signal, "run", "test", "--workspace", part), pace);
   }
-  await step("Construyo la aplicación", () => npm(repository, "run", "build"));
-  const release = await step("Armo la versión completa", () => assemble(home, {
+  await step("Construyo la aplicación", (signal) => npm(repository, signal, "run", "build"), pace);
+  const release = await step("Armo la versión completa", (signal) => assemble(home, {
     repository, web: join(repository, "packages", "web", "dist"), now: new Date(), tested: skipTests ? active?.tested ?? {} : sources,
-  }));
+  }, signal), pace);
   if (changedParts(release.sources, sources).length === 0) return release;
   throw new Problem("Algo del proyecto cambió mientras preparaba la versión, así que no es lo mismo que revisé. Probá de nuevo.");
 }
 
-async function tryWithCopy(home: Home, config: Config, id: string, active: string, isFirst: boolean): Promise<void> {
-  const copy = isFirst ? null : await step("Hago una copia del estudio", () => {
+async function tryWithCopy(home: Home, config: Config, id: string, active: string, { isFirst, pace }: UpdateOptions): Promise<void> {
+  const copy = isFirst ? null : await step("Hago una copia del estudio", async (signal) => {
     try {
-      return copyStudy(home, active, config);
+      return await copyStudy(home, active, config, signal);
     } catch (error) {
-      if (!(error instanceof Problem)) throw error;
+      if (!(error instanceof Problem) || signal.aborted) throw error;
       throw new Problem(`${error.message}\nSi es la primera vez en esta computadora: ${howToDeploy("--primera-vez")}\nSi ya tenías algo anotado: ${howTo(home, "recuperar")}`);
     }
-  });
-  await step("Pruebo la versión nueva aparte, sin tocar el estudio", () => rehearse(home, config, id, copy));
+  }, pace);
+  await step("Pruebo la versión nueva aparte, sin tocar el estudio", (signal) => rehearse(home, config, id, copy, signal), pace);
 }
 
 function sayFailure(home: Home, { status, problem }: Exclude<Changed, { status: "changed" }>): string {
@@ -109,6 +124,9 @@ function sayFailure(home: Home, { status, problem }: Exclude<Changed, { status: 
       return `${why}\nVolví a la versión anterior, que funciona. El estudio está como estaba.`;
     case "not-returned":
       return `${why}\nVolví a la versión anterior, pero tampoco contesta. El estudio no se borró. Mirá qué pasa con: ${howTo(home, "estado")}`;
+    case "not-stopped":
+      return `${why}\nNo pude volver a la versión anterior ahora, porque la nueva sigue abierta. La anterior queda puesta para la próxima vez que Atril arranque. ` +
+        `El estudio no se borró. Mirá qué pasa con: ${howTo(home, "estado")}`;
     case "newer-study":
       return `${why}\nNo volví sola a la versión anterior, porque la nueva cambió la forma en que se guarda el estudio y la anterior ya no lo puede leer.\n` +
         `No se perdió nada. Fijate qué pasa con: ${howTo(home, "estado")}\nPara volver igual, con la copia de antes de actualizar: ${howTo(home, "volver")}`;
@@ -132,19 +150,5 @@ async function orSayNothingChanged<T>(home: Home, work: () => Promise<T>): Promi
       // The next update tries again.
     }
     throw new Problem(`${explain(error)}\n\nNo cambié nada: Atril sigue como estaba.`, { cause: error });
-  }
-}
-
-/** Says what it is doing and how long it took, because some steps take a while. */
-async function step<T>(name: string, work: () => T | Promise<T>, isWell: (result: T) => boolean = () => true): Promise<T> {
-  process.stdout.write(`· ${name}… `);
-  const begun = Date.now();
-  try {
-    const result = await work();
-    console.log(`${isWell(result) ? "listo" : "no salió"} (${Math.round((Date.now() - begun) / 1000)} s).`);
-    return result;
-  } catch (error) {
-    console.log("no salió.");
-    throw error;
   }
 }

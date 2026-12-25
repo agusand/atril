@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { Problem, type Home } from "./home.ts";
+import { isLate, POWERSHELL } from "./run.ts";
 import { taskName } from "./windows-task.ts";
 
 // The two things of every day, with a double click in the Start menu of this user. It needs no administrator rights.
@@ -25,13 +26,13 @@ export function menuOf(home: Home, environment: Readonly<Record<string, string |
 export function writeMenu(home: Home, menu: string): void {
   mkdirSync(menu, { recursive: true });
   for (const { name, command, says } of shortcuts) {
-    const { status, stderr } = spawnSync(join(process.env["SystemRoot"] ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe"), ["-NoProfile", "-NonInteractive", "-Command", SCRIPT], {
-      encoding: "latin1", windowsHide: true,
+    const { status, stderr, error } = spawnSync(POWERSHELL, ["-NoProfile", "-NonInteractive", "-Command", SCRIPT], {
+      encoding: "latin1", windowsHide: true, timeout: 60_000,
       env: {
         ...process.env, ATRIL_LINK: join(menu, `${name}.lnk`), ATRIL_TARGET: process.execPath, ATRIL_ARGUMENTS: `"${home.launcher}" ${command}`, ATRIL_FOLDER: home.folder, ATRIL_SAYS: says,
       },
     });
-    if (status !== 0) throw new Problem(`No pude poner "${name}" en el menú Inicio. ${stderr.trim()}`);
+    if (status !== 0) throw new Problem(`No pude poner "${name}" en el menú Inicio. ${isLate(error) ? "Windows no contestó en 1 minuto. Probá de nuevo en un rato." : stderr.trim()}`);
   }
 }
 

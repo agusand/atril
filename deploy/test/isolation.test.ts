@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { it } from "node:test";
 import { homeFrom } from "../src/home.ts";
 import { menuOf } from "../src/menu.ts";
 import { taskName } from "../src/windows-task.ts";
 import "./fixtures.ts";
+import { it } from "./it.ts";
 
 it("no test can reach the installation of the person, also if it forgets to say where", () => {
   const home = homeFrom(process.env);

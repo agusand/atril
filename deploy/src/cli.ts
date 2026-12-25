@@ -12,12 +12,11 @@ import { alone, ask } from "./control.ts";
 import { forgetGivenUp } from "./errors.ts";
 import { bring, forgetBrought } from "./github/bring.ts";
 import { connect, disconnect, hasAnyConnection } from "./github/connect.ts";
-import { readConnection, readSendState } from "./github/connection.ts";
+import { readConnection } from "./github/connection.ts";
 import { gh } from "./github/gh.ts";
-import { isDue, newestName } from "./github/due.ts";
 import { sendWithoutWaiting } from "./github/keep-sending.ts";
+import { sendApart } from "./github/send-apart.ts";
 import { send } from "./github/send.ts";
-import { warnIfNeeded } from "./github/warn.ts";
 import { folderOf, homeFrom, Problem, readReleases, type Home, type Releases } from "./home.ts";
 import { findOlderCopy } from "./older-copy.ts";
 import { menuOf, OPEN, removeMenu } from "./menu.ts";
@@ -75,7 +74,8 @@ const commands: Readonly<Record<string, Command>> = {
   desinstalar: { says: "Saca el programa de esta computadora. No toca tu estudio ni sus copias", run: (home) => alone(home, () => uninstall(home)) },
   "open-from-menu": { run: (home) => fromMenu(home, () => openApplication(home)) },
   "stop-from-menu": { run: (home) => fromMenu(home, () => turnOff(home)) },
-  "send-copies": { run: sendApart },
+  // What the supervisor starts. How it went is written down for `estado`, and nobody sees what it says.
+  "send-copies": { run: async (home) => { if (!await sendApart(home)) process.exitCode = 1; } },
 };
 
 try {
@@ -188,7 +188,7 @@ async function halt(home: Home): Promise<void> {
   if (!wasRunning) return console.log("Atril ya estaba parado.");
   console.log(`Atril quedó parado. ${config.startsWithWindows ? "Vuelve a prenderse solo cuando entres a Windows. Para prenderlo antes" : "Para prenderlo"}: "${OPEN}" en el menú Inicio, o ${howTo(home, "arrancar")}`);
   // The service copies when it starts and each day. Whoever studies for an hour and stops it would have today's work only in one place.
-  if (copyStudy(home, active, config) !== null) console.log("Lo que anotaste ya está en una copia.");
+  if (await copyStudy(home, active, config) !== null) console.log("Lo que anotaste ya está en una copia.");
   if (sendWithoutWaiting(home)) console.log("También va a GitHub, aparte: no hace falta esperar.");
 }
 
@@ -229,12 +229,12 @@ async function recover(home: Home, copies?: string): Promise<void> {
   const active = readReleases(home)?.active;
   const folder = active === undefined ? fileURLToPath(new URL("../..", import.meta.url)) : folderOf(home, active);
   const isNew = !hadStudy(dataDirectory);
-  const run = (answer = "") => {
-    const result = runCommand(folder, ["recover", "--data", dataDirectory, ...(second === null ? [] : ["--second", second])], answer);
+  const run = async (answer = "") => {
+    const result = await runCommand(folder, ["recover", "--data", dataDirectory, ...(second === null ? [] : ["--second", second])], { input: answer });
     // Without an answer it says that it did nothing. The question is asked here.
     return { ...result, stdout: result.stdout.replace(/Write yes to put this copy back: Nothing was changed\.\s*$/, "") };
   };
-  const plan = run();
+  const plan = await run();
   if (plan.stdout.trim() !== "") console.log(inSpanish(isNew ? withoutLoss(plan.stdout) : plan.stdout));
   if (isNew && plan.isWell) console.log("En esta computadora todavía no hay un estudio, así que no se pierde nada.");
   if (!plan.isWell) throw new Problem(`${inSpanish(plan.stderr)}${remedyFor(home, plan.stderr)}`);
@@ -244,8 +244,8 @@ async function recover(home: Home, copies?: string): Promise<void> {
   const wasRunning = await stop(home);
   let failure: unknown;
   try {
-    if (run().stdout !== plan.stdout) throw new Problem("Mientras contestabas se anotó algo más en el estudio, así que no lo cambié. Probá de nuevo.");
-    const done = run("yes\n");
+    if ((await run()).stdout !== plan.stdout) throw new Problem("Mientras contestabas se anotó algo más en el estudio, así que no lo cambié. Probá de nuevo.");
+    const done = await run("yes\n");
     if (!done.isWell) throw new Problem(inSpanish(done.stderr));
     console.log(inSpanish(done.stdout.slice(done.stdout.indexOf("Restored"))));
   } catch (error) {
@@ -312,12 +312,6 @@ async function sendNow(home: Home): Promise<void> {
   if (sent.status === "nothing-yet") return console.log("Todavía no hay ninguna copia para enviar. La primera se envía sola cuando se haga.");
   console.log(sent.status === "sent" ? `Copia enviada a GitHub, con ${sayChanges(sent.changes)}.` : `GitHub ya tenía la última copia, con ${sayChanges(sent.changes)}.`);
   if (sent.apart > 0) console.log(`Ahí también se guarda lo que este estudio no tiene (copias: ${sent.apart}). No se borra.`);
-}
-
-/** What the supervisor starts. How it went is written down for `estado`, and nobody sees what it says. */
-async function sendApart(home: Home): Promise<void> {
-  if (isDue(readSendState(home), newestName(configOf(home).dataDirectory), new Date())) await send(home).catch(() => { process.exitCode = 1; });
-  await warnIfNeeded(home, new Date());
 }
 
 function say(line: string): void {

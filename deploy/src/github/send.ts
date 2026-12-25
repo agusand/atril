@@ -67,7 +67,7 @@ async function lookAgain(home: Home, connection: Connection, state: SendState): 
 }
 
 /** With the disk full, for example, the reason is more useful than that it could not be written down. */
-function noteFailure(home: Home, state: SendState): void {
+export function noteFailure(home: Home, state: SendState): void {
   try {
     writeSendState(home, state);
   } catch {
@@ -138,7 +138,7 @@ function copiesHere(home: Home): { path: string; name: string; time: string }[] 
   return namesIn(folder).filter(({ isBeforeMigration }) => !isBeforeMigration).map(({ name, time }) => ({ path: join(folder, name), name, time }));
 }
 
-function dataOf(home: Home): string {
+export function dataOf(home: Home): string {
   const config = readConfig(home);
   if (config === undefined) throw new Problem("Atril no está configurado.");
   return config.dataDirectory;

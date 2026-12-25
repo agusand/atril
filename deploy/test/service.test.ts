@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:http";
 import { text } from "node:stream/consumers";
-import { it } from "node:test";
+import { it } from "./it.ts";
 
 it("lets the command end after looking at a release, without waiting for the files that it did not read", async (t) => {
   // Atril has a large file and a small one. With two of the same size, Node does not wait.

@@ -1,4 +1,4 @@
-import { fork, spawnSync } from "node:child_process";
+import { fork } from "node:child_process";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
 import { get, type IncomingMessage } from "node:http";
@@ -8,6 +8,7 @@ import { howTo } from "./command.ts";
 import type { Config } from "./config.ts";
 import { filesOf } from "./github/connection.ts";
 import { fieldsOf, folderOf, Problem, type Home } from "./home.ts";
+import { run, type Ended } from "./run.ts";
 import { OF_A_NEWER_VERSION, reasonIn } from "./spanish.ts";
 
 // How the study service of a release is used: only through its own commands and its address.
@@ -17,6 +18,8 @@ const LONGEST_SAID = 4000;
 /** It answers what it was answering and ends a copy that it was making. Ending it is safe too. */
 const STOP_MS = 10_000;
 const ANSWER_MS = 5000;
+/** For a command of the service. Copying the study or putting it back takes seconds. */
+const COMMAND_MS = 10 * 60_000;
 /** How long an answer that is not right has to go on, to be sure of it. */
 const SURE_MS = 2000;
 const NO_ANSWER = "No contesta.";
@@ -76,10 +79,16 @@ export function launch(home: Home, folder: string, args: readonly string[]): Run
   return { ended, stop };
 }
 
-/** Runs one of its commands until it ends. */
-export function runCommand(folder: string, args: readonly string[], input = ""): CommandResult {
-  const { status, stdout, stderr, error } = spawnSync(process.execPath, [cliOf(folder), ...args], { encoding: "utf8", input, env: environmentFor(folder), windowsHide: true });
-  if (error !== undefined) throw error;
+/** Runs one of its commands until it ends, or until the signal ends it. That is as safe as a power cut, which the service is made for. */
+export async function runCommand(folder: string, args: readonly string[], { input = "", signal = AbortSignal.timeout(COMMAND_MS) }: { input?: string; signal?: AbortSignal } = {}): Promise<CommandResult> {
+  let ended: Ended;
+  try {
+    ended = await run(process.execPath, [cliOf(folder), ...args], { signal, input, env: environmentFor(folder) });
+  } catch (error) {
+    if (!(error instanceof DOMException && error.name === "TimeoutError")) throw error;
+    throw new Problem("Lo que había que hacer con el estudio tardó demasiado, así que lo corté. No se borró nada. La computadora puede estar muy ocupada: probá de nuevo en un rato.", { cause: error });
+  }
+  const { status, stdout, stderr } = ended;
   return { isWell: status === 0, stdout, stderr };
 }
 
@@ -87,8 +96,8 @@ export function runCommand(folder: string, args: readonly string[], input = ""):
  * Copies the study to its own folder of copies, with the service running or not. Null when nothing is recorded yet. The second
  * folder is for the service, which does it when it starts: a disk that is not connected should not stop an update.
  */
-export function copyStudy(home: Home, id: string, { dataDirectory }: Config): string | null {
-  const { isWell, stdout, stderr } = runCommand(folderOf(home, id), ["backup", "--data", dataDirectory]);
+export async function copyStudy(home: Home, id: string, { dataDirectory }: Config, signal?: AbortSignal): Promise<string | null> {
+  const { isWell, stdout, stderr } = await runCommand(folderOf(home, id), ["backup", "--data", dataDirectory], signal === undefined ? {} : { signal });
   if (!isWell) throw new Problem(`No pude hacer una copia del estudio. ${reasonIn(stderr)}`);
   // Only the line of this copy: a warning after it can name another one.
   const [, name] = /^Copy: (personal-\S+?\.db),/.exec(stdout) ?? [];

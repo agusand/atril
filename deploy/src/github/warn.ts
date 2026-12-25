@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { join } from "node:path";
 import { alone } from "../control.ts";
 import type { Home } from "../home.ts";
+import { POWERSHELL } from "../run.ts";
 import { readConnection, readSendState, writeSendState } from "./connection.ts";
 import { whyWarn } from "./due.ts";
 
@@ -35,7 +35,6 @@ $app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powersh
 }
 
 function notifyInWindows(text: string): boolean {
-  const program = join(process.env["SystemRoot"] ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
-  const { status } = spawnSync(program, ["-NoProfile", "-NonInteractive", "-Command", noticeScript()], { windowsHide: true, timeout: 60_000, stdio: "ignore", env: { ...process.env, ATRIL_NOTICE: text } });
+  const { status } = spawnSync(POWERSHELL, ["-NoProfile", "-NonInteractive", "-Command", noticeScript()], { windowsHide: true, timeout: 60_000, stdio: "ignore", env: { ...process.env, ATRIL_NOTICE: text } });
   return status === 0;
 }

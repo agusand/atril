@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, it } from "node:test";
+import { describe } from "node:test";
 import { assemble, changedParts, discardOld, sourcesOf } from "../src/assemble.ts";
 import { changeRelease, stop } from "../src/change.ts";
 import { readConfig } from "../src/config.ts";
@@ -12,6 +12,7 @@ import { createStudy, rehearse } from "../src/rehearse.ts";
 import { noteContent } from "../src/installed-contents.ts";
 import { inSpanish } from "../src/spanish.ts";
 import { activate, place, pretend, repository, served } from "./fixtures.ts";
+import { it } from "./it.ts";
 
 const english = /\b(?:the|study|copy|changes|nothing|write|restored)\b/i;
 
@@ -22,8 +23,8 @@ describe("a release", () => {
     mkdirSync(join(web, "assets"), { recursive: true });
     writeFileSync(join(web, "index.html"), '<script type="module" src="/assets/index-1.js"></script>');
     writeFileSync(join(web, "assets", "index-1.js"), "1");
-    const release = (day: number) => assemble(home, { repository, web, now: new Date(Date.UTC(2027, 0, day)), tested: {} }).id;
-    const id = release(15);
+    const release = async (day: number) => (await assemble(home, { repository, web, now: new Date(Date.UTC(2027, 0, day)), tested: {} }, t.signal)).id;
+    const id = await release(15);
     const folder = folderOf(home, id);
     assert.deepEqual(readRelease(folder)?.sources, sourcesOf(repository));
     const packages = readdirSync(join(folder, "node_modules"));
@@ -32,9 +33,9 @@ describe("a release", () => {
 
     const config = readConfig(home);
     assert.ok(config);
-    await rehearse(home, config, id, null);
+    await rehearse(home, config, id, null, t.signal);
     assert.ok(!existsSync(home.rehearsal) && !existsSync(data));
-    await createStudy(home, config, id);
+    await createStudy(home, config, id, t.signal);
     assert.deepEqual(await changeRelease(home, { to: id, start }), { status: "changed" });
     assert.equal(await served(url), id);
     // What was compiled is kept with the release, so that running it does not need the compiler.
@@ -63,11 +64,11 @@ describe("a release", () => {
     });
     assert.equal(stored.status, 201, await stored.text());
 
-    const next = release(16);
+    const next = await release(16);
     assert.deepEqual(await changeRelease(home, { to: next, start }), { status: "changed" });
     const copy = readReleases(home)?.copyBefore ?? "";
     assert.ok(existsSync(copy));
-    await rehearse(home, config, next, copy);
+    await rehearse(home, config, next, copy, t.signal);
     assert.ok(!existsSync(home.rehearsal));
 
     await stop(home);
@@ -104,9 +105,9 @@ describe("a release", () => {
     pretend(home, "bad", { falls: { code: 1, says: "personal.db is damaged: row 1." } });
     const config = readConfig(home);
     assert.ok(config);
-    await assert.rejects(rehearse(home, config, "bad", null), /dañado/);
+    await assert.rejects(rehearse(home, config, "bad", null, t.signal), /dañado/);
     pretend(home, "other", { cannotRead: true });
-    await assert.rejects(rehearse(home, config, "other", null), /no puede leer/);
+    await assert.rejects(rehearse(home, config, "other", null, t.signal), /no puede leer/);
     assert.ok(!existsSync(home.rehearsal));
     // Nobody sends the copies of a rehearsal.
     assert.doesNotMatch(readFileSync(join(home.folder, "calls.txt"), "utf8"), /--outside-copies/);

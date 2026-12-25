@@ -3,7 +3,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, it } from "node:test";
+import { describe } from "node:test";
 import { setTimeout } from "node:timers/promises";
 import { readConfig } from "../src/config.ts";
 import { ask } from "../src/control.ts";
@@ -12,6 +12,7 @@ import { freePort } from "../src/free-port.ts";
 import { writeJson } from "../src/home.ts";
 import { supervise } from "../src/supervisor.ts";
 import { activate, place, pretend, served, until } from "./fixtures.ts";
+import { it } from "./it.ts";
 
 const startsIn = (folder: string) => readFileSync(join(folder, "calls.txt"), "utf8").split("\n").filter((line) => line.includes(" start ")).length;
 

@@ -207,7 +207,7 @@ function makeAccess(home: Home): void {
   mkdirSync(home.github, { recursive: true });
   const system = join(process.env["SystemRoot"] ?? "C:\\Windows", "System32");
   const run = (program: string, args: string[], what: string) => {
-    const { status, error } = spawnSync(program, args, { windowsHide: true, stdio: "ignore" });
+    const { status, error } = spawnSync(program, args, { windowsHide: true, stdio: "ignore", timeout: 60_000 });
     if (error !== undefined || status !== 0) throw new Problem(what);
   };
   const notClosed = "No pude hacer una carpeta que solo pueda leer tu usuario, así que no conecté nada.";
@@ -253,7 +253,7 @@ function wellOr({ isWell, stdout, stderr }: GhAnswer): string {
   if (isWell) return stdout;
   if (stderr === NOT_INSTALLED) throw new Problem("Falta el programa de GitHub. Instalalo con: winget install GitHub.cli, y después entrá a tu cuenta con: gh auth login");
   if (/gh auth login|HTTP 401/.test(stderr)) throw new Problem("El programa de GitHub no tiene una cuenta abierta. Entrá con: gh auth login, y probá de nuevo.");
-  if (/error connecting|dial tcp|timeout|no such host/i.test(stderr)) throw new Problem(NO_CONNECTION);
+  if (/error connecting|dial tcp|timeout|ETIMEDOUT|no such host/i.test(stderr)) throw new Problem(NO_CONNECTION);
   throw new Problem(`GitHub no lo permitió. Dice, en inglés: ${stderr.trim()}`);
 }
 
