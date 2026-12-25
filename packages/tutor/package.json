@@ -1,0 +1,21 @@
+{
+  "name": "tutor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The tutor: Gentle Shell as a closed engine, what it is told about the study, and its conversations",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --project tsconfig.json",
+    "proof": "node scripts/real-engine.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
+  }
+}
