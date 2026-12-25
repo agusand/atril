@@ -2383,3 +2383,27 @@ Mandale , no te frenes por el proveedor
 (¿Damos esa decisión por cumplida?) Sí, está cumplida
 
 (¿Actualizo tu Atril?) Sí, actualizalo cuando esté
+
+<!-- L25 After trying what phase 1 of stage 1 promises | 2026-12-25 -->
+
+Che, el contenido y los problemas ya estan revisados? Porque supuestamente, leyendo el feynmann del 1 al 4 puedo hacer un problema de trabajo y energia, y no. El capitulo 4 se llama "La conservacion de la energia" pero es apenas introductorio y conceptual. No nos podemos basar en los titulos nada mas
+
+<!-- L26 On what book the content should rest, after L25 | 2026-12-25 -->
+
+Tampoco se si el feynmann esta encarado para resolver problemas o algo asi, capaz el dram es que deberiamos usar otro libro como contenido, no se.
+
+Respecto al problema, si, el del agua. No es que me trabe, se hacerlo jajaja, lo que pasa es que en este programa, leyendo eso, todavia no deberia saber resolverlo
+
+(¿Con qué libro querés aprender a hacer, al lado de Feynman?) No se, averigua vos que conviene
+
+<!-- L27 Who does this work | 2026-12-25 -->
+
+Tenemos que buscar la vuelta para resolverlo, porque no puedo ir armando yo los problemas, deberias poder encontrar alguna descripcion de cada capitulo para todosl os libros o algo asi
+
+<!-- L28 Who has the judgement to build the programme, and what place Feynman has | 2026-12-25 -->
+
+Escucha, si necesitas que use otro modelo, que use chat gpt, que use deep research, o algo decime. Yo propuse el feynmann pero la verdad no sabia como era, y es muy llevadero, entonces lo pense para cosas que ya habia visto, pero es cierto que es mas divulgativo tambien. A lo que quiero llegar es: no tengo el criterio para armar el programa yo (por ejemplo, no se que libro conviene, vos que me preguntaste). Necesitaria tambien que lo haga alguna IA a esto. Te podes poner en el rol de un grupo de doctores en fisica que tienen que armar el programa o buscamos por otro lado?
+
+<!-- L29 On asking ChatGPT Deep Research for the first block (mechanics, oscillations, waves; the rest in short) and later one block at a time | 2026-12-25 -->
+
+Dale, ahi le pedi, no dejemos de cubrir todos los temas
