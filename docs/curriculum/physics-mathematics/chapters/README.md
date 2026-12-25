@@ -6,7 +6,7 @@ Varios libros están en papel y quien arma el programa no puede abrirlos. Una **
 |---|---|---|
 | [King, *Vibrations and Waves*](king-vibrations-and-waves.md) | 8 | Capítulos 1 a 8 |
 | [Apostol, *Calculus I*](apostol-calculus-1.md) | 21 | Las secciones que pide la etapa 1 |
-| [Simmons, *Differential Equations*](simmons-differential-equations.md) | 25 | Los § que piden las etapas 1 y 2 |
+| [Simmons, *Differential Equations*](simmons-differential-equations.md) | 42 | Los § que piden las etapas 1, 2 y 3 |
 | [Feynman, *Lectures* I](feynman-lectures-1.md) | 31 | Capítulos 1 a 25 y 47 a 52 |
 | [Dourmashkin, *Classical Mechanics*](dourmashkin-classical-mechanics.md) | 30 | El libro entero, gratis |
 | [Kleppner y Kolenkow, *An Introduction to Mechanics*](kleppner-kolenkow-mechanics.md) | 14 | Los catorce capítulos |
@@ -25,6 +25,18 @@ Varios libros están en papel y quien arma el programa no puede abrirlos. Una **
 | [Marsden y Tromba, *Vector Calculus*](marsden-tromba-vector-calculus.md) | Las secciones que pide la etapa | *curso* y *reseña* |
 | [Apostol, *Calculus II*](apostol-calculus-2.md) | Capítulos 1 a 5 | *curso* hasta el 2; después, casi nada |
 | [Problemas de MIT 8.223 y Princeton Ph205](mit-8-223-princeton-ph205-problems.md) | Seis para poner al lado de los nuestros, y sus errores | *abierto* |
+
+**Etapa 3.** Las fichas de Marsden–Tromba, Apostol II, Simmons y OpenStax tienen al final una parte para esta etapa.
+
+| Libro | Partes que cubre | Certeza |
+|---|---|---|
+| [Tong, *Electromagnetism*](tong-electromagnetism.md) | Capítulos 1 a 5, y 7.1 a 7.3, con sus erratas | *abierto* |
+| [Notas de MIT 8.02](mit-8-02-course-notes.md) | Capítulos 1 a 13. **El que enseña a resolver** | *abierto* en lo que la ficha dice que se leyó; el resto, *índice* |
+| [Skinner, *Mathematical Methods*](skinner-mathematical-methods.md) | Lo que pide el plan y siete secciones que no pide, con sus erratas | *abierto* |
+| [Halliday, Resnick y Krane, tomo 2](halliday-resnick-krane-2.md) | Capítulos 25 a 38 | *índice* |
+| [Griffiths, y Purcell–Morin en corto](griffiths-electrodynamics.md) | Capítulos 1 a 9, y cómo se corresponden las ediciones | *curso* e *índice* |
+| [Feynman, *Lectures* II](feynman-lectures-2.md) | Los 20 capítulos del plan | *índice*, y tres pasajes |
+| [Problemas de MIT y de Princeton Ph501](electromagnetism-problems.md) | 18, sus errores y cómo pasarlos a SI | *abierto* |
 
 ## La regla
 

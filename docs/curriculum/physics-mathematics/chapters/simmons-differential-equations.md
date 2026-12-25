@@ -1,6 +1,6 @@
 # Simmons, *Differential Equations with Applications and Historical Notes* (3.ª edición inglesa)
 
-Los § que pide la etapa 1 y, al final, [los de la etapa 2](#etapa-2). Qué quieren decir *abierto*, *índice*, *reseña* y *memoria*: [README](README.md).
+Los § que pide la etapa 1 y, al final, [los de la etapa 2](#etapa-2) y [los de la etapa 3](#etapa-3). Qué quieren decir *abierto*, *índice*, *reseña* y *memoria*: [README](README.md).
 
 | De los 21 § de la etapa 1 | Cuántos | Cuáles |
 |---|---|---|
@@ -128,9 +128,41 @@ Unas doce páginas, como dice el plan. *Memoria*: de la acción a las ecuaciones
 
 **Qué preguntar:** § 67, ¿demuestra el paso de la integral nula al integrando nulo? § 68, ¿aclara que el multiplicador es un número? ¿Trae la cadena que cuelga?
 
+## Etapa 3
+
+Son 17 § y dos apéndices. **Todos *índice*: nadie los leyó, y no se encontró ningún lector que los cite.** El respaldo está abierto, salvo donde la tabla dice otra cosa.
+
+| § | Págs. | Qué | Respaldo *abierto* |
+|---|---|---|---|
+| 33. Coeficientes de Fourier | 289–301 | De dónde sale cada uno | [Skinner](skinner-mathematical-methods.md) 1.3 |
+| 34. Convergencia; apéndice A | 301–310; 345–350 | Qué da en un salto | Skinner 1.4 |
+| 35. Pares e impares | 310–319 | Sólo senos o sólo cosenos | Skinner 1.3, media página |
+| 36. Otros intervalos | 319–325 | Cambiar $\pi$ por $L$ | — |
+| 37. Funciones ortogonales | 325–336 | Coeficientes como proyecciones | Skinner 1.3 y 1.7 |
+| 38. Convergencia en media | 336–345 | El error en promedio | Skinner 1.4 y 1.7 |
+| 39, 40. La cuerda | 351–366 | Separar variables | [Georgi](georgi-physics-of-waves.md) 6, *índice* y problemas: el texto no se leyó |
+| 41. El calor | 366–372 | Lo mismo, con el calor | [18.303](electromagnetism-problems.md), calor, n.º 2, resuelto |
+| 42. Dirichlet en un círculo | 372–379 | Integral de Poisson | — |
+| 43. Sturm–Liouville | 379–388 | Por qué salen perpendiculares | — |
+| 45. Propiedades de Legendre | 400–407 | Desarrollar una función | Skinner 3.3.1, y 3.3.3 para los coeficientes |
+| Cap. 8, apéndice A | 427–435 | Legendre y el potencial | Skinner 3.3.3 y 3.3.4 |
+| 48–50. Laplace | 447–463 | La transformada y sus ecuaciones | Sólo un [examen de 18.03SC](electromagnetism-problems.md) resuelto, n.º 3 a 5. La unidad no se leyó |
+| 52, 53. Convolución, escalón, golpe | 468–483 | Sumar golpes atrasados | Skinner 7.5 y 8.4 |
+
+**El § 44 da la fórmula de Rodrigues** (*memoria*), que el 45 usa. El plan lo saltea; Skinner (3.35) la da.
+
+**Cuánto pesa:** las fases 3 y 4 son casi todo Simmons, unas 130 páginas sin comprobar. El tema está, por los títulos, y el libro es propio.
+
+**Qué piden los cierres y no consta:**
+- **Problema 3:** los coeficientes de un salto y Parseval con **cosenos**. Lo más cercano abierto es la onda cuadrada de Skinner, (1.33).
+- **Problema 4:** la esfera. Que el apéndice A la resuelva es *memoria*. **Conviene sumar Skinner 3.3.3 y 3.3.4.**
+- **Problema 9:** el § 52 anuncia un problema de mecánica, el de Abel; la suma de golpes estaría en el 53.
+
+**Qué preguntar:** § 34 o 38, ¿habla del exceso junto a un salto? § 37, ¿está la igualdad de Parseval? Apéndice A del 8, ¿desarrolla $1/\lvert\mathbf r-\mathbf r'\rvert$? § 53, ¿arma la respuesta con golpes?
+
 ## Lo que queda abierto
 
-**§ con nada mejor que índice y memoria:** 10, 13, 16, 18, 20, 21, 22, 25, 54, 55 y 56. De la etapa 2: 66, 68 y el apéndice B; del 67 consta un ejercicio.
+**§ con nada mejor que índice y memoria:** 10, 13, 16, 18, 20, 21, 22, 25, 54, 55 y 56. De la etapa 2: 66, 68 y el apéndice B; del 67 consta un ejercicio. De la etapa 3: los 17.
 
 Qué sostiene cada cierre de la etapa 1: [la prueba de los cierres](../stages/01-reading-plan-notes.md#la-prueba-de-los-cierres).
 
