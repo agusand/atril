@@ -16,17 +16,18 @@ Es el único programa que hay. Va desde volver a leer física hasta campos cuán
 | --- | --- |
 | [Etapa 1](docs/curriculum/physics-mathematics/stages/01-reading-plan.md), mecánica, oscilaciones y ondas | En la aplicación: 14 fases, cada una con su problema. Rehecha a partir de cursos universitarios reales |
 | [Etapa 2](docs/curriculum/physics-mathematics/stages/02-reading-plan.md), mecánica analítica | En la aplicación: 9 fases, cada una con su problema. También rehecha |
-| Etapas 3 a 20, destinos y ramas | Tienen un [primer plan de lectura](docs/curriculum/physics-mathematics/stages/) que todavía no pasó por ese trabajo. En la aplicación figuran sólo como planeadas |
+| [Etapa 3](docs/curriculum/physics-mathematics/stages/03-reading-plan.md), electricidad, magnetismo y Fourier | En la aplicación: 9 fases, cada una con su problema. También rehecha |
+| Etapas 4 a 20, destinos y ramas | Tienen un [primer plan de lectura](docs/curriculum/physics-mathematics/stages/) que todavía no pasó por ese trabajo. En la aplicación figuran sólo como planeadas |
 
-Los libros no vienen con Atril. En las etapas 1 y 2, el libro principal se puede elegir entre uno gratis, en inglés, y uno en papel. Otros libros de esas etapas son en papel.
+Los libros no vienen con Atril. En las etapas 1 a 3, el libro principal se puede elegir entre uno gratis, casi siempre en inglés, y uno en papel. Otros libros de esas etapas son en papel.
 
 ![Lista de problemas de Atril: uno por fase, con su título, la fase que cierra y el aviso de que faltan lecturas.](docs/images/atril-problemas.png)
 
 ## Cómo se controla el contenido
 
-En las etapas 1 y 2:
+En las etapas 1 a 3:
 
-- **Cada problema se rastrea.** Una tabla dice qué necesita y qué lectura anterior lo enseña: [etapa 1](docs/curriculum/physics-mathematics/stages/01-reading-plan-notes.md#la-prueba-de-los-cierres), [etapa 2](docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md#la-prueba-de-los-cierres).
+- **Cada problema se rastrea.** Una tabla dice qué necesita y qué lectura anterior lo enseña: [etapa 1](docs/curriculum/physics-mathematics/stages/01-reading-plan-notes.md#la-prueba-de-los-cierres), [etapa 2](docs/curriculum/physics-mathematics/stages/02-reading-plan-notes.md#la-prueba-de-los-cierres), [etapa 3](docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md#la-prueba-de-los-cierres).
 - **Agentes de IA hicieron de estudiantes.** Resolvieron los problemas antes de mirar las soluciones y anotaron lo que faltaba. Siguieron el camino gratis; el de los libros en papel no lo probó nadie. Un ejemplo es el [informe de las fases 1 a 7](odd/research/student-stage-1-phases-1-7.md).
 - **Lo que no se pudo comprobar, se dice.** Muchos libros en papel no se abrieron: se los conoce por índices, cursos y reseñas. Las [fichas de capítulos](docs/curriculum/physics-mathematics/chapters/README.md) aclaran de dónde sale cada dato.
 
