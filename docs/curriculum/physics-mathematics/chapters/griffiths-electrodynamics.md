@@ -37,6 +37,8 @@ El prefacio dice que un cuatrimestre llega hasta el 7; que hay respuestas de **a
 
 **8.07 es un segundo curso.** Pide 8.03, ondas, y 18.03, ecuaciones diferenciales.
 
+**En la etapa 3** es la compra posible: el [plan](../stages/03-reading-plan.md#si-querés-comprar-uno) dice qué secciones van en cada fase, en lugar de Tong. No tiene columna.
+
 ## Qué piden los cierres y no consta
 
 - **1, 3 y 9:** no son de este libro.

@@ -1,55 +1,90 @@
 # Etapa 3: qué leer, libro en mano
 
-La etapa empieza en **Marsden–Tromba, sección 4.3**, y termina en el **capítulo 10 de las notas de Skinner**. El electromagnetismo sigue a **Feynman II**, que se lee gratis; la matemática, a **Simmons**, que ya tenés. Son 62 lecturas en nueve fases, y no hay que comprar nada.
+La etapa va de una carga quieta a la luz: electricidad y magnetismo hasta las ecuaciones de Maxwell, con la matemática que cada paso pide. **Primero se aprende a resolver y después a entender.** Para resolver hay dos caminos: los libros que ya tenés, en castellano, y otro gratis, casi todo en inglés. Donde los dos se quedan cortos sigue Tong, también gratis. Feynman II acompaña. Son 57 lecturas en nueve fases: 44 principales y 13 optativas. **No hay que comprar nada.**
 
 Al terminar vas a poder pensar con campos: decir qué los produce, cómo los deciden los bordes y cómo responden a un golpe.
 
-Empezá por la [fase 1](#fase-1-lo-que-brota-y-lo-que-da-vueltas): es matemática, y se lee pensando en agua que corre.
+Empezá por elegir un camino, acá abajo, y seguí con la [fase 1](#fase-1-lo-que-brota-y-lo-que-da-vueltas): es matemática, y se lee pensando en agua que corre.
+
+## Elegí un camino
+
+| | Con tus libros | Gratis |
+|---|---|---|
+| Para la física | Halliday, Resnick y Krane, *Física* II | [Las notas del curso 8.02 del MIT](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/8_02_s_07_coursetextbook_pdf/), un PDF de 563 hojas. Uno de sus autores es Dourmashkin, el de la etapa 1 |
+| Para la matemática | Marsden–Tromba y Simmons | OpenStax, [*Cálculo volumen 3*](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-introduccion), capítulo 6, **en castellano**; y Jiří Lebl, [*Notes on Diffy Qs*](https://www.jirka.org/diffyqs/) |
+| Cómo es | Los tenés en papel. Halliday es de primer curso, como 8.02 | Paciente. Cada capítulo de física trae una lista de pasos para encarar un problema |
+| Idioma | Castellano | Inglés, salvo OpenStax |
+| Qué se comprobó | Nadie pudo abrir estos tres libros para armar el plan. Los temas coinciden, por los índices | Lo que cada problema necesita se buscó en estas páginas o en Tong y Skinner. Lo que no está, lo da el enunciado o una pista. **Con este camino se resolvieron los nueve problemas** |
+| Páginas | Unas 440, más lo de Marsden–Tromba, que no se pudo contar | Unas 570 |
+
+**Abrí primero los tuyos.** Están en papel y en castellano. El otro camino está para cuando algo falte o no se entienda.
+
+**Pero el que se probó es el gratis.** Por eso cada fase tiene un renglón, **«Cuál se probó»**, que dice qué tiene que traer tu libro para que el problema salga. Buscalo. Si no está, leé eso, y sólo eso, en la otra columna: casi siempre son dos o tres páginas.
+
+**Los dos llegan a los mismos problemas,** porque lo que está más allá es igual para los dos: Tong y Skinner, gratis y en inglés.
+
+**Son dos maneras de hacer la misma lectura. No leas las dos.** Cada fila tiene un solo número. Cambiá cuando quieras: lo que ya hiciste sigue hecho.
+
+### Si querés comprar uno
+
+**Griffiths**, *Introduction to Electrodynamics*, 3.ª edición o posterior. Junta en un tomo lo que acá está en Tong, en Skinner y en 8.02. Es el libro con que se da el segundo curso en el MIT. Sirve sólo en esta etapa: antes que éste conviene Goldstein. Nadie pudo abrir los capítulos que importan. Por su índice y por ese curso, va así:
+
+| Fase | Griffiths |
+|---|---|
+| 2 | 1.5, 2, 3.1 y 3.2 |
+| 4 | 3.3 y 3.4 |
+| 5 | 4 |
+| 6 | 5 |
+| 7 | 7, 8.1 y 8.2 |
+| 8 | 6 |
+
+Puede reemplazar a las lecturas de Tong de esas fases, menos a la 35 y la 48. **Purcell** es la otra opción, con muchos problemas resueltos. Si lo leés, dejá para el final de la etapa lo que cuente del cable transatlántico: es el problema 9.
 
 ## Los libros de la etapa
 
-| Libro | ¿Lo tenés? | Qué hace acá | Si no lo tenés |
-|---|---|---|---|
-| Marsden–Tromba | Sí | Los teoremas de Green, Stokes y Gauss | — |
-| Simmons | Sí | Series de Fourier, calor, cuerda, Laplace | — |
-| Halliday–Resnick–Krane II | Sí | Los fenómenos y los aparatos, antes de la teoría | Alonso–Finn II, por tema |
-| Apostol II | Sí | La ecuación de onda, resuelta en una línea | — |
-| Feynman II | **Gratis** en el [sitio de Caltech](https://www.feynmanlectures.caltech.edu/II_toc.html) | El hilo: del campo eléctrico a Maxwell | — |
-| Tong, [*Electromagnetism*](https://davidtong.org/teaching/electromagnetism/) | **Gratis** | Lo que Feynman cuenta, escrito como teoría: unicidad, potencial vector, campos en la materia | — |
-| Skinner, [*Mathematical Methods*](https://www.damtp.cam.ac.uk/user/dbs26/1Bmethods.html) | **Gratis** | Los polinomios de Legendre, distribuciones, funciones de Green, transformada de Fourier | — |
-| Griffiths | No. No hace falta | Un solo libro ordenado, con ejemplos resueltos paso a paso | Feynman II y Tong |
-| Olver | No. No hace falta | Los choques, el principio del máximo y una teoría más cuidada | Simmons, Apostol II y Skinner |
-
-**Los tres gratuitos están en inglés y se leen en pantalla.** Es el precio de no comprar.
-
-**Qué se pierde sin Griffiths ni Olver.** El desarrollo pausado y los ejemplos resueltos de Griffiths. De Olver, los choques, el principio del máximo y la demostración de la desigualdad que en la etapa 6 será la de incertidumbre: ahí vuelve, con la cuántica. El nivel no baja: Feynman y Tong llegan a las mismas ecuaciones, y Tong va más lejos.
-
-**Si algún día querés uno en papel, que sea Griffiths,** y sólo si al terminar la fase 2 Feynman y Tong no te alcanzaron.
+| Libro | ¿Lo tenés? | Qué hace acá |
+|---|---|---|
+| **8.02**, notas del MIT | **Gratis** | Enseña a resolver, fases 2 y 5 a 8 |
+| **Halliday–Resnick–Krane II** | Sí | Lo mismo, en el otro camino |
+| Marsden–Tromba | Sí | Los teoremas de Green, Stokes y Gauss, fase 1 |
+| OpenStax, *Cálculo volumen 3* | **Gratis** | Lo mismo, con más ejemplos y menos pruebas |
+| Simmons | Sí | Fourier, calor, cuerda y Laplace, fases 3, 4 y 9 |
+| **Lebl**, *Notes on Diffy Qs* | **Gratis** | Lo mismo, resuelto paso a paso y con números |
+| Tong, [*Electromagnetism*](https://davidtong.org/teaching/electromagnetism/) | **Gratis** | La teoría: unicidad, imágenes, potencial vector, campos en la materia. Para los dos caminos |
+| Skinner, [*Mathematical Methods*](https://www.damtp.cam.ac.uk/user/dbs26/1Bmethods.html) | **Gratis** | Legendre, la delta, funciones de Green, transformada de Fourier. Para los dos caminos |
+| Feynman II | **Gratis** en el [sitio de Caltech](https://www.feynmanlectures.caltech.edu/II_toc.html) | Acompaña: qué quiere decir lo que ya calculaste |
 
 ## Las nueve fases
 
-| Fase | Lecturas | Qué vas a poder hacer | Problema de cierre |
-|---|---|---|---|
-| 1. Lo que brota y lo que da vueltas | 8 | Saber qué pasa adentro de una región mirando sólo su borde | El aparato que mide un área recorriendo el borde |
-| 2. Cargas quietas | 8 | Encontrar un campo por simetría, por energía o con cargas imaginarias | La nube que se mide desde el suelo |
-| 3. Sumar senos | 7 | Escribir casi cualquier función como suma de ondas, y decir en qué sentido vale | Los fantasmas de una foto comprimida |
-| 4. El borde decide | 9 | Resolver una ecuación en derivadas parciales a partir de lo que pasa en el borde | El corazón visto desde la piel |
-| 5. El campo dentro de la materia | 4 | Separar lo que pone la fuente de lo que responde el material | La sal que el agua deshace |
-| 6. Corrientes quietas | 7 | Calcular campos magnéticos y entender para qué sirve el potencial vector | La partícula que no llega al ecuador |
-| 7. Lo que cambia con el tiempo | 7 | Llegar a las ecuaciones de Maxwell y saber qué agrega cada término | El cable mudo bajo la vereda |
-| 8. Imanes | 5 | Explicar qué hace un material cerca de un imán | La rana que flota |
-| 9. La respuesta a un golpe | 7 | Resolver una ecuación para una fuente puntual y armar con eso cualquier otra | El telegrama que llega borroso |
+Las páginas son de las lecturas principales. El primer número es con tus libros; el segundo, el camino gratis.
+
+| Fase | Lecturas | Páginas | Qué vas a poder hacer | Problema de cierre |
+|---|---|---|---|---|
+| [1. Lo que brota y lo que da vueltas](#fase-1-lo-que-brota-y-lo-que-da-vueltas) | 6 | sin contar / 135 | Saber qué pasa adentro de una región mirando sólo su borde | El aparato que mide un área recorriendo el borde. *Nuestro* |
+| [2. Cargas quietas](#fase-2-cargas-quietas) | 9 | 98 / 107 | Encontrar un campo por simetría, por energía o con cargas imaginarias | La nube que se mide desde el suelo. *Nuestro, corregido* |
+| [3. Sumar senos](#fase-3-sumar-senos) | 5 | 52 / 43 | Escribir casi cualquier función como suma de ondas, y decir en qué sentido vale | Los fantasmas de una foto comprimida. *Nuestro, corregido* |
+| [4. El borde decide](#fase-4-el-borde-decide) | 7 | 57 / 58 | Resolver una ecuación en derivadas parciales a partir de lo que pasa en el borde | El corazón visto desde la piel. *Nuestro* |
+| [5. El campo dentro de la materia](#fase-5-el-campo-dentro-de-la-materia) | 3 | 13 / 19 | Separar lo que pone la fuente de lo que responde el material | Una esfera que cambia por dentro, *MIT 8.07, con solución*, y la sal que el agua deshace, *nuestro, acortado* |
+| [6. Corrientes quietas](#fase-6-corrientes-quietas) | 8 | 66 / 71 | Calcular campos magnéticos y usar el potencial vector | La partícula que no llega al ecuador. *Nuestro* |
+| [7. Lo que cambia con el tiempo](#fase-7-lo-que-cambia-con-el-tiempo) | 7 | 51 / 57 | Llegar a las ecuaciones de Maxwell y saber qué agrega cada término | El cable mudo bajo la vereda. *Nuestro, corregido* |
+| [8. Imanes](#fase-8-imanes) | 5 | 27 / 19 | Explicar qué hace un material cerca de un imán | La rana que flota. *Nuestro, corregido* |
+| [9. La respuesta a un golpe](#fase-9-la-respuesta-a-un-golpe) | 7 | 73 / 61 | Resolver una ecuación para una fuente puntual y armar con eso cualquier otra | El telegrama que llega borroso. *Nuestro* |
+
+**Cuánto es todo.** Unas 90 horas de lectura por cualquiera de los dos caminos, y entre 49 y 67 de problemas. Con cuatro horas por semana son unos nueve meses. Contamos ocho o nueve páginas por hora en los libros de primer curso, y cuatro en Tong y en Skinner. Son cuentas nuestras: nadie las probó.
 
 ## Cómo se usa
 
 - **Una lectura por vez, de arriba hacia abajo.** La última columna dice cuáles se saltean y cómo darte cuenta.
+- **«Lo mismo»** quiere decir que esa lectura es igual para los dos caminos.
+- **Las que dicen «Optativa. Acompaña» son de Feynman.** Van después de haber calculado algo. Ningún problema las necesita. Si querés elegir pocas: 12, 15, 17, 18 y 34.
 - **«Lo que tenés que saber al terminar» se lee dos veces:** antes de empezar la fase, y al cerrarla, con el libro cerrado.
-- **Feynman se deja leer de corrido; Tong y Skinner, no.** Leelos con lápiz y rehacé los dibujos. Si una cuenta te frena, marcala, leé el resultado y seguí.
-- **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial.
+- **Tong y Skinner no se dejan leer de corrido.** Leelos con lápiz y rehacé los dibujos. Si una cuenta te frena, marcala, leé el resultado y seguí.
+- **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: en papel, como un parcial.
+- **«Si querés uno más»** son problemas de cursos, con solución publicada. No hacen falta. Van al lado del nuestro, y ninguno cuenta su respuesta: los que la cuentan están al final, en «Después del problema».
 - **Los problemas son largos.** Se hacen en varias sentadas. Los tiempos son estimaciones; nadie los probó.
 - **Empiezan a ojo.** Anotá la estimación antes de hacer la cuenta, y comparala al final.
 - **Lo que da pistas está plegado:** qué temas junta, las ayudas, la solución y cómo juzgar tu respuesta.
-- **Ninguna persona experta revisó las soluciones.** Las escribió una IA y controló las cuentas con programas. Otra, que no las escribió, resolvió los nueve problemas a partir de los enunciados: no encontró errores en los resultados principales, pero sí enunciados que admitían otra respuesta. Se corrigieron, y esas correcciones no las revisó nadie. Si algo no te cierra, puede que tengas razón vos.
+- **Ninguna persona experta revisó esto.** Lo escribió una IA y controló las cuentas con programas. Otras dos hicieron de estudiantes por el camino gratis: con lo que el plan enseña y nada más, resolvieron los nueve problemas. Los resultados coincidieron. Pidieron aclarar lecturas, enunciados y soluciones, y se corrigieron; esas correcciones no las leyó nadie. **El camino con tus libros no lo probó nadie.** Si algo no te cierra, puede que tengas razón vos.
 
 ## Tus ediciones
 
@@ -58,23 +93,44 @@ Empezá por la [fase 1](#fase-1-lo-que-brota-y-lo-que-da-vueltas): es matemátic
 | Marsden y Tromba, *Cálculo vectorial* | 6.ª en inglés |
 | Simmons, *Ecuaciones diferenciales* | 3.ª en inglés |
 | Halliday, Resnick y Krane, *Física* II | 5.ª. En ella la electricidad empieza en el capítulo 25. Si la tuya empieza en otro, guiate por el título |
-| Apostol, *Calculus* II | 2.ª |
+| 8.02 | El PDF del curso de 2007. Cada capítulo numera sus páginas de nuevo |
+| Lebl | Edición 6, versión 6.12. El número de página es el de la hoja del PDF |
+| Tong, Skinner, OpenStax | Lo que publican sus autores. En el PDF, sumale 8 al número de página de Tong y 5 al de Skinner |
 | Feynman II | El original en inglés |
-| Tong y Skinner | Los archivos que publican sus autores |
+
+<details><summary>En qué hoja del PDF de 8.02 empieza cada capítulo</summary>
+
+| Capítulo | Hoja | Capítulo | Hoja | Capítulo | Hoja |
+|---|---|---|---|---|---|
+| 1 | 3 | 5 | 163 | 9 | 283 |
+| 2 | 50 | 6 | 208 | 10 | 351 |
+| 3 | 93 | 7 | 226 | 11 | 384 |
+| 4 | 123 | 8 | 254 | 13 | 478 |
+
+</details>
+
+**Las mismas cosas, con otras letras.** El potencial eléctrico es $V$ en 8.02 y $\phi$ en Tong y en los problemas. La constante dieléctrica es $\kappa_e$ en 8.02 y $\varepsilon_r$ en los problemas. La que dice qué tan rápido se difunde el calor es $k$ en Lebl y $K$ o $D$ en Skinner.
+
+- **Los ángulos de una esfera.** OpenStax llama $\theta$ a la vuelta alrededor del eje y $\varphi$ al ángulo desde el eje. En Skinner, en Tong y en los problemas es al revés: $\theta$ se mide desde el eje.
+- **$\sigma$** es carga por metro cuadrado en la fase 2, y qué tan bien conduce algo en el problema 4.
+- **El momento de un dipolo magnético** es $\mu$ en 8.02, y $\mathbf m$ en Tong y en los problemas. No es la permeabilidad, que también se escribe $\mu$.
+- **Una onda que va hacia la derecha** es $e^{i(kx-\omega t)}$ en Tong y $e^{i\omega(t-x/c)}$ en Skinner. La parte real es la misma.
 
 Los títulos en castellano son traducción propia. Si algo no coincide con tu libro, buscá por tema.
 
 ## Antes de empezar
 
-La etapa cuenta con las ondas y las ecuaciones diferenciales de la etapa 1, y con las integrales múltiples y los autovalores de la etapa 2. Estas preguntas son para hacerse de memoria. Si una no sale, releé sólo lo que dice al lado. No frenan nada.
+La etapa cuenta con las ondas y las ecuaciones diferenciales de la etapa 1, y con las integrales múltiples, las proyecciones y Lagrange, de la 2. Estas preguntas son para hacerse de memoria. Si una no sale, releé sólo lo que dice al lado. No frenan nada.
 
 | Pregunta | Si no sale |
 |---|---|
-| ¿Hacia dónde apunta el gradiente, y qué mide su tamaño? | Marsden–Tromba 2.6 |
-| ¿De dónde sale el $r^2\sin\theta$ al integrar en esféricas? | Marsden–Tromba 1.4 y 6.2 |
-| ¿Por qué los autovectores de una matriz simétrica son perpendiculares? | Apostol II, 5 |
+| ¿Hacia dónde apunta el gradiente, y qué mide su tamaño? | Marsden–Tromba 2.6 u OpenStax 4.6 |
+| ¿De dónde sale el $r^2\sin\theta$ al integrar en esféricas? | Marsden–Tromba 1.4 y 6.2, u OpenStax 5.5 |
+| ¿Cómo se proyecta un vector sobre otro? ¿Y si los vectores son funciones? | Apostol II, 1.11 y 1.12 |
 | ¿Qué soluciones tiene $y''+k^2y=0$, y cuáles valen cero en dos puntos dados? | Simmons, § 17 |
 | ¿Cómo se escribe una onda que viaja, y cómo una que se queda en su lugar? | King, 5 y 6 |
+| ¿Por qué $\mathrm{Re}\,(Ae^{i\omega t})$ sirve para algo que oscila? | Apostol I, 9, y King, 3.6 |
+| Si un ángulo no aparece en el lagrangiano, ¿qué se conserva? | Cline 7.11 o Goldstein 8.2 |
 
 ## Fase 1. Lo que brota y lo que da vueltas
 
@@ -85,26 +141,54 @@ La etapa cuenta con las ondas y las ecuaciones diferenciales de la etapa 1, y co
 - Decidir si un campo tiene potencial, mirando también la región.
 - Decir qué mide una integral sobre un borde, según el campo que elijas.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 1 | Marsden–Tromba | 4.3 y 4.4: campos vectoriales, divergencia y rotor | Las dos preguntas que se le hacen a cualquier campo: si brota y si gira | No |
-| 2 | Marsden–Tromba | 7.1 y 7.2: integrales sobre curvas | Sumar un campo a lo largo de un camino. Es el trabajo, visto de nuevo | La 7.1, sí, si podés calcular la masa de un alambre |
-| 3 | Marsden–Tromba | 7.3 y 7.4: superficies con parámetros y su área | Antes de sumar sobre una superficie hay que saber describirla | Sí, si podés obtener el área de una esfera con dos ángulos |
-| 4 | Marsden–Tromba | 7.5 y 7.6: integrales sobre superficies | El flujo: cuánto atraviesa una superficie. Va a aparecer en casi todas las leyes de la etapa | No |
-| 5 | Marsden–Tromba | 8.1 y 8.2: teoremas de Green y de Stokes | Lo que da vueltas en el borde es la suma de lo que gira adentro | No |
-| 6 | Marsden–Tromba | 8.3, campos conservativos | Cuándo un campo es el gradiente de algo. De ahí sale el potencial | No |
-| 7 | Marsden–Tromba | 8.4, teorema de Gauss | Lo que sale por el borde es la suma de lo que brota adentro | No |
-| 8 | Feynman II | 2, Cálculo diferencial de campos vectoriales (*Differential calculus of vector fields*); 3, Cálculo integral (*Vector integral calculus*) | Lo mismo, con la notación de la física y pensado con calor que corre | Sí, si la tabla de abajo te salió sola |
+| 1 | **Marsden–Tromba** 4.3 y 4.4 | **OpenStax** 6.1 y 6.5: campos vectoriales, divergencia y rizo (27 págs.) | Las dos preguntas que se le hacen a cualquier campo: si brota y si gira | No |
+| 2 | **Marsden–Tromba** 7.1 y 7.2 | **OpenStax** 6.2: integrales de línea (21 págs.) | Sumar un campo a lo largo de un camino. Es el trabajo, visto de nuevo | No |
+| 3 | **Marsden–Tromba** 7.3 a 7.6 | **OpenStax** 6.6: integrales de superficie (27 págs.) | El flujo: cuánto atraviesa una superficie. Va a aparecer en casi todas las leyes de la etapa | La primera mitad, sí, si podés obtener el área de una esfera con dos ángulos |
+| 4 | **Marsden–Tromba** 8.1 a 8.3 | **OpenStax** 6.3, 6.4 y 6.7: campos conservativos, teoremas de Green y de Stokes. **De la 6.4, no leas el proyecto del final:** es para después del problema (48 págs.) | Lo que da vueltas en el borde es la suma de lo que gira adentro. Y cuándo un campo es el gradiente de algo | No. Son varias sentadas |
+| 5 | **Marsden–Tromba** 8.4 | **OpenStax** 6.8: teorema de la divergencia (12 págs.) | Lo que sale por el borde es la suma de lo que brota adentro | No |
+| 6 | **Feynman II** 2 y 3: cálculo de campos vectoriales (*Differential calculus of vector fields*, *Vector integral calculus*) | Lo mismo | Los mismos teoremas, pensados con calor que corre | **Optativa.** Acompaña |
 
-**Por qué cambiás de libro.** Marsden–Tromba demuestra los teoremas; Feynman los da vuelta para mostrar qué dicen de un campo. Los leés seguidos porque los tres teoremas son el mismo, y se nota sólo si están juntos.
+**Cuál se probó.** El de OpenStax. De Marsden–Tromba consta que un curso usa estas secciones, no qué pasos muestra. En 8.3 tiene que haber **un campo sin rotor que en una vuelta no da cero**, y en 8.1, qué se hace con un agujero. Si no están, OpenStax 6.3 y el ejemplo 6.47.
+
+**OpenStax dice «rizo» donde nosotros decimos «rotor».** Es $\nabla\times\mathbf F$.
+
+**Si tu Marsden–Tromba nombra un planímetro,** seguí de largo: cuenta parte del problema.
 
 ### Qué buscar
 
-**Marsden–Tromba 4.4.** Imaginá una ruedita con paletas en el agua. Buscá un campo de flechas derechas donde la ruedita gire, y uno que dé vueltas donde no gire.
+**Lectura 1.** Imaginá una ruedita con paletas en el agua. Buscá un campo de flechas derechas donde la ruedita gire, y uno que dé vueltas donde no gire.
 
-**Marsden–Tromba 8.1 a 8.4.** Armá una tabla de tres renglones: qué se suma adentro, qué se suma en el borde, qué orientación pide. Agregale el teorema fundamental del cálculo.
+**Lectura 1, OpenStax 6.5.** Cita cosas que llegan en la lectura 4: el teorema de Green, «simplemente conectado», «sin fuente». Ahora quedate con las dos definiciones, los ejemplos, la ruedita y el teorema 6.17. Cuando termines la 4, volvé a los teoremas 6.14, 6.15 y 6.18.
 
-**Marsden–Tromba 8.3.** Marcá qué se pide de la región. ¿Qué pasa si tiene un agujero? Guardá esa duda para la fase 6.
+**Lecturas 4 y 5.** Armá una tabla de tres renglones: qué se suma adentro, qué se suma en el borde, qué orientación pide. Agregale el teorema fundamental del cálculo.
+
+**Lectura 4.** Marcá qué se pide de la región. ¿Qué pasa si tiene un agujero? Guardá esa duda para la fase 6.
+
+**Ojo en OpenStax.** En el ejemplo 6.47, que es el modelo para el punto 5 del problema, el círculo de adentro va en el sentido de las agujas: es $y=-a\sin t$, no $a\sin t$. El resultado, $-2\pi$, está bien. En el 6.48, la última componente es $-yz^2$. En la 6.7, donde dice que Stokes en el plano es «la forma de flujo» de Green, es la de **circulación**.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**1.** Calcular la divergencia y el rotor de un campo dado, y decir qué mide cada uno. Mostrar que el rotor de un gradiente es cero.
+
+**2.** Calcular el trabajo de un campo por un camino dado con un parámetro. Decir qué cambia si se lo recorre al revés.
+
+**3.** Calcular el flujo de un campo a través de una superficie, y decir de qué depende el signo.
+
+**4.** Usar Green para cambiar una vuelta por un área, con la orientación correcta. Dar un campo con rotor cero que no tenga potencial, y decir qué tiene la región.
+
+**5.** Usar el teorema de la divergencia para no calcular un flujo a mano. Decir qué pasa si el campo explota en un punto de adentro.
+
+**6.** Decir por qué el calor que sale de un cuerpo se puede contar en su superficie o en su interior.
+
+</details>
+
+<details><summary>Si querés uno más: una región con un agujero (1 hora)</summary>
+
+[MIT 18.024, entrega 10](https://ocw.mit.edu/courses/18-024-multivariable-calculus-with-theory-spring-2011/pages/assignments/), n.º 5 y 6, después de la lectura 4. Pregunta qué valores puede tener una integral cerrada cuando la región tiene un agujero. *Antes de corregirte:* en el campo del ejemplo del n.º 5 hay componentes cambiadas de lugar. Va $(y,-x)/(x^2+y^2)$, y en sentido contrario al de las agujas da $-2\pi$.
+
+</details>
 
 ### Problema 1. El aparato que mide un área recorriendo el borde
 
@@ -126,7 +210,7 @@ Tenés un mapa 1:20 000 de una isla. En el papel entra justo en un rectángulo d
 
 <details><summary>Qué integra</summary>
 
-Las integrales sobre curvas (lectura 2), los teoremas de Green y de Stokes (5), los campos conservativos y la región con un agujero (6), y el rotor (1). De la etapa 2, un brazo rígido descripto con un ángulo.
+Las integrales sobre curvas (lectura 2), el teorema de Green, los campos conservativos y la región con un agujero (4), y el rotor (1). De la etapa 2, un brazo rígido descripto con un ángulo.
 
 </details>
 
@@ -145,6 +229,12 @@ Con la articulación sobre la regla, la dirección del brazo depende sólo de d�
 <details><summary>Pista 3</summary>
 
 Para la chinche, escribí el trazador como la articulación más el brazo, y calculá el área con $\tfrac12\oint(x\,dy-y\,dx)$. Mirá qué hace cada término cuando todo vuelve al principio, y qué hace si el brazo dio una vuelta entera.
+
+</details>
+
+<details><summary>Pista 4</summary>
+
+La ruedita no está en el trazador ni en la articulación: está a una distancia $c$ de ella. Lo que rueda es lo que rodaría en la articulación, más lo que pone el giro del brazo. ¿Cuánto suma ese giro en una vuelta entera?
 
 </details>
 
@@ -216,7 +306,13 @@ No. Si vas por un camino y volvés por el mismo, la integral de cualquier campo 
 
 </details>
 
+### Después del problema
+
+El proyecto que cierra **OpenStax 6.4** arma el planímetro paso por paso. Comparalo con lo que hiciste.
+
 ## Fase 2. Cargas quietas
+
+Es la más larga de la física. Tiene dos partes: hasta la lectura 10 se aprende a calcular; desde la 11, por qué esos campos son los únicos posibles.
 
 **Lo que tenés que saber al terminar**
 
@@ -225,26 +321,61 @@ No. Si vas por un camino y volvés por el mismo, la integral de cualquier campo 
 - Deducir algo sobre cargas que no ves a partir del campo en el borde.
 - Calcular de dos maneras la energía de un sistema de cargas, y decir qué falla con una carga puntual.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 9 | Halliday–Resnick–Krane II | 25 a 27: carga, campo eléctrico, ley de Gauss | Poner en su lugar los fenómenos y los tamaños antes de la teoría | Sí, si podés deducir el campo de una esfera cargada, adentro y afuera |
-| 10 | Feynman II | 4, Electrostática (*Electrostatics*) | De la fuerza entre dos cargas al campo, y de ahí al potencial: un solo número en cada punto | No |
-| 11 | Feynman II | 5, Aplicaciones de la ley de Gauss (*Application of Gauss' law*) | Cuánto se puede saber sólo por simetría. Acá se cobra la fase 1 | No |
-| 12 | Tong | 2.2.1, el potencial de una carga puntual | Una carga puntual tiene densidad infinita en un punto y nula en los demás. La delta de Dirac es el modo de escribirlo | No. Es corta |
-| 13 | Feynman II | 6, El campo eléctrico en diversas circunstancias (*The electric field in various circumstances*) | El dipolo, los conductores y las cargas imaginarias | No |
-| 14 | Tong | 2.4, conductores, hasta 2.4.3 | Donde no hay cargas, el borde alcanza para saber todo. Por eso las cargas imaginarias están permitidas | No. Es el corazón de la fase |
-| 15 | Feynman II | 8, Energía electrostática (*Electrostatic energy*) | Dónde está la energía: en las cargas o en el campo | No |
-| 16 | Feynman II | 7, continuación del 6 | Más maneras de encontrar un campo, algunas muy ingeniosas | Sí |
+| 7 | **Halliday II** 25 y 26 (30 págs.) | **8.02** 2.1 a 2.10 y 2.12: ley de Coulomb, campo, dipolo, cargas repartidas (24 págs.) | De la fuerza entre dos cargas a un campo que está en todos lados | Sí, si podés calcular el campo de un anillo cargado en su eje |
+| 8 | **Halliday II** 28 (17 págs.) | **8.02** 3.1 a 3.5 y 3.7: potencial eléctrico (19 págs.) | Un solo número en cada punto, en lugar de una flecha | No |
+| 9 | **Halliday II** 27. **Hacela antes que la 8:** en tu libro va primero (15 págs.) | **8.02** 4.1 a 4.4, 4.7 y 4.8.4: ley de Gauss, conductores (26 págs.) | Cuánto se puede saber sólo por simetría. Acá se cobra la fase 1 | No |
+| 10 | **Halliday II** 30-1 a 30-5 (8 págs.) | **8.02** 5.1, 5.2 y 5.4: capacidad y energía del campo (10 págs.) | Dónde está la energía: en las cargas o en el campo | No |
+| 11 | **Tong** 1.1 y 1.2; después 2.1.4, 2.2 y 2.2.1 (14 págs.) | Lo mismo | Las mismas leyes, escritas en cada punto. Y la delta de Dirac, para una carga que cabe en un punto | De 1.2, con una mirada alcanza |
+| 12 | **Tong** 2.2.5, 2.3 y 2.3.1: equilibrio, energía (6 págs.) | Lo mismo | La energía con el ½ bien puesto, y qué se rompe con una carga puntual | No. Pará en «A Quick Foray into Quantum Electrodynamics» |
+| 13 | **Tong** 2.4 a 2.4.3: conductores, unicidad, imágenes (8 págs.) | Lo mismo | Donde no hay cargas, el borde alcanza para saber todo. Por eso las cargas imaginarias están permitidas | No. Es el corazón de la fase |
+| 14 | **Feynman II** 5, Aplicaciones de la ley de Gauss (*Application of Gauss' law*) | Lo mismo | ¿Es exacto el cuadrado de la distancia? ¿Y si la caja tiene un hueco? | **Optativa.** Acompaña |
+| 15 | **Feynman II** 8, Energía electrostática (*Electrostatic energy*) | Lo mismo | La energía de un cristal de sal. Prepara el problema 5 | **Optativa.** Acompaña |
 
-**Por qué cambiás de libro.** Halliday trae los fenómenos, Feynman la idea y Tong el teorema. Con Tong volvés dos veces, por pocas páginas: una por la delta y otra por la unicidad.
+**Cuál se probó.** El de 8.02. De Halliday sólo se vio el índice. Al cerrar la 10 tenés que haber visto **la energía de una esfera cargada, sacada del campo**, y la capacidad de **dos cilindros**, que vuelve en la fase 7. Si no están, 8.02, ejemplos 5.6 y 5.2: dos páginas cada uno.
+
+**Por qué cambiás de libro en la 11.** 8.02 y Halliday calculan. Tong demuestra con una sola página que la respuesta es única, y todo el método de las imágenes se apoya ahí. Las funciones de Green que nombra llegan en la fase 9: por ahora leelas como «el potencial de una carga puntual».
 
 ### Qué buscar
 
-**Feynman II, 5.** La ley de Gauss vale siempre, pero sirve para calcular en pocos casos. Buscá qué tienen en común.
+**Lectura 9.** La ley de Gauss vale siempre, pero sirve para calcular en pocos casos. Buscá qué tienen en común.
 
-**Tong 2.2.1.** La delta sólo tiene sentido adentro de una integral. En cada fórmula, preguntate qué integral está esperando. Recién en la fase 9 vas a verla definida con cuidado.
+**Lectura 11.** La delta sólo tiene sentido adentro de una integral. En cada fórmula, preguntate qué integral está esperando.
 
-**Tong 2.4.2.** Buscá el argumento de unicidad y fijate qué pide saber en el borde. El método de las imágenes de Feynman 6 no es un truco: se apoya entero en ese teorema.
+**Lectura 12.** En (2.25), marcá sobre qué cargas se suma y de quién es el potencial. El problema vive de esa línea.
+
+**Lectura 13.** En 2.4.2, fijate qué pide saber en el borde. El método de las imágenes no es un truco: se apoya entero en ese teorema.
+
+**Ojo en Tong,** 2.4.2, página 34: junto a un conductor escribe $4\pi\sigma$. En las unidades de las notas es $\sigma/\varepsilon_0$, como él mismo dice en 2.4. Y en 2.1.4, la lámina de espesor $2d$ tiene $\sigma=2\rho d$, no $\rho d$: con lo que dice, el salto del campo te da la mitad.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**7.** Armar el campo de una carga repartida sumando pedacitos, y tirar por simetría lo que se cancela.
+
+**8.** Pasar del campo al potencial y volver. Decir qué trabajo cuesta traer una carga desde lejos.
+
+**9.** Elegir la superficie que hace fácil la ley de Gauss para una esfera, un cilindro y un plano. Decir por qué dentro de un conductor en equilibrio no hay campo.
+
+**10.** Calcular la capacidad de dos cilindros, uno adentro del otro. Calcular la energía de una esfera cargada de dos maneras.
+
+**11.** Escribir la ley de Gauss en un punto. Decir cuánto salta el campo al cruzar una superficie cargada.
+
+**12.** Escribir la energía de unas cargas como $\tfrac12\sum q\,\phi$ y decir de dónde sale el ½. Decir qué falla con una carga puntual.
+
+**13.** Decir qué hay que saber en el borde para que el potencial quede decidido. Encontrar la fuerza entre una carga y un plano conductor.
+
+**14.** Decir por qué dentro de una caja de metal no se siente una carga de afuera.
+
+**15.** Decir por qué los iones de un cristal tienen menos energía juntos que separados.
+
+</details>
+
+<details><summary>Si querés uno más: un cilindro y un tubo, con la energía de dos maneras (1 a 2 horas)</summary>
+
+[MIT 8.07, parcial 1](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quiz1/), n.º 2, después de la lectura 12 · [solución](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quizsol1/), págs. 3 a 5. Entrena el punto 4 del nuestro. *Antes de corregirte:* la solución tiene mal una condición, en (2.5), y un logaritmo del lado equivocado de una fracción, en (2.8). El resultado está bien.
+
+</details>
 
 ### Problema 2. La nube que se mide desde el suelo
 
@@ -263,7 +394,7 @@ Suponé que la nube tenía dos zonas cargadas, una encima de la otra. Cada una e
 1. **A ojo.** Las nubes de tormenta tienen la carga a unos pocos kilómetros de altura. Con eso y la estación A, ¿qué orden de magnitud tiene la carga que bajó? ¿De qué signo es?
 2. ¿Por qué el campo en el suelo es vertical? Encontrá el campo que produce ahí una esfera cargada a una altura $h$, y justificá el método. ¿Dónde vale y dónde no?
 3. Encontrá la carga y la altura de la zona que se descargó. ¿Cómo sabés que la explicación es buena? Hacé lo mismo con la que quedó.
-4. ¿Cuánta energía eléctrica se perdió con el rayo? Contá todo: la zona, la otra zona y el suelo.
+4. ¿Cuánta energía eléctrica se perdió con el rayo? Contá todo: la zona, la otra zona y el suelo. Un dato: la energía es $\tfrac12\sum q\,\phi$, sumando **sólo sobre las cargas de la nube**. En $\phi$ entra también lo que pone el suelo. El suelo no aporta un término propio, porque su potencial es cero.
 5. ¿En qué parte del suelo estaba la carga que atraía la zona descargada? ¿Y qué dato de la nube **no** se podía deducir desde el suelo, por muchas estaciones que haya? ¿Le importa ese dato a la energía?
 
 **Tiempo y materiales.** Entre 5 y 7 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es un problema para hacer adentro: durante una tormenta no se mide nada al aire libre, y estos aparatos funcionan solos.
@@ -272,7 +403,7 @@ Suponé que la nube tenía dos zonas cargadas, una encima de la otra. Cada una e
 
 <details><summary>Qué integra</summary>
 
-La superposición y la ley de Gauss (lecturas 9 a 11), los conductores y las cargas imagen (13), el teorema de unicidad (14) y la energía electrostática (15).
+La superposición, el potencial y la ley de Gauss (lecturas 7 a 9), la energía del campo (10 y 12), y los conductores, la unicidad y las cargas imagen (13).
 
 </details>
 
@@ -290,7 +421,7 @@ El suelo es un conductor: su potencial es el mismo en todos lados. ¿Qué carga,
 
 <details><summary>Pista 3</summary>
 
-Dos estaciones dan dos ecuaciones. Dividilas: la carga desaparece. Para la energía, separá tres partes: la de la zona sola, la de la zona con el suelo y la de una zona con la otra. Con imágenes, cuidado con un factor ½.
+Dos estaciones dan dos ecuaciones. Dividilas: la carga desaparece. Para la energía, separá tres partes: la de la zona sola, la de la zona con el suelo y la de una zona con la otra. Las imágenes entran en $\phi$, pero no en la suma: no son cargas de verdad.
 
 </details>
 
@@ -324,7 +455,7 @@ Lo que hay después es sólo la otra zona. Con 4,74 y 2,57 hacia **abajo**: $h\a
 | La zona y el suelo | $-\tfrac12\,kQ^2/2h_1$ | $-0{,}23\times10^9$ J |
 | La zona y la otra, con su imagen | $-k\,Q\cdot30\left(\dfrac1{4\,\text{km}}-\dfrac1{16\,\text{km}}\right)$ | $-1{,}27\times10^9$ J |
 
-El ½ de la segunda fila aparece porque la imagen no es una carga que alguien haya traído: sólo la mitad de arriba del campo existe. La tercera es negativa porque las zonas se atraen: separadas tenían menos que perder.
+La primera sale del campo de una esfera cargada, con $\tfrac12\varepsilon_0E^2$. Afuera da $\tfrac12kQ^2/a$, como en la cáscara. Adentro el campo es $kQr/a^3$, y suma $\tfrac1{10}kQ^2/a$. En las otras dos, cada esfera se puede tratar como un punto: la energía entre dos cargas es la misma vista desde cualquiera de ellas, y de afuera una esfera no se distingue de una carga en su centro. El ½ de la segunda es el del dato: la imagen no está en la suma, y nadie duplica ese término. *Se comprueba* con la fuerza de Tong 2.4.3, $kQ^2/4h^2$: traer la carga desde muy lejos hasta $h_1$ da $-kQ^2/4h_1$, lo mismo. En la tercera, cada zona está en el potencial de la otra, y los dos medios suman uno. La tercera es negativa porque las zonas se atraen: separadas tenían menos que perder.
 
 Suma: **$1{,}9\times10^9$ J**, unos 520 kWh. Parece poco para semejante ruido: es lo que gasta una casa en un par de meses. Casi todo termina calentando el aire del canal.
 
@@ -369,6 +500,8 @@ A las tormentas mismas, que funcionan como baterías repartidas por todo el plan
 
 ## Fase 3. Sumar senos
 
+La fase 2 planteó una ecuación, y la 4 la va a resolver sumando infinitos senos. Acá se ve de dónde salen y cuándo esa suma está permitida.
+
 **Lo que tenés que saber al terminar**
 
 - Encontrar cuánto hay de cada onda en una función, y explicarlo como una proyección.
@@ -376,25 +509,47 @@ A las tormentas mismas, que funcionan como baterías repartidas por todo el plan
 - Elegir entre senos y cosenos según lo que pasa en los bordes.
 - Prever qué tan rápido se achican los coeficientes mirando cuán suave es la función.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 17 | Apostol II | 9.1, 9.2 y 9.4: ecuaciones en derivadas parciales, la de primer orden, la ecuación de onda en una dimensión. Pará donde empiezan las funciones implícitas | Algo que se mueve sin cambiar de forma, y las ondas de la etapa 1 con la solución entera en una línea | No |
-| 18 | Simmons | § 33, los coeficientes de Fourier | De dónde sale cada coeficiente | No |
-| 19 | Simmons | § 34, el problema de la convergencia; apéndice A del cap. 6, un teorema de convergencia | Cuándo la suma da de verdad la función, y qué da en un salto | No. El apéndice puede esperar una segunda pasada |
-| 20 | Simmons | § 35 y 36: funciones pares e impares, otros intervalos | Elegir entre senos y cosenos. El problema vive de esto | No |
-| 21 | Simmons | § 37, funciones ortogonales | Los senos son perpendiculares entre sí, como flechas | No. Es el corazón de la fase |
-| 22 | Simmons | § 38, convergencia en media | Otra manera de «dar lo mismo», la que después usa la cuántica | No |
-| 23 | Skinner (gratis) | 1.3, las series con exponenciales complejas; 1.4, una primera mirada a la convergencia | Seno y coseno en un solo símbolo. Y qué pasa al derivar y al integrar término a término, y por qué los saltos dejan ecos | No |
+| 16 | **Simmons** § 33 (12 págs.) | **Lebl** 4.1 y 4.2: problemas con borde, la serie trigonométrica (17 págs.) | De dónde sale cada coeficiente: los senos son perpendiculares entre sí, como flechas | No. Es el corazón de la fase. En Lebl, la 4.1.4 y la 4.1.5, sí |
+| 17 | **Simmons** § 34 y 36 (16 págs.) | **Lebl** 4.3: otros intervalos, convergencia, qué tan rápido se achican (7 págs.) | Cuándo la suma da de verdad la función, y qué da en un salto | No |
+| 18 | **Simmons** § 35 (9 págs.) | **Lebl** 4.4, hasta el ejemplo 4.4.2 (4 págs.) | Elegir entre senos y cosenos. El problema vive de esto | No |
+| 19 | **Skinner** 1.1 a 1.4 y 1.7. **Salteá la 1.5 y la 1.6** (15 págs.) | Lo mismo | Seno y coseno en un solo símbolo. Tres maneras distintas de «dar lo mismo» | La 1.4.2, si ya la leíste en Lebl 4.3.3 |
+| 20 | **Lebl** 4.5: un oscilador empujado por cualquier cosa que se repite (6 págs.) | Lo mismo | Para qué servía: el empuje de la etapa 1, armado con senos | **Optativa** |
 
-**Por qué cambiás de libro.** La fase 2 planteó la ecuación de Laplace, y la 4 la va a resolver sumando infinitos senos. Acá se ve de dónde salen y cuándo esa suma está permitida. Apostol abre con la ecuación de onda, Simmons hace todo el trabajo y Skinner agrega qué tan rápido se achican los coeficientes.
+**Cuál se probó.** El de Lebl. De Simmons sólo se vio el índice. En § 33 o 34 tiene que haber **una función con un salto**, resuelta; en § 35, **una serie de sólo cosenos**. Si no están, Lebl, ejemplo 4.2.4 y 4.4.2.
+
+**Con Simmons,** § 37 y 38 tratan las funciones perpendiculares y la convergencia en promedio. Skinner 1.1, 1.2, 1.4 y 1.7 dicen lo que hace falta de eso, y por eso no están en la tabla. **Lo que dice de la velocidad con que se achican los coeficientes, leelo en Lebl 4.3.4**: son dos páginas.
 
 ### Qué buscar
 
-**Apostol II, 9.** La solución de d'Alembert son dos ondas que viajan. Buscá dónde entran la forma y la velocidad iniciales.
+**Lectura 16.** Compará con los modos normales de la etapa 2. Los coeficientes son productos interiores: es la misma proyección, con funciones en vez de flechas.
 
-**Simmons, § 37.** Compará con los modos normales de la etapa 2. Los coeficientes son productos interiores: es la misma proyección de Apostol II, capítulo 1, con funciones en vez de flechas.
+**Lecturas 17 y 19.** Hacé una función con un salto y seguila en los sentidos de convergencia que distingue Skinner. ¿En cuál falla?
 
-**Simmons, § 34 y 38.** Hacé una función con un salto y seguila en los dos sentidos de convergencia. En Skinner 1.4, anotá cómo se achican los coeficientes según cuán suave sea.
+**Ojo en Skinner.** En (1.31), el primer término lleva $\theta+\pi$ y no $\theta-\pi$. En (1.35) sobra el $1/2\pi$ de las dos sumas. En (1.17), el exponente es $ik\theta$, no $in\theta$. En la página 18, la energía de la cuerda lleva la masa por metro, no la tensión.
+
+**Skinner da el producto interior con el primer factor conjugado.** Con funciones reales no cambia nada.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**16.** Mostrar que dos senos distintos son perpendiculares, y sacar de ahí la fórmula del coeficiente. Calcular los de una onda cuadrada.
+
+**17.** Decir qué da la serie en un salto. Mirar los coeficientes y decir si la función salta, tiene una esquina o es más suave.
+
+**18.** Prolongar una función con un espejo o cambiándole el signo, y decir qué serie sale de cada una.
+
+**19.** Pasar de senos y cosenos a exponenciales y volver. Distinguir convergencia en cada punto, pareja y en promedio. Decir qué afirma la igualdad de Parseval y a qué teorema se parece.
+
+**20.** Decir cuándo un empuje que no es un seno hace resonar un oscilador.
+
+</details>
+
+<details><summary>Si querés uno más: un oscilador y una serie (media hora)</summary>
+
+[MIT 18.03SC, examen 3](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/resources/mit18_03scf11_ex3/), n.º 1, después de la lectura 20 · [solución](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/resources/mit18_03scf11_ex3s/).
+
+</details>
 
 ### Problema 3. Los fantasmas de una foto comprimida
 
@@ -403,10 +558,10 @@ En una foto muy comprimida, junto a un borde nítido aparecen rayas tenues que e
 Mirá una sola fila de un solo bloque, de ancho $L=8$ mm en la pantalla. El brillo $f(x)$ va de 0, negro, a 255, blanco. El bloque cae sobre el borde de un edificio: vale 50 en la mitad izquierda y 200 en la derecha. En los puntos 1 a 4 tomá a $x$ como continua, y a «guardar $N$» como quedarse con los términos $n=0$ a $N-1$, exactos, y tirar el resto.
 
 1. **A ojo.** Dibujá la fila. Dibujá encima lo mejor que podés lograr con una constante más un solo coseno de media onda. ¿Cuánto guarda la constante? ¿En cuántos niveles de brillo le errás, más o menos, en el peor lugar?
-2. Calculá los coeficientes de $f$ con cosenos $\cos(n\pi x/L)$. ¿Cuáles valen cero, y por qué? ¿Qué parte de la diferencia con el brillo medio, en promedio de cuadrados, se lleva el primer coseno? ¿Cuántos cosenos distintos de cero hacen falta para que el error típico, la raíz de ese promedio, baje de 10 niveles?
-3. Los fantasmas. Guardando $m$ cosenos distintos de cero, ¿a qué distancia del borde está la primera raya del lado claro, y qué brillo tiene? Hacelo para $m=4$ y para $m$ muy grande. ¿Se van los fantasmas si guardás más? Decí en qué sentido la suma se acerca a $f$ y en qué sentido no.
+2. Calculá los coeficientes de $f$ con cosenos $\cos(n\pi x/L)$. ¿Cuáles valen cero, y por qué? ¿Qué parte de la diferencia con el brillo medio, en promedio de cuadrados, se lleva el primer coseno? ¿Cuántos cosenos distintos de cero, **sin contar la constante**, hacen falta para que el error típico, la raíz de ese promedio, baje de 10 niveles?
+3. Los fantasmas. Guardando $m$ cosenos distintos de cero, otra vez sin contar la constante, ¿a qué distancia del borde está la primera raya del lado claro, y qué brillo tiene? Hacelo para $m=4$ y para $m$ muy grande. Un dato: $\int_0^{\pi}\frac{\sin u}u\,du\approx1{,}852$. Los libros dicen que ese exceso junto a un salto no se achica: **mostralo**, y decí qué es lo que sí se achica al guardar más. ¿En qué sentido la suma se acerca a $f$, y en qué sentido no?
 4. Otro bloque es un pedazo de cielo: el brillo sube parejo de 50 a 200, sin ningún borde adentro. Compará guardar los cosenos con guardar los senos $\sin(n\pi x/L)$. ¿Cuál conviene, y qué se vería en la foto con el otro?
-5. Una foto real no es continua: la fila tiene 8 puntos, en $x=\left(j+\tfrac12\right)L/8$, con $j$ de 0 a 7. ¿Cuántos cosenos alcanzan para escribirla sin ningún error, y por qué? Volvé al borde del edificio y calculá los 8 brillos si, de esos cosenos, guardás sólo $n=0$ a $3$. Entonces, ¿de dónde salen los fantasmas de una foto, y por qué no pasan de un bloque a otro?
+5. Una foto real no es continua: la fila tiene 8 puntos, en $x=\left(j+\tfrac12\right)L/8$, con $j$ de 0 a 7. Otro dato: los ocho vectores $\cos\left[n\pi\left(j+\tfrac12\right)/8\right]$, con $n$ de 0 a 7, son perpendiculares entre sí. El de $n=0$ tiene largo al cuadrado 8, y los demás, 4. ¿Cuántos cosenos alcanzan para escribir la fila sin ningún error, y por qué? Volvé al borde del edificio y calculá los 8 brillos si, de esos cosenos, guardás sólo $n=0$ a $3$. Entonces, ¿de dónde salen los fantasmas de una foto, y por qué no pasan de un bloque a otro?
 
 **Tiempo y materiales.** Entre 5 y 7 horas, con calculadora y papel cuadriculado. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
 
@@ -414,7 +569,7 @@ Mirá una sola fila de un solo bloque, de ancho $L=8$ mm en la pantalla. El bril
 
 <details><summary>Qué integra</summary>
 
-Los coeficientes de Fourier (lectura 18), la convergencia en un salto (19), las extensiones par e impar (20), las funciones ortogonales (21), la convergencia en media (22) y qué tan rápido se achican los coeficientes (23). De la etapa 2, las bases y las proyecciones.
+Los coeficientes de Fourier y las funciones perpendiculares (lectura 16), qué pasa en un salto y qué tan rápido se achican los coeficientes (17), las extensiones par e impar (18), y las maneras de converger y la igualdad de Parseval (19). De la etapa 2, las bases y las proyecciones.
 
 </details>
 
@@ -426,13 +581,19 @@ Corré el origen al borde del edificio y restá el brillo medio. ¿Qué simetrí
 
 <details><summary>Pista 2</summary>
 
-Para encontrar la primera raya, derivá la suma en lugar de sumarla. Una suma de cosenos de ángulos impares, multiplicada por el doble de un seno, se desarma en restas.
+Para encontrar la primera raya, derivá la suma en lugar de sumarla. Una suma de cosenos de ángulos impares, multiplicada por el doble de un seno, se desarma en restas. Para saber cuánto sube, integrá esa derivada desde el borde hasta la raya. Con $m$ muy grande la raya está pegada al borde, y ahí $\sin t\approx t$. Llamá $u=2mt$: aparece la integral del enunciado.
 
 </details>
 
 <details><summary>Pista 3</summary>
 
 Una suma de cosenos o de senos vale también fuera del bloque. Dibujá qué función representa cada una a la izquierda de 0 y a la derecha de $L$. ¿Dónde salta?
+
+</details>
+
+<details><summary>Pista 4</summary>
+
+El promedio del cuadrado de un coseno, en un bloque entero, es ½. Como son perpendiculares, al elevar la suma al cuadrado no queda ningún producto cruzado: los promedios se suman. Para la foto de 8 puntos es la misma proyección, con sumas en lugar de integrales.
 
 </details>
 
@@ -452,13 +613,15 @@ La diferencia con el promedio vale 75 en todos lados: su cuadrado promedio es $7
 
 Lo que falta con $m$ cosenos impares es $75^2\left(1-\sum8/\pi^2n^2\right)$. Con 11 el error típico es 10,2, y con **12**, 9,7. Hay que llegar a $n=23$. Para $m$ grande es cerca de $34/\sqrt m$: para bajarlo a la mitad hay que guardar cuatro veces más.
 
-**3. Los fantasmas.** Sea $t=\pi(x-L/2)/L$. La suma de $m$ cosenos queda
+**3. Los fantasmas.** Sea $t=\pi(x-L/2)/L$. Visto desde el borde, lo que falta para el promedio es una onda cuadrada de altura 75, como la de la lectura 16. La suma de $m$ cosenos queda
 
 $$S_m=125+75\cdot\frac4\pi\sum_{j=1}^{m}\frac{\sin(2j-1)t}{2j-1},\qquad\frac{dS_m}{dt}=\frac{300}\pi\sum_{j=1}^m\cos(2j-1)t=\frac{150}\pi\,\frac{\sin2mt}{\sin t}.$$
 
 La derivada se anula por primera vez en $t=\pi/2m$: a una distancia $L/2m$ del borde. Ahí
 
 $$S_m-125=75\cdot\frac2\pi\int_0^{\pi/2m}\frac{\sin2mt}{\sin t}\,dt\ \longrightarrow\ 75\cdot\frac2\pi\int_0^\pi\frac{\sin u}u\,du\approx75\times1{,}179.$$
+
+El paso de la flecha: con $u=2mt$, el ángulo $t$ llega sólo hasta $\pi/2m$, y ahí $\sin t$ y $t$ casi no se distinguen.
 
 | Cosenos distintos de cero | Distancia al borde | Brillo de la raya | Exceso sobre 200 |
 |---|---|---|---|
@@ -508,7 +671,7 @@ No pasa de un bloque a otro porque cada uno se escribe con sus propios cosenos, 
 - cosenos y senos comparados por la función que repiten fuera del bloque;
 - la diferencia entre la función continua y la foto de 8 puntos.
 
-Un exceso del 9 % del salto entero o del 18 % de la mitad es lo mismo: decí contra qué lo medís. Skinner, en 1.6, que no está entre las lecturas, usa el segundo. Si contaste también los cosenos nulos, tus 12 del punto 2 son 24, con la constante incluida: está bien. En el punto 5, si usaste los coeficientes del punto 2 en lugar de calcular los de los 8 puntos, los brillos te dieron hasta unos 2 niveles distintos, 57,8 en lugar de 58,8 el primero: el fantasma es el mismo.
+Un exceso del 9 % del salto entero o del 18 % de la mitad es lo mismo: decí contra qué lo medís. Skinner, en 1.6, que se lee después, usa el segundo. Si contaste también los cosenos nulos, tus 12 del punto 2 son 24, con la constante incluida: está bien. En el punto 5, si usaste los coeficientes del punto 2 en lugar de calcular los de los 8 puntos, los brillos te dieron hasta unos 2 niveles distintos, 57,8 en lugar de 58,8 el primero: el fantasma es el mismo.
 
 **Errores habituales.** Decir que con infinitos términos el fantasma desaparece, sin decir en qué sentido. Confundir error típico con error máximo. Creer que los cosenos sólo sirven para funciones pares. Buscar el fantasma en la escena y no en la suma.
 
@@ -522,6 +685,10 @@ El exceso desaparece: la suma ya no pasa de 200. Se paga con nitidez. El borde t
 
 </details>
 
+### Después del problema
+
+**Skinner 1.6,** dos páginas: el mismo exceso junto a un salto, y cómo apareció en una máquina y en un radar.
+
 ## Fase 4. El borde decide
 
 **Lo que tenés que saber al terminar**
@@ -531,27 +698,57 @@ El exceso desaparece: la suma ya no pasa de 200. Se paga con nitidez. El borde t
 - Decir qué se ve de lejos de una distribución de cargas, y qué se pierde.
 - Decidir qué se puede saber de una fuente midiendo sólo en el borde, y qué no.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 24 | Simmons | § 39 y 40: introducción, autovalores, la cuerda que vibra | Separar variables, en la cuerda de King. Aparece la palabra autovalor, ahora para funciones | No |
-| 25 | Simmons | § 41, la ecuación del calor | El mismo método, en una barra que se enfría | No |
-| 26 | Simmons | § 42, el problema de Dirichlet en un círculo y la integral de Poisson | Lo que hay adentro, a partir de lo que pasa en el borde | No. Es el corazón de la fase |
-| 27 | Simmons | § 43, problemas de Sturm–Liouville | Por qué siempre aparecen funciones perpendiculares | No |
-| 28 | Skinner (gratis) | 4.2, el calor como algo que alisa, desde el segundo párrafo y sin la 4.2.1; de 9.2.1, sólo el ejemplo con dos variables, al final | Por qué el calor, las ondas y el equilibrio se comportan tan distinto | No, pero alcanza con la idea de cada tipo |
-| 29 | Skinner | 3.3 y 3.3.1: el laplaciano en esféricas, los polinomios de Legendre | En una esfera hacen el papel de los senos. Salen de una serie, desde cero | No |
-| 30 | Simmons | § 45, propiedades de los polinomios de Legendre; cap. 8, apéndice A, teoría del potencial | Escribir una función con ellos, y resolver a Laplace en una esfera | No. El § 44 se saltea: usa series que no leíste |
-| 31 | Tong | 2.2.2 y 2.2.3: el dipolo, distribuciones generales de carga | De lejos, cualquier distribución es una carga, después un dipolo, después… | No |
-| 32 | Feynman II | 12, Análogos electrostáticos (*Electrostatic analogs*) | La misma ecuación con otros nombres: calor, membranas, fluidos | Sí, pero ayuda en el problema |
+| 21 | **Simmons** § 39 a 41 (21 págs.) | **Lebl** 4.6 y 4.7: separar variables, el calor, la cuerda (17 págs.) | El método entero, dos veces: una barra que se enfría y una cuerda que vibra | No |
+| 22 | **Lebl** 4.8: la cuerda como dos ondas que viajan (5 págs.) | Lo mismo | La misma cuerda, sin series. Lo usa el problema 7 | No |
+| 23 | **Simmons** § 42 (7 págs.) | **Lebl** 4.9 y 4.10: equilibrio en un cuadrado y en un círculo (13 págs.) | Lo que hay adentro, a partir de lo que pasa en el borde | No. Es el corazón de la fase. De 4.10.3 alcanza con el resultado y su sentido |
+| 24 | **Simmons** § 43 (9 págs.) | **Lebl** 5.1: problemas de Sturm–Liouville (8 págs.) | Por qué siempre aparecen funciones perpendiculares | La alternativa de Fredholm, sí |
+| 25 | **Skinner** 3.3, 3.3.1, 3.3.3 y 3.3.4: Laplace en una esfera, polinomios de Legendre (9 págs.) | Lo mismo | En una esfera hacen el papel de los senos | No. La 3.3.2, sobre el cielo de microondas, es un paseo |
+| 26 | **Tong** 2.2.2, 2.2.3 y 2.4.4: el dipolo, una distribución vista de lejos, una esfera en un campo (6 págs.) | Lo mismo | De lejos, todo es una carga, después un dipolo, después… Y cómo se adivina una solución | No |
+| 27 | **Feynman II** 12, Análogos electrostáticos (*Electrostatic analogs*) | Lo mismo | La misma ecuación con otros nombres: calor, membranas, fluidos, luz | **Optativa.** Es la mejor de Feynman para esta fase |
 
-**Por qué cambiás de libro.** Simmons hace el camino de la cuerda a la esfera. Skinner entra dos veces: para comparar los tres tipos de ecuación y para los polinomios de Legendre, que Simmons saca de una teoría más larga. Tong lo usa enseguida con cargas. Feynman cierra mostrando cuántas cosas distintas acabás de resolver.
+**Cuál se probó.** El de Lebl. De Simmons sólo se vio el índice. En § 41 tiene que haber **una barra con las puntas aisladas**: el problema del corazón vive de eso. Si no está, Lebl 4.6.3, tres páginas.
+
+**Por qué cambiás de libro.** Lebl y Simmons llegan hasta el círculo. La esfera con sus polinomios está en Skinner, y con cargas, en Tong.
 
 ### Qué buscar
 
-**Simmons, § 41.** Seguí un detalle fino y uno grueso de la temperatura inicial. ¿Cuál desaparece primero? Eso explica por qué el calor alisa y no tiene marcha atrás.
+**Lectura 21.** Seguí un detalle fino y uno grueso de la temperatura inicial. ¿Cuál desaparece primero? Eso explica por qué el calor alisa y no tiene marcha atrás. En la cuerda, ¿pasa lo mismo?
 
-**Simmons, § 42.** Poné el punto en el centro del círculo y mirá qué queda de la integral de Poisson. ¿Qué dice sobre el valor en el centro? ¿Puede haber un máximo adentro?
+**Lectura 21, puntas aisladas.** En Lebl 4.6.3, por una punta no pasa calor. ¿Qué se pide ahí, la temperatura o su derivada? En el problema, la piel es una punta así.
 
-**Tong 2.2.3.** Fijate qué cambia si movés el origen. Una propiedad que depende de dónde te parás merece desconfianza.
+**Lectura 23.** Poné el punto en el centro del círculo. ¿Qué dice sobre el valor en el centro? ¿Puede haber un máximo adentro?
+
+**Lectura 26.** Fijate qué cambia si movés el origen. Una propiedad que depende de dónde te parás merece desconfianza. Si la carga total es cero, el dipolo no cambia. Si no, sí.
+
+**Lectura 25, 3.3.4.** Dice que (3.51) vale en cualquier lugar, y no: la suma sirve sólo para $r<1$, más cerca del centro que la carga. ¿Qué suma sirve del otro lado? Sacá $1/r$ de factor común y repetí la cuenta. En el problema, la fuente está adentro.
+
+**Ojo en Skinner.** En la página 38, el ejemplo entre $-1$ y 1 lleva $\lambda=(\pi n)^2$. Los signos de (3.39) a (3.41) no cierran, pero (3.42) está bien. En la página 44, la integral de $F_\ell$ va de 0 a $\pi$. Donde dice «autoadjunto», leé «sus soluciones salen perpendiculares»: es la lectura 24.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**21.** Separar variables en la ecuación del calor y decir de dónde salen los valores permitidos. Decir por qué el calor redondea las esquinas y la cuerda no.
+
+**22.** Escribir la solución de la cuerda como dos ondas, y decir qué pone cada dato inicial.
+
+**23.** Resolver el equilibrio en un círculo a partir de lo que vale en el borde. Decir qué valor hay en el centro.
+
+**24.** Decir de dónde sale que dos soluciones con valores distintos sean perpendiculares.
+
+**25.** Escribir la solución general de Laplace en una esfera con simetría alrededor de un eje, y elegir qué términos quedan adentro y cuáles afuera. Desarrollar el potencial de una carga corrida del centro.
+
+**26.** Encontrar el potencial de un dipolo desde el de dos cargas. Resolver una esfera conductora en un campo parejo agregando un dipolo.
+
+**27.** Dar dos situaciones de la física con la misma ecuación, y decir qué hace en cada una el papel de la carga.
+
+</details>
+
+<details><summary>Si querés uno más: un golpe de calor en una barra (2 horas)</summary>
+
+[MIT 18.303, calor](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probhei/), n.º 2, después de la lectura 21 · [solución](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probheisolns-1/), págs. 3 a 6. *Antes de corregirte:* un desarrollo de la solución tiene un 12 donde va un 24. El número final está bien.
+
+</details>
 
 ### Problema 4. El corazón visto desde la piel
 
@@ -583,7 +780,7 @@ $$V_{\text{izq}}-V_{\text{der}}=0{,}60\ \text{mV},\qquad V_{\text{pierna}}-V_{\t
 
 <details><summary>Qué integra</summary>
 
-La ecuación de Laplace con condiciones en el borde (lecturas 24 y 26), los polinomios de Legendre y las soluciones en una esfera (29 y 30), el dipolo y el desarrollo en multipolos (31), y los análogos (32). De la fase 2, la unicidad.
+La ecuación de Laplace con condiciones en el borde, también una por donde no pasa nada (lecturas 21 y 23), los polinomios de Legendre y las soluciones en una esfera (25), y el dipolo (26). De la fase 2, la unicidad y la ley de Gauss.
 
 </details>
 
@@ -601,11 +798,11 @@ Cerca del centro el potencial tiene que parecerse al del punto 1. Lo que le falt
 
 <details><summary>Pista 3</summary>
 
-Una carga corrida una distancia $b$ sobre el eje se puede escribir, para $r>b$, como una suma. Es la misma idea del dipolo y los multipolos, seguida hasta el final:
+Una carga corrida una distancia $b$ sobre el eje se puede escribir, para $r>b$, como una suma. Es Skinner 3.3.4 con los papeles cambiados: ahí la fuente está afuera; acá, adentro.
 
 $$\frac1{\lvert\mathbf r-b\hat{\mathbf z}\rvert}=\sum_{\ell\ge0}\frac{b^\ell}{r^{\ell+1}}\,P_\ell(\cos\theta).$$
 
-Sobre el eje es la serie geométrica, y eso alcanza para creerle. Un dipolo son dos cargas muy cercanas. Escribí primero el potencial en el líquido sin fin como una suma de $P_\ell(\cos\theta)$, y arreglá la piel término por término. Sobre el eje, las sumas que quedan se obtienen derivando la serie geométrica.
+Un dipolo son dos cargas muy cercanas: derivá respecto de $b$. Escribí primero el potencial en el líquido sin fin como una suma de $P_\ell(\cos\theta)$, y arreglá la piel término por término. Sobre el eje, las sumas que quedan se obtienen derivando la serie geométrica.
 
 </details>
 
@@ -643,7 +840,7 @@ Falta la componente **perpendicular al plano**, de la espalda al pecho: es cero 
 
 $$\frac p{4\pi\sigma}\sum_{\ell\ge1}\ell\,\frac{b^{\ell-1}}{r^{\ell+1}}\,P_\ell(\cos\theta).$$
 
-Sale de derivar respecto de $b$ la suma de la pista 3. A cada término se le agrega el de $r^\ell$ que anula la derivada en la piel. En $r=R$, eso multiplica cada uno por $(2\ell+1)/\ell$; para $\ell=1$ es el 3 de antes. Con $t=b/R=\tfrac14$,
+Sale de derivar respecto de $b$ la suma de la pista 3. A cada término se le agrega el de $r^\ell$ que anula la derivada en la piel: a $1/r^{\ell+1}$ le corresponde $\dfrac{\ell+1}\ell\,\dfrac{r^\ell}{R^{2\ell+1}}$. En $r=R$, eso multiplica cada uno por $1+\dfrac{\ell+1}\ell=\dfrac{2\ell+1}\ell$; para $\ell=1$ es el 3 de antes. Con $t=b/R=\tfrac14$,
 
 $$\phi(R,\theta)=\frac p{4\pi\sigma R^2}\sum_{\ell\ge1}(2\ell+1)\,t^{\ell-1}P_\ell(\cos\theta).$$
 
@@ -657,7 +854,7 @@ contra 3 y $-3$ del dipolo centrado. En el pecho hay un **63 % más**; en la esp
 
 **5. Lo que no se ve.** Un dipolo hacia el pecho en $b=+2{,}5$ cm y otro contrario en $-2{,}5$ dan un potencial **igual en las dos puntas**. El par de electrodos mide **cero**, aunque haya el doble de actividad.
 
-Un electrodo solo sí ve algo. Con $t=\tfrac18$, la punta marca $3{,}76-2{,}47\approx1{,}29$ en unidades de $p/4\pi\sigma R^2$, algo más de un tercio de lo que marcaría cada uno por separado. A mitad de camino no es cero: el primer término es $5t\,P_2\cdot2$, y $P_2$ vale $-\tfrac12$ en el ecuador. Contra ese punto la diferencia es de **1,9**. Lo que queda es de orden $\ell=2$: un cuadrupolo.
+Un electrodo solo sí ve algo. Con $t=\tfrac18$, la punta marca $3{,}76-2{,}47\approx1{,}29$ en unidades de $p/4\pi\sigma R^2$, algo más de un tercio de lo que marcaría cada uno por separado. A mitad de camino no es cero: el primer término es $5t\,P_2\cdot2$, y $P_2$ vale $-\tfrac12$ en el ecuador. Contra ese punto la diferencia es de **1,9**. Con el momento del enunciado en cada dipolo, son **0,38 mV**. Lo que queda es de orden $\ell=2$: un cuadrupolo.
 
 *Una fuente invisible.* Una fuente $I$ en un punto y un sumidero $-I$ repartido por igual en una cáscara esférica a su alrededor. Por la ley de Gauss, afuera de la cáscara no hay campo. No hay nada que arreglar en la piel: el potencial es cero en todos los electrodos. Adentro corre corriente.
 
@@ -694,7 +891,13 @@ Lo mismo vale si el dipolo está corrido pero apunta a lo largo del radio. Lo qu
 
 </details>
 
+### Después del problema
+
+**Otra esfera que conduce,** con corriente que entra por un polo y sale por el otro: [Princeton Ph501, entrega 4](https://kirkmcd.princeton.edu/examples/ph501set4.pdf), n.º 2 (hoja 3; solución, hojas 22 a 24). Unas 3 horas. No cambia al pasar de sus unidades a las nuestras. *Antes de corregirte:* la ecuación (3), donde la solución la repite, lleva $I/2\pi\sigma$, como en el enunciado, y a la (63) le falta $\sigma$.
+
 ## Fase 5. El campo dentro de la materia
+
+Es corta, y cierra con dos problemas de medio tamaño en lugar de uno.
 
 **Lo que tenés que saber al terminar**
 
@@ -703,22 +906,65 @@ Lo mismo vale si el dipolo está corrido pero apunta a lo largo del radio. Lo qu
 - Prever qué cambia al meter un aislante con la batería conectada y con la batería suelta.
 - Estimar cuánta energía cuesta llevar una carga, de tamaño dado, de un medio a otro.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 33 | Halliday–Resnick–Krane II | 29-6, un aislante en un campo; 30, capacitancia, sobre todo 30-5 y 30-6 | Qué se mide: metés un aislante entre dos placas y entra más carga | Sí, si podés decir qué cambia con la batería conectada y qué con la batería suelta |
-| 34 | Feynman II | 10, Dieléctricos (*Dielectrics*) | Muchos dipolos chicos equivalen a cargas en la superficie y adentro | No |
-| 35 | Tong | 7.1, campos eléctricos en la materia | El desplazamiento: un campo que sólo mira las cargas que pusiste vos | No |
-| 36 | Feynman II | 11, Dentro de los dieléctricos (*Inside dielectrics*) | Qué campo siente una molécula rodeada de otras | No. La parte sobre cristales, sí. La probabilidad con una exponencial de la energía y la temperatura tomala como dada: es de la etapa 5 |
+| 28 | **Halliday II** 29-6 y 30-6 (6 págs.) | **8.02** 5.5, y el problema resuelto 5.10.3: aislantes (12 págs.) | Qué se mide: metés un aislante entre dos placas y entra más carga | Sí, si podés decir qué cambia con la batería conectada y qué con la batería suelta |
+| 29 | **Tong** 7.1: campos eléctricos en la materia (7 págs.) | Lo mismo | La carga que muestra el material, y el desplazamiento: un campo que sólo mira las cargas que pusiste vos | No. Es el corazón de la fase |
+| 30 | **Feynman II** 10, Dieléctricos (*Dielectrics*) | Lo mismo | Lo mismo desde los átomos, y con qué fuerza se atraen dos cargas en un aislante | **Optativa.** Acompaña |
 
-**Por qué cambiás de libro.** Halliday muestra el efecto, Feynman lo explica desde los átomos y Tong lo deja escrito con las ecuaciones que vas a usar en la etapa 7.
+**Cuál se probó.** El de 8.02. De Halliday sólo se vio el índice. Lo que piden los dos problemas está casi todo en Tong, que es igual para los dos.
 
 ### Qué buscar
 
-**Feynman II, 10.** Las cargas ligadas no son un artificio. Dibujá una fila de dipolos y buscá dónde no se cancelan.
+**Lectura 28.** Con lo que dice 8.02 en 5.4 y 5.5, calculá la energía por metro cúbico de un condensador plano **lleno** de aislante. El libro no lo hace. El segundo problema te da la fórmula general; con esta cuenta la vas a creer.
+
+**Lectura 29.** Las cargas ligadas no son un artificio. Dibujá una fila de dipolos y buscá dónde no se cancelan. ¿Y si los dipolos de la derecha son más grandes que los de la izquierda?
 
 **Tong 7.1.2.** El desplazamiento cumple una ley de Gauss, pero su rotor puede no ser nulo. Pensá un caso en que confundirlo con el campo te haga equivocar.
 
-### Problema 5. La sal que el agua deshace
+**Ojo con dos frases.** Tong 7.1.2 dice que alcanza con cambiar $\varepsilon_0$ por $\varepsilon$ en todos lados: vale si la constante es la misma en todo el espacio donde hay campo. Y en 8.02, de (5.5.7) a (5.5.12), el campo dentro del aislante es $E_0/\kappa_e$: vale para una lámina plana que llena el condensador. En una esfera, no. Lo que vale siempre, con cargas quietas, es $\nabla\cdot\mathbf D=\rho_{\text{libre}}$ y $\nabla\times\mathbf E=0$. El problema A vive de esa diferencia.
+
+**8.02 5.10.3.** Son dos condensadores uno detrás del otro: la carga es la misma y los voltajes se suman.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**28.** Decir qué pasa con la carga, el voltaje y el campo al meter un aislante, con la batería puesta y sin ella.
+
+**29.** Dada la polarización, encontrar la carga ligada en la superficie y adentro. Usar el desplazamiento cuando hay simetría, y volver de él al campo.
+
+**30.** Contar con dipolos por qué el campo es más débil dentro de un aislante.
+
+</details>
+
+<details><summary>Si querés uno más: la batería, contando la energía (1 hora)</summary>
+
+[Princeton Ph501, entrega 2](https://kirkmcd.princeton.edu/examples/ph501set2.pdf), n.º 7 (hoja 9; solución, hoja 24), después de la lectura 28. Escribe en unidades de Gauss, y el resultado no cambia.
+
+</details>
+
+### Problema 5. Una esfera que cambia por dentro, y la sal que el agua deshace
+
+Son dos. El primero es de un parcial del MIT, con solución publicada, y se responde con letras. El segundo es nuestro y trae números.
+
+#### A. La esfera cuya constante cambia con el radio
+
+| Enunciado | Solución |
+|---|---|
+| [MIT 8.07, parcial 2](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quiz2/), n.º 2, págs. 2 y 3 | [Solución](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quizsol2/), págs. 3 a 6 |
+
+Una esfera de aislante está en un campo que de lejos es parejo. Su constante no es la misma en todos lados: crece hacia el centro y en la superficie vale lo que en el vacío. Hay que encontrar el potencial adentro y afuera, y el dipolo que forma la esfera.
+
+**Lo que el enunciado no te dice.** $V$ es el potencial. En el punto (b) ofrece dos maneras de escribir lo mismo: elegí la de los polinomios de Legendre, (2.3b), y no mires la otra ni las hojas de fórmulas. La (2.4) es un dato: la vas a usar en (c). En (d), las condiciones en $r=R$ son dos, y salen de las lecturas 11 y 29.
+
+**Palabras.** *Embedded*, metida en; *permittivity*, la constante del material, $\varepsilon$; *free charges*, las cargas que no son del material; *net dipole moment*, el dipolo total.
+
+**Tres preguntas nuestras.** Hacelas al final:
+
+1. ¿Cuánto vale el campo en el centro? ¿Y en el polo, apenas adentro y apenas afuera?
+2. ¿Dónde está la carga ligada: en la superficie, adentro o en los dos lugares? Encontrala, y sumala para obtener otra vez el dipolo.
+3. Compará el dipolo con el de una esfera **conductora** del mismo tamaño en el mismo campo. ¿Quién se polariza más?
+
+#### B. La sal que el agua deshace
 
 Un grano de sal desaparece en un vaso de agua y queda intacto en uno de aceite. Los iones que salen de él, además, casi no logran atravesar por sí solos la pared de una célula, que es una lámina de grasa. Las dos cosas se entienden con la misma energía.
 
@@ -734,61 +980,100 @@ Un grano de sal desaparece en un vaso de agua y queda intacto en uno de aceite. 
 
 Tratá cada ion como una esfera con la carga $\pm e$ en la superficie y vacía adentro. Afuera, tomá al líquido como un material continuo, con la constante de la tabla. El «radio efectivo» es el del hueco que el ion ocupa en el líquido, y es mayor que el que tiene en el cristal, sobre todo el del sodio.
 
+**Un dato más.** En un aislante de constante pareja, la energía por metro cúbico es $\tfrac12\mathbf E\cdot\mathbf D$: cuenta el campo y también las moléculas que se orientaron. Es lo que da un condensador plano lleno.
+
 1. **A ojo.** Dos iones de signo contrario se tocan. Estimá la energía para separarlos en el vacío, en agua y en aceite, y comparala con $k_BT$. ¿Qué te hace esperar?
-2. Un ion sodio está solo en el agua. ¿Cuánto valen $\mathbf D$, $\mathbf E$ y la polarización afuera? ¿Dónde aparece carga ligada, y cuánta? ¿Qué carga ve quien mira desde lejos, y dónde está la que falta?
-3. ¿Cuánta energía cuesta cargar una esfera de radio $a$ dentro de un líquido de constante $\varepsilon_r$? Encontrala de dos maneras. ¿Cuánto se gana al pasar un ion del vacío al líquido?
-4. Hacé la cuenta completa para la sal: separar el cristal y meter los iones en el líquido. ¿Cuánto cuesta por par, en agua y en aceite? Los radios se conocen con un error de un 5 %, y los dos pueden errarle para el mismo lado: ¿qué podés afirmar de cada líquido, y qué no? ¿Alcanza esta cuenta para decir por qué la sal se disuelve?
-5. ¿Cuánto le cuesta a un ion sodio pasar del agua al interior de la membrana? ¿Importa mucho que sea tan fina? Entre los dos lados hay unos 70 mV: ¿alcanzan para empujarlo? La fracción de iones que tiene por azar una energía $W$ es del orden de $e^{-W/k_BT}$; tomalo como dado. ¿Qué tiene que hacer una célula para dejar pasar sodio?
+2. ¿Cuánta energía cuesta cargar una esfera de radio $a$ dentro de un líquido de constante $\varepsilon_r$? Encontrala de dos maneras. ¿Cuánto se gana al pasar un ion del vacío al líquido?
+3. Hacé la cuenta completa para la sal: separar el cristal y meter los iones en el líquido. ¿Cuánto cuesta por par, en agua y en aceite? Los radios se conocen con un error de un 5 %, y los dos pueden errarle para el mismo lado: ¿qué podés afirmar de cada líquido, y qué no? ¿Alcanza esta cuenta para decir por qué la sal se disuelve?
+4. ¿Cuánto le cuesta a un ion sodio pasar del agua al interior de la membrana? ¿Importa mucho que sea tan fina? Entre los dos lados hay unos 70 mV: ¿alcanzan para empujarlo? La fracción de iones que tiene por azar una energía $W$ es del orden de $e^{-W/k_BT}$; tomalo como dado. ¿Qué tiene que hacer una célula para dejar pasar sodio?
 
-**Tiempo y materiales.** Entre 5 y 7 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
+**Tiempo y materiales.** Entre 3 y 4 horas para A y entre 2 y 3 para B, con calculadora. El corte está entre los dos.
 
-**Los datos.** Son valores de tablas, citados de memoria. Los radios efectivos se eligen para que este modelo describa bien a los iones en agua: no son una medida independiente, y el punto 4 depende de eso.
+**Los datos.** Los de B son valores de tablas, citados de memoria. Los radios efectivos se eligen para que este modelo describa bien a los iones en agua: no son una medida independiente, y el punto 3 depende de eso.
 
 <details><summary>Qué integra</summary>
 
-La capacitancia y los aislantes (lectura 33), la polarización y la carga ligada (34), el desplazamiento y su ley de Gauss (35), y lo que siente una molécula rodeada de otras (36). De la fase 2, la energía de una esfera cargada.
+**A.** La polarización, la carga ligada y el desplazamiento (lectura 29), los polinomios de Legendre y la solución en una esfera (25), qué salta en una superficie (11) y el dipolo (26).
+
+**B.** Cargar una esfera de a poco y la energía del campo (10), los aislantes (28) y el desplazamiento (29).
 
 </details>
 
-<details><summary>Pista 1</summary>
+<details><summary>Pista 1, para A</summary>
 
-$\mathbf D$ sólo mira la carga que pusiste vos. Con una esfera alrededor del ion lo tenés. Los otros dos campos salen de él.
+En (a), escribí $\mathbf D=\varepsilon(r)\,\mathbf E$ y tomale la divergencia. Es la derivada de un producto. $\varepsilon$ sólo cambia con el radio: ¿hacia dónde apunta su gradiente?
 
 </details>
 
-<details><summary>Pista 2</summary>
+<details><summary>Pista 2, para A</summary>
+
+En (c), el laplaciano en esféricas tiene una parte de ángulo, y la (2.4) la convierte en un número. Queda una ecuación en $r$: probá una potencia. En (d), lejos sólo está $\ell=1$. ¿Puede el borde inventar otro $\ell$?
+
+</details>
+
+<details><summary>Pista 3, para B</summary>
 
 Traé la carga de a poquito, $dq$ por vez, desde muy lejos. ¿Qué trabajo hace falta cuando la esfera ya tiene $q$? La otra manera no mira al ion: mira la energía que hay en cada lugar del líquido.
 
 </details>
 
-<details><summary>Pista 3</summary>
+<details><summary>Pista 4, para B</summary>
 
 En la membrana, casi toda la energía está muy cerca del ion. Calculá cuánta queda más allá de 2 nm y vas a tener una cota para lo que puede cambiar el espesor.
 
 </details>
 
-<details><summary>Solución completa</summary>
+<details><summary>Antes de corregirte: tres avisos sobre la solución de A</summary>
+
+El potencial y el dipolo están bien. Hay un descuido de escritura en (2.16), otro en el límite de una integral entre (2.8) y (2.9), y en (d) una razón que no alcanza: por qué se anula el término con $\ell=0$.
+
+<details><summary>Qué va ahí</summary>
+
+En (2.16), el segundo renglón vale para $r>R$, no $r<R$. La integral en $\theta$ va de 0 a $\pi$, no a $2\pi$.
+
+En (d) dice que los $B_\ell$ se anulan porque el potencial explotaría en el centro. Para $\ell=0$ eso no pasa: $B_0$ es una constante. Lo que descarta ese término es otra cosa. Adentro quedaría $V_0=A_0r+B_0$, con un campo radial parejo y $\mathbf D=-\varepsilon_0(R/r)^2A_0\,\hat{\mathbf r}$: es el desplazamiento de una carga libre en el centro, y no hay ninguna. Entonces $A_0=0$, y las dos condiciones del borde anulan lo demás.
+
+</details>
+
+</details>
+
+<details><summary>Respuesta a las tres preguntas nuestras de A</summary>
+
+**1. El campo.** Adentro, $V=-\dfrac{3E_0}{4R}\,r\,z$, y
+
+$$\mathbf E=\frac{3E_0}{4R}\left(z\,\hat{\mathbf r}+r\,\hat{\mathbf z}\right).$$
+
+En el centro es **cero**. En el polo, apenas adentro, $\tfrac32E_0$. Apenas afuera, $E_0+2\cdot\tfrac14E_0=\tfrac32E_0$: no salta. Hacia el centro la constante crece sin límite, y ahí la esfera se porta como un conductor.
+
+**2. La carga ligada.** En la superficie no hay: ahí $\varepsilon=\varepsilon_0$, y $\mathbf P=(\varepsilon-\varepsilon_0)\mathbf E$ vale cero. Está **toda adentro**. Como no hay carga libre, $\nabla\cdot\mathbf P=-\varepsilon_0\nabla\cdot\mathbf E$, y
+
+$$\rho_{\text{ligada}}=\varepsilon_0\nabla\cdot\mathbf E=-\varepsilon_0\nabla^2V=\frac{3\varepsilon_0E_0}R\cos\theta.$$
+
+El laplaciano sale con la (2.4): el de $r^2\cos\theta$ es $(6-2)\cos\theta$.
+
+Positiva del lado hacia donde apunta el campo, negativa del otro. En total suma cero. El dipolo es
+
+$$p=\int\rho\,z\,dV=\frac{3\varepsilon_0E_0}R\int_0^Rr^3dr\int\cos^2\theta\,d\Omega=\frac{3\varepsilon_0E_0}R\cdot\frac{R^4}4\cdot\frac{4\pi}3=\pi\varepsilon_0R^3E_0,$$
+
+que es lo que se había leído del potencial de afuera.
+
+**3. El conductor.** En Tong 2.4.4, el término de dipolo es $E_0R^3\cos\theta/r^2$: $p=4\pi\varepsilon_0R^3E_0$, **cuatro veces más**. En él todas las cargas llegan hasta la superficie.
+
+**Control.** Un programa sumó $\rho z$ en toda la esfera y dio $3{,}1416\,\varepsilon_0R^3E_0$, y derivó el potencial con diferencias chicas. Nadie más leyó estas respuestas.
+
+</details>
+
+<details><summary>Solución completa de B</summary>
 
 **En corto.** Meter los iones en agua devuelve casi toda la energía que costó separar el cristal: faltan unos 0,3 eV por par, menos que el error del modelo. En aceite faltan 2,8 eV, y eso sí es seguro. Cruzar la membrana cuesta cerca de 2 eV, unas 80 veces la agitación térmica: sin un canal, no pasa.
 
 **1. A ojo.** $1{,}44/0{,}282\approx5{,}1$ eV en el vacío: 200 veces $k_BT$. Si el líquido divide la fuerza por $\varepsilon_r$, quedan 0,064 eV en agua, unas **2,5 veces $k_BT$**, y 1,7 eV en aceite, unas **65 veces**. En agua la agitación puede separarlos; en aceite, no. Es una estimación gruesa: entre dos iones que se tocan no hay lugar para el líquido.
 
-**2. El ion en el agua.** Para $r>a$, por la ley de Gauss para $\mathbf D$,
-
-$$D=\frac e{4\pi r^2},\qquad E=\frac e{4\pi\varepsilon_0\varepsilon_rr^2},\qquad P=D-\varepsilon_0E=\left(1-\frac1{\varepsilon_r}\right)\frac e{4\pi r^2}.$$
-
-$\mathbf P$ no brota en ningún punto del líquido: adentro no hay carga ligada. Aparece en la superficie del agua que toca al ion, donde las moléculas muestran el lado negativo:
-
-$$q_{\text{ligada}}=-e\left(1-\frac1{80}\right)\approx\mathbf{-0{,}99\,e}.$$
-
-Desde lejos se ve $e/80$. La carga $+0{,}99\,e$ que falta está en la superficie exterior del agua, contra el vaso.
-
-**3. Cargar una esfera.** *De a poco.* Cuando tiene $q$, su potencial es $q/4\pi\varepsilon_0\varepsilon_ra$. Traer $dq$ cuesta eso por $dq$:
+**2. Cargar una esfera.** *De a poco.* Cuando tiene $q$, su potencial es $q/4\pi\varepsilon_0\varepsilon_ra$. Traer $dq$ cuesta eso por $dq$:
 
 $$W=\int_0^e\frac{q\,dq}{4\pi\varepsilon_0\varepsilon_ra}=\frac{e^2}{8\pi\varepsilon_0\varepsilon_ra}.$$
 
-*Mirando el campo.* En el líquido hay $\tfrac12\mathbf E\cdot\mathbf D$ por metro cúbico:
+*Mirando el campo.* Por la ley de Gauss, $D=e/4\pi r^2$ y $E=D/\varepsilon_0\varepsilon_r$. Con $\tfrac12\mathbf E\cdot\mathbf D$ por metro cúbico,
 
 $$W=\int_a^\infty\frac12\,\frac{e^2}{16\pi^2\varepsilon_0\varepsilon_rr^4}\,4\pi r^2dr,$$
 
@@ -796,7 +1081,7 @@ que da lo mismo. Al pasar del vacío al líquido se **gana**
 
 $$G=\frac{e^2}{8\pi\varepsilon_0a}\left(1-\frac1{\varepsilon_r}\right).$$
 
-**4. La sal.** En el vacío, $1{,}44/2a$ vale 4,29 eV para el sodio y 3,71 para el cloro: 8,00 por par.
+**3. La sal.** En el vacío, $1{,}44/2a$ vale 4,29 eV para el sodio y 3,71 para el cloro: 8,00 por par.
 
 | | Separar el cristal | Se gana en el líquido | Costo neto por par |
 |---|---|---|---|
@@ -810,7 +1095,7 @@ $$G=\frac{e^2}{8\pi\varepsilon_0a}\left(1-\frac1{\varepsilon_r}\right).$$
 
 *No alcanza.* La energía explica por qué el aceite no puede. No explica por qué en el agua **sí**: ahí disolverse cuesta un poco de energía y ocurre igual. Lo que falta es de cuántas maneras se pueden repartir los iones sueltos, y eso se cuenta en la etapa 5.
 
-**5. La membrana.** Del agua a un material con constante 2,
+**4. La membrana.** Del agua a un material con constante 2,
 
 $$W=4{,}29\left(\frac12-\frac1{80}\right)\approx\mathbf{2{,}1\ eV},$$
 
@@ -831,23 +1116,25 @@ La célula tiene que ofrecer un camino que no obligue al ion a perder el agua qu
 <details><summary>Para juzgar tu respuesta</summary>
 
 **Una buena respuesta tiene:**
-- la carga ligada ubicada, con las dos superficies;
-- la energía encontrada mirando el ion y mirando el líquido;
+- en A, la condición de la superficie sacada del desplazamiento, y dicho por qué el campo no salta;
+- en A, la carga ligada ubicada;
+- en B, la energía encontrada mirando el ion y mirando el líquido;
 - el resultado del agua acompañado de su error, y dicho qué no se puede concluir;
-- la cota para el espesor antes que una cuenta exacta;
-- energía separada de «por qué se disuelve».
+- la cota para el espesor antes que una cuenta exacta.
 
-Si usaste el tamaño de los iones en el cristal, más chico, te dio que el agua devuelve de más, unos 2 o 3 eV. El planteo es el mismo: muestra cuánto depende el modelo del radio, y por eso el enunciado da otro. Para la membrana sirve cualquier respuesta entre 1,9 y 2,1 eV.
+Si en B usaste el tamaño de los iones en el cristal, más chico, te dio que el agua devuelve de más, unos 2 o 3 eV. El planteo es el mismo: muestra cuánto depende el modelo del radio. Si en el punto 1 usaste para los líquidos la suma de los dos radios efectivos, 0,362 nm, te dio unas 2 veces $k_BT$ en agua y unas 50 en aceite: también está bien, y la conclusión es la misma. Para la membrana sirve cualquier respuesta entre 1,9 y 2,1 eV.
 
-**Errores habituales.** Dividir por $\varepsilon_r$ también los 8,16 eV del cristal. Decir que el agua «tapa» la carga sin decir dónde está la otra. Sumar $\tfrac12\varepsilon_0E^2$ y olvidar la energía de las moléculas orientadas. Concluir que la sal se disuelve porque la energía baja.
+**Errores habituales.** En A, usar $E_0/\varepsilon_r$ adentro: es la regla de la lámina. También en A, escribir $\nabla^2V=0$ también adentro: vale sólo si la constante es pareja. En B, dividir por $\varepsilon_r$ también los 8,16 eV del cristal; sumar $\tfrac12\varepsilon_0E^2$ y olvidar la energía de las moléculas orientadas; concluir que la sal se disuelve porque la energía baja.
 
 </details>
 
-**Para ir más lejos.** Un ion calcio tiene el doble de carga y un tamaño parecido al del sodio. ¿Cuánto le costaría cruzar? ¿Y a una molécula de oxígeno, que es neutra?
+**Para ir más lejos.** De lejos, la esfera de A se confunde con otra del mismo tamaño y constante **pareja**. ¿Cuánto vale esa constante? ¿Y cuánto le costaría cruzar la membrana a un ion calcio, con el doble de carga y un tamaño parecido al del sodio?
 
 <details><summary>Adónde lleva</summary>
 
-Cuatro veces más, unos 8 eV: la energía va con el cuadrado de la carga. El oxígeno no paga esta energía, y atraviesa la membrana sin ayuda. Por eso respirar no necesita canales y un impulso nervioso sí.
+Con constante pareja, adentro queda sólo $r\cos\theta$, y las dos condiciones del borde dan $p=4\pi\varepsilon_0R^3E_0\,(\varepsilon_r-1)/(\varepsilon_r+2)$. Para que sea un cuarto del conductor, $\varepsilon_r=\mathbf 2$. Desde afuera no hay manera de saber cuál de las dos es: es la pregunta del corazón, otra vez.
+
+El calcio paga cuatro veces más, unos 8 eV: la energía va con el cuadrado de la carga. Una molécula de oxígeno no paga esta energía, y atraviesa la membrana sin ayuda. Por eso respirar no necesita canales y un impulso nervioso sí.
 
 </details>
 
@@ -860,25 +1147,58 @@ Cuatro veces más, unos 8 eV: la energía va con el cuadrado de la carga. El ox�
 - Escribir el lagrangiano de una carga en un campo magnético y encontrar qué se conserva.
 - Decidir a qué regiones no puede llegar una partícula, sin calcular su trayectoria.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 37 | Halliday–Resnick–Krane II | 32 y 33: el campo magnético, el campo de una corriente | Una fuerza que dobla el camino y nunca hace trabajo | Sí, si sabés por qué una partícula da vueltas en un campo parejo y qué radio tiene |
-| 38 | Feynman II | 13, Magnetostática (*Magnetostatics*) | La ley de Ampère. El campo eléctrico brota; éste da vueltas | No |
-| 39 | Feynman II | 14, El campo magnético en diversas situaciones (*The magnetic field in various situations*) | Como el campo magnético no brota de ningún lado, es el rotor de otro campo | No |
-| 40 | Tong | 3.2 y 3.3: el potencial vector, dipolos magnéticos | Lo mismo con cuidado: cuánta libertad hay al elegir el potencial. El dipolo lo usa el problema | No. La 3.2.4, sí |
-| 41 | Feynman II | 15, El potencial vector (*The vector potential*) | Preguntarse si ese potencial es real o un truco de cálculo | No. Si nombra cuántica o campos que cambian, seguí de largo |
-| 42 | Tong | 5.5.1, partículas no relativistas | Qué lagrangiano da la fuerza magnética. La etapa 2 lo dejó para acá | No. Son dos páginas |
-| 43 | Feynman II | 19, El principio de mínima acción (*Principle of least action*) | La mínima acción de la etapa 2, contada con campos | No |
+| 31 | **Halliday II** 29-4, 29-5 y 31 (20 págs.) | **8.02** 6.1 a 6.3, 7.1 a 7.4 y 7.6: corriente, Ohm, circuitos (20 págs.) | Qué empuja a las cargas por un cable, y por qué un condensador tarda en cargarse | Sí, si podés decir cuánto tarda en descargarse un condensador |
+| 32 | **Halliday II** 32 (15 págs.) | **8.02** 8.1 a 8.5: fuerza magnética (13 págs.) | Una fuerza que dobla el camino y nunca hace trabajo | Sí, si sabés por qué una partícula da vueltas en un campo parejo y qué radio tiene |
+| 33 | **Halliday II** 33 (16 págs.) | **8.02** 9.1 a 9.5: el campo de una corriente. La 9.1.1, sobre una carga que se mueve, se saltea (23 págs.) | Biot–Savart y Ampère. El campo eléctrico brota; éste da vueltas | No |
+| 34 | **Tong** 3.1 y 3.1.1; 3.2 a 3.2.3; 3.3: el potencial vector, dipolos (12 págs.) | Lo mismo | Como el campo magnético no brota de ningún lado, es el rotor de otro campo. El dipolo lo usa el problema | No. La 3.2.4, sí |
+| 35 | **Tong** 5.5.1: qué lagrangiano da la fuerza magnética (3 págs.) | Lo mismo | La etapa 2 lo dejó para acá. Si tenés Goldstein, sumale la parte magnética de 1.5 | No |
+| 36 | **Feynman II** 13, Magnetostática (*Magnetostatics*) | Lo mismo | El magnetismo, visto como un efecto de la relatividad | **Optativa.** Acompaña |
+| 37 | **Feynman II** 15, El potencial vector (*The vector potential*) | Lo mismo | ¿Ese potencial es real o un truco de cálculo? | **Optativa.** Acompaña. Si nombra cuántica o campos que cambian, seguí de largo |
+| 38 | **Feynman II** 19, El principio de mínima acción (*The principle of least action*) | Lo mismo | La mínima acción de la etapa 2, contada con campos | **Optativa.** Se lee sola |
 
-**Por qué cambiás de libro.** Halliday y Feynman arman la ley. Tong ordena el potencial vector y muestra que entra en la mecánica de Lagrange. Si tenés Goldstein, leé con la lectura 42 la parte magnética de la 1.5, que quedó esperando en la etapa 2.
+**Cuál se probó.** El de 8.02. De Halliday sólo se vio el índice. En el 32 tiene que estar **el radio de giro**; en el 33, **el campo de un anillo en su eje**, que usa el problema 8. Si no está, 8.02, ejemplo 9.2.
+
+**Por qué cambiás de libro en la 34.** Ni 8.02 ni Halliday tienen potencial vector. Tong lo ordena y muestra que entra en la mecánica de Lagrange.
 
 ### Qué buscar
 
-**Feynman II, 13.** Tené a mano Marsden–Tromba 8.2. Compará con la fase 2, renglón por renglón: qué ley habla de flujo, cuál de circulación, cuál es nula.
+**Lectura 33.** Poné al lado las leyes de la fase 2, renglón por renglón: qué ley habla de flujo, cuál de circulación, cuál es nula.
 
-**Tong 3.2.2.** Muchos potenciales dan el mismo campo. Escribí dos distintos para un campo uniforme y encontrá qué los une.
+**Lectura 34, 3.2.2.** Muchos potenciales dan el mismo campo. Escribí dos distintos para un campo uniforme y encontrá qué los une.
 
-**Feynman II, 15.** Pensá en una bobina larguísima. Afuera el campo es nulo y el potencial no. Ahora volvé a la duda de la lectura 6, la región con un agujero.
+**Lectura 35.** En (5.35), derivá respecto de la velocidad. ¿Qué cantidad de movimiento sale? No es sólo masa por velocidad.
+
+**Una bobina larguísima.** Afuera el campo es nulo y el potencial no. Ahora volvé a la duda de la lectura 4, la región con un agujero.
+
+**Ojo en 8.02, 9.5.** Donde manda al problema resuelto 2.13.6 por el dipolo, es el 2.13.4.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**31.** Usar que en una unión entra tanta corriente como sale, y que al dar una vuelta el voltaje vuelve a su valor. Armar el tiempo que tarda un condensador con una resistencia.
+
+**32.** Decir por qué la fuerza magnética no cambia la rapidez, y calcular el radio de giro.
+
+**33.** Calcular el campo de un anillo en su eje. Usar Ampère con un alambre y con una bobina.
+
+**34.** Decir por qué hay muchos potenciales vectores para el mismo campo. Escribir el de un dipolo.
+
+**35.** Escribir el lagrangiano de una carga en un campo magnético, y la cantidad de movimiento que sale de él.
+
+**36.** Decir qué ve quien viaja con las cargas de un alambre.
+
+**37.** Dar un lugar donde el campo magnético es cero y el potencial vector no puede serlo.
+
+**38.** Decir qué se varía y qué queda fijo cuando se usa la mínima acción.
+
+</details>
+
+<details><summary>Si querés uno más: una esfera cargada que gira (2 horas)</summary>
+
+[MIT 8.07, parcial 2](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quiz2/), n.º 1, después de la lectura 34 · [solución](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quizsol2/), págs. 1 a 3. Trae el resultado de Griffiths que hace falta. Practica el dipolo y el potencial vector que usa el nuestro.
+
+</details>
 
 ### Problema 6. La partícula que no llega al ecuador
 
@@ -900,7 +1220,7 @@ Estos protones van a velocidades cercanas a la de la luz. Alcanza con un dato. E
 
 <details><summary>Qué integra</summary>
 
-La fuerza magnética y el radio de giro (lectura 37), el potencial vector y el dipolo (39 a 41) y el lagrangiano de una carga en un campo (42). De la etapa 2, la coordenada cíclica y el potencial efectivo. De la etapa 1, la cantidad de movimiento relativista.
+La fuerza magnética y el radio de giro (lectura 32), el potencial vector y el dipolo (34) y el lagrangiano de una carga en un campo (35). De la etapa 2, la coordenada cíclica y el potencial efectivo. De la etapa 1, la cantidad de movimiento relativista.
 
 </details>
 
@@ -919,6 +1239,12 @@ La velocidad hacia el oeste no puede ser mayor que la velocidad. Es casi una obv
 <details><summary>Pista 3</summary>
 
 Quedate primero en el plano del ecuador. La condición es una ecuación de segundo grado en la distancia: ¿cuándo tiene dos soluciones? Después mirá de qué lado de la barrera está el suelo.
+
+</details>
+
+<details><summary>Pista 4</summary>
+
+Fuera del ecuador, la distancia que conviene es $w=x/\cos^2\lambda$. Escribí la misma condición con ella: ¿es más fácil o más difícil de cumplir que en el ecuador? Para el punto 4, preguntate cuánto vale $v_o$ para el que llega en vertical, y qué dice eso de la cantidad conservada.
 
 </details>
 
@@ -952,7 +1278,7 @@ El otro límite, $-1$, también prohíbe. Para **cualquier** $h$ queda una bola 
 
 *Fuera del ecuador.* Llamá $w=x/\cos^2\lambda$. La condición es $hw-1\le w^2\cos^3\lambda$. Si $h>2$ y $w$ está entre las raíces de $w^2-hw+1$, entonces $hw-1>w^2\ge w^2\cos^3\lambda$: tampoco se puede. **La barrera rodea a la Tierra a todas las latitudes.** El que viene de afuera se queda afuera.
 
-**4. En vertical.** Al llegar, $v_o=0$. Entonces $h=\cos^2\lambda/x_T$, con $x_T=R_T/r_s$. En la variable de recién, el suelo está en $w=1/h$, más adentro que las dos raíces. Para que pueda venir de lejos no tiene que haber barrera: $h\le2$, o sea $x_T\ge\tfrac12\cos^2\lambda$. Como $x_T^2=p/(eB_0R_T)$,
+**4. En vertical.** Al llegar, $v_o=0$. Entonces $h=\cos^2\lambda/x_T$, con $x_T=R_T/r_s$. En la variable de recién, el suelo está en $w=1/h$. Cuando hay barrera, eso cae más adentro que las dos raíces: ahí $w^2-hw+1$ vale $1/h^2$, que es positivo, y $1/h$ es menor que 1, el producto de las raíces. Para que pueda venir de lejos no tiene que haber barrera: $h\le2$, o sea $x_T\ge\tfrac12\cos^2\lambda$. Como $x_T^2=p/(eB_0R_T)$,
 
 $$\boxed{\,p\ \ge\ \tfrac14\,e\,B_0R_T\cos^4\lambda\ \approx\ 14{,}8\,\cos^4\lambda\ \ \text{GeV}/c\,}$$
 
@@ -1004,6 +1330,10 @@ El límite va con el producto del campo por el radio: unas 155 veces más, cerca
 
 </details>
 
+### Después del problema
+
+**La misma cantidad conservada, en una bobina:** [Princeton Ph501, entrega 5](https://kirkmcd.princeton.edu/examples/ph501set5.pdf), n.º 13 (hoja 14; solución, hojas 40 y 41). Está en unidades de Gauss: donde pone $eB/c$, leé $eB$. *Antes de corregirte:* en (175) la fracción está dada vuelta; la (176) está bien.
+
 ## Fase 7. Lo que cambia con el tiempo
 
 **Lo que tenés que saber al terminar**
@@ -1013,25 +1343,51 @@ El límite va con el producto del campo por el radio: unas 155 veces más, cerca
 - Llegar de las ecuaciones de Maxwell en el vacío a una onda, y a su velocidad.
 - Deducir del eco de un pulso qué hay en la punta de un cable.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 44 | Halliday–Resnick–Krane II | 31-1 y 31-2, corriente y fuerza electromotriz; 34, la ley de inducción de Faraday | Qué empuja a las cargas por un cable, y qué pasa si el cable se mueve | Sí, si podés decir para qué lado circula la corriente cuando acercás un imán a un anillo |
-| 45 | Feynman II | 16, Corrientes inducidas (*Induced currents*) | Un campo eléctrico que da vueltas. Se termina el potencial de la fase 2 | No |
-| 46 | Feynman II | 17, Las leyes de la inducción (*The laws of induction*) | Una sola ley para dos fenómenos distintos | No |
-| 47 | Halliday–Resnick–Krane II | 36-1 a 36-4: inductancia, energía del campo magnético. Si aparece una bobina con hierro adentro, seguí de largo: llega en la fase 8 | Por qué una corriente se resiste a cambiar, y dónde guarda su energía. El problema la usa | Sí, si podés deducir la inductancia de una bobina |
-| 48 | Feynman II | 18, Las ecuaciones de Maxwell (*The Maxwell equations*) | El término que faltaba, y por qué la carga no se conservaba sin él. Es la cima de la etapa | No |
-| 49 | Tong | 4.3 y 4.3.1, la luz | De las ecuaciones a una onda, y a su velocidad | No |
-| 50 | Feynman II | 24, Guías de ondas (*Waveguides*), sólo el comienzo, sobre la línea de transmisión | Un cable largo como medio donde viaja una onda | Sí, pero es la mejor preparación para el problema |
+| 39 | **Halliday II** 34 (14 págs.) | **8.02** 10.1 a 10.3 y 10.8: inducción (12 págs.) | Un campo eléctrico que da vueltas. Se termina el potencial de la fase 2 | Sí, si podés decir para qué lado circula la corriente cuando acercás un imán a un anillo. El campo eléctrico inducido, no: es 8.02 10.3; en Halliday, buscalo en el 34 |
+| 40 | **Halliday II** 36-1 a 36-4. Si aparece una bobina con hierro, seguí de largo: llega en la fase 8 (9 págs.) | **8.02** 11.2, 11.3 y 11.5: inductancia, energía magnética, el condensador con la bobina (14 págs.) | Por qué una corriente se resiste a cambiar, y dónde guarda su energía | No. El problema la usa |
+| 41 | **Halliday II** 38 (13 págs.) | **8.02** 13.1 a 13.4 y 13.6: el término que faltaba, la onda, la energía que viaja (16 págs.) | De las ecuaciones a una onda, con dos rectángulos muy finos | No |
+| 42 | **Tong** 4.1, las dos primeras páginas; 4.2, 4.3, 4.3.1 y 4.4 (13 págs.) | Lo mismo | Lo mismo, en cada punto. Es la cima de la etapa | No |
+| 43 | **Skinner** 5.5: una onda llega a la unión de dos cuerdas (2 págs.) | Lo mismo | Cuánto vuelve, cuánto sigue y con qué signo | No. Es la mejor preparación para el problema |
+| 44 | **Feynman II** 17, Las leyes de la inducción (*The laws of induction*) | Lo mismo | Dónde falla la regla del flujo, y un disco que no se sabe si gira | **Optativa.** Acompaña |
+| 45 | **Feynman II** 18, Las ecuaciones de Maxwell (*The Maxwell equations*) | Lo mismo | Toda la física clásica en una tabla | **Optativa.** Acompaña |
 
-**Por qué cambiás de libro.** La matemática son los teoremas de Stokes y de Gauss, otra vez. Halliday da los aparatos; Feynman, el argumento; Tong, la forma final. Las ondas y la radiación en serio llegan en las etapas 7 y 8, con Zangwill.
+**Cuál se probó.** El de 8.02. De Halliday sólo se vio el índice. En el 38 tiene que estar **la onda sacada con dos rectángulos muy finos**: con un pedacito de cable se hace la misma cuenta. Si no está, 8.02 13.4, cinco páginas.
+
+**Por qué la unión de dos cuerdas.** Ningún libro de la etapa trata un cable largo. Una cuerda es lo mismo: en la unión se cumplen dos condiciones, y con ellas sale lo que rebota.
 
 ### Qué buscar
 
-**Feynman II, 17.** Hay dos casos que dan el mismo número: se mueve el cable o cambia el campo. Preguntate en cada uno qué fuerza empuja a la carga.
+**Lectura 39.** Hay dos casos que dan el mismo número: se mueve el cable o cambia el campo. Preguntate en cada uno qué fuerza empuja a la carga.
 
-**Feynman II, 18.** Antes de leerlo, tomá la divergencia de la ley de Ampère. Encontrá vos el problema.
+**Lectura 40.** En el ejemplo 11.3, seguí de dónde sale el logaritmo.
 
-**Tong 4.3.** Sin cargas ni corrientes, combiná las ecuaciones hasta que quede una sola para el campo eléctrico. Compará con Apostol II, 9. ¿A qué velocidad viaja?
+**Lectura 41, 13.4.** Seguí los dos rectángulos con lápiz. En el problema vas a hacer lo mismo con un pedacito de cable.
+
+**Lectura 42.** Antes de leer 4.2, tomá la divergencia de la ley de Ampère. Encontrá vos el problema.
+
+**Lectura 43.** Escribe la onda con una exponencial compleja. Las dos condiciones, (5.42) y (5.43), son lo que importa.
+
+**Ojo en 8.02.** En (13.1.5) la integral es sobre una superficie abierta: no lleva círculo. En 13.4 cita dos veces (13.4.4) y (13.4.8), y son (13.4.5) y (13.4.9).
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**39.** Decir para qué lado va una corriente inducida. Decir por qué un campo eléctrico inducido no tiene potencial.
+
+**40.** Calcular la inductancia de una bobina contando el flujo. Decir dónde está la energía en cada momento de un condensador que se descarga por una bobina.
+
+**41.** Decir qué pone el término que agregó Maxwell entre las placas de un condensador que se carga. Sacar la velocidad de la onda. Decir hacia dónde va la energía.
+
+**42.** Mostrar que sin ese término la carga no se conservaría. Llegar a la ecuación de onda desde las cuatro ecuaciones.
+
+**43.** Decir qué dos cosas se cumplen en la unión de dos cuerdas, y sacar de ahí la onda que vuelve.
+
+**44.** Dar un caso en que cambia el flujo y no hay corriente, o al revés.
+
+**45.** Decir qué agrega cada una de las cuatro ecuaciones.
+
+</details>
 
 ### Problema 7. El cable mudo bajo la vereda
 
@@ -1048,10 +1404,12 @@ La pantalla muestra los primeros 2,5 µs. Después del pulso que salió, aparece
 
 El aparato no agrega ecos propios: lo que llega a esa punta se absorbe. La pantalla muestra el voltaje entre el alambre y la malla.
 
+En cada lugar del cable, el voltaje es la integral del campo eléctrico desde el alambre hasta la malla, siguiendo un radio. Hay que decir el camino: la lectura 39 mostró que, si el campo magnético cambia, el resultado depende de él.
+
 1. **A ojo.** ¿Cuánto tarda, más o menos, un pulso en ir y volver 100 m? ¿Por qué hace falta que dure nanosegundos y no microsegundos? ¿A qué distancia está la falla grande?
-2. Encontrá la capacidad y la inductancia de cada metro de cable. Mostrá que el voltaje cumple la ecuación de onda. ¿A qué velocidad viaja? ¿Depende del grosor del cable?
+2. Encontrá la capacidad de cada metro de cable. La inductancia de cada metro es un dato: $L'=\dfrac{\mu_0}{2\pi}\ln\dfrac ba$, con $a$ el radio del alambre y $b$ el de adentro de la malla. Mostrá que el voltaje cumple la ecuación de onda. ¿A qué velocidad viaja? ¿Depende del grosor del cable?
 3. En una onda que avanza, ¿qué relación hay entre el voltaje y la corriente? Encontrá qué eco devuelve una punta cortada y cuál devuelve una donde el alambre toca la malla. ¿Cuál de las dos cosas pasó, y a qué distancia?
-4. ¿Qué hay donde nace el primer eco? Proponé la explicación más simple, decí a qué distancia está y dale un valor en ohms. ¿Es compatible con el 88 % del segundo? Si la pantalla siguiera, ¿qué eco verías después, cuándo y de qué altura?
+4. ¿A qué distancia nace el primer eco? Probá esta explicación: ahí la vaina está dañada, y es como si hubiera una resistencia $\mathcal R$ **entre el alambre y la malla**. El voltaje es el mismo a un lado y al otro de ese lugar. La corriente no: una parte se va por la resistencia. ¿Cuántos ohms harían falta? ¿Es compatible con el 88 % del segundo? ¿Lo sería una resistencia puesta **en** el alambre, como un empalme flojo? Si la pantalla siguiera, ¿qué eco verías después, cuándo y de qué altura?
 5. Hay que cavar. El valor de $\varepsilon_r$ se conoce con un error de $\pm0{,}05$ y los tiempos, de $\pm5$ ns. ¿Qué largo de vereda hay que romper para estar razonablemente seguro? Y una pregunta sobre la energía: un pulso que avanza lleva energía en los dos campos. Tomá el instante en que está rebotando en la falla grande. ¿Cuánto valen ahí el voltaje y la corriente, y dónde está la energía de cada campo?
 
 **Tiempo y materiales.** Entre 5 y 7 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es un problema de papel: un cable enterrado nunca se toca ni se corta para probar, porque al lado puede haber uno de la red eléctrica.
@@ -1060,13 +1418,13 @@ El aparato no agrega ecos propios: lo que llega a esa punta se absorbe. La panta
 
 <details><summary>Qué integra</summary>
 
-La capacidad con un dieléctrico (lecturas 33 y 35), la inductancia y la energía del campo magnético (47), las ecuaciones de Maxwell y la onda (48 y 49), y la ecuación de onda con sus dos ondas que viajan (17). La lectura 50 trata lo mismo, pero no hace falta.
+La capacidad de dos cilindros (lectura 10) con un aislante (28 y 29), la inductancia y la energía del campo magnético (40), la onda sacada de dos pedacitos finos (41), las dos ondas que viajan (22) y lo que se cumple en una unión (43). De la fase 6, la corriente que se reparte (31).
 
 </details>
 
 <details><summary>Pista 1</summary>
 
-Para la capacidad, poné una carga en cada metro de alambre y usá la ley de Gauss. Para la inductancia, poné una corriente y contá el flujo entre el alambre y la malla.
+Para la capacidad, poné una carga en cada metro de alambre y usá la ley de Gauss para $\mathbf D$. Si querés comprobar el dato de la inductancia, poné una corriente y contá el flujo entre el alambre y la malla: es la cuenta del toroide.
 
 </details>
 
@@ -1094,7 +1452,7 @@ En cada lugar especial hay una onda que llega, una que vuelve y a veces una que 
 
 $$C'=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(b/a)}\approx105\ \text{pF/m}.$$
 
-*Inductancia.* $B=\mu_0I/2\pi r$, y el flujo por metro entre los conductores es
+*Inductancia.* Es el dato. De dónde sale: $B=\mu_0I/2\pi r$, y el flujo por metro entre los conductores es
 
 $$L'=\frac{\mu_0}{2\pi}\ln\frac ba\approx0{,}239\ \mu\text{H/m}.$$
 
@@ -1121,11 +1479,11 @@ Para la que vuelve, $V=-ZI$. En una punta, con $V_i$ la que llega y $V_r$ la que
 
 El segundo eco vino al derecho, y el cable mide 300 m, así que no es su punta sana: es **un corte**, a $\tfrac12vt=\tfrac12\times2{,}0\times10^8\times1{,}84\times10^{-6}\approx$ **184 m**.
 
-**4. El primer eco.** Está a $\tfrac12v\times0{,}62$ µs, **62 m**. Es chico: el cable sigue. Está dado vuelta: se parece a un contacto entre alambre y malla, pero malo. Poné una resistencia $\mathcal R$ entre los dos. Ahí el voltaje es el mismo a los dos lados, y la corriente se reparte entre $\mathcal R$ y el cable que sigue:
+**4. El primer eco.** Está a $\tfrac12v\times0{,}62$ µs, **62 m**. Es chico: el cable sigue. Está dado vuelta: se parece a un contacto entre alambre y malla, pero malo. Con $\mathcal R$ entre los dos, el voltaje es el mismo a los dos lados, y la corriente se reparte entre $\mathcal R$ y el cable que sigue:
 
 $$V_i+V_r=V_t,\qquad\frac{V_i-V_r}Z=\frac{V_t}{\mathcal R}+\frac{V_t}Z\quad\Rightarrow\quad\frac{V_r}{V_i}=-\frac Z{2\mathcal R+Z}.$$
 
-Con $-0{,}06$, $\mathcal R\approx$ **370 Ω**. Es lo que haría una vaina rota con humedad adentro. Una resistencia **en** el alambre, como un empalme flojo, daría un eco al derecho.
+Con $-0{,}06$, $\mathcal R\approx$ **370 Ω**. Es lo que haría una vaina rota con humedad adentro. Una resistencia **en** el alambre no sirve: ahí la corriente es la misma a los dos lados y el voltaje cae, y sale un eco **al derecho**, $V_r/V_i=\mathcal R/(\mathcal R+2Z)$.
 
 *El segundo, ¿cierra?* Por ahí pasa una fracción $1-0{,}06=0{,}94$, a la ida y otra vez a la vuelta: $0{,}94^2\approx0{,}88$. **Es lo medido.** Y eso decide: si a los 62 m sólo cambiara el tipo de cable, el primer eco sería igual, pero no se perdería energía ahí, y el segundo volvería casi entero. El 12 % que falta es, en parte, lo que se gasta en la fuga. Cuando reparen el corte, hay que arreglar también esto.
 
@@ -1164,6 +1522,12 @@ Una resistencia igual a $Z$, 48 Ω: para la onda es lo mismo que si el cable sig
 
 </details>
 
+### Después del problema
+
+- **Feynman II 24,** sólo el comienzo: la línea de transmisión, unas cuatro páginas.
+- **Por dónde entra la energía a un cable:** [Princeton Ph501, entrega 5](https://kirkmcd.princeton.edu/examples/ph501set5.pdf), n.º 10 (hojas 11 y 12; solución, hojas 32 a 34). Unas 3 horas. Está en unidades de Gauss. *Antes de corregirte:* en (134) el logaritmo está dado vuelta, y con él cambia hacia dónde va la energía.
+- **El disco que no se sabe si gira:** la misma entrega, n.º 12 (hoja 13; solución, hojas 37 a 39), si leíste Feynman 17. La parte (b) sale con Faraday y es corta. Las otras piden Tong 5.6.1 y 5.6.3.
+
 ## Fase 8. Imanes
 
 **Lo que tenés que saber al terminar**
@@ -1173,27 +1537,47 @@ Una resistencia igual a $Z$, 48 Ω: para la onda es lo mismo que si el cable sig
 - Decidir si un cuerpo puede quedar suspendido en equilibrio estable en un campo quieto, y dónde.
 - Decir qué recuerda un material ferromagnético y cómo se ve en una curva.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 51 | Halliday–Resnick–Krane II | 35, propiedades magnéticas de los materiales | Tres maneras de responder a un imán, y la fuerza sobre un dipolo cuando el campo no es parejo | No. El problema vive de la 35-2 |
-| 52 | Feynman II | 34, El magnetismo de la materia (*The magnetism of matter*) | Un imán atómico no se alinea: gira como un trompo. Y por qué la física clásica no alcanza para explicar un imán | No. Si aparece cuántica, seguí de largo. La probabilidad con una exponencial de la energía y la temperatura tomala como dada: es de la etapa 5 |
-| 53 | Tong | 7.2, campos magnéticos en la materia | Muchas corrientes chicas equivalen a una que corre por la superficie. El campo H hace el papel que hacía el desplazamiento | No |
-| 54 | Feynman II | 36, Ferromagnetismo (*Ferromagnetism*) | De un material que apenas responde a uno que recuerda lo que le pasó | No. Lo cuántico del final, sí |
-| 55 | Tong | 7.3 y 7.3.1, las ecuaciones de Maxwell en la materia | Los campos de la fase 5 y de ésta, juntos y en movimiento. Quedan listos para la etapa 7 | No. Es corta |
+| 46 | **Halliday II** 35 (15 págs.) | **8.02** 8.4.1 otra vez, y 9.6: la fuerza sobre un dipolo, los materiales (7 págs.) | Tres maneras de responder a un imán, y una curva que recuerda | No |
+| 47 | **Tong** 3.4.2 y 7.2: fuerza y energía de un dipolo, campos magnéticos en la materia (8 págs.) | Lo mismo | Muchas corrientes chicas equivalen a una que corre por la superficie. El campo $\mathbf H$ hace el papel que hacía el desplazamiento | No |
+| 48 | **Tong** 7.3 y 7.3.1: las ecuaciones de Maxwell en la materia (4 págs.) | Lo mismo | Los campos de la fase 5 y de ésta, juntos y en movimiento. Quedan listos para la etapa 7 | No |
+| 49 | **Feynman II** 34, El magnetismo de la materia (*The magnetism of matter*) | Lo mismo | Un imán atómico no se alinea: gira como un trompo. Y por qué la física clásica no alcanza para explicar un imán | **Optativa.** Acompaña. Si aparece cuántica, seguí de largo |
+| 50 | **Feynman II** 36, Ferromagnetismo (*Ferromagnetism*) | Lo mismo | De un material que apenas responde a uno que recuerda | **Optativa.** Acompaña. Lo cuántico del final es de la etapa 14 |
 
-**Por qué va después de la inducción.** Hay materiales que un imán rechaza apenas, como el agua y la rana. Eso se explica con el campo que empuja cargas mientras cambia: hace falta Faraday.
+**Cuál se probó.** El de 8.02. De Halliday sólo se vio el índice. En el 35 tiene que haber **una curva que recuerda**. Y con cualquiera de los dos, leé el ejemplo 9.2 (b) de 8.02, media página: es la fuerza sobre un dipolo en el eje de un anillo, que es nuestro imán.
 
-**Por qué cambiás de libro.** Es la misma escalera de la fase 5: lo que se mide, lo que hacen los átomos, las ecuaciones. Feynman tiene en el medio el capítulo 35: se saltea, porque necesita el espín, de la etapa 6.
+**Por qué va después de la inducción.** Hay materiales que un imán rechaza apenas, como el agua y la rana. El rechazo viene del campo que empuja cargas mientras cambia: hace falta Faraday. Las lecturas principales lo dicen, pero no hacen la cuenta.
 
 ### Qué buscar
 
-**Halliday 35-2.** Buscá qué signo tiene la fuerza sobre cada tipo de material cuando el campo no es parejo. De ese signo depende todo el problema.
+**Lectura 46.** Buscá qué signo tiene la fuerza sobre cada tipo de material cuando el campo no es parejo. De ese signo depende todo el problema. Volvé al ejemplo 9.2 (b) de 8.02: un dipolo en el eje de un anillo, apuntando para un lado y para el otro. Después preguntate cuál de los dos es cada material.
 
-**Feynman II, 34.** Compará el giro del imán atómico con el trompo de la etapa 2. ¿Qué hace el papel del peso?
+**Lectura 47.** Poné al lado tus notas de la fase 5 y armá un diccionario. Marcá dónde se rompe el parecido. En Tong (3.28), el gradiente deriva sólo a $\mathbf B$: el momento $\mathbf m$ queda quieto, también cuando lo pone el propio campo.
 
-**Feynman II, 36.** Ojo con el campo H. Feynman lo define con las mismas unidades que B; Tong y Halliday lo dividen por $\mu_0$. Escribí las dos definiciones al lado antes de comparar una curva.
+**Ojo con qué campo imanta.** 8.02 escribe $\mathbf M=\chi\,\mathbf B_0/\mu_0$, con el campo que pusiste de afuera. Tong, $\mathbf M=\chi\,\mathbf H$. Para el agua da lo mismo, porque $\chi$ es una parte en cien mil. Para el hierro, no. Y Feynman define $\mathbf H$ con las unidades de $\mathbf B$.
 
-**Tong 7.2.** Poné al lado tus notas de la fase 5 y armá un diccionario. Marcá dónde se rompe el parecido.
+**Ojo en 8.02,** 9.6.2 y 9.6.3: citan las ecuaciones (10.7.7) y (8-5), que no existen. Son la (9.6.7) y la (9.6.11). En **Tong 3.4.1**, donde dice fuerza por unidad de área es por unidad de volumen. **En Tong 7.2,** que $\mathbf B$ va del polo sur al norte vale adentro del imán: afuera va del norte al sur, como dice 8.02. Y en 7.2.1, *anisotropic* quiere decir ahí que la imantación cambia de un lugar a otro.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**46.** Decir hacia dónde va cada clase de material donde el campo es más fuerte de un lado. Leer en una curva qué queda cuando sacás el campo.
+
+**47.** Decir por qué la fuerza sobre un dipolo depende de cómo cambia el campo. Encontrar la corriente que equivale a un material imantado.
+
+**48.** Escribir las cuatro ecuaciones con $\mathbf D$ y $\mathbf H$, y decir cuándo conviene.
+
+**49.** Decir por qué la física clásica no alcanza para explicar un imán.
+
+**50.** Decir qué tiene que pasar entre los átomos para que algo se imante solo.
+
+</details>
+
+<details><summary>Si querés uno más: dos imanes que recuerdan (2 horas)</summary>
+
+[Princeton Ph501, entrega 4](https://kirkmcd.princeton.edu/examples/ph501set4.pdf), n.º 13 (hoja 16; solución, hojas 54 a 56), después de la lectura 47. Una curva que recuerda, hecha con sólo dos dipolos. La parte (a) tiene números. Está en unidades de Gauss: el campo es $4\pi$ por el momento por volumen donde nosotros ponemos $\mu_0$.
+
+</details>
 
 ### Problema 8. La rana que flota
 
@@ -1201,6 +1585,8 @@ En 1997 se publicó la foto de una rana viva suspendida en el aire, sin hilos, a
 
 - **La rana** tiene la densidad del agua, 1 000 kg/m³, y su susceptibilidad, $\chi=-9{,}0\times10^{-6}$, igual en todo el cuerpo.
 - **El imán** tiene el eje vertical. Sobre el eje, a una altura $z$ medida desde su centro, el campo es el de un anillo de corriente de radio $a=10$ cm, $B(z)=B_0\,(1+z^2/a^2)^{-3/2}$. Cerca del eje no hay corrientes ni imanes, salvo la rana. El campo no cambia con el tiempo.
+
+- **La energía.** Un volumen de agua con momento $\mathbf m$ tiene en el campo una energía $-\tfrac12\,\mathbf m\cdot\mathbf B$, y no $-\mathbf m\cdot\mathbf B$: el momento lo pone el propio campo, y crece con él.
 
 Tomá $g=9{,}8\ \mathrm{m/s^2}$ y $\mu_0=4\pi\times10^{-7}$ T·m/A. Salvo en el punto 1, tratá a la rana como un cuerpo muy chico.
 
@@ -1216,7 +1602,7 @@ Tomá $g=9{,}8\ \mathrm{m/s^2}$ y $\mu_0=4\pi\times10^{-7}$ T·m/A. Salvo en el 
 
 <details><summary>Qué integra</summary>
 
-Las respuestas de los materiales y la fuerza sobre un dipolo donde el campo no es parejo (lectura 51), la imantación (53) y el campo de un anillo (37). De la fase 4, lo que Laplace prohíbe; de las fases 1 y 6, la divergencia y el rotor de $\mathbf B$. De la etapa 2, equilibrio estable.
+Las respuestas de los materiales y la fuerza sobre un dipolo donde el campo no es parejo (lecturas 46 y 47) y el campo de un anillo (33). De la fase 2, por qué una carga no queda quieta en un campo electrostático (12); de las fases 1 y 6, la divergencia y el rotor de $\mathbf B$. De la etapa 2, equilibrio estable.
 
 </details>
 
@@ -1235,6 +1621,12 @@ Escribí la energía por metro cúbico, la magnética más la del peso, y buscá
 <details><summary>Pista 3</summary>
 
 Cada componente de $\mathbf B$ cumple la ecuación de Laplace. El cuadrado de $B$, no. Calculá el laplaciano de un cuadrado y mirá su signo.
+
+</details>
+
+<details><summary>Pista 4</summary>
+
+Para el campo fuera del eje, tomá un cilindro finito de radio $r$ alrededor del eje, entre $z$ y $z+dz$. Todo lo que entra por una tapa y no sale por la otra tiene que salir por el costado. Eso da $B_r$. El rotor nulo da después cómo cambia $B_z$.
 
 </details>
 
@@ -1270,7 +1662,7 @@ En ese punto hay 11,7 T: la estimación era buena. Con ese campo justo, el equil
 
 $$\mathcal U=\frac{\lvert\chi\rvert}{2\mu_0}\,B^2+\rho gz.$$
 
-Su derivada da la condición del punto 2. El ½ está porque el momento crece junto con el campo. El peso no tiene segundas derivadas: la estabilidad la decide la curvatura de $B^2$. Hace falta un **mínimo**.
+Su derivada da la condición del punto 2. El ½ es el del dato: el momento crece junto con el campo. El peso no tiene segundas derivadas: la estabilidad la decide la curvatura de $B^2$. Hace falta un **mínimo**.
 
 *Hacia arriba y abajo.* Pide $\dfrac{d^2(B^2)}{dz^2}>0$. Eso pasa donde $F$ ya está bajando, $u>0{,}378$. El de 2,1 cm es inestable; el de 5,9, estable.
 
@@ -1292,7 +1684,7 @@ $$\nabla^2(B^2)=2\sum_i\lvert\nabla B_i\rvert^2\ge0.$$
 
 En un punto donde la energía fuera mínima en todas las direcciones, las tres curvaturas de $B^2$ tendrían que ser negativas o nulas. Su suma no puede ser negativa. Las tres serían cero, y con ellas todos los $\nabla B_i$: el campo sería parejo alrededor y no sostendría nada. El peso no ayuda, porque no tiene curvatura. **No hay equilibrio estable, con ninguna forma del campo.**
 
-*Con el hierro saturado* pasa lo mismo: el tamaño $B$ tampoco puede tener un máximo en el aire. A la rana el teorema no la frena: le hace falta un mínimo, y la suma positiva lo permite.
+*Con el hierro saturado* pasa lo mismo. Ahora cuenta $B$ y no su cuadrado, y la suma de las curvaturas de $B$ tampoco puede ser negativa: $B\,\nabla^2B=\sum_i\lvert\nabla B_i\rvert^2-\lvert\nabla B\rvert^2$, y el tamaño de una flecha nunca cambia más rápido que la flecha. A la rana el teorema no la frena: le hace falta un mínimo, y la suma positiva lo permite.
 
 Por eso los imanes de juguete se pegan o se escapan. Hay maneras de esquivarlo, y todas salen de las hipótesis: un campo que cambia, un trompo que gira, un superconductor o algo que lo sujete de costado.
 
@@ -1325,7 +1717,13 @@ La condición es sobre $B\,dB/dz$, y la misma forma diez veces más grande pide 
 
 </details>
 
+### Después del problema
+
+**La rana, por otra mano:** Kirk McDonald, [*Diamagnetic Levitation*](https://kirkmcd.princeton.edu/examples/diamagnetic.pdf), págs. 1 a 7. Llega a la misma ventana. *Antes de compararte:* en varias ecuaciones falta el volumen del cuerpo, y en la página 6 dice que a veces hay dos equilibrios estables; hay uno, como dice él mismo en la 5.
+
 ## Fase 9. La respuesta a un golpe
+
+La etapa usó tres cosas sin demostrarlas: la delta, las imágenes y la fuente puntual. Acá se cobran. Empieza por el caso más fácil, un golpe en el tiempo, y termina en el espacio.
 
 **Lo que tenés que saber al terminar**
 
@@ -1334,29 +1732,75 @@ La condición es sobre $B\,dB/dz$, y la misma forma diez veces más grande pide 
 - Decir qué gana una ecuación diferencial de coeficientes constantes al pasar a frecuencias.
 - Comparar cómo llega un pulso que viaja y uno que se difunde, y cómo cambia con la distancia.
 
-| N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
+| N.º | Con tus libros | Gratis | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 56 | Simmons | Cap. 9, § 48–50, 52 y 53: transformada de Laplace, convolución, escalón e impulso | La respuesta a un golpe, en una ecuación con el tiempo. Con ella se arma la respuesta a cualquier empujón | No |
-| 57 | Skinner (gratis) | 6, funciones generalizadas | La delta de la lectura 12, ahora definida como corresponde | No. La 6.3, por arriba |
-| 58 | Skinner | 7.1 a 7.3 y 7.5, funciones de Green para ecuaciones ordinarias | Lo mismo en el espacio: dónde golpeás y dónde mirás | No. La 7.4 se saltea: usa una sección que no se lee |
-| 59 | Skinner | 8.1 y 8.2: transformada de Fourier, inversión, Parseval | Qué queda de las series cuando no hay bordes ni períodos. Una ecuación diferencial se vuelve una cuenta de álgebra | No |
-| 60 | Skinner | 8.3 y 8.4: la transformada de la delta, sistemas lineales | Las dos ideas de la fase, juntas | No. La 8.5 es para quien va a programar |
-| 61 | Skinner | 4.1, la solución fundamental y el cambio de escala; 10.1, la ecuación del calor; 4.2.1, el cable transatlántico | Un golpe de calor que se desparrama. Qué pasa si agrandás el espacio y el tiempo a la vez | No, pero hacé el problema antes de leer la 4.2.1: cuenta el final |
-| 62 | Skinner | 10.3 y 10.4: la ecuación de Poisson, el método de las imágenes | El método de las imágenes vuelve, y se entiende qué calculaba | No. Es el cierre de la fase 2 |
+| 51 | **Simmons** § 48 a 50 (16 págs.) | **Lebl** 6.1 y 6.2, hasta la 6.2.4: transformada de Laplace (12 págs.) | Una ecuación diferencial se vuelve una cuenta de álgebra | La 6.1.2, sobre cuándo existe |
+| 52 | **Simmons** § 52 y 53 (15 págs.) | **Lebl** 6.3, hasta la 6.3.2, y 6.4, hasta la 6.4.3: convolución, la delta, la respuesta a un golpe (7 págs.) | Con la respuesta a un golpe se arma la respuesta a cualquier empujón | No. Es el corazón de la fase |
+| 53 | **Skinner** 6.1 y 6.2: distribuciones (7 págs.) | Lo mismo | La delta de la lectura 11, ahora definida como corresponde | No |
+| 54 | **Skinner** 7.1, 7.2 y 7.5: funciones de Green (7 págs.) | Lo mismo | Lo mismo en el espacio: dónde golpeás y dónde mirás | No. La 7.3 y la 7.4 se saltean |
+| 55 | **Skinner** 8.1 y 8.2, 8.3.1 y 8.4: transformada de Fourier, sistemas lineales (11 págs.) | Lo mismo | Qué queda de las series cuando no hay bordes ni períodos | No. En 8.4.1, la idea |
+| 56 | **Skinner** 4.1, 4.5 y 10.1: el calor. **La 4.2.1 es para después del problema** (8 págs.) | Lo mismo | Un golpe de calor que se desparrama, y un borde que oscila | La 10.1.1 y la 10.1.2, sí |
+| 57 | **Skinner** 10.3 y 10.4: la ecuación de Poisson, las imágenes (9 págs.) | Lo mismo | Las imágenes vuelven, y se entiende qué calculaban | No. Es el cierre de la fase 2. En 10.3.2 alcanza con entender qué dice (10.54) |
 
-**Por qué cambiás de libro.** La etapa usó tres cosas sin demostrarlas: la delta, las imágenes y la fuente puntual. Simmons abre con el caso más fácil, un golpe en el tiempo. Skinner lo lleva al espacio. Va último porque ya tenés los ejemplos.
+**Cuál se probó.** El de Lebl. De Simmons sólo se vio el índice. En § 53 tiene que estar **la respuesta a un empujón cualquiera, escrita como una integral de golpes atrasados**. Si no está, Lebl 6.4.3, dos páginas.
 
 ### Qué buscar
 
-**Simmons, § 52 y 53.** Leé la convolución como una suma de golpes atrasados. ¿Por qué el efecto de hoy depende sólo del tiempo que pasó desde cada uno?
+**Lectura 52.** Leé la convolución como una suma de golpes atrasados. ¿Por qué el efecto de hoy depende sólo del tiempo que pasó desde cada uno?
 
-**Skinner 6.** Seguí la derivada de una función con un salto. Después reconocé las cargas en una superficie, que hacían saltar el campo.
+**Lectura 53.** Seguí la derivada de una función con un salto. Después reconocé las cargas en una superficie, que hacían saltar el campo.
 
-**Skinner 7.2.** Buscá la simetría entre el punto donde golpeás y el punto donde mirás. Decila con palabras, sobre una cuerda.
+**Lectura 54, 7.2.** Buscá la simetría entre el punto donde golpeás y el punto donde mirás. Decila con palabras, sobre una cuerda.
 
-**Skinner 8.1.** Hacé la transformada de un pulso cada vez más corto. Necesita cada vez más frecuencias. Ya lo habías visto con King, en los grupos de ondas.
+**Lectura 55, 8.1.** Hacé la transformada de un pulso cada vez más corto. Necesita cada vez más frecuencias. Ya lo habías visto en la etapa 1, en los grupos de ondas.
 
-**Skinner 10.3.** Ojo con un signo. Skinner llama $G$ a la solución de $\nabla^2G=\delta$, y le queda negativa. El potencial de Tong cumple $\nabla^2\phi=-\rho/\varepsilon_0$, y para una carga positiva es positivo. Es la misma cuenta, con el signo cambiado.
+**Lectura 57, 10.4.** Hay dos clases de borde: uno donde el valor es cero y otro por donde no pasa nada. ¿Qué signo lleva la imagen en cada uno?
+
+**Los signos y descuidos de Skinner,** para tener al lado:
+
+| Dónde | Dice | Va |
+|---|---|---|
+| Pág. 52 | En un punto fijo, el calor se va «exponencialmente» | Como $1/\sqrt t$ |
+| Pág. 59, el atraso | $(\omega/K)^{1/2}x$ | $(\omega/2K)^{1/2}x$, como en (4.35) |
+| (6.22) | $1+2\pi\sum\delta(x-n\pi)$ | $1-2\pi\sum\delta\big(x-(2n+1)\pi\big)$. Los mismos lugares en (6.21) |
+| (7.10), el salto | El signo cambiado | La (7.11) está bien |
+| Después de (7.20) | «El segundo» y «el primero» | Al revés |
+| (7.30), segundo renglón | $C(\xi)(1-x)$ | $C(\xi)(x-L)$ |
+| (8.1) | $\dfrac1{2L}\sum$ | La suma sola: el factor ya está en (8.2) |
+| (8.18), primera integral; (8.27), en el medio | $dx$; un $1/2\pi$ | $dk$; sobra |
+| (8.43); pág. 105, $\tilde R(\omega)$ | $e^{-i\ell x}$; $e^{i\omega t}$ | $e^{+i\ell x}$; $e^{-i\omega t}$ |
+| (10.44), en una dimensión | $\lvert x-y\rvert$ | $\tfrac12\lvert x-y\rvert$ |
+| Pág. 138 | $\nabla^2G_3=-\delta$ | $+\delta$ |
+| (10.68) | Divide por $(4\pi D(t-\tau))^{3/2}$ | Ya estaba adentro de $S_3$ |
+| Pág. 141, la chimenea | $\phi=0$ en el suelo | $\partial\phi/\partial z=0$ |
+
+**Y uno que no es un error.** Skinner llama $G$ a la solución de $\nabla^2G=\delta$, y le queda negativa. El potencial de Tong cumple $\nabla^2\phi=-\rho/\varepsilon_0$, y para una carga positiva es positivo. Es la misma cuenta, con el signo cambiado.
+
+<details><summary>Lo que tenés que saber de cada lectura</summary>
+
+**51.** Resolver con la transformada un oscilador que se enciende y se apaga. Decir en qué se convierte una derivada.
+
+**52.** Escribir la respuesta a un empujón como suma de golpes atrasados. Decir por qué alcanza con conocer uno.
+
+**53.** Decir qué es una distribución, y derivar un escalón.
+
+**54.** Encontrar la forma de una cuerda con un peso en un punto. Decir por qué el efecto no puede venir antes que el golpe.
+
+**55.** Decir qué le pasa a la transformada cuando la función se afina. Decir qué hace un sistema lineal con cada frecuencia.
+
+**56.** Decir cómo se ensancha un golpe de calor con el tiempo. Decir hasta dónde llega una temperatura que oscila, según el ritmo.
+
+**57.** Elegir el signo de la imagen según el borde.
+
+</details>
+
+<details><summary>Si querés uno más: un golpe que se difunde y se mueve (1 a 2 horas)</summary>
+
+El enunciado del curso manda a un libro que no hace falta. Es éste: en una barra sin fin, $u_t=k\,u_{xx}+c\,u_x$, con $u(x,0)=f(x)$. (a) Encontrá $u$ con la transformada de Fourier. (b) Dibujala en varios tiempos si $f$ es una delta.
+
+[MIT 18.303, dominios infinitos](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probinf-1/), n.º 1, **sólo (a) y (b)**, después de la lectura 56 · [solución](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probinfsolns-1/), págs. 1 a 3. La parte (c) no: su solución está mal planteada. Usa $e^{+i\omega x}$ y pone el $1/2\pi$ en la transformada; Skinner usa $e^{-ikx}$ y lo pone en la vuelta.
+
+</details>
 
 ### Problema 9. El telegrama que llega borroso
 
@@ -1384,7 +1828,7 @@ En un cable tan largo y con señales tan lentas, la resistencia manda y la induc
 
 <details><summary>Qué integra</summary>
 
-La respuesta a un golpe y la convolución (lecturas 56 y 60), la transformada de Fourier (59), la solución fundamental del calor y el cambio de escala (61) y las imágenes (62). De la fase 7, el cable partido en pedacitos.
+La respuesta a un golpe y la convolución (lecturas 52 y 55), la solución fundamental del calor, el cambio de escala y el borde que oscila (56), y las imágenes para el calor (57). De la fase 6, la resistencia y el condensador (31); de la 7, el cable partido en pedacitos.
 
 </details>
 
@@ -1453,6 +1897,8 @@ Con unos **3 o 4 s** se distinguen con comodidad. Los operadores leían el movim
 
 $$e^{-\sqrt{\pi\nu\,\mathcal L^2/D}}:\qquad0{,}18\ \text{a}\ 0{,}1\ \text{Hz},\quad0{,}0045\ \text{a}\ 1\ \text{Hz},\quad4\times10^{-8}\ \text{a}\ 10\ \text{Hz}.$$
 
+Eso es el voltaje en un cable que sigue de largo. Acá la punta está a tierra y se mide la corriente. Comparada con la que deja una batería constante, queda en 0,85 a 0,1 Hz, 0,07 a 1 Hz y $2\times10^{-6}$ a 10 Hz. Se apaga menos, porque la pendiente se duplica en la punta y además crece con la frecuencia. La conclusión es la misma.
+
 El cable deja pasar lo lento y **borra lo rápido**. Un golpe corto está hecho de todas las frecuencias, y llega sólo la parte lenta: por eso es ancho.
 
 **5. El doble de largo.** Con $\xi=x/\mathcal L$ y $s=Dt/\mathcal L^2$ la ecuación queda $\partial V/\partial s=\partial^2V/\partial\xi^2$, sin ningún número. Todos los cables son el mismo, con otra unidad de tiempo: $\mathcal L^2/D=R'C'\mathcal L^2$. Con el doble de largo, todo tarda **cuatro veces más**. El máximo llega a los 6,2 s y hay que mandar cuatro veces más despacio.
@@ -1476,7 +1922,7 @@ El cable deja pasar lo lento y **borra lo rápido**. Un golpe corto está hecho 
 - la forma de lo que llega: sube rápido, baja lento;
 - el cambio de escala usado sin volver a resolver nada.
 
-Si calculaste el voltaje a 3 200 km en un cable que sigue de largo, el máximo te dio a los 4,7 s, $\mathcal L^2/2D$. La cuenta está bien, pero es otra pregunta: la corriente llega antes que el voltaje. Si te olvidaste de una de las imágenes, la altura te dio la mitad y el tiempo está bien. Para la separación del punto 4 sirve cualquier valor entre 2 y 5 s con un criterio dicho: a los 2 s el valle ya existe, aunque es muy poco profundo. Si con la batería más fuerte dijiste que un aparato sensible se entera antes, es cierto, y no contradice lo demás.
+Si calculaste el voltaje a 3 200 km en un cable que sigue de largo, el máximo te dio a los 4,7 s, $\mathcal L^2/2D$. La cuenta está bien, pero es otra pregunta: la corriente llega antes que el voltaje. Si te olvidaste de una de las imágenes, la altura te dio la mitad y el tiempo está bien. Si usaste una sola imagen en Terranova, la corriente pasa de la mitad durante 4,2 s y no 3,9: también está bien. Si en frecuencias tuviste en cuenta esa punta, te dieron números mayores que los del cable sin fin: están bien. Para la separación del punto 4 sirve cualquier valor entre 2 y 5 s con un criterio dicho: a los 2 s el valle ya existe, aunque es muy poco profundo. Si con la batería más fuerte dijiste que un aparato sensible se entera antes, es cierto, y no contradice lo demás.
 
 **Errores habituales.** Buscar una velocidad y dividir. Usar la misma imagen, con el mismo signo, en las dos puntas. Creer que con más voltaje el máximo llega antes, o que los golpes se separan mejor. Pensar que el doble de largo tarda el doble.
 
@@ -1489,6 +1935,10 @@ Si calculaste el voltaje a 3 200 km en un cable que sigue de largo, el máximo t
 La cola se cancela en parte. A los 5 s queda un 16 % del máximo, en lugar de un 45. El máximo casi no cambia: baja un 4 % y llega antes, a los 1,3 s. Se pueden mandar los signos más seguidos. Es una idea que se usó de verdad, y sigue viva: deformar lo que se manda para que llegue bien lo que el cable va a deformar.
 
 </details>
+
+### Después del problema
+
+**Skinner 4.2.1,** menos de una página: el final de la historia del cable.
 
 ## Qué viene después
 

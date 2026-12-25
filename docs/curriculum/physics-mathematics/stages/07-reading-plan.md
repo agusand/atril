@@ -82,10 +82,10 @@ Estas preguntas son para hacerse de memoria. Si una no sale, releé sólo lo que
 | Pregunta | Si no sale |
 |---|---|
 | ¿Cómo se llega de las ecuaciones de Maxwell a una onda? | Tong 4.3 y 4.3.1 |
-| ¿Qué cargas aparecen en un aislante puesto en un campo? | Feynman II, 10 |
+| ¿Qué cargas aparecen en un aislante puesto en un campo? | Tong, *Electromagnetism*, 7.1 |
 | ¿Por qué dos rendijas dan franjas? | King 7 |
 | ¿Qué le pasa a la transformada de Fourier de un pulso si el pulso se acorta? | Skinner 8.1 |
-| ¿Cómo se resuelve la ecuación de Laplace alrededor de una esfera? | Simmons, cap. 8, apéndice A |
+| ¿Cómo se resuelve la ecuación de Laplace alrededor de una esfera? | Skinner 3.3 y 3.3.3 |
 | ¿Qué hace, en el plano, multiplicar por un número complejo? | Apostol I, 9 |
 
 ## Fase 1. Ondas que llevan energía
@@ -138,7 +138,7 @@ Junta la radiación de una carga, la interferencia de muchas fuentes y el flujo 
 | 10 | Zill–Shanahan | 4.1 a 4.3: exponencial, logaritmo, potencias, seno y coseno | El logaritmo tiene infinitos valores. Hay que cortar el plano para elegir uno | No. La 4.4, sí |
 | 11 | Zill–Shanahan | 3.3 y 3.4: funciones armónicas, aplicaciones | Cada función compleja derivable trae dos soluciones de la ecuación de Laplace, sin esfuerzo | No |
 | 12 | Zill–Shanahan | 7.1, 7.2 y 7.5: transformaciones conformes, fraccionarias lineales, aplicaciones | Deformar un problema feo hasta que sea uno que ya sabés | No. La 7.3 y la 7.4, sólo si la 7.5 te manda ahí |
-| 13 | Feynman II | 7, El campo eléctrico en diversas circunstancias, continuación. La parte sobre campos en dos dimensiones | Un físico usando lo que acabás de leer | Sí. Es corta. Si la leíste en la etapa 3, donde era optativa, repasala: ahora sabés por qué funciona |
+| 13 | Feynman II | 7, El campo eléctrico en diversas circunstancias, continuación. La parte sobre campos en dos dimensiones | Un físico usando lo que acabás de leer | Sí. Es corta |
 
 **Por qué no cambiás de libro.** Zill va de corrido, con un cambio de orden: el logaritmo entra antes que las aplicaciones, porque el problema lo usa. Feynman cierra con cargas de verdad.
 
@@ -168,13 +168,13 @@ El truco de la fase anterior vive en un plano. En el espacio hay que volver a se
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 14 | Fitzpatrick (gratis) | 3.2 a 3.4: funciones de Legendre asociadas, armónicos esféricos, ecuación de Laplace en esféricas | Los polinomios de Legendre de la etapa 3, los de Skinner y Simmons, ahora para campos que también dependen del otro ángulo | Sí, si ya leíste los armónicos esféricos con la cuántica |
+| 14 | Fitzpatrick (gratis) | 3.2 a 3.4: funciones de Legendre asociadas, armónicos esféricos, ecuación de Laplace en esféricas | Los polinomios de Legendre de la etapa 3, los de Skinner, ahora para campos que también dependen del otro ángulo | Sí, si ya leíste los armónicos esféricos con la cuántica |
 | 15 | Fitzpatrick (gratis) | 3.5 y 3.6: ecuación de Poisson, desarrollo multipolar | Resumir cualquier mancha de cargas en unos pocos números | No |
 | 16 | Fitzpatrick (gratis) | 4.1 a 4.3: polarización, condiciones en el borde, problemas con dieléctricos | Una esfera de vidrio en un campo parejo. Es el corazón de la fase | No |
 | 17 | Fitzpatrick (gratis) | 4.4 a 4.6: energía, fuerza, relación de Clausius–Mossotti | Por qué un papelito salta hacia un peine | La deducción de la 4.5, por arriba. El resultado, no |
 | 18 | Fitzpatrick (gratis) | 6.4 a 6.8: bordes magnéticos, imanes, esfera de hierro, blindaje | El mismo problema con imanes: cambian las letras | La 6.5 y la 6.6, sí |
 
-**Por qué no cambiás de libro.** Es un solo problema con distintos cuerpos. Si Fitzpatrick va muy rápido, Tong 7.1 y Feynman II, 10 cuentan la parte física, y Skinner 3.3, la matemática.
+**Por qué no cambiás de libro.** Es un solo problema con distintos cuerpos. Si Fitzpatrick va muy rápido, Tong 7.1, de la etapa 3, y Feynman II, 10 cuentan la parte física, y Skinner 3.3, la matemática.
 
 ### Qué buscar
 
@@ -272,7 +272,7 @@ Junta el plasma, la velocidad de grupo y un pulso hecho de muchas frecuencias.
 | 32 | Feynman II | 22, Circuitos de corriente alterna (*AC circuits*) | Resistencias, bobinas y condensadores con números complejos | Sí, si podés escribir la impedancia de los tres. El final, sobre filtros, mejor no |
 | 33 | Feynman II | 23, Cavidades resonantes (*Cavity resonators*) | Un condensador que se acelera hasta dejar de serlo. Las funciones de Bessel aparecen solas | No. Es el corazón de la fase |
 | 34 | Simmons | § 29 y 30, series alrededor de un punto singular, por arriba; § 46 y 47, funciones de Bessel; cap. 8, apéndice B, la membrana que vibra | Lo que Feynman armó a mano, con nombre y propiedades. En un círculo hacen el papel de los senos | No. El § 47, por arriba. El § 29 y el 30, sí, si aceptás la serie que Feynman ya armó |
-| 35 | Feynman II | 24, Guías de ondas (*Waveguides*) | Un tubo deja pasar sólo lo que oscila bastante rápido | No. El comienzo, sobre la línea de transmisión, es repaso si lo leíste en la etapa 3 |
+| 35 | Feynman II | 24, Guías de ondas (*Waveguides*) | Un tubo deja pasar sólo lo que oscila bastante rápido | No. El comienzo, sobre la línea de transmisión, es repaso si lo leíste en la etapa 3, después del problema del cable |
 | 36 | Fitzpatrick (gratis) | 10.2 a 10.6: bordes, cavidades, factor de calidad | Lo mismo para cualquier forma. El factor $Q$ es el de King 2 | No. La 10.6, sobre la caja redonda, la usan la 10.7 y el problema |
 | 37 | Fitzpatrick (gratis) | 10.7 y 10.8: guías de ondas, guías dieléctricas | La 10.7 toma de las cavidades la forma de cada onda. Del tubo de metal a la fibra óptica, donde la luz queda atrapada sin paredes | No. De la 10.8, el planteo y el resultado |
 

@@ -790,7 +790,7 @@ Sí: si el ángulo pasa de 180°, conviene ir para el otro lado. El eje es siemp
 | 37 | **Goldstein** 5.4, ejes principales | **Cline** 13.6 a 13.8 y 13.10: ejes principales, ejes paralelos | Todo cuerpo, por raro que sea, tiene tres ejes en los que gira de manera simple | No |
 | 38 | **Goldstein** 5.5 y 5.6: ecuaciones de Euler, movimiento sin torque | **Cline** 13.17, 13.20.1, 13.21 y 13.22: lo mismo | Qué hace un cuerpo tirado al aire | No |
 | 39 | **Goldstein** 5.7, el trompo pesado | **Cline** 13.13 a 13.15, ángulos de Euler en movimiento; después, 13.23, el trompo pesado | Un cuerpo de tres ángulos reducido a una sola dimensión, como en Kepler | No. En Cline, el ejemplo 13.13, sí |
-| 40 | **Goldstein** 5.8 y 5.9: equinoccios, satélites y cargas en un campo magnético | **Tong** 3.6.4, la precesión de los equinoccios | El trompo, en el cielo y en los átomos | Sí. La parte magnética vuelve en la etapa 3, con Feynman II |
+| 40 | **Goldstein** 5.8 y 5.9: equinoccios, satélites y cargas en un campo magnético | **Tong** 3.6.4, la precesión de los equinoccios | El trompo, en el cielo y en los átomos | Sí. La parte magnética vuelve en la etapa 3; el trompo atómico, en Feynman II, 34, que ahí es optativo |
 
 **Por qué cambiás de libro.** Las integrales van antes porque el tensor de inercia es una integral de volumen. El capítulo 5 de Apostol va después, cuando ya tenés una matriz simétrica en la mano y querés saber qué hacer con ella.
 

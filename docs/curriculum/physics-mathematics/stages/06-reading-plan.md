@@ -309,12 +309,12 @@ Junta los ceros de un polinomio, la dimensión, el núcleo y el espacio dual.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 34 | Halliday–Resnick–Krane II | 48-5 y 48-6: magnetismo atómico, el experimento de Stern y Gerlach | Un haz que tendría que abrirse como abanico se parte en dos | No. Con la 35-2 de la etapa 3 se entiende la fuerza |
+| 34 | Halliday–Resnick–Krane II | 48-5 y 48-6: magnetismo atómico, el experimento de Stern y Gerlach | Un haz que tendría que abrirse como abanico se parte en dos | No. La fuerza es la de un dipolo donde el campo no es parejo: etapa 3, fase 8 |
 | 35 | Zwiebach II | Cap. 2, secciones 1 y 2: Stern y Gerlach, estados y operadores | Toda la teoría en un espacio de dimensión dos. Es el corazón de la fase | No |
 | 36 | Zwiebach II | Cap. 2, secciones 3 y 4: matrices de Pauli, espín en cualquier dirección | Con tres matrices se arma cualquier medición | No |
-| 37 | Feynman II | 35, Paramagnetismo y resonancia magnética (*Paramagnetism and magnetic resonance*) | El trompo atómico de Feynman II, 34, ahora contando estados | No. Lo que use temperatura es de la etapa 5 |
+| 37 | Feynman II | 35, Paramagnetismo y resonancia magnética (*Paramagnetism and magnetic resonance*) | El trompo atómico de Feynman II, 34, ahora contando estados. En la etapa 3 el 34 era optativo: si no lo leíste, leelo antes | No. Lo que use temperatura es de la etapa 5 |
 
-**Por qué cambiás de libro.** Halliday pone el experimento y Zwiebach, la teoría. Feynman vuelve al trompo de la etapa 3, ahora con esa teoría.
+**Por qué cambiás de libro.** Halliday pone el experimento y Zwiebach, la teoría. Feynman vuelve al trompo atómico, ahora con esa teoría.
 
 **Sin Halliday.** Lectura 34: el comienzo de la 35 cuenta el experimento.
 
@@ -430,7 +430,7 @@ Junta la precesión, la relación entre tiempo y energía y las probabilidades d
 | 56 | Littlejohn | Nota 9: 4 a 6, la integral de caminos | Cortar el tiempo en pedacitos y sumar todos los recorridos posibles | No |
 | 57 | Littlejohn | Nota 9: 7, 8 y 12, los caminos, la acción estacionaria, la función de Hamilton | Por qué existe el principio de la etapa 2. Es el corazón de la fase | No. De la 9 a la 11, repaso optativo de mecánica |
 | 58 | Littlejohn | Nota 9: 13, 14 y 18, la fase estacionaria, equivalencia con Schrödinger | Cuántos caminos cuentan de verdad, y que la teoría es la misma | De la 15 a la 17, sí. La 19 vuelve en la etapa 14 |
-| 59 | Feynman II | 15, la parte cuántica que en la etapa 3 salteaste | Un campo cambia algo en un lugar donde vale cero. Contesta si el potencial vector es real | No. La cuenta completa, con Littlejohn, va en la etapa 8 |
+| 59 | Feynman II | 15, El potencial vector (*The vector potential*). En la etapa 3 era optativo: si lo leíste, sólo la parte cuántica que salteaste | Un campo cambia algo en un lugar donde vale cero. Contesta si el potencial vector es real | No. La cuenta completa, con Littlejohn, va en la etapa 8 |
 
 **Por qué cambiás de libro.** Zwiebach no trata este tema. Feynman lo inventó y Littlejohn lo escribe con cuidado, mirando siempre a la mecánica clásica. Feynman vuelve al final, a cobrar una pregunta de la etapa 3.
 

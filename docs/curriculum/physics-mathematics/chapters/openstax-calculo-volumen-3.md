@@ -35,16 +35,26 @@ De estas ocho se leyó lo mismo: teoremas y lista de ejemplos; de 6.3 y 6.4, ade
 |---|---|---|---|---|
 | 6.1 | 1 | Campos vectoriales, gradientes | 13 | 38 |
 | 6.2 | 2 | Integrales sobre curvas, trabajo, flujo a través de una curva | 13 | 60 |
-| 6.3 | 6 | Campos conservativos. **Un campo sin rotor y sin potencial**, porque la región tiene un agujero | 11 | 47 |
-| [6.4](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-4-teorema-de-green) | 5 | Green, con circulación y con flujo; **regiones con agujeros** | 10 | 60 |
+| 6.3 | 4 | Campos conservativos. **Un campo sin rotor y sin potencial**, porque la región tiene un agujero | 11 | 47 |
+| [6.4](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-4-teorema-de-green) | 4 | Green, con circulación y con flujo; **regiones con agujeros** | 10 | 60 |
 | 6.5 | 1 | Divergencia y «rizo», que es el rotor | 10 | 63 |
-| 6.6 | 3 y 4 | Superficies con parámetros, área, flujo | 15 | 57 |
-| 6.7 | 5 | Stokes, con un ejemplo de Faraday | 4 | 50 |
-| 6.8 | 7 | Gauss, con la carga puntual y la ley de Gauss | 5 | 51 |
+| 6.6 | 3 | Superficies con parámetros, área, flujo | 15 | 57 |
+| 6.7 | 4 | Stokes, con un ejemplo de Faraday | 4 | 50 |
+| 6.8 | 5 | Gauss, con la carga puntual y la ley de Gauss | 5 | 51 |
 
-Todo **trabajado**: cada tema tiene ejemplos resueltos, aunque de casi todos se leyó sólo el título. Por los temas, cubre la fase 1 entera, y en castellano.
+Todo **trabajado**: cada tema tiene ejemplos resueltos, aunque de casi todos se leyó sólo el título. Por los temas, cubre la fase 1 entera, y en castellano. **Es el camino que se probó.**
 
 **Cuidado con 6.4: cierra con un proyecto sobre el planímetro.** Guía paso por paso hasta «área = largo del brazo por lo que rodó»: son los puntos 2 y 3 del **problema 1**. No trae la chinche ni la isla que la encierra (puntos 4 y 5). El proyecto se deja para después del cierre.
+
+**La 6.5 se apoya en la 6.4.** Los teoremas 6.14, 6.15 y 6.18 citan a Green y a «simplemente conectado»: se dejan para cuando termine la lectura 4. El 6.17 no.
+
+**Descuidos,** vistos en la página:
+
+| Dónde | Dice | Va |
+|---|---|---|
+| Ejemplo 6.47, el círculo de adentro | $y=a\sin t$ | $y=-a\sin t$: va en el sentido de las agujas. El resultado está bien |
+| Ejemplo 6.48, última componente | $-y^2$ | $-yz^2$ |
+| 6.7, Stokes en el plano | La forma de **flujo** de Green | La de **circulación** |
 
 ## Contra Marsden–Tromba
 

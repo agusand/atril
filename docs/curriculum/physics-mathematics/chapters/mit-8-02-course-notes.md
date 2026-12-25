@@ -20,7 +20,7 @@ Qué quieren decir *abierto* y *trabajado*: [README](README.md). Gratis, en ingl
 
 Contra [Dourmashkin](dourmashkin-classical-mechanics.md) de la etapa 1: igual de paciente y con más problemas resueltos, pero **menos números** y un techo más bajo. **Le falta** todo lo que esta etapa tiene de segundo curso: divergencia y rotor (sólo una tabla en 13.3), ecuación de Laplace, unicidad, imágenes, potencial vector, $\mathbf H$, línea de transmisión.
 
-**Con Halliday se superpone casi capítulo por capítulo.** No hace falta leer los dos enteros: uno para la idea, y de éste los pasos y los problemas resueltos.
+**Con Halliday se superpone casi capítulo por capítulo.** Son los dos caminos de la etapa 3: se lee uno. Halliday se abre primero, porque es propio; **éste es el que se probó**, resolviendo los nueve cierres.
 
 ---
 
@@ -32,7 +32,7 @@ Contra [Dourmashkin](dourmashkin-classical-mechanics.md) de la etapa 1: igual de
 | 2 | 3 | 29 | Potencial, y volver de él al campo | Ejemplos 3.1 a 3.4. **Trabajado** |
 | 2 | 4 | 38 | Ley de Gauss, con cuatro simetrías; conductores; presión sobre un conductor | Ejemplos 4.1 a 4.6; 4.7. **Trabajado** |
 | 2, 5 y 7 | 5 | 45 | Condensador plano, **cilíndrico** (5.2) y esférico; energía del campo; aislantes con y sin batería (5.5.2, 5.5.3); carga ligada | Ejemplo 5.6: la energía de una cáscara, **por el campo y cargándola de a poco**. **Trabajado** |
-| 7 | 6 y 7 | 17 y 27 | Corriente, Ohm con $\mathbf J=\sigma\mathbf E$, circuitos, RC | Resistencia de un cono (6.5.4). **Trabajado** |
+| 6 | 6 y 7 | 17 y 27 | Corriente, Ohm con $\mathbf J=\sigma\mathbf E$, circuitos, RC | Resistencia de un cono (6.5.4). **Trabajado** |
 | 6 | 8 | 27 | Fuerza magnética, radio de giro (8.5), torque, fuerza sobre un dipolo (8.4.1) | **Trabajado**, con el momento **fijo** |
 | 6 y 8 | 9 | 68 | Biot–Savart; **anillo en su eje y la fuerza sobre un dipolo ahí** (ejemplo 9.2); Ampère; dipolo; el campo de la Tierra (9.5.1); materiales (9.6) | Ejemplo 9.2 y 9.10. **Trabajado**. Los materiales, **contado**, con una curva de histéresis |
 | 7 | 10 | 31 | Faraday, Lenz, barra que se mueve, campo eléctrico inducido | 10.3 y 10.8. **Trabajado** |
@@ -57,6 +57,8 @@ Contra [Dourmashkin](dourmashkin-classical-mechanics.md) de la etapa 1: igual de
 | 12 | El ejemplo 12.9.1 |
 | 13 | Casi todo, de 13.1 a 13.4.1 |
 
+**Además, para el plan de la etapa 3** se leyeron en el texto extraído otras partes que los cierres usan: 2.1 a 2.4, los ejemplos 4.1 a 4.4, 6.1 a 6.3, 7.1 a 7.6, 8.1 a 8.4, 9.1 a 9.4, 11.5 y 13.6. **Son trabajadas,** menos 7.1 y 7.4, que son contadas. Dos lectores que hicieron de estudiantes usaron las que piden los nueve cierres.
+
 **Da por sabido:** derivar, integrar y vectores. En lo leído no usa Green, Stokes ni Gauss.
 
 ## Descuidos
@@ -64,7 +66,7 @@ Contra [Dourmashkin](dourmashkin-classical-mechanics.md) de la etapa 1: igual de
 | Dónde | Dice | Va |
 |---|---|---|
 | 9.5 | «Problema resuelto 2.13.6» para el dipolo | 2.13.4 |
-| 9.6.2 y 9.6.3 | Citan las ecuaciones (10.7.7) y (8-5) | No existen. Valen (9.6.7) y (9.6.10) |
+| 9.6.2 y 9.6.3 | Citan las ecuaciones (10.7.7) y (8-5) | No existen. Son (9.6.7) y (9.6.11) |
 | 9.8, primer renglón | $I\,d\mathbf s$ sin la $I$ | Lleva $I$ |
 | 11.4.1 | Recorre el circuito «en sentido horario, contra la corriente» | La cuenta está hecha **a favor**: es la que vale |
 | (13.1.5) | Integral cerrada para una superficie abierta | Sin el círculo |
@@ -72,7 +74,7 @@ Contra [Dourmashkin](dourmashkin-classical-mechanics.md) de la etapa 1: igual de
 
 Ninguno cambia un resultado. **Puede haber más**: se miraron unas 60 páginas.
 
-**Aviso de contenido.** 9.6 define $\mathbf M=\chi\mathbf B_0/\mu_0$ con el campo **de afuera**. Tong usa $\mathbf H$. Para el agua da igual; para el hierro, no.
+**Aviso de contenido.** 9.6 define $\mathbf M=\chi\mathbf B_0/\mu_0$ con el campo **de afuera**. Tong usa $\mathbf H$. Para el agua da igual; para el hierro, no. Y de (5.5.7) a (5.5.12) el campo dentro de un aislante es $E_0/\kappa_e$: vale para una lámina plana que llena el condensador, no para una esfera.
 
 ## Qué piden los cierres y no sostiene
 
@@ -80,5 +82,5 @@ Ninguno cambia un resultado. **Puede haber más**: se miraron unas 60 páginas.
 - **2:** imágenes, unicidad y la energía con el suelo. Lo demás, sí.
 - **5:** $\mathbf D$ sólo se nombra (5.5.4). La energía en un aislante es un ejercicio sin resolver (5.12.7).
 - **6:** el potencial vector, y todo lo que sigue. Da el radio de giro.
-- **7:** la capacidad sí; la **inductancia de un coaxil**, no: el coaxil es un ejercicio sin resolver (13.14.3). Tampoco los ecos.
-- **8:** la fuerza sobre un momento que crece con el campo, y decidir la estabilidad. Da el anillo y la fuerza sobre un momento fijo.
+- **7:** la capacidad sí; la **inductancia de un coaxil**, no: el coaxil es un ejercicio sin resolver (13.14.3). Tampoco los ecos. El enunciado da la inductancia. Y 10.3 muestra que el campo inducido no tiene potencial: por eso el enunciado dice qué es ahí el voltaje.
+- **8:** la fuerza sobre un momento que crece con el campo, y decidir la estabilidad. Da el anillo y la fuerza sobre un momento fijo, para los dos lados: ejemplo 9.2 (b).

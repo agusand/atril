@@ -48,13 +48,13 @@ Qué quieren decir *curso*, *reseña* e *índice*: [README](README.md). **Nadie 
 
 | Qué | Lectura del plan | Qué consta |
 |---|---|---|
-| **9.1, 9.2 y 9.4**, ecuaciones en derivadas parciales y la onda | 17 | ***memoria***. 18.024 empieza el 9 en 9.6 y saltea justo éstas. El título del capítulo, «Aplicaciones del cálculo diferencial», no las nombra |
+| **9.1, 9.2 y 9.4**, ecuaciones en derivadas parciales y la onda | Ya no las pide | ***memoria***. 18.024 empieza el 9 en 9.6 y saltea justo éstas. El título del capítulo, «Aplicaciones del cálculo diferencial», no las nombra |
 | 9.6, 9.7, 9.9–9.12, 9.14 | No las pide | *curso*. Derivación implícita, extremos, multiplicadores |
 | 10.1–10.7, 10.10–10.17 | No las pide | *curso*. Integrales sobre curvas y potenciales. Ejercicios 11 de 10.5, 6 de 10.9 y 13, 17 y 18 de 10.18, resueltos |
 | 11.19–11.23 | No las pide | *curso*. Green. **11.25, n.º 1 y 3, resueltos: una región con agujero.** Van en [los problemas](electromagnetism-problems.md) |
 | 12.1–12.5, 12.7–12.9, 12.11, 12.12, 12.18, 12.19 | No las pide | *curso*. Superficies, Stokes y Gauss. Cinco ejercicios resueltos |
 
-**Del tomo, el plan de la etapa 3 pide sólo la parte que no se pudo comprobar.** De respaldo, *abierto*, para la solución $f(x-ct)+g(x+ct)$: [8.02](mit-8-02-course-notes.md) 13.4.1 comprueba que sirve, y [Tong](tong-electromagnetism.md) 4.3.1 la escribe. **Con forma y velocidad iniciales**, que es lo que «Qué buscar» pide, no se leyó en ninguno: Skinner la usa en (10.71), para una onda que arranca quieta.
+**El plan de la etapa 3 ya no pide nada de este tomo:** pedía sólo la parte que no se pudo comprobar. En su lugar va [Lebl](lebl-diffy-qs.md) 4.8, que deduce la solución y le pone forma y velocidad iniciales. También *abierto*, para la solución $f(x-ct)+g(x+ct)$: [8.02](mit-8-02-course-notes.md) 13.4.1 comprueba que sirve, y [Tong](tong-electromagnetism.md) 4.3.1 la escribe. Skinner la usa en (10.71), para una onda que arranca quieta.
 
 **Qué piden los cierres:** los problemas 7 y 9 usan la ecuación de onda y la del calor, y para eso alcanza el respaldo. Los capítulos 10 a 12 repiten a Marsden–Tromba con más demostraciones: quedan de segunda mirada.
 
@@ -64,7 +64,7 @@ Qué quieren decir *curso*, *reseña* e *índice*: [README](README.md). **Nadie 
 2. Cap. 4: ¿aparece la traza? ¿Hay autovalores complejos?
 3. Cap. 5: ¿trata las matrices simétricas reales por separado, o sólo las hermitianas?
 4. Cap. 5: ¿hay un ejemplo de forma cuadrática con números?
-5. Cap. 9: ¿las secciones 9.1, 9.2 y 9.4 son de ecuaciones en derivadas parciales? ¿Está la onda con forma y velocidad iniciales?
+5. Cap. 9: ¿las secciones 9.1, 9.2 y 9.4 son de ecuaciones en derivadas parciales? ¿Está la onda con forma y velocidad iniciales? Ya no hace falta para la etapa 3.
 
 ## Fuentes
 
