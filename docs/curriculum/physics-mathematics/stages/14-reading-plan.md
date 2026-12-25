@@ -38,7 +38,7 @@ Empezá por la [fase 1](#fase-1-imanes-que-se-ponen-de-acuerdo): un capítulo de
 - **Simon:** [notas del curso de Oxford, 2012](http://www-thphys.physics.ox.ac.uk/people/SteveSimon/condmat2012/LectureNotes2012.pdf).
 - **Feynman:** [II](https://www.feynmanlectures.caltech.edu/II_toc.html) y [III](https://www.feynmanlectures.caltech.edu/III_toc.html). **Littlejohn:** [nota 9](https://bohr.physics.berkeley.edu/classes/221/notes/pathint.pdf). **Blitzstein y Hwang:** [en línea](http://probabilitybook.net).
 
-**Sobre el libro de Altland y Simons.** Buscá la 3.ª edición. El capítulo 2 va con la fase 7; el 3, con la 8; el 5, con la 8 y la 10; el 6 vuelve a contar las fases 4 a 6. Sirve otra vez en la rama R1. Si en la etapa 13 compraste el de Girvin y Yang, no hace falta otro: su 17 va con las fases 1 y 7; el 18, con la 8; el 19 y el 20, con la 9 y la 10, y el 12 y el 13, con la 11.
+**Sobre el libro de Altland y Simons.** Buscá la 3.ª edición. El capítulo 2 va con la fase 7; el 3, con la 8; el 5, con la 8 y la 10; el 6 vuelve a contar las fases 4 a 6. Si en la etapa 13 compraste el de Girvin y Yang, no hace falta otro: su 17 va con las fases 1 y 7; el 18, con la 8; el 19 y el 20, con la 9 y la 10, y el 12 y el 13, con la 11.
 
 **Qué se pierde sin comprar.** Sin Altland y Simons, la explicación pausada de las integrales de campos: es la parte más áspera de la etapa. Sin Girvin y Yang, las cadenas de espines y los superconductores raros. Sin Kardar, los problemas resueltos: sus notas tienen lo demás. Nada de eso frena lo que sigue.
 
