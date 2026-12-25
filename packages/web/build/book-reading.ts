@@ -1,7 +1,7 @@
 import type { Activity, Content, Part, Prompt, Resource } from "academic-content";
 import { bookIdOf } from "../src/study/shelves.ts";
 import type { BookInHand, BookReading, Leaf, Remark, RemarkKind, Section, Span } from "../src/study/study-session.ts";
-import { editionOf, nameOfPart, partOf, printingsOf, promptReference, shortNameOf, titleOf, wayTo, type Edition } from "./catalogue.ts";
+import { availabilityOf, doorsOf, editionOf, nameOfPart, partOf, printingsOf, promptReference, shortNameOf, titleOf, wayTo, type Edition } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 
 interface Pages { from: number; to: number }
@@ -12,16 +12,19 @@ interface Laid { resource: Resource; edition: Edition; sections: { part: Part; a
 
 /**
  * Lays the books of an activity one after the other, with only the pages to be read, and puts each remark, erratum and
- * question on its pages. A page shared by two sections belongs to the one that begins there.
+ * question on its pages. A page shared by two sections belongs to the one that begins there. `met` has the editions of the readings before.
  */
-export function bookReading(content: Content, activity: Activity, resources: readonly Resource[]): BookReading {
+export function bookReading(content: Content, activity: Activity, resources: readonly Resource[], met: ReadonlySet<string>): BookReading {
   const books: BookInHand[] = [];
   const sections: Section[] = [];
   const leaves: Leaf[] = [];
   const laid = resources.map((resource): Laid => {
     const { work, edition } = editionOf(content, resource.edition);
     const title = edition.title ?? work.title;
-    books.push({ id: bookIdOf(resource.edition), title, short: shortNameOf(content, work), authors: work.authors ?? [], edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""), use: renderInline(resource.note ?? "") });
+    books.push({
+      id: bookIdOf(resource.edition), title, short: shortNameOf(content, work), authors: work.authors ?? [], edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""),
+      use: renderInline(resource.note ?? ""), isFirst: !met.has(resource.edition), doors: doorsOf(edition, resource.parts), ...availabilityOf(edition),
+    });
     const from = leaves.length;
     const parts = resource.parts?.map((id) => partOf(edition, id)) ?? [{ id: edition.id, type: "other", title } satisfies Part];
     const own = parts.map((part) => {

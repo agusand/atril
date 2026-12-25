@@ -1,0 +1,6 @@
+format: 1
+kind: activity
+id: variational.unit-closing
+type: assessment
+title: Cierre de la unidad
+evaluations: [variational.unit-oral, variational.unit-retention]

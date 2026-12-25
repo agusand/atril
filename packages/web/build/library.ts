@@ -1,17 +1,20 @@
 import type { Content } from "academic-content";
-import { editionOfBook } from "../src/study/shelves.ts";
+import { bookIdOf, editionOfBook } from "../src/study/shelves.ts";
 import type { Erratum, LibraryBook, Program } from "../src/study/study-session.ts";
-import { editionOf, partOf, printingsOf, shortNameOf, type Edition } from "./catalogue.ts";
+import { availabilityOf, editionOf, partOf, printingsOf, shortNameOf, type Edition } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 import type { OwnBook } from "./own-books.ts";
 
 /**
- * Every book of the programs, once: those of their readings, in the order in which they are read, and those that only a planned stage
- * names. After them, those that the person has and no program reads.
+ * Every book of the programs, once: those of their readings, in the order in which they are read and with those that can take their place,
+ * and those that only a planned stage names. After them, those that the person has and no program reads.
  */
 export function buildLibrary(content: Content, programs: readonly Program[], own: readonly OwnBook[] = []): LibraryBook[] {
   const stages = programs.flatMap((program) => program.stages);
-  const written = new Set(stages.flatMap(({ phases }) => phases.flatMap(({ steps }) => steps.flatMap(({ reading }) => (reading?.kind === "book" ? reading.books.map(({ id }) => id) : [])))));
+  const written = new Set(stages.flatMap(({ phases }) => phases.flatMap(({ steps }) => steps.flatMap(({ activity, reading }) => [
+    ...(reading?.kind === "book" ? reading.books.map(({ id }) => id) : []),
+    ...(content.activities.get(activity)?.resources ?? []).filter(({ role }) => role === "alternative").map(({ edition }) => bookIdOf(edition)),
+  ]))));
   const all = new Set([...written, ...stages.flatMap(({ works }) => works.map(({ book }) => book))]);
   const read = [...all].map((id) => ({ id, ...editionOf(content, editionOfBook(id)) }));
   const toConsult = own.filter((book) => !read.some(({ work }) => work.id === book.work));
@@ -19,11 +22,11 @@ export function buildLibrary(content: Content, programs: readonly Program[], own
     ...read.map(({ id, work, edition }): LibraryBook => ({
       id, title: edition.title ?? work.title, isTitleUnsure: work.titleToConfirm ?? false, authors: work.authors ?? [],
       edition: renderInline(edition.designation ?? ""), note: renderBlock(edition.note ?? ""), short: shortNameOf(content, work),
-      isWritten: written.has(id), own: ownOf(own.find((book) => book.work === work.id)), errata: errataOf(edition),
+      isWritten: written.has(id), url: edition.url ?? null, terms: renderInline(edition.access?.terms ?? ""), ...availabilityOf(edition), own: ownOf(own.find((book) => book.work === work.id)), errata: errataOf(edition),
     })),
     ...toConsult.map((book): LibraryBook => {
       const id = idOf(book);
-      return { id, title: book.title, isTitleUnsure: false, authors: book.authors, edition: "", note: "", short: book.authors[0] ?? book.title, isWritten: false, own: ownOf(book), errata: [] };
+      return { id, title: book.title, isTitleUnsure: false, authors: book.authors, edition: "", note: "", short: book.authors[0] ?? book.title, isWritten: false, url: null, terms: "", isFree: false, language: null, own: ownOf(book), errata: [] };
     }),
   ];
 }

@@ -1,20 +1,24 @@
-import type { Activity, Content, Evaluation as SourceEvaluation, Prompt as SourcePrompt } from "academic-content";
+import type { Activity, Content, Evaluation as SourceEvaluation, Prompt as SourcePrompt, Resource } from "academic-content";
 import { readFigure, type FigureRequest } from "../src/figures/figures.ts";
 import { actsOf, piecesOf } from "../src/study/acts.ts";
 import type { Evaluation, Html, Moment, Prompt, Step, StudySession } from "../src/study/study-session.ts";
+import { bookIdOf } from "../src/study/shelves.ts";
 import { bookReading } from "./book-reading.ts";
-import { checksOf, editionOf, helpOf, nameOf, promptReference, stepOf } from "./catalogue.ts";
+import { availabilityOf, checksOf, doorsOf, editionOf, helpOf, lastName, nameOf, promptReference, stepOf } from "./catalogue.ts";
 import { passages, renderBlock, renderInline } from "./markdown.ts";
 
 /** What a session needs to know of the program around it. */
-export interface Surroundings extends Pick<Step, "place" | "optional" | "note"> {
+export interface Surroundings extends Pick<Step, "optional" | "note"> {
   steps: ReadonlySet<string>;
+  /** The editions of the readings that come before in the route. */
+  met: ReadonlySet<string>;
   warn: (message: string) => void;
 }
 
 /** Turns any activity into a session. Throws, naming the place, when the content points to something that is not there. */
 export function buildSession(content: Content, activity: Activity, around: Surroundings): StudySession {
   const resources = activity.resources ?? [];
+  const { instructions, others } = apart(content, activity);
   const core = resources.filter(({ role }) => role === undefined || role === "core");
   const [intro, ...texts] = core.length > 0 ? [] : textOf(activity);
   const prompts = (role: Moment): Prompt[] => (activity.prompts ?? []).filter((prompt) => prompt.role === role).map((prompt) => promptOf(content, activity, prompt, around));
@@ -31,10 +35,11 @@ export function buildSession(content: Content, activity: Activity, around: Surro
     summary: renderInline(activity.summary ?? ""),
     motivation: renderBlock(activity.motivation ?? ""),
     optional: around.optional,
-    place: around.place,
     prompts: { recall: prompts("recall"), try: prompts("try"), guide, close: prompts("close") },
-    reading: core.length > 0 ? bookReading(content, activity, core) : ownText ? { kind: "text" as const, intro: intro.html, passages: texts } : null,
-    instructions: texts.length > 0 ? "" : renderBlock(activity.instructions ?? ""),
+    reading: core.length > 0 ? bookReading(content, { ...activity, instructions }, core, around.met) : ownText ? { kind: "text" as const, intro: intro.html, passages: texts } : null,
+    // What is said and asked of the reading is already with its main book.
+    alternatives: others.map(({ resource, words }) => ({ words: renderBlock(words), reading: bookReading(content, { ...activity, instructions: "", prompts: [] }, [resource], around.met) })),
+    instructions: texts.length > 0 ? "" : renderBlock(instructions),
     evaluations: (activity.evaluations ?? []).map((id) => evaluationOf(content, id)),
     deliverables: (activity.deliverables ?? []).map(renderInline),
     criteria: (activity.understandingCriteria ?? []).map(renderInline),
@@ -42,7 +47,7 @@ export function buildSession(content: Content, activity: Activity, around: Surro
     after: {
       optional: resources.filter(({ role }) => role === "supplementary").map((resource) => {
         const { work, edition } = editionOf(content, resource.edition);
-        return { name: work.title, note: renderInline(resource.note ?? ""), url: edition.url ?? null };
+        return { id: bookIdOf(resource.edition), title: edition.title ?? work.title, authors: work.authors ?? [], note: renderInline(resource.note ?? ""), doors: doorsOf(edition, resource.parts), ...availabilityOf(edition) };
       }),
       exercises: (activity.exercises ?? []).map((id) => ({ exercise: id, title: content.exercises.get(id)?.title ?? id })),
     },
@@ -57,11 +62,24 @@ export function buildSession(content: Content, activity: Activity, around: Surro
   return { ...session, acts: actsOf(session), pieces: piecesOf(session) };
 }
 
+/**
+ * The books that can take the place of the main one, each with the paragraph of the instructions that is only for it: the one that begins
+ * "**Si vas con Goldstein,**", as content/README.md asks. The rest of the instructions is for everybody.
+ */
+function apart(content: Content, { instructions = "", resources = [] }: Activity): { instructions: string; others: { resource: Resource; words: string }[] } {
+  const paragraphs = instructions.split(/\n[ \t]*\n/);
+  const others = resources.filter(({ role }) => role === "alternative").map((resource) => {
+    const { work } = editionOf(content, resource.edition);
+    return { resource, words: paragraphs.find((each) => each.startsWith(`**Si vas con ${lastName(work)},**`)) ?? "" };
+  });
+  return { instructions: paragraphs.filter((each) => !others.some(({ words }) => words === each)).join("\n\n"), others };
+}
+
 /** What the index says of a session: nothing that has to be read there, and no answer. */
-export function stepOfSession({ activity, title, lead, note, skipIf, optional, place, acts, pieces, prompts, reading, evaluations }: StudySession): Step {
+export function stepOfSession({ activity, title, lead, note, skipIf, optional, acts, pieces, prompts, reading, evaluations }: StudySession): Step {
   const asked = (all: readonly Prompt[]): Step["prompts"]["guide"] => all.map(({ reference, figure }) => ({ reference, figure }));
   return {
-    activity, title, lead, note, skipIf, optional, place, acts, pieces,
+    activity, title, lead, note, skipIf, optional, acts, pieces,
     prompts: { recall: asked(prompts.recall), try: asked(prompts.try), guide: asked(prompts.guide), close: asked(prompts.close) },
     reading: reading === null ? null
       : reading.kind === "text" ? { kind: "text", passages: reading.passages.map(({ name }) => ({ name })) }

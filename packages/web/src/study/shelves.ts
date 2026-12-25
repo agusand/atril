@@ -3,7 +3,7 @@ import { sayParts } from "./parts.ts";
 import { stepsOf, stepsOfStage } from "./route.ts";
 import { progressOf, sessionOf, type Studies } from "./studies.ts";
 import { indexOfPlace } from "./session-state.ts";
-import type { Erratum, LibraryBook, PartName, Program, Stage, Step } from "./study-session.ts";
+import type { Erratum, LibraryBook, PartName, Program, Stage, Step, Work } from "./study-session.ts";
 
 /** Where one is in a book: the step that is reading it, and its page if it has pages. */
 export interface Ribbon { step: Step; page: number | null }
@@ -37,18 +37,38 @@ function readIn(stage: Stage): Map<string, PartName[]> {
 export interface Use { program: Program; stage: Stage; what: string }
 
 const inBook = new Intl.Collator("es", { numeric: true });
+const inOrder = (parts: readonly PartName[]): PartName[] => parts.toSorted((a, b) => inBook.compare(a.number, b.number));
 
 export function usesOf(programs: readonly Program[], { id }: Pick<LibraryBook, "id">): Use[] {
   return programs.flatMap((program) => program.stages.flatMap((stage) => {
     const parts = readIn(stage).get(id);
-    return parts === undefined ? [] : [{ program, stage, what: sayParts(parts.toSorted((a, b) => inBook.compare(a.number, b.number))) }];
+    return parts === undefined ? [] : [{ program, stage, what: sayParts(inOrder(parts)) }];
   }));
 }
 
-/** Each book once: those that some stage reads, in the order of the library, and those that are only to consult. */
+/**
+ * Each book once, in the order of the library: those that some stage reads, with those that can take the place of a main one, and those that
+ * are only to consult.
+ */
 export function shelvesOf(programs: readonly Program[], library: readonly LibraryBook[]): { read: LibraryBook[]; toConsult: LibraryBook[] } {
   const used = new Set(programs.flatMap((program) => program.stages.flatMap((stage) => [...readIn(stage).keys()])));
-  return { read: library.filter(({ id }) => used.has(id)), toConsult: library.filter(({ id }) => !used.has(id)) };
+  const isRead = ({ id, isWritten }: LibraryBook): boolean => isWritten || used.has(id);
+  return { read: library.filter(isRead), toConsult: library.filter((book) => !isRead(book)) };
+}
+
+/** Whether the person has it for sure. */
+export function isOwned(library: readonly LibraryBook[], id: string): boolean {
+  return library.some((book) => book.id === id && book.own?.isSure === true);
+}
+
+/** The books of a stage: those of its plan or, when it only has readings, those that they read, each one once. */
+export function neededBy(stage: Stage): readonly Work[] {
+  if (stage.works.length > 0) return stage.works;
+  const books = new Map(stepsOfStage(stage).flatMap(({ reading }) => (reading?.kind === "book" ? reading.books.map((book) => [book.id, book] as const) : [])));
+  return [...readIn(stage)].flatMap(([id, parts]) => {
+    const book = books.get(id);
+    return book === undefined ? [] : [{ book: id, title: book.title, short: book.short, parts: inOrder(parts), note: "", isToConsult: false, remarks: [], isChecked: true, doubt: "" }];
+  });
 }
 
 /** A book of the library is an edition, in one piece to go in an address. No identifier has that sign, so it is always found again. */

@@ -142,6 +142,14 @@ export function followingOf(program: Program, studies: Studies, subject: Subject
   return items.slice(items.indexOf(subject) + 1).find((each) => !isBehind(each, studies)) ?? nowOf(program, studies);
 }
 
+/** How many of some readings are over. The optional ones go apart: nobody owes them, and no text gives them a number. */
+export interface Count { done: number; all: number; optional: { done: number; all: number } }
+
+export function countOf(steps: readonly Step[], isOver: (step: Step) => boolean): Count {
+  const count = (some: readonly Step[]): { done: number; all: number } => ({ done: some.filter(isOver).length, all: some.length });
+  return { ...count(steps.filter(({ optional }) => !optional)), optional: count(steps.filter(({ optional }) => optional)) };
+}
+
 /** How something is, in one word, for its sign. */
 export type Status = "read" | "skipped" | "done" | "later" | "now" | "started" | "pending";
 

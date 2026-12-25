@@ -1,0 +1,6 @@
+format: 1
+kind: activity
+id: math.series
+type: reading
+title: Series
+resources: [{ edition: apostol-calculus-1/second, parts: [ch10] }]

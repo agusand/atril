@@ -75,10 +75,40 @@ describe("what the tutor is told", { timeout: 60_000 }, () => {
     const inPhase = at(service, phase);
     assert.deepEqual([inPhase?.stage, inPhase?.phase, inPhase?.phaseGoals, inPhase?.notes, inPhase?.reading], ["Volver a leer física", "Qué hace una fuerza", ["Decidir entre fuerzas y energía."], ["De la fase."], undefined]);
     assert.equal(inPhase?.progress, "Lecturas completadas: 1 de 6.");
-    assert.match(inPhase?.textInView ?? "", /^Elegir\.\n\nLecturas:\n1\. Características de la fuerza \(completada\)\n2\. Ecuaciones de primer orden/);
+    assert.match(inPhase?.textInView ?? "", /^Elegir\.\n\nLecturas, en orden:\n- Características de la fuerza \(completada\)\n- Ecuaciones de primer orden/);
     const inProgram = at(service, career);
     assert.deepEqual([inProgram?.programme, inProgram?.phase, inProgram?.notes, inProgram?.progress], ["Física y Matemática", undefined, ["Del programa."], "Lecturas completadas: 1 de 6."]);
     assert.match(inProgram?.textInView ?? "", /Etapas:\n1\. Volver a leer física\n2\. Campos, potenciales y Fourier$/);
+  });
+
+  it("in a phase or a programme says apart which readings are optional", async (t) => {
+    const service = await served(t, { ...withGoals, "program.yaml": withGoals["program.yaml"].replace("- activity: physics.growth-and-drag", "- { activity: physics.growth-and-drag, optional: true }") });
+    await send(service, 1, task("physics.what-is-a-force", "completed"));
+    assert.match(at(service, phase)?.textInView ?? "", /\n- Características de la fuerza \(completada\)\n- Ecuaciones de primer orden[^\n]* \(optativa\)\n- /);
+    for (const about of [phase, career]) assert.equal(at(service, about)?.progress, "Lecturas completadas: 1 de 5. Optativas: 0 de 1.");
+  });
+
+  it("in a phase of another route takes what is optional from that phase, whatever the main route says", async (t) => {
+    const phaseOf = (id: string, steps: readonly Fields[]) => ({ stages: [{ id: `stage-${id}`, title: id, phases: [{ id, title: id, steps }] }] });
+    const program = { ...contentOf.program("physics", []), route: phaseOf("main", [{ activity: "physics.read" }, { activity: "physics.more", optional: true }]),
+      alternativeRoutes: [{ id: "short", title: "Short", ...phaseOf("other", [{ activity: "physics.read", optional: true }, { activity: "physics.more" }]) }] };
+    const service = await served(t, { ...files, "programs/physics/program.yaml": program, "programs/physics/read.yaml": contentOf.activity("physics.read", { title: "Read" }), "programs/physics/more.yaml": contentOf.activity("physics.more", { title: "More" }) });
+    const said = ["main", "other"].map((id) => at(service, `phase:physics/${id}`, "physics"));
+    assert.deepEqual(said.map((context) => context?.textInView), ["Lecturas, en orden:\n- Read\n- More (optativa)", "Lecturas, en orden:\n- Read (optativa)\n- More"]);
+    for (const context of said) assert.equal(context?.progress, "Lecturas completadas: 0 de 1. Optativas: 0 de 1.");
+    // The whole programme has the marks of all its routes.
+    assert.equal(at(service, "program:physics", "physics")?.progress, "Lecturas completadas: 0 de 0. Optativas: 0 de 2.");
+  });
+
+  it("in a reading that can be done with another book says which one is the main one, and what to look for in each", async (t) => {
+    const service = await served(t, {
+      ...files, "other.yaml": { format: 1, kind: "work", id: "other", type: "book", title: "Other", editions: [{ id: "first", contents: [{ id: "ch7", type: "chapter", number: "7" }] }] },
+      "programs/physics/read.yaml": contentOf.activity("physics.read", { resources: [
+        { edition: "book/first", parts: ["ch1"], attention: [{ note: "Mirá uno." }] }, { edition: "other/first", parts: ["ch7"], role: "alternative", attention: [{ note: "Mirá otro.", pages: { from: 4, to: 5 } }] },
+      ] }),
+    });
+    const { chapter, lookFor } = at(service, "activity:physics.read", "physics") ?? {};
+    assert.deepEqual([chapter, lookFor], ["Book (first): One. O, en su lugar, si va con ese libro: Other (first): 7", ["Mirá uno.", "Si va con Other (first): Páginas 4 a 5: Mirá otro."]]);
   });
 
   it("has what the person answered in a reading that asks, with what it asks", async (t) => {

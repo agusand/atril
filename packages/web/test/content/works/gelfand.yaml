@@ -1,0 +1,13 @@
+format: 1
+kind: work
+id: gelfand-fomin-calculus-of-variations
+type: book
+title: Calculus of Variations
+authors: [I. M. Gelfand, S. V. Fomin]
+editions:
+  - id: revised-english
+    contents:
+      - { id: s01, type: section, number: "1", pages: { from: 1, to: 4 }, title: Functionals }
+      - { id: s02, type: section, number: "2", pages: { from: 4, to: 8 }, title: Function Spaces }
+      - { id: s04, type: section, number: "4", pages: { from: 14, to: 22 }, title: Euler's Equation }
+      - { id: s06, type: section, number: "6", pages: { from: 25, to: 27 }, title: A Variable End Point }

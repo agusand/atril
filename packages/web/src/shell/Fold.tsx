@@ -7,8 +7,8 @@ export function Folding({ id, isOpen, children }: { id: string; isOpen: boolean;
 }
 
 /** Something for now and then, under its name. */
-export function Fold({ name, children }: { name: ReactNode; children: ReactNode }): JSX.Element {
-  const [isOpen, setOpen] = useState(false);
+export function Fold({ name, startsOpen = false, children }: { name: ReactNode; startsOpen?: boolean; children: ReactNode }): JSX.Element {
+  const [isOpen, setOpen] = useState(startsOpen);
   const id = useId();
   return (
     <section className="fold">

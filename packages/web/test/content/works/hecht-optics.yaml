@@ -1,0 +1,7 @@
+format: 1
+kind: work
+id: hecht-optics
+type: book
+title: Optics
+authors: [Eugene Hecht]
+editions: [{ id: fifth }]

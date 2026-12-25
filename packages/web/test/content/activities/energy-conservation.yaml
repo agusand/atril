@@ -1,0 +1,6 @@
+format: 1
+kind: activity
+id: physics.energy-conservation
+type: reading
+title: Conservación de la energía
+resources: [{ edition: feynman-lectures-1/english, parts: [ch04] }]

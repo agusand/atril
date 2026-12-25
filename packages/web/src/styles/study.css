@@ -10,6 +10,14 @@
 .remarks li { padding-block: 12px; border-block-end: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
 .remarks li > div { display: inline; }
 .remarks li > div > p { display: inline; }
+/* A book that is not of the person: which one it is, and what to know before opening it. */
+.which-book { margin-block-start: 4px; }
+.now > .book-notes { margin-block-start: 24px; }
+.other-ways .actions:empty { display: none; }
+/* The same reading with another book: under its name, and as quiet as what is only for whoever doubts. */
+.now > .other-ways { margin-block-start: 8px; }
+.other-ways .remarks { margin-block-start: 12px; padding-inline-start: 0; list-style: none; }
+.other-ways .remarks li + li { margin-block-start: 0; }
 .block.folds { margin-block-start: 40px; }
 .following h2 { margin-block-end: 12px; font-size: 0.9375rem; }
 .following h2 a:hover { color: var(--mine); }

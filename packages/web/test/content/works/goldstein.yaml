@@ -1,0 +1,25 @@
+format: 1
+kind: work
+id: goldstein-classical-mechanics
+type: book
+title: Classical Mechanics
+authors: [Herbert Goldstein, Charles P. Poole, John L. Safko]
+editions:
+  - id: third
+    designation: 3.ª edición
+    note: Los números cambian de una edición a otra.
+    contents:
+      - id: ch02
+        type: chapter
+        number: "2"
+        title: Variational Principles
+        parts:
+          - { id: ch02-s1, type: section, number: "2.1", pages: { from: 34, to: 36 }, title: Hamilton's Principle }
+          - { id: ch02-s2, type: section, number: "2.2", pages: { from: 36, to: 44 }, title: Some Techniques }
+          - { id: ch02-s3, type: section, number: "2.3", pages: { from: 44, to: 45 }, title: Derivation }
+      - { id: ch03, type: chapter, number: "3", title: The Central Force Problem }
+    errata:
+      - { parts: [ch02-s2], pages: { from: 36, to: 36 }, correction: La ecuación (2.3) supone que $x$ avanza. }
+      - { parts: [ch02-s2], pages: { from: 40, to: 40 }, printings: { from: 1, to: 5 }, correction: Hay que intercambiar $x$ e $y$. }
+      - { parts: [ch02-s2], pages: { from: 43, to: 43 }, printings: { from: 1, to: 5 }, correction: Es otra cicloide. }
+      - { parts: [ch02-s3], pages: { from: 44, to: 44 }, printings: { from: 1, to: 3 }, correction: 'Dos de las $a$ son $\alpha$.' }

@@ -1,0 +1,53 @@
+format: 1
+kind: activity
+id: variational.hamilton-principle
+type: reading
+title: El principio de Hamilton
+summary: La mecánica dicha de otra manera.
+instructions: La notación cambia, la matemática no.
+prompts:
+  - { id: holonomic, role: recall, text: ¿Qué es un vínculo holónomo?, revisit: ["concept:holonomic-constraint"] }
+  - { id: variation, role: recall, text: ¿Qué es la primera variación?, revisit: ["concept:first-variation"] }
+  - id: free-particle
+    role: try
+    text: |
+      Una partícula libre va de un punto a otro en un tiempo fijo. ¿Cuándo es menor la acción?
+    figure: { name: action, values: { system: free, duration: 1.6, onlyThisForce: true } }
+    answer: Con velocidad constante.
+  - id: any-force
+    role: try
+    text: Ahora está atada a un resorte. ¿Su movimiento real es siempre el de menor acción?
+    where: part:goldstein-classical-mechanics/third/ch02-s2
+    pages: { from: 36, to: 43 }
+    figure: { name: action, values: { system: oscillator, duration: 1.6 } }
+    answer: No. Depende de cuánto dure.
+  - id: independent-variations
+    role: guide
+    text: ¿En qué paso se usa que las variaciones son independientes?
+    where: part:goldstein-classical-mechanics/third/ch02-s3
+    pages: { from: 44, to: 44 }
+    answer: Donde se anula por separado cada coeficiente.
+  - id: knows-the-end
+    role: guide
+    text: ¿La partícula «sabe» adónde va?
+    where: part:goldstein-classical-mechanics/third/ch02-s1
+    pages: { from: 34, to: 35 }
+    answer: No. Es la misma ecuación con otros datos.
+  - id: same-equations
+    role: guide
+    text: $L$ y $5L$ dan las mismas ecuaciones. ¿Hay otros?
+    where: part:goldstein-classical-mechanics/third/ch02-s3
+    pages: { from: 45, to: 45 }
+    answer: Sí, muchos.
+  - { id: say-it, role: close, text: Explicá qué afirma el principio de Hamilton., length: { amount: 2, unit: minutes }, answer: Que la acción es estacionaria. }
+debrief: El movimiento real no siempre es un mínimo.
+resources:
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch02-s1, ch02-s2, ch02-s3]
+    attention:
+      - { parts: [ch02-s1], pages: { from: 34, to: 35 }, note: La palabra *stationary*. }
+    skippable:
+      - { parts: [ch02-s2], pages: { from: 36, to: 38 }, note: Ya hiciste esa deducción. }
+    stops:
+      - { parts: [ch02-s1], note: Si querés dos sesiones. }
+      - { parts: [ch02-s3], note: Antes de los vínculos. }

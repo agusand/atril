@@ -1,0 +1,7 @@
+format: 1
+kind: work
+id: lee-smooth-manifolds
+type: book
+title: Introduction to Smooth Manifolds
+authors: [John M. Lee]
+editions: [{ id: second }]

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type JSX } from "react";
 import { toTop } from "../navigation.ts";
 import { Objectives } from "../shell/Objectives.tsx";
+import { Extra } from "../shell/Books.tsx";
 import { labelOfPlace, nameOf, nameOfPlace } from "../shell/places.ts";
 import { Icon } from "../shell/Icon.tsx";
 import { Rich } from "../shell/Rich.tsx";
@@ -78,7 +79,7 @@ function Closed({ session, state, dispatch, linkTo, linkToStep, linkToProblem, n
         {state.closed !== "halfway" && next === null && <p className="lead">{words.last}</p>}
         {state.closed !== "halfway" && next !== null && <section><h2>{words.next}</h2><p className="next-title"><a {...("exercise" in next ? linkToProblem(next.exercise) : linkToStep(next.activity))}>{nameOf(next)} <Icon name="forward" /></a></p></section>}
         {(optional.length > 0 || exercises.length > 0) && <section><h2>{words.optional}</h2>
-          {optional.map(({ name: work, note, url }) => <p key={work}>{url === null ? <strong lang="en">{work}</strong> : <a href={url} rel="noreferrer" lang="en">{work}</a>}. <Rich as="span" html={note} /></p>)}
+          {optional.map((book, i) => <Extra key={i} book={book} />)}
           {exercises.map(({ exercise, title: problem }) => <p key={exercise}>{words.exercise} <a {...linkToProblem(exercise)}>{problem}</a></p>)}
         </section>}
         <section className="again">

@@ -74,8 +74,8 @@ export interface Work {
   doubt: Html;
 }
 
-/** A chapter, a section or a lecture as the book calls it. */
-export interface PartName { type: "chapter" | "section" | "lecture"; number: string; title: string }
+/** A chapter, a section, a lecture or an appendix as the book calls it. */
+export interface PartName { type: "chapter" | "section" | "lecture" | "appendix"; number: string; title: string }
 
 /** A book of the library, which all the programs share. */
 export interface LibraryBook {
@@ -91,6 +91,11 @@ export interface LibraryBook {
   note: Html;
   /** Whether some reading that is written uses it. If not, only a plan names it. */
   isWritten: boolean;
+  isFree: boolean;
+  language: string | null;
+  /** Where anybody can open it, and with which licence or conditions. */
+  url: string | null;
+  terms: Html;
   /** That the person has it, what is known of their copy, and what to look at in it. */
   own: { isSure: boolean; known: Html; check: Html } | null;
   errata: readonly Erratum[];
@@ -118,8 +123,6 @@ export interface Step {
   /** When it can be skipped, after "you can skip it if". */
   skipIf: Html;
   optional: boolean;
-  /** Its place among the steps of its stage. */
-  place: { stage: string; position: number; steps: number };
   /** The moments of its session, and what there is to compare with. */
   acts: readonly Act[];
   pieces: readonly Piece[];
@@ -166,13 +169,15 @@ export interface StudySession extends Step {
   motivation: Html;
   prompts: Readonly<Record<Moment, readonly Prompt[]>>;
   reading: BookReading | TextReading | null;
+  /** The same reading with other books, each of which can take the place of its own, and what its author says of going with it. Nothing is recorded of them. */
+  alternatives: readonly { words: Html; reading: BookReading }[];
   /** How to work, or what to have at hand. Empty when the text to read is in it. */
   instructions: Html;
   evaluations: readonly Evaluation[];
   deliverables: readonly Html[];
   criteria: readonly Html[];
   debrief: readonly Passage[];
-  after: { optional: readonly { name: string; note: Html; url: string | null }[]; exercises: readonly { exercise: string; title: string }[] };
+  after: { optional: readonly ExtraBook[]; exercises: readonly { exercise: string; title: string }[] };
   reference: {
     objectives: readonly Html[];
     prerequisites: readonly { name: Html; relation: Relation; note: Html; step: string | null }[];
@@ -244,8 +249,14 @@ export interface Leaf { id: string; section: number; page: number | null; ends: 
 export interface Section extends Span, PartName { reference: string; book: number }
 /** `id` is the one that it has in the library. */
 export interface Book { id: string; title: string; short: string; authors: readonly string[] }
-/** `note` is about the edition, and `use` about what is read of it here. */
-export interface BookInHand extends Book { edition: string; note: Html; use: Html }
+/** Whether anybody can read an edition without paying, and its language, as the catalogue says them. */
+export interface Availability { isFree: boolean; language: string | null }
+/** An address of a book, with the parts of the reading that are there. */
+export interface Door { url: string; parts: readonly PartName[] }
+/** `note` is about the edition, and `use` about what is read of it here. `isFirst` is whether no reading before this one has it. */
+export interface BookInHand extends Book, Availability { edition: string; note: Html; use: Html; isFirst: boolean; doors: readonly Door[] }
+/** A book for whoever wants more. */
+export interface ExtraBook extends Availability { id: string; title: string; authors: readonly string[]; note: Html; doors: readonly Door[] }
 
 export interface Remark extends Span {
   kind: RemarkKind;

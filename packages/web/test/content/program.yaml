@@ -1,0 +1,53 @@
+# A small program for the tests of the web, so that no change of the real content breaks them.
+format: 1
+kind: program
+id: physics-mathematics
+version: 0.1.0
+title: Física y Matemática
+route:
+  stages:
+    - id: reading-physics-again
+      title: Volver a leer física
+      phases:
+        - id: what-everything-is-made-of
+          title: De qué está hecho todo
+          objectives: [Defender la hipótesis atómica.]
+          steps:
+            - activity: physics.atoms-in-motion
+            - activity: physics.basic-physics
+            - { activity: physics.physics-and-other-sciences, optional: true }
+            - activity: physics.energy-conservation
+          closing: physics.water-cohesion
+        - id: what-a-force-does
+          title: Qué hace una fuerza
+          steps: [{ activity: physics.motion }, { activity: math.derivative }, { activity: math.series }]
+    - id: analytical-mechanics
+      title: Mecánica analítica
+      steps:
+        - activity: variational.functionals-and-first-variation
+        - activity: variational.euler-equation
+        - activity: variational.hamilton-principle
+        - activity: variational.noether-theorem
+        - { activity: variational.unit-closing, optional: true }
+    - id: fields-and-fourier
+      title: Campos
+      resources:
+        - { edition: marsden-tromba-vector-calculus/any, parts: [ch04-s3, ch04-s4, ch07, ch08] }
+        - { edition: griffiths-electrodynamics/fifth, parts: [ch01, ch02, ch03] }
+        - edition: olver-pdes/springer-2014
+          parts: [ch01, ch02, ch03]
+          skippable: [{ parts: [ch01, ch02], note: Alcanza con una lectura rápida. }]
+        - { edition: griffiths-electrodynamics/fifth, parts: [ch04, ch05] }
+        - { edition: feynman-lectures-2/english, parts: [ch15, ch19] }
+        - { edition: hecht-optics/fifth, role: reference }
+    - id: quantum-mechanics
+      title: Cuántica
+      resources:
+        - { edition: feynman-lectures-1/english, parts: [ch37, ch38] }
+        - { edition: norsen-foundations-of-quantum-mechanics/springer-2017 }
+    - id: general-relativity
+      title: Relatividad general
+      resources:
+        - { edition: lee-smooth-manifolds/second }
+        - { edition: lee-riemannian-manifolds/second }
+        - { edition: review-of-particle-physics/reviews-2026 }

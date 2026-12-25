@@ -8,14 +8,14 @@ import type { Program, Step } from "../src/study/study-session.ts";
 import { Talk, type TalkOptions } from "../src/tutor/talk.ts";
 import { tutorAt } from "../src/tutor/tutor-service.ts";
 import { spotOfReference, type Spot } from "../src/tutor/spot.ts";
-import { contentOf, sessionsOf } from "./repository.ts";
+import { contentOf, OWN, sessionsOf } from "./repository.ts";
 import { browser, desk, until, type Browser, type Desk, type Fault } from "./study-service.ts";
 
 let programs: Program[];
 let [here, there]: Spot[] = [];
 let atoms: Step;
 before(async () => {
-  programs = sessionsOf(await contentOf("content")).programs;
+  programs = sessionsOf(await contentOf(OWN)).programs;
   const [program] = programs;
   const [first, second] = stepsOf(programs);
   assert.ok(program !== undefined && first !== undefined && second !== undefined);

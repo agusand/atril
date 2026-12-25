@@ -1,0 +1,6 @@
+format: 1
+kind: activity
+id: physics.physics-and-other-sciences
+type: reading
+title: La física y las otras ciencias
+resources: [{ edition: feynman-lectures-1/english, parts: [ch03] }]

@@ -8,7 +8,7 @@ import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
 import { keyOf, progressOf, sessionOf } from "../src/study/studies.ts";
 import type { Notebook, Problem, Program, Step } from "../src/study/study-session.ts";
 import { wayBack } from "../src/study/undo.ts";
-import { contentOf, sessionsOf } from "./repository.ts";
+import { contentOf, OWN, sessionsOf } from "./repository.ts";
 import { browser, desk, until, type Desk } from "./study-service.ts";
 
 let programs: Program[];
@@ -17,7 +17,7 @@ let atoms: Step;
 let water: Problem;
 let phase: Notebook;
 before(async () => {
-  programs = sessionsOf(await contentOf("content")).programs;
+  programs = sessionsOf(await contentOf(OWN)).programs;
   const [built] = programs;
   const first = built?.stages[0]?.phases[0];
   assert.ok(built !== undefined && first?.steps[0] !== undefined);

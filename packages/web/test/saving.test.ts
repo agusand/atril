@@ -9,7 +9,7 @@ import type { Keeper } from "../src/saving/keeper.ts";
 import { stepsOf } from "../src/study/route.ts";
 import { placesOf, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
 import type { Program, Step, StudySession } from "../src/study/study-session.ts";
-import { contentOf, get, sessionsOf } from "./repository.ts";
+import { contentOf, get, OWN, sessionsOf } from "./repository.ts";
 import { browser, desk, until, type Desk } from "./study-service.ts";
 
 let programs: Program[];
@@ -21,7 +21,7 @@ let force: string;
 let guide: string;
 let tell: string;
 before(async () => {
-  const built = sessionsOf(await contentOf("content"));
+  const built = sessionsOf(await contentOf(OWN));
   programs = built.programs;
   hamilton = get(built.sessions, "variational.hamilton-principle");
   noether = get(built.sessions, "variational.noether-theorem");
@@ -1220,12 +1220,12 @@ describe("a study that is not the one there was", () => {
 describe("a text whose question changed", () => {
   const derive = "prompt:variational.euler-equation/derive";
 
-  /** The content of this repository with the first question of Hamilton replaced, and what the ledger says of it. */
+  /** The content of the tests with the first question of Hamilton replaced, and what the ledger says of it. */
   const changed = async (t: TestContext, became: "partial" | "retired" | "split"): Promise<{ directory: string; programs: Program[]; session: StudySession }> => {
     const directory = mkdtempSync(join(tmpdir(), "atril-content-"));
     t.after(() => rmSync(directory, { recursive: true, force: true }));
-    cpSync(fileURLToPath(new URL("../../../content", import.meta.url)), directory, { recursive: true });
-    const file = join(directory, "programs", "physics-mathematics", "activities", "hamilton-principle.yaml");
+    cpSync(fileURLToPath(new URL(`../../../${OWN}`, import.meta.url)), directory, { recursive: true });
+    const file = join(directory, "activities", "hamilton-principle.yaml");
     writeFileSync(file, readFileSync(file, "utf8").replace("id: free-particle", "id: free-motion"));
     const successors = { partial: [`prompt:${hamilton.activity}/free-motion`], retired: [], split: [`prompt:${hamilton.activity}/free-motion`, derive] }[became];
     const to = `[${successors.map((target) => `{ target: "${target}", equivalence: partial }`).join(", ")}]`;

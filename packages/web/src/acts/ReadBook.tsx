@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type JSX } from "react";
 import { toTop } from "../navigation.ts";
+import { BookDoors, BookNotes, WhichBooks } from "../shell/Books.tsx";
+import { OtherWays } from "../shell/OtherWays.tsx";
 import { nameOfPlace, pagesOf } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { useMedia } from "../shell/use-media.ts";
@@ -50,6 +52,7 @@ export function ReadBook(props: ActProps & { reading: BookReading }): JSX.Elemen
   if (leaf === undefined || section === undefined) return <></>;
   const here = ({ from, to }: Span): boolean => from <= at && at <= to;
   const ahead = reading.remarks.filter(({ kind, from }) => (kind === "attention" || kind === "skippable") && from > at && from <= section.to);
+  const inHand = reading.books.slice(section.book, section.book + 1);
   const book = reading.books.length > 1 ? `${reading.books[section.book]?.title}. ` : "";
 
   const [isFirst, isLast] = [at === 0, at === reading.leaves.length - 1];
@@ -61,10 +64,16 @@ export function ReadBook(props: ActProps & { reading: BookReading }): JSX.Elemen
         <h1 ref={title} tabIndex={-1} title={section.title} aria-label={`${words.title}. ${book}${section.number} ${section.title}`}>
           {book}{leaf.ends !== null && <>{words.ends(leaf.ends)} </>}<b>{section.number}</b> <span lang="en">{section.title}</span>
         </h1>
+        <BookDoors books={inHand} />
+        <WhichBooks books={inHand} />
       </header>
       <PageStepper place={leaf.page ?? (section.number || section.title)} isFirst={isFirst} isLast={isLast} onStep={step} turning={!byThumb} />
       <Carried key={leaf.id} {...props} at={at} place={leaf.id} />
-      <Slips key={`slips-${leaf.id}`} here={reading.remarks.filter(here)} ahead={ahead} reading={reading} goTo={goTo} />
+      <div className="under-page">
+        <Slips key={`slips-${leaf.id}`} here={reading.remarks.filter(here)} ahead={ahead} reading={reading} goTo={goTo} />
+        <BookNotes key={section.book} books={inHand} />
+        <OtherWays session={session} />
+      </div>
       <div className="fore-edge">
         {byThumb && <Turn by={-1} disabled={isFirst} onStep={step} />}
         <ForeEdge reading={reading} at={at} noted={state.doubts.map(({ place }) => place)} goTo={goTo} />

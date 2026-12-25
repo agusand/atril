@@ -1,0 +1,9 @@
+format: 1
+kind: activity
+id: variational.functionals-and-first-variation
+type: reading
+title: Derivar respecto de una curva
+prompts:
+  - { id: polygon, role: guide, text: ¿En qué se convierte el funcional?, where: "part:gelfand-fomin-calculus-of-variations/revised-english/s01", pages: { from: 4, to: 4 }, answer: En una función de $n$ números. }
+resources:
+  - { edition: gelfand-fomin-calculus-of-variations/revised-english, parts: [s01, s02] }

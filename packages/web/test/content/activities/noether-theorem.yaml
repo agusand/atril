@@ -1,0 +1,20 @@
+format: 1
+kind: activity
+id: variational.noether-theorem
+type: proof
+title: El teorema de Noether
+instructions: |
+  Hoy no hay libro.
+
+  ### Las definiciones
+
+  Una familia de transformaciones.
+
+  ### El teorema
+
+  Si es una simetría, algo se conserva.
+prompts:
+  - { id: train, role: try, text: ¿Qué cambia desde un tren?, answer: Una derivada total. }
+  - { id: prove-it, role: guide, text: Demostrá que se conserva., answer: Se deriva. }
+  - { id: turn-it, role: guide, text: ¿Y si giran los ejes?, answer: Se conserva el momento angular. }
+  - { id: tell-it, role: close, text: Contá el teorema., length: { amount: 2, unit: minutes }, answer: A cada simetría le toca algo que se conserva. }

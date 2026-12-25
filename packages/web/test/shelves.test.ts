@@ -5,14 +5,14 @@ import { placesOf } from "../src/study/session-state.ts";
 import { byPrinting, ribbonsOf } from "../src/study/shelves.ts";
 import { advanceStudies, type Studies } from "../src/study/studies.ts";
 import type { Erratum, Program, Step } from "../src/study/study-session.ts";
-import { contentOf, get, sessionsOf } from "./repository.ts";
+import { contentOf, get, OWN, sessionsOf } from "./repository.ts";
 
 const [gelfand, goldstein] = ["gelfand-fomin-calculus-of-variations_revised-english", "goldstein-classical-mechanics_third"];
 let programs: Program[];
 let euler: Step;
 let hamilton: Step;
 before(async () => {
-  programs = sessionsOf(await contentOf("content")).programs;
+  programs = sessionsOf(await contentOf(OWN)).programs;
   const steps = new Map(stepsOf(programs).map((step) => [step.activity, step]));
   euler = get(steps, "variational.euler-equation");
   hamilton = get(steps, "variational.hamilton-principle");

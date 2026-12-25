@@ -1,13 +1,15 @@
 import { use, useState, type JSX } from "react";
 import { NEW_NOTE, NotesOf } from "../notes/NotesOf.tsx";
 import { Reworded } from "../saving/Reworded.tsx";
+import { isOwned } from "../study/shelves.ts";
 import type { Contents } from "../study/contents.ts";
 import type { Written } from "../study/session-state.ts";
 import type { Check, Step, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { useBench } from "./bench.ts";
 import { Dialogue } from "./Dialogue.tsx";
 import { Fold } from "./Fold.tsx";
-import { nameOfPlace } from "./places.ts";
+import { authorOf, nameOfPlace } from "./places.ts";
 import { Rich } from "./Rich.tsx";
 import { Tool } from "./Tool.tsx";
 
@@ -15,6 +17,7 @@ const words = texts.hand;
 
 /** What is useful now and then in a session, one gesture away and never in the way. */
 export function HandTool({ contents, step, earlier }: { contents: Contents<StudySession>; step: Step; earlier: readonly Written[] }): JSX.Element | null {
+  const { library } = useBench();
   const [isOpen, setOpen] = useState(false);
   const session = use(contents.of(step.activity));
   if (session === null) return null;
@@ -33,7 +36,7 @@ export function HandTool({ contents, step, earlier }: { contents: Contents<Study
             <section key={name}><Rich as="h3" html={name} /><Rich html={html} /></section>
           ))}</Fold>}
           {prompts.guide.length > 0 && <Fold name={words.questions}><ol>{prompts.guide.map(({ reference: id, text }) => <Rich key={id} as="li" html={text} />)}</ol></Fold>}
-          {reading?.kind === "book" && reading.books.map((book) => <Fold key={book.title} name={words.copy(book.title)}><Rich as="p" html={book.edition} /><Rich html={book.note} /></Fold>)}
+          {reading?.kind === "book" && reading.books.map((book) => <Fold key={book.title} name={isOwned(library, book.id) ? words.copy(book.title) : texts.libro.note(authorOf(book.short))}><Rich as="p" html={book.edition} /><Rich html={book.note} /></Fold>)}
           {earlier.length > 0 && <Fold name={words.earlier}>{earlier.map(({ about, text, at, utcOffset, askedAs }) => (
             <section key={about + at}><Asked session={session} about={about} /><p className="my-words">{text}</p><p className="faint">{words.writtenOn(at, utcOffset)}</p><Reworded askedAs={askedAs} open /></section>
           ))}</Fold>}

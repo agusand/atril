@@ -4,16 +4,19 @@ import { OtherTexts } from "../saving/OtherTexts.tsx";
 import { Reworded } from "../saving/Reworded.tsx";
 import { useBench } from "../shell/bench.ts";
 import { Fold } from "../shell/Fold.tsx";
+import { BookDoors, BookNotes, Extra, WhichBooks } from "../shell/Books.tsx";
 import { Checked } from "../shell/Hand.tsx";
 import { Icon } from "../shell/Icon.tsx";
 import { Objectives } from "../shell/Objectives.tsx";
+import { OtherWays } from "../shell/OtherWays.tsx";
 import { mainBookOf, nameOf, nameOfReading } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { ROUTE } from "../study/address.ts";
 import { followingOf, isPhaseClosed, notebookOf, numberOfPhase, phaseOf } from "../study/route.ts";
+import { isOwned } from "../study/shelves.ts";
 import { placesOf } from "../study/session-state.ts";
 import { progressOf, sessionOf } from "../study/studies.ts";
-import type { Step, StudySession } from "../study/study-session.ts";
+import type { BookInHand, Step, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { AskDoubt } from "../tutor/AskTutor.tsx";
 import { Marks } from "./Marks.tsx";
@@ -28,6 +31,7 @@ interface Props { step: Step; session: StudySession; title: RefObject<HTMLHeadin
 export function ReadLight({ step, session, title, onRead }: Props): JSX.Element {
   const { program, view: { studies }, now, to, toSubject } = useBench();
   const progress = progressOf(step, studies);
+  const books = session.reading?.kind === "book" ? session.reading.books : [];
   const isOver = progress === "closed" || progress === "skipped";
   const following = isOver ? followingOf(program, studies, step) : null;
   const phase = phaseOf(program, step);
@@ -35,17 +39,19 @@ export function ReadLight({ step, session, title, onRead }: Props): JSX.Element 
   const label = progress === "closed" ? words.read : progress === "skipped" ? words.skipped : step === now ? words.now : progress === "started" ? words.begun : words.ahead;
   return (
     <>
-      <Heading step={step} title={title} label={step.optional ? `${label}, ${words.optional}` : label} isNow={step === now} lead={step.lead} />
+      <Heading step={step} title={title} label={step.optional ? `${label}, ${words.optional}` : label} isNow={step === now} lead={step.lead} books={books} />
       {progress === "closed" && <Objectives points={session.reference.objectives} of={step} isOver />}
       {closes !== null && <Objectives points={closes.objectives} of={notebookOf(program, closes)} phase={numberOfPhase(program, closes)} isBare />}
       <div className="actions">
         {isOver && <a className="button main" {...(following === null ? to(ROUTE) : toSubject(following))}>{following === null ? words.toRoute : words.goOn(nameOf(following))}<Icon name="forward" /></a>}
-        <Marks step={step} isMain onMarked={(mark) => { if (mark === "read") onRead?.(); }} />
+        <Marks step={step} isMain onMarked={(mark) => { if (mark === "read") onRead?.(); }}><BookDoors books={books} /></Marks>
       </div>
       {!isOver && step.skipIf !== "" && <p className="help">{words.skipIf} <Rich as="span" html={step.skipIf} /></p>}
       {step.note !== "" && <Rich as="p" className="help" html={step.note} />}
       {progress !== "closed" && <Objectives points={session.reference.objectives} of={step} />}
+      <BookNotes key={step.activity} books={books} />
       <While session={session} />
+      <OtherWays session={session} />
       <Doubt step={step} />
       <NotesOf subject={step} />
       <Extras session={session} />
@@ -55,7 +61,7 @@ export function ReadLight({ step, session, title, onRead }: Props): JSX.Element 
 }
 
 /** What one takes from the shelf, large, and why. */
-export function Heading({ step, title, label, isNow, lead }: { step: Step; title: RefObject<HTMLHeadingElement | null>; label: string; isNow: boolean; lead: string }): JSX.Element {
+export function Heading({ step, title, label, isNow, lead, books }: { step: Step; title: RefObject<HTMLHeadingElement | null>; label: string; isNow: boolean; lead: string; books: readonly BookInHand[] }): JSX.Element {
   const main = mainBookOf(step);
   // With several books, the title is the only place that names them all.
   const isShort = main === null || main.where.length < SHORT || (step.reading?.kind === "book" && step.reading.books.length > 1);
@@ -65,6 +71,7 @@ export function Heading({ step, title, label, isNow, lead }: { step: Step; title
       <h1 ref={title} tabIndex={-1}>{isShort ? nameOfReading(step) : main.book.short}</h1>
       {!isShort && <p className="where first-capital">{main.where}</p>}
       {main !== null && <p className="about">{step.title}</p>}
+      <WhichBooks books={books} />
       <Rich as="p" className="why" html={lead} />
     </header>
   );
@@ -116,7 +123,7 @@ function Extras({ session: { after } }: { session: StudySession }): JSX.Element 
   return (
     <section className="block">
       <h2>{words.more}</h2>
-      {after.optional.map(({ name, note, url }) => <p key={name} className="soft">{url === null ? <b>{name}</b> : <a href={url} rel="noreferrer">{name}</a>}. <Rich as="span" html={note} /></p>)}
+      {after.optional.map((book, i) => <Extra key={i} book={book} />)}
       {program.problems.filter(({ exercise }) => after.exercises.some((each) => each.exercise === exercise)).map((problem) => (
         <p key={problem.exercise}>{words.problem} <a {...toSubject(problem)}>{problem.title}</a></p>
       ))}
@@ -126,7 +133,8 @@ function Extras({ session: { after } }: { session: StudySession }): JSX.Element 
 
 /** What is only for whoever doubts: the edition, what it needs, and who checked what. */
 function Folds({ step, session: { reading, reference } }: { step: Step; session: StudySession }): JSX.Element {
-  const books = reading?.kind === "book" ? reading.books.filter(({ note }) => note !== "") : [];
+  const { library } = useBench();
+  const books = reading?.kind === "book" ? reading.books.filter(({ id, note }) => note !== "" && isOwned(library, id)) : [];
   const isSingle = reading?.kind === "book" && reading.books.length === 1;
   return (
     <div className="block folds" key={step.activity}>

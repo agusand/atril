@@ -2,8 +2,8 @@ import type { Away } from "./saving/copies-state.ts";
 import type { Notice, Saving } from "./saving/view.ts";
 import type { Act } from "./study/acts.ts";
 import type { NoteKind } from "./study/notes.ts";
-import type { Mark, ProblemStanding, Status } from "./study/route.ts";
-import type { Prompt, Relation, Remark, StageKind } from "./study/study-session.ts";
+import type { Count, Mark, ProblemStanding, Status } from "./study/route.ts";
+import type { Availability, Prompt, Relation, Remark, StageKind } from "./study/study-session.ts";
 import type { SpotKind } from "./tutor/spot.ts";
 import type { Ending } from "./tutor/live.ts";
 
@@ -31,9 +31,16 @@ const withoutBook: Readonly<Record<"text" | "nothing", Partial<Record<Act, strin
   nothing: { intentar: "Probar primero", reconstruir: "Hacerlo sin mirar" },
 };
 
+const languages = new Intl.DisplayNames("es", { type: "language" });
 const list = new Intl.ListFormat("es", { type: "conjunction" });
 const dayAndMonth = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long" });
 const counted = (count: number, one: string, many: string): string => `${count} ${count === 1 ? one : many}`;
+/** "3 de 8 lecturas y 4 optativas". What is optional and was read is said too. */
+const readings = ({ done, all, optional }: Count): string => {
+  if (all === 0 && optional.all > 0) return `${optional.done} de ${counted(optional.all, "lectura optativa", "lecturas optativas")}`;
+  return `${done} de ${counted(all, "lectura", "lecturas")}${andOptional(optional)}`;
+};
+const andOptional = ({ done, all }: Count["optional"]): string => (all === 0 ? "" : ` y ${done === 0 ? "" : `${done} de `}${counted(all, "optativa", "optativas")}`);
 const ordinals = ["primera", "segunda", "tercera", "cuarta", "quinta", "sexta"];
 
 /** What one does in each act, for whoever has not seen one. */
@@ -126,6 +133,7 @@ export const texts = {
   mood: { day: "Pasar a modo claro", night: "Pasar a modo oscuro" },
   page: (n: number) => `pág. ${n}`,
   pages: (from: number, to: number) => `págs. ${from} a ${to}`,
+  somePages: (count: number, said: string) => `${count === 1 ? "pág." : "págs."} ${said}`,
   onPage: (n: number) => `la página ${n}`,
   questions: "Preguntas",
   aQuestion: (n: number) => `la pregunta ${n}`,
@@ -174,6 +182,27 @@ export const texts = {
     after: "Con el libro cerrado, contate cada una. Si alguna no te sale, volvé a esa parte o anotala como duda.",
     closed: (n: number) => `Cerraste la fase ${n}`,
   },
+  /** Which book it is, and where it opens. Only what the catalogue says. */
+  libro: {
+    /** With which name, when there are several, and which part, when each one has its address. */
+    open: (book: string, part: string) => `Abrir ${[book, part].filter(Boolean).join(", ") || "el libro"}`,
+    /** What was just named, which can be an article. */
+    openIt: "Abrirlo",
+    free: "Gratis",
+    how: ({ isFree, language }: Availability) => [isFree ? "gratis" : "", language === null || language === "es" ? "" : `en ${languages.of(language) ?? language}`].filter(Boolean).join(", "),
+    outside: "Se abre en otra pestaña",
+    who: (title: string, authors: readonly string[]) => (authors.length === 0 ? title : `${title}, de ${list.format(authors)}`),
+    note: (book: string) => `Antes de empezar con ${book}`,
+    missing: "No lo tenés",
+  },
+  /** The same reading with a book that can take the place of the main one. */
+  otherWay: {
+    name: (book: string) => `Si vas con ${book}`,
+    instead: (books: readonly string[]) => `Va en lugar de ${list.format(books)}.`,
+    what: (what: string, pages: string) => `${what}${pages === "" ? "" : `, ${pages}`}.`,
+    same: "Es la misma lectura: con un camino alcanza, y se marca igual.",
+    remark: (each: Remark, place: string) => `${remark(each)}${place === "" ? "" : `, ${place}`}`,
+  },
   inicio: {
     title: "Tus programas",
     begins: (stage: string, phases: number) => `Empieza por la etapa 1, ${stage}${phases === 0 ? "" : `: ${counted(phases, "fase", "fases")}`}.`,
@@ -194,7 +223,10 @@ export const texts = {
     mark: "Marcar lo que ya leí",
     reads: (count: number) => (count === 1 ? "lectura" : "lecturas"),
     skipped: (count: number) => ` y ${counted(count, "salteada", "salteadas")}`,
-    ofBook: (read: number, all: number) => (read === 0 ? "Sin empezar" : `${read} de ${all}`),
+    ofBook: ({ done, all, optional }: Count) => {
+      if (done + optional.done === 0) return "Sin empezar";
+      return all === 0 ? `${optional.done} de ${counted(optional.all, "optativa", "optativas")}` : `${done} de ${all}${andOptional(optional)}`;
+    },
     solved: (count: number) => (count === 1 ? "problema hecho" : "problemas hechos"),
     closed: (count: number) => ` y ${counted(count, "fase cerrada", "fases cerradas")}`,
     noProblems: "El primero llega al terminar la fase 1.",
@@ -236,7 +268,11 @@ export const texts = {
     phaseOf: (n: number, of: number) => `Fase ${n} de ${of}`,
     changes: { new: (book: string) => `Abrís ${book}`, back: (book: string) => `Volvés a ${book}` },
     onPaper: "Problema, en papel",
-    left: (count: number) => (count === 0 ? "Ya están todas las lecturas." : `${count === 1 ? "Falta" : "Faltan"} ${counted(count, "lectura", "lecturas")}.`),
+    left: ({ done, all, optional }: Count) => {
+      const [left, apart] = [all - done, optional.all - optional.done];
+      const needed = left === 0 ? "Ya están todas las lecturas." : `${left === 1 ? "Falta" : "Faltan"} ${counted(left, "lectura", "lecturas")}.`;
+      return `${needed}${apart === 0 ? "" : ` Hay además ${counted(apart, "optativa", "optativas")}.`}`;
+    },
     then: (name: string) => ` Después viene la ${name}.`,
     allDone: "Terminaste lo que está escrito",
     unwritten: "Todavía no hay nada para leer acá",
@@ -250,7 +286,7 @@ export const texts = {
     kindsWhat: { trunk: "Las etapas en orden", destination: "A dónde lleva el tronco. Elegís vos", branch: "Desvíos optativos" } as const satisfies Record<StageKind, string>,
     planned: "Planeada",
     closedPhases: (closed: number, all: number) => `${closed} de ${counted(all, "fase cerrada", "fases cerradas")}`,
-    readings: (read: number, all: number) => `${read} de ${counted(all, "lectura", "lecturas")}`,
+    readings,
     here: "Estás acá",
     missingProblem: "Falta el problema",
     closed: "Cerrada",
@@ -305,7 +341,7 @@ export const texts = {
     filters: { all: "Todos", own: "Los que tengo", missing: "Me faltan" },
     shelves: { written: "Los que se leen primero", planned: "Más adelante", toConsult: "Tuyos, para consultar" },
     none: "No hay ninguno.",
-    reads: (read: number, all: number) => `${read} de ${counted(all, "lectura", "lecturas")}`,
+    reads: readings,
     someStages: (names: readonly string[]) => (names.length > 2 ? `${names.length} etapas` : list.format(names)),
     kindOf: { trunk: (n: number) => `Etapa ${n}`, destination: (n: number) => `Destino ${n}`, branch: (n: number) => `Rama ${n}` } as const satisfies Record<StageKind, (n: number) => string>,
     own: "Lo tenés",

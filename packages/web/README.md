@@ -40,6 +40,12 @@ It follows the approved prototype, in `design/prototipo/`. A bar at the side is 
 
 **Undo** (`src/study/undo.ts`) records what takes the last thing back, made from the state of that moment: a reading is open again, at the page where one was, and each chapter that only the mark said to be read is as it was before. It never brings back an older copy of the state, so what was written in between stays.
 
+**The same reading with another book.** A resource with the role `alternative` is shown in the session, closed, under "Si vas con Goldstein" (`src/shell/OtherWays.tsx`): the paragraph of `instructions` that begins so, its sections, its pages when the catalogue has them, what to look at, what can be left out, where to stop and its errata. The main book stays the reading: its places, its marks and the counts are the only ones.
+
+**A book that is not of the person** (`src/shell/Books.tsx`) says its title and its author, and opens from the reading when the catalogue has an address (`url` of the part or of the edition): in another tab, saying what is known of its price and its language. Without an address nothing is promised. The `note` of its edition is under "Antes de empezar con Cline", open in the first reading of the route that has the book. The library and each stage say too which books one has and where the others open.
+
+**Optional readings are apart.** No reading has a number. Where readings are counted, the optional ones are said by themselves: "2 de 8 lecturas y 4 optativas".
+
 **What to know at the end** (`objectives`) is shown before reading, on marking it as read and on closing the phase. It is never a lock nor a percentage.
 
 **What is done, by weeks.** Readings recorded less than a second apart were marked at once, and nobody knows when they were read. So they count in the total and not in the weeks, and the home says how many they are. One reading marked alone cannot be told apart.
@@ -170,11 +176,15 @@ A panel beside what one is doing (`src/tutor/`). It asks the tutor of the [study
 
 **What arrives when.** The page starts with an index: the stages, phases and planned books, the library, and of each reading and problem only what is needed to find it and to record what one does (`Step` and `Problem` in `src/study/study-session.ts`). The words of each session and each problem are a file of its own, loaded when it is opened (`src/study/contents.ts`). If it does not arrive, the screen says so and can ask for it again.
 
-**The books that the person has** are in `build/own-books.ts`, only until the study service has a place for them: they are personal and belong to no program. Each one is found in the catalogue by the identifier of its work.
+**The books that the person has** are in `build/own-books.ts`, only until the study service has a place for them: they are personal and belong to no program. Each one is found in the catalogue by the identifier of its work: give it (`work`) as soon as the catalogue has the book, or the library shows it twice.
 
 - The build stops, and says where, when the content is not valid, points to something that does not exist, or gives a figure values that it does not take.
 - Only the `try` prompts show a figure. A figure on any other prompt, or one that is not built yet, gives a warning, and its question stands alone. Those that exist are in `src/figures/figures.ts`.
 - A text of ours is an activity without a core resource whose `instructions` have headings. Its headings are the pieces, and its `guide` prompts come after them. Without headings, `instructions` stay in the drawer and open the first `guide` prompt, if there is one.
+
+## The content of the tests
+
+`test/content/` is a small program for the tests that need a reading with certain pages, questions or books, so that writing the real content breaks none of them. The others look at the real one and take what they expect from its files.
 
 ## The logic apart from the screens
 

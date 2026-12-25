@@ -4,13 +4,13 @@ import { stepsOf } from "../src/study/route.ts";
 import type { SessionEvent } from "../src/study/session-state.ts";
 import { referenceOf, sessionOf } from "../src/study/studies.ts";
 import type { Program, Step } from "../src/study/study-session.ts";
-import { contentOf, sessionsOf } from "./repository.ts";
+import { contentOf, OWN, sessionsOf } from "./repository.ts";
 import { browser, desk, until, type Desk } from "./study-service.ts";
 
 let programs: Program[];
 let atoms: Step;
 before(async () => {
-  programs = sessionsOf(await contentOf("content")).programs;
+  programs = sessionsOf(await contentOf(OWN)).programs;
   const [first] = stepsOf(programs);
   assert.ok(first !== undefined);
   atoms = first;

@@ -1,5 +1,5 @@
 import type { Activity, Content, Part, Work } from "academic-content";
-import type { Check, Help, PartName, Remark } from "../src/study/study-session.ts";
+import type { Availability, Check, Door, Help, PartName, Remark } from "../src/study/study-session.ts";
 import { surnameOf } from "../src/study/parts.ts";
 import { renderInline } from "./markdown.ts";
 
@@ -13,7 +13,8 @@ export function editionOf(content: Content, path: string): { work: Work; edition
   return { work, edition };
 }
 
-const lastName = (work: Work): string => surnameOf(work.authors?.[0] ?? work.title);
+/** Of its first author. */
+export const lastName = (work: Work): string => surnameOf(work.authors?.[0] ?? work.title);
 /** "Feynman I": who wrote it, and its volume if the title has one. */
 function nameByAuthor(work: Work): string {
   const volume = / (I{1,3}|IV)$/.exec(work.title)?.[1];
@@ -28,7 +29,7 @@ export function shortNameOf(content: Content, work: Work): string {
 }
 
 export function nameOfPart({ type, number = "", title = "" }: Part): PartName {
-  return { type: type === "chapter" || type === "lecture" ? type : "section", number, title };
+  return { type: type === "chapter" || type === "lecture" || type === "appendix" ? type : "section", number, title };
 }
 
 /** Whether somebody compared the number of a part with the index of the book. */
@@ -56,6 +57,17 @@ export function partOf(edition: Edition, id: string): Part {
   const part = wayTo(edition.contents, id).at(-1);
   if (part === undefined) throw new Error(`The edition "${edition.id}" has no part "${id}".`);
   return part;
+}
+
+export function availabilityOf({ access, language }: Edition): Availability {
+  return { isFree: access?.cost === "free", language: language ?? null };
+}
+
+/** The addresses where one opens some parts, or the whole edition: that of each part or of what has it inside and, without one, that of the edition. */
+export function doorsOf(edition: Edition, parts: readonly string[] = []): Door[] {
+  if (parts.length === 0) return edition.url === undefined ? [] : [{ url: edition.url, parts: [] }];
+  const placed = parts.map((id) => ({ part: nameOfPart(partOf(edition, id)), url: wayTo(edition.contents, id).findLast(({ url }) => url !== undefined)?.url ?? edition.url }));
+  return [...Map.groupBy(placed, ({ url }) => url)].flatMap(([url, there]) => (url === undefined ? [] : [{ url, parts: there.map(({ part }) => part) }]));
 }
 
 export function titleOf({ number = "", title = "" }: Part): string {

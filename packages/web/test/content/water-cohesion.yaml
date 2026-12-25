@@ -1,0 +1,8 @@
+format: 1
+kind: exercise
+id: physics.water-cohesion
+title: Lo que mantiene unida al agua
+origin: original
+statement: ¿Cuánta energía cuesta convertir en vapor 1 g de agua?
+hints: [Pensá qué hay que separar., Cortá el agua en cubitos.]
+solution: { answer: 'Unos 2 260 J.' }

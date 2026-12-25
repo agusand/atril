@@ -11,10 +11,10 @@ import { utcOffsetAt } from "../src/saving/local-time.ts";
 import { plainWords } from "../src/saving/plain-words.ts";
 import type { SessionEvent, SessionState } from "../src/study/session-state.ts";
 import type { Program, StudySession } from "../src/study/study-session.ts";
-import { contentOf, get, sessionsOf } from "./repository.ts";
+import { contentOf, get, OWN, sessionsOf } from "./repository.ts";
 import { browser, desk, until, type Desk } from "./study-service.ts";
 
-const contentDirectory = fileURLToPath(new URL("../../../content", import.meta.url));
+const contentDirectory = fileURLToPath(new URL(`../../../${OWN}`, import.meta.url));
 let programs: Program[];
 let hamilton: StudySession;
 let noether: StudySession;
@@ -22,7 +22,7 @@ let closing: StudySession;
 let free: string;
 let fingerprint: string;
 before(async () => {
-  const built = sessionsOf(await contentOf("content"));
+  const built = sessionsOf(await contentOf(OWN));
   programs = built.programs;
   hamilton = get(built.sessions, "variational.hamilton-principle");
   noether = get(built.sessions, "variational.noether-theorem");
@@ -131,9 +131,9 @@ describe("the content that was on the screen", () => {
     const directory = mkdtempSync(join(tmpdir(), "atril-content-"));
     t.after(() => rmSync(directory, { recursive: true, force: true }));
     cpSync(contentDirectory, directory, { recursive: true });
-    const { activities } = await contentOf("content");
+    const { activities } = await contentOf(OWN);
     const text = activities.get(hamilton.activity)?.prompts?.find(({ id }) => free.endsWith(`/${id}`))?.text.trim() ?? "";
-    const file = join(directory, "programs", "physics-mathematics", "activities", "hamilton-principle.yaml");
+    const file = join(directory, "activities", "hamilton-principle.yaml");
     const first = text.split(/\s+/)[0] ?? "";
     const source = readFileSync(file, "utf8");
     assert.ok(source.includes(first));

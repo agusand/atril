@@ -1,0 +1,12 @@
+format: 1
+kind: work
+id: olver-pdes
+type: book
+title: Introduction to PDEs
+authors: [Peter J. Olver]
+editions:
+  - id: springer-2014
+    contents:
+      - { id: ch01, type: chapter, number: "1" }
+      - { id: ch02, type: chapter, number: "2" }
+      - { id: ch03, type: chapter, number: "3" }

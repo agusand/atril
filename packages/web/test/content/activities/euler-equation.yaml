@@ -1,0 +1,9 @@
+format: 1
+kind: activity
+id: variational.euler-equation
+type: reading
+title: La ecuación de Euler
+prompts:
+  - { id: derive, role: try, text: ¿Qué ecuación tiene que cumplir una curva que hace extremo a $J$?, answer: La de Euler. }
+resources:
+  - { edition: gelfand-fomin-calculus-of-variations/revised-english, parts: [s04, s06] }

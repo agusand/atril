@@ -4,9 +4,9 @@ import type { Content } from "academic-content";
 import { buildLibrary } from "../build/library.ts";
 import { ownBooks } from "../build/own-books.ts";
 import { stepsOf } from "../src/study/route.ts";
-import { bookIdOf, editionOfBook, shelvesOf, usesOf } from "../src/study/shelves.ts";
+import { bookIdOf, editionOfBook, isOwned, neededBy, shelvesOf, usesOf } from "../src/study/shelves.ts";
 import type { LibraryBook, Program } from "../src/study/study-session.ts";
-import { contentOf, sessionsOf, withActivity } from "./repository.ts";
+import { contentOf, OWN, sessionsOf, withActivity } from "./repository.ts";
 
 let content: Content;
 let programs: Program[];
@@ -42,13 +42,13 @@ describe("the library", () => {
     assert.deepEqual([planned.isWritten, planned.isTitleUnsure, planned.errata], [false, true, []]);
   });
 
-  it("says which chapters of a book are used, and by which stages, whether they are written or planned", () => {
-    const uses = (id: string): (string | undefined)[][] => usesOf(programs, book(id)).map(({ stage, what }) => [stage.id, what]);
-    assert.deepEqual(uses("king-vibrations-and-waves_first"), [["reading-physics-again", "capítulos 1 a 8"]]);
-    assert.deepEqual(uses("griffiths-electrodynamics_fifth"), [["fields-and-fourier", "capítulos 1 a 7"]]);
-    const [first, ...later] = uses("feynman-lectures-1_english");
-    assert.equal(first?.[0], "reading-physics-again");
-    assert.deepEqual(later, [["heat-chance-and-classical-statistics", "capítulos 39 a 46"], ["quantum-mechanics", "capítulos 37 y 38"], ["electrodynamics-and-optics", "capítulos 26 a 36"]]);
+  it("says which chapters of a book are used, and by which stages, whether they are written or planned", async () => {
+    const { programs: some } = sessionsOf(await contentOf(OWN));
+    const uses = (id: string): (string | undefined)[][] => usesOf(some, { id }).map(({ stage, what }) => [stage.id, what]);
+    assert.deepEqual(uses("goldstein-classical-mechanics_third"), [["analytical-mechanics", "secciones 2.1 a 2.3"]]);
+    // A book that is taken up again in a stage is there once, with all its chapters.
+    assert.deepEqual(uses("griffiths-electrodynamics_fifth"), [["fields-and-fourier", "capítulos 1 a 5"]]);
+    assert.deepEqual(uses("feynman-lectures-1_english"), [["reading-physics-again", "capítulos 1 a 4 y 8"], ["quantum-mechanics", "capítulos 37 y 38"]]);
     // One that is read whole has no chapters to name.
     assert.deepEqual(uses("norsen-foundations-of-quantum-mechanics_springer-2017"), [["quantum-mechanics", ""]]);
   });
@@ -57,6 +57,10 @@ describe("the library", () => {
     const own = library.filter((each) => each.own !== null);
     assert.deepEqual([own.length, own.filter((each) => each.own?.isSure === false).length], [13, 2]);
     assert.deepEqual(["feynman-lectures-1_english", "apostol-calculus-1_second", "king-vibrations-and-waves_first", "zill-shanahan-complex-analysis_third-english"].map((id) => book(id).own?.isSure), Array(4).fill(true));
+    // Those of the later stages too: the plan names them and the person has them, and they are the same book.
+    for (const id of ["halliday-resnick-krane-physics-2", "zemansky-heat-and-thermodynamics", "adkins-equilibrium-thermodynamics", "sears-salinger-statistical-thermodynamics", "apostol-calculus-2"]) {
+      assert.deepEqual(library.filter(({ title }) => title === content.works.get(id)?.title).map((each) => [editionOfBook(each.id).split("/")[0], each.own !== null]), [[id, true]]);
+    }
     // Those that no program reads are only to consult.
     assert.ok(shelvesOf(programs, library).toConsult.every((each) => each.own !== null));
     assert.ok(shelvesOf(programs, library).toConsult.some(({ title }) => title === "Física universitaria"));
@@ -76,6 +80,21 @@ describe("the library", () => {
     assert.ok(buildLibrary(renamed, sessionsOf(renamed).programs).some((each) => each.id === "goldstein.mechanics_third" && each.errata.length > 0));
   });
 
+  it("has a book that can take the place of a main one among those that are read, also when no stage lists it", async () => {
+    const own = await contentOf(OWN);
+    const optics = "hecht-optics/fifth";
+    const [program] = own.programs.values();
+    const main = own.activities.get("math.series")?.resources ?? [];
+    assert.ok(program?.route !== undefined && main.length > 0);
+    const stages = program.route.stages.map((stage) => (stage.resources === undefined ? stage : { ...stage, resources: stage.resources.filter(({ edition }) => edition !== optics) }));
+    const changed: Content = { ...withActivity(own, "math.series", { resources: [...main, { edition: optics, role: "alternative" }] }), programs: new Map([[program.id, { ...program, route: { stages } }]]) };
+    const { programs: some } = sessionsOf(changed);
+    const all = buildLibrary(changed, some);
+    assert.equal(all.find(({ id }) => id === bookIdOf(optics))?.isWritten, true);
+    const { read, toConsult } = shelvesOf(some, all);
+    assert.deepEqual([read, toConsult].map((shelf) => shelf.some(({ id }) => id === bookIdOf(optics))), [true, false]);
+  });
+
   it("draws the edition of a book as Markdown, like the rest of the content, and markup in it is only text", () => {
     const id = "goldstein-classical-mechanics";
     const work = content.works.get(id);
@@ -84,6 +103,23 @@ describe("the library", () => {
     const changed: Content = { ...content, works: new Map([...content.works, [id, { ...work, editions }]]) };
     const found = buildLibrary(changed, sessionsOf(changed).programs).find((each) => each.id === `${id}_third`);
     assert.equal(found?.edition, "<em>Revised</em> &lt;draft&gt; &amp; corrected");
+  });
+
+  it("says where each book opens, whether it is free and in which language, and nothing when nobody knows", () => {
+    const [cline, probability, king] = ["cline-variational-principles_third", "blitzstein-hwang-probability_second", "king-vibrations-and-waves_first"].map(book);
+    assert.deepEqual([cline?.url, cline?.isFree, cline?.language], ["http://classicalmechanics.lib.rochester.edu/", true, "en"]);
+    assert.match(probability?.terms ?? "", /en línea/);
+    assert.deepEqual([king?.url, king?.isFree, king?.terms], [null, false, ""]);
+    // Whether it is on the shelf of the person is another thing. One that is not certain is not.
+    assert.deepEqual(["king-vibrations-and-waves_first", "cline-variational-principles_third", "adkins-equilibrium-thermodynamics_third-english", "nobody"].map((id) => isOwned(library, id)), [true, false, false, false]);
+  });
+
+  it("says which books a stage needs, also when its plan does not name them", () => {
+    const [first, second] = programs[0]?.stages ?? [];
+    assert.ok(first !== undefined && second !== undefined);
+    assert.equal(first.works.length, 0);
+    assert.deepEqual(neededBy(first).map(({ book: id }) => id).sort(), [...new Set(readBy([{ id: "", title: "", description: "", problems: [], stages: [first] }]))].sort());
+    assert.equal(neededBy(second), second.works);
   });
 
   it("orders the errata by page, each with the printings in which it holds", () => {

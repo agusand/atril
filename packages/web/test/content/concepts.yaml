@@ -1,0 +1,5 @@
+format: 1
+kind: concepts
+concepts:
+  - { id: holonomic-constraint, name: Vínculo holónomo, description: El que se puede escribir como una ecuación entre las coordenadas. }
+  - { id: first-variation, name: Primera variación, description: La parte lineal de lo que cambia un funcional. }

@@ -1,0 +1,12 @@
+format: 1
+kind: work
+id: apostol-calculus-1
+type: book
+title: Calculus I
+authors: [Tom M. Apostol]
+editions:
+  - id: second
+    contents:
+      - { id: ch04-s1, type: section, number: "4.1" }
+      - { id: ch04-s2, type: section, number: "4.2" }
+      - { id: ch10, type: chapter, number: "10" }

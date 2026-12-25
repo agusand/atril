@@ -14,8 +14,8 @@
 .folding > div > .readings { padding: 0 0 12px 26px; }
 .phase-notes { margin: 0 8px 24px 34px; }
 .phase-notes .block { margin-block-start: 8px; }
-.works a { color: var(--ink); font-weight: 500; }
-.works a:hover { color: var(--mine); }
+.works a:not(.button) { color: var(--ink); font-weight: 500; }
+.works a:not(.button):hover { color: var(--mine); }
 .marking-bar { position: sticky; inset-block-end: 16px; z-index: 4; display: flex; align-items: center; gap: 8px; inline-size: max-content; max-inline-size: 100%; margin: 24px auto 0; padding: 8px 8px 8px 16px; border-radius: var(--round-large); background: var(--raised); box-shadow: var(--shadow); animation: enter var(--step) var(--ease); }
 .marking-bar p { min-inline-size: 160px; }
 

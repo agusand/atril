@@ -1,0 +1,6 @@
+format: 1
+kind: activity
+id: physics.motion
+type: reading
+title: Movimiento
+resources: [{ edition: feynman-lectures-1/english, parts: [ch08] }]

@@ -1,20 +1,16 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import type { Content, Stage } from "academic-content";
+import type { Content } from "academic-content";
 import { renderBlock, renderInline } from "../build/markdown.ts";
 import { actsOf, isDone, reminderOf } from "../src/study/acts.ts";
+import { placeOfRemark, sayPages } from "../src/shell/places.ts";
 import { askedAt } from "../src/study/asked.ts";
 import { advance, placesOf, startSession } from "../src/study/session-state.ts";
 import type { BookReading, Remark, StudySession } from "../src/study/study-session.ts";
 import { texts } from "../src/texts.ts";
-import { contentOf, get, read, sessionsOf, withActivity } from "./repository.ts";
+import { contentOf, get, OWN, read, sessionsOf, withActivity } from "./repository.ts";
 
 const v = (name: string): string => `variational.${name}`;
-const stageOfUnit = (): Stage => {
-  const stage = [...content.programs.values()][0]?.route?.stages.find(({ steps = [] }) => steps.some(({ activity }) => activity === v("hamilton-principle")));
-  assert.ok(stage !== undefined);
-  return stage;
-};
 const prompt = (activity: string, id: string): string => `prompt:${v(activity)}/${id}`;
 
 let content: Content;
@@ -22,10 +18,15 @@ let sessions: ReadonlyMap<string, StudySession>;
 /** The model unit, which has everything that a session can have. */
 let unit: ReadonlyMap<string, StudySession>;
 let warnings: string[];
+/** The content of the tests, whose reading of Hamilton has a book with pages. */
+let own: Content;
+let hamilton: StudySession;
 before(async () => {
   content = await contentOf("content");
   ({ sessions, warnings } = sessionsOf(content));
   unit = new Map([...sessions].filter(([id]) => id.startsWith("variational.")));
+  own = await contentOf(OWN);
+  hamilton = get(sessionsOf(own).sessions, v("hamilton-principle"));
 });
 
 function bookOf(session: StudySession): BookReading {
@@ -49,28 +50,26 @@ function askedOn(session: StudySession, page: number): string[] {
 }
 
 describe("the unit as sessions", () => {
-  it("has the eight steps in the order of the route, each with its place", () => {
-    assert.deepEqual([...unit.keys()], [
+  it("has its eight steps in the order of the route", () => {
+    const route = [...content.programs.values()].flatMap((program) => (program.route?.stages ?? []).flatMap(({ phases = [], steps = [] }) => [...steps, ...phases.flatMap((phase) => phase.steps ?? [])]));
+    assert.deepEqual([...unit.keys()], route.map(({ activity }) => activity).filter((id) => id.startsWith("variational.")));
+    assert.deepEqual([...unit.keys()].sort(), [
       "functionals-and-first-variation", "euler-equation", "several-functions-and-constraints", "hamilton-principle",
       "goldstein-constraints", "symmetries-and-energy", "noether-theorem", "unit-closing",
-    ].map(v));
-    const hamilton = get(sessions, v("hamilton-principle"));
-    assert.deepEqual(hamilton.place, { stage: stageOfUnit().title, position: 4, steps: 8 });
-    assert.deepEqual(hamilton.after.optional.map(({ name }) => name), [content.works.get("gray-taylor-when-action-is-not-least")?.title]);
+    ].map(v).sort());
+    assert.deepEqual(get(sessions, v("hamilton-principle")).after.optional.map(({ title }) => title), [content.works.get("gray-taylor-when-action-is-not-least")?.title]);
     const last = get(sessions, v("unit-closing"));
     assert.equal(last.optional, true);
   });
 
-  it("counts the steps of each stage by itself", () => {
-    const [program] = content.programs.values();
-    const stage = stageOfUnit();
-    assert.ok(program !== undefined && stage.steps !== undefined);
+  it("keeps the order of the route in several stages, and gives no reading a number: the optional ones would shift those of the plan", () => {
+    const [program] = own.programs.values();
+    const stage = program?.route?.stages.find(({ steps }) => steps !== undefined);
+    assert.ok(program !== undefined && stage?.steps !== undefined);
     const stages = [{ ...stage, steps: stage.steps.slice(0, 3) }, { ...stage, id: "second", steps: stage.steps.slice(3) }];
-    const split = sessionsOf({ ...content, programs: new Map([[program.id, { ...program, route: { stages } }]]) }).sessions;
-    const last = get(split, v("several-functions-and-constraints"));
-    assert.deepEqual([last.place.position, last.place.steps], [3, 3]);
-    assert.deepEqual([...split.keys()], [...unit.keys()]);
-    assert.equal(get(split, v("hamilton-principle")).place.position, 1);
+    const split = sessionsOf({ ...own, programs: new Map([[program.id, { ...program, route: { stages } }]]) }).sessions;
+    assert.deepEqual([...split.keys()], stage.steps.map(({ activity }) => activity));
+    assert.ok([...split.values()].every((session) => !("place" in session)));
   });
 
   it("gives each one only the acts for which it has something", () => {
@@ -130,8 +129,7 @@ describe("a reading with the book on the desk", () => {
   });
 
   it("knows what each section is in the catalogue, to record how far one read", () => {
-    const { sections } = bookOf(get(sessions, v("hamilton-principle")));
-    assert.deepEqual(sections.map(({ reference }) => reference), (content.activities.get(v("hamilton-principle"))?.resources?.[0]?.parts ?? []).map((part) => `part:goldstein-classical-mechanics/third/${part}`));
+    assert.deepEqual(bookOf(hamilton).sections.map(({ reference }) => reference), ["ch02-s1", "ch02-s2", "ch02-s3"].map((part) => `part:goldstein-classical-mechanics/third/${part}`));
   });
 
   it("says which section ends on the page where another begins", () => {
@@ -140,7 +138,6 @@ describe("a reading with the book on the desk", () => {
   });
 
   it("puts each question on its pages", () => {
-    const hamilton = get(sessions, v("hamilton-principle"));
     assert.deepEqual([34, 38, 44, 45].map((page) => askedOn(hamilton, page)), [
       [prompt("hamilton-principle", "knows-the-end")], [prompt("hamilton-principle", "any-force")],
       [prompt("hamilton-principle", "independent-variations")], [prompt("hamilton-principle", "same-equations")],
@@ -149,22 +146,144 @@ describe("a reading with the book on the desk", () => {
   });
 
   it("brings the errata of the catalogue to their pages, with their printings", () => {
-    const hamilton = get(sessions, v("hamilton-principle"));
     const errata = (page: number) => on(hamilton, page).filter(({ kind }) => kind === "errata").map(({ printings }) => printings);
     assert.deepEqual([36, 40, 41, 43, 44].map(errata), [[null], [{ from: 1, to: 5 }], [], [{ from: 1, to: 5 }], [{ from: 1, to: 3 }]]);
     const [first] = on(get(sessions, v("functionals-and-first-variation")), 12);
     const [source] = content.works.get("gelfand-fomin-calculus-of-variations")?.editions[0]?.errata ?? [];
     assert.ok(source?.says !== undefined);
     assert.equal(first?.says, renderInline(source.says));
-    assert.equal(on(get(sessions, v("goldstein-constraints")), 47).filter(({ kind }) => kind === "errata").length, 2);
+    // Two of the same page, also in a book that takes the place of the main one.
+    const [{ reading: other } = {}] = get(sessions, v("goldstein-constraints")).alternatives;
+    assert.ok(other !== undefined);
+    assert.equal(other.remarks.filter((each) => each.kind === "errata" && placeOfRemark(other, each) === "pág. 47").length, 2);
   });
 
   it("opens with the instructions, and stops at the end of what each stop names", () => {
-    const hamilton = get(sessions, v("hamilton-principle"));
     const [opening] = on(hamilton, 34);
     assert.equal(opening?.kind, "opening");
-    assert.equal(opening?.html, renderBlock(content.activities.get(v("hamilton-principle"))?.instructions ?? ""));
+    assert.equal(opening?.html, renderBlock(own.activities.get(v("hamilton-principle"))?.instructions ?? ""));
     assert.deepEqual([36, 45].map((page) => on(hamilton, page).find(({ kind }) => kind === "stop")?.section), ["2.1", "2.3"]);
+  });
+});
+
+describe("the other way of a reading", () => {
+  const taylor: Content["works"] extends ReadonlyMap<string, infer Each> ? Each : never = {
+    format: 1, kind: "work", id: "taylor", type: "book", title: "Mechanics", authors: ["John R. Taylor"], editions: [{ id: "first", designation: "1.ª edición", contents: [{ id: "ch7", type: "chapter", number: "7" }] }],
+  };
+  const INSTRUCTIONS = "**Si vas con Goldstein,** en lugar de Taylor leé 2.1–2.3.\n\nLa notación cambia, la matemática no.\n";
+  /** The reading of Hamilton with another main book, and Goldstein in its place for whoever has it. */
+  const withBoth = (): Content => {
+    const [goldstein] = own.activities.get(v("hamilton-principle"))?.resources ?? [];
+    assert.ok(goldstein !== undefined);
+    return { ...withActivity(own, v("hamilton-principle"), { resources: [{ edition: "taylor/first", parts: ["ch7"] }, { ...goldstein, role: "alternative", note: "Lo mismo, con *otra* notación." }], instructions: INSTRUCTIONS }), works: new Map([...own.works, [taylor.id, taylor]]) };
+  };
+
+  it("has the sections of the other book, its pages, what to look at, what can be left out, where to stop and its errata", () => {
+    const session = get(sessionsOf(withBoth()).sessions, v("hamilton-principle"));
+    const [{ reading: other } = {}, ...more] = session.alternatives;
+    assert.ok(other !== undefined);
+    assert.deepEqual([more, other.books.map(({ short, use }) => [short, use])], [[], [["Goldstein", "Lo mismo, con <em>otra</em> notación."]]]);
+    // It is what the same book gives when it is the main one, but for what is of the reading and not of the book.
+    const main = bookOf(hamilton);
+    assert.deepEqual([other.sections, other.leaves, other.remarks], [main.sections, main.leaves, main.remarks.filter(({ kind }) => kind !== "opening")]);
+    assert.deepEqual([other.leaves[0]?.page, other.leaves.at(-1)?.page], [34, 45]);
+    assert.equal(sayPages(other), "págs. 34 a 45");
+  });
+
+  it("has the words that the author wrote for it, and the others stay with the reading", () => {
+    const session = get(sessionsOf(withBoth()).sessions, v("hamilton-principle"));
+    assert.equal(session.alternatives[0]?.words, renderBlock("**Si vas con Goldstein,** en lugar de Taylor leé 2.1–2.3."));
+    const rest = renderBlock("La notación cambia, la matemática no.");
+    assert.deepEqual([session.instructions, bookOf(session).remarks.filter(({ kind }) => kind === "opening").map(({ html }) => html)], [rest, [rest]]);
+    // Those of a book that is not there are of nobody else, and stay where they were.
+    const other = "**Si vas con Landau,** leé otra cosa.";
+    const same = get(sessionsOf(withActivity(withBoth(), v("hamilton-principle"), { instructions: other })).sessions, v("hamilton-principle"));
+    assert.deepEqual([same.alternatives[0]?.words, same.instructions], ["", renderBlock(other)]);
+  });
+
+  it("changes nothing of the reading: its book, its places and what is recorded are those of the main one", () => {
+    const [with_, alone] = [withBoth(), withActivity(withBoth(), v("hamilton-principle"), { resources: [{ edition: "taylor/first", parts: ["ch7"] }] })].map((some) => sessionsOf(some));
+    assert.ok(with_ !== undefined && alone !== undefined);
+    const session = get(with_.sessions, v("hamilton-principle"));
+    assert.deepEqual([bookOf(session).books.map(({ short }) => short), placesOf(session)], [["Taylor"], ["taylor/first/ch7"]]);
+    // It comes with the session, when it is opened, and the index does not have it.
+    assert.deepEqual(with_.programs, alone.programs);
+    assert.deepEqual(get(alone.sessions, v("hamilton-principle")).alternatives, []);
+  });
+
+  it("is there in every reading of the content that has another book", () => {
+    const having = [...content.activities.values()].filter(({ resources = [] }) => resources.some(({ role }) => role === "alternative")).map(({ id }) => id);
+    assert.ok(having.length > 0);
+    assert.deepEqual([...sessions.values()].filter(({ alternatives }) => alternatives.length > 0).map(({ activity }) => activity).sort(), having.sort());
+  });
+
+  it("says of each remark where it is, once", () => {
+    const [{ reading: other } = {}] = get(sessionsOf(withBoth()).sessions, v("hamilton-principle")).alternatives;
+    assert.ok(other !== undefined);
+    assert.deepEqual(other.remarks.map((remark) => texts.otherWay.remark(remark, placeOfRemark(other, remark))), [
+      "Hay un error, pág. 36", "Hay un error, si es una de las primeras cinco impresiones, pág. 40", "Hay un error, si es una de las primeras cinco impresiones, pág. 43",
+      "Hay un error, si es una de las primeras tres impresiones, pág. 44", "Podés saltearlo, págs. 36 a 38", "Mirá bien, págs. 34 a 35",
+      "Podés parar al final de 2.1, pág. 36", "Podés parar al final de 2.3, pág. 45",
+    ]);
+    // Without pages, its section says it.
+    const loose = { ...other, leaves: other.leaves.map((leaf) => ({ ...leaf, page: null })) };
+    const [first] = other.remarks;
+    assert.ok(first !== undefined);
+    assert.deepEqual([placeOfRemark(loose, first), placeOfRemark(loose, { ...first, section: "2.2" }), sayPages(loose)], ["2.2", "", ""]);
+  });
+});
+
+describe("where a book is", () => {
+  const id = "math.series";
+  const edition = "free-notes/online";
+  const chapter = (name: string, url?: string) => ({ id: name, type: "chapter" as const, number: name, ...(url === undefined ? {} : { url }) });
+  type Source = Content["works"] extends ReadonlyMap<string, infer Each> ? Each : never;
+  const notes = (rest: Partial<Source["editions"][number]> = {}): Source => ({
+    format: 1, kind: "work", id: "free-notes", type: "book", title: "Free Notes", authors: ["Ada Free"],
+    editions: [{ id: "online", language: "en", url: "https://a.example/", access: { cost: "free" }, note: "Su $k$ es negativa.", contents: [chapter("1"), { ...chapter("2", "https://a.example/2"), parts: [chapter("2.1")] }, chapter("3")], ...rest }],
+  });
+  const built = (work: Source, parts: string[], also: Partial<Parameters<typeof withActivity>[2]> = {}) =>
+    sessionsOf({ ...withActivity(own, id, { resources: [{ edition, parts }], ...also }), works: new Map([...own.works, [work.id, work]]) });
+  const bookIn = (all: ReturnType<typeof built>) => bookOf(get(all.sessions, id)).books[0];
+
+  it("is said with the reading: its address, whether it is free, and its language", () => {
+    const book = bookIn(built(notes(), ["1", "3"]));
+    assert.deepEqual([book?.doors.map(({ url }) => url), book?.isFree, book?.language, book?.authors], [["https://a.example/"], true, "en", ["Ada Free"]]);
+  });
+
+  it("is that of the part that is read when it has its own, or the chapter that has it inside", () => {
+    const doors = (...parts: string[]) => bookIn(built(notes(), parts))?.doors.map(({ url, parts: opened }) => [url, opened.map(({ number }) => number)]);
+    assert.deepEqual([doors("2"), doors("2.1"), doors("1", "2", "3")], [
+      [["https://a.example/2", ["2"]]], [["https://a.example/2", ["2.1"]]], [["https://a.example/", ["1", "3"]], ["https://a.example/2", ["2"]]],
+    ]);
+  });
+
+  it("is not promised when the content does not have it", () => {
+    const { url: _url, access: _access, language: _language, ...rest } = notes().editions[0] ?? { id: "online" };
+    const book = bookIn(built({ ...notes(), editions: [{ ...rest, contents: [chapter("1")] }] }, ["1"]));
+    assert.deepEqual([book?.doors, book?.isFree, book?.language], [[], false, null]);
+  });
+
+  it("goes with what is optional and with the other way too", () => {
+    const [main] = own.activities.get(id)?.resources ?? [];
+    assert.ok(main !== undefined);
+    const session = get(built(notes(), [], { resources: [main, { edition, role: "supplementary", parts: ["2"], note: "Si querés." }, { edition, role: "alternative", parts: ["1"] }] }).sessions, id);
+    assert.deepEqual(session.after.optional.map(({ title, authors, doors, isFree, language, note }) => [title, authors, doors.map(({ url }) => url), isFree, language, note]), [["Free Notes", ["Ada Free"], ["https://a.example/2"], true, "en", "Si querés."]]);
+    assert.deepEqual(session.alternatives[0]?.reading.books[0]?.doors.map(({ url }) => url), ["https://a.example/"]);
+  });
+
+  it("says in which reading of the route each book appears for the first time, and none of this is in the index", () => {
+    const isNew = (name: string) => bookOf(get(sessionsOf(own).sessions, name)).books.map(({ isFirst }) => isFirst);
+    assert.deepEqual(["physics.atoms-in-motion", "physics.basic-physics", "physics.motion", "math.derivative", "math.series"].map(isNew), [[true], [false], [false], [true], [false]]);
+    const { programs } = built(notes(), ["1"]);
+    assert.ok(!JSON.stringify(programs).includes("a.example"));
+  });
+
+  it("is said in words, and only what is known", () => {
+    const { how, open, who } = texts.libro;
+    assert.deepEqual([{ isFree: true, language: "en" }, { isFree: true, language: "es" }, { isFree: false, language: "en" }, { isFree: false, language: null }].map(how), ["gratis, en inglés", "gratis", "en inglés", ""]);
+    assert.deepEqual([open("", ""), open("Cline", ""), open("", "capítulo 2"), open("Cline", "capítulo 2")], ["Abrir el libro", "Abrir Cline", "Abrir capítulo 2", "Abrir Cline, capítulo 2"]);
+    assert.deepEqual([who("Mechanics", ["A. Uno", "B. Dos"]), who("Mechanics", [])], ["Mechanics, de A. Uno y B. Dos", "Mechanics"]);
   });
 });
 
@@ -267,7 +386,6 @@ describe("a book with another layout", () => {
     });
     const ids = (of: StudySession, at: number) => askedAt(of, bookOf(of), at).map(({ reference }) => reference.split("/").at(-1));
     assert.deepEqual(ids(session, 0), ["one", "two"]);
-    const hamilton = get(sessions, id);
     const leaf = (page: number) => bookOf(hamilton).leaves.findIndex((each) => each.page === page);
     assert.deepEqual([34, 40, 44].map((page) => ids(hamilton, leaf(page))), [["knows-the-end"], ["any-force"], ["independent-variations"]]);
     const first = get(sessions, v("functionals-and-first-variation"));
@@ -306,7 +424,7 @@ describe("figures", () => {
     ]);
     assert.equal(get(sessions, v("symmetries-and-energy")).prompts.try[0]?.figure, null);
     assert.deepEqual(warnings.map((warning) => /figure "([^"]+)"/.exec(warning)?.[1]).sort(), ["shifted-skate", "surface-between-rings", "turning-wire", "zigzag"]);
-    assert.match(warnings[0] ?? "", /^variational\.functionals-and-first-variation, prompt "zigzag": there is no figure "zigzag"/);
+    assert.match(warnings.find((warning) => warning.includes("zigzag")) ?? "", /^variational\.functionals-and-first-variation, prompt "zigzag": there is no figure "zigzag"/);
   });
 
   it("are drawn only with something to try: with any other question the build says that they are left out", () => {

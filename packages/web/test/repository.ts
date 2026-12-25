@@ -2,6 +2,9 @@ import { fileURLToPath } from "node:url";
 import { loadContentDirectory, type Activity, type Content } from "academic-content";
 import { buildPrograms, type Built } from "../build/build-program.ts";
 
+/** The content of the tests: small, so that writing the real one breaks none of them. */
+export const OWN = "packages/web/test/content";
+
 /** The content of a directory of this repository, as the application receives it. */
 export async function contentOf(directory: string): Promise<Content> {
   const result = await loadContentDirectory(fileURLToPath(new URL(`../../../${directory}`, import.meta.url)));

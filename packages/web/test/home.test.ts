@@ -7,7 +7,7 @@ import { followingOf, itemsOf, MARKS, nowOf, stepsOf, stepsOfStage } from "../sr
 import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
 import { advanceStudies, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Program, Step } from "../src/study/study-session.ts";
-import { contentOf, get, sessionsOf } from "./repository.ts";
+import { contentOf, get, OWN, sessionsOf } from "./repository.ts";
 
 let programs: Program[];
 /** Every step of the program, and those of the model unit, which are of the second stage. */
@@ -16,7 +16,7 @@ let steps: Step[];
 let hamilton: Step;
 let noether: Step;
 before(async () => {
-  programs = sessionsOf(await contentOf("content")).programs;
+  programs = sessionsOf(await contentOf(OWN)).programs;
   route = stepsOf(programs);
   steps = route.filter(({ activity }) => activity.startsWith("variational."));
   const byActivity = new Map(steps.map((step) => [step.activity, step]));

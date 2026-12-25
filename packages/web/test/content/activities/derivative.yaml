@@ -1,0 +1,6 @@
+format: 1
+kind: activity
+id: math.derivative
+type: reading
+title: La derivada
+resources: [{ edition: apostol-calculus-1/second, parts: [ch04-s1, ch04-s2] }]

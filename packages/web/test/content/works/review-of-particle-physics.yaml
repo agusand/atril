@@ -1,0 +1,7 @@
+format: 1
+kind: work
+id: review-of-particle-physics
+type: book
+title: Review of Particle Physics
+authors: [Particle Data Group]
+editions: [{ id: reviews-2026 }]

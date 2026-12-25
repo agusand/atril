@@ -79,7 +79,7 @@ const saved = (tab: Awaited<ReturnType<Desk["tab"]>>): Promise<void> => until("e
 
 describe("what is saved of a problem and of a light reading, with the real service", () => {
   it("is there in any device: the hints, what came out, how it went, that the solution was seen, and its state", async (t) => {
-    const place = await desk(t, programs);
+    const place = await desk(t, programs, { content: "content" });
     const tab = await place.tab(browser());
     for (const event of [{ type: "hint" }, { type: "write", about: reference, text: "Me dieron 230 km" }, { type: "hint" }, { type: "open", about: reference }, { type: "judge", judgement: "review" }] as const) tab.record(water, event);
     await saved(tab);
@@ -94,7 +94,7 @@ describe("what is saved of a problem and of a light reading, with the real servi
   });
 
   it("begins again without losing what was written, and can be left for later without having begun", async (t) => {
-    const place = await desk(t, programs);
+    const place = await desk(t, programs, { content: "content" });
     const tab = await place.tab(browser());
     tab.record(water, { type: "mark", closed: "halfway" });
     await saved(tab);
@@ -111,7 +111,7 @@ describe("what is saved of a problem and of a light reading, with the real servi
   });
 
   it("keeps the texts of a problem written in two places at once, and calls by its name what waits", async (t) => {
-    const place = await desk(t, programs);
+    const place = await desk(t, programs, { content: "content" });
     const [one, two] = [await place.tab(browser()), await place.tab(browser())];
     one.record(water, { type: "write", about: reference, text: "una" });
     two.record(water, { type: "write", about: reference, text: "otra" });
@@ -123,7 +123,7 @@ describe("what is saved of a problem and of a light reading, with the real servi
   });
 
   it("marks a reading as read, with its chapters and never as understood; as known, without them; and as pending, taking back what the mark said", async (t) => {
-    const place = await desk(t, programs);
+    const place = await desk(t, programs, { content: "content" });
     const tab = await place.tab(browser());
     const step = (name: string) => {
       const found = stepsOf(programs).find(({ activity }) => activity === name);
@@ -150,7 +150,7 @@ describe("what is saved of a problem and of a light reading, with the real servi
   });
 
   it("goes back to where it was in an older study only what the study does not have", async (t) => {
-    const place = await desk(t, programs);
+    const place = await desk(t, programs, { content: "content" });
     const tab = await place.tab(browser());
     await place.stop();
     place.remember();

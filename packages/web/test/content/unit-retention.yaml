@@ -1,0 +1,7 @@
+format: 1
+kind: evaluation
+id: variational.unit-retention
+title: Unas semanas después
+purpose: retention
+questions:
+  - { id: skeleton-of-euler, type: conceptual, prompt: ¿Cómo se llega a la ecuación de Euler?, answer: { expected: En cinco pasos. } }

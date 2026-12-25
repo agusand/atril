@@ -1,0 +1,15 @@
+format: 1
+kind: work
+id: marsden-tromba-vector-calculus
+type: book
+title: Cálculo Vectorial
+authors: [Jerrold E. Marsden, Anthony J. Tromba]
+editions:
+  - id: any
+    contentsVerification: { status: unverified, note: Nadie lo miró. }
+    contents:
+      - { id: ch04-s3, type: section, number: "4.3" }
+      - { id: ch04-s4, type: section, number: "4.4" }
+      - { id: ch07, type: chapter, number: "7" }
+      - { id: ch08, type: chapter, number: "8" }
+      - { id: appendix-b, type: appendix, number: apéndice B }

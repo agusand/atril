@@ -2,24 +2,28 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import type { Content } from "academic-content";
 import { renderBlock, renderInline } from "../build/markdown.ts";
+import { nameOfReading } from "../src/shell/places.ts";
 import { sayParts } from "../src/study/parts.ts";
 import { booksInOrder, eventOfMark, MARKS, isLight, marksFor, phaseOf, problemsOf, stepsOf, stepsOfStage } from "../src/study/route.ts";
 import { advanceStudies, sessionOf, type Studies } from "../src/study/studies.ts";
-import type { Phase, Program, Stage, Step } from "../src/study/study-session.ts";
-import { contentOf, get, sessionsOf, withActivity } from "./repository.ts";
+import type { PartName, Phase, Program, Stage, Step } from "../src/study/study-session.ts";
+import { contentOf, get, OWN, sessionsOf, withActivity } from "./repository.ts";
 
 const PROGRAM = "physics-mathematics";
 let content: Content;
 let program: Program;
 let first: Stage;
+/** The program of the tests, and its stage whose readings ask things. */
+let own: Program;
 let unit: Stage;
 const step = (id: string, from = program): Step => get(new Map(stepsOf([from]).map((each) => [each.activity, each])), id);
 before(async () => {
   content = await contentOf("content");
   const [built] = sessionsOf(content).programs;
-  const [one, two] = built?.stages ?? [];
-  assert.ok(built !== undefined && one !== undefined && two !== undefined);
-  [program, first, unit] = [built, one, two];
+  const [small] = sessionsOf(await contentOf(OWN)).programs;
+  const [one, two] = [built?.stages[0], small?.stages[1]];
+  assert.ok(built !== undefined && small !== undefined && one !== undefined && two !== undefined);
+  [program, first, own, unit] = [built, one, small, two];
 });
 
 describe("the route of a program", () => {
@@ -49,8 +53,7 @@ describe("the route of a program", () => {
     const problems = problemsOf([program]);
     for (const { closing } of first.phases) assert.ok(problems.some(({ exercise }) => exercise === closing));
     // A stage whose steps have no phases is a single stretch without a name.
-    assert.deepEqual(unit.phases.map(({ id, title, steps, closing }) => [id, title, steps.length, closing]), [[null, "", 8, null]]);
-    assert.deepEqual(stepsOfStage(first).map(({ place }) => place.position), stepsOfStage(first).map((_, i) => i + 1));
+    assert.deepEqual(unit.phases.map(({ id, title, steps, closing }) => [id, title, steps.length, closing]), [[null, "", 5, null]]);
     assert.equal(phaseOf(program, step("math.derivative"))?.id, "describing-motion");
   });
 
@@ -65,7 +68,7 @@ describe("the route of a program", () => {
   });
 
   it("calls each book as one says it, and tells apart those of the same author", () => {
-    const names = new Map(program.stages.flatMap(({ works }) => works.map(({ book, short }) => [book, short] as const)));
+    const names = new Map(own.stages.flatMap(({ works }) => works.map(({ book, short }) => [book, short] as const)));
     assert.deepEqual(["feynman-lectures-2_english", "olver-pdes_springer-2014", "lee-smooth-manifolds_second", "review-of-particle-physics_reviews-2026"].map((id) => names.get(id)), ["Feynman II", "Olver", "Lee, Introduction to Smooth Manifolds", "Particle Data Group"]);
     assert.equal(new Set(names.values()).size, names.size);
   });
@@ -86,17 +89,16 @@ describe("the route of a program", () => {
   });
 
   it("of a stage that is only planned gives its works in order, with their chapters and what can be skipped", () => {
-    const fields = program.stages.find(({ id }) => id === "fields-and-fourier");
+    const fields = own.stages.find(({ id }) => id === "fields-and-fourier");
     assert.deepEqual([fields?.phases, fields?.works.map(({ title, parts }) => [title, sayParts(parts)])], [[], [
-      ["Cálculo Vectorial", "secciones 4.3 y 4.4, capítulos 7 y 8"], ["Introduction to Electrodynamics", "capítulos 1 a 3"], ["Introduction to PDEs", "capítulos 1 a 4"],
-      ["Introduction to Electrodynamics", "capítulos 4 a 7"], ["The Feynman Lectures on Physics, Volume II", "capítulos 15 y 19"], ["Introduction to PDEs", "capítulos 6 y 7"],
+      ["Cálculo Vectorial", "secciones 4.3 y 4.4, capítulos 7 y 8"], ["Introduction to Electrodynamics", "capítulos 1 a 3"], ["Introduction to PDEs", "capítulos 1 a 3"],
+      ["Introduction to Electrodynamics", "capítulos 4 y 5"], ["The Feynman Lectures on Physics, Volume II", "capítulos 15 y 19"], ["Optics", ""],
     ]]);
     const olver = fields?.works[2];
     assert.deepEqual(olver?.remarks.map(({ kind, parts, note }) => [kind, sayParts(parts), note]), [["skippable", "capítulos 1 y 2", "Alcanza con una lectura rápida."]]);
     // Nobody confirmed the numbers of the first one; those of the second one were checked in its index.
     assert.deepEqual(fields?.works.slice(0, 2).map(({ isChecked }) => isChecked), [false, true]);
-    const optics = program.stages.find(({ id }) => id === "electrodynamics-and-optics");
-    assert.deepEqual(optics?.works.filter(({ isToConsult }) => isToConsult).map(({ title }) => title), ["Optics"]);
+    assert.deepEqual(fields?.works.filter(({ isToConsult }) => isToConsult).map(({ title }) => title), ["Optics"]);
   });
 
   it("shows a phase that is only planned, without readings", () => {
@@ -148,10 +150,20 @@ describe("the marks of a reading", () => {
 });
 
 it("chapters and sections are said by their name, with those that follow each other shortened", () => {
-  const part = (type: "chapter" | "section" | "lecture", number: string, title = "") => ({ type, number, title });
+  const part = (type: PartName["type"], number: string, title = "") => ({ type, number, title });
   assert.deepEqual([
     sayParts([part("chapter", "7")]), sayParts([part("section", "4.1"), part("section", "4.2"), part("section", "4.3"), part("section", "4.10")]),
     sayParts([part("chapter", "2"), part("section", "3.1"), part("section", "3.2")]), sayParts([part("section", "", "lexer.js")]), sayParts([]),
     sayParts(["1", "2", "3", "4", "7", "8"].map((number) => part("lecture", number))),
   ], ["capítulo 7", "secciones 4.1 a 4.3 y 4.10", "capítulo 2, secciones 3.1 y 3.2", "sección lexer.js", "", "lecciones 1 a 4, 7 y 8"]);
+});
+
+it("an appendix is called so, and what its book already calls by a word is said as it is", async () => {
+  const { programs: some } = sessionsOf(withActivity(await contentOf(OWN), "math.series", { resources: [{ edition: "marsden-tromba-vector-calculus/any", parts: ["ch04-s3", "ch04-s4", "appendix-b"] }] }));
+  assert.equal(nameOfReading(step("math.series", some[0])), "Marsden, secciones 4.3 y 4.4, apéndice B");
+  const part = (type: PartName["type"], number: string) => ({ type, number, title: "" });
+  assert.deepEqual([
+    sayParts([part("appendix", "apéndice B")]), sayParts([part("appendix", "8.A"), part("appendix", "8.B")]), sayParts([part("section", "ejemplo 15.15")]),
+    sayParts([part("section", "38"), part("appendix", "apéndice A"), part("section", "39")]), sayParts([part("section", "10.4"), part("section", "ejemplo 10.3.8")]),
+  ], ["apéndice B", "apéndices 8.A y 8.B", "ejemplo 15.15", "sección 38, apéndice A, sección 39", "sección 10.4, ejemplo 10.3.8"]);
 });

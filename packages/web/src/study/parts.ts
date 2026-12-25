@@ -1,16 +1,22 @@
 import type { PartName } from "./study-session.ts";
 
 const list = new Intl.ListFormat("es", { type: "conjunction" });
-const names = { chapter: ["capítulo", "capítulos"], section: ["sección", "secciones"], lecture: ["lección", "lecciones"] } as const;
+const names = { chapter: ["capítulo", "capítulos"], section: ["sección", "secciones"], lecture: ["lección", "lecciones"], appendix: ["apéndice", "apéndices"] } as const;
+/** Whether what the book prints already says what it is: "apéndice B", "ejemplo 15.15". */
+const isNamed = ({ number }: PartName): boolean => /^\p{Ll}+ /u.test(number);
 
-/** Chapters, sections and lectures as one says them, with those that follow each other shortened: "capítulos 1 a 3", "secciones 4 y 6 a 8". */
+/** Chapters, sections, lectures and appendices as one says them, with those that follow each other shortened: "capítulos 1 a 3", "secciones 4 y 6 a 8". */
 export function sayParts(parts: readonly PartName[]): string {
-  const runs = runsOf(parts, (before, part) => before.type === part.type);
+  const runs = runsOf(parts, (before, part) => before.type === part.type && isNamed(before) === isNamed(part));
   return runs.map((same) => {
-    const said = runsOf(same, (before, part) => follows(before.number, part.number))
-      .flatMap((run) => (run.length > 2 ? [`${run[0]?.number} a ${run.at(-1)?.number}`] : run.map(({ number, title }) => number || title)));
-    return `${names[same[0]?.type ?? "section"][same.length === 1 ? 0 : 1]} ${list.format(said)}`;
+    const said = sayInOrder(same.map(({ number, title }) => number || title));
+    return same.some(isNamed) ? said : `${names[same[0]?.type ?? "section"][same.length === 1 ? 0 : 1]} ${said}`;
   }).join(", ");
+}
+
+/** Numbers of parts or of pages: "1, 4 y 6 a 8". */
+export function sayInOrder(numbers: readonly string[]): string {
+  return list.format(runsOf(numbers, follows).flatMap((run) => (run.length > 2 ? [`${run[0]} a ${run.at(-1)}`] : run)));
 }
 
 /** Cuts a list where something stops going with what comes before it. */

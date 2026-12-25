@@ -50,8 +50,12 @@ function whereIn({ id, route, alternativeRoutes = [] }: Program, about: string, 
 function ofReading(activity: Activity, about: string, recorded: ProgramStudy, { content }: Study): Partial<StudyContext> {
   const { title, objectives, summary, motivation, instructions, prompts = [], resources = [] } = activity;
   const used = resources.map((resource) => ({ ...resource, references: (resource.parts ?? []).map((part) => `part:${resource.edition}/${part}`) }));
-  const references = used.flatMap(({ edition, references: parts }) => (parts.length === 0 ? [`edition:${edition}`] : parts));
-  const titles = content.titlesOf(references);
+  const placesOf = (some: typeof used) => some.flatMap(({ edition, references: parts }) => (parts.length === 0 ? [`edition:${edition}`] : parts));
+  const references = placesOf(used);
+  const titles = content.titlesOf([...references, ...used.map(({ edition }) => `edition:${edition}`)]);
+  const said = (some: typeof used) => placesOf(some).map((reference) => titles.get(reference) ?? reference).join("; ");
+  // Another book for the same reading: the person goes with one of the two, and only they know with which.
+  const [main, others] = [used.filter(({ role }) => role !== "alternative"), used.filter(({ role }) => role === "alternative")];
   const { value, restartedAt } = recorded.activities.find(({ reference }) => reference === about) ?? { value: null, restartedAt: null };
   const parts = recorded.parts.filter(({ reference, value: read }) => read !== null && references.includes(reference));
   const pageOf = (read: (typeof parts)[number]["value"]) => (read !== null && "page" in read ? read.page : undefined);
@@ -64,8 +68,9 @@ function ofReading(activity: Activity, about: string, recorded: ProgramStudy, { 
   })];
   const asks = prompts.length === 0 ? [] : [`Lo que pregunta:\n${numbered(prompts.map(({ text }) => text.trim()))}`];
   return {
-    reading: title, chapter: references.map((reference) => titles.get(reference) ?? reference).join("; "), ...(page === undefined ? {} : { page }), progress: progress.join(" "),
-    lookFor: used.flatMap(({ attention = [] }) => attention.map(({ note, pages }) => (pages === undefined ? note : `Páginas ${pages.from} a ${pages.to}: ${note}`))),
+    reading: title, chapter: `${said(main)}${others.length === 0 ? "" : `. O, en su lugar, si va con ese libro: ${said(others)}`}`, ...(page === undefined ? {} : { page }), progress: progress.join(" "),
+    lookFor: used.flatMap(({ attention = [], role, edition }) => attention.map(({ note, pages }) =>
+      `${role === "alternative" ? `Si va con ${titles.get(`edition:${edition}`)}: ` : ""}${pages === undefined ? "" : `Páginas ${pages.from} a ${pages.to}: `}${note}`)),
     ...(objectives === undefined ? {} : { readingGoals: objectives }),
     textInView: paragraphs(summary, motivation, instructions, ...asks),
   };
@@ -92,17 +97,22 @@ function ofProblem({ title, statement, source, hints = [], solution }: Exercise,
 }
 
 /** A phase or the whole programme. */
-function ofRoute({ description, route }: Program, phase: Phase | undefined, recorded: ProgramStudy, { content }: Study): Partial<StudyContext> {
+function ofRoute({ description, route, alternativeRoutes = [] }: Program, phase: Phase | undefined, recorded: ProgramStudy, { content }: Study): Partial<StudyContext> {
   const statuses = new Map(recorded.activities.map(({ reference, value }) => [reference, value?.status]));
   const activities = phase === undefined ? [...statuses.keys()] : (phase.steps ?? []).map(({ activity }) => `activity:${activity}`);
   const titles = content.titlesOf(activities);
+  const steps = phase?.steps ?? [route, ...alternativeRoutes].flatMap((each) => each?.stages ?? []).flatMap((stage) => [...stage.steps ?? [], ...(stage.phases ?? []).flatMap((each) => each.steps ?? [])]);
+  const optional = new Set(steps.flatMap((step) => (step.optional === true ? [`activity:${step.activity}`] : [])));
+  // Without numbers: the plan has its own, and nobody calls a reading by its place here.
   const readings = activities.map((reference) => {
     const status = statuses.get(reference);
-    return `${titles.get(reference)}${status === undefined ? "" : ` (${statusNames[status]})`}`;
+    return `- ${titles.get(reference)}${status === undefined ? "" : ` (${statusNames[status]})`}${optional.has(reference) ? " (optativa)" : ""}`;
   });
-  const list = phase === undefined ? `Etapas:\n${numbered((route?.stages ?? []).map(({ title }) => title))}` : `Lecturas:\n${numbered(readings)}`;
+  const list = phase === undefined ? `Etapas:\n${numbered((route?.stages ?? []).map(({ title }) => title))}` : `Lecturas, en orden:\n${readings.join("\n")}`;
+  const count = (some: readonly string[]) => `${some.filter((reference) => statuses.get(reference) === "completed").length} de ${some.length}`;
+  const apart = activities.filter((reference) => optional.has(reference));
   return {
-    progress: `Lecturas completadas: ${activities.filter((reference) => statuses.get(reference) === "completed").length} de ${activities.length}.`,
+    progress: `Lecturas completadas: ${count(activities.filter((reference) => !optional.has(reference)))}.${apart.length === 0 ? "" : ` Optativas: ${count(apart)}.`}`,
     textInView: paragraphs(phase === undefined ? description : phase.outcome, list),
   };
 }

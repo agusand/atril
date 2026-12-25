@@ -1,0 +1,6 @@
+format: 1
+kind: activity
+id: physics.basic-physics
+type: reading
+title: Física básica
+resources: [{ edition: feynman-lectures-1/english, parts: [ch02] }]

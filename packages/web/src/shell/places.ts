@@ -1,5 +1,5 @@
-import { sayParts } from "../study/parts.ts";
-import type { Book, BookLayout, Notebook, Section, Span, Step } from "../study/study-session.ts";
+import { sayInOrder, sayParts } from "../study/parts.ts";
+import type { Book, BookLayout, Notebook, Remark, Section, Span, Step } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 
 /** What a place of the reading is called: its page, its section, or the piece of the text. */
@@ -31,6 +31,17 @@ export function pagesOf({ leaves, sections }: BookLayout, { from, to }: Span): s
   return first.page === last.page ? texts.page(first.page) : texts.pages(first.page, last.page);
 }
 
+/** Every page of a reading: "págs. 14 a 22 y 25". Nothing when nobody knows them all. */
+export function sayPages({ leaves }: BookLayout): string {
+  const pages = leaves.flatMap(({ page }) => (page === null ? [] : [String(page)]));
+  return pages.length < leaves.length ? "" : texts.somePages(pages.length, sayInOrder(pages));
+}
+
+/** Where a remark is, for whoever sees them all together. Nothing when the remark itself says it, or when it is about all of the reading. */
+export function placeOfRemark(layout: BookLayout, { section, from, to }: Remark): string {
+  return layout.leaves[from]?.page === null && (section !== null || from !== to) ? "" : pagesOf(layout, { from, to });
+}
+
 /** What one goes to read, as one says it: "Feynman I, capítulo 12". What has no book is called by its title. */
 export function nameOfReading({ reading, title }: Pick<Step, "reading" | "title">): string {
   return reading?.kind === "book" ? reading.books.map(({ short }, i) => `${short}, ${sayParts(partsOf(reading, i))}`).join("; ") : title;
@@ -45,6 +56,19 @@ export function nameOf(subject: Notebook): string {
 export function mainBookOf({ reading }: Pick<Step, "reading">): { book: Book; where: string } | null {
   const book = reading?.kind === "book" ? reading.books[0] : undefined;
   return reading?.kind !== "book" || book === undefined ? null : { book, where: sayParts(partsOf(reading, 0)) };
+}
+
+/** The author, which is enough to know which book it is where its title is near: "Tong" and not "Tong, Classical Dynamics". */
+export const authorOf = (short: string): string => short.split(", ")[0] ?? short;
+
+/** The readings that begin with a book. */
+export function readingsOf(steps: readonly Step[], book: string): Step[] {
+  return steps.filter((step) => mainBookOf(step)?.book.id === book);
+}
+
+/** The readings that have a book among their main ones: one that is read with two is of both, as the study counts them. */
+export function readingsWith(steps: readonly Step[], book: string): Step[] {
+  return steps.filter(({ reading }) => reading?.kind === "book" && reading.books.some(({ id }) => id === book));
 }
 
 const partsOf = ({ sections }: BookLayout, book: number): readonly Section[] => sections.filter((section) => section.book === book);

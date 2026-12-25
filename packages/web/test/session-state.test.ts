@@ -6,7 +6,7 @@ import { stepsOf } from "../src/study/route.ts";
 import { advance, placesOf, startSession, type SessionEvent, type SessionState } from "../src/study/session-state.ts";
 import { advanceStudies, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Program, StudySession } from "../src/study/study-session.ts";
-import { contentOf, get, sessionsOf } from "./repository.ts";
+import { contentOf, get, OWN, sessionsOf } from "./repository.ts";
 
 const id = "variational.hamilton-principle";
 const free = `prompt:${id}/free-particle`;
@@ -17,7 +17,7 @@ let programs: Program[];
 let sessions: ReadonlyMap<string, StudySession>;
 let session: StudySession;
 before(async () => {
-  const built = sessionsOf(await contentOf("content"));
+  const built = sessionsOf(await contentOf(OWN));
   programs = built.programs;
   sessions = new Map([...built.sessions].filter(([activity]) => activity.startsWith("variational.")));
   session = get(sessions, id);

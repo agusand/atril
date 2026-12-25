@@ -5,12 +5,12 @@ import type { Away } from "../saving/copies-state.ts";
 import { subjectOfReference } from "../saving/translate.ts";
 import { useBench } from "../shell/bench.ts";
 import { Icon } from "../shell/Icon.tsx";
-import { nameOf, nameOfPlace, nameOfReading } from "../shell/places.ts";
+import { nameOf, nameOfPlace, nameOfReading, readingsWith } from "../shell/places.ts";
 import { Sign } from "../shell/Sign.tsx";
 import { addressOfBook, addressOfPart, addressOfProgram, MARKING, NOTES, STUDY } from "../study/address.ts";
 import { leftOpen } from "../study/home.ts";
-import { isPhaseClosed, itemsOf, itemsOfPhase, nowOf, numberOfPhase, phaseOfSubject, problemsOf, statusOf, stepsOf } from "../study/route.ts";
-import { keyOf, referenceOf, sessionOf, type Studies } from "../study/studies.ts";
+import { countOf, isPhaseClosed, itemsOf, itemsOfPhase, nowOf, numberOfPhase, phaseOfSubject, problemsOf, statusOf, stepsOf } from "../study/route.ts";
+import { keyOf, progressOf, referenceOf, sessionOf, type Studies } from "../study/studies.ts";
 import { bookOfEdition } from "../study/shelves.ts";
 import type { Notebook, Program, Subject } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
@@ -128,9 +128,10 @@ function Figures({ summary: { programs: counted, doubts } }: { summary: Summary 
         <h3><b>{read}</b> {words.reads(read)}{skipped > 0 && <span className="faint">{words.skipped(skipped)}</span>}</h3>
         <ul className="by-book">{counted.flatMap(({ id, books }) => books.map(({ edition, written, completed }) => {
           const book = bookOfEdition(library, edition);
-          return book !== undefined && (
+          const own = programs.find((program) => program.id === id);
+          return book !== undefined && own !== undefined && (
             <li key={`${id} ${edition}`}><a {...to(addressOfBook(book.id))}>
-              <span>{book.short}</span><span className="faint">{words.ofBook(completed, written)}</span>
+              <span>{book.short}</span><span className="faint">{words.ofBook(countOf(readingsWith(stepsOf([own]), book.id), (step) => progressOf(step, studies) === "closed"))}</span>
               <span className="sticks" aria-hidden="true">{Array.from({ length: written }, (_, i) => <i key={i} data-read={i < completed || undefined} />)}</span>
             </a></li>
           );

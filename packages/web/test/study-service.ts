@@ -8,8 +8,8 @@ import { Keeper, type KeeperOptions } from "../src/saving/keeper.ts";
 import { serviceAt, type Ask } from "../src/saving/service.ts";
 import { Shelf, stampOf, type Paper, type Vault } from "../src/saving/shelf.ts";
 import type { Program } from "../src/study/study-session.ts";
+import { OWN } from "./repository.ts";
 
-const contentDirectory = fileURLToPath(new URL("../../../content", import.meta.url));
 /** The stand-in for Gentle Shell with which the tutor is tested: what is asked selects what it does. */
 const LAUNCHER = fileURLToPath(new URL("../../tutor/test/fake-launcher.ts", import.meta.url));
 
@@ -106,9 +106,13 @@ function fakeTutor(folder: string, { startMs, ...fault }: Fault): NonNullable<Se
   return { folder: join(folder, "engine"), engine: { launcher: LAUNCHER, provider: join(installed, "provider") }, ...(startMs === undefined ? {} : { limits: { startMs } }) };
 }
 
-/** The real service, on a free port and with a study of its own in the temporary folder. With a `tutor`, it has one, whose engine is a stand-in. */
-export async function desk(t: TestContext, programs: readonly Program[], { tutor }: { tutor?: Fault } = {}): Promise<Desk> {
+/**
+ * The real service, on a free port and with a study of its own in the temporary folder. `content` is the directory from which the programs
+ * were made. With a `tutor`, it has one, whose engine is a stand-in.
+ */
+export async function desk(t: TestContext, programs: readonly Program[], { tutor, content = OWN }: { tutor?: Fault; content?: string } = {}): Promise<Desk> {
   const folder = mkdtempSync(join(tmpdir(), "atril-web-"));
+  const contentDirectory = fileURLToPath(new URL(`../../../${content}`, import.meta.url));
   const options = {
     dataDirectory: join(folder, "study"), contentDirectory, webDirectory: folder, log: () => {}, ...(tutor === undefined ? {} : { tutor: fakeTutor(folder, tutor) }),
   };

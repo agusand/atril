@@ -1,15 +1,17 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
+import { readingsWith } from "../src/shell/places.ts";
 import { weeksOf } from "../src/study/dates.ts";
 import { actToResume } from "../src/study/home.ts";
 import { notesOf } from "../src/study/notes.ts";
-import { isPhaseClosed, itemsOf, MARKS, nowOf, phaseOfSubject, problemOf, stepsOf } from "../src/study/route.ts";
+import { countOf, isPhaseClosed, itemsOf, MARKS, nowOf, phaseOfSubject, problemOf, stepsOf } from "../src/study/route.ts";
 import { search, type Entry } from "../src/study/search.ts";
 import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
 import { advanceStudies, keyOf, progressOf, sessionOf, type Studies } from "../src/study/studies.ts";
 import type { Phase, Problem, Program, Step, Subject } from "../src/study/study-session.ts";
+import { texts } from "../src/texts.ts";
 import { wayBack } from "../src/study/undo.ts";
-import { contentOf, sessionsOf } from "./repository.ts";
+import { contentOf, OWN, sessionsOf, withActivity } from "./repository.ts";
 
 let program: Program;
 let phase: Phase;
@@ -20,7 +22,7 @@ const step = (id: string): Step => {
   return found;
 };
 before(async () => {
-  const [built] = sessionsOf(await contentOf("content")).programs;
+  const [built] = sessionsOf(await contentOf(OWN)).programs;
   const first = built?.stages[0]?.phases[0];
   assert.ok(built !== undefined && first !== undefined);
   [program, phase] = [built, first];
@@ -54,6 +56,37 @@ describe("what to do now", () => {
     // What is optional does not keep it open, and one whose problem is not written yet cannot be closed.
     const needed = phase.steps.filter(({ optional }) => !optional).reduce<Studies>((studies, each) => doing(each, studies, MARKS.known), doing(water, {}, { type: "mark", closed: "whole" }));
     assert.deepEqual([isPhaseClosed(program, phase, needed), isPhaseClosed(program, { ...phase, closing: null }, read)], [true, false]);
+  });
+});
+
+describe("how many readings are over", () => {
+  it("has the optional ones apart: nobody owes them, and they are in no other count", () => {
+    const [needed, optional] = [phase.steps.filter((each) => !each.optional), phase.steps.filter((each) => each.optional)];
+    const count = (...read: readonly Step[]) => countOf(phase.steps, (each) => read.includes(each));
+    assert.deepEqual([needed.length, optional.length], [3, 1]);
+    assert.deepEqual([count(), count(...needed), count(...optional)], [
+      { done: 0, all: 3, optional: { done: 0, all: 1 } }, { done: 3, all: 3, optional: { done: 0, all: 1 } }, { done: 0, all: 3, optional: { done: 1, all: 1 } },
+    ]);
+  });
+
+  it("are of each of their main books, as the study counts them: the second one too, and not the one of the other way", async () => {
+    const [atoms] = phase.steps;
+    assert.ok(atoms !== undefined);
+    const resources = [{ edition: "feynman-lectures-1/english", parts: ["ch01"] }, { edition: "hecht-optics/fifth" }, { edition: "olver-pdes/springer-2014", role: "alternative" as const }];
+    const steps = stepsOf(sessionsOf(withActivity(await contentOf(OWN), atoms.activity, { resources })).programs);
+    const count = (book: string) => countOf(readingsWith(steps, book), ({ activity }) => activity === atoms.activity);
+    assert.deepEqual(count("hecht-optics_fifth"), { done: 1, all: 1, optional: { done: 0, all: 0 } });
+    assert.deepEqual(count("feynman-lectures-1_english"), { done: 1, all: 4, optional: { done: 0, all: 1 } });
+    assert.deepEqual(count("olver-pdes_springer-2014"), { done: 0, all: 0, optional: { done: 0, all: 0 } });
+  });
+
+  it("is said so on every screen that counts them", () => {
+    const of = (done: number, all: number, optionalDone: number, optionalAll: number) => ({ done, all, optional: { done: optionalDone, all: optionalAll } });
+    assert.deepEqual([of(2, 8, 0, 0), of(2, 8, 0, 4), of(8, 8, 1, 4), of(0, 1, 0, 1), of(0, 0, 1, 3)].map(texts.programa.readings),
+      ["2 de 8 lecturas", "2 de 8 lecturas y 4 optativas", "8 de 8 lecturas y 1 de 4 optativas", "0 de 1 lectura y 1 optativa", "1 de 3 lecturas optativas"]);
+    assert.deepEqual([of(2, 8, 0, 4), of(0, 8, 0, 4), of(0, 8, 1, 4), of(0, 0, 1, 3)].map(texts.inicio.ofBook), ["2 de 8 y 4 optativas", "Sin empezar", "0 de 8 y 1 de 4 optativas", "1 de 3 optativas"]);
+    assert.deepEqual([of(6, 8, 0, 0), of(7, 8, 0, 4), of(8, 8, 3, 4), of(8, 8, 4, 4)].map(texts.estudio.left),
+      ["Faltan 2 lecturas.", "Falta 1 lectura. Hay además 4 optativas.", "Ya están todas las lecturas. Hay además 1 optativa.", "Ya están todas las lecturas."]);
   });
 });
 

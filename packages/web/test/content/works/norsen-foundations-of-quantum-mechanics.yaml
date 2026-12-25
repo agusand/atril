@@ -1,0 +1,7 @@
+format: 1
+kind: work
+id: norsen-foundations-of-quantum-mechanics
+type: book
+title: Foundations of Quantum Mechanics
+authors: [Travis Norsen]
+editions: [{ id: springer-2017 }]

@@ -2,7 +2,7 @@ import type { Content, Stage as SourceStage } from "academic-content";
 import { bookIdOf } from "../src/study/shelves.ts";
 import type { Phase, Program, Stage, StageKind, StudySession, WholeProblem, Work } from "../src/study/study-session.ts";
 import { buildProblem, problemOfWhole } from "./build-problem.ts";
-import { buildSession, stepOfSession } from "./build-session.ts";
+import { buildSession, stepOfSession, type Surroundings } from "./build-session.ts";
 import { editionOf, isNumberChecked, nameOfPart, partOf, shortNameOf } from "./catalogue.ts";
 import { renderBlock, renderInline } from "./markdown.ts";
 
@@ -19,7 +19,8 @@ export function buildPrograms(content: Content, warn: (message: string) => void)
     const stages = source.route?.stages ?? [];
     const route = stages.flatMap((stage) => stretchesOf(stage).flatMap(({ steps = [] }) => steps.map(({ activity }) => activity)));
     const steps = new Set(route);
-    const phases = new Map(stages.map((stage) => [stage.id, phasesOf(content, source, stage, steps, warn)]));
+    const met = new Set<string>();
+    const phases = new Map(stages.map((stage) => [stage.id, phasesOf(content, source, stage, { steps, met, warn })]));
     for (const session of [...phases.values()].flatMap((all) => all.flatMap((phase) => phase.sessions))) if (!sessions.has(session.activity)) sessions.set(session.activity, session);
     const closings = stages.flatMap((stage) => stretchesOf(stage).flatMap(({ closing }) => closing ?? []));
     const own = [...new Set([...closings, ...route.flatMap((id) => content.activities.get(id)?.exercises ?? [])])];
@@ -60,17 +61,16 @@ function stretchesOf({ phases = [], steps }: SourceStage): Stretch[] {
   return steps === undefined ? phases : [{ id: null, title: "", steps }];
 }
 
-function phasesOf(content: Content, program: SourceProgram, stage: SourceStage, steps: ReadonlySet<string>, warn: (message: string) => void): (Omit<Phase, "steps"> & { sessions: StudySession[] })[] {
-  const stretches = stretchesOf(stage);
-  const total = stretches.flatMap((each) => each.steps ?? []).length;
-  let position = 0;
-  return stretches.map(({ id, title, outcome = "", objectives = [], steps: read = [], closing = null }) => ({
+function phasesOf(content: Content, program: SourceProgram, stage: SourceStage, around: Pick<Surroundings, "steps" | "warn"> & { met: Set<string> }): (Omit<Phase, "steps"> & { sessions: StudySession[] })[] {
+  return stretchesOf(stage).map(({ id, title, outcome = "", objectives = [], steps: read = [], closing = null }) => ({
     id, title, outcome: renderInline(outcome), objectives: objectives.map(renderInline), closing,
     sessions: read.map(({ activity: name, optional = false, note = "" }) => {
       const activity = content.activities.get(name);
       if (activity === undefined) throw new Error(`The program "${program.id}" has a step "${name}" that does not exist.`);
-      position++;
-      return buildSession(content, activity, { place: { stage: stage.title, position, steps: total }, optional, note: renderInline(note), steps, warn });
+      const session = buildSession(content, activity, { ...around, optional, note: renderInline(note) });
+      // What is only for whoever wants more is not a reading of the route.
+      for (const { edition, role = "core" } of activity.resources ?? []) if (role === "core" || role === "alternative") around.met.add(edition);
+      return session;
     }),
   }));
 }

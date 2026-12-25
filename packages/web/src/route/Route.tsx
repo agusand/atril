@@ -2,15 +2,17 @@ import { useEffect, useRef, useState, type JSX, type RefObject } from "react";
 import { NotesOf } from "../notes/NotesOf.tsx";
 import { useBench } from "../shell/bench.ts";
 import { Folding } from "../shell/Fold.tsx";
+import { BookDoor } from "../shell/Books.tsx";
 import { Icon } from "../shell/Icon.tsx";
 import { Objectives } from "../shell/Objectives.tsx";
 import { Rich } from "../shell/Rich.tsx";
 import { Button } from "../shell/Tool.tsx";
 import { addressOfBook, addressOfPart } from "../study/address.ts";
 import { sayParts } from "../study/parts.ts";
-import { isPhaseClosed, MARKS, notebookOf, numberOfPhase, phaseOfSubject, problemsEndedBy, stepsOf, stepsOfStage } from "../study/route.ts";
+import { countOf, isPhaseClosed, MARKS, notebookOf, numberOfPhase, phaseOfSubject, problemsEndedBy, stepsOf, stepsOfStage } from "../study/route.ts";
 import { isOpen } from "../study/studies.ts";
-import { stageKinds, type Phase, type Stage, type Step, type Work } from "../study/study-session.ts";
+import { isOwned, neededBy } from "../study/shelves.ts";
+import { stageKinds, type LibraryBook, type Phase, type Stage, type Step, type Work } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { Box, Readings, type Choosing } from "./Readings.tsx";
 
@@ -100,12 +102,13 @@ interface RowProps { unfolded: ReadonlySet<string>; onToggle: (id: string) => vo
 
 function StageRow({ stage, ...row }: { stage: Stage } & RowProps): JSX.Element {
   const { program, view: { studies }, to } = useBench();
-  const { id, number, title, about, purpose, why, leadsTo, phases, works } = stage;
+  const { id, number, title, about, purpose, why, leadsTo, phases } = stage;
+  const works = neededBy(stage);
   const isUnfolded = row.unfolded.has(id);
   const steps = stepsOfStage(stage);
   const named = phases.filter((phase) => phase.id !== null);
   const next = leadsTo.flatMap((each) => program.stages.find((other) => other.id === each) ?? []);
-  const datum = steps.length === 0 ? words.planned : named.length === 0 ? words.readings(steps.filter((step) => !isOpen(step, studies)).length, steps.length)
+  const datum = steps.length === 0 ? words.planned : named.length === 0 ? words.readings(countOf(steps, (step) => !isOpen(step, studies)))
     : words.closedPhases(named.filter((phase) => isPhaseClosed(program, phase, studies)).length, named.length);
   return (
     <li data-part={id}>
@@ -129,7 +132,7 @@ function StageRow({ stage, ...row }: { stage: Stage } & RowProps): JSX.Element {
 
 /** What is planned to be read, in order. */
 function Works({ works }: { works: readonly Work[] }): JSX.Element {
-  const { to } = useBench();
+  const { to, library } = useBench();
   return (
     <>
       <h3>{words.reading}</h3>
@@ -141,6 +144,7 @@ function Works({ works }: { works: readonly Work[] }): JSX.Element {
             {note !== "" && <Rich as="p" className="faint" html={note} />}
             {isToConsult && <p className="faint">{words.toConsult}</p>}
             {remarks.map((remark, n) => <p key={n} className="faint">{words.remarks[remark.kind]} {sayParts(remark.parts)}. <Rich as="span" html={remark.note} /></p>)}
+            <Having book={library.find(({ id }) => id === book)} isOwned={isOwned(library, book)} />
             {!isChecked && <p className="faint">{words.unsure}</p>}
             {doubt !== "" && <Rich as="p" className="faint" html={doubt} />}
           </div>
@@ -150,17 +154,26 @@ function Works({ works }: { works: readonly Work[] }): JSX.Element {
   );
 }
 
+/** Whether the person has a book that a stage needs or, if not, where it opens. */
+function Having({ book, isOwned: isOwn }: { book: LibraryBook | undefined; isOwned: boolean }): JSX.Element | null {
+  if (book === undefined) return null;
+  if (isOwn) return <p className="faint">{texts.biblioteca.own}.</p>;
+  if (book.url !== null) return <p className="actions"><BookDoor url={book.url} how={book} /></p>;
+  return <p className="faint">{book.own === null ? texts.libro.missing : texts.biblioteca.maybeOwn}.</p>;
+}
+
 function PhaseRow({ phase, id, unfolded, onToggle, choosing }: { phase: Phase; id: string } & RowProps): JSX.Element {
   const { program, view: { studies }, now } = useBench();
   const isUnfolded = unfolded.has(id);
   const number = numberOfPhase(program, phase);
   const name = texts.shell.phase(number);
   const pending = phase.steps.filter((step) => isOpen(step, studies));
+  const count = countOf(phase.steps, (step) => !isOpen(step, studies));
   const isHere = now !== null && phaseOfSubject(program, now) === phase;
   const notebook = notebookOf(program, phase);
   const last = phase.steps.at(-1);
   const datum = phase.steps.length === 0 ? words.planned : isPhaseClosed(program, phase, studies) ? words.closed
-    : pending.length > 0 ? words.readings(phase.steps.length - pending.length, phase.steps.length) : words.missingProblem;
+    : count.done < count.all ? words.readings(count) : words.missingProblem;
   return (
     <div className="phase" data-part={id}>
       <div className="row-with-box">

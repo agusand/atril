@@ -4,7 +4,7 @@ import { Icon } from "../shell/Icon.tsx";
 import { nameOfReading } from "../shell/places.ts";
 import { Sign } from "../shell/Sign.tsx";
 import { addressOfPart } from "../study/address.ts";
-import { booksInOrder, isBehind, itemsOfPhase, numberOfPhase, phaseOfSubject, statusOf, stepsOfStage } from "../study/route.ts";
+import { booksInOrder, countOf, isBehind, itemsOfPhase, numberOfPhase, phaseOfSubject, statusOf, stepsOfStage } from "../study/route.ts";
 import type { Subject } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 
@@ -23,7 +23,7 @@ export function Following({ subject }: { subject: Subject }): JSX.Element | null
   const named = stage.phases.filter(({ id }) => id !== null);
   const number = numberOfPhase(program, phase);
   const coming = named[number];
-  const left = phase.steps.filter((step) => !isBehind(step, studies)).length;
+  const count = countOf(phase.steps, (step) => isBehind(step, studies));
   return (
     <aside className="following" aria-label={words.following}>
       <p className="faint">{phase.id === null ? texts.biblioteca.kindOf[stage.kind](stage.number) : words.phaseOf(number, named.length)}</p>
@@ -40,7 +40,7 @@ export function Following({ subject }: { subject: Subject }): JSX.Element | null
           </li>
         );
       })}</ol>
-      <p className="faint">{words.left(left)}{coming !== undefined && words.then(`${texts.shell.phase(number + 1).toLowerCase()}, ${coming.title}`)}</p>
+      <p className="faint">{words.left(count)}{coming !== undefined && words.then(`${texts.shell.phase(number + 1).toLowerCase()}, ${coming.title}`)}</p>
     </aside>
   );
 }

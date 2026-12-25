@@ -1,0 +1,7 @@
+format: 1
+kind: work
+id: feynman-lectures-2
+type: book
+title: The Feynman Lectures on Physics, Volume II
+authors: [Richard P. Feynman]
+editions: [{ id: english, contents: [{ id: ch15, type: chapter, number: "15" }, { id: ch19, type: chapter, number: "19" }] }]

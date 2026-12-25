@@ -1,0 +1,6 @@
+format: 1
+kind: evaluation
+id: variational.unit-oral
+title: La conversación
+questions:
+  - { id: stationary, type: conceptual, prompt: ¿Qué quiere decir estacionaria?, answer: { expected: Que no cambia a primer orden. } }

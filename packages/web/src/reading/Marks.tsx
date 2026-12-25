@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { Fragment, type JSX, type ReactNode } from "react";
 import { useBench } from "../shell/bench.ts";
 import { nameOfReading } from "../shell/places.ts";
 import { Button } from "../shell/Tool.tsx";
@@ -11,16 +11,16 @@ const icons = { read: "check", known: "skip", pending: "undo" } as const satisfi
 /** The letters that do the same, where one sees what they mark. */
 export const markKeys = { read: "L", known: "S", pending: undefined } as const satisfies Record<Mark, string | undefined>;
 
-/** What the person can say of a reading. `main` is whether the first one is the main action of the screen. */
-export function Marks({ step, isMain = false, onMarked }: { step: Step; isMain?: boolean; onMarked?: ((mark: Mark) => void) | undefined }): JSX.Element {
+/** What the person can say of a reading. `isMain` is whether the first one is the main action of the screen, and `children` goes after it. */
+export function Marks({ step, isMain = false, children, onMarked }: { step: Step; isMain?: boolean; children?: ReactNode; onMarked?: ((mark: Mark) => void) | undefined }): JSX.Element {
   const { view, say } = useBench();
   return (
     <>{marksFor(step, view.studies).map((mark, i) => (
       // The button that was pressed becomes the one that takes it back, so the focus stays.
-      <Button key={i} kind={isMain && mark === "read" ? "main" : "plain"} icon={icons[mark]} {...(markKeys[mark] === undefined ? {} : { keys: markKeys[mark] })}
+      <Fragment key={i}><Button kind={isMain && mark === "read" ? "main" : "plain"} icon={icons[mark]} {...(markKeys[mark] === undefined ? {} : { keys: markKeys[mark] })}
         onClick={() => { say(texts.marked[mark](nameOfReading(step)), [{ subject: step, event: eventOfMark(mark, step, view.studies) }]); onMarked?.(mark); }}>
         {mark === "known" && step.optional ? texts.leaveOut : texts.marks[mark]}
-      </Button>
+      </Button>{i === 0 && children}</Fragment>
     ))}</>
   );
 }

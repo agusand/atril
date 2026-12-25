@@ -4,10 +4,10 @@ import { apply, nothingRecorded, type Fact, type Records } from "../src/saving/r
 import { deskOf, factsOf, sessionFrom } from "../src/saving/translate.ts";
 import { advance, type SessionEvent } from "../src/study/session-state.ts";
 import type { StudySession } from "../src/study/study-session.ts";
-import { contentOf, get, sessionsOf } from "./repository.ts";
+import { contentOf, get, OWN, sessionsOf } from "./repository.ts";
 
 let sessions: ReadonlyMap<string, StudySession>;
-before(async () => { ({ sessions } = sessionsOf(await contentOf("content"))); });
+before(async () => { ({ sessions } = sessionsOf(await contentOf(OWN))); });
 
 /** What there is recorded after something that the person did, and what it was. */
 function after(session: StudySession, records: Records, event: SessionEvent, at: number): { records: Records; facts: Fact[] } {

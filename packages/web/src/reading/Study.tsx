@@ -3,6 +3,7 @@ import { toTop } from "../navigation.ts";
 import { NotesOf } from "../notes/NotesOf.tsx";
 import { Arriving } from "../shell/Arriving.tsx";
 import { useBench } from "../shell/bench.ts";
+import { BookDoors } from "../shell/Books.tsx";
 import { Icon } from "../shell/Icon.tsx";
 import { Objectives } from "../shell/Objectives.tsx";
 import { nameOfPlace } from "../shell/places.ts";
@@ -76,14 +77,16 @@ function Nothing({ title }: Pick<Props, "title">): JSX.Element {
 function SessionCard({ step, session, title, onRead }: { step: Step; session: StudySession; title: Props["title"]; onRead: () => void }): JSX.Element {
   const { view: { studies }, now, toSubject } = useBench();
   const state = sessionOf(step, studies);
+  const books = session.reading?.kind === "book" ? session.reading.books : [];
   const isBegun = progressOf(step, studies) === "started";
   const [act, missing] = [actToResume(step, studies), pendingOf(step, studies)];
   const place = hasRead(step, state) ? nameOfPlace(step, state.place) : null;
   return (
     <>
-      <Heading step={step} title={title} label={step === now ? words.now : isBegun ? words.begun : words.ahead} isNow={step === now} lead={step.lead} />
+      <Heading step={step} title={title} label={step === now ? words.now : isBegun ? words.begun : words.ahead} isNow={step === now} lead={step.lead} books={books} />
       <div className="actions">
         <a className="button main" {...toSubject(step)}>{isBegun ? words.resume(act, place) : words.start}<Icon name="forward" /></a>
+        <BookDoors books={books} />
         <Marks step={step} onMarked={(mark) => { if (mark === "read") onRead(); }} />
       </div>
       <p className="help">{isBegun && missing.length > 0 ? words.missing(missing) : words.how(step.acts, step.reading?.kind ?? null)}</p>
