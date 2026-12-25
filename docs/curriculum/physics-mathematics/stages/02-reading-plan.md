@@ -37,7 +37,7 @@ Los tres gratuitos están en inglés.
 
 ## Las nueve fases
 
-| Fase | Lecturas | Qué vas a poder hacer | Problema de cierre (todos por escribir) |
+| Fase | Lecturas | Qué vas a poder hacer | Problema de cierre |
 |---|---|---|---|
 | 1. Elegir las coordenadas | 6 | Escribir las ecuaciones de un sistema atado sin calcular las fuerzas que lo atan | La grúa que frena sin que la carga se hamaque |
 | 2. Elegir entre todas las curvas | 8 | Pasar de «esto es mínimo» a una ecuación, y de una simetría a algo que se conserva | La forma de una soga de saltar |
@@ -54,7 +54,10 @@ Los tres gratuitos están en inglés.
 - **Una lectura por vez, de arriba hacia abajo.** La última columna dice cuáles se saltean y cómo darte cuenta.
 - **«Lo que tenés que saber al terminar» se lee dos veces:** antes de empezar la fase, y al cerrarla, con el libro cerrado.
 - **La mecánica se lee despacio.** Diez páginas pueden ser una buena sesión. Si una cuenta te frena, marcala, leé el resultado y seguí.
-- **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial. Acá figura nada más que la idea.
+- **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial.
+- **Los problemas son largos.** Se hacen en varias sentadas. Los tiempos son estimaciones; nadie los probó.
+- **Lo que da pistas está plegado:** qué temas junta, las ayudas, la solución y cómo juzgar tu respuesta. Se resuelven igual por los dos caminos.
+- **Ninguna persona experta revisó las soluciones.** Las escribió una IA y controló las cuentas con programas. Otra, que no las escribió, resolvió los nueve problemas a partir de los enunciados: no encontró errores en los resultados principales, pero sí frases falsas y respuestas buenas que la solución no aceptaba. Se corrigieron, y esas correcciones no las revisó nadie. Si algo no te cierra, puede que tengas razón vos.
 
 **Si vas con Cline,** tené en cuenta cuatro cosas:
 
@@ -123,8 +126,133 @@ La etapa cuenta con la mecánica, las ecuaciones diferenciales y los osciladores
 
 ### Problema 1. La grúa que frena sin que la carga se hamaque
 
-**Por escribir.** Una grúa lleva una carga colgada y tiene que detenerse con la carga quieta. ¿Cómo conviene frenar?
-Junta un vínculo que se mueve, las ecuaciones de Lagrange y el oscilador forzado de la etapa 1.
+En un galpón, un carro corre por un riel recto y horizontal pegado al techo. De él cuelga una carga de 2 toneladas. Desde el carro hasta el centro de la carga hay 10 m de cable.
+
+Carro y carga vienen juntos a 2 m/s: la carga cuelga vertical, sin hamacarse. Hay que detenerse con la carga quieta, justo debajo del carro. Un motor obliga al carro a moverse como diga el programa, tire lo que tire la carga.
+
+Tratá la carga como un punto y el cable como una barra sin peso que no se estira. Todo ocurre en el plano vertical del riel, sin aire. Tomá $g=9{,}8\ \mathrm{m/s^2}$.
+
+1. ¿Cuántas coordenadas hacen falta? Escribí la ecuación de movimiento para un movimiento cualquiera del carro, sin calcular cuánto tira el cable. ¿Qué supusiste sobre esa fuerza?
+2. El carro se clava de golpe. ¿Hasta qué ángulo sube la carga? ¿Cuánto se adelanta?
+3. Ahora el carro frena parejo, con una desaceleración constante, hasta detenerse. ¿Cuánto queda hamacándose la carga, según lo que dure la frenada? ¿Cuál es la frenada pareja más corta que la deja quieta, y cuántos metros ocupa?
+4. Otro carro tiene un freno que sólo sabe hacer dos cosas: sacarle 1 m/s de velocidad por segundo, o nada. Encontrá una manera de usarlo que deje la carga quieta en menos tiempo que la del punto 3. Después, controlá las dos maneras: ¿qué pasa si el programa se hizo para 10 m y en realidad hay 11?
+5. La carga venía con energía de movimiento y terminó quieta, a la misma altura. ¿Quién se llevó esa energía, y cuánta es? ¿Contradice lo que supusiste en el punto 1?
+
+**Tiempo y materiales.** Entre 4 y 6 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
+
+<details><summary>Qué integra</summary>
+
+Los vínculos, d'Alembert y las ecuaciones de Lagrange (lecturas 4 y 6), con un soporte que se mueve; y, de la etapa 1, el oscilador empujado, los transitorios y la energía.
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+Escribí la posición de la carga vista desde el galpón, no desde el carro. ¿Qué es incógnita ahí, y qué es dato?
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+Mientras el carro frena parejo, ¿alrededor de qué ángulo se hamaca la carga? Pensá en qué posición quedaría colgada si la frenada no terminara nunca.
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+Dibujá el estado como un punto del plano: ángulo en un eje, velocidad angular dividida por $\omega$ en el otro. Con el freno puesto gira alrededor de un centro; con el freno suelto, alrededor de otro. ¿Cómo hacés para que termine en el origen?
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** Clavarlo deja la carga subiendo hasta 11,6°. Una frenada pareja que dure justo un vaivén del péndulo, 6,3 s y 6,3 m, la deja quieta. Con el freno de 1 m/s², dos toques de 1 s separados de comienzo a comienzo por medio vaivén tardan 4,2 s.
+
+**1. La ecuación.** Alcanza una coordenada: el ángulo $\theta$ del cable con la vertical, positivo hacia adelante. La posición $X(t)$ del carro es un dato. La carga está en $(X+\ell\sin\theta,\ -\ell\cos\theta)$, y
+
+$$L=\tfrac m2\left(\dot X^2+2\ell\dot X\dot\theta\cos\theta+\ell^2\dot\theta^2\right)+mg\ell\cos\theta.$$
+
+La ecuación de Lagrange da
+
+$$\ell\ddot\theta+g\sin\theta=-\ddot X\cos\theta.$$
+
+Sólo entra la aceleración del carro, no su velocidad. La masa desaparece.
+
+Se supuso que el cable no trabaja en un desplazamiento virtual: con el tiempo congelado, el carro está quieto, la carga sólo puede correrse sobre un arco, y el cable tira perpendicular a ese arco.
+
+Para ángulos chicos, con $a=-\ddot X$ y $\omega=\sqrt{g/\ell}\approx0{,}990\ \mathrm{s^{-1}}$,
+
+$$\ddot\theta+\omega^2\theta=\frac a\ell.$$
+
+El vaivén dura $T=2\pi/\omega\approx6{,}35$ s.
+
+**2. De golpe.** El carro queda quieto y la carga sigue a 2 m/s. Se conserva su energía: sube $v^2/2g\approx0{,}204$ m, así que $1-\cos\theta=0{,}0204$ y $\theta\approx$ **11,6°**. Se adelanta $\ell\sin\theta\approx2{,}0$ m.
+
+**3. Frenada pareja.** Si dura $t_f$, $a=v/t_f$. La carga arranca en $\theta=0$, quieta respecto del carro:
+
+$$\theta(t)=\frac ag\,(1-\cos\omega t).$$
+
+Se hamaca alrededor de $a/g$, hacia **adelante**. Cuando el carro se detiene, sigue con la amplitud
+
+$$A=\frac{2v}{g\,t_f}\left|\sin\frac{\omega t_f}2\right|.$$
+
+Queda quieta si $t_f$ es un número entero de vaivenes. El más corto es $t_f=T\approx$ **6,35 s**. Con $a\approx0{,}315\ \mathrm{m/s^2}$, el carro recorre $\tfrac12vt_f\approx$ **6,35 m**. En el camino la carga llega a adelantarse $2a/g$, unos 3,7°.
+
+No alcanza con frenar despacio. Una frenada de 9,5 s, un vaivén y medio, deja 2,5° de hamaca.
+
+**4. Dos toques.** Hacen falta 2 s de freno en total. Todos juntos dejan 9,8° de hamaca. Partilos en dos toques de 1 s. Cada uno, solo, dejaría la misma oscilación. Si el segundo empieza **medio vaivén después** que el primero, su oscilación es la opuesta y las dos se cancelan.
+
+Freno de 0 a 1 s; suelto hasta 3,17 s; freno de 3,17 a 4,17 s. Son **4,17 s** y 4,17 m. La carga se aparta como mucho $\dfrac{2a}g\sin\dfrac{\omega\cdot1\ \text{s}}2\approx5{,}6°$.
+
+*Otra manera.* En el plano de la pista 3, cada toque es un giro de 57° alrededor de $a/g$, y el tramo suelto, un giro alrededor del origen. El dibujo es simétrico y vuelve al origen. En general, sirve cualquier programa que quite 2 m/s y cumpla
+
+$$\int a(t)\cos\omega t\,dt=\int a(t)\sin\omega t\,dt=0.$$
+
+*¿Se puede en menos?* No, con este freno y ángulos chicos. Contá el tiempo desde la mitad de la maniobra. Lo que más ayuda a anular la integral del coseno es frenar en las dos puntas, donde el coseno es más chico. Si dura menos de 4,17 s, ni así alcanza: queda positiva.
+
+*Con 11 m.* La frecuencia verdadera es $\omega'\approx0{,}944\ \mathrm{s^{-1}}$ y los tiempos ya no calzan.
+
+| Manera | Duración | Queda hamacándose |
+|---|---|---|
+| Pareja | 6,35 s | 0,53°, unos 10 cm hacia cada lado |
+| Dos toques | 4,17 s | 0,78°, unos 15 cm hacia cada lado |
+
+Sigue siendo muchísimo mejor que el golpe. Pero la manera rápida perdona menos.
+
+**5. La energía.** Eran $\tfrac12mv^2=$ **4 000 J**. Se los llevó el carro, a través del cable, y terminaron como calor en el freno o de vuelta en el motor. Mientras frena, la carga va adelantada: el cable tira de ella hacia atrás y del carro hacia adelante. El freno tiene que detener a los dos.
+
+No hay contradicción. El trabajo que se supuso nulo es el **virtual**, con el carro congelado. En el movimiento real el carro avanza, el arco se corre y el cable sí trabaja: en total, $-4\,000$ J sobre la carga.
+
+**Qué se dejó afuera.** Usar $\sin\theta\approx\theta$: con 5,6°, el vaivén se alarga $\theta^2/16$, seis partes en diez mil. El cable real pesa y se estira, y el aire frena un poco.
+
+**Control.** Un programa integró la ecuación completa, sin ángulos chicos: quedan 0,002° en la frenada pareja y 0,009° con los dos toques. Con 11 m, los valores de la tabla. También sumó el trabajo del cable: $-2{,}00$ J por kilo, o sea $-4\,000$ J. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- el movimiento del carro tratado como dato, no como otra incógnita;
+- la hipótesis sobre el cable dicha con la palabra «virtual», o con la misma idea;
+- la carga adelantándose al frenar, no atrasándose;
+- una razón para el momento del segundo toque, no sólo el número;
+- las dos maneras comparadas por tiempo y por cuánto perdonan.
+
+En el punto 4 hay muchas respuestas. Más toques, repartidos de otro modo, también sirven. Para comprobar la tuya, usá las dos integrales. Si en el punto 3 dijiste que cualquier cantidad entera de vaivenes sirve, está completo: el más corto es uno.
+
+**Errores habituales.** Agregar la tensión del cable a la ecuación de Lagrange. Tomar la velocidad del carro como si inclinara el cable. Usar la frecuencia en vueltas por segundo dentro del coseno. Creer que cuanto más suave, mejor, dure lo que dure.
+
+</details>
+
+**Para ir más lejos.** Mientras el carro frena, además suben la carga: el cable se acorta de a poco. ¿Se conserva lo que quedaba de hamaca, crece o se achica? Miralo en grados y también en centímetros. Escribí la ecuación con $\ell(t)$ dado y mirá qué término nuevo aparece.
+
+<details><summary>Adónde lleva</summary>
+
+Aparece $2\dot\ell\dot\theta/\ell$, que al acortar el cable empuja en el sentido del movimiento: **en grados, crece**. Es lo que hace quien se hamaca parándose en el punto más bajo.
+
+**En centímetros, si el cable se acorta despacio, se achica un poco.** El ángulo va como $\ell^{-3/4}$ y lo que se aparta de costado, como $\ell^{1/4}$. Con el cable a la mitad, el ángulo se multiplica por 1,68 y el apartamiento por 0,84. Un programa que acortó el cable de 10 m a 5 en diez minutos dio lo mismo. De dónde salen esas potencias lo vas a poder contestar con las áreas de la fase 9.
+
+</details>
 
 ## Fase 2. Elegir entre todas las curvas
 
@@ -167,8 +295,118 @@ La matemática sale de Simmons, que ya tenés. La mecánica vuelve cuando la ecu
 
 ### Problema 2. La forma de una soga de saltar
 
-**Por escribir.** Una soga gira pareja entre dos manos, tan rápido que su peso no cuenta. ¿Qué relación hay entre la forma que toma y cuánto tira en cada punto? ¿Y qué curva es cuando la panza es chica?
-Junta una condición sobre toda la curva, el multiplicador leído como fuerza y una cantidad que se conserva a lo largo de la soga.
+Dos personas hacen girar una soga de saltar. Las manos sostienen las puntas quietas, a la misma altura y a 3 m una de otra: la recta entre ellas es el eje de giro. La soga mide 3,3 m, no se estira y pesa lo mismo en toda su extensión, 80 g por metro. Da 2 vueltas por segundo.
+
+Una vez que tomó su forma, la soga entera está en un plano que gira parejo. Despreciá su peso y el aire. Llamá $x$ a la distancia a lo largo del eje e $y(x)$ a la distancia de la soga al eje.
+
+1. Compará todas las curvas de 3,3 m que unen las manos y giran con ese ritmo. Según el principio de Hamilton, ¿qué integral tiene que ser estacionaria? Escribila con su condición y su multiplicador.
+2. La $x$ no aparece. ¿Qué se conserva a lo largo de la soga? ¿Qué mide el multiplicador? ¿Dónde tira más la soga, en las manos o en la panza, y cuál es la diferencia? Controlalo con las fuerzas sobre un pedacito.
+3. Suponé que la panza es chica comparada con los 3 m. ¿Qué curva es? ¿Cuánto mide la panza, y cuánto tira la soga en el medio y en las manos?
+4. Duplican el ritmo sin mover las manos. ¿Qué cambia en la forma y qué cambia en la fuerza? Contestá sin suponer panza chica. ¿Era razonable despreciar el peso?
+5. Con la misma soga y el mismo ritmo, ¿hay otras formas que cumplan la condición del punto 1? Con panza chica, ¿la forma del punto 3 hace máxima la integral, la hace mínima o ninguna de las dos? ¿Y las otras?
+
+**Tiempo y materiales.** Entre 5 y 7 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 2.
+
+<details><summary>Qué integra</summary>
+
+La ecuación de Euler y los problemas isoperimétricos (lecturas 7 y 9), los multiplicadores (8 y 12), el principio de Hamilton (10 y 11) y lo que se conserva cuando falta una variable (13 y 14). De la etapa 1, la aproximación de Taylor y los modos de una cuerda.
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+¿Qué energía tiene un pedacito de soga de largo $ds$ a distancia $y$ del eje? ¿Hay alguna energía potencial?
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+En mecánica, si el tiempo no aparece, hay una combinación de $L$ y sus derivadas que no cambia. Acá la variable es $x$. Escribí la misma combinación y dibujá el ángulo de la soga con el eje.
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+Con panza chica podés olvidar el cuadrado de la pendiente al buscar la curva. No lo olvides al calcular el largo: es lo único que distingue 3,3 m de 3.
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** La soga tira más en las manos y menos en la panza. Lo que no cambia es la parte de esa fuerza que va a lo largo del eje. Con panza chica la curva es medio seno: 60 cm de panza, 11,5 N en el medio y 13,8 N en las manos. Girar más rápido no cambia la forma.
+
+**1. La integral.** El giro está dado; lo que se compara son formas. Un pedacito $ds$ va a velocidad $\omega y$ y no hay energía potencial: el lagrangiano es la energía cinética. Con largo fijo, hay que hacer estacionaria
+
+$$\int_0^D\left(\tfrac12\mu\omega^2y^2-\lambda\right)\sqrt{1+y'^2}\,dx,\qquad\text{con}\quad\int_0^D\sqrt{1+y'^2}\,dx=\mathcal L.$$
+
+El multiplicador $\lambda$ es un número: hay una sola condición, sobre toda la soga.
+
+**2. Lo que se conserva.** Llamá $F$ al integrando. Como $x$ no aparece, $F-y'\,\partial F/\partial y'$ es constante:
+
+$$\frac{\lambda-\tfrac12\mu\omega^2y^2}{\sqrt{1+y'^2}}=H.$$
+
+$1/\sqrt{1+y'^2}$ es el coseno del ángulo $\alpha$ entre la soga y el eje. Definí
+
+$$\tau(y)=\lambda-\tfrac12\mu\omega^2y^2.$$
+
+Entonces $\tau\cos\alpha=H$. Si $\tau$ es lo que tira la soga, dice que **la parte de esa fuerza a lo largo del eje es la misma en todos lados**. Y $\lambda$ es lo que tira en $y=0$: **en las manos**.
+
+Tira más en las manos y menos en la panza, aunque la panza sea lo que más rápido se mueve. La diferencia es $\tfrac12\mu\omega^2b^2$, con $b$ la panza.
+
+*Con las fuerzas.* A un pedacito $ds$ lo tiran sus dos vecinos. No acelera a lo largo del eje: $d(\tau\cos\alpha)=0$. Hacia el eje acelera $\omega^2y$: $d(\tau\sin\alpha)=-\mu\omega^2y\,ds$. Multiplicá la primera por $\cos\alpha$, la segunda por $\sin\alpha$ y sumá. Queda $d\tau=-\mu\omega^2y\,dy$, que es la $\tau(y)$ de arriba. Eso confirma que $\tau$ es la tensión.
+
+**3. Panza chica.** Con $\tau\approx H$ y sin $y'^2$, la segunda ecuación queda
+
+$$y''=-\frac{\mu\omega^2}H\,y.$$
+
+Es la del oscilador, con $x$ en lugar del tiempo. Para que valga cero en las dos manos, con una sola panza,
+
+$$y=b\,\sin\frac{\pi x}D,\qquad H=\frac{\mu\omega^2D^2}{\pi^2}.$$
+
+La fuerza $H$ no depende del largo de la soga. La panza sale del largo, donde el cuadrado de la pendiente sí cuenta:
+
+$$\mathcal L-D\approx\tfrac12\int_0^Dy'^2dx=\frac{\pi^2b^2}{4D}\quad\Rightarrow\quad b=\frac2\pi\sqrt{D(\mathcal L-D)}\approx\mathbf{0{,}60\ m}.$$
+
+Con $\omega=4\pi\ \mathrm{s^{-1}}$, $\mu\omega^2\approx12{,}6\ \mathrm{N/m^2}$. En el medio tira $H\approx$ **11,5 N**. En las manos, $H+\tfrac12\mu\omega^2b^2\approx$ **13,8 N**, a unos 32° del eje.
+
+*¿Cuánto creerle?* La pendiente en las manos es 0,63: no es tan chica. Con la forma exacta, un programa da 0,62 m, 12,1 N y 14,5 N. La panza estaba 3 % corta y las fuerzas, un 5 %.
+
+**4. El doble de rápido.** Dividí la ecuación de $H$ por $\mu\omega^2$. Quedan $\lambda/\mu\omega^2$ y $H/\mu\omega^2$, dos números que se ajustan para que la curva una las manos y mida $\mathcal L$. En esas condiciones no aparece $\omega$. **La forma es exactamente la misma y todas las fuerzas se multiplican por 4.** Una soga más pesada tampoco cambia la forma.
+
+*El peso.* Compará $g$ con la aceleración hacia el eje en la panza, $\omega^2b\approx95\ \mathrm{m/s^2}$. Es un 10 %: abajo la soga tira algo más y arriba algo menos, en cada vuelta. Sirve como primera cuenta. Al doble de ritmo es un 2,6 %.
+
+**5. Otras formas.** También sirve $y=b_n\sin(n\pi x/D)$, con $n$ panzas. La fuerza es $n^2$ veces menor: con dos panzas, 2,9 N, y cada una mide la mitad, 30 cm. Son los modos de una cuerda.
+
+Con panza chica, escribí cualquier curva como suma de senos, $y=\sum a_n\sin(n\pi x/D)$. El largo fija $\sum n^2a_n^2$, y la integral de la energía es proporcional a $\sum a_n^2$. Con el primer total dado, el segundo es máximo si todo está en $n=1$. **Una sola panza da el máximo.**
+
+La de dos panzas no es máximo ni mínimo: si le mezclás un poco de $n=1$, la integral sube; si le mezclás $n=3$, baja. Es sólo estacionaria, y con eso le alcanza para ser un movimiento posible. Por eso el principio de Hamilton no dice «mínimo».
+
+**Control.** Un programa siguió las fuerzas pedacito a pedacito desde una mano, con la tensión que da la fórmula: a los 3,3 m de soga llegó a la otra mano, y la panza coincidió. La forma exacta salió aparte, de la cantidad conservada. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- el multiplicador identificado como una fuerza en un lugar, no sólo como un número;
+- la cantidad conservada leída en un dibujo;
+- la tensión comprobada con Newton;
+- el cuadrado de la pendiente usado en el largo y despreciado en la curva, a propósito;
+- la palabra «estacionaria» distinguida de «máxima» y de «mínima».
+
+Si pusiste el multiplicador con el otro signo, está bien: cambia de signo, pero la tensión en las manos es la misma. Si llamaste energía potencial a $-\tfrac12\mu\omega^2y^2$, en un sistema que gira con la soga, también. Si para las manos dividiste $H$ por el coseno del ángulo, te dio 13,6 N en lugar de 13,8: es igual de bueno, porque la panza chica es una aproximación.
+
+**Errores habituales.** Decir que tira más en la panza porque va más rápido. Poner un multiplicador distinto en cada punto. Tomar 3,3 m como distancia entre las manos. Creer que al girar más rápido la panza crece. Usar 2 en lugar de $4\pi$ para $\omega$.
+
+</details>
+
+**Para ir más lejos.** Si la soga fuera de goma, ¿cambiaría la forma al girar más rápido?
+
+<details><summary>Adónde lleva</summary>
+
+Sí. La tensión crece con el cuadrado del ritmo y la estira: la panza crece. Por ejemplo, con una goma que mide 3,3 m sin estirar y pide 300 N para duplicar su largo, la panza pasa de 0,78 m a 1,20 al duplicar el ritmo. La forma no dependía del ritmo porque el largo estaba fijo.
+
+</details>
 
 ## Fase 3. Dos cuerpos
 
@@ -199,8 +437,137 @@ Junta una condición sobre toda la curva, el multiplicador leído como fuerza y 
 
 ### Problema 3. El asteroide que puede pegar
 
-**Por escribir.** Un asteroide viene hacia la Tierra. ¿Pega o pasa? Si pega, ¿cuánto alcanza con empujarlo, y con cuántos años de anticipación?
-Junta el potencial efectivo, la hipérbola, la sección eficaz y la tercera ley de Kepler.
+Un asteroide chico viene hacia la Tierra. Cuando todavía está tan lejos que la Tierra no lo desvió, se acerca a 15 km/s, medidos desde la Tierra. Si siguiera derecho, pasaría a 7 500 km del centro.
+
+| Dato | Valor |
+|---|---|
+| Radio de la Tierra | 6 371 km |
+| $GM$ de la Tierra | $3{,}986\times10^5\ \mathrm{km^3/s^2}$ |
+| Velocidad de la Tierra alrededor del Sol, en un círculo | 29,8 km/s |
+| Velocidad del asteroide alrededor del Sol, donde se cruza con la Tierra | 35 km/s |
+
+Cuenta como golpe que toque la superficie; no cuentes la atmósfera. Cerca de la Tierra, ignorá al Sol. Usá 1 año $=3{,}156\times10^7$ s.
+
+1. Son dos cuerpos, y los dos se mueven. ¿Por qué podés seguir uno solo, y en una sola dimensión? Dibujá la energía potencial efectiva y decí qué finales son posibles.
+2. ¿Pega? Si pega, ¿a qué velocidad?
+3. ¿Hasta qué distancia de la línea recta al centro hay peligro? Al principio sólo se sabía que esa línea cruzaría en algún lugar de un disco de 50 000 km de radio con la Tierra en el centro, y todos sus puntos eran igual de probables. ¿Cuál era la probabilidad de golpe? ¿Y si viniera a 5 km/s?
+4. Volvé a los 7 500 km. No se sabe **de qué lado** del centro pasa la línea. ¿Cuánto hay que correrla, en una dirección elegida de antemano, para estar seguros de que no pega? ¿Cuánto alcanzaría si se supiera el lado?
+5. El asteroide pasa por ese cruce en cada vuelta alrededor del Sol. Una nave puede empujarlo ahí, hacia adelante, una cantidad entera de vueltas antes del golpe. ¿Qué cambio de velocidad hace falta para correr la línea lo que pediste primero en el punto 4? Hacelo para una vuelta antes y para cinco. Compará con enterarse 30 días antes y empujarlo de costado a la línea por la que llega, vista desde la Tierra. Ignorá lo que la Tierra le haga en las vueltas anteriores.
+
+**Tiempo y materiales.** Entre 6 y 8 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
+
+<details><summary>Qué integra</summary>
+
+La reducción de dos cuerpos a uno y el potencial efectivo (lectura 15), el problema de Kepler (18), el parámetro de impacto y la sección eficaz (20). De la etapa 1, la suma de velocidades y las órbitas.
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+Lejos, el asteroide tiene toda su energía en movimiento. ¿Cuánto vale ahí su momento angular respecto del centro de la Tierra? Las dos cosas siguen valiendo cuando está cerca.
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+Un empujón a lo largo del movimiento no cambia el lugar por donde pasa: vuelve al mismo punto. ¿Qué cambia, entonces?
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+Llegar tarde corre al asteroide hacia atrás sobre su propio camino. Visto desde la Tierra, parte de ese corrimiento va a lo largo de la línea de llegada y no sirve. Dibujá el triángulo de las tres velocidades: 35, 29,8 y 15.
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** Pega, a 18,7 km/s: la Tierra lo atrae y dobla su camino. Hay peligro hasta 7 950 km. Para estar seguros sin saber el lado hay que correr la línea 15 450 km. Alcanza con unos 8 mm/s diez años antes, 4 cm/s dos años antes, o 6 m/s un mes antes.
+
+**1. De dos a uno.** Sin otras fuerzas, el centro de masa va parejo, y la separación $\mathbf r$ se mueve como un solo cuerpo. Un asteroide chico no mueve a la Tierra, así que $\mathbf r$ es su posición vista desde ella. El momento angular se conserva: el movimiento queda en un plano y el ángulo se elimina. Por kilo de asteroide, con velocidad lejana $u$ y parámetro de impacto $b$,
+
+$$\tfrac12\dot r^2+U(r)=\tfrac12u^2,\qquad U(r)=-\frac{GM}r+\frac{b^2u^2}{2r^2}.$$
+
+$U$ es muy alta cerca del centro, baja, se hace negativa, llega a un mínimo y vuelve a cero por debajo. La energía es positiva: el asteroide entra, rebota una vez en la pared de $U$ y se va. **No puede quedar atrapado.** Los finales son dos: el rebote ocurre afuera de la Tierra y pasa, o la superficie está antes y pega.
+
+**2. ¿Pega?** En el punto más cercano, $U(r)=\tfrac12u^2$. Con $k=GM/u^2\approx1\,772$ km,
+
+$$r^2+2kr-b^2=0\quad\Rightarrow\quad r_{\min}=-k+\sqrt{k^2+b^2}\approx\mathbf{5\,930\ km}.$$
+
+Es menos que 6 371: **pega**. En línea recta habría pasado a más de 1 100 km de altura.
+
+Al tocar la superficie ganó la energía de la caída. Con la velocidad de escape, $v_e=\sqrt{2GM/R}\approx11{,}2$ km/s,
+
+$$v=\sqrt{u^2+v_e^2}\approx\mathbf{18{,}7\ km/s}.$$
+
+*Otra manera.* La órbita es una hipérbola con semieje $k$ y excentricidad $e=\sqrt{1+b^2/k^2}\approx4{,}35$. Su punto más cercano está a $k(e-1)\approx5\,930$ km.
+
+**3. La sección eficaz.** El caso límite roza: $r_{\min}=R$. Del momento angular, $b_cu=Rv$:
+
+$$b_c=R\sqrt{1+\frac{v_e^2}{u^2}}\approx\mathbf{7\,950\ km}.$$
+
+La Tierra se comporta como un blanco de área $\pi b_c^2$, un 56 % más grande que ella. La probabilidad es $(7\,950/50\,000)^2\approx$ **2,5 %**. A 5 km/s, $b_c\approx15\,600$ km y sube a **9,7 %**: el lento da más tiempo a que lo atraigan.
+
+**4. Cuánto correrla.** Si corrés la línea una distancia $s$, en el peor caso la corrés hacia el centro y tiene que salir por el otro lado:
+
+$$s=7\,500+7\,950\approx\mathbf{15\,450\ km}.$$
+
+Conociendo el lado alcanzaría con $7\,950-7\,500\approx$ **450 km**. Saber de qué lado pasa vale por un factor 34. Por eso, antes de empujar, se mide.
+
+**5. El empujón.** *La órbita.* La energía alrededor del Sol, por kilo, es $\tfrac12V^2-GM_\odot/\rho=-GM_\odot/2a$. En el cruce, $\rho$ es la distancia de la Tierra al Sol, y $GM_\odot=V_T^2\rho$. Entonces
+
+$$\frac\rho a=2-\frac{V^2}{V_T^2}\approx0{,}62,\qquad a\approx1{,}61\,\rho.$$
+
+Por la tercera ley, da una vuelta en $1{,}61^{3/2}\approx2{,}05$ años. Las órbitas del asteroide y de la Tierra no se parecen.
+
+*El atraso.* Un $\Delta V$ hacia adelante le da más energía, una órbita más grande y una vuelta más larga. Llega **tarde**. Derivando la energía y la tercera ley,
+
+$$\frac{\Delta a}a=\frac{2aV\,\Delta V}{V_T^2\,\rho},\qquad\frac{\Delta T}T=\frac32\frac{\Delta a}a=3\,\frac a\rho\,\frac{V\,\Delta V}{V_T^2}.$$
+
+Después de un tiempo $t$ de vueltas enteras, el atraso es $t\,\Delta T/T$. A la hora de la cita está atrás sobre su camino en
+
+$$V\,t\,\frac{\Delta T}T=3\,\frac a\rho\left(\frac V{V_T}\right)^2\Delta V\,t\approx6{,}7\,\Delta V\,t.$$
+
+*Qué parte sirve.* Las velocidades $\mathbf V$, $\mathbf V_T$ y $\mathbf u=\mathbf V-\mathbf V_T$ forman un triángulo de lados 35, 29,8 y 15. Con el teorema del coseno, el ángulo entre $\mathbf V$ y $\mathbf u$ es de 57,6°. El corrimiento va a lo largo de $\mathbf V$; la línea de llegada, a lo largo de $\mathbf u$. Sirve la parte perpendicular: $\sin57{,}6°\approx0{,}84$. El asteroide tiene que atrasarse $15\,450/0{,}845\approx18\,300$ km.
+
+| Cuándo | Cambio de velocidad |
+|---|---|
+| Cinco vueltas antes, 10,2 años | 8,5 mm/s |
+| Una vuelta antes, 2,05 años | 4,2 cm/s |
+| 30 días antes, de costado a la línea de llegada | 6,0 m/s |
+
+En 30 días casi va derecho: el corrimiento es $\Delta v\,t$, y $15\,450\ \text{km}/30\ \text{días}\approx6{,}0$ m/s. La primera fila es más lenta que una hormiga.
+
+**Qué se dejó afuera.** El Sol durante el encuentro, que dura unos días. Los otros planetas, y los pasos anteriores cerca de la Tierra. La atmósfera agranda el blanco en unos 100 km, menos del 2 %.
+
+**Control.** Un programa siguió el encuentro paso a paso: da 5 935 km de distancia mínima con 7 500, y roza con 7 947. Otro siguió la órbita empujada alrededor del Sol: los corrimientos coinciden con la fórmula al uno por mil. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- el dibujo de la energía efectiva con los dos finales, y por qué no hay un tercero;
+- la diferencia entre la puntería y la distancia mínima;
+- la probabilidad como cociente de áreas, no de radios;
+- que empujar hacia adelante hace llegar más tarde;
+- dicho qué parte del atraso sirve.
+
+En los 30 días, también está bien haber empujado en otra dirección, si contaste qué parte sirve. A lo largo de su propio movimiento sirve $\sin57{,}6°$ y hacen falta 7,1 m/s. De costado a su propio movimiento, dentro del plano de las órbitas, sirve sólo $\cos57{,}6°\approx0{,}54$: unos 11 m/s. Si diste además lo que hace falta conociendo el lado, son 34 veces menos: unos 0,25 mm/s cinco vueltas antes.
+
+Si usaste $3\,\Delta V\,t$, es la cuenta para una órbita casi circular. Ésta no lo es: a la misma distancia del Sol va más rápido que la Tierra. El orden de magnitud queda bien; falta un factor 2.
+
+**Errores habituales.** Comparar 7 500 con 6 371 y decir que pasa. Usar 35 km/s dentro del encuentro con la Tierra. Creer que el empujón corre el lugar del cruce. Tomar 450 km sin haber visto que el lado no se conoce.
+
+</details>
+
+**Para ir más lejos.** El asteroide mide 100 m y tiene 3 000 kg por metro cúbico. Una nave de 600 kg lo choca a 6 km/s y queda incrustada. ¿Cuánto le cambia la velocidad? ¿Cuántos años antes tendría que llegar?
+
+<details><summary>Adónde lleva</summary>
+
+Le cambia 2,3 mm/s. Para correr la línea 15 450 km harían falta 18,5 vueltas. Tienen que ser enteras: 19 vueltas, unos **39 años**. Conociendo el lado, alcanzaría con hacerlo una vuelta antes. En un choque real, además, salta material hacia atrás, y eso empuja más que la nave sola.
+
+</details>
 
 ## Fase 4. Girar es una matriz
 
@@ -238,8 +605,133 @@ Junta el potencial efectivo, la hipérbola, la sección eficaz y la tercera ley 
 
 ### Problema 4. El telescopio que cambia de blanco
 
-**Por escribir.** Un telescopio espacial tiene que apuntar a otra estrella. En vez de dos giros, ¿puede hacer uno solo? ¿Alrededor de qué eje, y qué se ve desde adentro mientras gira?
-Junta matrices, autovectores, el orden de los giros y la velocidad en un sistema que rota.
+Un telescopio espacial flota con el centro quieto respecto de las estrellas. Tiene pintados tres ejes propios, perpendiculares: $x$, hacia donde mira; $y$; y $z=x\times y$. Al empezar coinciden con tres direcciones fijas a las estrellas, $X$, $Y$ y $Z$.
+
+El manual cambia de blanco con dos giros, siempre alrededor de ejes **del telescopio**, que se mueven con él:
+
+- **Primero,** un cuarto de vuelta alrededor de su $z$. La mira pasa de $X$ a $Y$.
+- **Después,** 60° alrededor de su $y$, tal como quedó. La mira se acerca a $Z$.
+
+El Sol está en la dirección $(0{,}6;\ 0{,}8;\ 0)$ de los ejes fijos. La mira nunca puede acercarse a menos de 30° de él.
+
+1. Escribí la matriz que dice dónde termina cada eje del telescopio. ¿Cómo sabés que es un giro? ¿Adónde queda mirando? ¿Y si hacen los dos giros en el otro orden, primero 60° alrededor de su $y$ y después el cuarto de vuelta alrededor de su $z$, cada uno en el mismo sentido que antes?
+2. ¿Puede un solo giro llevarlo a la misma posición final? Encontrá el eje y el ángulo.
+3. Si sólo importa hacia dónde mira, ¿cuál es el giro más corto? ¿En qué se diferencia el telescopio al final? De las tres maneras, la del manual, la del punto 2 y ésta, ¿cuáles respetan al Sol?
+4. Hacen el giro del punto 2 a ritmo parejo, en 20 minutos. Desde adentro, ¿a qué velocidad se escapa de la mira la estrella que estaban viendo? Afuera hay un tornillo suelto, quieto respecto de las estrellas, a 2 m del eje de giro. ¿Qué velocidad y qué aceleración le mide una cámara fija al telescopio? Explicá esa aceleración sin que nadie empuje al tornillo.
+5. Para corregir la puntería hacen dos giros de 0,1°, uno alrededor de su $z$ y otro alrededor de su $y$. ¿Cuánto cambia la posición final según el orden, y alrededor de qué eje? ¿Le importa a la mira?
+
+**Tiempo y materiales.** Entre 5 y 7 horas, con calculadora. Ayuda una caja de fósforos con los tres ejes marcados. Se puede hacer en varias sentadas; hay un buen corte después del punto 2.
+
+<details><summary>Qué integra</summary>
+
+La matriz de una transformación y el producto (lectura 25), los giros como matrices (26 y 28), determinantes (27), autovectores y el teorema de Euler (29 y 30), y la velocidad en un sistema que gira (31).
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+Agarrá la caja y hacé los dos giros. Después de cada uno, anotá hacia dónde apunta cada eje, en términos de $X$, $Y$ y $Z$. ¿Qué lugar ocupan esas tres listas en la matriz?
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+El eje de un giro es lo que el giro no mueve. Y el ángulo tiene que poder leerse en algo que no dependa de los ejes elegidos.
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+Mientras gira parejo alrededor de un eje, la mira mantiene siempre el mismo ángulo con él: dibuja un cono. Para el Sol, compará el ángulo del Sol con el eje y el de la mira con el eje.
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** Sí: un solo giro de 104,5° alrededor de un eje inclinado, en vez de 150° en dos partes. En el otro orden, la mira termina a 60° del blanco. La manera del manual cruza justo por el Sol; el giro único lo esquiva por 32° y el más corto, por 44°.
+
+**1. La matriz.** Seguí cada eje.
+
+| | Dónde está $x$, la mira | Dónde está $y$ | Dónde está $z$ |
+|---|---|---|---|
+| Después del primero | $Y$ | $-X$ | $Z$ |
+| Después del segundo | $\tfrac12Y+\tfrac{\sqrt3}2Z$ | $-X$ | $-\tfrac{\sqrt3}2Y+\tfrac12Z$ |
+
+La última fila de la tabla da las columnas de la matriz:
+
+$$R=\begin{pmatrix}0&-1&0\\[2pt]\tfrac12&0&-\tfrac{\sqrt3}2\\[2pt]\tfrac{\sqrt3}2&0&\tfrac12\end{pmatrix}.$$
+
+Las columnas tienen largo 1 y son perpendiculares: $R^{\mathsf T}R=1$, no deforma. El determinante es $+1$: es un giro, sin espejo. La mira queda en $(0;\ 0{,}5;\ 0{,}866)$, a 60° de $Y$ y a 30° de $Z$.
+
+*Con matrices.* $R=R_z\,R_y$, el primer giro a la **izquierda**, porque el segundo es alrededor de un eje que ya se movió.
+
+*En el otro orden.* El primer giro levanta la mira hacia $Z$. El segundo, un cuarto de vuelta alrededor de la nueva $z$, la lleva adonde apunta la nueva $y$, que sigue siendo $Y$. Termina en $(0;\ 1;\ 0)$: **a 60° del blanco**.
+
+**2. Un solo giro.** Por el teorema de Euler, existe. La traza de un giro de ángulo $\varphi$ es $1+2\cos\varphi$ en cualquier base:
+
+$$1+2\cos\varphi=\tfrac12\quad\Rightarrow\quad\cos\varphi=-\tfrac14,\qquad\varphi\approx\mathbf{104{,}5°}.$$
+
+El eje es el autovector de autovalor 1. De $R\mathbf n=\mathbf n$: la primera fila da $-n_y=n_x$, y la tercera, $\tfrac{\sqrt3}2n_x=\tfrac12n_z$. Entonces
+
+$$\mathbf n=\frac{(1;\ -1;\ \sqrt3)}{\sqrt5}\approx(0{,}447;\ -0{,}447;\ 0{,}775).$$
+
+El sentido es el de la mano derecha alrededor de $\mathbf n$. *Control:* la mira final tiene que quedar del lado de $\mathbf n\times X=(0;\ 0{,}775;\ 0{,}447)$, y su producto escalar con ella es positivo. Es menos que los 150° del manual.
+
+**3. Sólo la mira.** Las dos direcciones de la mira, $X$ y $(0;\ 0{,}5;\ 0{,}866)$, son perpendiculares. El giro más corto es de **90°**, alrededor de la perpendicular a las dos: $(0;\ -0{,}866;\ 0{,}5)$.
+
+El telescopio mira al mismo lugar, pero queda girado sobre su propia línea de mira. La $y$ termina en $(-0{,}5;\ 0{,}75;\ -0{,}433)$, en lugar de en $-X$. El producto escalar entre las dos es 0,5: le faltan **60°** alrededor de la mira. Una dirección se fija con dos números; una posición completa, con tres.
+
+*El Sol.*
+
+- **El manual:** en el primer giro la mira barre de $X$ a $Y$ y pasa por $(0{,}6;\ 0{,}8;\ 0)$. **Apunta justo al Sol.**
+- **El giro único:** la mira está siempre a $\arccos0{,}447\approx63{,}4°$ del eje. El Sol está a $\arccos(-0{,}089)\approx95{,}1°$. Lo más cerca que pasan es a **31,7°**: respeta, por poco.
+- **El más corto:** la mira barre el plano perpendicular a $(0;\ -0{,}866;\ 0{,}5)$. El Sol se aparta de ese plano $\arcsin0{,}693\approx$ **43,9°**: respeta. Los 60° que faltan se pueden hacer al final, sin mover la mira.
+
+El giro único no lleva a la mira por el camino más corto. En su cono recorre $104{,}5°\times\sin63{,}4°\approx93{,}4°$, no 90°.
+
+**4. Desde adentro.** $\omega=1{,}824/1\,200\approx1{,}52\times10^{-3}\ \mathrm{s^{-1}}$.
+
+*La estrella.* Desde el telescopio, lo que está quieto afuera gira al revés: $-\boldsymbol\omega\times\mathbf r$. La estrella está a 63,4° del eje, así que su dirección cambia a $\omega\sin63{,}4°\approx1{,}36\times10^{-3}$ radianes por segundo: **4,7° por minuto**. Se escapa hacia el lado contrario al que se mueve la mira.
+
+*El tornillo.* La cámara lo ve dar un círculo de 2 m a $\omega d\approx$ **3,0 mm/s**, al revés del giro. Su aceleración es la de cualquier círculo, $\omega^2d\approx$ **$4{,}6\times10^{-6}\ \mathrm{m/s^2}$, hacia el eje**.
+
+¿Qué lo tira hacia el eje, si no lo toca nadie? En el sistema que gira se suman dos términos:
+
+- el centrífugo, $\omega^2d$ hacia **afuera**;
+- el de Coriolis, $-2\boldsymbol\omega\times\mathbf v'$, con $\mathbf v'=-\boldsymbol\omega\times\mathbf r$. Vale $2\omega^2d$, hacia el **eje**.
+
+La resta da $\omega^2d$ hacia el eje. No es una fuerza sobre el tornillo: es lo que cuesta describir algo quieto desde un sistema que gira.
+
+**5. Correcciones chicas.** Un giro chico es $1+\varepsilon A$, y el producto de dos es $1+\alpha A+\beta B+\alpha\beta AB$. Cambiar el orden cambia sólo el último término. La diferencia es $\alpha\beta(AB-BA)$: un giro de ángulo $\alpha\beta$ alrededor del **tercer** eje, la mira. Con $\alpha=\beta=0{,}1°=1{,}75\times10^{-3}$, vale $3{,}0\times10^{-6}$ radianes, **0,6 segundos de arco**.
+
+Como es alrededor de la mira, casi no cambia hacia dónde apunta: la imagen rota apenas. La mira difiere recién en el orden siguiente, menos de una milésima de segundo de arco. Con giros de 1° la diferencia es cien veces mayor, un minuto de arco. Con 90° y 60° ya viste lo que pasa.
+
+**Control.** Un programa multiplicó las matrices, siguió la mira en 2 000 pasos por cada camino y midió el ángulo mínimo con el Sol: 0°, 31,7° y 43,9°. Los órdenes cambiados difieren en 0,63 segundos de arco, alrededor de la mira. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- la matriz controlada con las dos condiciones, no sólo con el determinante;
+- el eje obtenido como lo que no se mueve, y el sentido del giro controlado;
+- la diferencia entre dirección y posición completa;
+- el Sol resuelto con ángulos y no a ojo;
+- Coriolis el doble que el centrífugo, y con signo contrario.
+
+Si escribiste la matriz traspuesta, con las direcciones viejas vistas desde el telescopio, está bien: tiene el mismo ángulo y el eje con el sentido cambiado. Lo mismo si diste $-\mathbf n$ y $-104{,}5°$, o un giro de 255,5° para el otro lado.
+
+**Errores habituales.** Multiplicar en el orden de los ejes fijos y obtener el resultado del orden cambiado. Quedarse con $\cos\varphi$ sin decidir el sentido. Decir que el giro único es el más corto para la mira. Creer que el tornillo se aleja porque «la fuerza centrífuga lo tira hacia afuera».
+
+</details>
+
+**Para ir más lejos.** ¿Cualquier cambio de posición se puede hacer con un giro de 180° o menos? ¿Hay alguno que tenga más de un eje posible?
+
+<details><summary>Adónde lleva</summary>
+
+Sí: si el ángulo pasa de 180°, conviene ir para el otro lado. El eje es siempre una sola recta, salvo con 0°: si no cambió nada, sirve cualquiera. Con 180° justos la recta también es una, pero se puede girar en los dos sentidos: $\mathbf n$ y $-\mathbf n$ dan lo mismo.
+
+</details>
 
 ## Fase 5. El cuerpo que gira
 
@@ -274,8 +766,132 @@ Junta matrices, autovectores, el orden de los giros y la velocidad en un sistema
 
 ### Problema 5. El teléfono que da media vuelta de más
 
-**Por escribir.** Tirás un teléfono al aire girando y lo atajás. Según el eje, vuelve igual o dado vuelta. ¿Por qué? Si al tirarlo le errás apenas al eje, ¿cuánto creció ese error después de una vuelta?
-Junta las integrales de volumen, la diagonalización del tensor de inercia y la estabilidad en las ecuaciones de Euler.
+Tirás un teléfono al aire girando y lo atajás. Si gira alrededor de su eje largo, o de lado como un frisbee, vuelve como salió. Si lo tirás de punta, para que dé una voltereta alrededor del ancho, casi siempre vuelve dado vuelta.
+
+El teléfono mide 15 cm de largo, 7,5 cm de ancho y 8 mm de espesor, y pesa 180 g repartidos por igual. En el aire no hay torque respecto del centro de masa. «Una vuelta» es el tiempo en que el teléfono daría un giro completo a la velocidad angular con que salió.
+
+1. Calculá el tensor de inercia respecto del centro, con los ejes a lo largo, a lo ancho y a través del espesor. ¿Cuánto error cometés si ignorás el espesor?
+2. ¿Alrededor de cuáles de los tres ejes es estable un giro libre? Donde no lo es, ¿por cuánto se multiplica en una vuelta la parte del error que crece? ¿Ayuda tirarlo con más fuerza?
+3. Lo tirás alrededor del ancho, pero al salir el eje de giro está corrido 1°, dentro del plano de la pantalla, hacia el largo. Llamá error al ángulo entre el eje de giro y la línea del ancho. ¿Cuánto vale después de una vuelta? ¿Hasta cuándo podés creerle a la cuenta? Estimá en cuántas vueltas el eje del ancho termina apuntando al revés. ¿Con qué precisión habría que tirarlo para que, después de una vuelta, el error no pase de 10°?
+4. Ahora le pegás dos monedas de 6 g en dos esquinas opuestas. Tratalas como puntos y al teléfono como una lámina sin espesor. ¿Cuáles son los nuevos ejes principales, dentro del plano de la pantalla? Si lo hacés girar exactamente alrededor de la línea del ancho, ¿apunta el momento angular en esa dirección? ¿Qué va a pasar?
+5. Contá la media vuelta de más dos veces: vista desde el piso y vista por alguien montado en el teléfono. ¿Qué se queda quieto en cada relato?
+
+**Tiempo y materiales.** Entre 5 y 7 horas, con calculadora. Un libro cerrado con una banda elástica sirve para probar sobre una cama. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
+
+<details><summary>Qué integra</summary>
+
+Las integrales de volumen (lecturas 32 a 34), el tensor de inercia y los ejes principales (35 y 37), la diagonalización de una matriz simétrica (36) y las ecuaciones de Euler sin torque (38). De la etapa 1, las ecuaciones lineales y sus exponenciales.
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+Ordená los tres momentos de inercia de menor a mayor. Después escribí las ecuaciones de Euler para un giro casi puro alrededor de uno cualquiera, con las otras dos componentes chicas.
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+Si dos cantidades chicas se alimentan una a la otra, derivá una vez más y quedate con una sola. Importa un signo: ¿el del oscilador o el contrario?
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+En el instante de salida, una de las dos componentes chicas vale cero. ¿Qué combinación de $e^{\Lambda t}$ y $e^{-\Lambda t}$ arranca así? ¿Qué parte del error es la que crece?
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** El ancho es el eje del medio, y girar alrededor de él es inestable: en cada vuelta la parte que crece se multiplica por unas 130. Un error de 1° ya es enorme después de una vuelta. Con las monedas el eje principal se corre 6,3°: aunque lo tires perfecto, ya le erraste.
+
+**1. El tensor.** Llamá 1 al largo ($a=15$ cm), 2 al ancho ($b=7{,}5$ cm) y 3 al espesor ($c=0{,}8$ cm). Los productos de inercia, como $-\int\rho\,x_1x_2\,dV$, son cero: a cada pedacito le corresponde otro con un signo cambiado. Los ejes de simetría son principales. La integral de $x_2^2$ da $mb^2/12$, y las otras igual:
+
+| Eje | Fórmula | Valor, en $10^{-5}\ \mathrm{kg\,m^2}$ | Sin espesor |
+|---|---|---|---|
+| 1, largo | $m(b^2+c^2)/12$ | 8,53 | 8,44 |
+| 2, ancho | $m(a^2+c^2)/12$ | 33,85 | 33,75 |
+| 3, a través | $m(a^2+b^2)/12$ | 42,19 | 42,19 |
+
+Ignorar el espesor cambia un 1 %, en el peor caso. Sin espesor, $I_3=I_1+I_2$.
+
+**2. La estabilidad.** Cerca del eje 2, con velocidad $\Omega$ y las otras dos chicas,
+
+$$I_1\dot\omega_1=(I_2-I_3)\,\Omega\,\omega_3,\qquad I_3\dot\omega_3=(I_1-I_2)\,\Omega\,\omega_1.$$
+
+Derivando la primera y usando la segunda,
+
+$$\ddot\omega_1=\Lambda^2\omega_1,\qquad\Lambda^2=\Omega^2\,\frac{(I_3-I_2)(I_2-I_1)}{I_1I_3}.$$
+
+$I_2$ es el del medio, así que $\Lambda^2>0$: hay una exponencial que crece. **Inestable.** Para los otros dos ejes el producto cambia de signo y queda un oscilador: **estables**. El error va y viene, 0,77 veces por vuelta en el largo y una vez por vuelta en el de frisbee.
+
+Sin espesor, $\Lambda^2/\Omega^2=\dfrac{a^2-b^2}{a^2+b^2}=0{,}6$. En una vuelta, $\Omega t=2\pi$:
+
+$$e^{2\pi\sqrt{0{,}6}}\approx\mathbf{130}.$$
+
+Con el espesor da 123. No aparecen la masa ni la velocidad: tirarlo más fuerte hace que todo pase más rápido, pero en cada vuelta el error crece lo mismo. Empeora, si da más vueltas antes de que lo atajes.
+
+**3. Un grado.** Al salir, $\omega_1=\varepsilon\,\Omega$ con $\varepsilon=1°$, y $\omega_3=0$. Entonces
+
+$$\omega_1=\varepsilon\,\Omega\cosh\Lambda t,\qquad\frac{\omega_3}{\omega_1}=-\sqrt{\frac{I_1(I_2-I_1)}{I_3(I_3-I_2)}}\,\tanh\Lambda t\approx-0{,}77\tanh\Lambda t.$$
+
+La mitad del error crece y la otra mitad se apaga: por eso el factor de $\omega_1$ es $\cosh4{,}87\approx65$ y no 130. Con las dos componentes juntas es $65\sqrt{1{,}6}\approx82$. Después de una vuelta da **unos 80°** si leés $\omega_\perp/\Omega\approx1{,}43$ como un ángulo en radianes, y **unos 55°** si lo tratás como la tangente del ángulo. Para ángulos chicos es lo mismo. Que acá difieran tanto avisa que la cuenta ya no vale: supuso ángulos chicos, y se rompe alrededor de los 20° o 30°. Lo que dice con seguridad es que, a la vuelta, **el error ya es enorme**.
+
+*¿Cuándo termina de darse vuelta?* La cuenta llega a un radián cuando $1°\cdot\sqrt{1{,}6}\,\cosh\Lambda t=57{,}3°$, a las 0,93 vueltas. Alejarse del eje y acercarse al opuesto son el mismo movimiento al revés, y tardan lo mismo: **unas dos vueltas**. Con las ecuaciones completas, un programa da 65° a la vuelta, entre las dos lecturas, y 2,2 vueltas para quedar al revés.
+
+*La precisión.* Para 10° hace falta $10°/82\approx$ **0,12°**. Ninguna mano lo hace.
+
+**4. Las monedas.** Poné las esquinas en $(\tfrac a2;\tfrac b2)$ y $(-\tfrac a2;-\tfrac b2)$. El centro de masa no se mueve. Con $\mu=6$ g y todo en $10^{-5}\ \mathrm{kg\,m^2}$:
+
+$$I_{11}=8{,}44+\frac{\mu b^2}2=10{,}13,\qquad I_{22}=33{,}75+\frac{\mu a^2}2=40{,}50,\qquad I_{12}=-\frac{\mu ab}2=-3{,}38.$$
+
+Los autovectores de la matriz están girados un ángulo $\beta$ con
+
+$$\tan2\beta=\frac{2\cdot3{,}38}{40{,}50-10{,}13}\approx0{,}222\quad\Rightarrow\quad\beta\approx\mathbf{6{,}3°}.$$
+
+El eje de menor inercia se inclina **hacia las monedas**; el del medio, en el mismo sentido, se aleja de ellas. Los momentos principales son 9,75 y 40,87.
+
+Si gira alrededor de la línea del ancho, $\mathbf L=(I_{12},\ I_{22})\,\Omega$: apunta a $\arctan(3{,}38/40{,}50)\approx$ **4,8°** de esa línea. No coincide. Como $\mathbf L$ queda fijo en el espacio, el eje de giro no puede quedarse quieto.
+
+Y esa línea está a 6,3° del eje inestable: es como tirarlo con ese error. $\Lambda/\Omega$ casi no cambió, 0,78. La cuenta de errores chicos llega a un radián en algo más de media vuelta. **Se da vuelta aunque la mano no falle nada:** según un programa, en una vuelta y media.
+
+**5. Los dos relatos.** *Desde el piso,* se queda quieto $\mathbf L$. El teléfono da volteretas alrededor de $\mathbf L$ y, mientras tanto, rota sobre su largo. El eje de giro sí se aparta: en medio de la media vuelta llega a unos 38° de $\mathbf L$, y después vuelve. Cuando el eje del ancho terminó de pasar al otro lado, el borde izquierdo está donde iba el derecho.
+
+*Desde el teléfono,* el teléfono está quieto y es $\mathbf L$ el que se pasea. Se conservan su largo y la energía. Las dos condiciones lo obligan a seguir la curva en que se cortan una esfera y un elipsoide. Cerca de los ejes 1 y 3 esas curvas son lazos chicos. Cerca del 2 se cruzan, como los senderos en un paso de montaña: una sale hacia el polo opuesto. La media vuelta de más es ese viaje.
+
+Nada se frena ni gana energía. El teléfono pasa casi todo el tiempo cerca de un eje o de su opuesto, y cruza rápido.
+
+**Qué se dejó afuera.** El aire, y que un teléfono real tiene la batería y las cámaras: sus ejes no son exactamente los de los bordes. Con las monedas viste cuánto importa eso.
+
+**Control.** Se integraron las ecuaciones de Euler completas y la posición en el espacio, con espesor y sin él. De ahí salen los 65°, los 38°, las 2,2 vueltas y la vuelta y media con monedas. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- los productos de inercia anulados con un argumento de simetría, y no olvidados;
+- el signo que separa los dos casos, explicado con el orden de los momentos;
+- el crecimiento por vuelta, que no depende de la fuerza con que lo tirás;
+- dicho dónde deja de valer la cuenta de errores chicos;
+- el eje del punto 4 obtenido de la matriz, y comparado con el del ancho.
+
+Entre 120 y 130 por vuelta está bien, según qué hagas con el espesor. En el punto 3, si seguiste sólo la componente hacia el largo, te dio 65° y una precisión de 0,15°: también está bien. Si pasaste de componentes a ángulo con la tangente, te dio unos 55°, o 49° con una sola componente: también está bien, y la precisión casi no cambia. Si usaste 130, tomaste todo el error como si creciera: el razonamiento está casi completo, falta mirar cómo arranca. Tu precisión da 0,08°.
+
+Para la media vuelta, cualquier estimación entre 1,5 y 2,5 vueltas bien defendida sirve.
+
+**Errores habituales.** Decir que es inestable porque «el teléfono no es simétrico». Medir los momentos desde una esquina. Tomar los 80° o los 55° como un resultado exacto. Creer que las monedas sólo agregan peso. Decir que el momento angular se da vuelta.
+
+</details>
+
+**Para ir más lejos.** Un satélite largo y fino se lanza girando alrededor de su eje largo, que es estable. Adentro tiene antenas flexibles que se doblan y se calientan. ¿Sigue siendo estable, con los años?
+
+<details><summary>Adónde lleva</summary>
+
+No. Pierde energía, pero no momento angular. Con $L$ fijo, la energía $L^2/2I$ es mínima en el eje de mayor inercia: termina girando de través. Le pasó al primer satélite de Estados Unidos, el Explorer 1.
+
+</details>
 
 ## Fase 6. Todo vibra cerca del equilibrio
 
@@ -304,12 +920,147 @@ Junta las integrales de volumen, la diagonalización del tensor de inercia y la 
 
 **Lectura 45, la molécula.** Antes de leer, adiviná los modos moviendo tres dedos. Uno tiene frecuencia cero. ¿Qué movimiento es?
 
-**Lectura 46, el rozamiento.** Fijate qué se le pide al rozamiento para que cada modo siga por su cuenta. ¿Se cumple con un amortiguador puesto entre dos masas distintas?
+**Lectura 46, el rozamiento.** Fijate qué se le pide al rozamiento para que cada modo siga por su cuenta.
 
 ### Problema 6. El rascacielos y la bola de acero
 
-**Por escribir.** Un edificio alto se hamaca con el viento, y para calmarlo le cuelgan arriba una bola enorme, unida con un amortiguador. Con la masa de la bola dada, ¿qué ritmo propio le conviene? ¿Cuánto se mueve el edificio con poco rozamiento, y cuánto con mucho?
-Junta las ecuaciones de dos masas acopladas, la respuesta a una fuerza que se repite y un rozamiento que mezcla los modos.
+El viento empuja un edificio alto con un ritmo parejo, y el edificio se hamaca. Para calmarlo le cuelgan arriba, de unos cables, una bola de acero de 660 toneladas. Entre la bola y el edificio hay un amortiguador.
+
+En su movimiento más lento, y visto desde el último piso, el edificio se comporta como una masa de 33 000 toneladas unida al suelo por un resorte. Solo, va y viene en 7 s. El viento hace una fuerza que se repite, de 133 kN hacia cada lado como máximo. Sin la bola, cuando el viento lleva justo el ritmo del edificio, la punta se mueve 25 cm hacia cada lado: lo limita su propio rozamiento.
+
+Con la bola puesta, ignorá ese rozamiento propio. El amortiguador hace una fuerza proporcional a la velocidad de la bola **respecto del edificio**. Tomá $g=9{,}8\ \mathrm{m/s^2}$ y ángulos chicos. En todos los puntos, el movimiento ya se instaló.
+
+1. ¿Cuánto movería al edificio la misma fuerza, si estuviera quieta? ¿Por cuánto la multiplica el ritmo? Después, escribí las dos ecuaciones de movimiento con la bola colgada.
+2. Primero, sin amortiguador, y con una bola que sola también iría y vendría en 7 s. Si el viento sopla con ese ritmo, ¿qué hace cada uno? ¿Por qué esa solución no alcanza?
+3. Con amortiguador. Mostrá que hay dos ritmos del viento en que el edificio se mueve lo mismo, **sea cual sea** el rozamiento. ¿Qué ritmo propio le conviene a la bola, si querés que el peor de esos dos casos sea lo menos malo posible? ¿Cuánto miden los cables?
+4. Con ese ritmo, compará un amortiguador flojo, de 24 kN por cada m/s, con uno duro, de 355 kN por cada m/s, cuando el viento va y viene en tiempos de entre 6 y 8,5 s. ¿Cuánto se mueve el edificio en el peor caso de cada uno? ¿Por qué demasiado rozamiento también es malo?
+5. ¿Podrías haber tratado cada modo por separado, con su propio rozamiento? ¿Adónde va la energía que entrega el viento?
+
+**Tiempo y materiales.** Entre 7 y 10 horas, con calculadora y papel cuadriculado. Es el más largo de la etapa: conviene hacerlo en tres sentadas o más. Hay buenos cortes después de los puntos 2 y 3.
+
+<details><summary>Qué integra</summary>
+
+De la energía a dos ecuaciones acopladas (lecturas 43 y 44), la respuesta forzada con rozamiento (46) y la función de disipación (5). De la etapa 1, la resonancia y los números complejos.
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+Elegí como coordenadas lo que se mueve la punta del edificio y lo que se aparta la bola **respecto de él**. ¿Cuál de las energías se complica, y cuál se simplifica?
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+Buscá soluciones que lleven todas el ritmo del viento, con amplitudes complejas. Medí todo en unidades del edificio: su ritmo propio, su masa y lo que cede ante una fuerza quieta.
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+El cuadrado de la amplitud tiene la forma $\dfrac{P+c^2Q}{R+c^2S}$. ¿Cuándo no depende de $c$? Ayuda mirar los dos extremos: sin rozamiento y con la bola trabada.
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** A la bola le conviene ser un poco más lenta que el edificio: 7,14 s, con cables de 12,7 m. En los dos ritmos que no dependen del rozamiento, el edificio se mueve 5 cm. Con el amortiguador flojo hay ritmos en que llega a 13 cm; con el duro, a 15. Uno intermedio lo deja en 5.
+
+**1. Las ecuaciones.** Con $M=3{,}3\times10^7$ kg y $\omega_0=2\pi/7\approx0{,}898\ \mathrm{s^{-1}}$, el resorte vale $K=M\omega_0^2\approx2{,}66\times10^7$ N/m. La fuerza quieta movería $x_s=F_0/K\approx$ **0,5 cm**. El ritmo la multiplica por **50**.
+
+Sea $x$ lo que se mueve la punta e $y$ lo que se aparta la bola respecto de ella. Con cables de largo $\ell$ y ángulos chicos, la bola sube $y^2/2\ell$:
+
+$$T=\tfrac12M\dot x^2+\tfrac12m(\dot x+\dot y)^2,\qquad V=\tfrac12Kx^2+\tfrac12\frac{mg}\ell y^2,\qquad\mathcal F=\tfrac12c\dot y^2.$$
+
+Con $\kappa=mg/\ell$ salen
+
+$$M\ddot x+Kx=\kappa y+c\dot y+F_0\cos\omega t,\qquad m(\ddot x+\ddot y)+c\dot y+\kappa y=0.$$
+
+El rozamiento está sólo en $y$: por eso conviene la coordenada relativa.
+
+*En unidades del edificio.* Con $r=\omega/\omega_0$, $f=\sqrt{g/\ell}\,/\omega_0$, $\mu=m/M=0{,}02$ y $\zeta=c/(2m\omega_0)$, las amplitudes complejas cumplen
+
+$$(1-r^2)X-\mu(f^2+2i\zeta r)Y=x_s,\qquad(f^2-r^2+2i\zeta r)\,Y=r^2X.$$
+
+Eliminando $Y$,
+
+$$\left|\frac X{x_s}\right|^2=\frac{(f^2-r^2)^2+(2\zeta r)^2}{\left[(1-r^2)(f^2-r^2)-\mu f^2r^2\right]^2+(2\zeta r)^2\left[1-(1+\mu)r^2\right]^2}.$$
+
+**2. Sin amortiguador.** Con $\zeta=0$, $f=1$ y $r=1$, el numerador se anula: **el edificio queda quieto**. La bola se aparta $|Y|=x_s/\mu\approx$ **25 cm**, y tira de él con una fuerza igual y opuesta a la del viento en cada instante.
+
+No alcanza, porque el sistema ahora tiene dos ritmos propios. Salen de $(1-r^2)^2=\mu r^2$: $r\approx0{,}932$ y $1{,}073$, o sea **7,5 s y 6,5 s**. Si el viento cambia medio segundo, hay resonancia otra vez, y sin nada que la frene.
+
+**3. Dos ritmos que no ven el rozamiento.** El cociente no depende de $\zeta$ si las partes con $\zeta$ y sin $\zeta$ están en la misma proporción:
+
+$$\left|\frac{f^2-r^2}{(1-r^2)(f^2-r^2)-\mu f^2r^2}\right|=\left|\frac1{1-(1+\mu)r^2}\right|.$$
+
+Con el mismo signo sólo sale $r=0$. Con signos opuestos,
+
+$$(2+\mu)\,r^4-2\left[1+(1+\mu)f^2\right]r^2+2f^2=0.$$
+
+Hay dos soluciones, y en ellas la amplitud es la de la derecha: $x_s/|1-(1+\mu)r^2|$. Con $f=1$ son $r\approx0{,}949$ y $1{,}049$, con amplitudes 12,3 y 8,2 veces $x_s$.
+
+Al cambiar $f$, una baja y la otra sube. La peor es lo menos mala posible cuando son iguales. Como los signos son opuestos, eso pide $(1+\mu)(r_1^2+r_2^2)=2$. La suma de las raíces se lee en la ecuación, y queda
+
+$$f=\frac1{1+\mu}\approx0{,}980.$$
+
+La bola sola va y viene en $7\times1{,}02=$ **7,14 s**. Los cables miden $\ell=g/(f\omega_0)^2\approx$ **12,7 m**. Con ese $f$, los dos ritmos son $r\approx0{,}940$ y $1{,}038$, 7,45 s y 6,74 s, y en los dos
+
+$$|X|=x_s\sqrt{1+\frac2\mu}\approx10\,x_s\approx\mathbf{5{,}0\ cm}.$$
+
+**4. Flojo y duro.** $\zeta\approx0{,}020$ y $0{,}30$. Amplitudes del edificio, en cm:
+
+| El viento va y viene en | Flojo | Duro |
+|---|---|---|
+| 6,0 s | 1,7 | 1,4 |
+| 6,59 s | **13,3** | 3,4 |
+| 6,74 s | 5,0 | 5,0 |
+| 7,07 s | 1,2 | **15,4** |
+| 7,45 s | 5,0 | 5,0 |
+| 7,59 s | 11,8 | 3,9 |
+| 8,5 s | 1,8 | 1,7 |
+
+- **Flojo:** quedan los dos picos del sistema sin rozamiento, en 6,6 y 7,6 s. En el medio es excelente.
+- **Duro:** la bola casi no se mueve respecto del edificio. Los dos son una sola masa, de 33 660 t, que resuena en $7\sqrt{1+\mu}\approx7{,}07$ s. Un amortiguador trabado no disipa nada: **no se mueve**.
+
+En el peor caso el flojo da **unos 13 cm** y el duro **unos 15**. Los dos mejoran los 25 cm de antes, y ninguno llega cerca de 5. Todas las curvas pasan por los dos puntos fijos, así que ningún amortiguador baja el peor caso de 5,0 cm. Uno intermedio, de unos 100 kN por m/s, prácticamente lo logra: 5,03 cm.
+
+**5. Los modos y la energía.** Sin amortiguador hay dos modos independientes, y en los dos se aparta la bola. La fuerza del amortiguador depende de $\dot y$, que es la suma de lo que aporta cada uno. El movimiento de un modo empuja al otro. En las coordenadas normales, la matriz del rozamiento tiene un término cruzado. No es una combinación de la de masas y la de resortes, que es el caso típico en que los modos siguen separados.
+
+El rozamiento mezcla poco si es muy flojo. Acá no: los dos ritmos difieren un 15 %, y con el amortiguador intermedio el ancho de cada resonancia es comparable. **Hay que resolver las dos ecuaciones juntas.**
+
+La energía entra por el edificio y sale como calor en el amortiguador. Con el intermedio y viento de 7 s, la bola se aparta unos 26 cm hacia cada lado y se disipan $\tfrac12c\,\omega^2|Y|^2\approx2{,}6$ kW. Es lo mismo que entrega el viento, promedio de su fuerza por la velocidad de la punta.
+
+**Qué se dejó afuera.** El rozamiento propio del edificio. Con él, los peores casos bajan a 8,6 cm con el flojo y 9,6 con el duro, y el intermedio a 4,4: el orden no cambia. Con el amortiguador flojo la bola llega a apartarse 87 cm; en 12,7 m son 4°, un ángulo chico. Un edificio real tiene otros modos, y un viento real no lleva un solo ritmo.
+
+**Control.** Un programa siguió el movimiento desde el reposo durante 250 vaivenes del viento, con los tres amortiguadores: 13,3 cm con el flojo a 6,59 s, 15,4 con el duro a 7,07 y 4,4 con el intermedio a 7 s, como la fórmula. La potencia disipada coincide con la que entrega el viento. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- la energía cinética de la bola con la velocidad vista desde el suelo;
+- por qué un edificio quieto a un solo ritmo no es una solución;
+- los dos ritmos encontrados con un argumento, no probando números;
+- los dos extremos del rozamiento explicados con palabras;
+- la energía seguida hasta el final.
+
+Si usaste como coordenada la posición de la bola respecto del suelo, da lo mismo. Si para el punto 4 calculaste otros ritmos y no caíste justo en el pico, tu peor caso será menor: está bien si tenés un valor cerca de cada ritmo propio.
+
+Si en el punto 2 te dio que la bola conviene en 7 s, es verdad **para un viento de 7 s**. El punto 3 pregunta otra cosa.
+
+**Errores habituales.** Amortiguar la velocidad de la bola respecto del suelo. Tomar 25 cm como lo que movería una fuerza quieta. Creer que más rozamiento siempre calma. Sumar las amplitudes sin sus fases.
+
+</details>
+
+**Para ir más lejos.** Si pudieras duplicar la masa de la bola, ¿cuánto bajarían los 5 cm? ¿Y si la pusieras en la mitad de la altura del edificio?
+
+<details><summary>Adónde lleva</summary>
+
+A unos 3,6 cm: baja casi como la raíz de la masa. A media altura el edificio se mueve menos, y la bola toma menos energía. Si ahí se mueve la mitad, vale como una masa cuatro veces menor, y los 5 cm suben a unos 10.
+
+</details>
 
 ## Fase 7. El espacio de fases
 
@@ -343,8 +1094,139 @@ Junta las ecuaciones de dos masas acopladas, la respuesta a una fuerza que se re
 
 ### Problema 7. El espejismo en la ruta
 
-**Por escribir.** En un día de calor el asfalto parece mojado. ¿Hasta qué ángulo sobre la ruta se ve el charco, según cuánto más caliente esté el aire de abajo? ¿Cambia ese ángulo si el aire cambia de golpe en vez de a poco?
-Junta la transformación de Legendre, una coordenada cíclica, la refracción como camino más rápido y el parentesco entre luz y mecánica.
+Un día de calor vas por una ruta recta y plana. Lejos, el asfalto parece mojado: ves el cielo reflejado donde no hay agua.
+
+Tus ojos están a 1,5 m del asfalto. El aire está a 30 °C desde los 10 cm de altura hacia arriba. En los últimos 10 cm se calienta, y su índice de refracción baja de manera pareja hasta el valor que corresponde a 60 °C, al tocar el asfalto. A la presión de ese día,
+
+$$n=1+\frac{0{,}079}{T},$$
+
+con $T$ en kelvin (sumá 273 a los grados). La luz va a $c/n$. Tomá $c=3{,}0\times10^8$ m/s y medí los ángulos desde la horizontal.
+
+1. La luz elige, entre las curvas $y(x)$ que unen dos puntos, una que hace estacionario su tiempo. Escribí ese tiempo como una integral en $x$ y tratá a $x$ como si fuera el tiempo de la mecánica. Encontrá el momento y la función de Hamilton. ¿Qué se conserva, por qué, y qué quiere decir en un dibujo del rayo?
+2. ¿Hasta qué ángulo por debajo del horizonte se ve el charco? Prolongá derecho la mirada hasta el asfalto: ¿a qué distancia parece empezar? Otro día, también con 30 °C arriba, empieza a 300 m. ¿A cuánto está el aire que toca el asfalto?
+3. Suponé que el aire cambia de golpe: 30 °C por encima de los 10 cm y 60 °C por debajo. ¿Cambia el ángulo? ¿Qué sí cambia?
+4. Volvé a la capa que cambia de a poco. Dibujá, con la altura en un eje y el momento en el otro, los rayos que bajan hacia el asfalto. ¿Qué curva separa a los que vuelven de los que chocan? ¿Qué movimiento de la mecánica es igual a éste? ¿Qué forma tiene el rayo dentro de la capa?
+5. De frente, a 500 m, hay un camión con un faro a 1,5 m de altura. Te llega su luz por dos caminos. ¿Bajo qué ángulo ves el reflejo? ¿Cuál de los dos caminos es más lento, y por cuánto? ¿Es el del espejismo el camino más rápido, al menos entre los parecidos?
+
+**Tiempo y materiales.** Entre 6 y 8 horas, con una calculadora de muchas cifras. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
+
+<details><summary>Qué integra</summary>
+
+La transformación de Legendre y las ecuaciones de Hamilton (lectura 48), las coordenadas cíclicas (49), la acción según el punto de llegada (51), la acción abreviada (52) y el principio de Fermat (53). De la fase 2, la palabra «estacionario».
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+Un pedacito de camino mide $\sqrt{1+y'^2}\,dx$. ¿De qué variables depende el integrando, y cuál falta?
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+El último rayo que vuelve apenas roza el asfalto. ¿Qué ángulo tiene en ese punto? Compará los dos extremos y no mires lo que pasa en el medio.
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+Los ángulos son chiquísimos y $n$ casi no se aparta de 1. Aproximá la función de Hamilton hasta el cuadrado del momento. ¿No la viste antes, con una piedra? Para lo último del punto 5, corré apenas una parte del camino y mirá si el tiempo sube o baja.
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** Se conserva $n\cos\theta$. El charco se ve hasta 0,39° por debajo del horizonte, y parece empezar a unos 220 m. Que el cambio sea de golpe o de a poco no mueve ese ángulo. El reflejo del camión se ve a 0,36°; su luz llega 28 billonésimas de segundo después que la directa, y su camino es estacionario, pero no el más rápido.
+
+**1. La luz como mecánica.** El tiempo es $\dfrac1c\displaystyle\int n(y)\sqrt{1+y'^2}\,dx$. Sin el factor $1/c$, el «lagrangiano» es $L(y,y')=n(y)\sqrt{1+y'^2}$. Entonces
+
+$$p=\frac{\partial L}{\partial y'}=\frac{n\,y'}{\sqrt{1+y'^2}}=n\,\sin\,\theta,\qquad H=p\,y'-L=-\frac n{\sqrt{1+y'^2}}=-n\cos\theta.$$
+
+En sus variables, $H(y,p)=-\sqrt{n(y)^2-p^2}$. Como $x$ no aparece, $H$ se conserva: **a lo largo de cada rayo, $n\cos\theta$ no cambia**. El aire es igual en todos los lugares de la ruta y cambia sólo con la altura.
+
+**2. El ángulo.** El aire de arriba tiene $n_1=1+0{,}079/303$ y el de abajo, $n_0=1+0{,}079/333$. La diferencia es
+
+$$\Delta n=0{,}079\left(\frac1{303}-\frac1{333}\right)\approx2{,}35\times10^{-5}.$$
+
+El último rayo que vuelve llega horizontal al asfalto: $n_1\cos\theta_c=n_0$. Con ángulos chicos, $\cos\theta\approx1-\theta^2/2$ y
+
+$$\theta_c\approx\sqrt{2\Delta n}\approx6{,}85\times10^{-3}\ \text{rad}\approx\mathbf{0{,}39°}.$$
+
+Es menos que el ancho de la Luna en el cielo. Más abajo se ve el asfalto. El charco parece empezar a $1{,}5/\theta_c\approx$ **220 m**, y sigue hasta el horizonte. Si te acercás, se aleja con vos.
+
+*Al revés.* A 300 m, $\theta_c=0{,}005$ y $\Delta n=\theta_c^2/2=1{,}25\times10^{-5}$. Entonces $1/T_0=1/303-\Delta n/0{,}079$ y $T_0\approx318$ K: **45 °C**. Una foto alcanza para tomarle la temperatura al asfalto.
+
+El ángulo va con la raíz de la diferencia de temperatura: la mitad de diferencia baja el ángulo un 30 %, no un 50.
+
+**3. De golpe.** Para el último rayo la ley de la refracción dice $n_1\cos\theta_c=n_0\cos0$. Es la misma cuenta: **el ángulo no cambia**. Con muchas capas finas, $n\cos\theta$ pasa intacto de una a la otra, y en el resultado sólo quedan la primera y la última.
+
+Cambia el camino. Con el salto, el rayo dobla en un punto, a 10 cm del suelo, como en un espejo: para ángulos menores que $\theta_c$ se refleja todo. Con la capa gradual se curva sin quebrarse, y cerca de $\theta_c$ avanza casi 60 m dentro de ella.
+
+**4. El dibujo.** Con ángulos chicos y $n\approx1$,
+
+$$H\approx-n(y)+\tfrac12p^2,\qquad p\approx\theta.$$
+
+Es una partícula de masa 1 con energía potencial $-n(y)$. Arriba de los 10 cm no hay fuerza: rectas horizontales en el dibujo, a $p$ constante. En la capa, el índice crece hacia arriba con pendiente $\kappa=\Delta n/0{,}10\approx2{,}35\times10^{-4}$ por metro, y la «fuerza» $\kappa$ apunta **hacia arriba**: $p^2=\theta^2-2\kappa(0{,}10-y)$, arcos de parábola.
+
+- Si $\theta<\theta_c$, el punto entra con $p=-\theta$, frena hasta $p=0$ por encima del asfalto y sale con $p=+\theta$.
+- Si $\theta>\theta_c$, llega a $y=0$ con $p<0$: choca.
+- **Los separa la curva que llega justo a $y=0$, $p=0$:** entra con $p=-\theta_c$.
+
+Es una piedra tirada hacia arriba contra un techo, dado vuelta. El rayo dentro de la capa es una **parábola**, y en total dobla $2\theta$. En el caso límite, desde tus ojos avanza 204 m derecho y 29 m más curvándose, y roza el asfalto a 233 m.
+
+**5. El camión.** El camino es simétrico: en 250 m baja hasta su punto más bajo. Derecho, 1,4 m con pendiente $\theta$; después, dentro de la capa, hasta quedar horizontal:
+
+$$\frac{1{,}4}\theta+\frac\theta\kappa=250\quad\Rightarrow\quad\theta\approx6{,}27\times10^{-3}\ \text{rad}\approx\mathbf{0{,}36°}.$$
+
+La otra raíz, 0,052, es mayor que $\theta_c$: ese rayo chocaría. El rayo baja hasta 1,6 cm del asfalto.
+
+*El tiempo.* De $H=py'-L$ sale $\int L\,dx=\int p\,dy-HD$. Es la acción abreviada más el término de la «hora» de llegada, con $x$ en el papel del tiempo. Con $-H=n_1\cos\theta\approx n_1-\theta^2/2$ y restando $n_1D$, el camino directo:
+
+$$c\,\Delta t=-\frac{\theta^2}2D+2\left(1{,}4\,\theta+\frac{\theta^3}{3\kappa}\right)\approx-9{,}8+18{,}3=8{,}4\ \text{mm}.$$
+
+**El del espejismo es más lento, por $2{,}8\times10^{-11}$ s.** Va por aire más rápido, pero da más vuelta.
+
+*¿El más rápido?* El directo lo es. El del espejismo es **sólo estacionario**. Para verlo, levantá $\varepsilon=2$ cm, sin deformarlo, todo el arco que va dentro de la capa, y uní sus puntas con rectas a tus ojos y al faro. Medí los cambios como largos, igual que antes.
+
+- **A primer orden se compensa.** Los costados quedan menos inclinados y el camino se acorta $2\theta\varepsilon\approx0{,}25$ mm. El arco va por aire de mayor índice y pierde lo mismo: $\kappa\varepsilon$ a lo largo de $2\theta/\kappa$ metros. Eso es ser estacionario.
+- **A segundo orden gana.** Las dos puntas del arco salen de la capa, y por encima de los 10 cm el índice ya no crece: ahí no se paga lo que se había contado. Se ahorra $\kappa\varepsilon^2/\theta\approx0{,}015$ mm. Los costados devuelven $\varepsilon^2\theta/1{,}4\approx0{,}002$ mm.
+
+Quedan **unos 0,013 mm menos**: hay un camino vecino más rápido. En cambio, si ondulás el rayo con ondas cortas, el tiempo sube, porque alargan el camino y el índice medio casi no cambia. No es mínimo ni máximo. Fermat, bien dicho, pide sólo que sea estacionario.
+
+*Control con la llegada.* Si el camión retrocede 1 m, el tiempo por cada camino crece en $-H/c=n_1\cos\theta/c$ por metro, el ángulo en la llegada. No hace falta buscar el rayo nuevo.
+
+**Qué se dejó afuera.** El aire caliente se mueve y tiembla; por eso el charco titila. La capa real no cambia de manera pareja: la distancia de 233 m depende de eso, el ángulo no. La Tierra curva, en 500 m, son 5 mm.
+
+**Control.** Un programa siguió los rayos con la ecuación completa: los que salen a $0{,}999\,\theta_c$ vuelven y los de $1{,}001\,\theta_c$ chocan, a 232 m. El atraso, sumado a lo largo del rayo, da 8,43 mm. Levantar 2 cm la parte de abajo lo acorta 0,014 mm; ondularlo 4 mm lo alarga. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- dicho qué hace de tiempo y qué hace de energía;
+- la función de Hamilton escrita con $p$, no con $y'$;
+- el ángulo obtenido de los dos extremos, y la razón por la que el medio no importa;
+- el dibujo con las dos familias y la curva que las separa;
+- «estacionario» en lugar de «mínimo» para el reflejo.
+
+Con el signo de $H$ cambiado, o con el factor $1/c$ adentro, da lo mismo. Si mediste los ángulos desde la vertical, lo que se conserva es $n\,\sin$ de ese ángulo. Si dijiste que el charco empieza a 233 m, contestaste dónde roza el rayo, y está bien pensado; la pregunta era adónde apunta la mirada.
+
+Si calculaste el atraso con la forma que cambia de golpe, te da unos 7,8 mm, con un ángulo de 0,32°: está bien para ese aire. El enunciado pide la capa que cambia de a poco.
+
+**Errores habituales.** Redondear $n$ a 1,0003 y perder la diferencia. Usar grados Celsius. Decir que la luz «rebota en el asfalto». Medir el ángulo desde la vertical y olvidarlo. Dar por hecho que Fermat elige siempre el camino más corto en tiempo.
+
+</details>
+
+**Para ir más lejos.** Sobre el mar frío pasa al revés: el aire de abajo es el más frío. ¿Hacia dónde se curvan los rayos, y qué se puede ver que debería estar tapado?
+
+<details><summary>Adónde lleva</summary>
+
+El índice crece hacia abajo y los rayos se curvan hacia abajo, como la Tierra. Se ven barcos o costas que están detrás del horizonte, a veces como si flotaran.
+
+¿Cuánto hace falta? Un rayo casi horizontal se curva $dn/dy$ por metro, y la Tierra, $1/6{,}37\times10^6$. Con la fórmula del enunciado, el aire tendría que calentarse unos 0,16 °C por cada metro que subís. Pero la presión también baja con la altura, y eso ya curva el rayo un poco: contándola, alcanza con **unos 0,12 o 0,13 °C por metro**.
+
+</details>
 
 ## Fase 8. Cambiar de variables sin romper nada
 
@@ -378,8 +1260,133 @@ Junta la transformación de Legendre, una coordenada cíclica, la refracción co
 
 ### Problema 8. El haz que no se deja apretar
 
-**Por escribir.** En un acelerador, unas lentes enfocan un haz de partículas. ¿Se lo puede hacer tan fino y tan parejo como uno quiera? ¿Cuándo una fila de lentes lo mantiene junto para siempre?
-Junta las matrices simplécticas, el teorema de Liouville y los autovalores.
+En un acelerador, las partículas de un haz avanzan casi derechas y todas con la misma rapidez. Cada una se aparta del eje una distancia $x$, en milímetros, y su dirección forma con el eje un ángulo $x'$, en miliradianes. Hacia arriba pasa lo mismo, con $y$ e $y'$.
+
+- **Un tramo vacío** de $d$ metros no cambia el ángulo y corre la posición: $x\to x+d\,x'$.
+- **Una lente** es un imán muy corto. No cambia la posición y corrige el ángulo: $x'\to x'-x/f$, con $f$ en metros. Pero un imán así, si enfoca en horizontal, **desenfoca** en vertical, $y'\to y'+y/f$. Girado un cuarto de vuelta, hace lo contrario.
+
+Al entrar, los estados $(x,x')$ llenan una elipse de semiejes 2 mm y 0,5 mrad, con los ejes derechos. En vertical, lo mismo. Las partículas no se empujan entre sí, no rozan con nada y nadie las acelera, salvo en el punto 5.
+
+1. Escribí la matriz de una lente y la de un tramo. ¿Qué tienen en común todas las matrices que se arman con ellas? ¿Qué le pasa al área de la elipse? ¿Por qué eso no es una casualidad de las lentes, sino algo que exige la mecánica?
+2. Alguien quiere un haz de 0,1 mm de semiancho. ¿Se puede? ¿Qué ángulo tendrá, como mínimo, y cuánto medirá un metro más allá?
+3. Un vendedor ofrece dos aparatos, sin rozamiento y sin acelerar nada. El primero reduce a la mitad la posición **y** el ángulo en horizontal, y no toca el vertical. El segundo reduce $x$ a la mitad sin tocar $x'$ y, a cambio, duplica $y$ sin tocar $y'$. ¿Puede existir alguno?
+4. Una fila larga repite siempre lo mismo: lente que enfoca en horizontal, tramo de longitud $d$, lente que desenfoca en horizontal, tramo de longitud $d$. Todas con $f=1$ m. ¿Para qué valores de $d$ queda el haz acotado para siempre, en las dos direcciones? Para $d=1$ m, ¿qué semiancho llega a tener a lo largo de la fila? Para $d=2{,}5$ m, ¿qué predice la cuenta después de cinco repeticiones?
+5. Después aceleran el haz hasta duplicar la cantidad de movimiento hacia adelante, sin tocar la transversal. Los ángulos bajan a la mitad y el haz se vuelve más parejo. ¿No era imposible? ¿Qué haría falta para apretar un haz **de verdad**?
+
+**Tiempo y materiales.** Entre 5 y 7 horas; alcanza con papel y una calculadora sencilla. Se puede hacer en varias sentadas; hay un buen corte después del punto 3.
+
+<details><summary>Qué integra</summary>
+
+La condición simpléctica (lecturas 54 y 55), los corchetes de Poisson (56), el teorema de Liouville (59), y los autovalores y determinantes de la fase 4.
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+La cantidad de movimiento hacia el costado es casi $p_0x'$, con $p_0$ la que lleva hacia adelante. ¿Qué par de variables forman entonces $x$ y $x'$?
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+Un área puede quedar igual con la elipse acostada. ¿Qué forma tiene la elipse en el lugar donde el haz es más fino? Para el segundo aparato, mirá cada pareja por separado.
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+Repetir una matriz muchas veces es fácil en la dirección de sus autovectores. ¿Cuánto tiene que valer el producto de los dos autovalores? ¿Qué números cumplen eso sin que ninguno pase de tamaño 1?
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** Fino sí, y parejo sí, pero no las dos cosas a la vez: el producto del semiancho por el semiángulo no baja de 1 mm·mrad. Ninguno de los dos aparatos puede existir. La fila sirve si $d<2f$. Con 1 m el haz no pasa de 4,3 mm; con 2,5 m se multiplica por 4 en cada repetición.
+
+**1. Las matrices.** Sobre la columna $(x,x')$,
+
+$$\text{lente: }\begin{pmatrix}1&0\\-1/f&1\end{pmatrix},\qquad\text{tramo: }\begin{pmatrix}1&d\\0&1\end{pmatrix}.$$
+
+Las dos tienen determinante 1, y el de un producto es el producto: **toda fila tiene determinante 1**. El determinante es el factor por el que cambian las áreas. La elipse se estira, se achata y se inclina, pero su área sigue siendo $\pi\cdot2\cdot0{,}5=\pi$ mm·mrad.
+
+No es casualidad. $x$ y $p_x\approx p_0x'$ son una coordenada y su momento. Sin rozamiento, lo que pasa entre la entrada y la salida es un movimiento de Hamilton, o sea una transformación canónica. En una pareja, la condición simpléctica $M^{\mathsf T}JM=J$ dice justo $\det M=1$. Es el teorema de Liouville, para cualquier campo que se invente.
+
+**2. A 0,1 mm.** Se puede. Una elipse con semiancho $A$ y semiángulo $B$ entra en un rectángulo, y su área es a lo sumo $\pi AB$; vale justo eso si tiene los ejes derechos. Entonces
+
+$$AB\ge1\ \text{mm·mrad}\quad\Rightarrow\quad B\ge\mathbf{10\ mrad}.$$
+
+En el lugar más fino, con la elipse derecha, cada punto $(x,x')$ pasa a $x+x'$ un metro después. El mayor valor es $\sqrt{0{,}1^2+10^2}\approx$ **10 mm**: cinco veces más ancho que al entrar. Cuanto más fino, menos dura.
+
+*Cómo.* Una lente de $f=20$ cm lo hace: 20 cm después, $x$ vale $0{,}2\,x'$ de la entrada, 0,1 mm como mucho. En vertical esa misma lente desenfoca: para afinar las dos direcciones hace falta más de una.
+
+**3. El vendedor.** *El primero* tiene determinante $\tfrac14$ en la horizontal: reduce el área cuatro veces. **Imposible** sin rozamiento.
+
+*El segundo* multiplica por $\tfrac12$ y por 2: el volumen total, en cuatro dimensiones, no cambia. Liouville no lo prohíbe. Pero **tampoco puede existir**. Con $\tilde x=x/2$ y $\tilde p_x=p_x$, el corchete es $\{\tilde x,\tilde p_x\}=\tfrac12$, y tiene que valer 1. Lo mismo falla en vertical, donde da 2. La condición simpléctica pide más que conservar el volumen: no deja compensar una pareja con la otra.
+
+Sí podría existir uno que reduzca $x$ a la mitad y duplique $x'$.
+
+**4. La fila.** Una repetición, en horizontal, empezando justo antes de la lente que enfoca, es
+
+$$M=\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1/f&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1/f&1\end{pmatrix},\qquad\operatorname{tr}M=2-\frac{d^2}{f^2}.$$
+
+Los autovalores tienen producto 1 y suma $\operatorname{tr}M$.
+
+- **Si $|\operatorname{tr}M|<2$,** son complejos conjugados de módulo 1, $e^{\pm i\phi}$ con $2\cos\phi=\operatorname{tr}M$. Cada repetición es un giro, visto en otros ejes. Nada crece.
+- **Si $|\operatorname{tr}M|>2$,** son reales, y uno pasa de 1 en tamaño: casi todo estado crece sin límite.
+- **Si vale $-2$,** con $d=2f$, hay un solo autovector y el resto crece de a poco.
+
+La condición es $\mathbf{d<2f}=2$ m. En vertical el signo de $f$ se invierte, y la traza depende de $f^2$: **sirve la misma**. Cada lente arruina una dirección, y alternándolas se sostienen las dos. La razón es que el haz está más ancho en la lente que enfoca que en la que desenfoca.
+
+*Con $d=1$ m.* En horizontal,
+
+$$M=\begin{pmatrix}-1&3\\-1&2\end{pmatrix},\quad M^2=\begin{pmatrix}-2&3\\-1&1\end{pmatrix},\quad M^3=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}.$$
+
+A las tres repeticiones el haz es el mismo, dado vuelta. Alcanza con mirar tres. Si a un lugar se llega con $x\to\alpha x+\beta x'$, el semiancho ahí es $\sqrt{(2\alpha)^2+(0{,}5\beta)^2}$. Entre dos lentes todo va derecho y el semiancho es mayor en alguna punta, así que alcanza con mirar en las lentes:
+
+| Repetición | Horizontal, en la 1.ª lente | En la 2.ª | Vertical, en la 1.ª lente | En la 2.ª |
+|---|---|---|---|---|
+| 1 | 2 mm | 0,5 mm | 2 mm | 4,0 mm |
+| 2 | 2,5 mm | 2,2 mm | 2,1 mm | 2,2 mm |
+| 3 | **4,3 mm** | 2,1 mm | 0,5 mm | 2,1 mm |
+
+El haz no pasa de **4,3 mm** en horizontal, $\sqrt{4^2+1{,}5^2}$, ni de 4,0 mm en vertical. Para siempre.
+
+*Con $d=2{,}5$ m.* La traza es $-4{,}25$ y los autovalores, $-4$ y $-\tfrac14$. En cada repetición la parte que crece se multiplica por 4. Después de cinco, la cuenta da un semiancho de **4,4 m** en horizontal y 1,4 m en vertical: el haz se perdió contra el caño mucho antes.
+
+**5. Acelerar.** Nada se violó. Lo que se conserva es el área en las variables de Hamilton, $(x,p_x)$. Los ángulos bajan porque $x'=p_x/p_0$ y $p_0$ se duplicó. El área en $(x,x')$ se redujo a la mitad; la de $(x,p_x)$, no. En el punto 1 las dos eran proporcionales porque $p_0$ no cambiaba.
+
+Para apretar de verdad hay que salir de las hipótesis: que las partículas entreguen energía a otra cosa, con una fuerza que dependa de su velocidad, como un rozamiento. También se puede tapar el borde del haz, pero eso es tirar partículas.
+
+Un cuidado más: con lentes imperfectas, que no son lineales, el área se conserva igual, pero la elipse se deforma en hilos. La elipse más chica que los contiene es cada vez más grande. El haz empeora aunque el volumen no cambie.
+
+**Qué se dejó afuera.** El largo de las lentes, que las partículas no tienen todas la misma energía y que se repelen. Los ángulos son de milésimas: confundir el ángulo con su seno cambia menos de una parte en diez mil.
+
+**Control.** Un programa multiplicó las matrices en las dos direcciones, midió el semiancho cada centímetro durante tres repeticiones, 4,27 y 4,03 mm como máximo, y siguió cinco con $d=2{,}5$ m. Los autovalores salieron aparte. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- dicho por qué $x$ y $x'$ forman una coordenada y un momento, y cuándo dejan de formarlo;
+- «no se puede» separado de «no se puede sin pagar»;
+- el segundo aparato rechazado con algo más que el volumen;
+- la condición de la fila explicada con autovalores;
+- las dos direcciones controladas.
+
+Si empezaste la repetición en otro lugar de la fila, tu matriz es distinta, pero la traza y la conclusión son las mismas. Si tomaste el haz que entra a mitad de un tramo, el máximo cambia: el enunciado lo hace entrar justo antes de una lente que enfoca en horizontal. Si diste anchos completos, son el doble.
+
+**Errores habituales.** Multiplicar las matrices en el orden en que aparecen: la primera que actúa va a la derecha. Creer que con determinante 1 alcanza para que nada crezca. Confundir área conservada con forma conservada. Decir que Liouville prohíbe enfocar.
+
+</details>
+
+**Para ir más lejos.** ¿Y un aparato que cambie el papel de las dos direcciones, y saque en horizontal lo que entró en vertical? Si el haz es más desparejo en una que en la otra, ¿serviría de algo?
+
+<details><summary>Adónde lleva</summary>
+
+Existe: intercambiar $(x,p_x)$ con $(y,p_y)$ cumple la condición simpléctica. No mejora el haz: pasa el problema de una dirección a la otra. Sirve cuando el experimento necesita que una sola sea fina.
+
+</details>
 
 ## Fase 9. Resolver sin seguir el movimiento
 
@@ -413,8 +1420,152 @@ Junta las matrices simplécticas, el teorema de Liouville y los autovalores.
 
 ### Problema 9. El cubito de hielo en el tazón
 
-**Por escribir.** Un cubito de hielo resbala dando vueltas dentro de un tazón liso y su recorrido dibuja una flor. ¿Cuándo se cierra el dibujo, y qué frecuencias tiene? Una de las áreas se mide sobre un gráfico.
-Junta la separación de variables, las variables acción-ángulo y las órbitas cerradas de la fase 3.
+Un cubito de hielo resbala sin rozar dentro de un tazón. A una distancia $r$ del eje, la superficie está a una altura
+
+$$z=\frac{r^2}{2R},\qquad R=20\ \text{cm}.$$
+
+Lo lanzás de costado y da vueltas, acercándose y alejándose del eje. En cada vaivén, su distancia al eje va de 10 cm a 20 cm. Visto desde arriba, el recorrido dibuja una flor. Tomá $g=9{,}8\ \mathrm{m/s^2}$ y tratá al cubito como un punto.
+
+1. Escribí la función de Hamilton en las coordenadas $r$ y $\varphi$. Mostrá que la ecuación de Hamilton–Jacobi se separa. ¿Vale para cualquier tazón redondo, o sólo para éste?
+2. ¿Qué energía y qué momento angular tiene, por kilo? ¿A qué velocidad pasa por los 10 cm y por los 20?
+3. Dibujá $p_r$ en función de $r$ para este movimiento. Sin resolver el movimiento, y sólo con áreas medidas en gráficos como ése, encontrá cuánto tarda en ir y volver, y cuánto gira alrededor del eje mientras tanto. ¿Qué dos frecuencias tiene?
+4. ¿Se cierra esta flor? ¿Podés contestarlo con un área medida? Decí qué tiene que cumplir el recorrido para cerrarse.
+5. Encontrá las dos frecuencias para movimientos casi circulares, a cualquier distancia del eje. ¿A qué distancia tiene la flor tres pétalos en dos vueltas? ¿Qué dibujo sale muy cerca del fondo? Compará con las órbitas de un planeta: ¿por qué aquéllas se cierran todas y éstas casi nunca?
+
+**Tiempo y materiales.** Entre 7 y 9 horas, con papel milimetrado y calculadora. Se puede hacer en varias sentadas; hay buenos cortes después de los puntos 2 y 3.
+
+<details><summary>Qué integra</summary>
+
+La ecuación de Hamilton–Jacobi y la separación de variables (lecturas 60 y 61), las variables acción-ángulo con una frecuencia y con dos (63 y 64), y el caso de Kepler (62 y 65). De antes, el potencial efectivo y las órbitas que se cierran (15 y 17).
+
+</details>
+
+<details><summary>Pista 1</summary>
+
+El cubito también sube y baja. ¿Cómo entra eso en la energía cinética si sólo usás $r$ y $\varphi$? ¿Qué coordenada no aparece?
+
+</details>
+
+<details><summary>Pista 2</summary>
+
+Conviene medir las distancias en $R$ y los tiempos en $\sqrt{R/g}$. En los extremos del vaivén, $p_r=0$: son dos condiciones para dos incógnitas.
+
+</details>
+
+<details><summary>Pista 3</summary>
+
+Dibujá, en el mismo gráfico, dos curvas de energía apenas distinta y el mismo momento angular. ¿Qué te dice el área del **anillo** que queda entre ellas? Después, cambiá lo otro.
+
+</details>
+
+<details><summary>Solución completa</summary>
+
+**En corto.** Va y vuelve en 0,57 s, y mientras tanto gira 220°. Las frecuencias son 11,0 y 6,7 radianes por segundo. Su cociente, 1,64, no es una fracción sencilla: la flor no se cierra enseguida, y ninguna medición puede asegurar que se cierre. Cerca del círculo de 17,6 cm la flor tiene tres pétalos en dos vueltas.
+
+**1. Separar.** Con $\dot z=r\dot r/R$, por kilo de cubito,
+
+$$T=\tfrac12\left(1+\frac{r^2}{R^2}\right)\dot r^2+\tfrac12r^2\dot\varphi^2,\qquad H=\frac{p_r^2}{2(1+r^2/R^2)}+\frac{p_\varphi^2}{2r^2}+\frac{g\,r^2}{2R}.$$
+
+Ni $t$ ni $\varphi$ aparecen. Con $S=-Et+l\varphi+W(r)$, la ecuación queda
+
+$$\frac{W'(r)^2}{2(1+r^2/R^2)}+\frac{l^2}{2r^2}+\frac{g\,r^2}{2R}=E.$$
+
+Una sola variable: se separó. Sólo se usó que el tazón es redondo. Con cualquier perfil $z(r)$ vale, con $1+z'(r)^2$ en lugar de $1+r^2/R^2$ y $gz(r)$ en lugar del último término. La energía y $l$ son las dos constantes.
+
+**2. Las constantes.** De acá en más, distancias en $R=0{,}20$ m, tiempos en $\sqrt{R/g}=0{,}143$ s y velocidades en $\sqrt{gR}=1{,}4$ m/s. Los extremos son $r=0{,}5$ y $r=1$. Ahí $p_r=0$:
+
+$$2E=\frac{l^2}{r^2}+r^2\quad\Rightarrow\quad r_1^2+r_2^2=2E,\quad r_1r_2=l.$$
+
+Entonces $E=0{,}625$ y $l=0{,}5$: por kilo, 1,23 J y 0,14 m²/s. En los extremos va de costado, a $l/r$: **1,4 m/s a los 10 cm y 0,7 m/s a los 20**.
+
+**3. Las áreas.** Despejando,
+
+$$p_r=\pm\sqrt{(1+r^2)\left(2E-\frac{l^2}{r^2}-r^2\right)}.$$
+
+| $r$ | 0,50 | 0,55 | 0,60 | 0,70 | 0,80 | 0,90 | 0,95 | 1,00 |
+|---|---|---|---|---|---|---|---|---|
+| $\lvert p_r\rvert$ | 0 | 0,40 | 0,52 | 0,61 | 0,60 | 0,49 | 0,37 | 0 |
+
+Es una curva cerrada, más empinada del lado de adentro. Sea $J(E,l)$ su área.
+
+*El tiempo.* A $l$ fijo, si la energía sube en $dE$, el borde de la curva se corre $dp_r=dE\,/\,(\partial H/\partial p_r)=dE/\dot r$. Al sumar alrededor, $dJ=dE\oint dr/\dot r$: **el área del anillo dividida por $dE$ es el tiempo de ida y vuelta**.
+
+*El giro.* A $E$ fija, el mismo argumento da $dp_r=-dl\,\dot\varphi/\dot r$, y entonces $-\partial J/\partial l$ es el ángulo que gira en una ida y vuelta.
+
+Con cuatro curvas más alcanza. Las áreas, medidas en el gráfico:
+
+| | $E$ | $l$ | Extremos | $J$ |
+|---|---|---|---|---|
+| La nuestra | 0,625 | 0,5 | 0,50 y 1,00 | 0,490 |
+| Más energía | 0,675 | 0,5 | 0,47 y 1,06 | 0,691 |
+| Menos energía | 0,575 | 0,5 | 0,54 y 0,93 | 0,292 |
+| Más giro | 0,625 | 0,55 | 0,57 y 0,96 | 0,297 |
+| Menos giro | 0,625 | 0,45 | 0,44 y 1,03 | 0,680 |
+
+$$T_r=\frac{0{,}691-0{,}292}{0{,}10}\approx3{,}99\to\mathbf{0{,}57\ s},\qquad\Delta\varphi=\frac{0{,}680-0{,}297}{0{,}10}\approx3{,}83\ \text{rad}\approx\mathbf{220°}.$$
+
+Las frecuencias son
+
+$$\omega_r=\frac{2\pi}{T_r}\approx11{,}0\ \mathrm{s^{-1}},\qquad\omega_\varphi=\frac{\Delta\varphi}{T_r}\approx6{,}7\ \mathrm{s^{-1}}.$$
+
+La segunda es un promedio: gira más rápido cerca del eje. Contando cuadraditos de 0,05 de lado, con cuidado, las áreas de los anillos salen con un error de 3 o 4 %.
+
+*Si querés más precisión,* no midas: con $r^2=E+\sqrt{E^2-l^2}\cos u$, el área es $\displaystyle\int_0^\pi\frac{\sqrt{1+r^2}\,(E^2-l^2)\,\sin^2u}{r^2}\,du$, y sumar seis tramos iguales ya da cuatro cifras.
+
+**4. ¿Se cierra?** El recorrido se cierra si después de una cantidad entera $N$ de vaivenes completó una cantidad entera $K$ de vueltas: $N\,\Delta\varphi=2\pi K$. Es lo mismo que pedir
+
+$$\frac{\omega_r}{\omega_\varphi}=\frac NK,$$
+
+una fracción. Acá da **1,64**, entre 5/3 y 8/5: la flor se parece a una de cinco pétalos en tres vueltas que rota de a poco. En cinco vaivenes gira 1 099°, 19° más que tres vueltas.
+
+**Un área medida no alcanza para decidir.** Con cualquier margen, por chico que sea, hay fracciones adentro y números que no son fracciones. Midiendo a mano ni siquiera se distingue 5/3 de 8/5. Con la integral de arriba el cociente es 1,6384, y con eso se descarta que se cierre en diez vueltas o menos. Nada más.
+
+Cambiando de a poco el lanzamiento, el cociente cambia de a poco. Con 10 cm del lado de adentro, vale justo 5/3 si el extremo de afuera está a 17,8 cm, y 8/5 si está a 23,2. Pasa por todas las fracciones del medio, pero la mayoría de los lanzamientos no cae en ninguna.
+
+**5. Casi círculos.** En un círculo de radio $r_0$, en nuestras unidades, $l^2=r_0^4$: gira con $\omega_\varphi=l/r_0^2=1$. **En este tazón todos los círculos tardan lo mismo**, y $\omega_\varphi=\sqrt{g/R}=7\ \mathrm{s^{-1}}$.
+
+Para el vaivén, el potencial efectivo $U=\tfrac12(l^2/r^2+r^2)$ tiene derivada segunda $3l^2/r_0^4+1=4$. La «masa» del movimiento radial es $1+r_0^2$. Entonces
+
+$$\omega_r=\sqrt{\frac gR}\,\frac2{\sqrt{1+r_0^2/R^2}},\qquad\frac{\omega_r}{\omega_\varphi}=\frac2{\sqrt{1+r_0^2/R^2}}.$$
+
+*Tres pétalos en dos vueltas* piden 3/2: $r_0^2/R^2=\tfrac79$, **$r_0\approx17{,}6$ cm**.
+
+*Cerca del fondo* el cociente tiende a 2: en cada vuelta se aleja dos veces. Es una **elipse con el centro en el eje**, la del resorte igual en todas las direcciones.
+
+*Los planetas.* En Kepler $\omega_r$ y $\omega_\varphi$ son iguales para **todas** las órbitas acotadas: la energía depende de las dos acciones sólo a través de su suma. No hay que acertarle a nada. Pasa también con el resorte, con cociente 2. En el tazón el cociente cambia con el lanzamiento, y cerrarse es una coincidencia.
+
+*Control.* Nuestro 1,64 cae donde debe: con $r_0$ entre 0,5 y 1, la fórmula de los casi círculos va de 1,79 a 1,41.
+
+**Qué se dejó afuera.** Un hielo roza un poco: va perdiendo altura, el cociente se acerca a 2 y la flor se vuelve elipse. Que se derrita no importa, si suelta el agua sin empujarse: la masa no aparece.
+
+**Control.** Un programa siguió al cubito en tres dimensiones, con la fuerza del tazón, sin usar $r$ y $\varphi$: 0,570 s y 219,7° por vaivén, igual que las áreas. Las velocidades del punto 2 y los casi círculos coinciden también. Ninguna persona experta revisó esta solución.
+
+</details>
+
+<details><summary>Para juzgar tu respuesta</summary>
+
+**Una buena respuesta tiene:**
+- la subida y la bajada metidas en la energía cinética;
+- la razón por la que un anillo da un tiempo, no sólo la fórmula;
+- las dos frecuencias separadas, y la de giro entendida como promedio;
+- dicho por qué medir no alcanza para saber si se cierra;
+- lo que distingue a Kepler de una coincidencia.
+
+Un tiempo entre 0,53 y 0,61 s y un giro entre 205° y 235° son buenos para un área medida a mano. Con eso el cociente queda entre 1,5 y 1,75: no alcanza para distinguir 8/5 de 5/3, y decirlo es parte de la respuesta.
+
+Si definiste la acción dividida por $2\pi$, la derivada te dio $\omega_r$ directamente: es la misma cuenta. Si usaste curvas con otras diferencias de energía, también, mientras sean chicas y a los dos lados.
+
+**Errores habituales.** Usar la fórmula del plano y olvidar $1+r^2/R^2$. Restar dos áreas grandes medidas con apuro. Creer que gira a velocidad constante. Decir que se cierra porque 1,64 «es una fracción». Tomar 20 cm como el radio del borde del tazón.
+
+</details>
+
+**Para ir más lejos.** Mientras el cubito gira, el tazón se vuelve muy de a poco más cerrado, sin dejar de ser redondo. ¿Qué cantidades del movimiento apostarías que no cambian?
+
+<details><summary>Adónde lleva</summary>
+
+El momento angular, exactamente, porque el tazón sigue siendo redondo. Y el área $J$ del gráfico, muy aproximadamente, si el cambio es lento comparado con el vaivén. Con un programa, si $R$ baja un 30 % a lo largo de unos 20 vaivenes, $J$ cambia menos de una parte en diez mil. Vuelve en la etapa 4.
+
+</details>
 
 ## Qué viene después
 

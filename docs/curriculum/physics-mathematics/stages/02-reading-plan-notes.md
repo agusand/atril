@@ -5,7 +5,7 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 ## Estado
 
 - **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-2-3.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
-- **Los nueve problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
+- **Los nueve problemas están escritos,** el 25 de diciembre de 2026, con la forma de los de la etapa 1. La misma IA que los escribió controló las cuentas por dos caminos. Otra, que no los escribió, los resolvió a partir de los enunciados: [informe](../../../../odd/research/review-stage-2-problems.md). No encontró errores en los resultados principales; pidió corregir el 3 y el 5 antes de usarlos. **Las correcciones no las leyó nadie más.** [Qué falta leer](#los-problemas).
 - **«Lo que tenés que saber al terminar»** (S24) parte de la propuesta del informe, con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E02 y conocimiento general. Los libros en papel no se releyeron; los tres gratuitos se abrieron en lo que se cita abajo.
 
@@ -101,14 +101,29 @@ Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan ma
   - que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que el plan manda saltear.
 - **Los capítulos de Feynman I del diagnóstico.** Se eligieron por el título.
 
-## Para quien escriba los problemas
+## Los problemas
 
-- **2, la soga.** Con la forma exacta aparecen funciones que no se leyeron. Pedir la relación entre la tensión y la forma, y la curva sólo para poca panza. Decir que se desprecia el peso.
-- **3, el asteroide.** Alcanza la tercera ley. En una órbita casi circular, un cambio de velocidad $\Delta v$ a lo largo del movimiento corre la llegada unas $3\,\Delta v\,t$. Se rehízo la cuenta: da eso.
-- **5, el teléfono.** «Cada cuánto se da vuelta» depende del error inicial. Preguntar cuánto crece un error en una vuelta. Para una placa de 7,5 × 15 cm da $e^{2\pi\sqrt{0{,}6}}\approx130$. Se rehízo la cuenta.
-- **6, el rascacielos.** El amortiguador entre las dos masas mezcla los modos: no vale tratar cada uno por separado. Resolver las dos ecuaciones juntas a una frecuencia. Dar la masa y comparar dos rozamientos, sin pedir el mejor. Cline, ejemplo 14.11, plantea el caso sin resolverlo: no tiene la fuerza ni la respuesta.
-- **7, el espejismo.** Feynman 26 ya lo cuenta con un dibujo (de memoria). Pedir el ángulo. Dar cómo cambia el índice del aire con la temperatura.
-- **9, el cubito.** Tiene que resbalar: una bolita que rueda es un vínculo no holónomo. Casi todo tazón da integrales sin fórmula, así que un área se mide en un gráfico. Para controlar: en el paraboloide $z=r^2/2R$, cerca del círculo de radio $r_0$, la frecuencia de ida y vuelta dividida la de giro da $2/\sqrt{1+r_0^2/R^2}$. Cuenta hecha a mano. Cline, ejemplo 6.13, plantea ese tazón; el plan no lo manda leer.
+Los resultados principales salieron de una cuenta y de un programa que sigue el movimiento, el rayo o las matrices paso a paso. Los programas quedaron fuera del repositorio. Controlan las cuentas, no los planteos.
+
+| Problema | Qué lecturas del enunciado se cerraron | Cuáles acepta la solución | Qué se corrigió después de la revisión y nadie más leyó |
+|---|---|---|---|
+| 1, la grúa | El carro sigue un programa: la carga no lo frena. Los 10 m van hasta el centro de la carga. El segundo freno sólo quita velocidad | Cualquier programa que cumpla las dos integrales; cualquier cantidad entera de vaivenes | La demostración de que 4,17 s es lo más corto posible. «Para ir más lejos», en grados y en centímetros |
+| 2, la soga | Manos quietas sobre el eje, sin peso, no se estira. La forma exacta no se pide | Cualquier signo del multiplicador; el sistema que gira | Los 13,6 N y el ejemplo de la goma. El máximo del punto 5 está probado sólo para panza chica |
+| 3, el asteroide | De qué lado pasa la línea; que el empujón es en el mismo cruce, en vueltas enteras; sin atmósfera | Conocer el lado; en los 30 días, empujar a lo largo o de costado a su movimiento; el 3 de la órbita circular, con su factor 2 | «De costado a la línea por la que llega», en el enunciado; los 11 m/s; los 39 años |
+| 4, el telescopio | Los ejes son los del telescopio y se mueven con él. Los sentidos están dichos por adónde va la mira | La matriz traspuesta; el eje opuesto | La respuesta de «para ir más lejos»: con 180° el eje es una sola recta |
+| 5, el teléfono | Qué es «una vuelta», qué es «error» y hacia dónde está el grado inicial | 123 o 130 por vuelta; seguir una sola componente; pasar a ángulo con la tangente; una media vuelta entre 1,5 y 2,5 vueltas | Los 80° y los 55° en el punto 3, y los 38° entre el giro y $\mathbf L$ en el 5. El informe da 37°; al rehacer la cuenta salen 37,8° sin espesor y 37,4° con él |
+| 6, el rascacielos | El amortiguador ve la velocidad relativa; el rozamiento propio se ignora con la bola; qué quiere decir «conviene» | Coordenada absoluta o relativa; no caer justo en el pico | El amortiguador de 100 kN por m/s y lo que cambia con él: 5,03 cm, 2,6 kW y 4,4 cm. En «Qué buscar», la lectura 46 perdió una pregunta que regalaba el punto 5 |
+| 7, el espejismo | Desde dónde se mide el ángulo; qué es «dónde empieza»; a qué altura termina el aire caliente | Dónde roza el rayo; el ángulo desde la vertical; el signo de $H$ | Por qué levantar el arco ahorra 0,013 mm, en el punto 5, y el agregado a la pista 3. Los grados por metro, con presión y sin ella |
+| 8, el haz | Semiejes y no anchos; dónde entra el haz; que nadie acelera hasta el punto 5 | Empezar la repetición en otro lugar | Nada |
+| 9, el cubito | Resbala, es un punto, y $R$ es del perfil, no del borde | Con $2\pi$ o sin él; áreas a mano con 4 % de error | El área $J$ cuando el tazón se cierra |
+
+**De dónde salen los datos.** Los de la Tierra y el Sol están citados de memoria. El índice del aire, $0{,}079/T$, sale de tomar $2{,}7\times10^{-4}$ a 20 °C, de memoria. El edificio, la bola, el asteroide, el teléfono y el haz son inventados y verosímiles.
+
+**Los tiempos** son estimación propia. Nadie los probó.
+
+**Qué vale la revisión.** Quien resolvió es otra IA, no una persona experta. Trabajó antes de abrir pistas y soluciones, pero ya conocía tres cosas por el encargo: el 6,7 del problema 3, el «123 o 130» del 5 y el «estacionario» del 7. En esos puntos confirma, pero no los encontró a ciegas.
+
+**Sin comprobar.** Que los libros den justo lo que cada problema pide: quien los escribió y quien los resolvió trabajaron sin abrirlos.
 
 ## Dónde queda la unidad de principios variacionales
 
