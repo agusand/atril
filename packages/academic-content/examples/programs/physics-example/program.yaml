@@ -38,6 +38,9 @@ route:
     - id: gravitation-first-pass
       title: Primera mirada a la gravitación
       purpose: Ver cómo una ley dinámica explica un conjunto de regularidades observadas.
+      prerequisites:
+        - { target: concept:newtons-second-law, relation: review, note: Se supone de un primer curso de física. }
+        - { target: concept:circular-motion, relation: review, note: Lo mismo. }
       steps:
         - activity: physics.gravitation-reading
       elaboration: [designed]

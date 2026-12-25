@@ -1,10 +1,11 @@
+import { findCycles } from "./cycles.ts";
 import type { Ledger, LedgerEntry } from "./ledger.ts";
 import { formatPath, type Path, type Problem } from "./problem.ts";
 import { describeReference, parseReference } from "./schema/common.ts";
 
 /** Checks the rules of the ledger of changes. That its successors exist is checked with the other references. */
 export function checkLedger(ledger: Ledger, definedIn: ReadonlyMap<string, string>): Problem[] {
-  return [...ledger.entries.flatMap((entry) => checkEntry(entry, ledger, definedIn)), ...findCycles(ledger)];
+  return [...ledger.entries.flatMap((entry) => checkEntry(entry, ledger, definedIn)), ...cyclesIn(ledger)];
 }
 
 function checkEntry(entry: LedgerEntry, ledger: Ledger, definedIn: ReadonlyMap<string, string>): Problem[] {
@@ -47,32 +48,9 @@ function checkEntry(entry: LedgerEntry, ledger: Ledger, definedIn: ReadonlyMap<s
   return problems;
 }
 
-/** Depth-first search with its own stack, because a chain of changes can be longer than the call stack. */
-function findCycles(ledger: Ledger): Problem[] {
-  const problems: Problem[] = [];
-  const state = new Map<string, "open" | "done">();
-  const trail: { reference: string; pending: string[] }[] = [];
-  const visit = (reference: string) => {
-    state.set(reference, "open");
-    trail.push({ reference, pending: [...(ledger.successorsOf(reference) ?? [])] });
-  };
-
-  for (const { change } of ledger.entries) {
-    if (!state.has(change.from)) visit(change.from);
-    for (let step = trail.at(-1); step !== undefined; step = trail.at(-1)) {
-      const next = step.pending.pop();
-      if (next === undefined) {
-        state.set(step.reference, "done");
-        trail.pop();
-      } else if (!state.has(next)) {
-        visit(next);
-      } else if (state.get(next) === "open") {
-        const cycle = trail.slice(trail.findIndex(({ reference }) => reference === next)).map(({ reference }) => reference);
-        problems.push(...describeCycle(cycle, ledger));
-      }
-    }
-  }
-  return problems;
+function cyclesIn(ledger: Ledger): Problem[] {
+  return findCycles(ledger.entries.map(({ change }) => change.from), (reference) => ledger.successorsOf(reference) ?? [])
+    .flatMap((cycle) => describeCycle(cycle, ledger));
 }
 
 function describeCycle(cycle: readonly string[], ledger: Ledger): Problem[] {

@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import { checkClaims } from "./check-claims.ts";
 import { checkLinks } from "./check-links.ts";
+import { checkOrder } from "./check-order.ts";
 import type { LoadedFile } from "./ledger.ts";
 import { parseDocument, type ContentFile } from "./parse-document.ts";
 import type { Problem } from "./problem.ts";
@@ -27,16 +28,32 @@ export interface Content {
 
 export type LoadResult = { ok: true; content: Content } | { ok: false; problems: readonly Problem[] };
 
+/** Files as they were found: those that could be read, and a problem for each of the others. */
+export interface Source {
+  files: readonly ContentFile[];
+  unreadable: readonly Problem[];
+}
+
+export type ParsedFiles = { ok: true; files: readonly LoadedFile[] } | { ok: false; problems: readonly Problem[] };
+
 /** Validates a set of files that refer to each other. Either all of them are valid or no content is returned. */
 export function loadContent(files: readonly ContentFile[]): LoadResult {
-  return validate(files, []);
+  return validate({ files, unreadable: [] });
 }
 
 /**
  * References are checked only once every file is valid by itself, so that one malformed or unreadable file does
  * not show up as many broken references.
  */
-function validate(files: readonly ContentFile[], unreadable: readonly Problem[]): LoadResult {
+function validate(source: Source): LoadResult {
+  const parsed = parseFiles(source);
+  if (!parsed.ok) return parsed;
+  const problems = checkTogether(parsed.files);
+  return problems.length > 0 ? { ok: false, problems } : { ok: true, content: collect(parsed.files) };
+}
+
+/** Validates each file by itself. */
+export function parseFiles({ files, unreadable }: Source): ParsedFiles {
   if (files.length === 0 && unreadable.length === 0) {
     const message = "There are no .yaml files to load.";
     return { ok: false, problems: [{ code: "no-content", file: "", path: "", message, remedy: "Check the directory." }] };
@@ -49,8 +66,12 @@ function validate(files: readonly ContentFile[], unreadable: readonly Problem[])
     if (result.ok) loaded.push({ file: file.path, document: result.document });
     else for (const problem of result.problems) invalid.push(problem);
   }
-  const problems = invalid.length > 0 ? invalid : [...checkLinks(loaded), ...checkClaims(loaded)];
-  return problems.length > 0 ? { ok: false, problems } : { ok: true, content: collect(loaded) };
+  return invalid.length > 0 ? { ok: false, problems: invalid } : { ok: true, files: loaded };
+}
+
+/** Checks what files that are valid by themselves say about each other. */
+export function checkTogether(files: readonly LoadedFile[]): Problem[] {
+  return [...checkLinks(files), ...checkClaims(files), ...checkOrder(files)];
 }
 
 /**
@@ -58,9 +79,13 @@ function validate(files: readonly ContentFile[], unreadable: readonly Problem[])
  * Rejects only when the directory itself cannot be listed.
  */
 export async function loadContentDirectory(root: string): Promise<LoadResult> {
+  return validate(await readDirectory(root));
+}
+
+export async function readDirectory(root: string): Promise<Source> {
   const entries = await readdir(root, { recursive: true, withFileTypes: true });
   const paths = entries
-    .filter((entry) => entry.isFile() && /\.ya?ml$/i.test(entry.name))
+    .filter((entry) => entry.isFile() && isContentFile(entry.name))
     .map((entry) => join(entry.parentPath, entry.name))
     .sort();
   const files: ContentFile[] = [];
@@ -68,16 +93,28 @@ export async function loadContentDirectory(root: string): Promise<LoadResult> {
   for (const path of paths) {
     const file = relative(root, path).split(sep).join("/");
     try {
-      files.push({ path: file, text: new TextDecoder("utf-8", { fatal: true }).decode(await readFile(path)) });
+      files.push({ path: file, text: decode(await readFile(path)) });
     } catch (error) {
-      unreadable.push({
-        code: "unreadable-file", file, path: "",
-        message: `The file could not be read: ${error instanceof Error ? error.message : String(error)}`,
-        remedy: "Check that it can be opened and that it is saved as UTF-8 text.",
-      });
+      unreadable.push(unreadableFile(file, error));
     }
   }
-  return validate(files, unreadable);
+  return { files, unreadable };
+}
+
+export function isContentFile(name: string): boolean {
+  return /\.ya?ml$/i.test(name);
+}
+
+export function decode(bytes: Uint8Array): string {
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
+export function unreadableFile(file: string, error: unknown): Problem {
+  return {
+    code: "unreadable-file", file, path: "",
+    message: `The file could not be read: ${error instanceof Error ? error.message : String(error)}`,
+    remedy: "Check that it can be opened and that it is saved as UTF-8 text.",
+  };
 }
 
 function collect(files: readonly LoadedFile[]): Content {

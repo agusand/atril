@@ -21,6 +21,8 @@ route:
   stages:
     - id: reading-real-systems
       title: Leer sistemas reales
+      prerequisites:
+        - { target: concept:generator, relation: review, note: Se supone que ya lo usaste. }
       steps:
         - activity: software.yaml-pipeline-analysis
       elaboration: [designed]

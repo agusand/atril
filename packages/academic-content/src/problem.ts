@@ -11,7 +11,9 @@ export type ProblemCode =
   | "broken-reference"
   | "superseded-id-in-use"
   | "invalid-change"
-  | "unsupported-claim";
+  | "unsupported-claim"
+  | "requirement-cycle"
+  | "repeated-step";
 
 /** Something to fix in a content file. */
 export interface Problem {

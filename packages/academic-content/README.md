@@ -2,10 +2,12 @@
 
 This package defines how an academic program is written as files. A program can be about anything: physics through books, software through real code, philosophy through essays. **Adding a program never needs application code.**
 
-This guide is enough to write valid content without reading the source. It starts with a minimal example, then explains each concept.
+This guide is enough to write valid content without reading the source. It starts with a minimal example, then explains each concept. **To go from nothing to a program that opens in the application, follow [`START.md`](START.md)**, which is one page.
 
 - [Minimal example](#minimal-example)
 - [Validate](#validate)
+- [Warnings](#warnings)
+- [Compare two versions](#compare-two-versions)
 - [File layout](#file-layout)
 - [Kinds of file](#kinds-of-file)
 - [Identifiers and references](#identifiers-and-references)
@@ -74,15 +76,13 @@ Two complete units are in [`examples/`](examples): a physics reading and an anal
 Use Node 24 or later. From the root of the repository, after `npm ci`:
 
 ```sh
-node --input-type=module -e "
-import { loadContentDirectory } from 'academic-content';
-const result = await loadContentDirectory(process.argv[1]);
-console.log(result.ok ? 'valid' : result.problems);
-process.exitCode = result.ok ? 0 : 1;
-" packages/academic-content/examples
+node packages/academic-content/src/cli.ts check content
+node packages/academic-content/src/cli.ts coverage content
 ```
 
-Replace the last argument with your directory. Each problem says what to do:
+`check` takes one or more directories. It ends with 0 if all are valid, with 1 if there is something to correct, and with 2 if it could not look, for example because the directory does not exist. `coverage` shows each program in one table: the phases, readings, problems and objectives of each stage, and what is only planned.
+
+From code, `loadContentDirectory` gives either valid content or a list of problems, never both, and rejects with the error of the system if the directory cannot be listed. Each problem has:
 
 | Field | Meaning |
 | --- | --- |
@@ -92,9 +92,10 @@ Replace the last argument with your directory. Each problem says what to do:
 | `remedy` | How to fix it |
 | `code` | Kind of problem, for programs that read the result |
 
-The result is either valid content or a list of problems, never both. If the directory does not exist or cannot be listed, there is no result: `loadContentDirectory` rejects with the error of the system (`ENOENT` when it does not exist), and the command above prints it and exits with 1.
+References are checked only once every file is valid by itself, so fixing the first list may reveal a second one. An order that nobody can follow is an error too:
 
-References are checked only once every file is valid by itself, so fixing the first list may reveal a second one.
+- **Something that has to come before itself:** a cycle of `strict` prerequisites between activities and stages, or of `dependsOn` between concepts. A prerequisite with `neededFor` counts as one of the whole: split what needs it.
+- **The same activity twice in a route.** Progress is kept with the activity, so both would be done at once. Another route may have it.
 
 [`schemas/`](schemas) has a JSON Schema (draft 2020-12) for each kind of file. To get completion and errors in an editor that uses the YAML language server, start the file with a comment that points to it:
 
@@ -102,12 +103,58 @@ References are checked only once every file is valid by itself, so fixing the fi
 # yaml-language-server: $schema=<relative path>/schemas/activity.schema.json
 ```
 
-The JSON Schemas cover one file at a time. Only the loader checks references, repeated identifiers, the ledger of changes, `solutions-verified` and that ranges of pages and printings run forwards.
+The JSON Schemas cover one file at a time. Only the loader checks references, repeated identifiers, the ledger of changes, the order, `solutions-verified` and that ranges of pages and printings run forwards.
 
-Some checks are still to come. Look for these yourself:
+## Warnings
 
-- cycles between prerequisites, repeated chapters and gaps in coverage;
-- **an identifier that was deleted without an entry in the ledger.** One version of the files cannot show it: it takes comparing two.
+When the content is valid, `check` also says what a person would find late. A warning never stops anything. Each one has its file, its place, why it matters and what to do.
+
+| Warning | It is not one when |
+| --- | --- |
+| A `strict` prerequisite that comes later in the route, or that nothing covers before | See below what covers it |
+| The same chapter in two readings of a route. A section counts as part of its chapter | The second one [says that it is on purpose](#reading-something-again). What has the role `alternative` or `reference` does not count |
+| An activity that no route uses | It is in an alternative route, or in another program |
+| A problem that no phase closes with | An activity has it in `exercises` |
+| A phase without objectives, readings or closing problem | Never, but a phase that is only planned can stay so |
+| A work of a planned stage whose edition nobody checked | The work, the edition, its contents or one of its parts is `verified` |
+
+**What covers a prerequisite,** if it comes before in the same route:
+
+| Prerequisite | Covered by |
+| --- | --- |
+| An activity, a stage | Itself. One of another program counts too |
+| An edition, a part | A reading of it, of what contains it, or of all the parts that the catalogue names inside it. The `resources` of a stage that is still planned count |
+| A concept | An activity that has it in `concepts`, or as `acquired-during` |
+| Any of them | An earlier prerequisite with the relation `review`, which says that it is already known |
+
+So write what the program takes for granted as `review` in its first stage:
+
+```yaml
+prerequisites:
+  - { target: concept:integration-by-parts, relation: review, note: Se supone de un primer curso. }
+```
+
+### Reading something again
+
+It is legitimate, and it is said in the second reading, also with `review`. The `target` is the first activity, or the chapter:
+
+```yaml
+prerequisites:
+  - { target: activity:my-physics.gravitation, relation: review, note: Ahora con las órbitas demostradas. }
+```
+
+## Compare two versions
+
+```sh
+node packages/academic-content/src/cli.ts compare content --since HEAD~3
+node packages/academic-content/src/cli.ts compare <older directory> <newer directory>
+```
+
+The first one compares a revision of Git with the files as they are now. It says what each change means for whoever already studied the older version: what was replaced and how much of it counts, retired, moved, renamed, added, and which readings now ask for other chapters. It does not look at the study of anybody.
+
+**What was taken away without an entry in the [ledger](#how-identifiers-evolve) comes first, and makes it end with 1.** One version of the files cannot show that, so `check` accepts it: compare before you commit. An entry that was deleted from the ledger is there too.
+
+The text of a problem and the answers are not compared. The words of prompts and questions are.
 
 ## File layout
 
@@ -381,7 +428,7 @@ A figure is part of the application, and its name says what it shows. The loader
 | `recommended` | Helps, but is not needed |
 | `acquired-during` | Learned in this same activity |
 | `deepened-later` | Comes back later in more depth |
-| `review` | Already known, worth refreshing |
+| `review` | Already known, worth refreshing. It also says that something is [read again on purpose](#reading-something-again) |
 
 The `target` can be a concept, an activity, an edition, a part or a stage (`stage:<program>/<stage>`). Use `neededFor` when only some chapters or sections need it.
 
@@ -773,7 +820,7 @@ With `full`, a learner who only read about pendulums would be shown as having fi
 
 - Identifiers are written `<kind>:<full identifier>`, and a successor is of the same kind.
 - `from` must no longer be defined, must never be used again, and has only one entry in all the files.
-- Never delete an entry. If a successor is replaced later, add another entry and the chain is followed. A chain can never come back to where it started.
+- Never delete an entry. [Comparing two versions](#compare-two-versions) finds what is missing. If a successor is replaced later, add another entry and the chain is followed. A chain can never come back to where it started.
 - If the meaning changes so much that old progress would mislead, use a new identifier and record the replacement.
 
 ### Identifiers inside something that was replaced
@@ -822,7 +869,7 @@ Code that stores or reads validated content imports, besides the loader:
 | Export | Use |
 | --- | --- |
 | `documentSchemas` | The Zod schema of each kind of file, to read back what was stored |
-| `definitionsOf` | Every identifier that a document defines, nested ones included |
+| `definitionsOf` | Every identifier that a document defines, nested ones included, with its name |
 | `Ledger` | What became of old identifiers. `resolve` follows every change and says where one leads today, how much of each successor is covered and whether it was split |
 | `entityReference`, `describeReference` | The schema of a typed reference, and its name in a message |
 | `ownerOf` | What contains a nested identifier, such as the edition of a chapter. Give it only references already validated with `entityReference`: it does not check them |

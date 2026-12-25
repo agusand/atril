@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { stringify } from "yaml";
 import { loadContent, type Content, type Problem } from "../src/index.ts";
+import type { LoadedFile } from "../src/ledger.ts";
+import { parseFiles } from "../src/load-content.ts";
+import type { Warning } from "../src/warning.ts";
+import { warningsOf } from "../src/warnings.ts";
 
 export type Fields = Record<string, unknown>;
 
@@ -37,9 +41,22 @@ export const library = {
   }],
 } satisfies Fields;
 
-/** Loads documents as if each one were a file named after its position: `0.yaml`, `1.yaml`... */
+/** Each document as a file named after its position: `0.yaml`, `1.yaml`... */
+const asFiles = (documents: readonly Fields[]) => documents.map((document, index) => ({ path: `${index}.yaml`, text: stringify(document) }));
+
 export function load(...documents: readonly Fields[]): ReturnType<typeof loadContent> {
-  return loadContent(documents.map((document, index) => ({ path: `${index}.yaml`, text: stringify(document) })));
+  return loadContent(asFiles(documents));
+}
+
+/** The documents, valid each one by itself, for what compares or advises. */
+export function loaded(...documents: readonly Fields[]): readonly LoadedFile[] {
+  const result = parseFiles({ files: asFiles(documents), unreadable: [] });
+  assert.ok(result.ok, result.ok ? "" : JSON.stringify(result.problems, null, 2));
+  return result.files;
+}
+
+export function warningsAbout(...documents: readonly Fields[]): readonly Warning[] {
+  return warningsOf(loaded(...documents));
 }
 
 export function accept(...documents: readonly Fields[]): Content {
