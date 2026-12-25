@@ -2,6 +2,7 @@ import { createContext, use } from "react";
 import type { Link } from "../navigation.ts";
 import type { StudyReader } from "../saving/reader.ts";
 import type { View } from "../saving/view.ts";
+import type { BookReadings } from "../study/shelves.ts";
 import type { SessionEvent } from "../study/session-state.ts";
 import type { LibraryBook, Notebook, Program, Subject } from "../study/study-session.ts";
 
@@ -9,6 +10,8 @@ import type { LibraryBook, Notebook, Program, Subject } from "../study/study-ses
 export interface Bench {
   programs: readonly Program[];
   library: readonly LibraryBook[];
+  /** What is read of each one, by its identifier. */
+  readings: ReadonlyMap<string, BookReadings>;
   /** The one that is open, and what to do now in it. */
   program: Program;
   now: Subject | null;

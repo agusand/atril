@@ -12,7 +12,7 @@ import { sayParts } from "../study/parts.ts";
 import { countOf, isPhaseClosed, MARKS, notebookOf, numberOfPhase, phaseOfSubject, problemsEndedBy, stepsOf, stepsOfStage } from "../study/route.ts";
 import { isOpen } from "../study/studies.ts";
 import { isOwned, neededBy } from "../study/shelves.ts";
-import { stageKinds, type LibraryBook, type Phase, type Stage, type Step, type Work } from "../study/study-session.ts";
+import { stageKinds, type LibraryBook, type Phase, type Stage, type Step } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
 import { Box, Readings, type Choosing } from "./Readings.tsx";
 
@@ -103,7 +103,6 @@ interface RowProps { unfolded: ReadonlySet<string>; onToggle: (id: string) => vo
 function StageRow({ stage, ...row }: { stage: Stage } & RowProps): JSX.Element {
   const { program, view: { studies }, to } = useBench();
   const { id, number, title, about, purpose, why, leadsTo, phases } = stage;
-  const works = neededBy(stage);
   const isUnfolded = row.unfolded.has(id);
   const steps = stepsOfStage(stage);
   const named = phases.filter((phase) => phase.id !== null);
@@ -122,7 +121,7 @@ function StageRow({ stage, ...row }: { stage: Stage } & RowProps): JSX.Element {
           {next.length > 0 && <p className="faint">{words.leadsTo} {next.map((each, i) => (
             <span key={each.id}>{i > 0 && (i === next.length - 1 ? " y " : ", ")}<a {...to(addressOfPart(program.id, each.id))}>{each.title}</a></span>
           ))}.</p>}
-          {works.length > 0 && <Works works={works} />}
+          <Works stage={stage} />
         </div>
         {phases.map((phase) => (phase.id === null ? <div key="own" className="phase"><Readings phase={phase} choosing={row.choosing} /></div> : <PhaseRow key={phase.id} phase={phase} id={phase.id} {...row} />))}
       </Folding>
@@ -131,8 +130,10 @@ function StageRow({ stage, ...row }: { stage: Stage } & RowProps): JSX.Element {
 }
 
 /** What is planned to be read, in order. */
-function Works({ works }: { works: readonly Work[] }): JSX.Element {
+function Works({ stage }: { stage: Stage }): JSX.Element | null {
   const { to, library } = useBench();
+  const works = neededBy(stage);
+  if (works.length === 0) return null;
   return (
     <>
       <h3>{words.reading}</h3>

@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState, useSyncExternalStore, type JSX } from "react";
+import { Suspense, useEffect, useMemo, useState, useSyncExternalStore, type JSX } from "react";
 import { flushSync } from "react-dom";
 import { Home } from "./home/Home.tsx";
 import { useSummary } from "./home/use-summary.ts";
@@ -43,6 +43,7 @@ import type { Talk } from "./tutor/talk.ts";
 import type { Contents } from "./study/contents.ts";
 import { actToResume } from "./study/home.ts";
 import { everyNotebookOf, isLight, nowOf, stepsOf } from "./study/route.ts";
+import { readingsOfBooks } from "./study/shelves.ts";
 import { progressOf, sessionOf } from "./study/studies.ts";
 import type { LibraryBook, Notebook, Program, StudySession, Step, Subject, WholeProblem } from "./study/study-session.ts";
 import { texts } from "./texts.ts";
@@ -79,6 +80,7 @@ export function App({ programs, library, contents, keeper, talk, reader }: AppPr
   // Only these two of the conversation: the rest changes with each letter, and belongs to its panel.
   const isTalking = useSyncExternalStore(talk.subscribe, () => talk.view.isOpen);
   const canAskNow = useSyncExternalStore(talk.subscribe, () => canAsk(talk.standing));
+  const readings = useMemo(() => readingsOfBooks(programs), [programs]);
   /** The program that was chosen or used last. */
   const [chosen, choose] = useState<string | null>(null);
   const [layer, setLayer] = useState<Layer>(null);
@@ -134,7 +136,7 @@ export function App({ programs, library, contents, keeper, talk, reader }: AppPr
     ask: (text, subject) => { void talk.askAbout(text, spotOfSubject(program, subject)); goToTutor(); },
     offer: (text, subject) => { void talk.offer(text, spotOfSubject(program, subject)); goToTutor(); },
   };
-  const bench: Bench = { programs, library, program, now, view, reader, tutor, say: saying.say, record: (subject, event) => keeper.record(subject, event), to: (target) => linkTo(target), toSubject };
+  const bench: Bench = { programs, library, readings, program, now, view, reader, tutor, say: saying.say, record: (subject, event) => keeper.record(subject, event), to: (target) => linkTo(target), toSubject };
   const subjects = everyNotebookOf(programs);
   const crumbs = crumbsOf(program, place, address);
 

@@ -4,7 +4,7 @@ import type { Content } from "academic-content";
 import { buildLibrary } from "../build/library.ts";
 import { ownBooks } from "../build/own-books.ts";
 import { stepsOf } from "../src/study/route.ts";
-import { bookIdOf, editionOfBook, isOwned, neededBy, shelvesOf, usesOf } from "../src/study/shelves.ts";
+import { bookIdOf, editionOfBook, isOwned, neededBy, readingsOfBooks, shelvesOf } from "../src/study/shelves.ts";
 import type { LibraryBook, Program } from "../src/study/study-session.ts";
 import { contentOf, OWN, sessionsOf, withActivity } from "./repository.ts";
 
@@ -24,10 +24,43 @@ before(async () => {
   library = buildLibrary(content, programs, ownBooks);
 });
 
+describe("what is read of each book", () => {
+  it("is worked out once for all of them, whatever how many there are and how many times they are looked at", async () => {
+    const { programs: [own] } = sessionsOf(await contentOf(OWN));
+    assert.ok(own !== undefined);
+    let looks = 0;
+    // Each stage says when somebody goes through its readings.
+    const stages = own.stages.map((stage) => Object.defineProperty({ ...stage }, "phases", { enumerable: true, get: () => { looks++; return stage.phases; } }));
+    const counted = [{ ...own, stages }];
+    const shelf = buildLibrary(await contentOf(OWN), [own]);
+    const readings = readingsOfBooks(counted);
+    const once = looks;
+    assert.ok(once <= stages.length * 2, `${once} for ${stages.length} stages`);
+    for (let again = 0; again < 3; again++) {
+      shelvesOf(readings, shelf);
+      for (const { id } of shelf) readings.get(id);
+    }
+    assert.equal(looks, once);
+    assert.deepEqual(readings.get("feynman-lectures-1_english")?.steps.map(({ activity }) => activity), ["physics.atoms-in-motion", "physics.basic-physics", "physics.physics-and-other-sciences", "physics.energy-conservation", "physics.motion"]);
+  });
+
+  it("names the two appendices of a plan that are called the same, and a chapter that is read again only once", async () => {
+    const { programs: [own] } = sessionsOf(await contentOf(OWN));
+    const stage = own?.stages.find(({ works }) => works.length > 0);
+    const work = stage?.works[0];
+    assert.ok(own !== undefined && stage !== undefined && work !== undefined);
+    const appendix = { type: "appendix", number: "A", title: "" } as const;
+    const chapter = { type: "chapter", number: "4", title: "" } as const;
+    const works = [{ ...work, parts: [chapter, appendix, appendix] }, { ...work, parts: [chapter, appendix] }];
+    const readings = readingsOfBooks([{ ...own, stages: [{ ...stage, phases: [], works }] }]);
+    assert.deepEqual(readings.get(work.book)?.uses.map(({ what }) => what), ["capítulo 4, apéndices A y A"]);
+  });
+});
+
 describe("the library", () => {
   it("has each book once: those of the readings and those that only a planned stage names", () => {
     const planned = [...content.programs.values()].flatMap(({ route }) => (route?.stages ?? []).flatMap(({ resources = [] }) => resources.map(({ edition }) => bookIdOf(edition))));
-    const { read } = shelvesOf(programs, library);
+    const { read } = shelvesOf(readingsOfBooks(programs), library);
     assert.deepEqual(read.map(({ id }) => id).sort(), [...new Set([...readBy(programs), ...planned])].sort());
     assert.equal(new Set(library.map(({ title, authors }) => `${authors[0]} ${title}`)).size, library.length);
     // They are in the order in which they are read, and the first one is the first of the route.
@@ -44,7 +77,7 @@ describe("the library", () => {
 
   it("says which chapters of a book are used, and by which stages, whether they are written or planned", async () => {
     const { programs: some } = sessionsOf(await contentOf(OWN));
-    const uses = (id: string): (string | undefined)[][] => usesOf(some, { id }).map(({ stage, what }) => [stage.id, what]);
+    const uses = (id: string): (string | undefined)[][] => (readingsOfBooks(some).get(id)?.uses ?? []).map(({ stage, what }) => [stage.id, what]);
     assert.deepEqual(uses("goldstein-classical-mechanics_third"), [["analytical-mechanics", "secciones 2.1 a 2.3"]]);
     // A book that is taken up again in a stage is there once, with all its chapters.
     assert.deepEqual(uses("griffiths-electrodynamics_fifth"), [["fields-and-fourier", "capítulos 1 a 5"]]);
@@ -62,8 +95,8 @@ describe("the library", () => {
       assert.deepEqual(library.filter(({ title }) => title === content.works.get(id)?.title).map((each) => [editionOfBook(each.id).split("/")[0], each.own !== null]), [[id, true]]);
     }
     // Those that no program reads are only to consult.
-    assert.ok(shelvesOf(programs, library).toConsult.every((each) => each.own !== null));
-    assert.ok(shelvesOf(programs, library).toConsult.some(({ title }) => title === "Física universitaria"));
+    assert.ok(shelvesOf(readingsOfBooks(programs), library).toConsult.every((each) => each.own !== null));
+    assert.ok(shelvesOf(readingsOfBooks(programs), library).toConsult.some(({ title }) => title === "Física universitaria"));
   });
 
   it("names every edition that the catalogue takes in its own way, also with dots in its name, and finds it again", () => {
@@ -91,7 +124,7 @@ describe("the library", () => {
     const { programs: some } = sessionsOf(changed);
     const all = buildLibrary(changed, some);
     assert.equal(all.find(({ id }) => id === bookIdOf(optics))?.isWritten, true);
-    const { read, toConsult } = shelvesOf(some, all);
+    const { read, toConsult } = shelvesOf(readingsOfBooks(some), all);
     assert.deepEqual([read, toConsult].map((shelf) => shelf.some(({ id }) => id === bookIdOf(optics))), [true, false]);
   });
 
@@ -135,6 +168,6 @@ describe("the library", () => {
     const all = buildLibrary(examples, some);
     assert.ok(readBy(some).every((id) => all.some((each) => each.id === id)));
     assert.ok(all.some(({ id, isWritten }) => id === "goldstein-classical-mechanics_third" && !isWritten));
-    assert.ok(all.every((each) => usesOf(some, each).length > 0));
+    assert.ok(all.every((each) => (readingsOfBooks(some).get(each.id)?.uses.length ?? 0) > 0));
   });
 });

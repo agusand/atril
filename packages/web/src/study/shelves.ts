@@ -26,9 +26,14 @@ function readIn(stage: Stage): Map<string, PartName[]> {
   const written = stepsOfStage(stage).flatMap(({ reading }) => (reading?.kind === "book"
     ? reading.books.map(({ id }, i) => ({ book: id, parts: reading.sections.filter((section) => section.book === i) })) : []));
   const books = new Map<string, PartName[]>();
+  /** How the chapters that are already there are said, by book. */
+  const said = new Map<string, Set<string>>();
   for (const { book, parts } of [...written, ...stage.works]) {
-    const known = books.get(book) ?? [];
-    books.set(book, [...known, ...parts.filter((part) => !known.some((each) => sayParts([each]) === sayParts([part])))]);
+    const known = said.get(book) ?? new Set<string>();
+    // Only against what came before: two appendices A of the same plan are two.
+    const fresh = parts.filter((part) => !known.has(sayParts([part])));
+    books.set(book, [...books.get(book) ?? [], ...fresh]);
+    said.set(book, new Set([...known, ...fresh.map((part) => sayParts([part]))]));
   }
   return books;
 }
@@ -39,20 +44,38 @@ export interface Use { program: Program; stage: Stage; what: string }
 const inBook = new Intl.Collator("es", { numeric: true });
 const inOrder = (parts: readonly PartName[]): PartName[] => parts.toSorted((a, b) => inBook.compare(a.number, b.number));
 
-export function usesOf(programs: readonly Program[], { id }: Pick<LibraryBook, "id">): Use[] {
-  return programs.flatMap((program) => program.stages.flatMap((stage) => {
-    const parts = readIn(stage).get(id);
-    return parts === undefined ? [] : [{ program, stage, what: sayParts(inOrder(parts)) }];
-  }));
+/** What the programs do with a book: the stages that use it, and the readings that begin with it. */
+export interface BookReadings { uses: readonly Use[]; steps: readonly Step[] }
+
+/**
+ * The same of every book that some stage uses. It goes once through all the programs, which do not change while the application is open, so
+ * it is worked out once and not for each book.
+ */
+export function readingsOfBooks(programs: readonly Program[]): ReadonlyMap<string, BookReadings> {
+  const books = new Map<string, { uses: Use[]; steps: Step[] }>();
+  const of = (id: string): { uses: Use[]; steps: Step[] } => {
+    const known = books.get(id) ?? { uses: [], steps: [] };
+    books.set(id, known);
+    return known;
+  };
+  for (const program of programs) {
+    for (const stage of program.stages) {
+      for (const [id, parts] of readIn(stage)) of(id).uses.push({ program, stage, what: sayParts(inOrder(parts)) });
+      for (const step of stepsOfStage(stage)) {
+        const main = step.reading?.kind === "book" ? step.reading.books[0] : undefined;
+        if (main !== undefined) of(main.id).steps.push(step);
+      }
+    }
+  }
+  return books;
 }
 
 /**
  * Each book once, in the order of the library: those that some stage reads, with those that can take the place of a main one, and those that
  * are only to consult.
  */
-export function shelvesOf(programs: readonly Program[], library: readonly LibraryBook[]): { read: LibraryBook[]; toConsult: LibraryBook[] } {
-  const used = new Set(programs.flatMap((program) => program.stages.flatMap((stage) => [...readIn(stage).keys()])));
-  const isRead = ({ id, isWritten }: LibraryBook): boolean => isWritten || used.has(id);
+export function shelvesOf(readings: ReadonlyMap<string, BookReadings>, library: readonly LibraryBook[]): { read: LibraryBook[]; toConsult: LibraryBook[] } {
+  const isRead = ({ id, isWritten }: LibraryBook): boolean => isWritten || readings.has(id);
   return { read: library.filter(isRead), toConsult: library.filter((book) => !isRead(book)) };
 }
 

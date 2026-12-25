@@ -61,11 +61,6 @@ export function mainBookOf({ reading }: Pick<Step, "reading">): { book: Book; wh
 /** The author, which is enough to know which book it is where its title is near: "Tong" and not "Tong, Classical Dynamics". */
 export const authorOf = (short: string): string => short.split(", ")[0] ?? short;
 
-/** The readings that begin with a book. */
-export function readingsOf(steps: readonly Step[], book: string): Step[] {
-  return steps.filter((step) => mainBookOf(step)?.book.id === book);
-}
-
 /** The readings that have a book among their main ones: one that is read with two is of both, as the study counts them. */
 export function readingsWith(steps: readonly Step[], book: string): Step[] {
   return steps.filter(({ reading }) => reading?.kind === "book" && reading.books.some(({ id }) => id === book));
