@@ -162,7 +162,7 @@ Lo publican sus autores o su editorial. **No hace falta bajar nada antes:** cada
 | 11 | Dyatlov, distribuciones | [MIT](https://math.mit.edu/~dyatlov/18.155/155-notes.pdf) |
 | 11 | Orloff, variable compleja | [MIT](https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/) |
 | 11 | Rosenberg, el teorema de Stone y von Neumann | [su sitio](https://www.math.umd.edu/~jmr/StoneVNart.pdf) |
-| 11 | Giulini, cuantización | [arXiv](https://arxiv.org/abs/quant-ph/0304202) |
+| 11 | Giulini, cuantización. Optativo | [arXiv](https://arxiv.org/abs/quant-ph/0304202) |
 | 11 | De la Madrid, los kets de Dirac | [arXiv](https://arxiv.org/abs/quant-ph/0502053) |
 | 12, 13 y 16 | Blandford y Thorne, *Applications of Classical Physics* | [Caltech](http://www.pmaweb.caltech.edu/Courses/ph136/yr2012/) |
 | 12 | Tong, *Fluid Mechanics* y *Kinetic Theory* | su sitio: [una](https://davidtong.org/teaching/fluid-mechanics/) y [otra](https://davidtong.org/teaching/kinetic-theory/) |

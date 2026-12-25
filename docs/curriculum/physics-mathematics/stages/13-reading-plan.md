@@ -120,7 +120,7 @@ Para las fases 9 a 11:
 |---|---|---|---|---|
 | 1 | Feynman III (gratis) | 10, Otros sistemas de dos estados (*Other two-state systems*). La parte sobre fuerzas nucleares, no todavía | Un electrón que va y viene entre dos protones los pega. Es el corazón de la fase | No |
 | 2 | Tong, *Topics* (gratis) | 2.3.6 y 2.3.7: la aproximación de Born y Oppenheimer, moléculas | Lo mismo con números: la energía según la distancia entre los núcleos | Las integrales |
-| 3 | Field, 2017 (gratis) | Clase 25, moléculas de dos átomos | Los niveles de los átomos, combinados de a pares. Son láminas más que un texto | No, pero alcanza con los dibujos |
+| 3 | Field, 2017 (gratis) | Clase 25, moléculas de dos átomos, páginas 1 a 7 | Los niveles de los átomos, combinados de a pares. Son frases sueltas más que un texto | No. Desde la página 8, sí: ahí falta una figura, borrada por derechos de autor |
 | 4 | Dresselhaus (gratis) | 8.3 y 8.5.2: uniones con dirección, el metano | Por qué el carbono apunta a las cuatro esquinas de un tetraedro | Lo que use tablas que no recuerdes |
 | 5 | Field, 2017 | Clase 26, el método de Hückel | Un electrón suelto en una cadena de carbonos. La fase 5 la hace infinita | El final, sobre matrices |
 | 6 | Simon (gratis) | 5 y 6: uniones, clases de materia | Las cinco maneras de pegar un sólido, y qué se nota en cada una | La 5.3, rápido |
@@ -130,6 +130,8 @@ Para las fases 9 a 11:
 ### Qué buscar
 
 **Feynman 10.** ¿Qué le pasa a la energía cuando los dos protones se acercan mucho? ¿Quién gana?
+
+**Field, clase 25.** Las notas dan por dicha la regla. Se combinan los niveles de energía parecida, uno de cada átomo. De cada par salen dos: uno baja y el otro sube. Después se llenan de abajo hacia arriba, con dos electrones en cada uno. Probá con dos átomos de hidrógeno y con dos de helio.
 
 **Tong 2.3.7.** Una combinación pega y la otra no. Mirá dónde está el electrón en cada una.
 
@@ -150,7 +152,7 @@ Junta la atracción de dipolos que fluctúan, una suma sobre muchos átomos y la
 - Sacar de unas líneas igualmente separadas la distancia entre los dos átomos de una molécula rígida.
 - Decir qué tiene que cambiar al vibrar una molécula para que absorba luz, y qué para que la devuelva con otro color.
 - Decir cómo limita el espín de dos núcleos iguales los giros que puede tener la molécula.
-- Decir por qué el salto de un electrón suele dejar vibrando a la molécula.
+- Sacar la temperatura de un gas en equilibrio de cuántas moléculas hay en cada nivel de giro.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -399,7 +401,7 @@ Junta el hueco de energía, la juntura y la radiación térmica de la etapa 6.
 
 - Decir por qué un núcleo pesa menos que sus partes, y qué se hace con la diferencia.
 - Decir qué indica sobre la fuerza que la energía por partícula casi no cambie de un núcleo mediano a uno grande.
-- Explicar cada término de la fórmula de masas con una imagen, y decir cuáles son cuánticos.
+- Explicar cada término de la fórmula de masas con una imagen, y decir cómo crece con el tamaño.
 - Decidir, entre núcleos con el mismo número de partículas, hacia dónde cambian.
 - Decir de qué núcleos se saca energía al partirlos y de cuáles al juntarlos, y qué frena a cada proceso.
 

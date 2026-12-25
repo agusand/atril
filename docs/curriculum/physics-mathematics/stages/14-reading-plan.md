@@ -121,6 +121,7 @@ Para las fases 7 a 11:
 - Distinguir un material diamagnético, uno paramagnético y uno ferromagnético por cómo responden a un campo y a la temperatura.
 - Decir qué pelea decide que un ferromagneto se parta en dominios, y cuál decide el ancho de una pared.
 - Decir qué se tira al reemplazar a los vecinos por su promedio, y qué temperatura sale de ahí.
+- Leer en una curva de histéresis si un material sirve para imán permanente.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -183,7 +184,7 @@ Junta la fuerza de intercambio, los dominios, la memoria del material y el campo
 ### Problema 2. El bit que se borra solo
 
 **Por escribir.** Un disco guarda cada dato en un grano con todos los espines para el mismo lado. Achicar el grano hace entrar más datos, hasta que se borran solos. ¿De qué tamaño es el más chico que dura diez años, y por qué no sirve hacerlo como una fila de átomos?
-Junta las gotas de Peierls, la energía de una pared y los saltos al azar.
+Junta las gotas de Peierls, para la fila; lo que cuesta dar vuelta un grano entero, que es un dato por volumen, y los saltos al azar.
 
 ## Fase 3. De los espines a un campo
 
@@ -247,6 +248,8 @@ Junta la longitud de correlación, la dispersión, y el límite de confianza del
 **Tong 3.1.1.** Hay infinitas perillas. ¿Cuántas hay que ajustar para llegar al punto crítico de un imán, y cuáles son las del agua?
 
 **Kardar, clase 13.** Seguí el flujo con una flecha. ¿Hacia dónde va una fila a temperatura baja? Compará con la lectura 9.
+
+**Kardar, clase 14.** La primera cuenta se aparta un 12 % del valor exacto. La que sigue, con más términos, queda a un 5 %, y Kardar avisa que ese acuerdo es probablemente casualidad. ¿Cómo sabrías si una aproximación mejora de verdad, sin tener la respuesta exacta?
 
 ### Problema 4. El incendio que cruza el bosque
 
@@ -326,7 +329,7 @@ Junta la teoría de Landau, contar unidades y los términos relevantes.
 ### Problema 6. La película que deja de fluir
 
 **Por escribir.** Una capa de helio de pocos átomos se mueve sin rozar. Al calentarla apenas, deja de hacerlo de golpe. Con capas de distinto grosor cambia la temperatura, pero hay un cociente que da siempre igual. ¿Cuál, y por qué no depende de nada?
-Junta los vórtices, la comparación de energía y entropía, el flujo y el helio de la etapa 6.
+Junta los vórtices, la comparación de energía y entropía, y el flujo. Si no sabés qué es un líquido que no roza, leé antes la nota 26 de [Kardar, 8.333](https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/pages/lecture-notes/), que en la etapa 6 era optativa.
 
 ## Fase 7. Crear y destruir
 
@@ -367,7 +370,7 @@ Junta las ondas de espín, contarlas en dos dimensiones y el teorema de la fase 
 
 **Lo que tenés que saber al terminar**
 
-- Decir qué papel hacen los estados coherentes al armar la integral, y qué números raros piden los fermiones.
+- Decir qué papel hacen los estados coherentes al armar la integral, y qué regla cambia con los fermiones.
 - Decir qué relación hay entre la temperatura y el largo del tiempo imaginario, y cómo se nota en las frecuencias.
 - Decir qué es una cuasipartícula de Landau, y por qué cerca de la superficie de Fermi vive mucho.
 - Distinguir cómo responde un metal a una carga quieta y a un sacudón rápido.
@@ -386,13 +389,15 @@ Junta las ondas de espín, contarlas en dos dimensiones y el teorema de la fase 
 
 **Por qué cambiás de libro.** Ben Simons construye la integral y la usa con bosones. Arovas trata los electrones, que piden otra cosa: ver qué queda del gas libre cuando se repelen.
 
-**Si las lecciones van demasiado rápido,** el capítulo 3 y el 5 de Altland y Simons las cuentan enteras. Es la razón para elegir ese libro.
+**Cómo leer las lecciones IX a XI.** Son casi todo fórmulas. No hace falta rehacerlas: hay que sacar dos cosas. Una suma sobre todas las historias de un campo, en un tiempo imaginario de largo $\hbar/k_BT$, da toda la termodinámica. Y al cerrar ese tiempo el campo vuelve igual si son bosones, y con el signo cambiado si son fermiones. De ahí salen las dos listas de frecuencias. Si te trabás, seguí con eso: alcanza para la 56 y la 69.
+
+**Si querés verlo despacio,** el capítulo 3 y el 5 de Altland y Simons lo cuentan entero. Es la razón para elegir ese libro.
 
 ### Qué buscar
 
 **Littlejohn 9.19.** El camino vuelve a donde salió. ¿Qué pasa con el largo del aro cuando la temperatura baja a cero?
 
-**Lección X.** Bosones y fermiones cierran el aro de distinta manera. Encontrá el signo.
+**Lección X.** Bosones y fermiones cierran el aro de distinta manera. ¿Qué frecuencias entran en cada caso? ¿Alguno de los dos puede tener frecuencia cero?
 
 **Arovas 9.2.1.** ¿Cuántos lugares libres tiene un electrón para caer después de un choque, si está apenas por encima del mar lleno?
 
@@ -445,7 +450,7 @@ Junta el campo que no entra, los dos tipos y los vórtices.
 - Decir por qué dos electrones se atan con una atracción mínima si abajo hay un mar lleno, y por qué en el vacío no siempre, en tres dimensiones.
 - Decir de dónde sale la atracción en un superconductor común, y qué experimento la delató.
 - Decir qué cuesta romper un par, y cómo cambia ese costo al calentar.
-- Decir qué pasa entre dos superconductores casi pegados, sin voltaje y con voltaje.
+- Decir qué pasa entre dos superconductores casi pegados, sin voltaje y con voltaje, y qué cambia si se ponen dos uniones en un anillo.
 - Decir qué se hace del movimiento blando de la fase cuando el campo tiene carga.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
@@ -455,7 +460,7 @@ Junta el campo que no entra, los dos tipos y los vórtices.
 | 65 | Arovas | 12.5 y 12.6: la solución, a temperatura cero | La cuenta de Bogoliubov, con fermiones. Es el corazón de la fase | No |
 | 66 | Arovas | 12.7 y 12.8: coherencia, número y fase | Cuántos pares hay y qué fase tienen no se saben a la vez | La 12.7 |
 | 67 | Arovas | 12.9 hasta 12.9.2: temperatura, isótopos, la energía libre | Ginzburg y Landau, deducidos. Lo de la fase 9 deja de ser una suposición | La 12.9.2, por arriba |
-| 68 | Arovas | 13.3 hasta 13.3.3: el efecto Josephson, un interferómetro | Una fase que se vuelve corriente. Feynman 21 ya lo adelantó | No |
+| 68 | Arovas | El comienzo de la 13.1, antes de la 13.1.1: granos superconductores que se pasan pares; después, 13.3 hasta 13.3.3: el efecto Josephson, un interferómetro | Una fase que se vuelve corriente. Feynman 21 ya lo adelantó | No. La 13.2 no hace falta |
 | 69 | Ben Simons, lecciones | XIII, desde «Field Theory of Superconductivity»; XIV y XV | Todo otra vez, con la integral de la fase 8. Y un fotón que gana masa: vuelve en la etapa 18 | La XIV, si vas con apuro. La XV, no |
 
 **Por qué cambiás de libro.** Una sola vez, al final. Arovas hace la cuenta con operadores; Ben Simons la hace con campos, y ahí se ve qué pasa con la luz adentro.

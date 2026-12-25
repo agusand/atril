@@ -4,10 +4,24 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-13-15.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los once problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: el primer punto de la fase 2 (la fila de átomos), el primero de la 5 y el tercero de la 11.
+- **«Lo que tenés que saber al terminar»** (S24) sigue las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe buscó puntos que adelantaran un problema y no encontró ninguno. Los que se cambiaron o agregaron no los revisó nadie.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E14 y conocimiento general. De los textos gratis se miraron por dentro sólo los lugares que dice este documento.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 76 lecturas, con los mismos números.
+
+| Punto | Qué se hizo |
+|---|---|
+| 2, Ben Simons IX a XI | Confirmado: son casi todo fórmulas. La fase 8 dice qué sacar y cómo seguir si uno se traba |
+| 3, Arovas 13.3 | Confirmado: parte de «el modelo de la 13.1». Se pide la 13.1 sin sus apartados; la 13.2, no |
+| 4, Kardar 14 | **El 5 % no es el resultado que hace el alumno.** La cuenta del texto da 0,883 contra 1: un 12 %. Lo que queda a un 5 %, 1,053, es la cuenta a segundo orden, que Kardar sólo cita. A ésa la llama «probably accidental». El plan distingue las dos |
+| Dudas | Arovas 10.5.2 y 14.6.2 se leen solas. Las clases 12 y 14 de Kardar usan sólo el vocabulario de Tong |
+| Puntos | Los dos cambios y el agregado |
+| Problema 2 | El grano chico gira entero: no hay pared |
+| Problema 6 | La etapa 6 dejó optativa la nota 26 de Kardar, sobre el helio. El problema manda a leerla a quien no la leyó |
 
 ## Con qué libros se lee
 
@@ -97,11 +111,8 @@ El 24 de diciembre de 2026. Los archivos se bajaron a un directorio temporal y n
 - **Los capítulos 3 a 5 de las notas de Ben Simons.** Están en PostScript y no se abrieron. Sus títulos salen del prefacio.
 - **Lo tomado de otros planes:** Adkins 10; Zwiebach II, 6 y III, 6 y 8; Tong, *Solid State Physics*, 3.1; Simon 15.4; Newman 10.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
-  - **que las lecciones IX a XI de Ben Simons se sigan sin haber ido a clase.** Es el mayor riesgo del plan. Dicen «ver las notas» para algunas pruebas. Si no alcanzan, mirar Arovas 15.1, que construye la integral para bosones, o convertir los PostScript para leerlos;
-  - que Arovas 14.6.2 se lea sin la 14.6.1;
-  - que Arovas 13.3 se lea sin la 13.2, que calcula la corriente;
-  - que Arovas 9.2.1 y 10.5 no pidan el capítulo 8;
-  - que las clases 12 y 14 de Kardar se entiendan viniendo de Tong;
+  - **que las lecciones IX a XI de Ben Simons alcancen con el aviso del plan.** Es el mayor riesgo. Dicen «ver las notas» para algunas pruebas. Si no alcanzan, mirar Arovas 15.1, que construye la integral para bosones, o convertir los PostScript para leerlos;
+  - que Arovas 9.2.1, 10.5.4 y 10.5.5 no pidan el capítulo 8;
   - cuánto repite *Campos* 1 a *Física Estadística* 5.5.
 - **Los permisos.** El curso del MIT lleva la licencia de OpenCourseWare. En los demás no se buscó una. La aplicación puede enlazarlos, no copiarlos.
 
@@ -112,15 +123,15 @@ Los números de esta tabla son de memoria o cuentas rápidas: hay que rehacerlos
 | Fase | Cuidado |
 |---|---|
 | 1 | El hierro deja de ser ferromagneto cerca de 1040 K, un rojo cereza. El de la heladera no difiere en la fuerza entre espines sino en cuánto cuesta mover las paredes. La fuerza de un imán sobre el clavo pide el campo desparejo de la etapa 3 |
-| 2 | El tiempo crece como la exponencial de energía sobre $k_BT$; para diez años hace falta un cociente de unos 40. La barrera real de un grano chico viene de la anisotropía y del volumen, no de una pared: darla como dato. En la fila la barrera no crece con el largo |
+| 2 | El tiempo crece como la exponencial de energía sobre $k_BT$; para diez años hace falta un cociente de unos 40. La barrera real de un grano chico viene de la anisotropía y del volumen, no de una pared: darla como dato. En la fila la barrera no crece con el largo. Control: con 500 000 J/m³ y 300 K, un cubo de 6,9 nm. En un grano así no entra una pared |
 | 3 | Tong ya dice por qué se ve blanco: el problema pide tamaños. Dar el largo microscópico y los exponentes medidos. El criterio de Ginzburg depende de datos de la mezcla. La gravedad y la lentitud cerca del punto crítico molestan: decirlo |
-| 4 | Es percolación. Con bloques de tres sitios en la red triangular el punto fijo da exacto un medio y el exponente sale alrededor de 1,35 contra 4/3. Decir que la densidad crítica sí depende de la red y el exponente no. Un incendio real tiene viento |
+| 4 | Es percolación. Con bloques de tres sitios en la red triangular el punto fijo da exacto un medio y el exponente sale alrededor de 1,35 contra 4/3. Decir que la densidad crítica sí depende de la red y el exponente no. Un incendio real tiene viento. Control: $\ln\sqrt3/\ln1{,}5=1{,}355$ |
 | 5 | Es un punto tricrítico: el término de cuarto grado se anula y el de sexto es marginal en tres dimensiones. Hay correcciones logarítmicas: por eso «casi». Ejemplo: mezcla de helio 3 y 4. Arovas 1.4.4 trata la teoría de Landau de grado seis: no mandar a leerla antes |
-| 6 | Es el experimento de Bishop y Reppy, 1978, y la predicción de Nelson y Kosterlitz. Kardar, clase 22, lo cuenta; Tong 4.4.3 da el salto sin nombrar al helio en ese renglón. La medición oscila: hay que corregir por frecuencia |
+| 6 | Es el experimento de Bishop y Reppy, 1978, y la predicción de Nelson y Kosterlitz. Kardar, clase 22, lo cuenta; Tong 4.4.3 da el salto sin nombrar al helio en ese renglón. La medición oscila: hay que corregir por frecuencia. La nota 26 de Kardar (8.333) es optativa en la etapa 6: el enunciado no puede darla por leída |
 | 7 | Es el triyoduro de cromo, 2017: una capa, que no es de un solo átomo de grosor. El plan no lo nombra a propósito. Lo salva la anisotropía, que abre un mínimo de energía; la temperatura depende de ella sólo como un logaritmo. Dar los datos |
 | 8 | La velocidad medida suele ser menor que la del sonido, porque el rayo es un obstáculo grande y la nube no es pareja. El número de vórtices sale de igualar con la rotación de un cuerpo rígido |
 | 9 | Hace falta la fijación de vórtices, que Arovas 11.1 menciona. El diamagnetismo solo no sostiene de costado ni colgado. No pedir la fuerza exacta: dar la corriente crítica |
-| 10 | Arovas 13.3.3 ya deduce la interferencia: pedir lo que sigue, la sensibilidad con un anillo real y una bobina que junta flujo. El ruido manda. Los campos del cerebro son de $10^{-13}$ T o menos |
+| 10 | Arovas 13.3.3 ya deduce la interferencia: pedir lo que sigue, la sensibilidad con un anillo real y una bobina que junta flujo. El ruido manda. Los campos del cerebro son de $10^{-13}$ T o menos. Control: con un anillo de 1 mm², una franja son $2{,}1\times10^{-9}$ T, unas 20 000 veces eso |
 | 11 | Es la balanza de Kibble. Los dos patrones usan $2e/h$ y $h/e^2$; al combinarlos queda $h$, que desde mayo de 2019 vale lo que se fijó. Hay que medir además una velocidad y la gravedad. Es el último problema: tiene que poder contarse sin fórmulas |
 
 ## Dónde el plan se aparta de E14
@@ -149,7 +160,7 @@ Las etapas 1 y 2 no dejaron nada para acá en sus notas.
 | 3 | El final cuántico de Feynman II, 36 | 1 |
 | 4 | Strogatz 10.7 | 26 |
 | 5 | Tong 5.2 a 5.5; el punto crítico; Blitzstein–Hwang 12 | 7 a 10 y 12 a 14; repaso inicial; 11 |
-| 5 y 6 | Kardar, 8.333, notas 18 y 26 | No se piden. La 26 ayuda en el problema 6 |
+| 5 y 6 | Kardar, 8.333, notas 18 y 26 | No se piden. La 26, a quien no la leyó en la etapa 6, antes del problema 6 |
 | 6 | Littlejohn 9, sección 19 | 49 |
 | 7 | El apantallamiento | 54 |
 | 10 | Kramers y los materiales topológicos | Pasa a R1 |

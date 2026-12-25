@@ -1,12 +1,12 @@
 # Etapa 15: qué leer, libro en mano
 
-La etapa empieza con **qué quiere decir derivar cuando hay muchas variables** y termina con **la mecánica de la etapa 2 dicha sin elegir coordenadas**. En el medio se construye, con demostraciones, la geometría que usaste en la relatividad general. **Se hace entera sin comprar nada.** Son 81 lecturas en doce fases.
+La etapa empieza con **qué quiere decir derivar cuando hay muchas variables** y termina con **la mecánica de la etapa 2 dicha sin elegir coordenadas**. En el medio se construye, con demostraciones, la geometría que usaste en la relatividad general. **Se hace entera sin comprar nada.** Son 71 lecturas en doce fases.
 
 Es el bloque más largo de matemática pura de la carrera. El hilo son textos gratis: Hatcher para la forma de los espacios, Hitchin para las variedades y las formas, Gudmundsson para la curvatura y Cannas da Silva para la mecánica.
 
 Al terminar vas a poder decir qué parte de una ley física depende de cómo la escribís, y qué parte no.
 
-Empezá por la [fase 1](#fase-1-la-derivada-es-un-mapa): dos secciones de Lebl, el autor que leíste en la etapa 4.
+Empezá por la [fase 1](#fase-1-la-derivada-es-un-mapa): tres secciones de Lebl, el autor que leíste en la etapa 4.
 
 ## Los libros de la etapa
 
@@ -23,7 +23,7 @@ Empezá por la [fase 1](#fase-1-la-derivada-es-un-mapa): dos secciones de Lebl, 
 | Lee, *Introduction to Smooth Manifolds* | No. **Si querés un libro en papel, que sea éste** | Todo lo de las fases 4 a 7, contado despacio y por una sola persona |
 | Pugh; Lee, los otros dos | No. No hacen falta | Ver abajo qué se pierde |
 
-**Tus libros aportan dos lecturas de 81.** Ninguno trata variedades. Lo demás se lee en pantalla y en inglés:
+**Tus libros aportan una lectura de 71, y la mitad de otra.** Ninguno trata variedades. Lo demás se lee en pantalla y en inglés:
 
 - **Lebl:** [el tomo II, en su sitio](https://www.jirka.org/ra/realanal2.pdf).
 - **Hatcher:** [notas de topología](https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf) y [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf). Acá, «*Topología*» y «*Algebraica*». Se citan por página impresa.
@@ -40,17 +40,17 @@ Empezá por la [fase 1](#fase-1-la-derivada-es-un-mapa): dos secciones de Lebl, 
 
 | Fase | Lecturas | Qué vas a poder hacer | Problema de cierre (todos por escribir) |
 |---|---|---|---|
-| 1. La derivada es un mapa | 5 | Decidir cuándo un cambio de variables se puede deshacer | Cuatro relojes y un lugar |
+| 1. La derivada es un mapa | 3 | Decidir cuándo un cambio de variables se puede deshacer | Cuatro relojes y un lugar |
 | 2. Estirar y pegar | 7 | Reconocer una superficie por lo que no cambia al deformarla | La pelota que siempre tiene doce |
-| 3. Lazos | 7 | Distinguir espacios con un hilo cerrado | Los hilos de un cristal líquido |
-| 4. Espacios sin afuera | 7 | Hacer cálculo donde no hay una sola tanda de coordenadas | El mecanismo que a veces se traba |
-| 5. Fluir | 7 | Decir a dónde se llega si sólo se permiten ciertas direcciones | La bola que vuelve cambiada |
+| 3. Lazos | 6 | Distinguir espacios con un hilo cerrado | Los hilos de un cristal líquido |
+| 4. Espacios sin afuera | 6 | Hacer cálculo donde no hay una sola tanda de coordenadas | El mecanismo que a veces se traba |
+| 5. Fluir | 6 | Decir a dónde se llega si sólo se permiten ciertas direcciones | La bola que vuelve cambiada |
 | 6. Lo que se integra | 8 | Escribir en una línea los teoremas de Green, Stokes y Gauss | El gato que cae parado |
-| 7. Contar agujeros con derivadas | 6 | Decir cuándo falta un potencial, y por qué | El campo anudado |
-| 8. Superficies | 7 | Separar lo que una superficie es de cómo está puesta | La porción que no se cae |
+| 7. Contar agujeros con derivadas | 5 | Decir cuándo falta un potencial, y por qué | El campo anudado |
+| 8. Superficies | 5 | Separar lo que una superficie es de cómo está puesta | La porción que no se cae |
 | 9. Lo más derecho posible | 7 | Construir una derivada y sus geodésicas en cualquier espacio | El planeta que va derecho |
-| 10. La curvatura, demostrada | 7 | Predecir qué hacen los caminos vecinos | El terremoto que se junta del otro lado |
-| 11. El espacio de fases | 7 | Hacer mecánica sin posición ni impulso | La aguja que no tiene velocidad |
+| 10. La curvatura, demostrada | 6 | Predecir qué hacen los caminos vecinos | El terremoto que se junta del otro lado |
+| 11. El espacio de fases | 6 | Hacer mecánica sin posición ni impulso | La aguja que no tiene velocidad |
 | 12. La simetría achica | 6 | Usar una simetría para que queden menos variables | Tres remolinos |
 
 ## Cómo se usa
@@ -60,7 +60,8 @@ Empezá por la [fase 1](#fase-1-la-derivada-es-un-mapa): dos secciones de Lebl, 
 - **Leé con un ejemplo en la mano.** La esfera, el toro y los giros alcanzan para casi todo. Ante cada definición, preguntate qué dice de esos tres.
 - **Son notas de curso, no libros.** Dicen poco y suponen que alguien habla. Si un paso no sale en un rato, marcalo y seguí.
 - **Los ejercicios de los textos no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial. Acá figura nada más que la idea.
-- **Si cortás en el medio,** el final de la fase 7 y el de la 10 son buenos lugares. La 11 y la 12 no las pide ninguna de las etapas que quedan: están porque ahí vuelve la mecánica.
+- **Si cortás en el medio,** el final de la fase 7 y el de la 10 son buenos lugares.
+- **Si vas con apuro, podés terminar en la fase 10,** con 59 lecturas. La 11 y la 12 no las pide ninguna de las etapas que quedan. Están porque son lo más físico: ahí vuelve la mecánica.
 
 **Cosas que cambian de un texto a otro.** No son errores de nadie:
 
@@ -77,7 +78,7 @@ Empezá por la [fase 1](#fase-1-la-derivada-es-un-mapa): dos secciones de Lebl, 
 | Libro | A qué edición corresponden los números |
 |---|---|
 | Marsden y Tromba | 6.ª en inglés |
-| Hitchin | *Variedades*, curso de 2014. *Superficies*, curso de 2013 |
+| Hitchin | *Variedades*, curso de 2014. *Superficies*, curso de 2013. **Las secciones y los teoremas se numeran aparte:** hay una sección 6.5 y una proposición 6.5. Los números del plan son de sección, salvo donde dice «teorema» o «lema» |
 | Gudmundsson | Versión 1.438, de mayo de 2026. **Los capítulos no tienen secciones:** los números son de definiciones y teoremas |
 | Cannas da Silva | Revisión de enero de 2006 |
 | Shifrin | Abril de 2021 |
@@ -117,11 +118,9 @@ En física: cambiar de coordenadas, despejar una velocidad, imponer un vínculo.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 1 | Lebl II (gratis) | 8.1 y 8.2: espacios vectoriales, normas de matrices | Medir cuánto estira una matriz | Casi toda la 8.1, si recordás la etapa 6. La norma de un operador, no |
-| 2 | Lebl II | 8.3, la derivada | La mejor aproximación lineal. La regla de la cadena se vuelve un producto de matrices | No |
-| 3 | Lebl II | 8.4, continuidad y derivada | Acotar un cambio con el tamaño de la derivada. Es lo que usa la prueba que viene | El corolario sobre polinomios |
-| 4 | Marsden–Tromba | 3.5, teorema de la función implícita | El enunciado, con dibujos y en tu idioma | Sí, si podés decir cuándo una curva de nivel es el gráfico de una función |
-| 5 | Lebl II | 8.5, funciones inversa e implícita | La demostración. La etapa 4 las usó sin probarlas. Es el corazón de la fase, y de la etapa | No |
+| 1 | Lebl II (gratis) | 8.1 a 8.3: espacios vectoriales, normas de matrices, la derivada | Medir cuánto estira una matriz. Después, la derivada como la mejor aproximación lineal: la regla de la cadena se vuelve un producto de matrices | Casi toda la 8.1, si recordás la etapa 6. La norma de un operador, no |
+| 2 | Lebl II | 8.4, continuidad y derivada | Acotar un cambio con el tamaño de la derivada. Es lo que usa la prueba que viene | El corolario sobre polinomios |
+| 3 | Marsden–Tromba y Lebl II | Marsden–Tromba 3.5, teorema de la función implícita; después, Lebl 8.5: funciones inversa e implícita | El enunciado, con dibujos. Y la demostración: la etapa 4 las usó sin probarlas. Es el corazón de la fase, y de la etapa | La 3.5, si podés decir cuándo una curva de nivel es el gráfico de una función |
 
 **Por qué cambiás de libro.** Marsden–Tromba dice qué afirma el teorema y Lebl por qué es cierto. En la etapa 4 ya leíste a Lebl.
 
@@ -148,16 +147,17 @@ En física: el espacio de todas las posiciones de un sistema casi nunca es un pe
 - Usar la conexión o la compacidad para probar que dos espacios no son el mismo.
 - Pegar los lados de un cuadrado para obtener un toro, una botella de Klein o un plano proyectivo, y decir qué funciones quedan bien definidas.
 - Decir qué dos datos alcanzan para reconocer una superficie cerrada y conexa.
+- Calcular la característica de Euler contando, y decir por qué no depende de cómo se corte.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 6 | Hatcher, *Topología* (gratis) | Cap. 1, de la 1 a la 8: espacios topológicos, bases | Lo que queda de «cerca» cuando se tira la regla | No |
-| 7 | Hatcher, *Topología* | Cap. 1, de la 8 a la 14: métricas, subespacios, continuidad, productos | Cuándo dos espacios son el mismo | Los espacios métricos: son de la etapa 4 |
-| 8 | Hatcher, *Topología* | Cap. 2, conexión, de la 16 a la 22 | Sacar un punto y contar pedazos | No |
-| 9 | Hatcher, *Topología* | Cap. 3, compacidad, de la 27 a la 32 | Cuándo un mapa continuo e inyectivo no puede arruinar nada | De la 32 en adelante |
-| 10 | Hatcher, *Topología* | Cap. 4, espacios cociente, de la 40 a la 51 | Pegar puntos, con permiso. Es el corazón de la fase | No |
-| 11 | Hitchin, *Superficies* (gratis) | 2.1 a 2.3: modelos planos, clasificación | La lista completa de superficies cerradas | La demostración de la 2.3 |
-| 12 | Hitchin, *Superficies* | 2.4 y 2.5: orientación, característica de Euler | Un número que se cuenta y no depende de cómo cortes | El esbozo de prueba del final |
+| 4 | Hatcher, *Topología* (gratis) | Cap. 1, de la 1 a la 8: espacios topológicos, bases | Lo que queda de «cerca» cuando se tira la regla | No |
+| 5 | Hatcher, *Topología* | Cap. 1, de la 8 a la 14: métricas, subespacios, continuidad, productos | Cuándo dos espacios son el mismo | Los espacios métricos: son de la etapa 4 |
+| 6 | Hatcher, *Topología* | Cap. 2, conexión, de la 16 a la 22 | Sacar un punto y contar pedazos | No |
+| 7 | Hatcher, *Topología* | Cap. 3, compacidad, de la 27 a la 32 | Cuándo un mapa continuo e inyectivo no puede arruinar nada | De la 32 en adelante |
+| 8 | Hatcher, *Topología* | Cap. 4, espacios cociente, de la 40 a la 51 | Pegar puntos, con permiso. Es el corazón de la fase | No |
+| 9 | Hitchin, *Superficies* (gratis) | 2.1 a 2.3: modelos planos, clasificación | La lista completa de superficies cerradas | La demostración de la 2.3. Supone que toda superficie cerrada se puede cortar en triángulos: es cierto, y no se prueba ahí |
+| 10 | Hitchin, *Superficies* | 2.4 y 2.5: orientación, característica de Euler | Un número que se cuenta y no depende de cómo cortes | El esbozo de prueba del final |
 
 **Por qué cambiás de libro.** Hatcher enseña a pegar. Hitchin dice qué sale.
 
@@ -188,15 +188,16 @@ En física: un espín que necesita dos vueltas, un vórtice que no se deshace, u
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 13 | Hatcher, *Algebraica* (gratis) | De la 1 a la 8: homotopía, complejos de celdas | Deformar un espacio en otro más simple, y armar espacios por pedazos | Los ejemplos con infinitas celdas |
-| 14 | Hatcher, *Algebraica* | De la 21 a la 28: la idea, lazos y caminos | Los lazos forman un grupo | No |
-| 15 | Hatcher, *Algebraica* | De la 29 a la 34: el círculo | El primer grupo que no es trivial, y tres teoremas de regalo. Es el corazón de la fase | No |
-| 16 | Hatcher, *Algebraica* | De la 34 a la 38: homomorfismos inducidos | De un mapa entre espacios a una cuenta entre grupos | No |
-| 17 | Hatcher, *Algebraica* | 1.2, teorema de van Kampen, de la 40 a la 52 | Calcular el grupo de un espacio cortándolo en dos | La demostración. Los nudos, si vas con apuro |
-| 18 | Hatcher, *Algebraica* | 1.3, de la 56 a la 70: recubrimientos, su clasificación | Desenrollar un espacio | No |
-| 19 | Hatcher, *Algebraica* | 1.3, desde la 70 hasta los ejercicios: simetrías de un recubrimiento | Un espacio pegado por un grupo recuerda al grupo | El final, sobre complejos de Cayley |
+| 11 | Hatcher, *Algebraica* (gratis) | De la 1 a la 8: homotopía, complejos de celdas | Deformar un espacio en otro más simple, y armar espacios por pedazos | Los ejemplos con infinitas celdas |
+| 12 | Hatcher, *Algebraica* | De la 21 a la 28: la idea, lazos y caminos | Los lazos forman un grupo | No |
+| 13 | Hatcher, *Algebraica* | De la 29 a la 34: el círculo | El primer grupo que no es trivial, y tres teoremas de regalo. Es el corazón de la fase | No |
+| 14 | Hatcher, *Algebraica* | De la 34 a la 38: homomorfismos inducidos | De un mapa entre espacios a una cuenta entre grupos | No |
+| 15 | Hatcher, *Algebraica* | 1.3, de la 56 a la 70: recubrimientos, su clasificación | Desenrollar un espacio | No |
+| 16 | Hatcher, *Algebraica* | 1.3, desde la 70 hasta los ejercicios: simetrías de un recubrimiento | Un espacio pegado por un grupo recuerda al grupo | El final, sobre complejos de Cayley |
 
 **Por qué no cambiás de libro.** Es un solo capítulo, de lo mejor escrito que hay sobre el tema.
+
+**Para ir más a fondo.** Hatcher, *Algebraica*, 1.2, de la 40 a la 52: el teorema de van Kampen, para calcular el grupo de un espacio cortándolo en dos.
 
 ### Qué buscar
 
@@ -213,7 +214,7 @@ Junta el plano proyectivo, el grupo fundamental y los recubrimientos.
 
 ## Fase 4. Espacios sin afuera
 
-En física: el espacio-tiempo, las posiciones de una máquina, los giros de un cuerpo.
+En física: tres ángulos describen casi todos los giros de un cuerpo, pero ningún juego de tres sirve para todos sin fallar en alguno. Acá se ve por qué, y qué se hace entonces.
 
 **Lo que tenés que saber al terminar**
 
@@ -224,13 +225,12 @@ En física: el espacio-tiempo, las posiciones de una máquina, los giros de un c
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 20 | Hitchin, *Variedades* (gratis) | 1, 2.1 y 2.2: cartas, definición | Un atlas, como el de la Tierra. Lo que Carroll contó en dos páginas | No |
-| 21 | Hitchin, *Variedades* | 2.3 y 2.4: ejemplos, mapas entre variedades | Una ecuación como fábrica de variedades. Usa la función implícita | No |
-| 22 | Hitchin, *Variedades* | 3.1 y 3.2: funciones suaves, vectores tangentes y cotangentes | Un vector es una manera de derivar, ahora con prueba. Es el corazón de la fase | No |
-| 23 | Hitchin, *Variedades* | 3.3, la derivada de un mapa; subvariedades | La fase 1, sin elegir coordenadas | No |
-| 24 | Meinrenken, *Riemann* (gratis) | 3 y 11.1: subvariedades | Estar adentro de otro espacio, bien o cruzándose a sí mismo | La 11.1, por arriba |
-| 25 | Hitchin, *Variedades* | 4.1, el fibrado tangente | Todas las velocidades de todos los puntos, juntas. Es donde vive un lagrangiano | No |
-| 26 | Hitchin, *Variedades* | 6.2, 10.4 y 10.5: particiones de la unidad, teorema de Sard | Coser lo de un mapa con lo del otro | La 10.4 y la 10.5: los enunciados |
+| 17 | Hitchin, *Variedades* (gratis) | 1, 2.1 y 2.2: cartas, definición | Un atlas, como el de la Tierra. Lo que Carroll contó en dos páginas | No |
+| 18 | Hitchin, *Variedades* | 2.3 y 2.4: ejemplos, mapas entre variedades | Una ecuación como fábrica de variedades. Usa la función implícita | No |
+| 19 | Hitchin, *Variedades* | 3.1 y 3.2: funciones suaves, vectores tangentes y cotangentes | Un vector es una manera de derivar, ahora con prueba. Es el corazón de la fase | No |
+| 20 | Hitchin, *Variedades*, y Meinrenken, *Riemann* (gratis) | Hitchin 3.3, la derivada de un mapa; después, Meinrenken 3 y 11.1: subvariedades | La fase 1, sin elegir coordenadas. Y estar adentro de otro espacio, bien o cruzándose a sí mismo | La 11.1, por arriba |
+| 21 | Hitchin, *Variedades* | 4.1, el fibrado tangente | Todas las velocidades de todos los puntos, juntas. Es donde vive un lagrangiano | No |
+| 22 | Hitchin, *Variedades* | 6.2, 10.4 y 10.5: particiones de la unidad, teorema de Sard | Coser lo de un mapa con lo del otro | La 10.4 y la 10.5: los enunciados |
 
 **Por qué cambiás de libro.** Hitchin es breve y va al punto. Meinrenken entra una vez, para las subvariedades, que Hitchin trata en un párrafo.
 
@@ -262,13 +262,12 @@ En física: simetrías continuas, y vínculos sobre las velocidades, como el de 
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 27 | Hitchin, *Variedades* | 4.2, los campos como derivaciones | El corchete, que aparece solo al derivar dos veces | No |
-| 28 | Hitchin, *Variedades* | 4.3 y 4.4: grupos de un parámetro, otra vez el corchete | La ecuación diferencial de la etapa 4, en cualquier espacio | No |
-| 29 | Meinrenken, *Riemann* | 9, qué quiere decir el corchete | Ir, doblar, volver y desdoblar no te deja donde estabas. Es el corazón de la fase | No |
-| 30 | Meinrenken, *Riemann* | 11.2 y 11.3: el teorema de Frobenius | Cuándo un vínculo sobre velocidades es en realidad uno sobre posiciones. Lo pedía la etapa 2 | No |
-| 31 | Meinrenken, *Lie* (gratis) | 2.1 a 2.5: grupos de Lie, el recubrimiento universal | Los grupos de la etapa 10, ahora como espacios con forma. Usa la fase 3 | La 2.3, si la recordás |
-| 32 | Meinrenken, *Lie* | 3 y 4: el álgebra, la exponencial | El álgebra son los campos que no cambian al trasladarse | De la 4, las cuentas largas |
-| 33 | Meinrenken, *Lie* | 7.1 a 7.4: integrar álgebras | Lo que Hall afirmó sin probar | De la 7.4, el enunciado |
+| 23 | Hitchin, *Variedades* | 4.2, los campos como derivaciones | El corchete, que aparece solo al derivar dos veces | No |
+| 24 | Hitchin, *Variedades* | 4.3 y 4.4: grupos de un parámetro, otra vez el corchete | La ecuación diferencial de la etapa 4, en cualquier espacio | No |
+| 25 | Meinrenken, *Riemann* | 9, qué quiere decir el corchete | Ir, doblar, volver y desdoblar no te deja donde estabas. Es el corazón de la fase | No |
+| 26 | Meinrenken, *Riemann* | 11.2 y 11.3: el teorema de Frobenius | Cuándo un vínculo sobre velocidades es en realidad uno sobre posiciones. Lo pedía la etapa 2 | No |
+| 27 | Meinrenken, *Lie* (gratis) | 2.1 a 2.5: grupos de Lie, el recubrimiento universal | Los grupos de la etapa 10, ahora como espacios con forma. Usa la fase 3 | La 2.3, si la recordás |
+| 28 | Meinrenken, *Lie* | 3 y 4: el álgebra, la exponencial; de la 7, sólo los enunciados de los teoremas 7.8 y 7.11 | El álgebra son los campos que no cambian al trasladarse. Los dos enunciados son lo que Hall afirmó sin probar | De la 4, las cuentas largas. Las pruebas de la 7: la del 7.11 usa cosas que el curso no trata |
 
 **Por qué cambiás de libro.** Hitchin define el corchete y Meinrenken lo explica. Después sigue con los grupos, que Hitchin no trata.
 
@@ -301,14 +300,14 @@ En física: el trabajo, el flujo y la carga son formas. Maxwell entra en dos ren
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 34 | Marsden–Tromba | 8.5, formas diferenciales | Las reglas de la cuenta, en el espacio de siempre. Quedó esperando desde la etapa 3 | Sí, si ya sabés derivar y multiplicar formas |
-| 35 | Hitchin, *Variedades* | 5 y 5.1: productos tensoriales, álgebra exterior | De dónde sale ese signo menos | Lo que recuerdes de los tensores |
-| 36 | Hitchin, *Variedades* | 6.1 y 6.3: formas en una variedad | Llevar una forma de un espacio a otro. Va siempre para atrás | No |
-| 37 | Hitchin, *Variedades* | 6.4, la derivada exterior | Una sola derivada, que hecha dos veces da cero. Es el corazón de la fase | No |
-| 38 | Hitchin, *Variedades* | 6.5, la derivada de Lie de una forma | La fórmula de Cartan. Las fases 7 y 11 viven de ella | No |
-| 39 | Hitchin, *Variedades* | 7.1, orientación e integrales | Por qué no se puede integrar un flujo en una banda de Möbius | No |
-| 40 | Hitchin, *Variedades* | 7.2, el teorema de Stokes | Un teorema en lugar de cuatro. Y por qué no se puede peinar una esfera | No |
-| 41 | Tong, *GR* (gratis) | 2.4.2, 3.1.4 y 3.2.5: formas conocidas, Hodge, la acción de Maxwell | El campo electromagnético es una forma. La métrica ya la conocés, desde la etapa 9 | De la 3.1.4, lo que pasa del operador de Hodge |
+| 29 | Marsden–Tromba | 8.5, formas diferenciales | Las reglas de la cuenta, en el espacio de siempre. Quedó esperando desde la etapa 3 | Sí, si ya sabés derivar y multiplicar formas |
+| 30 | Hitchin, *Variedades* | 5 y 5.1: productos tensoriales, álgebra exterior | De dónde sale ese signo menos | Lo que recuerdes de los tensores |
+| 31 | Hitchin, *Variedades* | 6.1 y 6.3: formas en una variedad | Llevar una forma de un espacio a otro. Va siempre para atrás | No |
+| 32 | Hitchin, *Variedades* | 6.4, la derivada exterior | Una sola derivada, que hecha dos veces da cero. Es el corazón de la fase | No |
+| 33 | Hitchin, *Variedades* | 6.5, la derivada de Lie de una forma | La fórmula de Cartan. Las fases 7 y 11 viven de ella | No |
+| 34 | Hitchin, *Variedades* | 7.1, orientación e integrales | Por qué no se puede integrar un flujo en una banda de Möbius | No |
+| 35 | Hitchin, *Variedades* | 7.2, el teorema de Stokes | Un teorema en lugar de cuatro. Y por qué no se puede peinar una esfera | No |
+| 36 | Tong, *GR* (gratis) | 2.4.2, 3.1.4 y 3.2.5: formas conocidas, Hodge, la acción de Maxwell | El campo electromagnético es una forma. La métrica ya la conocés, desde la etapa 9 | De la 3.1.4, lo que pasa del operador de Hodge |
 
 **Por qué cambiás de libro.** Marsden–Tromba muestra las cuentas en un lugar conocido y Hitchin las hace valer en cualquiera. Tong vuelve a la física.
 
@@ -339,17 +338,17 @@ En física: un campo sin rotor casi siempre es un gradiente. Todo está en el «
 - Decir si dos potenciales del mismo campo difieren siempre en un gradiente, y de qué depende.
 - Calcular la cohomología de una esfera o de un toro cortándolos en pedazos.
 - Calcular el grado de un mapa contando puntos, y decir entre qué espacios tiene sentido.
+- Contar cuántas veces se enlazan dos curvas, y relacionarlo con una integral.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 42 | Lebl II | 9.2 y 9.3: integrales sobre caminos, independencia del camino | El caso más simple, con todas las hipótesis. Es la duda que dejó Marsden–Tromba 8.3 | La 9.2, por arriba |
-| 43 | Hitchin, *Variedades* | 6.6, cohomología de de Rham | Medir cuánto falta para que toda forma cerrada sea exacta. Es el corazón de la fase | No |
-| 44 | Meinrenken, *Cohomología* (gratis) | 6, la sucesión de Mayer y Vietoris | Van Kampen, pero con cuentas de álgebra lineal | No |
-| 45 | Hitchin, *Variedades* | 8.1, desde el comienzo hasta el teorema 8.2 | En la dimensión más alta, un solo número lo dice todo | Los pasos del lema 8.1 |
-| 46 | Hitchin, *Variedades* | 8.1, desde el teorema 8.2 hasta el final: el grado, el número de enlace | Una integral que da siempre un entero | No |
-| 47 | Hatcher, *Algebraica* | De la 97 a la 108: la idea de la homología, triángulos | Los mismos agujeros, contados sin derivar nada | Sí. Vuelve en el destino D4 |
+| 37 | Lebl II | 9.2 y 9.3: integrales sobre caminos, independencia del camino | El caso más simple, con todas las hipótesis. Es la duda que dejó Marsden–Tromba 8.3 | La 9.2, por arriba |
+| 38 | Hitchin, *Variedades* | 6.6, cohomología de de Rham | Medir cuánto falta para que toda forma cerrada sea exacta. Es el corazón de la fase | No |
+| 39 | Meinrenken, *Cohomología* (gratis) | 6, la sucesión de Mayer y Vietoris | Cortar un espacio en dos y armar la respuesta con álgebra lineal | No |
+| 40 | Hitchin, *Variedades* | 8.1, desde el comienzo hasta el teorema 8.2 | En la dimensión más alta, un solo número lo dice todo | Los pasos del lema 8.1 |
+| 41 | Hitchin, *Variedades* | 8.1, desde el teorema 8.2 hasta el final: el grado, el número de enlace | Una integral que da siempre un entero | No |
 
-**Por qué cambiás de libro.** Hitchin calcula la esfera y se va. Meinrenken da la herramienta para lo demás. Hatcher muestra que el cálculo no era necesario: los agujeros ya estaban.
+**Por qué cambiás de libro.** Lebl muestra el problema en el plano. Hitchin calcula la esfera y se va. Meinrenken da la herramienta para lo demás.
 
 ### Qué buscar
 
@@ -359,7 +358,7 @@ En física: un campo sin rotor casi siempre es un gradiente. Todo está en el «
 
 **Hitchin, el final del 8.** Relaciona el grado de un mapa con la curvatura de una superficie. Guardalo para la fase 8. Y compará con el entero de la última fase de la etapa 14.
 
-**Para ir más a fondo.** Meinrenken, *Cohomología*, 9 y 12: la dualidad de Poincaré y el teorema de de Rham. Dyatlov 18, la teoría de Hodge.
+**Para ir más a fondo.** Hatcher, *Algebraica*, de la 97 a la 108: los mismos agujeros, contados con triángulos y sin derivar nada. Vuelve en el destino D4. Meinrenken, *Cohomología*, 9 y 12: la dualidad de Poincaré y el teorema de de Rham. Dyatlov 18, la teoría de Hodge.
 
 ### Problema 7. El campo anudado
 
@@ -375,17 +374,14 @@ En física: es la relatividad general en dos dimensiones, donde se puede ver.
 - Distinguir lo que una superficie es de cómo está puesta en el espacio, y decir en cuál de los dos lados queda cada curvatura.
 - Decir cuánto suman los ángulos de un triángulo de geodésicas.
 - Decir qué total no cambia al deformar una superficie cerrada, y qué lo fija.
-- Describir una geometría donde por un punto pasan muchas rectas que no cortan a otra dada.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 48 | Hitchin, *Superficies* | 4.1 y 4.2: definición, primera forma fundamental | La métrica, por fin en un caso que se toca | Las definiciones que ya viste en la fase 4 |
-| 49 | Hitchin, *Superficies* | 4.3 a 4.5: isometrías, segunda forma, curvatura de Gauss | Dos maneras de doblarse, y un producto | No |
-| 50 | Shifrin (gratis) | 2.3, las ecuaciones de Codazzi y de Gauss | El teorema egregio: la curvatura se mide sin salir. Es el corazón de la fase | La cuenta de las ecuaciones: seguí una |
-| 51 | Shifrin | 2.4, derivada covariante, transporte paralelo, geodésicas | Lo de Carroll, con la mano apoyada en la superficie | Los ejemplos que reconozcas |
-| 52 | Hitchin, *Superficies* | 4.6, el teorema de Gauss y Bonnet | Suma de curvatura igual a cuenta de vértices. Une esta fase con la 2 | No |
-| 53 | Hitchin, *Superficies* | 4.7 y 4.8: geodésicas, otra vez la curvatura | La curvatura, leída en cómo se separan dos geodésicas | No |
-| 54 | Hitchin, *Superficies* | 5.1 a 5.5: el plano hiperbólico | Una geometría entera donde falla el postulado de las paralelas | La 5.5 |
+| 42 | Hitchin, *Superficies* | 4.1 a 4.5: definición, primera forma, isometrías, segunda forma, curvatura de Gauss | La métrica, por fin en un caso que se toca. Hay dos maneras de doblarse, y un producto | Las definiciones que ya viste en la fase 4 |
+| 43 | Shifrin (gratis) | 2.3, las ecuaciones de Codazzi y de Gauss | El teorema egregio: la curvatura se mide sin salir. Es el corazón de la fase | La cuenta de las ecuaciones: seguí una |
+| 44 | Shifrin | 2.4, derivada covariante, transporte paralelo, geodésicas | Lo de Carroll, con la mano apoyada en la superficie | Los ejemplos que reconozcas |
+| 45 | Hitchin, *Superficies* | 4.6, el teorema de Gauss y Bonnet | Suma de curvatura igual a cuenta de vértices. Une esta fase con la 2 | No |
+| 46 | Hitchin, *Superficies* | 4.7 y 4.8: geodésicas, otra vez la curvatura | La curvatura, leída en cómo se separan dos geodésicas | No |
 
 **Por qué cambiás de libro.** Hitchin es rápido y llega a Gauss–Bonnet. Shifrin va más despacio en el teorema que lo sostiene todo, y trae los ejemplos.
 
@@ -395,14 +391,12 @@ En física: es la relatividad general en dos dimensiones, donde se puede ver.
 
 **Hitchin 4.6.** Aplicalo a un triángulo con tres ángulos rectos en una esfera. Después, a una rosca: ¿puede tener curvatura positiva en todos lados?
 
-**Hitchin 5.** Es el espacio de un universo abierto, de la etapa 9, con una dimensión menos.
-
-**Para ir más a fondo.** Shifrin 3.3, lo mismo con formas: prepara la lectura 67.
+**Para ir más a fondo.** Shifrin 3.3, lo mismo con formas: prepara la lectura 58. Y Hitchin, *Superficies*, 5.1 a 5.4: el plano hiperbólico, una geometría donde por un punto pasan muchas rectas que no cortan a otra. Es el espacio de un universo abierto, de la etapa 9, con una dimensión menos.
 
 ### Problema 8. La porción que no se cae
 
 **Por escribir.** Una porción de pizza fina se dobla en la punta y se cae todo. Si la curvás a lo ancho, queda derecha. Con la misma idea se hacen chapas, techos y latas. ¿Por qué curvar para un lado impide doblarse para el otro, y qué tan rígida la vuelve?
-Junta las dos formas fundamentales, la curvatura de Gauss y la flexión de una placa de la etapa 12.
+Junta las dos formas fundamentales, la curvatura de Gauss y la viga que se dobla de la etapa 12 (Blandford–Thorne 11.5).
 
 ## Fase 9. Lo más derecho posible
 
@@ -414,17 +408,17 @@ En física: es la caída libre. Y vas a ver que cualquier mecánica con energía
 - Obtener la derivada de una superficie a partir de la del espacio que la contiene.
 - Decir en qué sentido una geodésica es la más corta, y hasta dónde.
 - Decir qué relación hay entre que las geodésicas no se corten nunca y que el espacio no tenga agujeros, si la métrica es positiva.
-- Escribir las geodésicas como un sistema de Hamilton.
+- Escribir las geodésicas como un sistema de Hamilton, y decir qué se conserva si el espacio tiene una simetría continua.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 55 | Gudmundsson (gratis) | 5, variedades riemannianas | Medir en cualquier espacio, y en un grupo de matrices | Los ejemplos con grupos, por arriba |
-| 56 | Gudmundsson | 6, desde el comienzo hasta 6.13: la conexión de Levi-Civita | Los símbolos de Christoffel, deducidos de dos pedidos. Es el corazón de la fase | No |
-| 57 | Gudmundsson | 6, de 6.14 a 6.24: subvariedades | La segunda forma de la fase 8, en cualquier dimensión. La etapa 16 la usa | No |
-| 58 | Gudmundsson | 7, desde el comienzo hasta 7.17: geodésicas | Existen, y en la esfera son las que pensabas | El ejemplo 7.17 |
-| 59 | Gudmundsson | 7, de 7.18 a 7.23: energía, exponencial, caminos mínimos | El principio de la etapa 2, con la métrica como lagrangiano | Las cuentas de 7.23 en la primera vuelta |
-| 60 | Meinrenken, *Riemann* | 17, el teorema de Hopf y Rinow | Cuándo dos puntos se unen por un camino que es el más corto | De la prueba, la idea |
-| 61 | Hitchin, *Variedades* | 9.2, el flujo geodésico | Lo mismo, con Hamilton. Es el puente a la fase 11 | No |
+| 47 | Gudmundsson (gratis) | 5, variedades riemannianas | Medir en cualquier espacio, y en un grupo de matrices | Los ejemplos con grupos, por arriba |
+| 48 | Gudmundsson | 6, desde el comienzo hasta 6.13: la conexión de Levi-Civita | Los símbolos de Christoffel, deducidos de dos pedidos. Es el corazón de la fase | No |
+| 49 | Gudmundsson | 6, de 6.14 a 6.24: subvariedades | La segunda forma de la fase 8, en cualquier dimensión. La etapa 16 la usa | No |
+| 50 | Gudmundsson | 7, desde el comienzo hasta 7.17: geodésicas | Existen, y en la esfera son las que pensabas | El ejemplo 7.17 |
+| 51 | Gudmundsson | 7, de 7.18 a 7.23: energía, exponencial, caminos mínimos | El principio de la etapa 2, con la métrica como lagrangiano | Las cuentas de 7.23 en la primera vuelta |
+| 52 | Meinrenken, *Riemann* | 17, el teorema de Hopf y Rinow | Cuándo dos puntos se unen por un camino que es el más corto | De la prueba, la idea |
+| 53 | Hitchin, *Variedades* | 9.2, el flujo geodésico | Lo mismo, con Hamilton. Es el puente a la fase 11 | No |
 
 **Por qué cambiás de libro.** Gudmundsson enuncia el teorema de completitud sólo a medias, y Meinrenken lo prueba. Hitchin mira las geodésicas desde el espacio de fases.
 
@@ -438,8 +432,8 @@ En física: es la caída libre. Y vas a ver que cualquier mecánica con energía
 
 ### Problema 9. El planeta que va derecho
 
-**Por escribir.** Un planeta no va derecho por el espacio. Pero, para cada energía, hay una superficie donde su órbita es una geodésica. ¿Cuál es, qué curvatura tiene, y cómo se lee en ella si la órbita se cierra o se escapa?
-Junta las geodésicas como caminos mínimos, la curvatura de Gauss y la mínima acción de la etapa 2.
+**Por escribir.** Un planeta no va derecho por el espacio. Pero, para cada energía, hay una superficie donde su órbita es una geodésica. ¿Cuál es, qué curvatura tiene, y cómo se lee en ella si el planeta queda atado o se escapa?
+Junta las geodésicas como caminos mínimos, la curvatura de Gauss y la mínima acción de la etapa 2. Antes de empezar, releé esa lectura: Goldstein 8.6 o Cline 9.2.3. De ahí sale la superficie.
 
 ## Fase 10. La curvatura, demostrada
 
@@ -455,13 +449,12 @@ En física: mareas, ondas gravitacionales, y el campo de una fuerza como curvatu
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 62 | Gudmundsson | 8, desde el comienzo hasta 8.10: el tensor de Riemann | Por qué es un tensor, si está hecho de derivadas | La motivación 8.2 |
-| 63 | Gudmundsson | 8, de 8.11 a 8.26: curvatura seccional, ecuación de Gauss | Cortar con un plano y medir una superficie. Es el corazón de la fase | El ejemplo 8.17 |
-| 64 | Gudmundsson | 8, desde 8.27 hasta el final: curvatura constante, grupos de Lie, Ricci | Los espacios iguales en todos lados, como los de la cosmología | Los ejemplos con grupos |
-| 65 | Gudmundsson | 9, desde el comienzo hasta 9.15: campos de Jacobi | Dos geodésicas que salen juntas. La marea de la etapa 9, con prueba | La 9.12 |
-| 66 | Gudmundsson | 9, desde 9.16 hasta el final: comparar distancias | Con menos curvatura, los caminos se abren más | El lema 9.17: el enunciado |
-| 67 | Tong, *GR* | 3.1.2, 3.4.2 y 3.4.3: métricas lorentzianas, formas de conexión, Schwarzschild | La curvatura con formas. Lo que en la etapa 9 llevaba páginas entra en una | No |
-| 68 | Meinrenken, *Riemann* | 19.1 y 19.2: conexiones en fibrados | El potencial electromagnético es una conexión, y el campo, su curvatura. Es la puerta de la etapa 18 | No |
+| 54 | Gudmundsson | 8, desde el comienzo hasta 8.10: el tensor de Riemann | Por qué es un tensor, si está hecho de derivadas | La motivación 8.2 |
+| 55 | Gudmundsson | 8, de 8.11 a 8.26: curvatura seccional, ecuación de Gauss | Cortar con un plano y medir una superficie. Es el corazón de la fase | El ejemplo 8.17 |
+| 56 | Gudmundsson | 8, desde 8.27 hasta el final: curvatura constante, grupos de Lie, Ricci | Los espacios iguales en todos lados, como los de la cosmología | Los ejemplos con grupos |
+| 57 | Gudmundsson | 9, desde el comienzo hasta 9.15: campos de Jacobi | Dos geodésicas que salen juntas. La marea de la etapa 9, con prueba | La 9.12 |
+| 58 | Tong, *GR* | 3.1.2, 3.4.2 y 3.4.3: métricas lorentzianas, formas de conexión, Schwarzschild | La curvatura con formas. Lo que en la etapa 9 llevaba páginas entra en una | No |
+| 59 | Meinrenken, *Riemann* | 19.1 y 19.2: conexiones en fibrados | El potencial electromagnético es una conexión, y el campo, su curvatura. Es la puerta de la etapa 18 | No |
 
 **Por qué cambiás de libro.** Gudmundsson trabaja con métricas positivas. Tong pone el signo menos y las formas. Meinrenken suelta la métrica del todo.
 
@@ -475,16 +468,16 @@ En física: mareas, ondas gravitacionales, y el campo de una fuerza como curvatu
 
 **Meinrenken 19.1.** Reemplazá las matrices por números imaginarios. Reconocé el cambio de gauge de la etapa 8 y la fase de Berry de la 14.
 
-**Para ir más a fondo.** Robbin y Salamon, [copia archivada del sitio del autor](http://web.archive.org/web/20260405020803/https://people.math.ethz.ch/~salamon/PREPRINTS/diffgeo.pdf), 6: qué le hace la curvatura a la forma global. Lo de Lee 10 a 12 sigue en la rama R4.
+**Para ir más a fondo.** Gudmundsson 9, desde 9.16: con menos curvatura, los caminos se abren más. Robbin y Salamon, [copia archivada del sitio del autor](http://web.archive.org/web/20260405020803/https://people.math.ethz.ch/~salamon/PREPRINTS/diffgeo.pdf), 6: qué le hace la curvatura a la forma global. Lo de Lee 10 a 12 sigue en la rama R4.
 
 ### Problema 10. El terremoto que se junta del otro lado
 
-**Por escribir.** Un terremoto fuerte manda ondas por la superficie en todas direcciones. Un rato después se vuelven a juntar en el punto opuesto. Pero la Tierra está un poco achatada. ¿Se juntan en un punto, a cuánto de él, y qué dibujo hacen?
+**Por escribir.** Un terremoto fuerte manda ondas por la superficie en todas direcciones. Un rato después se vuelven a juntar en el punto opuesto. Pero la Tierra está un poco achatada. ¿Se juntan en un punto, a cuánto de él, y qué dibujo hacen? Las ondas que dan esa vuelta miden entre decenas y cientos de kilómetros: ¿se podría ver el dibujo con ellas?
 Junta los campos de Jacobi, la curvatura de una superficie y las geodésicas.
 
 ## Fase 11. El espacio de fases
 
-En física: Hamilton, sin escribir $q$ ni $p$.
+En física: hay sistemas, como un espín, que no tienen una posición y un impulso que sirvan para todo su espacio. Igual tienen energía, y Hamilton vale. Acá se lo escribe sin $q$ ni $p$.
 
 **Lo que tenés que saber al terminar**
 
@@ -496,13 +489,12 @@ En física: Hamilton, sin escribir $q$ ni $p$.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 69 | Cannas (gratis) | Lección 1, formas simplécticas | La matriz de Goldstein 9.4, como una forma en cada punto | No |
-| 70 | Cannas | Lección 2, la forma del fibrado cotangente | Todo espacio de posiciones trae gratis su espacio de fases | La 2.4 |
-| 71 | Cannas | 18.1 a 18.3: campos hamiltonianos, corchetes | Las ecuaciones de Hamilton y Liouville, en tres renglones. Es el corazón de la fase | No |
-| 72 | Cannas | Lección 3, subvariedades lagrangianas | Los conjuntos con la mitad de las dimensiones: ahí se junta todo | La 3.3 |
-| 73 | Cannas | Lección 4, funciones generatrices | Las cuatro clases de la etapa 2 eran una sola idea | No |
-| 74 | Cannas | 6.1 y 6.3: isotopías, la fórmula de homotopía | Lo que necesita la lectura que sigue | La 6.2: el enunciado |
-| 75 | Cannas | Lección 7 y 8.1: el truco de Moser, el teorema de Darboux | De cerca no hay nada que distinguir | La 7.3, por arriba |
+| 60 | Cannas (gratis) | Lección 1, formas simplécticas | La matriz de Goldstein 9.4, como una forma en cada punto | No |
+| 61 | Cannas | Lección 2, la forma del fibrado cotangente | Todo espacio de posiciones trae gratis su espacio de fases | La 2.4 |
+| 62 | Cannas | 18.1 a 18.3: campos hamiltonianos, corchetes | Las ecuaciones de Hamilton y Liouville, en tres renglones. Es el corazón de la fase | No |
+| 63 | Cannas | Lección 3, subvariedades lagrangianas | Los conjuntos con la mitad de las dimensiones: ahí se junta todo | La 3.3 |
+| 64 | Cannas | Lección 4, funciones generatrices | Las cuatro clases de la etapa 2 eran una sola idea | No |
+| 65 | Cannas | 6.1 y 6.3: isotopías, la fórmula de homotopía; después, lección 7 y 8.1: el truco de Moser, el teorema de Darboux | De cerca no hay nada que distinguir. Quedate con la idea de Moser: mover la forma con un flujo | La 6.2: el enunciado. La 7.3, por arriba |
 
 **Por qué cambiás de libro.** Empieza el último hilo. El orden no es el de Cannas: su lección 18 se adelanta, para tener la mecánica a la vista desde el principio.
 
@@ -534,12 +526,12 @@ En física: Noether, por última vez. Cada simetría da una cantidad que se cons
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 76 | Cannas | Lección 21, acciones de grupos | Un grupo que mueve el espacio de fases sin romperlo | La 21.1 y la 21.2 |
-| 77 | Cannas | 22.1 y 22.4: la aplicación momento, ejemplos clásicos | Todas las cantidades conservadas de una simetría, en un solo mapa. Es el corazón de la fase | No |
-| 78 | Cannas | 22.2, 22.3, 23.1 y 23.2: órbitas, adelanto, enunciado | Fijar lo que se conserva y olvidar lo que gira | De la 23.2, los fibrados, por arriba |
-| 79 | Cannas | 23.3, 24.1 y 24.2: la prueba, Noether, reducción | El problema de dos cuerpos hacía esto | La cuenta con índices de la 24.2 |
-| 80 | Cannas | 18.4, sistemas integrables | El teorema de Arnold y Liouville. Es la fase 9 de la etapa 2, con sus hipótesis | Las pruebas quedan como ejercicio: tomá los enunciados |
-| 81 | Meinrenken, *Simpléctica* (gratis) | 6.2 a 6.4: acción y ángulo, el péndulo esférico | Un péndulo común, donde esas variables no alcanzan para todo | De la 6.2, la prueba |
+| 66 | Cannas | Lección 21, acciones de grupos | Un grupo que mueve el espacio de fases sin romperlo | La 21.1 y la 21.2 |
+| 67 | Cannas | 22.1 y 22.4: la aplicación momento, ejemplos clásicos | Todas las cantidades conservadas de una simetría, en un solo mapa. Es el corazón de la fase | No |
+| 68 | Cannas | 22.2, 22.3, 23.1 y 23.2: órbitas, adelanto, enunciado | Fijar lo que se conserva y olvidar lo que gira | De la 23.2, los fibrados, por arriba |
+| 69 | Cannas | 23.3, 24.1 y 24.2: la prueba, Noether, reducción | El problema de dos cuerpos hacía esto | La cuenta con índices de la 24.2 |
+| 70 | Cannas | 18.4, sistemas integrables | El teorema de Arnold y Liouville. Es la fase 9 de la etapa 2, con sus hipótesis | Las pruebas quedan como ejercicio: tomá los enunciados |
+| 71 | Meinrenken, *Simpléctica* (gratis) | 6.2 a 6.4: acción y ángulo, el péndulo esférico | Un péndulo común, donde esas variables no alcanzan para todo | De la 6.2, la prueba |
 
 **Por qué cambiás de libro.** Una sola vez, para el último ejemplo. **Ojo con el signo:** Meinrenken escribe el campo de una función al revés que Cannas.
 

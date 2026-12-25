@@ -4,10 +4,21 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-13-15.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los once problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: el último punto de la fase 7 y el de la 11.
+- **«Lo que tenés que saber al terminar»** (S24) sigue las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe buscó puntos que adelantaran un problema y no encontró ninguno. Los que se cambiaron o agregaron no los revisó nadie.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E13 y conocimiento general. De los textos gratis se miraron por dentro sólo los lugares que dice este documento.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 71 lecturas, con los mismos números.
+
+| Punto | Qué se hizo |
+|---|---|
+| 1, la clase 25 de Field | Confirmado: falta una figura en la página 8. Se piden las páginas 1 a 7, y el plan da la regla en «Qué buscar» |
+| Dudas | Resueltas: Tong 4.1.4 sólo usa la cadena de átomos iguales, que está en Simon 8; Cappellaro 7.1 da los ritmos y la regla de los giros, que alcanzan para entender por qué un núcleo espera |
+| Puntos | Los dos cambios |
+| Problema 9 | El número estaba mal: ver abajo |
 
 ## Con qué libros se lee
 
@@ -68,7 +79,7 @@ El 24 de diciembre de 2026. Los archivos se bajaron a un directorio temporal y n
 | Halliday–Resnick–Krane, vol. 2, 5.ª ed. inglesa | [Página de Wiley](https://www.wiley.com/en-us/Physics%2C+Volume+2%2C+5th+Edition-p-9780471401940) | 49-1 a 49-11, 50-1 a 50-9 y 51-1 a 51-8 |
 | Cappellaro, 22.02 | [MIT OpenCourseWare](https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/pages/lecture-notes/) | Todas las citadas. El capítulo 8 anuncia fisión y fusión, pero el índice y el archivo terminan en la 8.1 |
 | Yip, 22.101 | [MIT OpenCourseWare](https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/pages/lecture-notes/) | Clases 7, 8, 10, 12 y 23, por título y comienzo. Se leyó el argumento de la 8 y la 12 |
-| Field, 5.61, 2017 | [MIT OpenCourseWare](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/pages/lecture-notes/) | Clases 25, 26 y 30–31. La 25 es casi un punteo |
+| Field, 5.61, 2017 | [MIT OpenCourseWare](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/pages/lecture-notes/) | Clases 25, 26 y 30–31. La 25 es casi un punteo, y su página 8 tiene una figura borrada |
 | Curso 5.61, 2007 | [MIT OpenCourseWare](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/pages/lecture-notes/) | Clase 35, vibraciones. **En esa página los títulos de las clases 25 a 31 no coinciden con los archivos:** no mandar a nadie ahí sin mirar |
 | Dresselhaus, 2002 | [PDF, MIT](https://web.mit.edu/course/6/6.734j/www/group-full02.pdf) | Todas las citadas |
 | Littlejohn, notas 27 y 29 | [Página del curso](https://bohr.physics.berkeley.edu/classes/221/2122/221.html) y los PDF | Las secciones citadas |
@@ -84,11 +95,8 @@ El 24 de diciembre de 2026. Los archivos se bajaron a un directorio temporal y n
 - **El índice de Povh.** Springer no abrió. La bibliografía lo tenía verificado. **Bransden–Joachain** tampoco se buscó.
 - **Lo tomado de otros planes y notas:** Tong, *Física Estadística*, 3.6; Zwiebach II, 10, y III, 1.2, 3.5, 6 y 7.2; Dresselhaus 7; Goodman 11.4; Axler 5E; Teschl 11.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
-  - que la clase 25 de Field se entienda sin haber ido a clase. Si no, buscar otra fuente para los diagramas de niveles;
   - que Dresselhaus 8.3 y 8.5.2 se sigan sin el resto del capítulo;
   - que las figuras de Dresselhaus se lean bien: en el PDF, algunas letras salen rotas al copiar;
-  - que Tong 4.1.4 se lea sin 4.1.1 ni 4.1.2, después de Simon 8 y 9;
-  - que Cappellaro 7.1 alcance para entender por qué hay núcleos que esperan;
   - que el espectro de la clase 35 no pida las clases anteriores del curso.
 - **Los permisos.** Los cursos del MIT llevan la licencia de OpenCourseWare. En los demás no se buscó una. La aplicación puede enlazarlos, no copiarlos.
 
@@ -98,17 +106,17 @@ Los números de esta tabla son de memoria o cuentas rápidas: hay que rehacerlos
 
 | Fase | Cuidado |
 |---|---|
-| 1 | Sumar la atracción $1/r^6$ sobre dos bloques da una fuerza por área que cae como $1/d^3$. Dar la constante de Hamaker y el área de contacto. La fuerza real medida es mucho menor que la máxima: decir por qué. El despegue depende del ángulo |
+| 1 | Sumar la atracción $1/r^6$ sobre dos bloques da una fuerza por área que cae como $1/d^3$. Dar la constante de Hamaker y el área de contacto. La fuerza real medida es mucho menor que la máxima: decir por qué. El despegue depende del ángulo. Control: con una constante de Hamaker de $10^{-19}$ J y a 0,3 nm da unas 1900 atmósferas |
 | 2 | Son las líneas del cianógeno, medidas hacia 1941; daban unos 2,3 K, y el fondo se descubrió en 1965. El plan no dice la molécula ni la fuente del calor a propósito. Dar las intensidades y los pesos de cada nivel. Con CN el choque con electrones corre un poco el resultado |
 | 3 | Es el cuasicristal de Shechtman. Tong, en 2.4, muestra una figura y lo nombra sin explicarlo. La cadena con dos distancias en la proporción áurea se puede sumar a mano o con proyección: guiarla. La hipótesis escondida es que haya traslaciones |
 | 4 | El máximo cerca de 100 K sale de dos efectos. Los isótopos cuentan: decirlo. «Se siente frío» depende de la efusividad, no sólo de la conductividad |
 | 5 | Hückel con uniones iguales da un hueco que baja como el inverso del largo y no se detiene. Hay que poner dos saltos distintos. La clase 26 de Field menciona la alternancia: mirarla para no repetir. Los colores, con fuente |
 | 6 | El diamante absorbe recién en el ultravioleta, cerca de 5,5 eV. El grafito conduce bien sólo a lo largo de las hojas. No alcanza con contar electrones: los dos tienen un número par |
-| 7 | Metal: el coeficiente de Seebeck es muy chico y el cociente entre conductividades está fijado. De ahí sale una cifra de mérito. Arovas 8.9.1 cuenta cómo funciona la heladera: el problema pide el límite. Los materiales reales son semiconductores: enlaza con la fase 8 |
+| 7 | Metal: el coeficiente de Seebeck es muy chico y el cociente entre conductividades está fijado. De ahí sale una cifra de mérito. Arovas 8.9.1 cuenta cómo funciona la heladera: el problema pide el límite. Los materiales reales son semiconductores: enlaza con la fase 8. Control para el cobre, con 1,8 microvoltios por grado: $1{,}3\times10^{-4}$ |
 | 8 | Es el límite de Shockley y Queisser. Dividirlo: primero las dos pérdidas obvias, con el espectro de un cuerpo negro; después, la recombinación, que obliga a radiar. No pedir el máximo exacto |
-| 9 | Sumar $\tfrac35 GM^2/R$ a la fórmula, sin protones. Da alrededor de una décima de masa solar y pocos kilómetros: es el mínimo, no una estrella típica. La fórmula se usa muy lejos de donde se ajustó: decirlo |
+| 9 | Sumar $\tfrac35 GM^2/R$ a la fórmula, sin protones. Con 15,5 y 23 MeV para el volumen y la asimetría, y radio de 1,25 fm, da 0,04 masas solares, $5\times10^{55}$ neutrones y unos 4,5 km: es el mínimo, no una estrella típica. Antes decía «una décima». La fórmula se usa muy lejos de donde se ajustó: decirlo |
 | 10 | Con la gota, la fisión no encuentra barrera cuando $Z^2/A$ ronda 50. La clase 10 de Yip da los números mágicos esperados para núcleos superpesados: el plan no lo avisa. Buscar datos actuales de los elementos 114 a 118. La vida alfa se estima con la fórmula de la etapa 6 |
-| 11 | Pound y Rebka: 22,5 m, 14,4 keV del hierro 57, un corrimiento de $2,5\times10^{-15}$ contra un ancho relativo de unas $3\times10^{-13}$. Un grado de diferencia entre la fuente y el detector tapa el efecto: es el segundo orden de la relatividad. Carroll, que se leyó en la etapa 9, quizás nombra el experimento |
+| 11 | Pound y Rebka: 22,5 m, 14,4 keV del hierro 57, un corrimiento de $2,5\times10^{-15}$ contra un ancho relativo de unas $3\times10^{-13}$. Un grado de diferencia entre la fuente y el detector tapa el efecto: es el segundo orden de la relatividad. Carroll, que se leyó en la etapa 9, quizás nombra el experimento. Control: un grado corre la línea $2{,}4\times10^{-15}$, casi lo mismo que los 22,5 m |
 
 ## Dónde el plan se aparta de E13
 
