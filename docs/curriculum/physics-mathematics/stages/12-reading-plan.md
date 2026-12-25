@@ -106,7 +106,7 @@ La última pregunta hace falta recién en la fase 9.
 - Decir por qué la fuerza adentro de un cuerpo pide un tensor y no una flecha.
 - Decir cuántos números describen a un material elástico igual en todas las direcciones, y qué mide cada uno.
 - Decir de qué depende que una viga sea rígida, además del material.
-- Decir qué clase de cambio ocurre cuando una varilla comprimida deja de estar derecha.
+- Decir cómo cambian el peso y la resistencia de un cuerpo al agrandarlo sin cambiarle la forma.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -128,12 +128,14 @@ La última pregunta hace falta recién en la fase 9.
 
 **Blandford–Thorne 11.5.** Buscá la línea que no se estira ni se acorta. La rigidez depende de cuánto material hay lejos de ella.
 
+**Blandford–Thorne 11.6.** Decí qué clase de cambio es que la varilla deje de estar derecha. ¿Qué lado elige?
+
 **Para ir más a fondo.** Blandford–Thorne 11.7, placas, y 11.8, tensores en coordenadas curvas.
 
 ### Problema 1. Las patas del elefante
 
-**Por escribir.** Un ratón agrandado hasta el tamaño de un elefante no podría pararse. ¿Qué falla primero en sus patas: que se aplasten o que se doblen? ¿Cómo tiene que cambiar su grosor con el tamaño del animal?
-Junta la tensión en un hueso, la viga que se dobla, el pandeo y cómo crece cada cosa con el tamaño.
+**Por escribir.** Un ratón agrandado hasta pesar lo que un elefante, quieto y con las patas derechas, se sostiene. ¿Qué le pasa al correr o al tropezar, cuando el hueso se dobla? Con las mismas proporciones, ¿hasta qué tamaño podría correr, y qué tendría que cambiar para pasar de ahí?
+Junta la tensión en un hueso, la viga que se dobla, el pandeo y cómo crece cada cosa con el tamaño. Las medidas de un fémur de ratón son un dato.
 
 ## Fase 2. La Tierra que suena
 
@@ -173,7 +175,7 @@ Junta las dos ondas de un sólido, los rayos que se curvan y lo que pasa en una 
 
 **Lo que tenés que saber al terminar**
 
-- Escribir la ley de Newton para un pedacito de fluido, y decir de dónde sale el término que no es lineal.
+- Decir qué velocidad le da un remolino recto a lo que tiene alrededor.
 - Decir qué supone la ley de Bernoulli, y entre qué puntos permite comparar.
 - Decir cuándo se conserva la circulación de una curva que viaja con el fluido.
 - Decir qué predice esta teoría para el freno de una esfera a velocidad pareja, y qué ingrediente le falta.
@@ -294,7 +296,7 @@ Junta las olas en agua profunda, la velocidad de grupo y un paquete que se despa
 | 36 | Tong, *Fluidos* | 4.6, choques | Un salto que cumple las leyes de conservación. Es el corazón de la fase | No |
 | 37 | Blandford–Thorne | 17.5.3 y 17.5.4: un choque por dentro, el cono de Mach | Qué tan fino es el salto, y el estampido de un avión | No. Son cortas |
 | 38 | Blandford–Thorne | 17.2 y 17.3: flujo compresible, toberas, cohetes | Un tubo que se ensancha y, según el caso, frena o acelera | De la 17.3.3, los detalles |
-| 39 | Blandford–Thorne | 17.6, la onda de una explosión | Una solución que se repite a sí misma mientras crece | De la 17.6.1, la solución exacta |
+| 39 | Blandford–Thorne | 17.6, la onda de una explosión | Una solución que se repite a sí misma mientras crece | De la 17.6.1, la solución exacta. Usa el salto (17.36b), de una sección que no se lee: tomalo como dado. Es la última fórmula de Tong 4.6.2, cuando el choque es muy fuerte |
 
 **Por qué cambiás de libro.** Tong deduce el choque despacio. Blandford–Thorne lo usa: cohetes, aviones y bombas.
 
@@ -310,7 +312,7 @@ Junta las olas en agua profunda, la velocidad de grupo y un paquete que se despa
 
 ### Problema 6. Los vidrios rotos por un meteorito
 
-**Por escribir.** Un meteorito cruza el cielo mucho más rápido que el sonido y estalla en lo alto. La gente se asoma a mirar, y un par de minutos después se rompen los vidrios. ¿A qué altura estaba y cuánta energía soltó?
+**Por escribir.** Un meteorito cruza el cielo mucho más rápido que el sonido y estalla en lo alto. La gente se asoma a mirar, y un par de minutos después se rompen los vidrios. ¿A qué altura estaba, como mucho? Si te dan la energía, ¿hasta qué distancia del estallido vale la fórmula de una explosión fuerte, y qué es lo que llega al suelo?
 Junta el cono de Mach, la onda de una explosión y el choque que se debilita hasta volverse sonido.
 
 ## Fase 7. Cuando lo quieto se rompe
@@ -319,7 +321,7 @@ Junta el cono de Mach, la onda de una explosión y el choque que se debilita has
 
 - Buscar si una perturbación chica de un flujo crece, y decir qué no asegura el resultado.
 - Decir qué efectos compiten cuando se calienta un fluido desde abajo.
-- Decir qué tres cantidades alcanzan para contar la convección en un aro, y qué se tiró para llegar a ellas.
+- Explicar cómo la convección en un aro se reduce a unas pocas cantidades, y qué se tiró para lograrlo.
 - Decir por dónde pasa la energía en una turbulencia de tres dimensiones, desde que entra hasta que se vuelve calor.
 - Decir por qué promediar las ecuaciones no alcanza para cerrarlas.
 
@@ -339,7 +341,7 @@ Junta el cono de Mach, la onda de una explosión y el choque que se debilita has
 
 **Tong 5.1.** Seguí siempre los mismos pasos: un flujo quieto, una perturbación chica, una relación de dispersión. ¿Qué signo buscás al final?
 
-**Tong 5.3.** Armá el número que compara lo que empuja con lo que frena. ¿Qué dos frenos hay?
+**Tong 5.3.** Armá el número que compara lo que empuja con lo que frena. ¿Qué dos frenos hay? El valor crítico del final, cerca de 660, es para bordes donde el fluido resbala. Entre dos vidrios son unos 1708.
 
 **Tong 6.1.** Al promediar aparece algo que no conocés. Compará con la jerarquía BBGKY de la etapa 5.
 
@@ -348,7 +350,7 @@ Junta el cono de Mach, la onda de una explosión y el choque que se debilita has
 ### Problema 7. La ventana de dos vidrios
 
 **Por escribir.** Una claraboya tiene dos vidrios con aire en el medio. Más aire aísla mejor, hasta que deja de hacerlo. ¿Qué separación conviene en invierno, y por qué en verano la respuesta es otra?
-Junta la conducción del calor, la convección que arranca y la estabilidad de un fluido quieto.
+Junta la conducción del calor, la convección que arranca y la estabilidad de un fluido quieto. El valor crítico es el de los vidrios, 1708.
 
 ## Fase 8. Temblar
 
@@ -358,6 +360,7 @@ Junta la conducción del calor, la convección que arranca y la estabilidad de u
 - Decir qué une al roce que frena con el ruido que agita, y qué hace falta para que valga.
 - Leer un espectro de ruido, y decir qué se perdió de la señal original.
 - Distinguir entre seguir un recorrido y seguir una probabilidad, y pasar de uno a la otra.
+- Estimar cuánto tiembla algo en equilibrio, sabiendo su temperatura y qué frecuencias se miran.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -455,8 +458,8 @@ Junta la energía libre, las dos películas de Crooks y el promedio de sucesos r
 
 ### Problema 10. La mancha oscura del Sol
 
-**Por escribir.** Una mancha solar es más fría que lo que la rodea, tiene un campo magnético muy fuerte y dura semanas. ¿Cómo hacen un gas frío y uno caliente para quedarse lado a lado sin que uno aplaste al otro? ¿Y por qué no se calienta desde abajo?
-Junta la presión magnética, el campo pegado al fluido y la convección de la fase 7.
+**Por escribir.** Una mancha solar es más fría que lo que la rodea, tiene un campo magnético muy fuerte y dura semanas. ¿Cómo hacen un gas frío y uno caliente para quedarse lado a lado sin que uno aplaste al otro? En la superficie que se ve, el campo aprieta varias veces más que el gas de alrededor. ¿A partir de qué profundidad puede haber equilibrio? ¿Y por qué la mancha no se calienta desde abajo?
+Junta la presión magnética, el campo pegado al fluido y la convección de la fase 7. La presión del gas a cada profundidad es un dato.
 
 ## Fase 11. Cargas sueltas
 

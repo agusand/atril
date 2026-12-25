@@ -4,10 +4,21 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-10-12.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los doce problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: la fase 7 (lo que compite al calentar desde abajo) y la 9 (un promedio frente a una sola vez).
+- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe no encontró ninguno que adelante un problema. Pidió tres puntos más, en las fases 1, 3 y 8, y corregir uno de la 7.
 - **El orden es criterio propio.** Se armó con los índices, las guías de lectura de Blandford y Thorne, lo que ya decía E12 y conocimiento general. De los textos gratis se miraron por dentro sólo los lugares que dice este documento.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 80 lecturas, con los mismos números.
+
+| Punto | Qué se hizo |
+|---|---|
+| 4, Blandford–Thorne 17.6 | Confirmado: usa el salto (17.36b), de la 17.5.2. Es igual a la última fórmula de Tong 4.6.2 cuando el choque es muy fuerte. El plan lo avisa |
+| 5, Tong 5.3 | Confirmado: Tong elige bordes sin roce y le da 660. Lo de memoria del informe, 1708 entre placas rígidas, está en [Blandford–Thorne 18.4](http://www.pmaweb.caltech.edu/Courses/ph136/yr2012/) |
+| La varilla comprimida | El punto dejó su lugar, para no pasar de cinco. La idea quedó como pista de la 11.6 |
+| Los problemas 1, 6 y 10 | Cambió la pregunta. Los números están [abajo](#para-quien-escriba-los-problemas) |
 
 ## Con qué libros se lee
 
@@ -95,22 +106,50 @@ El 24 de diciembre de 2026. Los PDF se bajaron a un directorio temporal y no que
 
 ## Para quien escriba los problemas
 
-Los números de esta tabla son de memoria o cuentas rápidas: hay que rehacerlos con una fuente.
+Los números de esta tabla son de memoria o cuentas rápidas, salvo donde se nombra una fuente: hay que rehacerlos. Los de los problemas 1, 6 y 10 están debajo de la tabla.
 
 | Fase | Cuidado |
 |---|---|
-| 1 | El pandeo de una columna que crece con su peso da un grosor que sube como el largo a la 3/2; el aplastamiento da otra ley. Blandford–Thorne, ejercicio 11.6, habla de cuánto saltan los animales: no repetirlo. Decir que los animales reales cambian además la postura |
+| 1 | La premisa anterior, «no podría pararse», era falsa: ver abajo. El pandeo de una columna que crece con su peso da un grosor que sube como el largo a la 3/2; el aplastamiento da otra ley. Blandford–Thorne, ejercicio 11.6, habla de cuánto saltan los animales: no repetirlo. Decir que los animales reales cambian además la postura |
 | 2 | Hay dos sombras: la de las ondas S y la de las P. Empezar con velocidades parejas y corregir después. Blandford–Thorne 12.4.1 dibuja rayos en el núcleo: no mandar a mirarlo antes. Datos de ángulos con fuente |
 | 3 | Dos vórtices rectos en el plano; el suelo se trata con imágenes. Dar el peso, la envergadura y la velocidad. La viscosidad cerca de la pista hace rebotar a los remolinos: decir que se ignora |
 | 4 | Una gota de radio 10 µm cae a cerca de 1 cm/s; una de 1 mm, a varios m/s, con Reynolds de cientos. Dar el coeficiente de freno. Falta decir que en la nube hay aire que sube |
 | 5 | En agua profunda la frecuencia que llega crece en línea recta con el tiempo, y la pendiente da la distancia. Es la medición de Munk y otros: buscar datos reales |
-| 6 | Cheliábinsk, 2013. La solución de explosión fuerte deja de valer mucho antes de llegar al suelo: usarla para ver dónde se debilita. La energía fue de unos cientos de kilotones y se repartió a lo largo de una línea, no en un punto |
-| 7 | Claraboya horizontal, no ventana vertical: ahí el aire se mueve siempre. Dar el número de Rayleigh crítico entre placas rígidas, cerca de 1708: no se vio que Tong lo dé para ese borde. Sumar la radiación o decir que se ignora |
+| 6 | Cheliábinsk, 2013. La energía no sale del retraso: se da. Se repartió a lo largo de una línea, no en un punto: decirlo |
+| 7 | Claraboya horizontal, no ventana vertical: ahí el aire se mueve siempre. Dar el número de Rayleigh crítico entre placas rígidas, 1708 (Blandford–Thorne 18.4): el 660 de Tong es para bordes sin roce. Con aire a 10 °C y 20 grados de diferencia da 9 mm; con el 660 daría 6,5. Sumar la radiación o decir que se ignora |
 | 8 | Elegir una banda de frecuencias y dar el área y la impedancia del tímpano, con fuente. La comparación da el mismo orden, no una igualdad: decirlo |
 | 9 | Dar una lista corta de trabajos de ida y de vuelta. El cruce de las dos distribuciones da la energía libre. Decir si los datos son inventados |
-| 10 | La presión de afuera se equilibra con la de adentro más la magnética. Con un campo de tres décimas de tesla la presión magnética es comparable con la del gas en la superficie. La mancha queda hundida: decirlo |
+| 10 | La presión de afuera se equilibra con la de adentro más la magnética. En la superficie que se ve no alcanza: ver abajo. La mancha queda hundida: decirlo |
 | 11 | El cono de pérdida sale de dos cosas que se conservan. Los choques lo vuelven a llenar, y su frecuencia baja al calentar. Los electrones se van antes y dejan un campo eléctrico: mencionarlo |
 | 12 | Es el eco de plasma. Blandford–Thorne no lo nombra en el 22. El tercer pulso sale de juntar los dos primeros a segundo orden: guiarlo. Es el último problema: tiene que poder contarse sin fórmulas. Compararlo con el problema 10 de la etapa 10 |
+
+**Problema 1, el ratón.** Fémur de un ratón de 33,8 g, medido por tomografía: 16,48 mm de largo, 0,86 mm² de hueso en el medio, $0{,}15\ \mathrm{mm}^4$ de momento de inercia y 0,66 mm del centro al borde ([tabla 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10328374/)). El hueso aguanta unos 170 MPa apretado y entre 104 y 121 estirado ([Wikipedia](https://en.wikipedia.org/wiki/Bone), indirecta). Rigidez, 17 GPa, de memoria. Agrandado 53 veces, hasta 5 toneladas, con un cuarto del peso en cada pata:
+
+| Situación | Tensión en el hueso |
+|---|---|
+| Quieto, pata derecha | 5 MPa. Para pandearse le falta un factor 20 |
+| Quieto, agachado: la fuerza pasa a un tercio del largo del hueso | 106 MPa, casi el límite |
+| Corriendo así, con el doble o el triple del peso en una sola pata | 8 a 12 veces eso: se rompe |
+
+- El informe daba 3,5 MPa y un factor 50, de memoria. La conclusión es la misma, con una condición: **las patas derechas**. Agachado como un ratón, ni quieto está cómodo.
+- El tamaño límite para correr depende mucho de lo que se suponga, porque el peso va como el cubo: con la fuerza a un quinto o a un tercio del largo, y de una a tres veces el peso en una pata, da de 4 a 500 kg. Dar esos dos datos y pedir el orden de magnitud.
+- [Biewener, 1983](https://doi.org/10.1242/jeb.105.1.147), midió 32 mamíferos, de 20 g a 3,5 toneladas: los huesos son casi copias agrandadas, y sin embargo la tensión al correr es parecida. Lo atribuye en buena parte a la postura: los chicos corren agachados y los grandes, derechos. Es la mejor respuesta a «qué tendría que cambiar». Sólo se leyó el resumen.
+
+**Problema 6, el meteorito.** Energía, 500 kilotones, más o menos 100: [Brown y otros, 2013](https://doi.org/10.1038/nature12741), resumen. Mayor brillo a 29,7 km, y primera llegada entre 2 min 23 s y 2 min 57 s: [Wikipedia](https://en.wikipedia.org/wiki/Chelyabinsk_meteor), que pide una cita para el primer tiempo.
+
+- **La altura.** El sonido promedia unos 305 m/s entre el suelo y los 30 km, en la atmósfera estándar: 140 segundos son 43 km en línea recta. Es un máximo: el estallido estaba a un costado.
+- **La explosión.** Con la solución de la lectura 39, 0,86 para el aire y la densidad a 30 km (0,018 kg/m³), el frente baja a tres veces la velocidad del sonido a 3 km del estallido, y a la del sonido, a 6. Ahí la fórmula ya no vale. El informe decía 12 km: es la distancia que sale de comparar la energía con la presión del aire, $(E/P)^{1/3}$, y da el doble.
+- **Lo que llega** es una onda débil, casi sonido, que recorrió 30 km o más. Alcanza para romper vidrios.
+
+**Problema 10, la mancha.** Un campo de 0,3 T aprieta con 35,8 kPa. Presión del gas en el Sol tranquilo, según el [modelo S](https://users-phys.au.dk/jcd/solar_models/cptrho.l5bi.d.15c) de Christensen-Dalsgaard y otros, con el cero donde la temperatura es 5778 K:
+
+| Profundidad (km) | 0 | 100 | 200 | 300 | 400 | 600 | 800 |
+|---|---|---|---|---|---|---|---|
+| Presión (kPa) | 7,6 | 14 | 23 | 34 | 47 | 88 | 153 |
+
+- Arriba el campo gana por casi cinco a uno. El informe decía tres, de memoria: depende de qué altura se llame superficie. Recién a unos 320 km el gas de afuera empata, y ahí adentro no quedaría gas. Con el mismo campo, a 600 km queda un poco más de la mitad de la presión.
+- [Löptien y otros, 2018](https://arxiv.org/abs/1808.06867), miden que el fondo oscuro está hundido unos 600 km. Dicen además que el equilibrio de presiones solo da entre 110 y 180 km menos: también tira la curvatura de las líneas. Decirlo.
+- El campo no es el mismo a toda profundidad: tomarlo parejo, y decirlo.
 
 ## Dónde el plan se aparta de E12
 

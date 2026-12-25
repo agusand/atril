@@ -4,10 +4,22 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-10-12.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los diez problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema.
+- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe no encontró ninguno que adelante un problema y pidió dos más: están en las fases 3 y 7.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E10 y conocimiento general. De los textos gratis se miraron por dentro sólo los lugares que dice este documento. Los libros en papel no se abrieron.
+
+## Qué se hizo con la revisión
+
+Siguen siendo 68 lecturas, con los mismos números. Se abrieron los textos que nombra cada fila.
+
+| Punto | Qué se hizo |
+|---|---|
+| 1, Littlejohn 44 | Confirmado. La 8 busca el cero de $D(z)$ con el límite (55), y la 9 vuelve a la integral (44). La lectura 60 pide 1 a 9, y dice qué guardar de la 3 a la 7 |
+| 2, Littlejohn 33 | Confirmado: la 2 resume Hartree–Fock, y las que siguen parten de ahí. La 51 pide 2 a 5 |
+| 3, Preskill 10.8.4 | Confirmado: el costo se enuncia al empezar y la razón termina en la (10.337). Lo cuántico viene después |
+| «Si parás acá» | Se usan las palabras de la [decisión 8](../decisions.md#8-demasiados-libros), «valiosa», y no «completa». Entran la fuerza débil y los hilos H1 y H2. De datos se dice que hubo un comienzo: la fase 11 de la etapa 5 |
+| La despedida | Los capítulos de Feynman coinciden con los que piden las etapas 12 y 13. De Tong, *Partículas*, en vez de «lo que falta» se piden 4.1 y 4.2, la fuerza débil, y antes la 2.1, que presenta el espín y la antimateria. Se sumó Halliday 50 y 51, un libro propio, por los núcleos |
 
 ## Con qué libros se lee
 
@@ -91,21 +103,18 @@ Todo se vio el 24 de diciembre de 2026.
 - **Artin, Foot y Nielsen–Chuang.** No se volvieron a abrir sus índices. Lo que se dice que se pierde sale de E10 y de conocimiento general.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
   - si Goodman 5.1 y 5.2 se siguen sin el capítulo 4, y la 11.4 con la 11.1 por arriba;
-  - si Dresselhaus 7.2 se entiende sin el capítulo 6;
-  - si Littlejohn 13 se sigue desde la sección 6, con la suma de momentos angulares de la etapa 6;
-  - si Littlejohn 33 se lee sin la 32 completa, con Tong 3.3 en su lugar;
-  - si Littlejohn 44, 8 y 9 se entienden con la cuenta por arriba;
-  - si Preskill 3.5.3 se sigue con Tong 5.5.3 en lugar de sus 3.5.1 y 3.5.2.
+  - si Littlejohn 13 se sigue desde la sección 6, con la suma de momentos angulares de la etapa 6.
+- **Dudas que se cerraron con el texto abierto.** Dresselhaus 7.2 empieza por definir el producto de grupos: no pide el capítulo 6. Preskill 3.5.3 usa un solo operador de Lindblad, así que alcanza Tong 5.5.3.
 
 ## Para quien escriba los problemas
 
 - **1, el juego.** El signo de la permutación más la posición del hueco. Que se alcance la mitad exacta pide mostrar que se llega a todos los ciclos de tres: guiarlo o darlo.
-- **2, el benceno.** El hexágono y el prisma empatan en algunas cuentas, y el resultado depende de si se distinguen los reflejos. Lo que decidió en la historia fue qué producto de tres sale de cada uno de dos: buscar la fuente (Körner, década de 1870). Decir que la molécula se trata como un dibujo fijo.
+- **2, el benceno.** El hexágono y el prisma empatan en algunas cuentas, y el resultado depende de si se distinguen los reflejos. Lo que decidió en la historia fue qué producto de tres sale de cada uno de dos: buscar la fuente (Körner, década de 1870). Decir que la molécula se trata como un dibujo fijo. Contado de nuevo, con uno, dos y tres cambios: hexágono, 1, 3 y 3; prisma, 1, 3 y 3 si se juntan los reflejos, y 1, 4 y 4 si no; octaedro, 1, 2 y 2.
 - **3, el aire.** El grupo de una molécula alineada es infinito y la fase trata grupos finitos: usar un subgrupo finito que alcance, y decirlo. Dresselhaus 9.6.3 da la respuesta y el plan avisa que no se lea antes. No prometer una cuenta del clima.
 - **4, el auto.** Con el volante libre y poco lugar $\varepsilon$, el corrimiento va como $\varepsilon^2$. El radio de giro hay que darlo. Decir qué se desprecia.
-- **5, las piedras.** Dresselhaus 6.4 lo resuelve para un electrón: el plan no la manda a leer. El cromo tiene tres electrones en esa capa: tratar uno y decir qué cambia. Los colores, con fuente.
+- **5, las piedras.** Ninguna lectura muestra cómo se parte una representación de los giros al quedarse sólo con los del cubo: hay que guiarlo. El carácter de una vuelta de ángulo $\alpha$ es $\sin((2l+1)\alpha/2)/\sin(\alpha/2)$; se calcula en las cinco clases del cubo y se parte con su tabla. Con $l=2$, los cinco estados se separan en dos y tres. Dresselhaus 6.4 lo resuelve para un electrón: el plan no la manda a leer. El cromo tiene tres electrones en esa capa: tratar uno y decir qué cambia. Los colores, con fuente.
 - **6, las dos puntas.** Littlejohn 24, 6 a 9, da casi todo: no está en el plan. El agua tiene niveles casi empatados de distinto signo; una partícula sola, no. Los límites medidos se actualizan: buscarlos al escribir.
-- **7, ocho y diez.** Es partir el cubo de una representación de SU(3) y el de una de SU(2) según las permutaciones. Hall no lo hace: hay que guiarlo. Tong 3.3.2 dice en un paréntesis qué hace el color con los espines, sin la cuenta. Sin color cambia qué espín acompaña a cada pieza: ése es el control.
+- **7, ocho y diez.** Es partir el cubo de una representación de SU(3) y el de una de SU(2) según las permutaciones. Hall no lo hace: hay que guiarlo, con la tabla del triángulo. Los $27$ estados de clase dan 10 que no cambian al permutar, 1 que cambia de signo y dos copias de 8; los $8$ de espín, 4 y dos copias de 2. Con el color, van juntos 10 con 4 y 8 con 2: son 56. Sin color, 8 con 2 y 1 con 4: son 20. Tong 3.3.2 dice en un paréntesis qué hace el color con los espines, sin la cuenta. Sin color cambia qué espín acompaña a cada pieza: ése es el control.
 - **8, la mancha.** Usar una línea real de hierro con un nivel que no se abre, y datos con fuente. Decir que la luz viene de una capa, no de un punto.
 - **9, el detector.** Alcanza con un interferómetro simple. El ruido que empeora es el empuje de la luz sobre los espejos. No hace falta el detector completo.
 - **10, el eco.** Preskill 3.6.2 lo cuenta para un qubit con ruido lento: el plan no la manda a leer. Tres pérdidas distintas: la que el golpe deshace, la que trae la difusión y la que se va al entorno. Dar los tiempos del agua, con fuente. Es el último problema de la primera mitad: tiene que poder contarse sin fórmulas.

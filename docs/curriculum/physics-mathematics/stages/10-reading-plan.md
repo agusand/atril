@@ -182,6 +182,7 @@ Junta las órbitas, los movimientos que dejan algo quieto y la diferencia entre 
 - Separar los empates de energía que la simetría obliga de los que no explica.
 - Decir, sin hacer la integral, cuándo una transición está prohibida, y qué no informa ese argumento si está permitida.
 - Contar las vibraciones de una molécula chica y ordenarlas por su simetría.
+- Decir qué le puede pasar a un empate cuando el sistema pierde parte de su simetría.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -277,7 +278,7 @@ En la etapa 6 el espín salió de unos conmutadores, y los medios enteros aparec
 
 ### Problema 5. El rubí y la esmeralda
 
-**Por escribir.** El rubí y la esmeralda deben su color a la misma impureza, unos pocos átomos de cromo. Uno es rojo y la otra es verde. ¿Qué le pasa a un nivel de un átomo cuando lo rodean seis vecinos, por qué un vecindario apenas distinto cambia el color, y qué parte de la respuesta no la da la simetría?
+**Por escribir.** El rubí y la esmeralda deben su color a la misma impureza, unos pocos átomos de cromo. Uno es rojo y la otra es verde. ¿Qué le pasa a un nivel de un átomo cuando lo rodean seis vecinos, por qué un vecindario apenas distinto cambia el color, y qué parte de la respuesta no la da la simetría? El paso nuevo va guiado: mirar un nivel del átomo suelto sólo con los giros del cubo, y volver a partirlo.
 Junta los giros del cubo de la fase 2, las tablas de la 3 y los caracteres de SU(2).
 
 ## Fase 6. Lo que la simetría calcula sola
@@ -327,6 +328,7 @@ Hasta acá se giró algo en el espacio. Ahora se gira una clase de partícula en
 - Dibujar una representación chica de SU(3) a partir de su peso más alto.
 - Distinguir una simetría exacta de una aproximada, y decir en qué se nota cuánto falla.
 - Distinguir la simetría entre clases de quarks de la simetría del color.
+- Separar los estados de varias cosas iguales según qué les pasa al intercambiarlas.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -349,8 +351,8 @@ Hasta acá se giró algo en el espacio. Ahora se gira una clase de partícula en
 
 ### Problema 7. Ocho y diez
 
-**Por escribir.** Con tres quarks, cada uno de tres clases posibles, salen ocho partículas de un espín y diez de otro. ¿Por qué esos números y no otros, por qué cada grupo tiene su espín, y cómo cambiaría la lista si los quarks no tuvieran color?
-Junta las permutaciones de tres cosas, la suma de espines y los pesos de SU(3).
+**Por escribir.** Con tres quarks, cada uno de tres clases posibles, salen ocho partículas de un espín y diez de otro. ¿Por qué esos números y no otros, por qué cada grupo tiene su espín, y cómo cambiaría la lista si los quarks no tuvieran color? El paso nuevo va guiado: separar los estados de tres copias según sus permutaciones, con la tabla del triángulo.
+Junta la tabla del triángulo de la fase 3, la suma de espines y los pesos de SU(3).
 
 ## Fase 8. Átomos con muchos electrones
 
@@ -368,7 +370,7 @@ Junta las permutaciones de tres cosas, la suma de espines y los pesos de SU(3).
 | 48 | Tong, *Topics* | 3.3.1 y 3.3.2: el método de Hartree, el determinante de Slater | Cada electrón, en el campo de los otros. Y cómo cumplir con Pauli | No |
 | 49 | Tong, *Topics*, y Littlejohn | *Topics*, 3.3.3; después, nota 32, *The Hartree-Fock Method in Atoms*: 15 y 16 | La corrección por ser idénticos, y qué quiere decir la energía de un electrón | De la 3.3.3, las cuentas por arriba |
 | 50 | Littlejohn | Nota 25, *Fine Structure in Hydrogen and Alkali Atoms*: 18 | El sodio: un electrón solo, afuera de una nube | No. Es una página |
-| 51 | Littlejohn | Nota 33, *Elements of Atomic Structure in Multi-Electron Atoms*: 3 a 5, acoplamientos | Qué momentos angulares conviene sumar primero | No |
+| 51 | Littlejohn | Nota 33, *Elements of Atomic Structure in Multi-Electron Atoms*: 2 a 5, resumen del campo promedio, acoplamientos | Qué quedó de la nota 32, que no se lee entera. Y qué momentos angulares conviene sumar primero | No. La 2 es la base de las demás |
 | 52 | Littlejohn | Nota 33: 6 a 9, los multipletes | Contar estados permitidos. Es la suma de espines con Pauli adentro | No |
 | 53 | Littlejohn | Nota 33: 10, reglas de Hund, estructura fina | Cuál queda más abajo, y por qué. Es el corazón de la fase | No |
 | 54 | Littlejohn | Nota 26, *The Zeeman Effect in Hydrogen and Alkali Atoms*: 6 a 8 | Qué le hace un imán a un átomo, con el teorema de la fase 6 | No. El problema lo usa |
@@ -405,7 +407,7 @@ Junta los multipletes, el campo débil, las reglas de selección y una lectura d
 | 57 | Tong, *Topics* | 4.4.3, el modelo de Jaynes y Cummings | Un átomo y un fotón encerrados, pasándose la energía. Es el corazón de la fase | No |
 | 58 | Littlejohn | Nota 43, *Scattering of Radiation by Matter*: 3 a 6, 8 y 9 | Un fotón entra y otro sale: hace falta el segundo orden | La 9, el planteo |
 | 59 | Littlejohn | Nota 43: 10 a 14 | El azul del cielo, otra vez y ahora con fotones. Y la luz que vuelve con otro color | No |
-| 60 | Littlejohn | Nota 44, *Natural Line Width, Long-Time Behavior and the Lamb Shift*: 1, 2, 8 y 9 | Qué pasa justo en la resonancia, donde lo anterior daba infinito | De la 3 a la 7, sí: son la cuenta |
+| 60 | Littlejohn | Nota 44, *Natural Line Width, Long-Time Behavior and the Lamb Shift*: 1 a 9 | Qué pasa justo en la resonancia, donde lo anterior daba infinito | De la 3 a la 7, las cuentas. Quedate con qué es $D(z)$ (35), la integral (44) y el límite (55) con sus dos funciones: la 8 y la 9 trabajan con eso |
 
 **Por qué cambiás de libro.** Tong toma un solo color de luz y lo resuelve exacto. Littlejohn deja entrar todos, y hay que aproximar.
 
@@ -445,7 +447,7 @@ Las leyes de esta carrera casi siempre se pueden dar vuelta en el tiempo. Un hue
 | 65 | Tong, *Topics*, y Preskill | *Topics*, 5.3.3; después, Preskill 10.1.1 y 10.1.2: entropía, información | La entropía de la etapa 5, leída como lo que falta saber | De la 10.1.2, los enunciados |
 | 66 | Preskill | 10.1.4 y 10.2.1 a 10.2.3: entropía relativa, la entropía de von Neumann | El desorden de las partes no suma el del todo. Es el corazón de la fase | De la 10.2.3, qué dice. La demostración, no |
 | 67 | Preskill | 10.2.5, entropía y termodinámica | La segunda ley, vista desde un sistema que no está solo | No |
-| 68 | Preskill y Feynman I | Preskill 10.8.4, hasta la fórmula del costo de borrar; después, Feynman I, 46, en repaso | El demonio de Maxwell y el trinquete tropiezan con lo mismo | No |
+| 68 | Preskill y Feynman I | Preskill 10.8.4, hasta la fórmula (10.337); después, Feynman I, 46, en repaso | El demonio de Maxwell y el trinquete tropiezan con lo mismo | No. El título habla de entropías negativas: vienen después de esa fórmula, y no hacen falta |
 
 **Por qué cambiás de libro.** Tong presenta cada idea en dos páginas. Preskill la completa. El último es un libro tuyo: la maquinita que no podía ganarle a la segunda ley.
 
@@ -466,18 +468,27 @@ Junta la inversión del tiempo, la pérdida de coherencia, la entropía y la dif
 
 ## Si parás acá
 
-Es un final de verdad, no una interrupción. Con las diez etapas hechas podés:
+Es un final de verdad: una primera vuelta entera por la física teórica, valiosa por sí sola. No es la formación completa, que son las veinte etapas. Con las diez hechas podés:
 
 - **Mirar un mismo movimiento** con fuerzas, con una acción o en el espacio de fases, y decir cuándo se lo puede predecir.
 - **Seguir la luz** desde la carga que la emite hasta un detector, como onda y como fotones.
 - **Decir por qué el calor va para un solo lado,** aunque las leyes de cada molécula no elijan.
-- **Calcular un átomo,** aproximar lo que no sale exacto y separar lo que la cuántica predice de lo que se opina sobre ella.
+- **Calcular el hidrógeno,** aproximar los demás átomos y separar lo que la cuántica predice de lo que se opina sobre ella.
 - **Pensar la gravedad como geometría,** y distinguir qué parte de la historia del universo está medida.
 - **Seguir una demostración** de álgebra o de análisis, y reconocer un grupo donde nadie lo nombró.
 
-**Qué queda afuera, dicho sin vueltas.** Los fluidos, los sólidos y los núcleos, salvo por asomos. El rigor completo detrás de la cuántica y de la geometría. Y las teorías de campos cuánticos, donde vive lo que se sabe de las partículas. Tampoco te da oficio de laboratorio. La fluidez para resolver problemas nuevos depende de cuántos hayas intentado en papel.
+**Qué queda afuera, dicho sin vueltas.** Los fluidos, los sólidos y los núcleos, salvo por asomos. La fuerza débil. El rigor completo detrás de la cuántica y de la geometría. Y las teorías de campos cuánticos, donde vive lo que se sabe de las partículas. Del análisis de datos viste el comienzo, en la etapa 5; del cálculo numérico, nada, salvo que hayas seguido los hilos [H1](destinations-and-branches.md#h1-cálculo-numérico-y-simulación) y [H2](destinations-and-branches.md#h2-medición-y-evidencia). Tampoco te da oficio de laboratorio. La fluidez para resolver problemas nuevos depende de cuántos hayas intentado en papel.
 
-**Una manera de cerrar.** Elegí tres problemas de cierre de etapas distintas y contáselos a alguien, sin los libros. Si salen, terminaste.
+**Una despedida, si querés.** Es optativa y no cuenta como lectura. Un asomo a cada hueco grande:
+
+- **Sólidos y fluidos:** [Feynman II](https://www.feynmanlectures.caltech.edu/II_toc.html), 38, 40 y 41.
+- **Electrones en un cristal:** Feynman III, 13 y 14.
+- **Núcleos:** Halliday–Resnick–Krane II, 50 y 51, si tu edición llega hasta ahí.
+- **La fuerza débil:** Tong, *Partículas*, 4.1 y 4.2. Antes, la 2.1, sobre partículas y campos.
+
+Si más adelante seguís, estos temas vuelven con calma en las etapas 12, 13 y 18.
+
+**Una manera de cerrar.** Elegí tres problemas de cierre de etapas distintas y contáselos a alguien, sin los libros. Si salen, esta vuelta está cerrada.
 
 ## Qué viene después
 
