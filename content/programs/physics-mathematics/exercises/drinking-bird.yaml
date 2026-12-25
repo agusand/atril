@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.drinking-bird
+title: El pájaro que bebe
+origin: original
+materials: [Papel y lápiz]
+time: 'Entre 1 y 2 horas. Son ideas: la única cuenta es la del punto 4. Es una estimación: nadie lo probó.'
+statement: |-
+  Hay un juguete de vidrio que parece un pájaro parado junto a un vaso. Se inclina, moja el pico, se endereza, y a los pocos segundos vuelve a inclinarse. Sigue así durante días, sin pilas ni cuerda.
+
+  Esto es lo que se sabe de él:
+
+  - La cabeza está cubierta de fieltro, y el agua del vaso la mantiene mojada.
+  - Adentro hay un líquido que sube desde el cuerpo hacia la cabeza cuando la cabeza está más fría que el cuerpo. Al subir, el pájaro se desequilibra y se inclina; inclinado, el líquido vuelve a bajar.
+  - Cuando dos cosas a distinta temperatura se tocan, las moléculas de la más caliente les pasan movimiento a las de la más fría.
+  - Cuando un líquido se evapora, las moléculas que escapan son de las más rápidas. Las que quedan son, en promedio, más lentas.
+  - Debajo de una campana de vidrio, al rato el aire tiene todo el vapor que puede tener: por cada molécula que sale del fieltro, otra vuelve.
+
+  1. ¿Es movimiento perpetuo? Antes de contestar, decí qué mirarías para saberlo.
+  2. Seguí la energía desde el fieltro mojado hasta el pájaro que se endereza, contando qué hacen las moléculas. ¿De dónde sale?
+  3. Tapado con la campana, el pájaro se detiene. ¿Por qué? El agua sigue ahí.
+  4. Suponé que en cada inclinación se le pudiera hacer levantar 2 g a una altura de 5 mm. ¿Cuántas inclinaciones hacen falta, como mínimo, para subir 100 g a 1 m? ¿Por qué «como mínimo»?
+  5. ¿Qué podés afirmar de este pájaro sin saber cómo es por dentro? ¿Y qué no?
+prerequisites:
+  - { target: activity:physics.atoms-in-motion, relation: strict, note: El calor como movimiento de los átomos. }
+  - { target: activity:physics.energy-conservation, relation: strict, note: La conservación de la energía y las máquinas que nadie puede mejorar. }
+hints:
+  - Para que algo sea movimiento perpetuo, al final de una vuelta **todo** tiene que quedar como al principio. No mires sólo el pájaro.
+  - El pájaro necesita que la cabeza esté más fría que el cuerpo. ¿Quién la enfría, y quién mantiene tibio al cuerpo?
+  - Una máquina ideal cambia peso por altura. ¿Cuánto vale ese producto en una inclinación, y cuánto en lo que querés levantar?
+solution:
+  answer: |
+    1. No: el vaso pierde agua.
+    2. La energía la pone el aire de la pieza. El agua que se evapora mantiene fría la cabeza.
+    3. Porque deja de haber diferencia de temperatura.
+    4. Hacen falta 10 000 inclinaciones, como mínimo.
+    5. Que no crea energía. No, cómo sube el líquido ni a qué ritmo.
+  reasoning: |-
+    **1. No.** El pájaro vuelve a su lugar, pero el vaso no: hay menos agua. Eso es lo que hay que mirar, qué cambió alrededor después de muchas vueltas. Si algo se gasta, no es perpetuo.
+
+    **2. La energía.** Las moléculas más rápidas del fieltro se escapan. Las que quedan son más lentas: la cabeza se enfría. El aire de la pieza, que está más caliente, sacude las moléculas del cuerpo y también las de la cabeza, pero la cabeza pierde siempre un poco más. Esa diferencia hace subir el líquido, y el líquido que sube es peso que gana altura. La energía la pone **el aire de la pieza**. El agua que se evapora es la que permite sacarla, porque mantiene fría a la cabeza.
+
+    **3. La campana.** Cuando vuelven tantas moléculas como salen, el fieltro deja de enfriarse. La cabeza y el cuerpo quedan a la misma temperatura, y el líquido no tiene motivo para subir. Hay agua, hay aire tibio y hay energía, pero falta la **diferencia**.
+
+    **4. La cuenta.** En una inclinación, peso por altura es $2\times5=10$, en gramos por milímetro. Hacen falta $100\times1\,000=100\,000$. Son **10 000 inclinaciones**. Es un mínimo porque sólo una máquina ideal, que no roza, cambia peso por altura sin perder nada. Una real necesita más.
+
+    **5. Lo que se sabe sin abrirlo.** Que no crea energía; que si levanta algo, algo se la dio; que con 10 000 inclinaciones no se levanta más que eso. Lo que no se sabe: por qué sube el líquido, a qué ritmo, ni cuánto falta para el ideal. La conservación de la energía es una cuenta que cierra, no un mecanismo.
+
+    **Control.** La cuenta del punto 4 se rehízo aparte. Lo demás es un argumento: nadie lo revisó.
+  verification:
+    status: unverified
+    sources:
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-1-7.md
+    note: La escribió una IA. La cuenta del punto 4 se rehízo aparte; lo demás es un argumento. Otra IA, que no la escribió, resolvió el problema por su cuenta y llegó a lo mismo. Ninguna persona experta la revisó.
+criteria:
+  - { description: algo que cambia fuera del pájaro }
+  - { description: el enfriamiento contado con moléculas de velocidades distintas }
+  - { description: 'la palabra «diferencia», o la misma idea, en el punto 3' }
+  - { description: separado lo que asegura una ley general de lo que habría que averiguar }
+frequentMistakes:
+  - 'Decir que la energía sale del agua que se evapora: esas moléculas se la **llevan**. Lo que hacen es mantener fría la cabeza.'
+  - Decir que el agua le da energía al pájaro porque la bebe.
+  - Decir que se detiene porque se acaba el agua.
+  - Creer que 10 000 es lo que haría falta de verdad.
+reviews:
+  - reviewer: Agente que hizo de estudiante, fases 1 a 7
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: el hecho sobre lo caliente y lo frío, en el enunciado, y un error habitual.'
+verification:
+  status: unverified
+  note: El juguete existe. Lo que se dice de él y los números del punto 4 están citados de memoria o son inventados.

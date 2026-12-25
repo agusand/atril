@@ -5,11 +5,11 @@ id: physics.relativistic-energy-and-momentum
 type: reading
 title: Energía y momento relativistas
 objectives:
-  - Explicar por qué el momento no puede seguir siendo $mv$, con $m$ fija, si tiene que conservarse para todos los observadores que no aceleran.
-  - Resolver la paradoja de los mellizos diciendo qué distingue a uno del otro.
-  - Sumar dos velocidades cercanas a $c$, y decir qué suposición de la suma común es falsa.
-  - Decir qué afirma $E=mc^2$ de un cuerpo quieto, y recuperar $\tfrac12mv^2$ cuando se mueve despacio.
-motivation: Reencontrar la energía de la fase 5, cambiada.
+  - Decir por qué el momento no puede seguir siendo $mv$ si dos observadores tienen que estar de acuerdo.
+motivation: 'De dónde sale el $\gamma$ del momento, con un choque visto por dos personas.'
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch16]
+    note: 14 págs.
+    attention:
+      - { note: 'Habla de una masa que crece: hoy se dice que crece $\gamma$.' }

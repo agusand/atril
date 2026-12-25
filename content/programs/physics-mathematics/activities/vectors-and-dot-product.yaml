@@ -5,11 +5,11 @@ id: math.vectors-and-dot-product
 type: reading
 title: Vectores y producto escalar
 objectives:
-  - Demostrar la desigualdad de Cauchy–Schwarz, y decir por qué permite hablar de ángulos en dimensiones que no podés dibujar.
-  - Obtener el teorema de Pitágoras y el del coseno de una misma cuenta con productos escalares.
-  - Separar un vector en una parte a lo largo de otro y una perpendicular, y decir por qué hay una sola manera.
-motivation: Los vectores como objetos con reglas propias, antes de que Feynman los use para hablar de simetría.
-skipIf: podés escribir $\lvert\mathbf a+\mathbf b\rvert^2$ con productos escalares.
+  - Demostrar la desigualdad de Cauchy–Schwarz.
+  - Partir un vector en una parte a lo largo de otro y una perpendicular.
+motivation: El producto escalar como objeto con reglas propias. La lectura que sigue lo usa en cada renglón.
+skipIf: 'podés escribir $\lvert\mathbf a+\mathbf b\rvert^2$ con productos escalares.'
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch12-s1, ch12-s2, ch12-s3, ch12-s5, ch12-s6, ch12-s7, ch12-s9, ch12-s10]
+    note: '12.1 a 12.3, 12.5 a 12.7, 12.9 y 12.10: vectores y producto escalar. 13 págs.'

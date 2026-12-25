@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.rockets
+type: reading
+title: 'Cohetes: el momento cuando la masa cambia'
+objectives:
+  - Escribir el momento de un cohete en dos instantes muy cercanos, y sacar de ahí su ecuación.
+  - Decir por qué conviene tirar una etapa vacía.
+motivation: El momento cuando la masa cambia mientras te movés.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 4.7 y 4.8: masa que fluye, cohetes. Con etapas y números: Dourmashkin 12.3. En total son 7 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch12-s1, ch12-s3]
+    note: '12.1 y 12.3: masa que entra y sale, cohetes. 12 págs.'
+    skippable:
+      - { parts: [ch12-s2], note: Los vagones. }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch04-s7, ch04-s8]
+    role: alternative

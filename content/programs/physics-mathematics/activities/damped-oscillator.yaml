@@ -5,10 +5,14 @@ id: physics.damped-oscillator
 type: reading
 title: Oscilador amortiguado
 objectives:
-  - Decir si un sistema con rozamiento proporcional a la velocidad va a oscilar o no, y qué dos ritmos hay que comparar.
-  - 'Decir qué mide $Q$ de dos maneras: por la energía que se pierde y por cuánto dura la oscilación.'
-  - Decir cómo se apagan la amplitud y la energía cuando el rozamiento es débil, y por qué no lo hacen al mismo paso.
-motivation: Poner a trabajar los § 14–17 de Simmons; el factor $Q$.
+  - Decir cuánto roza algo mirando cómo se achica, y pasarlo a $Q$.
+  - Decir por qué la energía se apaga más rápido que la amplitud.
+motivation: Poner a trabajar los § 14 a 17; el factor $Q$.
+instructions: |-
+  Si te trabás, leé [Dourmashkin 23.5](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=573), 5 páginas.
+
+  **Ojo con las letras.** En Dourmashkin 23.5, $\gamma$ es el ritmo con que oscila y $\alpha=b/2m$, lo que se apaga. En Feynman, $\gamma$ es $b/m$; en los exámenes del MIT, $\Gamma$.
 resources:
   - edition: king-vibrations-and-waves/first
     parts: [ch02]
+    note: 14 págs.

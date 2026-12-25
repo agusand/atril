@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.circular-and-polar-motion
+type: reading
+title: Acelerar sin cambiar de rapidez
+objectives:
+  - Deducir con un dibujo hacia dónde acelera algo que da vueltas parejo, y cuánto.
+  - Decir qué parte de la aceleración aparece si además gira cada vez más rápido.
+motivation: Acelerar sin cambiar de rapidez. Lo usan las órbitas y todo lo que gira.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 1.10 y 1.11: derivar una flecha que gira, coordenadas polares. En total son 14 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch06-s2, ch06-s3, ch06-s4, ch06-s6]
+    note: '6.2 a 6.4, el círculo; 6.6, sólo el resultado: los cuatro términos. 12 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch01-s10, ch01-s11]
+    role: alternative

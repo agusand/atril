@@ -5,18 +5,14 @@ id: math.conics-and-planetary-motion
 type: reading
 title: Cónicas y movimiento planetario
 objectives:
-  - Deducir las tres leyes de Kepler de una fuerza hacia el Sol que va como $1/r^2$, y decir cuál vale para cualquier fuerza central.
-  - Definir las cónicas con un foco, una recta y la excentricidad, y decir cómo se sabe si una órbita se cierra o se escapa.
-  - Separar la aceleración en una parte hacia el Sol y otra de costado, y decir qué cuenta la segunda sobre las áreas.
-motivation: Las órbitas deducidas con cálculo vectorial. Cierra lo que Feynman 7 contó sin toda la cuenta.
-skipIf: podés deducir las tres leyes de Kepler.
+  - Definir las cónicas con un foco, una recta y la excentricidad.
+motivation: Las curvas que van a aparecer como órbitas, antes de que aparezcan.
+skipIf: podés definir una elipse con un foco, una recta y un número.
 resources:
   - edition: apostol-calculus-1/second
-    parts: [ch13-s18, ch13-s19, ch13-s20, ch14-s6, ch14-s16, ch14-s17, ch14-s20]
-    note: 13.18–13.20, cónicas; 14.6, velocidad y aceleración; 14.16, 14.17 y 14.20, movimiento planetario.
+    parts: [ch13-s18, ch13-s19, ch13-s20, ch14-s1, ch14-s2, ch14-s3, ch14-s6, ch14-s16, ch14-s17, ch14-s20]
+    note: '13.18 a 13.20: cónicas. 7 págs.'
+    skippable:
+      - { parts: [ch14-s1, ch14-s2, ch14-s3, ch14-s6, ch14-s16, ch14-s17, ch14-s20], note: 'Es una segunda mirada, con vectores y sin apuro: la deducción de las tres leyes.' }
 prerequisites:
   - { target: activity:physics.law-of-gravitation, relation: review, note: 'Si te quedó lejos, hojeala antes.' }
-connections:
-  later:
-    - target: activity:math.planetary-orbits-from-the-oscillator
-      note: Simmons también deduce las órbitas, pero usa ecuaciones de segundo orden. Ahí vas a ver el mismo resultado con otra herramienta.

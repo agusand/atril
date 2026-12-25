@@ -5,11 +5,16 @@ id: physics.travelling-waves
 type: reading
 title: Ondas viajeras
 objectives:
-  - Deducir la ecuación de onda mirando un pedacito de cuerda, y decir qué se aproxima.
-  - Decir qué viaja en una onda y qué se queda en su lugar.
-  - Mostrar que cualquier forma que avanza sin deformarse cumple la ecuación si va a la velocidad justa, y decir qué fija esa velocidad en una cuerda.
-  - Explicar por qué una parte de la onda vuelve cuando la cuerda cambia.
-motivation: Muchos osciladores acoplados se vuelven un medio continuo.
+  - Mostrar que cualquier forma que avanza sin deformarse cumple la ecuación de onda.
+  - Decir qué fija la velocidad de una onda en una cuerda.
+motivation: Muchos osciladores unidos se vuelven un medio continuo.
 resources:
   - edition: king-vibrations-and-waves/first
     parts: [ch05]
+    note: '5, hasta 5.7: ondas viajeras. 24 págs.'
+    skippable:
+      - { note: La 5.8. }
+  - edition: georgi-physics-of-waves/mit-2016
+    parts: [ch05-s1, ch05-s2]
+    role: supplementary
+    note: '5.1 y 5.2, 10 páginas, si te quedaste con ganas: por qué una fila de péndulos iguales tiene que dar ondas.'

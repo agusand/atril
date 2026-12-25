@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.potential-energy-and-energy-diagrams
+type: reading
+title: Energía potencial, y leer un dibujo de energía
+objectives:
+  - Decidir si una fuerza tiene energía potencial, y hallarla.
+  - Leer en un dibujo de $U(x)$ dónde hay equilibrio, cuál es estable y dónde rebota.
+motivation: Guardar trabajo y recuperarlo. Con un dibujo de la energía se lee un movimiento sin resolverlo.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 5.4 a 5.7: conservación, energía potencial, diagramas. Además, Dourmashkin 14.6, 7 páginas, para leer un dibujo de energía: el problema lo pide. En total son 15 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch14-s1, ch14-s2, ch14-s3, ch14-s4, ch14-s5, ch14-s6]
+    note: '14.1 a 14.6: conservativas o no, energía potencial, diagramas. 20 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch05-s4, ch05-s5, ch05-s6, ch05-s7]
+    role: alternative

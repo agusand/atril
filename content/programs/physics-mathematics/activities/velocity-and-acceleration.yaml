@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.velocity-and-acceleration
+type: reading
+title: Velocidad y aceleración, con números
+objectives:
+  - Leer en un gráfico de posición la velocidad, y en uno de velocidad la distancia.
+  - Hallar cuánto recorre algo que acelera parejo, y deducir la fórmula que usás.
+motivation: La derivada, puesta a trabajar con metros y segundos.
+skipIf: podés decir cuánto tarda en frenar un auto y cuántos metros recorre.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 1.7 y 1.8: posición, velocidad, aceleración. Con números: Dourmashkin 4.5. En total son 7 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch04-s2, ch04-s3, ch04-s4, ch04-s5]
+    note: '4.2 a 4.5: velocidad, aceleración, aceleración constante. 13 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch01-s7, ch01-s8]
+    role: alternative

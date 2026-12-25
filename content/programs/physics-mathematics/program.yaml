@@ -2,7 +2,7 @@
 format: 1
 kind: program
 id: physics-mathematics
-version: 0.4.0
+version: 0.5.0
 title: Física y Matemática
 description: |
   Un recorrido de lectura por la física teórica y la matemática que la sostiene. Están escritas las dos primeras
@@ -96,212 +96,360 @@ route:
   stages:
     - id: reading-physics-again
       title: Volver a leer física
-      summary: Mecánica, oscilaciones, ondas. Cálculo con demostraciones, ecuaciones diferenciales.
-      purpose: Recuperar la mecánica elemental, el cálculo y las ecuaciones diferenciales mientras leés física, sin rehacer primer año.
+      summary: Mecánica, órbitas, relatividad, oscilaciones, ondas. Cálculo con demostraciones, ecuaciones diferenciales.
+      purpose: Aprender a plantear y resolver la mecánica, las oscilaciones y las ondas de los primeros años, con el cálculo y las ecuaciones diferenciales que piden, y preguntarse después qué quieren decir.
       whyHere: |
-        Feynman I sirve para recordar. Lo que le falta (desarrollo sistemático) lo aportan Simmons y King. Las oscilaciones son el primer tema donde las ecuaciones diferenciales, la energía y los modos normales aparecen juntos.
+        La etapa va de los átomos al sonido de un piano: mecánica, órbitas, relatividad, oscilaciones y ondas, con el cálculo que cada una pide. **Feynman I abre y acompaña. Para aprender a resolver hay otro libro, y podés elegir cuál.** La mecánica recién lo pide en la fase 2: hay tiempo.
 
-        La etapa empieza en Feynman I, capítulo 1, y termina en el 52. **Saltea del 26 al 46:** son luz, cuántica y calor, y tienen su lugar en las etapas 5 a 7. En el camino entran Apostol I, Simmons y King, cada uno donde ayuda.
+        | | Con Dourmashkin | Con Kleppner |
+        |---|---|---|
+        | Qué es | *Classical Mechanics*, el texto del curso 8.01 del MIT. Se baja gratis | *An Introduction to Mechanics*, de Kleppner y Kolenkow, 2.ª edición, Cambridge, en papel |
+        | Cómo es | Paciente. Deduce todo y resuelve ejemplos largos, varios con números | Corto y exigente. Es el libro del curso avanzado de primer año del MIT |
+        | Idioma | Inglés | Inglés. No se encontró en castellano |
+        | Páginas para esta etapa | Unas 420, sueltas y con muchos dibujos | Unas 310, densas |
+        | Qué lo completa | Tong, gratis y en inglés, para la relatividad | Unas quince páginas de Dourmashkin y unas pocas de Tong, donde va muy rápido |
+        | Qué le falta | Las mareas y la relatividad: van aparte | Números al empezar: casi todo queda en letras |
+
+        **Los dos llegan a los mismos problemas.** Si no querés comprar nada, no perdés nada. Si te cansa la pantalla y leés inglés con gusto, Kleppner es el que compraríamos. No se buscó el precio. Las lecturas son las mismas para los dos caminos: cada una nombra lo que se lee con Dourmashkin, y en «Si vas con Kleppner» dice qué leer en su lugar. Si no nombra a Kleppner, es igual para los dos. Leé siempre el mismo camino. Si querés cambiar, hacelo entre una fase y otra: no se pierde lo que ya hiciste.
+
+        **Si el inglés te frena,** en castellano y gratis está OpenStax, *Física universitaria*, [volumen 1](https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/1-introduccion) y [volumen 3](https://openstax.org/books/f%C3%ADsica-universitaria-volumen-3/pages/5-introduccion). Usalo como refugio cuando algo no se entienda, no como camino: es más fácil que lo que piden los problemas. La traducción tiene por lo menos dos errores, y avisamos dónde.
+
+        **Las optativas son casi todas de Feynman.** Van después de haber calculado algo, para pensar qué quería decir. Ningún problema las necesita. Si algún día sólo tenés ganas de leer, empezá por ahí.
+
+        **Los problemas son de dos clases.** Los nuestros traen números y están enteros acá. Los de los cursos del MIT, en seis fases, se resuelven con letras: el enunciado y la solución están en la página del curso, en inglés, y acá va de qué tratan, lo que hace falta para leerlos y alguna pregunta más, con números. Las soluciones publicadas tienen errores: están avisados justo antes de que las abras.
+
+        **Cuánto es todo.** Unas 1100 páginas con Dourmashkin, o unas 1000 con Kleppner: alrededor de 125 horas de lectura, o 140, y entre 45 y 69 de problemas. Con cuatro horas por semana es cerca de un año. Son cuentas nuestras: nadie las probó. Vas a tardar menos en todo lo que ya sabés.
+
+        **Los capítulos 26 a 46 de Feynman I se saltean:** son luz, cuántica y calor, y tienen su lugar en las etapas 5 a 7.
+      resources:
+        - edition: feynman-lectures-1/english
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, ch23, ch24, ch25, ch47, ch48, ch49, ch50, ch51, ch52]
+          note: 'Abre la etapa y después acompaña: dice qué quiere decir lo que ya calculaste.'
+        - edition: dourmashkin-classical-mechanics/mit-2016
+          parts: [ch02-s1, ch02-s2, ch02-s3, ch02-s4, ch03-s1, ch03-s2, ch03-s3, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s6, ch05-s2, ch06-s2, ch06-s3, ch06-s4, ch06-s6, ch07, ch08-s1, ch08-s2, ch08-s3, ch08-s4, ch08-s5, ch08-s6, ch08-s7, ch09-s1, ch09-s2, ch09-s3, ch09-app-a, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch10-s6, ch10-s7, ch10-s8, ch10-s9, ch11-s2, ch11-s3, ch11-s4, ch12-s1, ch12-s3, ch13-s1, ch13-s2, ch13-s3, ch13-s4, ch13-s5, ch13-s6, ch13-s7, ch13-s8, ch13-s9, ch13-s10, ch13-s11, ch14-s1, ch14-s2, ch14-s3, ch14-s4, ch14-s5, ch14-s6, ch14-s7, ch14-s8, ch14-s9, ch15-s2, ch15-s3, ch15-s4, ch15-s5, ch15-s6, ch15-s7, ch16-s2, ch16-s3, ch16-s4, ch16-app-a, ch17-s3, ch17-s4, ch17-s5, ch19-s2, ch19-s3, ch19-s4, ch19-s5, ch19-s6, ch19-s7, ch19-s8, ch20-s2, ch20-s3, ch20-s4, ch20-s5, ch21-s3, ch21-s6, ch22-s1, ch22-s2, ch24-app-a, ch25-s2, ch25-s3, ch25-s4, ch25-s5, ch25-s6, ch25-s7]
+          note: Gratis. El hilo de la mecánica, en las fases 2 a 8.
+        - edition: kleppner-kolenkow-mechanics/second
+          parts: [ch01-s2, ch01-s3, ch01-s4, ch01-s5, ch01-s6, ch01-s7, ch01-s8, ch01-s9, ch01-s10, ch01-s11, note-1-5, ch02-s3, ch02-s4, ch02-s5, ch02-s6, ch02-s7, ch02-s8, ch02-s9, ch02-s10, ch03-s3, ch03-s4, ch03-s5, ch03-s6, ch03-s7, note-3-1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s6, ch04-s7, ch04-s8, ch05-s2, ch05-s3, ch05-s4, ch05-s5, ch05-s6, ch05-s7, ch05-s8, ch06-s5, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch07-s7, ch07-s8, ch07-s9, ch08-s2, ch08-s3, ch08-s4, ch09-s2, ch09-s3, ch09-s4, ch10-s2, ch10-s3, ch10-s4, ch10-s5, ch12-s3, ch12-s4, ch12-s5, ch12-s6, ch12-s7, ch12-s8, ch12-s9, ch12-s11, ch13-s2, ch13-s3, ch13-s4, ch13-s5, ch14-s2, ch14-s3, ch14-s4, ch14-s5, ch14-s6]
+          role: alternative
+          note: El mismo hilo, en papel, en las fases 2 a 9. Va en lugar de Dourmashkin y de casi todo Tong.
+        - edition: apostol-calculus-1/second
+          parts: [intro-4-s1, intro-4-s2, intro-4-s6, ch01-s8, ch01-s9, ch01-s10, ch01-s11, ch01-s12, ch01-s13, ch01-s14, ch01-s16, ch01-s17, ch01-s18, ch01-s19, ch01-s24, ch01-s25, ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5, ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s7, ch04-s8, ch04-s10, ch04-s14, ch04-s22, ch05-s1, ch05-s2, ch05-s3, ch05-s4, ch05-s6, ch05-s7, ch05-s9, ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch06-s7, ch06-s12, ch06-s13, ch06-s14, ch06-s15, ch06-s16, ch06-s18, ch06-s20, ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6, ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch09-s7, ch09-s8, ch09-s9, ch10-s2, ch10-s5, ch10-s6, ch10-s7, ch10-s8, ch10-s11, ch10-s12, ch10-s13, ch10-s14, ch10-s15, ch10-s16, ch10-s17, ch10-s18, ch11-s1, ch11-s2, ch11-s3, ch11-s4, ch11-s5, ch11-s6, ch12-s1, ch12-s2, ch12-s3, ch12-s5, ch12-s6, ch12-s7, ch12-s9, ch12-s10, ch13-s9, ch13-s10, ch13-s12, ch13-s18, ch13-s19, ch13-s20, ch14-s1, ch14-s2, ch14-s3, ch14-s6, ch14-s16, ch14-s17, ch14-s20]
+          note: El cálculo, con demostraciones.
+        - edition: simmons-differential-equations/third-english
+          parts: [s01, s02, s04, s05, s10, s13, s14, s15, s16, s17, s18, s20, s22, s54, s55, s56]
+          note: Las ecuaciones diferenciales.
+        - edition: king-vibrations-and-waves/first
+          parts: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08]
+          note: El hilo de las oscilaciones y las ondas, en las fases 10 a 14.
+        - edition: tong-dynamics-and-relativity/online
+          parts: [ch07-s1, ch07-s2, ch07-s3-1, ch07-s4-1, ch07-s4-2, ch07-s4-3, ch07-s4-4, ch07-s4-5, ch07-s4-6]
+          note: Gratis. La relatividad, si no vas con Kleppner. Una lectura es para todos.
+        - edition: georgi-physics-of-waves/mit-2016
+          parts: [ch03-s1, ch03-s2, ch03-s3, ch04-s1, ch06-s1, ch06-s2, ch07-s3, ch08-s1-1, ch08-s2, ch09-s1, ch10-s2]
+          note: Gratis. Lo que King no resuelve hasta el final, en las fases 12 a 14.
       prerequisites:
         - { target: part:apostol-calculus-1/second/intro-3, relation: review, note: 'Números reales, desigualdades: I 3.1–I 3.7.' }
         - { target: part:apostol-calculus-1/second/ch02, relation: review, note: 'Seno y coseno, que se usan desde la fase 3: 2.5–2.7. La 2.6 los integra: dejala para después de la lectura sobre la integral.' }
         - target: part:apostol-calculus-1/second/ch06
           relation: review
-          note: 'Logaritmos y exponenciales: 6.3–6.7 y 6.12–6.16. Para usarlos alcanza un libro de secundaria. Apostol los construye con integrales: leelo después de la fase 5.'
+          note: 'Logaritmos y exponenciales: 6.3–6.7 y 6.12–6.16. Para usarlos en la fase 2 alcanza un libro de secundaria. En la fase 4 se construyen de nuevo, con integrales.'
       phases:
         - id: what-everything-is-made-of
           title: De qué está hecho todo
-          outcome: Pasar de lo que se ve a lo que hacen los átomos, con números.
+          outcome: Contar lo que se ve por lo que hacen los átomos, y desconfiar de lo que parece gratis.
           objectives:
-            - Explicar un mismo cambio de la materia dos veces, por lo que hacen los átomos y por la cuenta de la energía, sin que se contradigan.
-            - Pasar de una medición hecha en la cocina a algo sobre una sola molécula, y decir qué modelo pusiste en el medio.
-            - Decir cuánto confiás en un resultado aproximado, y qué suposición tiene la culpa de lo que falta.
-            - Decir qué te permite afirmar una ley general de algo que no sabés cómo funciona por dentro.
+            - Contar un cambio de la materia, como derretirse, por lo que hacen los átomos.
+            - Decir qué afirma la conservación de la energía, y qué no dice.
+            - Decidir si una máquina que anda sola es movimiento perpetuo, diciendo antes qué mirarías.
           steps:
             - activity: physics.atoms-in-motion
+              note: 'Cuatro capítulos de Feynman, para entrar con ganas. Acá no se calcula casi nada, y está bien: calcular con energía empieza en la fase 5.'
             - activity: physics.basic-physics
             - activity: physics.physics-and-other-sciences
               optional: true
-              note: Es un paseo, y nada de esta etapa depende de él.
+              note: 'Es un paseo.'
             - activity: physics.energy-conservation
-          closing: physics.water-cohesion
+          closing: physics.drinking-bird
         - id: measuring-the-unseen
           title: Medir lo que no se ve
           outcome: Dar un resultado junto con cuánto se le puede creer.
           objectives:
-            - Dar un resultado con su margen, y decir de dónde sale ese margen.
-            - Decir, de cada error de una medición, si medir más tiempo lo achica, y por qué.
-            - Decidir si dos resultados distintos muestran cosas distintas, y decir con qué seguridad.
-            - Decir hasta dónde sirve un método para medir, y qué lo frena ahí.
-            - Nombrar lo que hay que suponer para pasar de lo que cuenta el aparato a lo que querés saber.
+            - Controlar una fórmula por sus unidades, y adivinar otra.
+            - Decir cuánto puede variar una cuenta sólo por azar, y por qué contar más mejora la proporción.
+            - Decir, de cada error de una medición, si medir más tiempo lo achica.
+            - Decidir si dos resultados distintos muestran cosas distintas, con un criterio dicho antes de mirar.
           steps:
+            - activity: physics.units-and-estimates
+              note: 'Es la fase del primer problema con números. Las reglas del azar que Feynman no da están en el enunciado.'
             - activity: physics.time-and-distance
             - activity: math.induction-and-sums
             - activity: physics.probability
           closing: physics.hearth-age
         - id: describing-motion
           title: Describir un movimiento
-          outcome: Predecir un movimiento a partir de una ley, aunque no haya fórmula.
+          outcome: Pasar de una aceleración a un movimiento, con una fórmula o con una tabla.
           objectives:
-            - 'Pasar de una ley de fuerza a un movimiento cuando no hay fórmula: qué datos pedís al comienzo y cómo avanzás.'
-            - Mostrar con números que una piedra y la Luna obedecen la misma ley.
-            - Ir de la posición a la aceleración y volver, y decir qué límite se toma en cada paso.
-            - Encontrar, antes de calcular, un tiempo que seguro es demasiado grande o demasiado chico.
-            - Decir en qué parte de una cuenta por pasos confiás, y comprobar el resultado por otro camino.
+            - Ir de la posición a la velocidad y a la aceleración, y volver, diciendo qué límite se toma en cada paso.
+            - Decir hacia dónde y cuánto acelera algo que gira sin cambiar de rapidez.
+            - Predecir un movimiento con una tabla cuando no hay fórmula, y decir qué datos pedís al comienzo.
+            - Decir qué afirma cada ley de Newton, y sobre qué cuerpo actúa cada fuerza.
+            - Decir en qué parte de una cuenta por pasos confiás, y por qué.
           steps:
             - activity: physics.law-of-gravitation
+              note: 'Es una fase larga porque el cálculo entra acá, cada parte justo antes de usarse. Si derivar e integrar los tenés frescos, se achica a la mitad. **Por qué cambiás de libro.** La mecánica pide derivar, y Apostol lo demuestra. Después pide volver, y Apostol integra. Son dos idas y dos vueltas, no más.'
+            - activity: physics.vectors-and-components
             - activity: math.limits-and-continuity
             - activity: math.derivative
+            - activity: physics.velocity-and-acceleration
             - activity: physics.motion
+              optional: true
             - activity: math.integral
+            - activity: math.fundamental-theorem-of-calculus
+            - activity: physics.motion-by-integrating
+            - activity: physics.circular-and-polar-motion
+            - activity: physics.laws-of-motion
             - activity: physics.newtons-laws
           closing: physics.stopped-moon
-        - id: what-a-collision-keeps
-          title: Lo que no cambia en un choque
-          outcome: Usar el momento y los vectores para saltear los detalles.
-          objectives:
-            - Decir qué se sabe del final de un encuentro sin saber qué pasó en el medio, y qué dato falta para saberlo todo.
-            - Contar el mismo choque desde dos observadores, y decir en qué difieren y en qué tienen que coincidir.
-            - Decidir si en un choque se puede usar la energía además del momento, y justificarlo.
-            - Decir quién pagó la energía que otro ganó, y comprobarlo con la cuenta del que la perdió.
-            - Pasar de un dibujo con flechas a una cuenta con productos escalares, y volver.
-          steps:
-            - activity: physics.momentum-conservation
-            - activity: math.vectors-and-dot-product
-            - activity: physics.vectors-in-physics
-          closing: physics.jupiter-flyby
         - id: what-a-force-does
           title: Qué hace una fuerza
-          outcome: Elegir entre fuerzas y energía, y decir qué se pierde y dónde.
+          outcome: 'Plantear: del dibujo de un cuerpo a su ecuación.'
           objectives:
-            - Decidir si un problema conviene por fuerzas o por energía, y decir qué no te dice cada camino.
-            - Decir de cada fuerza de un sistema real si es una ley o un ajuste, si hace trabajo y si tiene energía potencial.
-            - Calcular la energía que se disipó por dos caminos distintos, y decir dónde quedó.
-            - Decidir con un número si una fuerza se puede ignorar.
-            - Encontrar de qué depende un resultado, y de qué no, antes de poner los números.
+            - Dibujar las fuerzas sobre un cuerpo por vez, y escribir una ecuación por eje.
+            - Decidir si algo resbala, sin suponer de entrada cuánto vale el rozamiento.
+            - Decir qué fuerza hace girar a algo que gira.
+            - Plantear y resolver el movimiento de algo que se frena según lo rápido que va.
+            - Decir de una fórmula de fuerza si es una ley o un ajuste a mediciones.
           steps:
-            - activity: physics.characteristics-of-force
-            - activity: physics.work-and-potential-energy
-            - activity: math.fundamental-theorem-of-calculus
+            - activity: physics.applying-newtons-laws
+              note: 'Acá se aprende a resolver. **Por qué cambiás de libro.** El roce con el aire y las sogas piden ecuaciones diferenciales, y las ecuaciones diferenciales piden logaritmos. Por eso Apostol y Simmons van en el medio.'
             - activity: math.integration-by-substitution-and-parts
+            - activity: math.logarithm-and-exponential
             - activity: math.first-order-equations
-            - activity: math.partial-derivatives
+            - activity: physics.ropes-drag-and-pulleys
+            - activity: physics.forces-in-circular-motion
+            - activity: physics.characteristics-of-force
+          closing: physics.governor-and-accelerating-disc
+        - id: energy
+          title: La energía
+          outcome: Calcular con trabajo, energía y potencia, y decir qué se pierde y dónde.
+          objectives:
+            - Calcular con números un trabajo, una energía y una potencia.
+            - Decidir si una fuerza tiene energía potencial, y hallarla.
+            - Leer en un dibujo de la energía dónde hay equilibrio y cuál es estable.
+            - Hacer la cuenta de la energía cuando hay rozamiento.
+            - Decir qué le falta a algo que está en órbita para no volver.
+          steps:
+            - activity: physics.kinetic-energy-work-and-power
+              note: 'Lo que el capítulo 4 de Feynman contaba, ahora se calcula: en joules y en watts. **Si te apoyás en OpenStax,** ojo con la 7.1 del volumen 1: la traducción dice que la fuerza normal hace trabajo donde el original dice que no.'
+            - activity: math.vectors-and-dot-product
+            - activity: physics.work-along-a-path
+            - activity: physics.potential-energy-and-energy-diagrams
+            - activity: physics.energy-lost-to-friction
+            - activity: physics.work-and-potential-energy
+              optional: true
             - activity: physics.potential-energy-and-fields
-          closing: physics.climbers-rope
+              optional: true
+          closing: physics.decaying-orbit-and-odd-force
+        - id: what-a-collision-keeps
+          title: Lo que no cambia en un choque
+          outcome: Usar el momento y un buen punto de vista para saltear los detalles.
+          objectives:
+            - Decir qué se sabe del final de un choque sin saber qué pasó en el medio, y qué dato falta.
+            - Contar el mismo choque desde dos observadores, y decir en qué tienen que coincidir.
+            - Decir cuánto momento y cuánta energía puede quedarse algo muy pesado cuando lo choca algo liviano.
+            - Decir quién pagó la energía que otro ganó, y comprobarlo.
+          steps:
+            - activity: physics.momentum-and-center-of-mass
+              note: 'Los choques van después de la energía porque hacen falta las dos cuentas a la vez. **Si te apoyás en OpenStax,** volumen 1, 9.4: da «queda todo quieto» como definición de choque perfectamente inelástico. Lo que lo define es que quedan pegados.'
+            - activity: physics.relative-velocity
+            - activity: physics.collisions
+            - activity: physics.rockets
+              note: 'Podés saltearla: el problema de esta fase no la usa.'
+            - activity: physics.momentum-conservation
+              optional: true
+            - activity: physics.vectors-in-physics
+              optional: true
+          closing: physics.jupiter-flyby
+        - id: what-turns
+          title: Lo que gira
+          outcome: Partir un movimiento en el del centro y el giro, y saber qué se conserva de cada uno.
+          objectives:
+            - Calcular el momento de inercia de un cuerpo simple, y pasarlo a un eje paralelo.
+            - Elegir el punto desde donde conviene contar el momento angular.
+            - Separar el momento angular de un cuerpo que avanza y gira en sus dos partes.
+            - Decir qué se conserva cuando dos cosas que giran se enganchan, y qué no.
+            - Explicar por qué un trompo rápido se mueve de costado en vez de caerse.
+          steps:
+            - activity: physics.rotational-energy-and-inertia
+              note: 'Es lo mismo que ya sabés, con otra palabra para cada cosa: ángulo, torque, momento de inercia.'
+            - activity: math.cross-product
+            - activity: physics.torque
+            - activity: physics.angular-momentum
+            - activity: physics.rolling-and-spinning
+            - activity: physics.gyroscope
+            - activity: physics.rotation-in-two-dimensions
+              optional: true
+            - activity: physics.center-of-mass-and-inertia
+              optional: true
+              note: 'Es la que menos agrega.'
+            - activity: physics.rotation-in-space
+              optional: true
+          closing: physics.discs-that-stick
+        - id: orbits
+          title: Órbitas
+          outcome: Usar energía y momento angular para saber cómo termina un sistema.
+          objectives:
+            - Reducir dos cuerpos que se atraen a uno solo.
+            - Decidir con la energía si una órbita se cierra o se escapa.
+            - Decir qué les pasa a la distancia y a la rapidez de algo que recibe energía de a poco.
+            - Usar el momento angular para saber cómo termina algo, sin seguir lo que pasa en el medio.
+            - Decidir cuándo los momentos angulares se suman como números y cuándo como flechas.
+          steps:
+            - activity: math.conics-and-planetary-motion
+              note: 'Todo lo anterior junto: fuerza, energía, momento angular. Es el final de la mecánica.'
+            - activity: physics.planetary-orbits
+            - activity: physics.kepler-laws-and-orbit-changes
+            - activity: physics.tides
+          closing: physics.receding-moon
         - id: space-and-time-together
           title: El espacio y el tiempo juntos
           outcome: Calcular viajes y energías cerca de la velocidad de la luz sin caer en paradojas.
           objectives:
             - Decir qué reloj mide cada tiempo y qué regla cada distancia, y desarmar con eso una paradoja.
-            - Contar un viaje casi a la velocidad de la luz desde la Tierra y desde la nave, sin que los dos relatos se contradigan.
             - Decidir hasta qué velocidad alcanza Newton, para un error que elegiste vos.
             - Decir qué se mantiene y qué cambia del momento y de la energía que ya conocías.
             - Dibujar en el espacio-tiempo qué señales pueden llegarle a alguien que se mueve.
           steps:
             - activity: math.taylor-polynomials
+              note: 'El texto del MIT no trata relatividad. El camino gratis sigue acá con Tong, de Cambridge, también en inglés. **Por qué Feynman va primero.** Es la excepción de la etapa. Su reloj de luz se sigue sin haber leído nada, y Tong empieza de golpe.'
             - activity: physics.special-relativity
-            - activity: physics.relativistic-energy-and-momentum
+            - activity: physics.lorentz-transformations
             - activity: math.hyperbolic-functions
+              note: 'Podés saltearla: el problema te da la única integral que las necesita.'
+            - activity: physics.four-momentum
+            - activity: physics.relativistic-energy-and-momentum
+              optional: true
             - activity: physics.space-time
+              optional: true
+            - activity: physics.accelerated-motion
+              note: '**Va después del problema.** Sirve para corregirte.'
           closing: physics.one-g-trip-to-alpha-centauri
-        - id: what-turns
-          title: Lo que gira
-          outcome: Usar el momento angular para saber cómo termina un sistema.
-          objectives:
-            - Usar el momento angular para saber cómo termina un sistema, sin seguir lo que pasa en el medio.
-            - Decidir qué cantidades de un sistema que gira se conservan y cuáles no, y justificarlo.
-            - Decir qué les pasa a la distancia y a la rapidez de algo en órbita circular cuando recibe energía de a poco.
-            - Decidir cuándo podés sumar momentos angulares como números y cuándo tenés que sumarlos como flechas.
-            - Decidir si un estado final es estable, mirando qué pasa si algo lo aparta un poco.
-          steps:
-            - activity: physics.rotation-in-two-dimensions
-            - activity: physics.center-of-mass-and-inertia
-            - activity: math.cross-product
-            - activity: physics.rotation-in-space
-            - activity: math.conics-and-planetary-motion
-          closing: physics.receding-moon
         - id: what-returns-by-itself
           title: Lo que vuelve solo
           outcome: Decir qué fija el ritmo de algo que oscila, y qué lo cambia.
           objectives:
             - Decir qué fija el ritmo de algo que oscila, y separar uno por uno los efectos que lo cambian.
-            - Averiguar cuánto roza algo mirando sólo cómo se apaga, y decir qué hace falta para mantenerlo andando.
-            - Decir dónde deja de valer la ecuación del oscilador ideal, y estimar cuánto le errás por usarla igual.
-            - Escribir una oscilación con complejos, y decir qué se lee ahí de un vistazo que con senos y cosenos hay que calcular.
-            - Decidir, entre varios efectos que cambian la marcha de un reloj, cuál hay que cuidar más, y defenderlo.
+            - Averiguar cuánto roza algo mirando sólo cómo se apaga.
+            - Decir dónde deja de valer la ecuación del oscilador ideal, y cuánto le errás por usarla igual.
+            - Escribir una oscilación con complejos, y decir qué se lee ahí de un vistazo.
+            - Decir por qué dos soluciones alcanzan para escribir todas.
           steps:
-            - activity: physics.harmonic-oscillator
             - activity: physics.springs-pendulums-and-circuits
+              note: 'Desde acá los dos caminos son el mismo: manda King. Dourmashkin y Georgi, que son gratis, entran donde King pasa rápido.'
+            - activity: physics.harmonic-oscillator
+              optional: true
             - activity: math.from-counting-to-complex-numbers
-              note: Es el puente hacia todo lo que sigue.
+              optional: true
+              note: 'Sería una pena saltearla.'
             - activity: math.complex-numbers
             - activity: math.general-solution-of-linear-equations
             - activity: physics.damped-oscillator
+            - activity: math.pendulum-with-large-swings
           closing: physics.clock-that-gains-when-dirty
         - id: what-is-driven
           title: Lo que se empuja
           outcome: Prever la respuesta de un sistema a una fuerza que se repite.
           objectives:
-            - Sacar de dos pruebas sencillas el ritmo propio y las pérdidas de algo real, y prever cómo va a responder a un empuje.
-            - Decir cuánto hay que esperar para que la respuesta se instale, y qué se ve mientras tanto.
-            - Decidir si conviene más o menos amortiguación, y defenderlo con números.
-            - Simplificar un sistema de varias partes, y comprobar después con números que era lícito.
-            - Decir cuándo deja de valer un modelo lineal, y qué te dijo hasta ese momento.
+            - Prever qué hace un sistema empujado muy despacio, a su ritmo y muy rápido.
+            - Distinguir empujar la masa, mover la punta del resorte y mover la del amortiguador.
+            - Decir por qué el movimiento tarda en instalarse, y de qué depende cuánto.
+            - Decir por qué se pueden estudiar dos empujes por separado y sumar.
           steps:
-            - activity: physics.resonance
             - activity: math.particular-solution-and-resonance
+              note: 'Dos lecturas largas y un problema. Lo demás es Feynman, para quien quiera quedarse un rato.'
             - activity: physics.forced-oscillations
-            - activity: physics.transients
-            - activity: math.planetary-orbits-from-the-oscillator
+            - activity: physics.resonance
               optional: true
-              note: Es un gusto, no un requisito.
+            - activity: physics.transients
+              optional: true
             - activity: physics.linear-systems
-          closing: physics.car-on-a-washboard-road
+              optional: true
+              note: 'Es un buen cierre.'
+          closing: physics.two-ways-to-drive
         - id: two-things-oscillating-together
           title: Dos cosas que oscilan juntas
           outcome: Encontrar los movimientos simples de un sistema acoplado.
           objectives:
-            - Encontrar los movimientos simples de un sistema acoplado, y decir qué ritmo tiene cada uno.
-            - Decir qué le hace una unión débil a dos ritmos casi iguales, y por qué.
-            - Prever qué modos despierta un comienzo dado, y cómo va a ir y venir la energía.
-            - Prever qué hace la suma de dos movimientos, si sabés cómo se mueve cada parte.
-            - Contar cómo se llega de dos osciladores acoplados a una onda, y qué queda de los modos en el camino.
+            - Escribir las ecuaciones de dos cosas unidas, iguales o no.
+            - Encontrar los movimientos simples, y decir qué ritmo tiene cada uno.
+            - Usar una simetría para no resolver nada.
+            - Prever cómo va a ir y venir la energía según cómo empieza el movimiento.
           steps:
             - activity: physics.coupled-oscillators
+              note: 'Es la puerta de casi todo lo que sigue: ondas, moléculas, cuántica.'
+            - activity: physics.normal-modes-with-matrices
+            - activity: physics.modes-from-symmetry
             - activity: math.systems-of-differential-equations
+          closing: physics.unequal-masses-and-beads
+        - id: from-masses-to-a-wave
+          title: De muchas masas a una onda
+          outcome: Ver el mismo movimiento de una cuerda como suma de modos y como pulsos que viajan.
+          objectives:
+            - Contar cómo se llega de muchos osciladores a una onda.
+            - Decir qué fija la velocidad de una onda en una cuerda.
+            - Prever qué modos despierta un comienzo dado, y cuáles calla.
+            - Decir qué vuelve y qué pasa cuando la cuerda cambia.
+            - Pasar de una onda quieta a dos que viajan, y al revés.
+          steps:
+            - activity: math.partial-derivatives
+              note: 'King cuenta la física y Georgi hace las cuentas que el problema pide.'
             - activity: physics.travelling-waves
-            - activity: physics.sound-wave-equation
+            - activity: physics.waves-at-a-junction
             - activity: physics.standing-waves
-          closing: physics.two-strings-and-a-bridge
+            - activity: physics.fourier-on-a-string
+          closing: physics.struck-string-and-crossing-pulse
         - id: from-string-to-sound
           title: De la cuerda al sonido
           outcome: Leer un sonido como suma de modos y un pulso como grupo de ondas.
           objectives:
-            - 'Leer un sonido como suma de modos: qué ritmos tiene, cuánta energía lleva cada uno y qué lo decidió.'
-            - Encontrar qué par de frecuencias produce un latido, y decir qué habría que cambiar para callarlo.
-            - Explicar un mismo efecto de una cuerda con modos y con ondas que viajan, y decir qué velocidad usás para saber cuándo llega un golpe.
-            - Decir de dónde salen los modos de una cuerda, y cómo los buscarías si la ecuación fuera otra.
-            - 'Justificar una suma de infinitos modos: decir si converge y si se puede derivar término a término.'
+            - 'Leer un sonido como suma de modos: qué ritmos tiene y qué lo decidió.'
+            - Encontrar qué par de frecuencias produce un latido, y qué habría que cambiar para callarlo.
+            - Decir qué velocidad usás para saber cuándo llega un golpe.
+            - Decir cómo buscarías los modos si la ecuación fuera otra.
+            - Decir cuándo se puede sumar infinitos modos, y qué se puede romper.
           steps:
-            - activity: physics.modes
-            - activity: math.zeros-of-solutions
+            - activity: physics.sound-wave-equation
+              note: 'Las tres últimas lecturas van **después del problema**.'
+            - activity: physics.note-of-a-bottle
               optional: true
             - activity: math.series
-            - activity: physics.harmonics
-            - activity: physics.beats
-              note: Va después del 50 para que quede pegado a la lectura que sigue.
             - activity: physics.dispersion
-            - activity: physics.waves
+            - activity: physics.beats
+              optional: true
+            - activity: physics.modes
+              optional: true
+            - activity: physics.harmonics
+              optional: true
             - activity: physics.interference-and-diffraction
-              note: Podés leerla después del problema.
+              note: '**Va después del problema.**'
+            - activity: physics.waves
+              optional: true
+              note: '**Va después del problema.**'
             - activity: physics.symmetry-in-physical-laws
               optional: true
-              note: Sería una pena saltearla. Puede ir después del problema.
+              note: '**Va después del problema.** Es optativa, pero sería una pena.'
           closing: physics.stretched-octave
       elaboration: [designed, researched, bibliography-selected, exercises-included]
+      reviews:
+        - reviewer: Agente que hizo de estudiante, fases 1 a 7
+          reviewedOn: "2026-12-25"
+          note: Resolvió los siete problemas por el camino gratis, sólo con lo que enseñan las lecturas. No es una persona experta y no volvió a leer lo que se corrigió después.
+        - reviewer: Agente que hizo de estudiante, fases 8 a 14
+          reviewedOn: "2026-12-25"
+          note: Lo mismo con los otros siete. Miró además el camino de Kleppner en las fases 4 a 9, sin el libro.
       verification:
         status: unverified
-        note: Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden salen de conocimiento general, no de releer los libros. En particular, falta comprobar que Feynman 1 hable de evaporación, el 5 de relojes radiactivos, el 6 de fluctuaciones y el 9 de cálculo paso a paso; que el 7 no use cálculo; que el 6 use un signo de integral y que Apostol 3.4 traiga un resultado sobre integrales; que Feynman 15 use la aproximación para velocidades chicas, que el 47 use resultados de gases, que el 48 nombre óptica y cuántica, y que Simmons § 17 use exponenciales complejas.
+        note: 'Lo escribió una IA y ninguna persona experta lo revisó. Cada cosa que piden los problemas y cada punto de lo que hay que saber se rastreó hasta la lectura que lo enseña, y dice cómo consta: docs/curriculum/physics-mathematics/stages/01-reading-plan-notes.md. **Con el texto abierto** sólo se leyeron Dourmashkin, Georgi, Tong, el capítulo 1 de King, el 1 de Apostol y los § 1 a 5 de Simmons. **Por el índice, un curso o una reseña** se conocen los demás. **Kleppner no se pudo abrir:** consta su índice, con los ejemplos resueltos, y el curso del MIT que lo sigue; nadie probó ese camino. Algunos puntos dicen sólo lo que asegura el título de la sección, y hay que mirarlos con el libro: los de Feynman 5, 8, 21 y 51 y el primero del 7; Apostol 4.22, 6.18, 11.5 y 12.6; Simmons § 18 y 54, y King 7. Dos IA hicieron de estudiantes y resolvieron los catorce problemas: ninguna persona lo hizo. Lo que se corrigió después de ellas no lo leyó nadie más. Las páginas y las horas son cuentas propias. Que las lecturas optativas de Feynman se entiendan bien en su lugar nuevo, nadie lo probó.'
     - id: analytical-mechanics
       title: Mecánica analítica
       summary: Lagrange, Hamilton, cuerpo rígido, espacio de fases. Variaciones, varias variables, matrices.
@@ -360,12 +508,12 @@ route:
         - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: 'La mecánica, las ecuaciones diferenciales y los osciladores acoplados. Las preguntas que siguen son para hacerse de memoria: si una no sale, releé sólo lo que dice. No frenan nada.' }
         - { target: concept:newtons-second-law, relation: review }
         - { target: concept:differential-equations, relation: review }
-        - { target: activity:physics.newtons-laws, relation: review, note: '¿Cómo se mueve un bloque sobre una cuña que también resbala? Si no sale: Feynman I, 9 y 12.' }
-        - { target: activity:physics.momentum-conservation, relation: review, note: '¿Por qué las fuerzas internas no mueven el centro de masa? Si no sale: Feynman I, 10 y 18.' }
-        - { target: activity:physics.potential-energy-and-fields, relation: review, note: 'Con un dibujo de la energía potencial, ¿dónde hay equilibrio y dónde rebota la partícula? Si no sale: Feynman I, 13 y 14.' }
+        - { target: activity:physics.ropes-drag-and-pulleys, relation: review, note: '¿Cómo se mueve un bloque sobre una cuña que también resbala? Si no sale: Dourmashkin, ejemplo 8.10, para los dos caminos de la etapa 1.' }
+        - { target: activity:physics.momentum-and-center-of-mass, relation: review, note: '¿Por qué las fuerzas internas no mueven el centro de masa? Si no sale: Dourmashkin 10.3 a 10.6, o Kleppner 4.2 y 4.3.' }
+        - { target: activity:physics.potential-energy-and-energy-diagrams, relation: review, note: 'Con un dibujo de la energía potencial, ¿dónde hay equilibrio y dónde rebota la partícula? Si no sale: Dourmashkin 14.6.' }
         - { target: activity:math.integration-by-substitution-and-parts, relation: review, note: '¿Cómo se integra por partes, y qué les pasa a los extremos? Si no sale: Apostol I, 5.9.' }
-        - { target: activity:physics.rotation-in-space, relation: review, note: '¿Cuándo no apuntan igual el momento angular y la velocidad angular? Si no sale: Feynman I, 20.' }
-        - { target: activity:math.conics-and-planetary-motion, relation: review, note: '¿Por qué una fuerza central conserva el momento angular? Si no sale: Apostol I, 14.16, 14.17 y 14.20.' }
+        - { target: activity:physics.angular-momentum, relation: review, note: '¿Cuándo no apuntan igual el momento angular y la velocidad angular? Si no sale: Dourmashkin 19.7, o Kleppner 8.2. Feynman I, 20, para verlo contado.' }
+        - { target: activity:physics.kepler-laws-and-orbit-changes, relation: review, note: '¿Por qué una fuerza central conserva el momento angular? Si no sale: Dourmashkin 25.6, o Kleppner 10.3. Apostol I, 14.16, 14.17 y 14.20, como segunda mirada.' }
       phases:
         - id: choosing-coordinates
           title: Elegir las coordenadas
@@ -862,7 +1010,7 @@ route:
         - { target: stage:physics-mathematics/analytical-mechanics, relation: strict, note: Mecánica analítica. }
         - { target: stage:physics-mathematics/electrodynamics-and-optics, relation: strict, note: 'Potenciales y ondas. Para dispersión, también la integración en el plano complejo.' }
         - { target: stage:physics-mathematics/quantum-mechanics, relation: strict, note: 'La cuántica no relativista, con espín y perturbaciones.' }
-        - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: El bloque de relatividad de Feynman I. }
+        - { target: stage:physics-mathematics/reading-physics-again, relation: recommended, note: 'La relatividad de la etapa 1: Feynman I, 15, y Tong o Kleppner.' }
       elaboration: [designed, researched, bibliography-selected]
       verification:
         status: unverified

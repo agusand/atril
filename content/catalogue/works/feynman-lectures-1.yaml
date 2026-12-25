@@ -12,7 +12,7 @@ editions:
     note: |
       Los números son los del original en inglés. Si tu capítulo 1 trata los átomos en movimiento y el 12, las características de la fuerza, tu edición coincide. Si algo no coincide, buscá por tema: los títulos en castellano son traducción propia.
 
-      **Mirá si tu tomo llega al capítulo 52.** Uno que termine en el 25 alcanza hasta la fase 9 de la primera etapa: es la primera mitad de una edición partida, como hubo en alemán. El segundo tomo puede seguir en 26 o volver a 1. Si vuelve a 1, restá 25: el 47 es el 22. Si nada coincide, buscá por el título en inglés.
+      **Mirá si tu tomo llega al capítulo 52.** Uno que termine en el 25 alcanza hasta la fase 13 de la primera etapa: es la primera mitad de una edición partida, como hubo en alemán. El segundo tomo puede seguir en 26 o volver a 1. Si vuelve a 1, restá 25: el 47 es el 22. Si nada coincide, buscá por el título en inglés.
     contents:
       - { id: ch01, type: chapter, number: '1', title: Atoms in motion }
       - { id: ch02, type: chapter, number: '2', title: Basic physics }

@@ -5,11 +5,10 @@ id: physics.standing-waves
 type: reading
 title: Ondas estacionarias
 objectives:
-  - Decir cómo se averigua cuánto hay de cada modo a partir de la forma inicial de una cuerda que se suelta quieta.
-  - Explicar por qué una cuerda de extremos fijos sólo admite ciertos ritmos, y qué los fija.
-  - Mostrar que una onda estacionaria es la suma de dos ondas iguales que viajan en sentidos opuestos, y decir qué pasa en un nodo.
-  - Explicar por qué las energías de los modos se suman sin mezclarse.
+  - Explicar por qué una cuerda de extremos fijos sólo admite ciertos ritmos.
+  - Mostrar que una onda estacionaria es la suma de dos que viajan.
 motivation: Los modos de una cuerda y su suma.
 resources:
   - edition: king-vibrations-and-waves/first
     parts: [ch06]
+    note: 21 págs.

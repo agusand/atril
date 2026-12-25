@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.four-momentum
+type: reading
+title: El intervalo, el momento y la energía
+objectives:
+  - Decir qué cantidad de un viaje miden igual todos los que no aceleran.
+  - Escribir el momento y la energía de algo rápido, y recuperar los de siempre cuando va despacio.
+  - Decir cuánto momento lleva la luz, si no tiene masa.
+motivation: La energía y el momento que ya conocías, cambiados lo justo.
+instructions: '**Si vas con Kleppner,** en lugar de Tong leé 13.2 a 13.5: momento, energía, el fotón; 14.2 a 14.6: espacio-tiempo. Además, Tong 7.4.5, una página: el trabajo y la energía. En total son 30 páginas.'
+resources:
+  - edition: tong-dynamics-and-relativity/online
+    parts: [ch07-s3-1, ch07-s4-1, ch07-s4-2, ch07-s4-3, ch07-s4-4, ch07-s4-5]
+    note: '7.3.1, el intervalo; 7.4.1 a 7.4.5: tiempo propio, momento, luz, fuerza. 12 págs.'
+    attention:
+      - { parts: [ch07-s4-3], note: 'Quedate con (7.25), (7.28) y (7.30): la última sale de las otras dos con álgebra.' }
+    skippable:
+      - { note: 'De la 7.4.2, lo que lleva la matriz $\Lambda$.' }
+    stops:
+      - { note: '**Antes de 7.4.6:** cuenta parte del problema.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch13-s2, ch13-s3, ch13-s4, ch13-s5, ch14-s2, ch14-s3, ch14-s4, ch14-s5, ch14-s6]
+    role: alternative

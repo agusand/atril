@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.fourier-on-a-string
+type: reading
+title: Cuánto hay de cada modo
+objectives:
+  - Calcular cuánto hay de cada modo en una forma inicial.
+  - Decir qué cambia si una punta queda libre.
+motivation: Cuánto hay de cada modo en una forma dada, con un ejemplo hecho hasta el final.
+skipIf: con King 6.4 podés calcular cuánto hay del modo 2 en una cuerda levantada con el dedo.
+resources:
+  - edition: georgi-physics-of-waves/mit-2016
+    parts: [ch06-s1, ch06-s2, ch08-s1-1]
+    note: '6.1 y 6.2: de las masas a la cuerda, serie de Fourier; 8.1.1, dos páginas: quieta o viajera. 10 págs.'
+    attention:
+      - { parts: [ch06-s1], note: 'La (6.1) es tu ecuación de las dos cuentas del problema 12, para una cuenta cualquiera de una fila separada por $a$. Los modos (5.33) son $\sin(n\pi x/\ell)$, los de King 6.1.' }

@@ -42,6 +42,7 @@ Bad: "Entender la energía potencial." It is the title again, and anyone can say
 - **It can be solved with what was read until there.** Every datum is in the statement. Say which are invented or from memory in `verification`.
 - **It has everything:** `statement`, `materials`, `time` with a place to split it, `prerequisites` with what it uses of each reading, `hints`, `solution`, `criteria`, `frequentMistakes` and `further`.
 - **`criteria` complete "Una buena respuesta tiene…".** Another way that is also right goes last, as a sentence of its own.
+- **One that lives in its source,** such as the exam of a course, is `original` and never copies the text. `statement` says what it is about, where it is (address, exam, number), the words that are needed and what it takes for granted, and then our own questions. `source` says it again for the machine. `solution.answer`, the first thing that opens, warns of the errors of the published solution without telling them, and only then says where it is. `solution.reasoning` corrects them and answers our questions. Two short problems are one, with hints that begin "**Para A.**".
 - **`further` without `answer`** is an open question. Leave it so if nobody worked it out.
 - **The solution says who solved it.** Somebody who did not write it solves it before looking, and is recorded in `reviews`. That does not make it `verified`: see [what earns it](#what-earns-verified). A note never gives the result away.
 

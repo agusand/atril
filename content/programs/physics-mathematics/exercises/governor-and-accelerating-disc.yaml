@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.governor-and-accelerating-disc
+title: El regulador de bolas y el disco que acelera
+origin: original
+source:
+  citation: Curso 8.012 del MIT, OpenCourseWare
+  locator: Examen 1 de 2007, n.º 5, y examen 1 de 2008, n.º 4
+  url: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/exams/
+materials: [Papel y lápiz, 'El enunciado, que está en inglés', 'Calculadora, para las preguntas nuestras']
+time: 'Entre 2 y 4 horas los dos. El corte natural está entre uno y otro. Es una estimación: nadie lo probó.'
+statement: |-
+  Son dos problemas cortos de exámenes del MIT. El enunciado está allá, en inglés; acá va de qué tratan.
+
+  | | Enunciado |
+  |---|---|
+  | **A. El regulador** | [Examen 1 de 2007](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/2007-midterm-exam-1/), n.º 5 |
+  | **B. El disco** | [Examen 1 de 2008](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/exam1/), n.º 4 |
+
+  **A.** Dos bolas cuelgan de un eje que gira, y de ellas cuelga un collar pesado que puede correr por el eje. Así se cuidaba que una máquina de vapor no se embalara. Hay que hallar cuánto sube el collar según lo rápido que gira, y a qué velocidad sube si el giro se acelera.
+
+  **B.** Una persona está parada en un disco que gira cada vez más rápido. Hay que hallar cuándo la suela deja de alcanzar.
+
+  **Para leer el enunciado.** *Shaft*, eje; *hinge*, bisagra; *rod*, varilla; *angular rate*, velocidad angular; *to slip*, resbalar. Se responde todo con letras.
+
+  **Lo que los enunciados dan por sabido.**
+
+  - En A, las *hinges of mass M* son las dos bolas. Una varilla sin peso, con bisagras en las puntas, tira o empuja sólo a lo largo, y con la misma fuerza en las dos puntas.
+  - En A, punto (b), el giro cambia tan despacio que la fórmula de (a) sigue valiendo en cada instante.
+  - En B, el ángulo hace de posición. Con aceleración angular constante $\alpha$, la velocidad angular es $\alpha t$, y el ángulo recorrido, $\tfrac12\alpha t^2$.
+
+  **Dos preguntas nuestras, con números.** Hacelas al final:
+
+  - Con varillas de 30 cm, ¿a cuántas vueltas por minuto empieza a subir el collar? ¿Y dónde está a 150 vueltas por minuto? Fijate si la bola importa.
+  - Con una persona a 2 m del centro, un coeficiente de 0,5 y una aceleración angular de $0{,}1\ \mathrm{s^{-2}}$, ¿cuántas vueltas da antes de resbalar? Tomá $g=9{,}81\ \mathrm{m/s^2}$.
+prerequisites:
+  - { target: activity:physics.applying-newtons-laws, relation: strict, note: Los diagramas de fuerzas y el rozamiento. }
+  - { target: activity:physics.circular-and-polar-motion, relation: strict, note: 'La aceleración de lo que gira, con sus dos partes.' }
+  - { target: activity:physics.forces-in-circular-motion, relation: strict, note: La fuerza hacia el centro. }
+hints:
+  - '**Para A.** Son tres dibujos de fuerzas, no uno. Las varillas de arriba y las de abajo no tiran igual. El collar no acelera.'
+  - '**Para B.** Hay una sola fuerza horizontal, y tiene que hacer dos trabajos a la vez. ¿Cómo se suman dos flechas perpendiculares?'
+solution:
+  answer: |-
+    **La solución está en la página del curso.** Antes de abrirla, leé este aviso.
+
+    La de A está bien, y dice desde qué velocidad vale. En la de B, el **último renglón** tiene un cuadrado mal puesto. Si tu respuesta y la publicada difieren sólo en eso, mirá cuál de las dos tiene unidades de tiempo.
+
+    **Dónde está:**
+
+    - **A. El regulador**: [Solución](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/2007-midterm-exam-1-solutions/), págs. 16 y 17 del archivo
+    - **B. El disco**: [Solución](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/exam-1-solutions/), pág. 12 del archivo
+  reasoning: |-
+    ### Qué va donde la publicada se equivoca
+
+    Donde dice $\mu g^2/r$ va $(\mu g/r)^2$. El renglón anterior de la misma solución lo confirma.
+
+    ### Respuesta a las dos preguntas nuestras
+
+    **El regulador.** El collar se despega cuando $\omega^2=4g/L\approx131\ \mathrm{s^{-2}}$: **109 vueltas por minuto**. A 150 ya subió $2L(1-4g/L\omega^2)\approx$ **28 cm**, de los 60 que tiene. La masa de la bola no aparece, pero porque el collar pesa justo tres bolas: con otra relación cambia el 4.
+
+    **El disco.** Resbala cuando $\omega\approx1{,}57\ \mathrm{s^{-1}}$, a los 15,7 s. Dio $\tfrac12\alpha t^2\approx12{,}3$ radianes: **casi dos vueltas**. Con una aceleración tan suave, lo que lo saca es sobre todo el giro y no el arranque.
+
+    **Control.** Con un programa, a partir de las respuestas publicadas, corregidas.
+  verification:
+    status: unverified
+    sources:
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-1-7.md
+    note: La solución publicada es del curso 8.012 del MIT. Una IA la abrió, página por página, rehízo las cuentas principales y encontró lo que dice el aviso; otra la comparó con su propia respuesta. Las respuestas a las preguntas nuestras las escribió una IA y las controló con un programa que no está en el repositorio, salvo donde son sólo un argumento. Ninguna persona experta las revisó.
+criteria:
+  - { description: 'un dibujo por cuerpo, con las fuerzas que otros le hacen y ninguna «centrífuga»' }
+  - { description: 'la condición de validez: hay una velocidad por debajo de la cual el collar no se mueve' }
+  - { description: 'en B, la dirección del rozamiento, que no apunta al centro' }
+frequentMistakes:
+  - Olvidar que el collar cuelga de dos varillas.
+  - 'Igualar a $\mu Mg$ sólo la parte que apunta al centro.'
+reviews:
+  - reviewer: Agente que hizo de estudiante, fases 1 a 7
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: los tres avisos de «lo que los enunciados dan por sabido».'
+verification:
+  status: verified
+  checkedOn: "2026-12-25"
+  sources:
+    - citation: Curso 8.012 del MIT, OpenCourseWare
+      locator: Examen 1 de 2007, n.º 5, y examen 1 de 2008, n.º 4
+      url: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/exams/
+  note: 'Otra IA abrió las páginas del enunciado y de la solución, con sus números de problema. El enunciado no se copia: acá está de qué trata, lo que falta y las preguntas que agregamos.'

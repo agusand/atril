@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.planetary-orbits
+type: reading
+title: De dos cuerpos a uno, y qué órbitas hay
+objectives:
+  - Reemplazar dos cuerpos que se atraen por uno solo, y decir qué masa lleva.
+  - Decidir con un dibujo de energía si una órbita se cierra o se escapa.
+motivation: Con dos cantidades que no cambian se clasifican todas las órbitas.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 10.2 a 10.4: de dos cuerpos a uno, energía. En total son 12 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch25-s2, ch25-s3, ch25-s4]
+    note: '25.2 a 25.4: de dos cuerpos a uno, energía y momento angular, potencial efectivo. 15 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch10-s2, ch10-s3, ch10-s4]
+    role: alternative

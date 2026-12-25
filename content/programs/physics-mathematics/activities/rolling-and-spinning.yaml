@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.rolling-and-spinning
+type: reading
+title: Avanzar y girar a la vez
+objectives:
+  - Partir el momento angular en el del centro de masa y el del giro propio.
+  - Escribir la condición de rodar sin resbalar, y decir qué hace ahí el rozamiento.
+motivation: 'Todo movimiento de un cuerpo se parte en dos: el de su centro y el giro alrededor.'
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 7.8 y 7.9: trasladarse y girar, con el ejemplo 7.14. En total son 10 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch20-s2, ch20-s3, ch20-s4, ch20-s5, ch21-s3, ch21-s6]
+    note: 20.2 a 20.5, rodar y las dos partes del momento angular; 21.3, y los ejemplos 21.4 y 21.6. 29 págs.
+    skippable:
+      - { note: 'El ejemplo 21.5, una bola de bowling, se puede leer por gusto.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch07-s8, ch07-s9]
+    role: alternative

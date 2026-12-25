@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.torque
+type: reading
+title: 'El torque: la ley de Newton para lo que gira'
+objectives:
+  - Decir cuánto gira algo cuando se lo empuja, sabiendo dónde y hacia dónde.
+  - Decir qué potencia entrega un torque.
+motivation: La ley de Newton para lo que gira.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 7.4, 7.6 y 7.7: torque, eje fijo, péndulo físico. Además, Dourmashkin 17.5, 4 páginas: la potencia de un torque. En total son 13 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch17-s3, ch17-s4, ch17-s5]
+    note: '17.3 a 17.5: torque, aceleración angular, trabajo y potencia. 21 págs.'
+    skippable:
+      - { parts: [ch17-s2], note: Repite el producto vectorial. }
+      - { parts: [ch18], note: Es equilibrio. }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch07-s4, ch07-s6, ch07-s7]
+    role: alternative

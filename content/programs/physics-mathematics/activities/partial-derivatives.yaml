@@ -5,10 +5,10 @@ id: math.partial-derivatives
 type: reading
 title: Derivadas parciales
 objectives:
-  - Decir, en el mapa de alturas de una montaña, qué pendiente mide cada derivada parcial, y por qué una puede subir y la otra bajar.
-  - Decir qué se deja quieto en una derivada parcial, y qué no te dice sobre las otras direcciones.
-motivation: Herramienta mínima para obtener una fuerza a partir de un potencial.
+  - Decir qué se deja quieto en una derivada parcial.
+motivation: 'Una cuerda depende de dos cosas a la vez: el lugar y el momento.'
 skipIf: te suena familiar.
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch04-s22]
+    note: '4.22: derivadas parciales. 6 págs.'

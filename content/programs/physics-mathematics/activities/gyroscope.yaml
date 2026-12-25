@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.gyroscope
+type: reading
+title: El giróscopo
+objectives:
+  - Explicar, siguiendo la flecha, por qué un trompo rápido no se cae.
+  - Dar un caso en que el momento angular no apunta como el eje.
+motivation: El momento angular es una flecha, y hace cosas raras.
+skipIf: podés contar por qué un trompo inclinado se mueve de costado en vez de caerse.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 8.2 a 8.4: el giro como flecha, giróscopo, ejemplos. En total son 18 páginas. Pará antes de 8.5: la etapa 2 lo rehace con matrices.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch22-s1, ch22-s2]
+    note: '22.1 y 22.2: el giróscopo. 8 págs.'
+    stops:
+      - { note: 'Antes de 22.3: es más trompo del que hace falta.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch08-s2, ch08-s3, ch08-s4]
+    role: alternative

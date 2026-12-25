@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.vectors-and-components
+type: reading
+title: Flechas, ejes y componentes
+objectives:
+  - Sumar y restar flechas con un dibujo y con componentes, y que coincidan.
+  - Decir qué cambia y qué no cuando girás los ejes.
+motivation: Desde acá todo tiene dirección.
+skipIf: podés partir una flecha en dos componentes y volver a armarla.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 1.2 a 1.6: vectores. Del producto vectorial, sólo mirá que existe. Si girar los ejes te queda corto: Dourmashkin 3.3.2. En total son 10 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch03-s1, ch03-s2, ch03-s3]
+    note: '3.1 a 3.3: flechas, ejes, componentes. 22 págs.'
+    stops:
+      - { note: 'Antes de 3.4: el producto vectorial espera a la fase 7.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch01-s2, ch01-s3, ch01-s4, ch01-s5, ch01-s6]
+    role: alternative

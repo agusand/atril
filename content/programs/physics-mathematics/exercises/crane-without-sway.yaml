@@ -22,8 +22,8 @@ prerequisites:
   - { target: activity:physics.constraints-and-lagrange-equations, relation: strict, note: "Los vínculos, d'Alembert y las ecuaciones de Lagrange, con un soporte que se mueve." }
   - { target: activity:physics.first-lagrangian-examples, relation: strict, note: 'Las ecuaciones de Lagrange, con un soporte que se mueve.' }
   - { target: activity:physics.forced-oscillations, relation: strict, note: El oscilador empujado. }
-  - { target: activity:physics.transients, relation: strict, note: Los transitorios. }
-  - { target: activity:physics.work-and-potential-energy, relation: strict, note: La energía. }
+  - { target: activity:physics.damped-oscillator, relation: strict, note: Lo que tarda en apagarse el comienzo. }
+  - { target: activity:physics.potential-energy-and-energy-diagrams, relation: strict, note: La energía. }
 hints:
   - Escribí la posición de la carga vista desde el galpón, no desde el carro. ¿Qué es incógnita ahí, y qué es dato?
   - Mientras el carro frena parejo, ¿alrededor de qué ángulo se hamaca la carga? Pensá en qué posición quedaría colgada si la frenada no terminara nunca.

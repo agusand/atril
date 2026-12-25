@@ -5,12 +5,12 @@ id: math.systems-of-differential-equations
 type: reading
 title: Sistemas de ecuaciones diferenciales
 objectives:
-  - Explicar por qué, en un sistema lineal homogéneo de coeficientes constantes, buscar soluciones proporcionales a $e^{mt}$ lleva a un problema de álgebra.
-  - Convertir una ecuación de segundo orden en un sistema de primero, y decir qué representa cada incógnita.
-  - Decir qué movimiento anuncian las raíces reales, las complejas y las repetidas.
-motivation: El mismo problema como sistema de ecuaciones. Los modos son sus soluciones simples.
+  - Convertir una ecuación de segundo orden en dos de primero.
+  - Decir por qué, con coeficientes constantes, buscar soluciones proporcionales a $e^{mt}$ lleva a un problema de álgebra.
+motivation: El mismo problema con el idioma de los sistemas. Lo piden las etapas 2 y 4.
 resources:
   - edition: simmons-differential-equations/third-english
-    parts: [s22, s54, s55, s56]
+    parts: [s54, s55, s56, s22]
+    note: '§ 54 a 56: sistemas de primer orden. 20 págs.'
     skippable:
-      - { parts: [s22], note: Si King 4 te quedó claro. }
+      - { parts: [s22], note: 'Osciladores acoplados. Es optativo: salteálo si las dos lecturas anteriores te quedaron claras.' }

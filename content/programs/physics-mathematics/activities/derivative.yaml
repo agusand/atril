@@ -6,11 +6,11 @@ type: reading
 title: La derivada
 objectives:
   - Explicar por qué la derivada no es un cociente entre dos ceros, y qué es entonces.
-  - Deducir la regla del producto desde la definición, y decir dónde se usa que una función derivable es continua.
-  - Explicar qué mide cada factor de la regla de la cadena cuando un cambio depende de otro.
-  - Dar una función continua que no tenga derivada en un punto, y decir qué se ve en el dibujo.
-motivation: La herramienta que el capítulo que sigue inventa para hablar de velocidad.
-skipIf: derivás $\sin(x^2)$ sin dudar y sabés qué significa.
+  - Derivar potencias, senos y cosenos, sus productos y sus composiciones.
+motivation: La herramienta para hablar de velocidad en un instante.
+skipIf: 'derivás $\sin(x^2)$ sin dudar y sabés qué significa.'
+instructions: '**Si nunca derivaste,** leer no alcanza: hacé cinco o seis cuentas de Apostol 4.6 y otras tantas de 5.5 antes de seguir, y contá unas horas más. Si ya lo sabías, no hace falta.'
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s5, ch04-s7, ch04-s8, ch04-s10]
+    note: '4.1 a 4.5, 4.7, 4.8 y 4.10: la derivada. 18 págs.'

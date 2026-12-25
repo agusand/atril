@@ -5,10 +5,12 @@ id: physics.newtons-laws
 type: reading
 title: Las leyes de Newton de la dinámica
 objectives:
-  - Explicar por qué alcanza con saber la ley de la fuerza, y la posición y la velocidad de ahora, para calcular todo el movimiento que sigue.
-  - Decir por qué se frena algo que empujaste sobre una mesa, si seguir en movimiento no pide ninguna fuerza.
-  - Armar a mano los primeros pasos de un movimiento, y decir cómo sabrías si el paso es demasiado grande.
-motivation: Predecir un movimiento paso a paso, con lápiz.
+  - Armar a mano los primeros pasos de un movimiento, sabiendo la fuerza, el lugar y la velocidad de ahora.
+  - Decir por qué con esos datos queda decidido todo lo que sigue.
+motivation: Predecir un movimiento paso a paso, con lápiz. Ningún otro libro de la etapa lo hace.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch09]
+    note: 14 págs.
+    attention:
+      - { note: El centro es 9-6 y 9-7. }

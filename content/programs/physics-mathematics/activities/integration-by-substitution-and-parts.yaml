@@ -5,15 +5,14 @@ id: math.integration-by-substitution-and-parts
 type: reading
 title: Integrar por sustitución y por partes
 objectives:
-  - Decir qué regla de derivar hay detrás de integrar por sustitución, y cuál detrás de integrar por partes.
+  - Decir qué regla de derivar hay detrás de cada una de las dos maneras.
   - Cambiar de variable en una integral entre dos puntos, y decir qué les pasa a los extremos.
-  - Explicar qué condición sobre los extremos permite pasar la derivada de un factor al otro, y qué signo aparece.
-motivation: Resolver una ecuación diferencial termina en una integral. Son las dos maneras de deshacerla, y la segunda es la cuenta que sostiene toda la etapa 2.
-skipIf: podés integrar $x\cos(x^2)$ y $x\cos x$, y decir de qué regla de derivar sale cada cuenta.
+motivation: Las dos maneras de deshacer una derivada. La segunda sostiene toda la etapa 2.
+skipIf: 'podés integrar $x\cos(x^2)$ y $x\cos x$, y decir de qué regla de derivar sale cada cuenta.'
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch05-s6, ch05-s7, ch05-s9]
-    note: 5.6, la notación de Leibniz para las primitivas; 5.7, sustitución; 5.9, integración por partes.
+    note: '5.6, 5.7 y 5.9: la notación de Leibniz, integrar por sustitución, integrar por partes. 9 págs.'
 prerequisites:
   - { target: activity:math.fundamental-theorem-of-calculus, relation: strict, note: 'Las dos reglas son la regla de la cadena y la del producto, leídas al revés con ese teorema.' }
 concepts:

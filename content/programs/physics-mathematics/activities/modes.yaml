@@ -5,10 +5,9 @@ id: physics.modes
 type: reading
 title: Modos
 objectives:
-  - Explicar por qué encerrar una onda la obliga a elegir ritmos, en una cuerda, en un parche o en un cuarto.
-  - Decir por qué los ritmos de un parche rectangular no son, en general, múltiplos del más grave.
-  - Decir qué tienen en común los modos de una cuerda y los de dos péndulos acoplados.
-motivation: Los modos más allá de la cuerda.
+  - Decir por qué encerrar una onda la obliga a elegir ritmos.
+motivation: 'Los modos más allá de la cuerda: un parche, un cuarto.'
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch49]
+    note: 12 págs.

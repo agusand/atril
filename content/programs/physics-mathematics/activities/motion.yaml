@@ -5,10 +5,9 @@ id: physics.motion
 type: reading
 title: Movimiento
 objectives:
-  - Defender que ir a 60 km/h en este instante significa algo, ante quien dice que en un instante nada se mueve.
-  - Reconstruir la distancia a partir de la velocidad sumando tramos, y decir qué se arregla al achicarlos.
-  - Dar un movimiento con velocidad cero que igual acelera, y otro que acelera sin cambiar de rapidez.
-motivation: 'Velocidad y aceleración, y el camino de vuelta: de la velocidad a la distancia.'
+  - Reconocer en su relato la derivada y la integral de tus otras dos lecturas.
+motivation: La misma idea, contada como una discusión sobre qué quiere decir «60 por hora ahora»
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch08]
+    note: 14 págs.

@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.decaying-orbit-and-odd-force
+title: El planeta que cae de a poco, y una fuerza rara
+origin: original
+source:
+  citation: Curso 8.012 del MIT, OpenCourseWare
+  locator: Examen 2 de 2008, n.º 5, y examen 2 de 2006, n.º 2
+  url: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/exams/
+materials: [Papel y lápiz, 'El enunciado, que está en inglés', 'Calculadora, para las preguntas nuestras']
+time: 'Entre 3 y 5 horas los dos. El corte natural está entre uno y otro. Es una estimación: nadie lo probó.'
+statement: |-
+  Otros dos de exámenes del MIT. El primero es el importante.
+
+  | | Enunciado |
+  |---|---|
+  | **A. El planeta** | [Examen 2 de 2008](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/exam2/), n.º 5 |
+  | **B. La fuerza rara** | [Examen 2 de 2006](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/2006-exam-2/), n.º 2 |
+
+  **A.** Un planeta chico gira en círculo alrededor de una estrella. Hay que hallar su energía, cuánto le falta para escaparse, y qué le hace un roce muy leve en cada vuelta.
+
+  **B.** Te dan una fuerza que depende sólo del lugar, con tres términos. Hay que dibujar su energía potencial, encontrar los equilibrios, el ritmo con que oscila cerca del estable y la velocidad con que llega ahí.
+
+  **Lo que el enunciado no te da.**
+
+  - En A falta un dato en la lista: la masa $m$ del planeta. Usala.
+  - En B, el punto (b) pide un período. Cerca de un mínimo de la energía potencial, todo se comporta como un resorte de constante $k=U''$, y una masa $m$ en un resorte tiene período $2\pi\sqrt{m/k}$. Las dos cosas se deducen en la fase 10. **Kleppner** 6.2 las trae ya.
+  - En B, punto (c), imaginá un empujoncito tan chico que no cuenta: algo quieto en un equilibrio se queda ahí.
+
+  **Tres preguntas nuestras sobre A.** Hacelas al final:
+
+  - Con el roce, el planeta, ¿va cada vez más lento o cada vez más rápido? ¿De dónde sale esa energía?
+  - La Estación Espacial pesa 420 toneladas y está a $6{,}78\times10^6$ m del centro de la Tierra. Sin motores bajaría unos 2 km por mes. ¿Cuántos watts pierde por el roce? Tomá $GM=3{,}99\times10^{14}\ \mathrm{m^3/s^2}$.
+  - ¿Alcanzaría con un motor como el de un secador de pelo?
+prerequisites:
+  - { target: activity:physics.work-along-a-path, relation: strict, note: El trabajo de la gravedad. }
+  - { target: activity:physics.potential-energy-and-energy-diagrams, relation: strict, note: La energía potencial y los diagramas de energía. }
+  - { target: activity:physics.energy-lost-to-friction, relation: strict, note: La energía que se lleva el rozamiento. }
+  - { target: activity:physics.forces-in-circular-motion, relation: strict, note: La órbita circular. }
+hints:
+  - '**Para A.** En un círculo, la ley de Newton te da la energía cinética sin saber la velocidad. Sumá las dos energías: queda una sola fórmula corta.'
+  - '**Para A.** El roce cambia la energía en un poquito, y la energía depende sólo del radio. Derivá.'
+  - '**Para B.** Integrá cada término. Para los equilibrios, multiplicá por la potencia que limpia los denominadores: queda una ecuación de segundo grado.'
+solution:
+  answer: |-
+    **La solución está en la página del curso.** Antes de abrirla, leé este aviso.
+
+    En las dos, las respuestas recuadradas están bien. Hay renglones para mirar con cuidado.
+
+    - **A, punto (b):** la cadena de igualdades pone en el medio una energía que no es.
+    - **A, punto (c):** la respuesta está bien, pero el camino supone el radio fijo. No la uses para nuestra primera pregunta.
+    - **B, punto (a):** cuando dice a qué tiende la energía potencial muy lejos, se contradice con su propio dibujo.
+
+    **Dónde está:**
+
+    - **A. El planeta**: [Solución](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/exam-2-solutions/), págs. 14 y 15 del archivo
+    - **B. La fuerza rara**: [Solución](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/2006-exam-2-solutions/), págs. 6 y 7 del archivo
+  reasoning: |-
+    ### Qué va donde la publicada se equivoca
+
+    En A (b) dice $\Delta K=-U(r)=GMm/2r$. Va $-E(r)$: $-U$ vale el doble. En A (c) escribe $\Delta E=\Delta K$. Cuando el radio baja, $\Delta K=+2\pi AGMm$ y $\Delta U=-4\pi AGMm$: la suma es la $\Delta E$ publicada. En B dice $U(\infty)\to0$, y va $U_0$, la constante que dejó suelta al integrar.
+
+    ### Respuesta a las tres preguntas nuestras
+
+    **Más rápido.** En un círculo $v=\sqrt{GM/r}$: al bajar, crece. La energía cinética sube tanto como se llevó el roce, y la potencial baja el doble. El planeta cae, y con lo que gana al caer paga las dos cosas.
+
+    **La Estación.** La energía es $-GMm/2r$. Al bajar $\Delta r$ pierde $\dfrac{GMm}{2r^2}\Delta r\approx3{,}6\times10^9$ J en un mes de $2{,}6\times10^6$ s: **1 400 W**.
+
+    **El secador.** Es la misma potencia que uno. Pero no alcanza con watts: en el vacío hay que tirar algo hacia atrás para empujarse, y eso es la fase que viene.
+
+    **Control.** Con un programa. Los 2 km por mes son un valor redondo, citado de memoria.
+  verification:
+    status: unverified
+    sources:
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-1-7.md
+    note: La solución publicada es del curso 8.012 del MIT. Una IA la abrió, página por página, rehízo las cuentas principales y encontró lo que dice el aviso; otra la comparó con su propia respuesta. Las respuestas a las preguntas nuestras las escribió una IA y las controló con un programa que no está en el repositorio, salvo donde son sólo un argumento. Ninguna persona experta las revisó.
+criteria:
+  - { description: $E$ escrita sólo con el radio }
+  - { description: dicho que el roce tiene que ser leve para que la cuenta por vuelta valga }
+  - { description: el dibujo de $U$ hecho antes de clasificar los equilibrios }
+  - { description: una explicación de por qué frenar algo en órbita lo acelera }
+frequentMistakes:
+  - Tomar $mgh$ para la energía de un planeta.
+  - Creer que si pierde energía va más lento.
+  - En B, decir que el máximo de $U$ no es un equilibrio.
+reviews:
+  - reviewer: Agente que hizo de estudiante, fases 1 a 7
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: el aviso sobre el punto (c) del planeta y el del empujoncito.'
+verification:
+  status: verified
+  checkedOn: "2026-12-25"
+  sources:
+    - citation: Curso 8.012 del MIT, OpenCourseWare
+      locator: Examen 2 de 2008, n.º 5, y examen 2 de 2006, n.º 2
+      url: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/exams/
+  note: 'Otra IA abrió las páginas del enunciado y de la solución, con sus números de problema. El enunciado no se copia: acá está de qué trata, lo que falta y las preguntas que agregamos.'

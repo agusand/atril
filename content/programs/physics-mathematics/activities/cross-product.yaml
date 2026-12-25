@@ -5,11 +5,10 @@ id: math.cross-product
 type: reading
 title: Producto vectorial
 objectives:
-  - Construir el producto vectorial pidiéndole que sea perpendicular a los dos, y decir qué queda por elegir.
-  - Decir hacia dónde apunta $\mathbf a\times\mathbf b$, qué mide su largo y por qué cambia de signo al cambiar el orden.
-  - Decir qué volumen mide el producto mixto, y qué significa que valga cero.
-motivation: El capítulo que sigue escribe los giros con productos vectoriales.
-skipIf: podés decir hacia dónde apunta $\mathbf a\times\mathbf b$ y por qué cambia de signo.
+  - 'Decir hacia dónde apunta $\mathbf a\times\mathbf b$, qué mide su largo y por qué cambia de signo.'
+motivation: El torque y el momento angular se escriben con él.
+skipIf: 'podés decir hacia dónde apunta $\mathbf a\times\mathbf b$ y por qué cambia de signo.'
 resources:
   - edition: apostol-calculus-1/second
-    parts: [ch13-s9, ch13-s10, ch13-s11, ch13-s12]
+    parts: [ch13-s9, ch13-s10, ch13-s12]
+    note: '13.9, 13.10 y 13.12: producto vectorial. 6 págs.'

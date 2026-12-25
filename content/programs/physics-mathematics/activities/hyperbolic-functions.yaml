@@ -5,11 +5,10 @@ id: math.hyperbolic-functions
 type: reading
 title: Funciones hiperbólicas y derivadas de inversas
 objectives:
-  - Decir en qué se parecen $\cosh$ y $\sinh$ a $\cos$ y $\sin$ y en qué no, con la curva que recorre cada par.
-  - Hallar la derivada de una función inversa sin tener su fórmula, y explicarla con un dibujo.
-motivation: Son dos lecturas cortas. En el espacio-tiempo hacen el papel de seno y coseno.
-skipIf: conocés $\cosh^2-\sinh^2=1$.
+  - 'Decir en qué se parecen $\cosh$ y $\sinh$ a $\cos$ y $\sin$, y en qué no.'
+  - Hallar la derivada de una función inversa sin tener su fórmula.
+motivation: Hacen en el espacio-tiempo el papel de seno y coseno.
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch06-s18, ch06-s20]
-    note: 6.18, Funciones hiperbólicas; 6.20, derivadas de inversas.
+    note: 6.18, funciones hiperbólicas; 6.20, derivada de la inversa. 3 págs.

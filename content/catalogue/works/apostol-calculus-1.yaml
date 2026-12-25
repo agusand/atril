@@ -80,6 +80,16 @@ editions:
         type: chapter
         number: '6'
         parts:
+          - { id: ch06-s3, type: section, number: '6.3' }
+          - { id: ch06-s4, type: section, number: '6.4' }
+          - { id: ch06-s5, type: section, number: '6.5' }
+          - { id: ch06-s6, type: section, number: '6.6' }
+          - { id: ch06-s7, type: section, number: '6.7' }
+          - { id: ch06-s12, type: section, number: '6.12' }
+          - { id: ch06-s13, type: section, number: '6.13' }
+          - { id: ch06-s14, type: section, number: '6.14' }
+          - { id: ch06-s15, type: section, number: '6.15' }
+          - { id: ch06-s16, type: section, number: '6.16' }
           - { id: ch06-s18, type: section, number: '6.18' }
           - { id: ch06-s20, type: section, number: '6.20' }
       - id: ch07
@@ -109,6 +119,7 @@ editions:
         type: chapter
         number: '10'
         parts:
+          - { id: ch10-s2, type: section, number: '10.2' }
           - { id: ch10-s5, type: section, number: '10.5' }
           - { id: ch10-s6, type: section, number: '10.6' }
           - { id: ch10-s7, type: section, number: '10.7' }
@@ -158,6 +169,9 @@ editions:
         type: chapter
         number: '14'
         parts:
+          - { id: ch14-s1, type: section, number: '14.1' }
+          - { id: ch14-s2, type: section, number: '14.2' }
+          - { id: ch14-s3, type: section, number: '14.3' }
           - { id: ch14-s6, type: section, number: '14.6' }
           - { id: ch14-s16, type: section, number: '14.16' }
           - { id: ch14-s17, type: section, number: '14.17' }
@@ -168,4 +182,8 @@ editions:
       sources:
         - citation: Índice en PDF de Wiley
           url: https://media.wiley.com/product_data/excerpt/51/04710000/0471000051-34.pdf
+        - citation: 'Lecturas del curso 18.014 del MIT, que sigue el libro'
+          url: https://ocw.mit.edu/courses/18-014-calculus-with-theory-fall-2010/pages/readings/
+        - citation: 'Lecturas del curso 18.024 del MIT, para el capítulo 14'
+          url: https://ocw.mit.edu/courses/18-024-multivariable-calculus-with-theory-spring-2011/pages/readings/
       note: Capítulos y secciones que usa la primera etapa. No se comprobó de qué trata cada sección por dentro.

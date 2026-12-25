@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: georgi-physics-of-waves
+type: book
+title: The Physics of Waves
+authors: [Howard Georgi]
+editions:
+  - id: mit-2016
+    designation: Archivo del curso 8.03SC del MIT, 2016
+    language: en
+    url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_textbook/
+    access:
+      cost: free
+    note: |-
+      Está en inglés. Para hallar una página impresa en el archivo, sumale 13.
+
+      - Escribe con $e^{-i\omega t}$, no con $e^{i\omega t}$: da lo mismo, con los signos de $i$ cambiados.
+      - Desde el capítulo 3 usa matrices. Las enseña en 3.2.
+      - Nombra programas de un disco que no vino con el archivo. Salteálos.
+      - Trae problemas, sin soluciones.
+    contents:
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=67 }
+          - { id: ch03-s2, type: section, number: '3.2', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=72 }
+          - { id: ch03-s3, type: section, number: '3.3', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=81 }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=106 }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=121 }
+          - { id: ch05-s2, type: section, number: '5.2' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=152 }
+          - { id: ch06-s2, type: section, number: '6.2', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=154 }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s3, type: section, number: '7.3', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=173 }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: ch08-s1-1, type: section, number: 8.1.1, url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=185 }
+          - { id: ch08-s2, type: section, number: '8.2', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=188 }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-s1, type: section, number: '9.1', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=215 }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s2, type: section, number: '10.2', url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=242 }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: PDF del MIT
+          url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf
+        - citation: Ficha de capítulos, hecha por una IA
+          locator: docs/curriculum/physics-mathematics/chapters/georgi-physics-of-waves.md
+      note: 'Se abrió el archivo: números de sección y hoja en que empieza cada una. Dos IA leyeron el texto de las secciones que se piden.'

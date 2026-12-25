@@ -5,13 +5,13 @@ id: math.limits-and-continuity
 type: reading
 title: Límites y continuidad
 objectives:
-  - Decir con $\varepsilon$ y $\delta$ qué significa acercarse tanto como quieras, y quién elige primero.
-  - Demostrar que, si dos funciones tienen límite, el de la suma es la suma de los límites, repartiendo el margen entre las dos.
-  - Dar una función que no tenga límite en un punto y mostrar qué parte de la definición no se cumple.
-  - Distinguir tener límite en un punto de ser continua ahí, con un ejemplo.
+  - 'Decir con $\varepsilon$ y $\delta$ qué significa acercarse tanto como quieras, y quién elige primero.'
+  - Demostrar que el límite de una suma es la suma de los límites, repartiendo el margen.
 motivation: Qué quiere decir «acercarse tanto como quieras». Buen lugar para leer una demostración despacio.
 skipIf: podés demostrar que el límite de una suma es la suma de los límites.
-instructions: Si en 3.4 aparece un resultado sobre integrales, dejalo para después de la lectura sobre la integral.
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch03-s1, ch03-s2, ch03-s3, ch03-s4, ch03-s5]
+    note: '3.1 a 3.5: límites y continuidad. 13 págs.'
+    skippable:
+      - { note: 'El teorema 3.4, que habla de integrales: dejalo para después de la lectura sobre la integral.' }

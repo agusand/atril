@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.tides
+type: reading
+title: Las mareas
+objectives:
+  - Explicar por qué el mar sube del lado de la Luna y también del opuesto.
+motivation: Por qué hay dos bultos de agua y no uno. El problema parte de ahí.
+instructions: |-
+  **Si vas con Kleppner,** en lugar de Feynman leé 9.3 y 9.4: sistemas acelerados, la fuerza que produce las mareas y su altura. En total son 12 páginas.
+
+  **En castellano y con más detalle:** [OpenStax, volumen 1, 13.6](https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/13-6-fuerzas-de-marea), hasta «El efecto del sol en las mareas». Lo que sigue cuenta parte del problema. Donde dice «mareas de primavera», son las mareas vivas.
+resources:
+  - edition: feynman-lectures-1/english
+    parts: [ch07]
+    note: Del 7, sólo la parte de las mareas, otra vez. 3 págs.
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch09-s3, ch09-s4]
+    role: alternative
+prerequisites:
+  - { target: activity:physics.law-of-gravitation, relation: review, note: 'De Feynman 7 leíste el capítulo entero, para ver nacer la ley. Ahora, sólo las mareas: el problema parte de ahí.' }

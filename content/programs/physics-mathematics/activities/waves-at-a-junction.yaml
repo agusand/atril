@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.waves-at-a-junction
+type: reading
+title: Qué vuelve y qué pasa cuando la cuerda cambia
+objectives:
+  - Decir qué fuerza de costado hace una cuerda sobre su extremo.
+  - Decir cuánto vuelve y cuánto pasa cuando cambia la cuerda, y cuándo no vuelve nada.
+motivation: Qué le hace una cuerda a lo que tiene en la punta.
+resources:
+  - edition: georgi-physics-of-waves/mit-2016
+    parts: [ch08-s2, ch09-s1]
+    note: '8.2: fuerza e impedancia; 9.1.1 a 9.1.3: qué vuelve y qué pasa. 9 págs.'
+    attention:
+      - { parts: [ch09-s1], note: La figura 9.2 es la del problema. }
+    skippable:
+      - { note: La 8.2.1. }
+    stops:
+      - { parts: [ch09-s1], note: Antes de 9.1.4. }

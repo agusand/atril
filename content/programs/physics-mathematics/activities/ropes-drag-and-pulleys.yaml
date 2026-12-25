@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.ropes-drag-and-pulleys
+type: reading
+title: Sogas, poleas y roce con el aire
+objectives:
+  - Sacar cómo cambia la tensión a lo largo de una soga mirando un pedacito.
+  - Escribir la ecuación que ata los movimientos de dos cuerpos unidos por una soga y poleas.
+  - Decir qué velocidad no pasa nunca algo que cae en un fluido, sin resolver la ecuación.
+motivation: Donde un pedacito muy chico de soga alcanza para saber qué hace la soga entera.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 3.5 a 3.7: ecuaciones diferenciales, viscosidad, resorte; y los ejemplos 3.3 y 3.7. En total son 12 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch08-s5, ch08-s6, ch08-s7]
+    note: '8.5 a 8.7: sogas, roce en fluidos, ejemplos. 32 págs.'
+    attention:
+      - { note: 'De los ejemplos elegí cinco, y **empezá por el carrito y el bloque (8.8)**; después, poleas (8.9), cuña (8.10), tambor (8.11), caída (8.12).' }
+      - { note: 'Algunos números están repetidos en el libro. Guiate por el título: carrito en una pista, poleas y sogas, cuña que acelera, *capstan* (el tambor), caída con roce del aire.' }
+      - { note: 'En la caída, una fracción se parte en dos de golpe: comprobalo sumándolas, el método no hace falta.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch03-s5, ch03-s6, ch03-s7]
+    role: alternative

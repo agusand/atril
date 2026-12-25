@@ -5,10 +5,14 @@ id: physics.forced-oscillations
 type: reading
 title: Oscilaciones forzadas
 objectives:
-  - Explicar por qué un sistema de $Q$ alto responde a pocos ritmos y tarda en llegar a su respuesta.
-  - Decir adónde va la potencia que entrega el empuje cuando la oscilación ya no crece.
-  - Decir por qué la amplitud y la potencia no son máximas exactamente al mismo ritmo.
-motivation: Potencia, ancho de la resonancia y transitorios, con todo el detalle.
+  - Prever cómo responde un oscilador empujado muy despacio, a su ritmo y muy rápido.
+  - Resolverlo con una fuerza compleja, y decir en qué cuentas hay que volver a los reales.
+  - Pasar del ancho de la resonancia a $Q$.
+motivation: Amplitud, fase, potencia, ancho. La 3.6 rehace todo con complejos y es la que usa el problema.
+instructions: 'Si te trabás, leé [Dourmashkin 23.6 y su apéndice 23D](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=573), 13 páginas. **Ojo en 23.6.1:** la ecuación (23.6.14) dice que en la resonancia la fase es cero. Es $-\pi/2$, como muestra su propia figura 23.17, y la velocidad del renglón que sigue arrastra el error.'
 resources:
   - edition: king-vibrations-and-waves/first
     parts: [ch03]
+    note: '3: oscilaciones forzadas. 25 págs.'
+    attention:
+      - { note: 'Lo que queda del comienzo se apaga como en la lectura sobre el oscilador amortiguado; cuando se fue, queda sólo el ritmo del empuje.' }

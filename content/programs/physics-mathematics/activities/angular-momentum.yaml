@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.angular-momentum
+type: reading
+title: El momento angular, y cuándo se conserva
+objectives:
+  - Decir por qué algo que va en línea recta también tiene momento angular, y respecto de qué punto.
+  - Decidir si se conserva, y elegir el punto que hace más corta la cuenta.
+motivation: Lo que no cambia aunque todo lo demás cambie.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 7.2 y 7.5: momento angular y torque. En total son 12 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch19-s2, ch19-s3, ch19-s4, ch19-s5, ch19-s6, ch19-s7, ch19-s8]
+    note: '19.2 a 19.8: momento angular de un punto y de un sistema, cuándo se conserva. 24 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch07-s2, ch07-s5]
+    role: alternative

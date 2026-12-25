@@ -4,10 +4,16 @@ kind: exercise
 id: physics.one-g-trip-to-alpha-centauri
 title: Un viaje a Alfa Centauri a 1 g
 origin: original
-materials: [Papel y lápiz]
-time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
-statement: |
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 5 y 7 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
   Una nave parte del reposo desde la Tierra hacia Alfa Centauri, a 4,37 años luz. Una balanza a bordo marca todo el tiempo el peso normal de cada persona. En la mitad del camino la nave gira y frena del mismo modo, hasta llegar en reposo. Tomá $g=9{,}81\ \mathrm{m/s^2}$, $c=2{,}998\times10^8\ \mathrm{m/s}$ y 1 año $=3{,}156\times10^7$ s. Ignorá la gravedad y el movimiento de las estrellas.
+
+  Tres cosas que podés usar sin deducirlas:
+
+  - Si la balanza marca siempre lo mismo, **visto desde la Tierra** un cuerpo de masa $m$ que viaja en la nave se mueve como si lo empujara una fuerza constante $mg$. Su momento, $\gamma mv$, crece $mg$ por segundo.
+  - $\displaystyle\int_0^u\frac{dw}{\sqrt{1+w^2}}=\ln\left(u+\sqrt{1+u^2}\right)$.
+  - Frenar gasta la misma fracción de nave que acelerar, y las fracciones de tramos seguidos se multiplican.
 
   1. ¿Cuánto dura el viaje para la Tierra y cuánto para la tripulación? ¿Cuál es la velocidad máxima?
   2. Un tripulante dice: «Hicimos 4,37 años luz en menos de 4 años; superamos a la luz». ¿Qué le contestás? En el instante de máxima velocidad, ¿a qué distancia está Alfa Centauri para ellos?
@@ -15,16 +21,17 @@ statement: |
   4. Imaginá el mejor motor posible: convierte masa en luz y la lanza toda hacia atrás. ¿Qué fracción de la nave que parte puede llegar? ¿Y si además tiene que volver sin cargar combustible?
   5. La Tierra transmite noticias sin parar. ¿De qué fecha son las que reciben al llegar? Si en cambio la nave no frenara nunca y siguiera acelerando igual, ¿recibirían todas las noticias, tarde o temprano? Dibujalo.
 prerequisites:
-  - { target: activity:physics.special-relativity, relation: strict, note: 'Dilatación, contracción, suma de velocidades.' }
-  - { target: activity:physics.relativistic-energy-and-momentum, relation: strict, note: Momento y energía. }
-  - { target: activity:physics.space-time, relation: strict, note: 'Intervalo, cono de luz.' }
-  - { target: activity:math.hyperbolic-functions, relation: strict, note: Funciones hiperbólicas. }
-  - { target: activity:math.taylor-polynomials, relation: strict, note: Taylor con error. }
-  - { target: activity:physics.work-and-potential-energy, relation: strict, note: El trabajo. }
+  - { target: activity:physics.lorentz-transformations, relation: strict, note: 'Relojes, distancias y señales.' }
+  - { target: activity:physics.four-momentum, relation: strict, note: 'El tiempo propio, el momento, la energía y la luz.' }
+  - { target: activity:math.taylor-polynomials, relation: strict, note: 'Taylor, con su error.' }
+  - { target: activity:physics.kinetic-energy-work-and-power, relation: strict, note: El trabajo de una fuerza. }
 hints:
   - La balanza no mide $dv/dt$ visto desde la Tierra. Pensá en un sistema inercial que en este instante va a la par de la nave, y mirá qué velocidad gana la nave en él durante un momento muy breve.
   - 'Las velocidades no se suman, pero hay una función de la velocidad que sí. Buscala: es la que crece de manera pareja con el reloj de a bordo.'
   - 'Para el motor, mirá la nave desde el sistema que va a la par: la luz que sale se lleva energía $E$ y momento $E/c$. Para las noticias, seguí el rayo que sale de la Tierra en el instante $t_e$ y buscá dónde corta la trayectoria.'
+  - 'Con el momento tenés $\gamma v=gt$. Despejá la velocidad. Para la distancia hay un atajo: el trabajo de una fuerza constante es la energía ganada.'
+  - 'El reloj de a bordo avanza $dt/\gamma$. Escribí $\gamma$ en función de $gt/c$ y mirá la integral que te dieron.'
+  - Para el motor, hacé la cuenta del momento y de la energía de **todo**, nave y luz, vista desde la Tierra. Para las noticias, seguí el rayo que sale de la Tierra en el instante $t_e$ y buscá cuándo alcanza a la nave.
 solution:
   answer: |
     1. 6,00 años para la Tierra y 3,58 para la tripulación. La velocidad máxima es $0{,}952\,c$.
@@ -32,44 +39,46 @@ solution:
     3. Durante unos 50 días, hasta $0{,}14\,c$.
     4. Llega 1/40 de la nave. Si tiene que volver, queda 1 parte en 1 600.
     5. Son de 1,63 años después de la partida. Si nunca frenara, no recibirían nada de lo emitido después de unos 354 días.
-  reasoning: |
-    **La trayectoria.** En el sistema que va a la par, la nave gana $dv'=g\,d\tau$. Al sumar velocidades,
+  reasoning: |-
+    **El movimiento.** De $\gamma v=gt$, con $u=gt/c$: $\gamma=\sqrt{1+u^2}$ y
 
-    $$\frac{v+dv'}{1+v\,dv'/c^2}\approx v+\left(1-\frac{v^2}{c^2}\right)g\,d\tau.$$
+    $$v=\frac{gt}{\sqrt{1+u^2}}.$$
 
-    Entonces $\dfrac{dv}{1-v^2/c^2}=g\,d\tau$. Con $v=c\tanh\varphi$ queda $d\varphi=g\,d\tau/c$: la cantidad $\varphi$ crece pareja. Como $\gamma=\cosh\varphi$, integrar $dt=\gamma\,d\tau$ y $dx=\gamma v\,d\tau$ da
+    El trabajo de la fuerza es la energía ganada, $mgx=(\gamma-1)mc^2$, así que $\gamma=1+gx/c^2$. Y el reloj de a bordo marca
 
-    $$\varphi=\frac{g\tau}{c},\qquad t=\frac cg\sinh\varphi,\qquad x=\frac{c^2}{g}\,(\cosh\varphi-1).$$
-
-    *Control con momento y energía.* Seguí un cuerpo de masa fija $m$ que viaja en la nave. De las fórmulas sale $\gamma v=c\sinh\varphi=gt$: su momento crece parejo, $dp/dt=mg$. No hace falta suponerlo; es un resultado. Entonces, visto desde la Tierra, lo empuja una fuerza constante $mg$, y su trabajo tiene que ser la energía ganada: $mgx=(\gamma-1)mc^2$. Eso da $\gamma=1+gx/c^2$, que coincide con la fórmula de $x$.
+    $$\tau=\int\frac{dt}{\gamma}=\frac cg\ln\left(u+\sqrt{1+u^2}\right).$$
 
     **1. Los tiempos.** Las unidades naturales son $c/g\approx0{,}968$ años (354 días) y $c^2/g\approx0{,}968$ años luz. La mitad del camino es 2,185 años luz:
 
-    $$\gamma_{\max}=1+\frac{2{,}185}{0{,}968}\approx3{,}256,\qquad \varphi_{\max}\approx1{,}849,\qquad v_{\max}\approx0{,}952\,c.$$
+    $$\gamma_{\max}=1+\frac{2{,}185}{0{,}968}\approx3{,}256,\qquad u_{\max}=\sqrt{\gamma_{\max}^2-1}\approx3{,}10,\qquad v_{\max}\approx0{,}952\,c.$$
 
-    Cada mitad dura $0{,}968\sinh\varphi_{\max}\approx3{,}00$ años en la Tierra y $0{,}968\,\varphi_{\max}\approx1{,}79$ a bordo. El viaje completo: **6,00 años** para la Tierra y **3,58** para la tripulación.
+    Cada mitad dura $0{,}968\,u_{\max}\approx3{,}00$ años en la Tierra y $0{,}968\ln(3{,}10+3{,}256)\approx1{,}79$ a bordo. El viaje completo: **6,00 años** para la Tierra y **3,58** para la tripulación.
 
     **2. ¿Más rápido que la luz?** Mezcla una distancia medida por la Tierra con un tiempo medido a bordo. En cualquier sistema inercial, la nave nunca pasa de $c$. En el instante de velocidad máxima, el sistema que va a la par mide la distancia que falta contraída: $2{,}185/3{,}256\approx0{,}67$ años luz. Un rayo de luz que salga con la nave llega antes: 4,37 años contra 6,00 para la Tierra.
 
-    **3. Hasta dónde sirve Newton.** Con $u=gt/c$, $v=\dfrac{gt}{\sqrt{1+u^2}}$. Por Taylor, $v\approx gt\left(1-\dfrac{u^2}{2}\right)$. Un 1 % pide $u^2\approx0{,}02$, $u\approx0{,}141$: **50 días**. El término siguiente, $\tfrac38u^4\approx1{,}5\times10^{-4}$, corrige medio día. La velocidad es entonces $0{,}14\,c$, unos 42 000 km/s.
+    **3. Hasta dónde sirve Newton.** Por Taylor, $v\approx gt\left(1-\dfrac{u^2}{2}\right)$. Un 1 % pide $u^2\approx0{,}02$, $u\approx0{,}141$: **50 días**. El término siguiente, $\tfrac38u^4\approx1{,}5\times10^{-4}$, corrige medio día. La velocidad es entonces $0{,}14\,c$, unos 42 000 km/s.
 
-    Con el reloj de a bordo la pregunta es otra: ahí $v=c\tanh(g\tau/c)$, y $v=g\tau$ alcanza durante unos 61 días, hasta $0{,}17\,c$. Si contestaste eso, el razonamiento está bien; cambia el reloj.
+    Con el reloj de a bordo la pregunta es otra, y da unos 61 días. Si contestaste eso, el razonamiento está bien; cambia el reloj.
 
-    **4. El combustible.** En el sistema que va a la par, la masa baja $|dM|$, la luz se lleva un momento $c\,|dM|$ y $M\,dv'=-c\,dM$. Entonces $d\varphi=-dM/M$ y $M_i/M_f=e^{\varphi}$.
+    **4. El combustible.** Desde el reposo, la nave pasa de $M_i$ a $M_f$ y la luz se lleva una energía $E$ y un momento $E/c$. Los totales no cambian:
 
-    *Otra manera.* Con los totales vistos desde la Tierra: $M_ic^2=\gamma M_fc^2+E$ y $\gamma M_fv=E/c$. Se elimina $E$: $M_i/M_f=\gamma(1+v/c)=e^\varphi$.
+    $$M_ic^2=\gamma M_fc^2+E,\qquad \gamma M_fv=\frac Ec\quad\Rightarrow\quad\frac{M_i}{M_f}=\gamma\left(1+\frac vc\right)\approx6{,}36.$$
 
-    Acelerar y frenar son dos tramos: $e^{2\varphi_{\max}}\approx40$. Llega **1/40** de la nave, un 2,5 %. Ida y vuelta son cuatro: $e^{4\varphi_{\max}}\approx1\,600$. Y es el mejor motor que admite la física que leíste.
+    Acelerar y frenar son dos tramos: $6{,}36^2\approx40$. Llega **1/40** de la nave, un 2,5 %. Ida y vuelta son cuatro: $6{,}36^4\approx1\,600$. Y es el mejor motor que admite la física que leíste.
 
     **5. Las noticias.** Una señal que sale en $t_e$ alcanza a la nave cuando $t_e=t-x/c$. Al llegar: $6{,}00-4{,}37\approx1{,}63$ años después de la partida. En 3,58 años propios recibieron 1,63 años de noticias.
 
-    Si nunca frena:
+    Si nunca frena, $x=\dfrac{c^2}g\left(\sqrt{1+u^2}-1\right)$ y
 
-    $$t_e=\frac cg\left(\sinh\varphi-\cosh\varphi+1\right)=\frac cg\left(1-e^{-\varphi}\right)<\frac cg.$$
+    $$t_e=\frac cg\left(1+u-\sqrt{1+u^2}\right)<\frac cg.$$
 
-    Nada de lo emitido después de unos **354 días** los alcanza jamás, aunque la nave vaya siempre más lento que la luz. En el dibujo, la trayectoria es una hipérbola que se acerca a una recta de luz sin cortarla. Los rayos posteriores a esa recta quedan del otro lado.
+    (El paréntesis se acerca a 1 sin llegar: probalo con $u=10$ y $u=100$.) Nada de lo emitido después de unos **354 días** los alcanza jamás, aunque la nave vaya siempre más lento que la luz. En el dibujo, la trayectoria es una hipérbola que se acerca a una recta de luz sin cortarla. Los rayos posteriores a esa recta quedan del otro lado.
+
+    *Otra manera, con lo que sigue.* La cantidad $\varphi=g\tau/c$ crece pareja con el reloj de a bordo, y $v=c\tanh\varphi$, $\gamma=\cosh\varphi$, $u=\sinh\varphi$. Al sumar velocidades, las $\varphi$ se suman. Por eso los factores de los tramos se multiplican: cada uno es $e^{\varphi}$.
 
     **Control.** Se sumaron velocidades en 200 000 pasos con un programa: dio $0{,}9517\,c$, 3,00 años y 2,185 años luz para la primera mitad.
+
+    **Ahora leé «El mismo viaje, por otro camino».** Deduce la velocidad, la distancia, el reloj de a bordo y la recta que nadie cruza por otro camino. Escribe la aceleración $a'$ donde acá dice $g$.
   verification:
     status: unverified
     sources:
@@ -77,16 +86,17 @@ solution:
         locator: odd/research/review-stage-1-problems.md
       - citation: Segunda revisión de los problemas, hecha por una IA
         locator: odd/research/review-stage-1-problems-2.md
-    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. La segunda revisión no resolvió la pregunta para ir más lejos.'
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-8-14.md
+    note: La escribió una IA. La primera mitad se controló sumando velocidades con un programa que no está en el repositorio. Otra IA, que no la escribió, resolvió el problema por su cuenta y llegó a lo mismo. Ninguna persona experta la revisó.
 criteria:
   - { description: dicho qué reloj mide cada tiempo y qué regla mide cada distancia }
-  - { description: 'la aceleración definida por la balanza, no por la Tierra' }
-  - { description: 'control del límite lento: para $\varphi$ chico deben salir $v=gt$ y $x=gt^2/2$' }
+  - { description: 'control del límite lento: para $u$ chico deben salir $v=gt$ y $x=gt^2/2$' }
+  - { description: 'el momento de la luz contado, además de su energía' }
   - { description: el diagrama con la recta de luz límite }
 frequentMistakes:
   - Usar $x=gt^2/2$ hasta el final.
   - 'Calcular el tiempo de a bordo dividiendo por un único $\gamma$: cambia todo el viaje.'
-  - Conservar energía y olvidar el momento de la luz.
   - Creer que una señal más rápida que la nave siempre la alcanza.
 further:
   question: Si la nave es larga y las dos puntas mantienen su distancia para la tripulación, ¿marcan lo mismo las balanzas en la proa y en la popa?
@@ -94,7 +104,13 @@ further:
 reviews:
   - reviewer: Agente revisor de los problemas, primera revisión
     reviewedOn: "2026-12-24"
-    note: Primera versión del problema. No es una persona experta y no pudo consultar los libros.
+    note: Primera versión del problema. No es una persona experta y no pudo consultar los libros. Leyó una versión anterior del enunciado.
   - reviewer: Agente revisor de los problemas, segunda revisión
     reviewedOn: "2026-12-24"
-    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros. Leyó una versión anterior del enunciado.
+  - reviewer: Agente que hizo de estudiante, fases 8 a 14
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: el camino de la solución, que ahora va por el momento.'
+verification:
+  status: unverified
+  note: La distancia a la estrella está citada de memoria. El viaje es inventado.

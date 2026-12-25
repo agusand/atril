@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.motion-by-integrating
+type: reading
+title: De la aceleración a la posición, y el tiro
+objectives:
+  - Pasar de una aceleración que cambia con el tiempo a la posición, y decir qué dos datos faltan.
+  - Separar un tiro en dos movimientos que no se enteran uno del otro.
+motivation: De la aceleración a la posición, también cuando la aceleración cambia.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 1.9: integrar el movimiento, con el tiro del ejemplo 1.10. En total son 3 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch04-s6, ch05-s2]
+    note: 4.6, con integrales; 5.2, tiro. 23 págs.
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch01-s9]
+    role: alternative

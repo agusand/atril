@@ -6,9 +6,9 @@ type: reading
 title: Conservación de la energía
 objectives:
   - 'Decir qué afirma la conservación de la energía y qué no: por qué es una cuenta que cierra y no un mecanismo.'
-  - Deducir qué peso equilibra a otro en una máquina ideal, suponiendo sólo que no existe el movimiento perpetuo.
-  - Decir adónde fue la energía de un péndulo que termina quieto, y cómo comprobarías que no se perdió.
-motivation: Una ley que vale sin saber cómo funcionan las cosas por dentro.
+  - Deducir qué peso equilibra a otro en una máquina ideal, suponiendo sólo que no hay movimiento perpetuo.
+motivation: 'Una ley que vale sin saber cómo funcionan las cosas por dentro. Son ideas: calcular con energía llega en la fase 5.'
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch04]
+    note: 12 págs.

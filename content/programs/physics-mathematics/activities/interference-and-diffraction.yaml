@@ -5,10 +5,10 @@ id: physics.interference-and-diffraction
 type: reading
 title: Interferencia y difracción
 objectives:
-  - Explicar por qué una abertura más angosta desparrama más la onda.
-  - Explicar de dónde salen las franjas de dos rendijas, y predecir qué les pasa al acercar las rendijas o cambiar el color.
-  - Decir adónde fue la energía que falta en las franjas oscuras.
-motivation: Prepara la cuántica y la óptica. El problema no lo necesita.
+  - Decir de dónde salen las franjas de dos rendijas, y qué les pasa al acercarlas.
+  - Decir qué le pasa a una onda al achicar la abertura.
+motivation: 'Prepara la cuántica y la óptica. El problema no lo necesita: por eso va después.'
 resources:
   - edition: king-vibrations-and-waves/first
     parts: [ch07]
+    note: 20 págs.

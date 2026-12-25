@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.accelerated-motion
+type: reading
+title: El mismo viaje, por otro camino
+objectives:
+  - Decir qué parte del universo no puede mandarle nunca una señal a alguien que siempre acelera.
+motivation: 'Después del problema: el mismo viaje, por otro camino y escrito por otra persona. Sirve para corregirte.'
+resources:
+  - edition: tong-dynamics-and-relativity/online
+    parts: [ch07-s4-6]
+    note: '7.4.6: movimiento acelerado. 3 págs.'
+    attention:
+      - { note: 'La primera página usa matrices. Podés empezar en «Suppose now that the particle undergoes constant acceleration»: la fórmula de arriba es la que sale de derivar $\gamma v=gt$.' }

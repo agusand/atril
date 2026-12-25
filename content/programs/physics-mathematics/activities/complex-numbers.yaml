@@ -5,11 +5,12 @@ id: math.complex-numbers
 type: reading
 title: Números complejos
 objectives:
-  - Construir los complejos como pares de números reales, y decir qué se gana al no dar por supuesta $\sqrt{-1}$.
-  - Escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$, y decir qué guardan el módulo y el argumento de $A$.
-  - Explicar por qué no se puede decir qué complejo es mayor sin romper alguna regla del orden de los reales.
-motivation: La versión con demostraciones de donde te dejó Feynman.
-skipIf: te resulta natural escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$.
+  - Decir qué le hace a una flecha multiplicarla por un número complejo.
+  - 'Escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$, y decir qué guardan el módulo y el argumento de $A$.'
+motivation: La herramienta de las tres fases que siguen, con demostraciones.
+skipIf: 'te resulta natural escribir una oscilación como $\mathrm{Re}(Ae^{i\omega t})$.'
+instructions: Si querés ir derecho a las oscilaciones, alcanza con el [apéndice 23B de Dourmashkin](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=573), 3 páginas al final del capítulo 23.
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5, ch09-s6, ch09-s7, ch09-s8, ch09-s9]
+    note: '9.1 a 9.9: números complejos. 10 págs.'

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.unequal-masses-and-beads
+title: Dos masas distintas, y dos cuentas en un hilo
+origin: original
+source:
+  citation: Curso 8.03SC del MIT, OpenCourseWare
+  locator: Final de práctica 1, n.º 2, y final de práctica 2, n.º 2
+  url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/download/
+materials: [Papel y lápiz, 'El enunciado, que está en inglés', 'Calculadora, para las preguntas nuestras']
+time: 'Entre 3 y 4 horas los dos. El corte natural está entre uno y otro. Es una estimación: nadie lo probó.'
+statement: |-
+  Dos problemas cortos de los finales de práctica del curso de ondas del MIT. En uno, las dos cosas unidas son distintas; en el otro, iguales.
+
+  | | Enunciado |
+  |---|---|
+  | **A. Distintas** | [Final de práctica 1](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practicefinalexam1/), n.º 2 |
+  | **B. Iguales** | [Final de práctica 2](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practicefinalexam2/), n.º 2 |
+
+  **A.** Dos masas, una el doble de la otra, cada una con su resorte contra una pared. Una banda tensa las une de costado. Hay que hallar los dos ritmos comunes y dibujar cómo se mueve cada masa en cada uno.
+
+  **B.** Dos cuentas iguales en un hilo tenso. Hay que hallar los modos y, si se aparta una sola y se la suelta, cómo se mueve la otra.
+
+  **Lo que los enunciados dan por sabido.**
+
+  - Una banda o un hilo tenso, con tensión $T$, tira de costado con una fuerza $T$ por su pendiente. Para desplazamientos chicos, la pendiente es la diferencia de alturas dividida por el largo, y $T$ no cambia.
+  - En B pide «la matriz $M^{-1}K$». Es la tabla de los cuatro coeficientes de tus dos ecuaciones, con las masas ya pasadas al otro lado. Si trabajás con las dos ecuaciones, es lo mismo.
+
+  Los demás problemas de esos exámenes son de luz: no son para esta etapa.
+
+  **Una pregunta nuestra sobre B.** Apartaste una cuenta y la soltaste. ¿Vuelve alguna vez el hilo a estar **exactamente** como al principio?
+prerequisites:
+  - { target: activity:physics.normal-modes-with-matrices, relation: strict, note: Los osciladores distintos. }
+  - { target: activity:physics.coupled-oscillators, relation: strict, note: Los modos. }
+  - { target: activity:physics.modes-from-symmetry, relation: strict, note: 'La simetría, y el comienzo apartando una sola parte.' }
+hints:
+  - '**Para A.** Si una masa se adelanta a la otra, la banda tira de las dos con la misma fuerza y para lados opuestos. Buscá soluciones en que las dos lleven el mismo ritmo.'
+  - '**Para B.** El hilo es igual visto en un espejo. ¿Qué dos movimientos quedan iguales a sí mismos, o justo al revés? En uno de los dos, el tramo del medio no hace nada.'
+solution:
+  answer: |-
+    **La solución está en la página del curso.** Antes de abrirla, leé este aviso.
+
+    Rehicimos las cuentas de las dos soluciones y no encontramos errores, salvo un rótulo: en la de B, la ecuación (11) es la de la segunda cuenta, no la de la primera. La de A usa matrices. La de B escribe el movimiento general con cuatro constantes: con las cuentas quietas al comienzo, alcanza con dos.
+
+    **Dónde está:**
+
+    - **A. Distintas**: [Solución](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practicefinalexam1_solutions/), págs. 4 a 6
+    - **B. Iguales**: [Solución](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practicefinalexam2_solutions/), págs. 2 y 3
+  reasoning: |-
+    ### Respuesta a la pregunta nuestra
+
+    **No, nunca.** Los dos ritmos están en la relación $\sqrt5$. Para volver al comienzo, los dos modos tendrían que haber dado una cantidad entera de vueltas a la vez, y entonces $\sqrt5$ sería un cociente de enteros. No lo es. Se acerca tanto como quieras, si esperás lo suficiente, pero no llega. La etapa 2 vuelve sobre esto.
+
+    Nadie más leyó esta respuesta.
+  verification:
+    status: unverified
+    sources:
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-8-14.md
+    note: La solución publicada es del curso 8.03SC del MIT. Una IA la abrió, página por página, rehízo las cuentas principales y encontró lo que dice el aviso; otra la comparó con su propia respuesta. Las respuestas a las preguntas nuestras las escribió una IA y las controló con un programa que no está en el repositorio, salvo donde son sólo un argumento. Ninguna persona experta las revisó.
+criteria:
+  - { description: 'las dos fuerzas de la banda, iguales y opuestas' }
+  - { description: 'en A, la relación entre los movimientos en cada modo, con signo, y no sólo los ritmos' }
+  - { description: 'en B, los modos encontrados antes de resolver' }
+frequentMistakes:
+  - Olvidar que en A una masa es el doble y su resorte también.
+  - Suponer que en los modos de A las dos se mueven lo mismo.
+  - En B, olvidar que cada cuenta tiene hilo de los dos lados.
+reviews:
+  - reviewer: Agente que hizo de estudiante, fases 8 a 14
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: lo que se dice de la matriz.'
+verification:
+  status: verified
+  checkedOn: "2026-12-25"
+  sources:
+    - citation: Curso 8.03SC del MIT, OpenCourseWare
+      locator: Final de práctica 1, n.º 2, y final de práctica 2, n.º 2
+      url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/download/
+  note: 'Otra IA abrió las páginas del enunciado y de la solución, con sus números de problema. El enunciado no se copia: acá está de qué trata, lo que falta y las preguntas que agregamos.'

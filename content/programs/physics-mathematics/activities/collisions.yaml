@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.collisions
+type: reading
+title: Choques
+objectives:
+  - Decir qué se conserva en todo choque sin fuerzas de afuera, y qué sólo en algunos.
+  - Mostrar que en un choque elástico la rapidez relativa no cambia.
+  - Hallar cómo terminan dos cuerpos de masas distintas después de un choque elástico en una recta.
+motivation: Saber cómo termina un choque sin saber qué pasó en el medio.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 6.5: choques y leyes de conservación. En total son 8 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch15-s2, ch15-s3, ch15-s4, ch15-s5, ch15-s6, ch15-s7]
+    note: 15.2 a 15.5, choques en una recta; en el plano, 15.6 hasta el ejemplo 15.5, y 15.7. 24 págs.
+    skippable:
+      - { note: 'El ejemplo 15.8: al pasar al laboratorio, pone $v_{cm}$ con el signo al revés. La velocidad es la otra **más** $v_{cm}$.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch06-s5]
+    role: alternative

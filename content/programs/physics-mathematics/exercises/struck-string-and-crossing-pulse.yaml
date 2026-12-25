@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.struck-string-and-crossing-pulse
+title: Una cuerda golpeada, y un pulso que cruza
+origin: original
+source:
+  citation: Curso 8.03SC del MIT, OpenCourseWare
+  locator: Final de práctica 1, n.º 5, y examen de práctica 2, n.º 4
+  url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/download/
+materials: [Papel y lápiz, 'El enunciado, que está en inglés', 'Calculadora, para las preguntas nuestras']
+time: 'Entre 3 y 5 horas los dos. El corte natural está entre uno y otro. Es una estimación: nadie lo probó.'
+statement: |-
+  Dos problemas del curso de ondas del MIT: uno se entiende con modos, el otro con pulsos, y al final cada uno sirve para mirar el otro.
+
+  | | Enunciado |
+  |---|---|
+  | **A. La cuerda golpeada** | [Final de práctica 1](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practicefinalexam1/), n.º 5 |
+  | **B. El pulso que cruza** | [Examen de práctica 2](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practiceexam2/), n.º 4 |
+
+  **A.** Una cuerda fija en las dos puntas está derecha y quieta. Un golpe le da velocidad a un tramo chico del medio: una mitad para un lado, la otra para el opuesto. Hay que hallar cuánto hay de cada modo, cuál falta, y dibujarla un rato después.
+
+  **B.** Un pulso en forma de rampa llega a la unión de dos cuerdas distintas y después a una pared. Hay que hallar qué vuelve y qué pasa, y dibujar dos momentos.
+
+  **Lo que los enunciados no te dan.**
+
+  - En A la cuerda larga mide **$2L$**, no $L$.
+  - Tus lecturas sueltan la cuerda quieta desde una forma; acá arranca derecha y con velocidad. Entonces cada modo va como $\sin\omega_nt$ en vez de $\cos\omega_nt$, y lo que se reparte en modos es la velocidad inicial.
+  - Para el dibujo de A: una cuerda que arranca derecha con velocidad $V(x)$ se mueve, mientras no llegue a las puntas, como $y(x,t)=\dfrac1{2v}\displaystyle\int_{x-vt}^{x+vt}V\,dx$. Podés comprobar que cumple la ecuación de onda y el comienzo.
+  - La suma de modos de A se puede derivar término a término. Cuándo está permitido es tema de la fase 14.
+  - En B, la lectura «Qué vuelve y qué pasa cuando la cuerda cambia» da cuánto vuelve y cuánto pasa para ondas $e^{ikx}$. Esos dos números no dependen de $k$: valen para un pulso de cualquier forma. Lo que vuelve viaja al revés, así que su dibujo queda como en un espejo.
+
+  **Una pregunta nuestra.** ¿Por qué el modo más grave no suena en A? Contestala sin integrar. ¿Dónde y cómo habría que golpear para que sonara lo más posible?
+prerequisites:
+  - { target: activity:physics.standing-waves, relation: strict, note: Los modos de una cuerda. }
+  - { target: activity:physics.fourier-on-a-string, relation: strict, note: Repartir una forma en modos. }
+  - { target: activity:physics.travelling-waves, relation: strict, note: La ecuación de onda. }
+  - { target: activity:physics.waves-at-a-junction, relation: strict, note: Lo que vuelve y lo que pasa en una unión. }
+hints:
+  - '**Para A.** Derivá la suma de modos respecto del tiempo y poné $t=0$. Queda una serie de senos igual a la velocidad que te dan: los coeficientes salen con la integral de siempre, partida en dos tramos.'
+  - '**Para B.** En la unión, las dos cuerdas están a la misma altura y sus tirones se compensan. Calculá la impedancia y la velocidad de cada una antes de escribir nada: hay una casualidad que simplifica el dibujo.'
+solution:
+  answer: |-
+    **La solución está en la página del curso.** Antes de abrirla, leé este aviso.
+
+    La de B está bien, pero usa $t$ para dos cosas: el tiempo y, de (45) a (47), la parte que pasa. En la de A, los coeficientes están bien y la forma del dibujo también, pero la **altura** de los dos picos está mal por un factor. Si la tuya es distinta, controlala sumando los primeros modos con tus coeficientes.
+
+    **Dónde está:**
+
+    - **A. La cuerda golpeada**: [Solución](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practicefinalexam1_solutions/), págs. 12 a 14
+    - **B. El pulso que cruza**: [Solución](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practiceexam2_solutions/), págs. 5 a 7
+  reasoning: |-
+    ### Qué va donde la publicada se equivoca
+
+    Dice $h=av_0/v$, con $v=\sqrt{T/\mu}$. Va **la mitad**, $av_0/2v$. Sumamos cuatro mil modos con los coeficientes de la misma solución, con $a=0{,}1L$, y da la mitad.
+
+    ### Respuesta a la pregunta nuestra
+
+    El modo más grave es igual de los dos lados del medio, y el golpe es opuesto: lo que una mitad le da, la otra se lo quita. Lo mismo les pasa a todos los modos impares. Para que suene lo más posible, el golpe tiene que ir todo para el mismo lado y ser en el medio, donde ese modo se mueve más. Es lo contrario de lo que hace un piano, que golpea cerca de una punta para tener muchos.
+
+    Nadie más leyó esta respuesta.
+  verification:
+    status: unverified
+    sources:
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-8-14.md
+    note: La solución publicada es del curso 8.03SC del MIT. Una IA la abrió, página por página, rehízo las cuentas principales y encontró lo que dice el aviso; otra la comparó con su propia respuesta. Las respuestas a las preguntas nuestras las escribió una IA y las controló con un programa que no está en el repositorio, salvo donde son sólo un argumento. Ninguna persona experta las revisó.
+criteria:
+  - { description: la simetría usada antes de integrar }
+  - { description: 'en B, las dos condiciones en la unión escritas con palabras: misma altura, tirones que se compensan' }
+  - { description: 'los signos de lo que vuelve, en la unión y en la pared, explicados' }
+frequentMistakes:
+  - Repartir en modos la forma, que es cero, en vez de la velocidad.
+  - 'En B, creer que no puede pasar un pulso más alto que el que llega: lo que se conserva es la energía, no la altura.'
+reviews:
+  - reviewer: Agente que hizo de estudiante, fases 8 a 14
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: la fórmula para el dibujo de A y lo que se dice de los pulsos en B.'
+verification:
+  status: verified
+  checkedOn: "2026-12-25"
+  sources:
+    - citation: Curso 8.03SC del MIT, OpenCourseWare
+      locator: Final de práctica 1, n.º 5, y examen de práctica 2, n.º 4
+      url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/download/
+  note: 'Otra IA abrió las páginas del enunciado y de la solución, con sus números de problema. El enunciado no se copia: acá está de qué trata, lo que falta y las preguntas que agregamos.'

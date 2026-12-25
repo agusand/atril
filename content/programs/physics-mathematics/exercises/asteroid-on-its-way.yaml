@@ -27,8 +27,8 @@ prerequisites:
   - { target: activity:physics.two-bodies-and-effective-potential, relation: strict, note: La reducción de dos cuerpos a uno y el potencial efectivo. }
   - { target: activity:physics.kepler-problem, relation: strict, note: El problema de Kepler. }
   - { target: activity:physics.scattering, relation: strict, note: El parámetro de impacto y la sección eficaz. }
-  - { target: activity:physics.vectors-in-physics, relation: strict, note: La suma de velocidades. }
-  - { target: activity:math.conics-and-planetary-motion, relation: strict, note: Las órbitas. }
+  - { target: activity:physics.relative-velocity, relation: strict, note: La suma de velocidades. }
+  - { target: activity:physics.kepler-laws-and-orbit-changes, relation: strict, note: Las órbitas. }
 hints:
   - Lejos, el asteroide tiene toda su energía en movimiento. ¿Cuánto vale ahí su momento angular respecto del centro de la Tierra? Las dos cosas siguen valiendo cuando está cerca.
   - 'Un empujón a lo largo del movimiento no cambia el lugar por donde pasa: vuelve al mismo punto. ¿Qué cambia, entonces?'

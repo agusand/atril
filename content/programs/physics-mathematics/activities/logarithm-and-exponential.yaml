@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.logarithm-and-exponential
+type: reading
+title: El logaritmo como un área, y la exponencial
+objectives:
+  - Explicar por qué el área bajo $1/x$ convierte productos en sumas.
+  - Derivar e integrar exponenciales y logaritmos.
+motivation: El logaritmo nace como un área. Desde la lectura que sigue aparece en casi todo.
+skipIf: 'podés decir por qué $\int dx/x$ es un logaritmo.'
+resources:
+  - edition: apostol-calculus-1/second
+    parts: [ch06-s3, ch06-s4, ch06-s5, ch06-s6, ch06-s7, ch06-s12, ch06-s13, ch06-s14, ch06-s15, ch06-s16]
+    note: 6.3 a 6.7, el logaritmo; 6.12 a 6.16, la exponencial. 17 págs.

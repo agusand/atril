@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.modes-from-symmetry
+type: reading
+title: Encontrar los modos por simetría
+objectives:
+  - Usar la simetría para adivinar los modos.
+  - Armar con modos el movimiento que empieza apartando una sola parte.
+motivation: Encontrar los modos sin resolver nada, porque el sistema es igual en un espejo.
+skipIf: con King 4 podés adivinar los modos de dos cosas iguales.
+resources:
+  - edition: georgi-physics-of-waves/mit-2016
+    parts: [ch04-s1]
+    note: '4.1, hasta 4.1.1 inclusive: simetría y latidos. 7 págs.'
+    stops:
+      - { note: Antes de 4.1.2. }

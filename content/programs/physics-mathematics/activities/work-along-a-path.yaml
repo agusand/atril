@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.work-along-a-path
+type: reading
+title: El trabajo cuando el camino dobla
+objectives:
+  - Decir por qué una fuerza perpendicular al movimiento no trabaja, aunque sea enorme.
+  - Calcular el trabajo de la gravedad que baja como $1/r^2$.
+motivation: La energía cuando el camino dobla.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé el resto de 5.3, con el ejemplo 5.10. En total son 7 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch13-s8, ch13-s9, ch13-s10, ch13-s11]
+    note: '13.8 a 13.11: el trabajo en un camino. 15 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch05-s3]
+    role: alternative

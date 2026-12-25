@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: tong-dynamics-and-relativity
+type: other
+title: Dynamics and Relativity
+authors: [Tong]
+editions:
+  - id: online
+    designation: Notas en el sitio del autor
+    language: en
+    url: https://davidtong.org/teaching/dynamics-and-relativity/
+    access:
+      cost: free
+    note: |-
+      Es gratis, en inglés, y cada capítulo es un archivo. Es seco: escribe mucho en pocas líneas.
+
+      - Deja la $c$ escrita.
+      - Desde 7.3.2 usa matrices, que en este recorrido llegan después: cada lectura dice qué saltear.
+      - En 7.4.6 llama $a'$ a la aceleración que siente quien viaja.
+    contents:
+      - id: ch07
+        type: chapter
+        number: '7'
+        url: https://davidtong.org/pdfs/teaching/dynamics-and-relativity/dynrel7.pdf
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s3-1, type: section, number: 7.3.1 }
+          - { id: ch07-s4-1, type: section, number: 7.4.1 }
+          - { id: ch07-s4-2, type: section, number: 7.4.2 }
+          - { id: ch07-s4-3, type: section, number: 7.4.3 }
+          - { id: ch07-s4-4, type: section, number: 7.4.4 }
+          - { id: ch07-s4-5, type: section, number: 7.4.5 }
+          - { id: ch07-s4-6, type: section, number: 7.4.6 }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: PDF del autor
+          url: https://davidtong.org/pdfs/teaching/dynamics-and-relativity/dynrel7.pdf
+      note: 'Se abrió el capítulo 7: números de las secciones que se piden. Otra IA leyó el texto de 7.2.3 y de 7.4.4 a 7.4.6.'

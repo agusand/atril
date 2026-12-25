@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.rotational-energy-and-inertia
+type: reading
+title: Momento de inercia, y la energía de lo que gira
+objectives:
+  - Calcular el momento de inercia de una varilla y de un disco.
+  - Pasarlo a otro eje paralelo.
+motivation: Cuánto cuesta hacer girar algo depende de dónde está la masa.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 7.3: eje fijo, momento de inercia, ejes paralelos; de 7.9, la energía. Además, Dourmashkin 16A, 3 páginas: ejes paralelos, paso a paso. En total son 12 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch16-s2, ch16-s3, ch16-s4, ch16-app-a]
+    note: '16.2 a 16.4: ángulos, momento de inercia, energía; el apéndice 16A, ejes paralelos. 20 págs.'
+    attention:
+      - { parts: [ch16-s3], note: 'En el disco, seguí la cuenta por anillos, en la observación de la pág. 16-9: la otra usa una integral doble.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch07-s3, ch07-s9]
+    role: alternative

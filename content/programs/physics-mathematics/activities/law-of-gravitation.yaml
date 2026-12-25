@@ -5,11 +5,10 @@ id: physics.law-of-gravitation
 type: reading
 title: La teoría de la gravitación
 objectives:
-  - Contar cómo se llega de las leyes de Kepler y las del movimiento a una sola fuerza, y separar lo que se observó de lo que se dedujo.
-  - Explicar por qué la Luna cae todo el tiempo y no llega, y qué tiene que ver con una piedra.
-  - 'Decir qué explica la ley de gravitación y qué no: por qué tener la fórmula no es tener el mecanismo.'
-  - Explicar por qué una piedra pesada y una liviana caen igual donde no hay aire, si la Tierra no tira de las dos con la misma fuerza.
-motivation: Ver nacer una ley, de los datos a la fórmula. Todavía sin cálculo.
+  - Nombrar las tres leyes de Kepler y decir qué agregó Newton.
+  - Explicar con palabras las mareas, contando que la Tierra y la Luna giran alrededor de un punto común.
+motivation: 'Ver nacer una ley, de los datos a la fórmula. Abre la fase: ninguna cuenta se apoya en él.'
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch07]
+    note: 16 págs.

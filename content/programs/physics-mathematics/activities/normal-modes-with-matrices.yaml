@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.normal-modes-with-matrices
+type: reading
+title: Dos osciladores cualesquiera, con matrices
+objectives:
+  - Escribir las ecuaciones de dos cosas unidas, aunque sean distintas.
+  - Hallar los ritmos comunes y cuánto se mueve cada parte en cada uno.
+motivation: King trata osciladores iguales. Acá están los distintos, que son los del problema.
+instructions: '**Las matrices entran acá,** porque la 3.3 y la 4.1 están escritas con ellas. La etapa 2 vuelve con Apostol II y más calma. El problema se puede hacer sin ellas: poné $x_1=A\cos\omega t$ y $x_2=B\cos\omega t$, despejá $B/A$ de cada ecuación e igualá.'
+resources:
+  - edition: georgi-physics-of-waves/mit-2016
+    parts: [ch03-s1, ch03-s2, ch03-s3]
+    note: '3.1; 3.2, multiplicar matrices y qué es un determinante, 10 páginas; 3.3, desde el comienzo hasta 3.3.3: dos osciladores cualesquiera. 23 págs.'
+    skippable:
+      - { parts: [ch03-s2], note: Si ya sabés multiplicar matrices. }
+    stops:
+      - { parts: [ch03-s3], note: Antes de 3.3.4. }

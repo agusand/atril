@@ -5,15 +5,16 @@ id: physics.potential-energy-and-fields
 type: reading
 title: Trabajo y energía potencial, conclusión
 objectives:
-  - Decidir si una fuerza tiene energía potencial, y decir qué falla con el rozamiento.
-  - Decir qué le pasa a la energía cuando hay rozamiento, y por qué entre átomos la cuenta vuelve a cerrar.
-  - Explicar qué se gana al hablar de un campo en un punto donde no hay nada.
-  - Pasar de un potencial a la fuerza y volver, y explicar el signo menos y por qué el cero se puede elegir.
-motivation: Cuándo existe una energía potencial y qué es un campo.
+  - Decir por qué sostener un peso cansa, si no hace trabajo.
+  - Decir por qué, mirando átomos, no hay fuerzas que pierdan energía.
+motivation: Por qué sostener una valija cansa y no es trabajo, y qué se pierde de verdad con el rozamiento.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch14]
+    note: 14 págs.
     attention:
       - { note: Buscá la condición exacta para que una fuerza tenga energía potencial. Tené a mano el rozamiento como caso de prueba. }
       - { note: 'Prestá atención a la palabra «campo»: qué se gana al hablar de un punto donde no hay nada.' }
       - { note: Cerrá el libro y tratá de decir adónde va la energía cuando «se pierde». }
+    skippable:
+      - { note: 'En la última sección usa derivadas parciales: seguí de largo.' }

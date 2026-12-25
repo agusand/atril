@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.two-ways-to-drive
+title: Dos maneras de empujar
+origin: original
+source:
+  citation: Curso 8.03SC del MIT, OpenCourseWare
+  locator: Examen de práctica 1, n.º 2
+  url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/download/
+materials: [Papel y lápiz, 'El enunciado, que está en inglés', 'Calculadora, para las preguntas nuestras']
+time: 'Entre 3 y 4 horas. Hay un buen corte antes de las preguntas nuestras. Es una estimación: nadie lo probó.'
+statement: |-
+  Es de un examen de práctica del curso de ondas del MIT. Le sumamos el caso que falta, que es el de cualquier auto.
+
+  | | Enunciado |
+  |---|---|
+  | **Dos maneras** | [Examen de práctica 1](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practiceexam1/), n.º 2 |
+
+  Una masa está entre dos paredes: de un lado la une un amortiguador; del otro, un resorte. Primero se sacude la punta del amortiguador; después, la del resorte. En los dos casos hay que escribir la ecuación, hallar la amplitud, a qué ritmo es máxima, y qué pasa muy lento y muy rápido.
+
+  **Lo que el enunciado no te dice.** Nadie empuja la masa: se mueve la otra punta. La fuerza del resorte depende de cuánto se estira, o sea de la **diferencia** entre las dos posiciones. La del amortiguador, de la diferencia entre las dos velocidades.
+
+  **Para leer la solución.** Llama $\Gamma$ a $b/m$ y $\omega_0^2$ a $k/m$. *Damper*, amortiguador; *steady state*, el movimiento ya instalado.
+
+  **Tres preguntas nuestras.** Hacelas al final:
+
+  - En un auto, el suelo sacude las dos puntas a la vez: resorte y amortiguador están entre la rueda y la carrocería. El peso no aparece si medís desde donde el auto queda quieto. Escribí la ecuación y la amplitud. ¿Hace falta empezar de nuevo?
+  - Mostrá que hay un ritmo en que la carrocería se mueve **tanto** como el suelo, sea como sea el amortiguador. Tanto, no al mismo tiempo: ¿va atrasada?
+  - Un mecánico propone amortiguadores el doble de duros. Con lo anterior, ¿cuándo le hacés caso?
+prerequisites:
+  - { target: activity:physics.forced-oscillations, relation: strict, note: El oscilador forzado y su versión compleja. }
+  - { target: activity:math.particular-solution-and-resonance, relation: strict, note: La solución particular. }
+  - { target: activity:physics.damped-oscillator, relation: strict, note: El amortiguamiento. }
+hints:
+  - Pasá todo lo que tiene la $x$ a la izquierda. Lo que queda a la derecha es el empuje. En un caso es el movimiento de la punta; en el otro, su velocidad.
+  - 'Buscá la solución $x=\mathrm{Re}(Ae^{i\omega t})$. Derivar es multiplicar por $i\omega$. La amplitud es un cociente de módulos.'
+solution:
+  answer: |-
+    **La solución está en la página del curso.** Antes de abrirla, leé este aviso.
+
+    Las ecuaciones y las amplitudes están bien. Escribe $e^{-i\omega t}$ donde vos quizás pusiste $e^{i\omega t}$: da lo mismo. Fallan dos cosas, las dos del **caso B**, el del resorte: el ritmo en que la amplitud es máxima, en el punto (c), desde la ecuación (25), y adónde tiende muy lento, en el (d). Los gráficos tienen bien la forma, pero no los rótulos verticales: en los dos va $A/s_0$. No los uses de árbitro: controlá con las unidades.
+
+    **Dónde está:**
+
+    - **Dos maneras**: [Solución](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_practiceexam1_solutions/), n.º 2, págs. 2 a 4
+  reasoning: |-
+    ### Qué va donde la publicada se equivoca
+
+    En (c) dice $\sqrt{\omega_0^2-\Gamma/2}$, y va $\sqrt{\omega_0^2-\Gamma^2/2}$. En (d) dice que muy lento la amplitud tiende a $\omega_0^2s_0$, y va $s_0$: la masa acompaña a la punta. Y si $\Gamma^2\ge2\omega_0^2$ no hay pico: la amplitud es máxima muy lento. La solución no lo dice.
+
+    ### Respuesta a las tres preguntas nuestras
+
+    **El auto.** El sistema es lineal: los empujes se suman. $\ddot x+\Gamma\dot x+\omega_0^2x=\Gamma\dot s+\omega_0^2s$, y
+
+    $$\frac{|A|}{s_0}=\sqrt{\frac{\omega_0^4+\Gamma^2\omega^2}{(\omega_0^2-\omega^2)^2+\Gamma^2\omega^2}}.$$
+
+    **El ritmo que no depende del amortiguador.** El cociente vale 1 cuando $(\omega_0^2-\omega^2)^2=\omega_0^4$: en $\omega=\sqrt2\,\omega_0$, para cualquier $\Gamma$. Igual es sólo el tamaño: va atrasada, y cuánto sí depende del amortiguador. Con $\Gamma=0{,}1\,\omega_0$ son 164°, casi al revés que el suelo; con $\Gamma=2\,\omega_0$, 39°.
+
+    **El mecánico.** Por debajo de ese ritmo, más amortiguación achica el movimiento. Por encima, lo agranda: el amortiguador duro le pasa el golpe a la carrocería. Depende de a qué velocidad vayas y de qué tan juntos estén los lomos.
+
+    **Control.** Un programa dio 1 en $\sqrt2\,\omega_0$ para tres amortiguadores, y el máximo del caso B donde dice la corrección. Nadie más leyó estas respuestas.
+  verification:
+    status: unverified
+    sources:
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-8-14.md
+    note: La solución publicada es del curso 8.03SC del MIT. Una IA la abrió, página por página, rehízo las cuentas principales y encontró lo que dice el aviso; otra la comparó con su propia respuesta. Las respuestas a las preguntas nuestras las escribió una IA y las controló con un programa que no está en el repositorio, salvo donde son sólo un argumento. Ninguna persona experta las revisó.
+criteria:
+  - { description: 'las diferencias de posición y de velocidad, y no una fuerza inventada' }
+  - { description: 'los dos límites, muy lento y muy rápido, entendidos sin la fórmula' }
+  - { description: 'en el auto, la suma de los dos casos, sin resolver otra vez' }
+frequentMistakes:
+  - 'Sumar las dos amplitudes como números: empujan desfasados.'
+  - 'Decir que el máximo del caso B cae justo en $\omega_0$.'
+  - Concluir que más amortiguación es siempre mejor.
+reviews:
+  - reviewer: Agente que hizo de estudiante, fases 8 a 14
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: la segunda pregunta nuestra y el aviso sobre los gráficos.'
+verification:
+  status: verified
+  checkedOn: "2026-12-25"
+  sources:
+    - citation: Curso 8.03SC del MIT, OpenCourseWare
+      locator: Examen de práctica 1, n.º 2
+      url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/download/
+  note: 'Otra IA abrió las páginas del enunciado y de la solución, con sus números de problema. El enunciado no se copia: acá está de qué trata, lo que falta y las preguntas que agregamos.'

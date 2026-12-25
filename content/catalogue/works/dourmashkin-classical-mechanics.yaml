@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: dourmashkin-classical-mechanics
+type: book
+title: Classical Mechanics
+authors: [Peter Dourmashkin]
+editions:
+  - id: mit-2016
+    designation: Texto del curso 8.01SC del MIT, 2016
+    language: en
+    publisher: MIT OpenCourseWare
+    year: 2016
+    url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf
+    access:
+      cost: free
+      terms: CC BY-NC-SA 4.0
+    note: |-
+      Es un solo PDF de 815 páginas y 80 MB. Cada capítulo numera sus páginas de nuevo: «2-23» es la página 23 del capítulo 2. Desde una lectura se abre en el capítulo que toca. Si lo bajaste, empieza en esta hoja del archivo:
+
+      | Capítulo | Hoja | Capítulo | Hoja | Capítulo | Hoja |
+      |---|---|---|---|---|---|
+      | 2 | 5 | 10 | 214 | 19 | 467 |
+      | 3 | 40 | 11 | 235 | 20 | 496 |
+      | 4 | 71 | 12 | 245 | 21 | 520 |
+      | 5 | 97 | 13 | 271 | 22 | 549 |
+      | 6 | 112 | 14 | 311 | 23 | 573 |
+      | 7 | 130 | 15 | 368 | 24 | 626 |
+      | 8 | 139 | 16 | 398 | 25 | 644 |
+      | 9 | 191 | 17 | 419 |  |  |
+
+      - Está en inglés. Casi todos los ejemplos quedan en letras.
+      - Da por sabido derivar e integrar potencias, seno y coseno.
+      - No trae problemas para hacer.
+    contents:
+      - id: ch02
+        type: chapter
+        number: '2'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=5
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+          - { id: ch02-s2, type: section, number: '2.2' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s4, type: section, number: '2.4' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=40
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s3, type: section, number: '3.3' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=71
+        parts:
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+          - { id: ch04-s6, type: section, number: '4.6' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=97
+        parts:
+          - { id: ch05-s2, type: section, number: '5.2' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=112
+        parts:
+          - { id: ch06-s2, type: section, number: '6.2' }
+          - { id: ch06-s3, type: section, number: '6.3' }
+          - { id: ch06-s4, type: section, number: '6.4' }
+          - { id: ch06-s6, type: section, number: '6.6' }
+      - { id: ch07, type: chapter, number: '7', url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=130 }
+      - id: ch08
+        type: chapter
+        number: '8'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=139
+        parts:
+          - { id: ch08-s1, type: section, number: '8.1' }
+          - { id: ch08-s2, type: section, number: '8.2' }
+          - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s4, type: section, number: '8.4' }
+          - { id: ch08-s5, type: section, number: '8.5' }
+          - { id: ch08-s6, type: section, number: '8.6' }
+          - { id: ch08-s7, type: section, number: '8.7' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=191
+        parts:
+          - { id: ch09-s1, type: section, number: '9.1' }
+          - { id: ch09-s2, type: section, number: '9.2' }
+          - { id: ch09-s3, type: section, number: '9.3' }
+          - { id: ch09-app-a, type: appendix, number: 9A }
+      - id: ch10
+        type: chapter
+        number: '10'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=214
+        parts:
+          - { id: ch10-s2, type: section, number: '10.2' }
+          - { id: ch10-s3, type: section, number: '10.3' }
+          - { id: ch10-s4, type: section, number: '10.4' }
+          - { id: ch10-s5, type: section, number: '10.5' }
+          - { id: ch10-s6, type: section, number: '10.6' }
+          - { id: ch10-s7, type: section, number: '10.7' }
+          - { id: ch10-s8, type: section, number: '10.8' }
+          - { id: ch10-s9, type: section, number: '10.9' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=235
+        parts:
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s4, type: section, number: '11.4' }
+      - id: ch12
+        type: chapter
+        number: '12'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=245
+        parts:
+          - { id: ch12-s1, type: section, number: '12.1' }
+          - { id: ch12-s2, type: section, number: '12.2' }
+          - { id: ch12-s3, type: section, number: '12.3' }
+      - id: ch13
+        type: chapter
+        number: '13'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=271
+        parts:
+          - { id: ch13-s1, type: section, number: '13.1' }
+          - { id: ch13-s2, type: section, number: '13.2' }
+          - { id: ch13-s3, type: section, number: '13.3' }
+          - { id: ch13-s4, type: section, number: '13.4' }
+          - { id: ch13-s5, type: section, number: '13.5' }
+          - { id: ch13-s6, type: section, number: '13.6' }
+          - { id: ch13-s7, type: section, number: '13.7' }
+          - { id: ch13-s8, type: section, number: '13.8' }
+          - { id: ch13-s9, type: section, number: '13.9' }
+          - { id: ch13-s10, type: section, number: '13.10' }
+          - { id: ch13-s11, type: section, number: '13.11' }
+      - id: ch14
+        type: chapter
+        number: '14'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=311
+        parts:
+          - { id: ch14-s1, type: section, number: '14.1' }
+          - { id: ch14-s2, type: section, number: '14.2' }
+          - { id: ch14-s3, type: section, number: '14.3' }
+          - { id: ch14-s4, type: section, number: '14.4' }
+          - { id: ch14-s5, type: section, number: '14.5' }
+          - { id: ch14-s6, type: section, number: '14.6' }
+          - { id: ch14-s7, type: section, number: '14.7' }
+          - { id: ch14-s8, type: section, number: '14.8' }
+          - { id: ch14-s9, type: section, number: '14.9' }
+      - id: ch15
+        type: chapter
+        number: '15'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=368
+        parts:
+          - { id: ch15-s2, type: section, number: '15.2' }
+          - { id: ch15-s3, type: section, number: '15.3' }
+          - { id: ch15-s4, type: section, number: '15.4' }
+          - { id: ch15-s5, type: section, number: '15.5' }
+          - { id: ch15-s6, type: section, number: '15.6' }
+          - { id: ch15-s7, type: section, number: '15.7' }
+      - id: ch16
+        type: chapter
+        number: '16'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=398
+        parts:
+          - { id: ch16-s2, type: section, number: '16.2' }
+          - { id: ch16-s3, type: section, number: '16.3' }
+          - { id: ch16-s4, type: section, number: '16.4' }
+          - { id: ch16-app-a, type: appendix, number: 16A }
+      - id: ch17
+        type: chapter
+        number: '17'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=419
+        parts:
+          - { id: ch17-s2, type: section, number: '17.2' }
+          - { id: ch17-s3, type: section, number: '17.3' }
+          - { id: ch17-s4, type: section, number: '17.4' }
+          - { id: ch17-s5, type: section, number: '17.5' }
+      - { id: ch18, type: chapter, number: '18', url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=449 }
+      - id: ch19
+        type: chapter
+        number: '19'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=467
+        parts:
+          - { id: ch19-s2, type: section, number: '19.2' }
+          - { id: ch19-s3, type: section, number: '19.3' }
+          - { id: ch19-s4, type: section, number: '19.4' }
+          - { id: ch19-s5, type: section, number: '19.5' }
+          - { id: ch19-s6, type: section, number: '19.6' }
+          - { id: ch19-s7, type: section, number: '19.7' }
+          - { id: ch19-s8, type: section, number: '19.8' }
+      - id: ch20
+        type: chapter
+        number: '20'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=496
+        parts:
+          - { id: ch20-s2, type: section, number: '20.2' }
+          - { id: ch20-s3, type: section, number: '20.3' }
+          - { id: ch20-s4, type: section, number: '20.4' }
+          - { id: ch20-s5, type: section, number: '20.5' }
+      - id: ch21
+        type: chapter
+        number: '21'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=520
+        parts:
+          - { id: ch21-s3, type: section, number: '21.3' }
+          - { id: ch21-s6, type: section, number: '21.6' }
+      - id: ch22
+        type: chapter
+        number: '22'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=549
+        parts:
+          - { id: ch22-s1, type: section, number: '22.1' }
+          - { id: ch22-s2, type: section, number: '22.2' }
+      - { id: ch23, type: chapter, number: '23', url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=573 }
+      - id: ch24
+        type: chapter
+        number: '24'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=626
+        parts:
+          - { id: ch24-app-a, type: appendix, number: 24A }
+      - id: ch25
+        type: chapter
+        number: '25'
+        url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=644
+        parts:
+          - { id: ch25-s2, type: section, number: '25.2' }
+          - { id: ch25-s3, type: section, number: '25.3' }
+          - { id: ch25-s4, type: section, number: '25.4' }
+          - { id: ch25-s5, type: section, number: '25.5' }
+          - { id: ch25-s6, type: section, number: '25.6' }
+          - { id: ch25-s7, type: section, number: '25.7' }
+    errata:
+      - parts: [ch15-s4]
+        correction: 'En (15.4.18) falta un término: al cuerpo pesado lo cambia la velocidad **relativa**, $2\tfrac{m_2}{m_1}(v_2-v_1)$, y no sólo la del liviano.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del MIT
+              url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf
+              locator: ecuaciones (15.4.14) a (15.4.18)
+          note: Se leyó el renglón y se rehízo el límite.
+      - parts: [ch12-s3]
+        says: '$\ln(m_i/m_f)>1$'
+        correction: Va $>0$. Está en la página 12-22.
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del MIT
+              url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf
+              locator: pág. 12-22
+          note: Se leyó el renglón.
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: PDF del MIT
+          url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf
+        - citation: Ficha de capítulos, hecha por una IA
+          locator: docs/curriculum/physics-mathematics/chapters/dourmashkin-classical-mechanics.md
+      note: 'Otra IA abrió el archivo: leyó el índice de todos los capítulos y el texto de casi todo lo que se pide. La hoja en que empieza cada capítulo se comprobó en el archivo, menos la del 5, que es una imagen.'

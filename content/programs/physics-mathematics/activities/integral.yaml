@@ -5,11 +5,12 @@ id: math.integral
 type: reading
 title: La integral
 objectives:
-  - Definir la integral encerrando un área entre escalones por debajo y por encima, sin nombrar una primitiva.
-  - Decir qué tienen que cumplir esos dos encierros para que la integral exista, y dar una función que no lo cumpla.
-  - Explicar con dibujos por qué se puede partir el intervalo y por qué la integral de una suma se reparte.
-motivation: El camino de vuelta, con cuidado. Apostol la define antes de unirla con la derivada; esa unión llega en la fase 5.
+  - Definir la integral encerrando un área entre escalones por debajo y por encima.
+  - Integrar un polinomio entre dos puntos, y decir qué quiere decir un área negativa.
+motivation: El camino de vuelta, con cuidado. Apostol la define antes de unirla con la derivada.
 skipIf: podés explicar una integral sin nombrar una primitiva.
+instructions: '**Ojo.** Apostol usa acá dos cosas que están en partes que no pedimos: el supremo, en I 3.8 a I 3.11, y la fórmula de $\int x^p$, que prueba en 1.20 a 1.23. Podés creerlas o ir a buscarlas. La etapa 4 vuelve al supremo con calma.'
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch01-s8, ch01-s9, ch01-s10, ch01-s11, ch01-s12, ch01-s13, ch01-s14, ch01-s16, ch01-s17, ch01-s18, ch01-s19, ch01-s24, ch01-s25]
+    note: '1.8 a 1.14, 1.16 a 1.19, 1.24 y 1.25: la integral. 24 págs.'

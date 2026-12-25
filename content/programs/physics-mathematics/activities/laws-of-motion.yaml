@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.laws-of-motion
+type: reading
+title: Qué afirman las tres leyes de Newton
+objectives:
+  - Decir qué afirma cada una de las tres leyes, y sobre qué cuerpo actúa cada fuerza de un par.
+  - Decir por qué $F=ma$ no predice nada hasta que alguien te dice cuánto vale $F$.
+motivation: Qué afirma cada ley, dicho con cuidado. Aprender a usarlas es la fase 4.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 2.3 a 2.6: las leyes y los sistemas inerciales. En total son 10 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch07]
+    note: '7: las leyes de Newton. 9 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch02-s3, ch02-s4, ch02-s5, ch02-s6]
+    role: alternative

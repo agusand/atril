@@ -6,14 +6,17 @@ type: reading
 title: Ecuaciones de primer orden, crecimiento y caída con resistencia
 objectives:
   - Decir qué es resolver una ecuación diferencial, y por qué da una familia de curvas hasta que se agrega un dato.
-  - Plantear la ecuación de un cuerpo que cae en el aire y sacar de ella la velocidad límite antes de resolverla.
-  - Decir qué hay que suponer para que una población crezca con la ecuación del decaimiento radiactivo, cambiada de signo, y cuándo deja de valer.
-motivation: Las fuerzas que dependen de la velocidad piden una ecuación diferencial. Los § 4 y 5 son crecimiento y caída con resistencia.
+  - Resolver $dx/dt=kx$, y sacar de ahí una edad a partir de lo que queda de un material radiactivo.
+  - Hallar la velocidad de algo que cae con un roce proporcional a la velocidad, y a qué valor tiende.
+motivation: Las fuerzas que dependen de la velocidad piden una ecuación diferencial. Cuando llegues al carbono 14, en el § 4, acordate del fogón.
 skipIf: podés deducir la velocidad límite de un cuerpo que cae en el aire.
 resources:
   - edition: simmons-differential-equations/third-english
-    parts: [s01, s02, s03, s04, s05]
+    parts: [s01, s02, s04, s05]
+    note: § 1, 2 y 4; del § 5, hasta donde empieza el péndulo. 27 págs.
+    stops:
+      - { parts: [s05], note: 'Donde empieza el péndulo: vuelve en la fase 10.' }
   - edition: simmons-differential-equations/third-english
     parts: [s06]
     role: supplementary
-    note: Si al terminar la fase te quedaste con ganas. Usa la conservación de la energía para hallar la curva de descenso más rápido; anticipa la etapa 2.
+    note: § 6, para después de la fase 5, si te quedaste con ganas. Usa la conservación de la energía para hallar la curva de descenso más rápido; anticipa la etapa 2.

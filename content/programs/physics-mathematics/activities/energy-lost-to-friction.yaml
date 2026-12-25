@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.energy-lost-to-friction
+type: reading
+title: La cuenta de la energía cuando hay rozamiento
+objectives:
+  - Escribir la cuenta de la energía con rozamiento, y decir de quién es la que falta.
+  - Decir cuánta velocidad hace falta para no volver.
+motivation: La cuenta cierra también cuando hay rozamiento, si contás todo.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 5.8: fuerzas no conservativas, con el ejemplo 5.17. En total son 2 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch14-s7, ch14-s8, ch14-s9]
+    note: '14.7 a 14.9: rozamiento y ejemplos. 13 págs.'
+    attention:
+      - { parts: [ch14-s9], note: 'El ejemplo 14.6 fue un problema de examen: intentalo antes de leerlo.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch05-s8]
+    role: alternative

@@ -5,11 +5,9 @@ id: physics.transients
 type: reading
 title: Transitorios
 objectives:
-  - Deducir con exponenciales complejas cómo se apaga un oscilador que nadie empuja, y de dónde salen los casos con vaivén y sin él.
-  - Explicar por qué, al empezar a empujar algo que oscila, conviven dos ritmos, y cuál queda.
-  - Estimar cuánto dura un transitorio a partir de $Q$, y decidir cuándo se lo puede ignorar.
-  - Decir qué parte del movimiento depende de cómo empezó y qué parte no.
-motivation: Lo que ocurre antes de que se instale el ritmo.
+  - Decir por qué la energía guardada no cambia una vez que el movimiento se instaló.
+motivation: Lo que pasa antes de que se instale el ritmo.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch24]
+    note: 10 págs.

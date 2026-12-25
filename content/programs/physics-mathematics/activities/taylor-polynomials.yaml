@@ -5,11 +5,11 @@ id: math.taylor-polynomials
 type: reading
 title: Polinomios de Taylor y su error
 objectives:
-  - Decir qué tiene de especial el polinomio de Taylor entre todos los de su grado.
-  - Acotar el error de $\sqrt{1+x}\approx1+x/2$, y decir para qué valores de $x$ te alcanza.
-  - Explicar por qué una aproximación excelente cerca de un punto puede no servir para nada lejos de él.
+  - 'Acotar el error de $\sqrt{1+x}\approx1+x/2$, y decir para qué valores de $x$ te alcanza.'
+  - Explicar por qué una aproximación excelente cerca de un punto puede no servir lejos de él.
 motivation: La relatividad se compara con Newton aproximando para velocidades chicas. Acá aprendés a decir cuán buena es una aproximación.
-skipIf: sabés acotar el error de $\sqrt{1+x}\approx1+x/2$.
+skipIf: 'sabés acotar el error de $\sqrt{1+x}\approx1+x/2$.'
 resources:
   - edition: apostol-calculus-1/second
     parts: [ch07-s1, ch07-s2, ch07-s3, ch07-s4, ch07-s5, ch07-s6]
+    note: '7.1 a 7.6: polinomios de Taylor y su error. 12 págs.'

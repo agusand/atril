@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.pendulum-with-large-swings
+type: reading
+title: El péndulo que se aparta mucho
+objectives:
+  - Decir por qué un péndulo tarda más si se lo aparta más.
+  - Usar la corrección del período para una amplitud dada, y decir cuándo alcanza.
+motivation: El péndulo de verdad no es un resorte. Acá se ve cuánto le falta.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s05]
+    note: § 5, la parte del péndulo. 10 págs.
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch24-app-a]
+    note: 'Después, el apéndice 24A: el período con amplitud grande. La nota 5.1 de Kleppner trata lo mismo en una página: leé igual el 24A.'
+prerequisites:
+  - { target: activity:math.first-order-equations, relation: review, note: 'Del § 5 leíste la caída con resistencia, hasta donde empieza el péndulo. Ahora, lo que sigue.' }

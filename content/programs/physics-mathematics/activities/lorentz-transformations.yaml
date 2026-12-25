@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.lorentz-transformations
+type: reading
+title: Qué reloj mide cada tiempo y qué regla cada distancia
+objectives:
+  - Mostrar con un dibujo que dos cosas pueden ser a la vez para uno y no para otro.
+  - Resolver la paradoja de los mellizos diciendo qué distingue a uno del otro.
+  - Sumar dos velocidades cercanas a la de la luz.
+motivation: Qué reloj mide cada tiempo y qué regla cada distancia.
+instructions: |-
+  **Si vas con Kleppner,** en lugar de Tong leé 12.3 a 12.9 y 12.11: lo mismo. El Doppler, 12.10, se saltea. Además, Tong 7.1.2 y 7.2.2, dos páginas: dibujar señales. En total son 28 páginas.
+
+  **Si Tong te resulta seco,** [OpenStax, volumen 3, capítulo 5](https://openstax.org/books/f%C3%ADsica-universitaria-volumen-3/pages/5-introduccion), cuenta lo mismo en castellano, con más números y menos demostraciones.
+resources:
+  - edition: tong-dynamics-and-relativity/online
+    parts: [ch07-s1, ch07-s2]
+    note: '7.1 y 7.2: Lorentz, simultaneidad, causas, tiempos, largos, velocidades. 17 págs.'
+    skippable:
+      - { note: La 7.1.1. }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch12-s3, ch12-s4, ch12-s5, ch12-s6, ch12-s7, ch12-s8, ch12-s9, ch12-s11]
+    role: alternative

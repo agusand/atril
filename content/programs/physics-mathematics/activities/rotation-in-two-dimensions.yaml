@@ -5,10 +5,9 @@ id: physics.rotation-in-two-dimensions
 type: reading
 title: Rotación en dos dimensiones
 objectives:
-  - Deducir que el momento angular total sólo cambia por torques de afuera, y decir qué se supone de las fuerzas internas.
-  - Llegar a la fórmula del torque preguntando cuánto trabajo hace una fuerza en un giro muy chico.
-  - Explicar por qué algo que va en línea recta también puede tener momento angular, y respecto de qué.
-motivation: Torque y momento angular desde la ley de Newton.
+  - Llegar a la fórmula del torque desde el trabajo de un giro muy chico.
+motivation: Inventa el torque preguntando cuánto trabajo hace un giro muy chico.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch18]
+    note: 12 págs.

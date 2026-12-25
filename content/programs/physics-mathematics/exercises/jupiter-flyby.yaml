@@ -4,9 +4,9 @@ kind: exercise
 id: physics.jupiter-flyby
 title: La sonda que le roba velocidad a Júpiter
 origin: original
-materials: [Papel y lápiz]
+materials: [Papel y lápiz, Calculadora]
 time: 'Entre 3 y 5 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
-statement: |
+statement: |-
   Una sonda de 800 kg se acerca a Júpiter. Lejos de él, y vista desde el Sol, va a 6 km/s en la dirección en que se mueve Júpiter y a 9 km/s de costado, alejándose del Sol. Júpiter va a 13,1 km/s. La sonda pasa cerca sin tocar nada ni encender motores, y se aleja.
 
   El encuentro dura poco: mientras tanto, tomá la velocidad de Júpiter como una recta e ignorá al Sol. **Vista desde Júpiter**, la dirección de la sonda giró 90° hacia el lado en que él avanza. A esa distancia del Sol hace falta ir a 18,5 km/s para escaparse para siempre. La masa de Júpiter es $1{,}90\times10^{27}$ kg.
@@ -17,16 +17,14 @@ statement: |
   4. Uno desde Júpiter dice que no cambió ninguna rapidez. Otro desde el Sol dice que la sonda se aceleró. ¿Quién tiene razón? Mostrá de qué depende la ganancia y por qué un planeta quieto no serviría.
   5. Con esa misma llegada, pero otro giro, ¿cuál es la mayor velocidad con que podría salir? ¿Y la menor? ¿Para qué querrías la menor?
 prerequisites:
-  - { target: activity:physics.momentum-conservation, relation: strict, note: 'Momento, choques, mirar desde otro sistema.' }
-  - { target: activity:physics.vectors-in-physics, relation: strict, note: 'Vectores, producto escalar.' }
-  - { target: activity:math.vectors-and-dot-product, relation: strict, note: Vectores y producto escalar. }
-  - { target: activity:physics.energy-conservation, relation: strict, note: La energía. }
-  - { target: activity:physics.law-of-gravitation, relation: strict, note: La gravitación. }
-  - { target: activity:physics.newtons-laws, relation: strict, note: Las leyes de Newton. }
+  - { target: activity:physics.collisions, relation: strict, note: 'Los choques, y lo que se lleva un cuerpo muy pesado.' }
+  - { target: activity:physics.relative-velocity, relation: strict, note: Cambiar de observador. }
+  - { target: activity:physics.potential-energy-and-energy-diagrams, relation: strict, note: La energía potencial. }
+  - { target: activity:math.vectors-and-dot-product, relation: strict, note: El producto escalar. }
 hints:
   - 'Dibujá las flechas dos veces: una con Júpiter quieto y otra con el Sol quieto. Entre un dibujo y el otro hay siempre la misma flecha de diferencia.'
   - Es un choque, aunque nada se toque. Lejos, antes y después, la atracción ya no cuenta. ¿Cuánto puede llevarse en energía algo tan pesado como Júpiter, visto desde él mismo?
-  - Escribí la velocidad desde el Sol como $\mathbf V+\mathbf u$ y calculá su cuadrado. ¿Qué término cambia cuando $\mathbf u$ gira?
+  - 'Escribí la velocidad desde el Sol como $\mathbf V+\mathbf u$ y calculá su cuadrado. ¿Qué término cambia cuando $\mathbf u$ gira?'
 solution:
   answer: |
     1. Llega y se va a unos 11,5 km/s: Júpiter es tan pesado que casi no se lleva energía.
@@ -34,14 +32,14 @@ solution:
     3. Ganó unos $1{,}69\times10^{11}$ J y los pagó Júpiter, cuya velocidad cambió en unos $-6{,}8\times10^{-21}$ m/s.
     4. Los dos. La ganancia es $m\,\mathbf V\cdot(\mathbf u'-\mathbf u)$, que se anula si el planeta está quieto.
     5. La mayor, unos 24,6 km/s; la menor, unos 1,6 km/s, que sirve para caer hacia el Sol.
-  reasoning: |
+  reasoning: |-
     Primera componente: la dirección en que se mueve Júpiter. Segunda: hacia afuera del Sol. En km/s, $\mathbf V=(13{,}1;\,0)$ y $\mathbf v=(6;\,9)$.
 
     **1. Desde Júpiter.** La sonda llega con
 
     $$\mathbf u=\mathbf v-\mathbf V=(-7{,}1;\,9),\qquad u=\sqrt{7{,}1^2+9^2}\approx11{,}5\ \text{km/s}.$$
 
-    Se va con el mismo valor. Al acercarse gana velocidad y al alejarse la pierde, y lejos queda sólo la energía de movimiento. Júpiter podría quedarse con algo de energía, pero casi nada: si recibe un momento $q$, su energía de movimiento es $q^2/2M$, y $M$ es más de $10^{24}$ veces la masa de la sonda. Por eso la energía de la sonda se conserva sola. Es como una pelota que rebota en una pared.
+    Se va con el mismo valor. Al acercarse gana velocidad y al alejarse la pierde: la energía potencial depende sólo de la distancia, y lejos queda sólo la de movimiento. Júpiter podría quedarse con algo, pero casi nada: si recibe un momento $q$, su energía de movimiento es $q^2/2M$, y $M$ es más de $10^{24}$ veces la masa de la sonda. Por eso la energía de la sonda se conserva sola. Es como una pelota que rebota en una pared.
 
     **2. Desde el Sol.** Girar $(-7{,}1;\,9)$ 90° hacia donde avanza Júpiter da $\mathbf u'=(9;\,7{,}1)$. Entonces
 
@@ -85,7 +83,9 @@ solution:
     sources:
       - citation: Tercera revisión de los problemas, hecha por una IA
         locator: odd/research/review-stage-1-problems-3.md
-    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. El informe no dice si se revisó la pregunta para ir más lejos.'
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-1-7.md
+    note: La escribió una IA. Las dos cuentas de energía se hicieron aparte con un programa que no está en el repositorio. Otra IA, que no la escribió, resolvió el problema por su cuenta y llegó a lo mismo. Ninguna persona experta la revisó.
 criteria:
   - { description: 'los dos dibujos, con la misma flecha de diferencia' }
   - { description: 'una razón para que la rapidez se conserve vista desde Júpiter, no sólo la afirmación' }
@@ -102,7 +102,10 @@ further:
 reviews:
   - reviewer: Agente revisor de los problemas, tercera revisión
     reviewedOn: "2026-12-24"
-    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros. Leyó una versión anterior del enunciado.
+  - reviewer: Agente que hizo de estudiante, fases 1 a 7
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. Este enunciado no cambió después.
 verification:
   status: unverified
   note: Los datos de Júpiter están citados de memoria.

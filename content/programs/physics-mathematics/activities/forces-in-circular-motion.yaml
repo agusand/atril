@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.forces-in-circular-motion
+type: reading
+title: Qué fuerza hace girar a lo que gira
+objectives:
+  - Decir qué fuerza real apunta al centro en un caso dado, en vez de agregar una.
+  - Calcular cuánto dura una vuelta de la Luna a partir de la masa de la Tierra.
+motivation: 'Girar no pide una fuerza nueva: pide que alguna de las que ya están apunte al centro.'
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 2.10: dinámica en polares. La nota 3.1, sobre la cáscara, es optativa. En total son 5 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch09-s1, ch09-s2, ch09-s3, ch09-app-a]
+    note: '9.1 a 9.3: la órbita de la Luna, el cono, la moneda en el tocadiscos. 16 págs.'
+    skippable:
+      - { parts: [ch09-app-a], note: 'Es optativo: una cáscara atrae como un punto.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch02-s10, note-3-1]
+    role: alternative

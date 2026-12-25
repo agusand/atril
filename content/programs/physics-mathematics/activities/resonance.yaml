@@ -5,10 +5,9 @@ id: physics.resonance
 type: reading
 title: Resonancia
 objectives:
-  - Decir cómo responde un oscilador empujado muy despacio, a su ritmo y muy rápido, y hacia dónde va respecto del empuje en cada caso.
-  - Explicar por qué conviene escribir el empuje con complejos, y en qué cuenta hay que volver a los reales.
-  - Reconocer una resonancia en un gráfico que no sea de mecánica, y leer en él el ritmo propio y las pérdidas.
-motivation: Qué pasa cuando se empuja con ritmo.
+  - Reconocer una resonancia en un gráfico que no es de mecánica.
+motivation: La misma curva en un circuito, en la luz y en los átomos.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch23]
+    note: 14 págs.

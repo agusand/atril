@@ -5,11 +5,10 @@ id: physics.special-relativity
 type: reading
 title: La teoría especial de la relatividad
 objectives:
-  - Explicar cómo dos observadores pueden no coincidir en si dos cosas pasaron a la vez, sin que ninguno se equivoque.
   - Deducir con un reloj de luz cuánto atrasa un reloj en movimiento, y decir qué dos suposiciones usaste.
-  - Contar qué esperaba ver el experimento de Michelson y Morley, y cómo el acortamiento de lo que se mueve explica que no lo viera.
-  - Mostrar que a velocidades chicas las fórmulas nuevas se vuelven las de siempre.
-motivation: Qué se mantiene y qué se abandona de lo leído hasta ahora.
+  - Contar qué esperaba ver el experimento de Michelson y Morley, y qué vio.
+motivation: 'Acá sí va primero: el reloj de luz y Michelson y Morley, antes de la maquinaria.'
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch15]
+    note: 16 págs.

@@ -5,10 +5,9 @@ id: physics.momentum-conservation
 type: reading
 title: Conservación del momento
 objectives:
-  - Decir cómo terminan algunos choques sólo con simetría, mirándolos desde alguien que se mueve.
-  - Deducir la conservación del momento de la acción y la reacción, y decir qué la arruinaría.
-  - Decir qué se conserva en todo choque sin fuerzas de afuera y qué sólo en algunos, y adónde va lo que falta.
-motivation: Saber cómo termina un choque sin saber qué pasó en el medio.
+  - Hallar cómo queda un choque de dos masas iguales que se pegan, sólo con simetría.
+motivation: Saca los choques sólo de la simetría, mirándolos desde un auto.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch10]
+    note: 14 págs.

@@ -4,9 +4,9 @@ kind: exercise
 id: physics.stretched-octave
 title: La octava que no es el doble
 origin: original
-materials: [Papel y lápiz]
-time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 2. Es una estimación: nadie lo probó.'
-statement: |
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 5 y 7 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 2. Es una estimación: nadie lo probó.'
+statement: |-
   Un afinador ya dejó el do central de un piano en 261,6 Hz. Ahora afina el do de la octava siguiente comparándolo con ese. Escucha el latido que aparece cerca de los 523 Hz y ajusta la cuerda aguda hasta que desaparece. Después mide su frecuencia, y no es 523,2 Hz. ¿Se equivocó?
 
   | | Largo | Diámetro |
@@ -20,18 +20,20 @@ statement: |
 
   $\mu$ es la masa por metro y $T$, la tensión. En los extremos la cuerda no se mueve ni se curva: ahí $y=0$ y $\partial^2y/\partial x^2=0$. Para el acero, densidad 7 850 kg/m³ y $E=2{,}0\times10^{11}$ Pa. Los 261,6 Hz son la frecuencia real del modo más grave, con todo incluido. Tomá los dos puentes como rígidos.
 
+  Dos sonidos de frecuencias casi iguales, $f$ y $f'$, se oyen como uno solo que crece y baja $\lvert f-f'\rvert$ veces por segundo. Eso es un latido.
+
+  Dos datos sobre la energía, para el punto 3: un modo de amplitud $a_n$, en una cuerda sin rigidez de largo $L$, guarda $\dfrac{T(n\pi)^2}{4L}a_n^2$. Y levantar la cuerda guarda la tensión por lo que la cuerda se alargó.
+
   1. ¿En qué frecuencia quedó la cuerda aguda? Si el afinador la pusiera en 523,2 Hz, ¿qué oiría?
   2. Una colega escucha más arriba, cerca de los 1 047 Hz, y protesta: ahí todavía hay un latido. ¿Tiene razón? ¿Puede el afinador callar los dos?
   3. En vez del martillo, usan un dedo: levantan la cuerda grave en un punto y la sueltan. ¿Dónde hay que levantarla para que la colega no oiga su latido y el afinador siga oyendo el suyo? ¿Qué parte de la energía queda en el modo que él usa? Para este punto podés ignorar la rigidez.
   4. Explicá el origen de todo esto sin hablar de modos. En un alambre así, un golpe seco en una punta no llega a la otra como golpe seco. ¿Qué llega primero? Compará ondas parecidas a las de los modos 1 y 20 de la cuerda grave.
 prerequisites:
-  - { target: activity:physics.standing-waves, relation: strict, note: Modos. }
-  - { target: activity:physics.dispersion, relation: strict, note: Velocidad de fase y de grupo. }
-  - { target: activity:physics.beats, relation: strict, note: Latidos. }
-  - { target: activity:physics.modes, relation: strict, note: Modos. }
-  - { target: activity:physics.harmonics, relation: strict, note: Energía de los armónicos. }
-  - { target: activity:math.series, relation: strict, note: Las series. }
-  - { target: activity:math.taylor-polynomials, relation: strict, note: Taylor. }
+  - { target: activity:physics.standing-waves, relation: strict, note: Los modos de una cuerda. }
+  - { target: activity:physics.fourier-on-a-string, relation: strict, note: Cuánto hay de cada uno. }
+  - { target: activity:physics.dispersion, relation: strict, note: Los latidos y las dos velocidades. }
+  - { target: activity:math.series, relation: strict, note: Cuándo se puede sumar infinitos modos. }
+  - { target: activity:math.taylor-polynomials, relation: strict, note: Las aproximaciones. }
 hints:
   - 'Las dos fundamentales están lejísimos: no laten entre sí. ¿Qué otras frecuencias tiene la cuerda grave?'
   - 'Probá si los modos de la cuerda ideal cumplen también la ecuación nueva y los extremos nuevos. ¿Qué cambia: la forma o la frecuencia?'
@@ -42,7 +44,7 @@ solution:
     2. Tiene razón: hay 0,8 latidos por segundo. No se pueden callar los dos.
     3. A un cuarto de cualquiera de las puntas. En el modo que él usa queda un 27 % de la energía.
     4. Llega primero lo agudo: en un alambre rígido, las ondas cortas corren más rápido.
-  reasoning: |
+  reasoning: |-
     **1. La octava.** La función $\sin(n\pi x/L)$ cumple los extremos y la ecuación nueva: la segunda derivada y la cuarta devuelven el mismo seno, multiplicado por un número. Cambia sólo la frecuencia:
 
     $$f_n=\frac n{2L}\sqrt{\frac T\mu}\,\sqrt{1+Bn^2},\qquad B=\frac{\pi^2EI}{TL^2}.$$
@@ -54,8 +56,6 @@ solution:
     $$f_2=2f_1\sqrt{\frac{1+4B}{1+B}}\approx2f_1\left(1+\tfrac32B\right)\approx\mathbf{523{,}54\ Hz}.$$
 
     Ahí quedó la aguda: 0,34 Hz por encima del doble. Si la pusiera en 523,2 Hz oiría **un latido cada 3 segundos**. No se equivocó: siguió al sonido y no a la aritmética.
-
-    *Otra manera.* La energía de doblarse es $\tfrac12EI\int(y'')^2dx$ y la de estirarse, $\tfrac12T\int(y')^2dx$. En el modo $n$ su cociente es $\dfrac{EI}{T}\left(\dfrac{n\pi}L\right)^2=Bn^2$. La frecuencia al cuadrado va con la energía potencial total, y de ahí el factor $1+Bn^2$.
 
     *Si tomaste 261,6 Hz como la frecuencia sin rigidez,* te da 523,65 Hz. La diferencia con el doble de la fundamental es la misma, 0,34 Hz. El razonamiento está bien; el dato del enunciado es el otro.
 
@@ -73,11 +73,11 @@ solution:
 
     $$a_n=\frac{2h\,\sin(n\pi p)}{n^2\pi^2\,p(1-p)}.$$
 
-    Como se la suelta quieta, cada modo tiene energía $E_n=\dfrac{T(n\pi)^2}{4L}a_n^2$. La energía total es la tensión por lo que se alargó la cuerda, sin hablar de modos:
+    La energía total es la tensión por lo que se alargó la cuerda, sin hablar de modos:
 
     $$E=\frac T2\left(\frac{h^2}{pL}+\frac{h^2}{(1-p)L}\right)=\frac{Th^2}{2L\,p(1-p)}.$$
 
-    El cociente es
+    Con la energía de cada modo, el cociente es
 
     $$\frac{E_n}{E}=\frac{2\,\sin^2(n\pi p)}{n^2\pi^2\,p(1-p)}.$$
 
@@ -88,7 +88,7 @@ solution:
 
     En el modo útil queda **un 27 %**. En el medio la colega también se calla, pero el afinador se queda sin su latido.
 
-    *Control.* La suma de todas las fracciones da 1. La serie de la forma converge uniformemente, porque $|a_n|$ está acotado por una constante sobre $n^2$: el criterio de Apostol 11.5. La de las pendientes no tiene esa suerte, y es lógico: el triángulo tiene un pico.
+    *Control.* La suma de todas las fracciones da 1. La serie de la forma converge uniformemente, porque $|a_n|$ está acotado por una constante sobre $n^2$: es el criterio de la lectura «Series y series de funciones». La de las pendientes no tiene esa suerte, y es lógico: el triángulo tiene un pico.
 
     **4. Las ondas que viajan.** Con $q=n\pi/L$ y $v_0=\sqrt{T/\mu}\approx324$ m/s,
 
@@ -100,7 +100,7 @@ solution:
 
     **Control.** Todas las frecuencias, las fracciones y las velocidades se calcularon aparte con un programa.
 
-    **Lo que se dejó afuera.** El puente que cede, del problema «Dos cuerdas y un puente», también mueve las frecuencias. Y los extremos de una cuerda real no son bisagras perfectas.
+    **Lo que se dejó afuera.** Un puente real cede un poco y también mueve las frecuencias. Y los extremos de una cuerda real no son bisagras perfectas.
   verification:
     status: unverified
     sources:
@@ -108,7 +108,9 @@ solution:
         locator: odd/research/review-stage-1-problems.md
       - citation: Segunda revisión de los problemas, hecha por una IA
         locator: odd/research/review-stage-1-problems-2.md
-    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos. Falta que alguien lea una frase corregida del punto 2.'
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-8-14.md
+    note: La escribió una IA. Las frecuencias, las fracciones y las velocidades se calcularon aparte con un programa que no está en el repositorio. Otra IA, que no la escribió, resolvió el problema por su cuenta y llegó a lo mismo. Ninguna persona experta la revisó.
 criteria:
   - { description: dicho qué par de frecuencias late en cada caso }
   - { description: la prueba de que los modos conservan su forma }
@@ -126,10 +128,13 @@ further:
 reviews:
   - reviewer: Agente revisor de los problemas, primera revisión
     reviewedOn: "2026-12-24"
-    note: Como parte de otro problema. Primera versión del problema. No es una persona experta y no pudo consultar los libros.
+    note: Como parte de otro problema. Primera versión del problema. No es una persona experta y no pudo consultar los libros. Leyó una versión anterior del enunciado.
   - reviewer: Agente revisor de los problemas, segunda revisión
     reviewedOn: "2026-12-24"
-    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros. Leyó una versión anterior del enunciado.
+  - reviewer: Agente que hizo de estudiante, fases 8 a 14
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: qué es un latido, en el enunciado.'
 verification:
   status: unverified
   note: Los datos son valores verosímiles elegidos para el problema, no mediciones.

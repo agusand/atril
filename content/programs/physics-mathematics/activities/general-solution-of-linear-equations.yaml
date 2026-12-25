@@ -6,12 +6,13 @@ type: reading
 title: La solución general de una ecuación diferencial
 objectives:
   - Explicar por qué dos soluciones independientes alcanzan para escribir todas las de $y''+Py'+Qy=0$, con $P$ y $Q$ continuas.
-  - Explicar por qué el wronskiano de dos soluciones de $y''+Py'+Qy=0$, con $P$ y $Q$ continuas, se anula en todos los puntos o en ninguno.
   - Decir qué movimiento corresponde a cada clase de raíz de la ecuación auxiliar.
-  - Resolver $y'+ky=f$ buscando el factor que convierte el lado izquierdo en una sola derivada.
 motivation: Qué quiere decir «la solución general». Los complejos que acabás de leer resuelven el § 17.
 resources:
   - edition: simmons-differential-equations/third-english
     parts: [s10, s13, s14, s15, s16, s17]
+    note: '§ 10 y 13 a 17: ecuaciones lineales. 26 págs.'
     skippable:
-      - { parts: [s10, s13], note: Si sabés resolver $y'+ky=f$. }
+      - { parts: [s10], note: Si sabés resolver $y'+ky=f$. }
+      - { parts: [s13], note: Son circuitos. }
+      - { parts: [s16], note: Es optativo. }

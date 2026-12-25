@@ -5,15 +5,16 @@ id: physics.characteristics-of-force
 type: reading
 title: Características de la fuerza
 objectives:
-  - Explicar por qué $F=ma$ no es sólo una definición, y qué hay que agregarle para que prediga algo.
-  - Distinguir una ley fundamental de una fórmula que resume mediciones, y decir dónde deja de valer la del rozamiento.
-  - Explicar de dónde salen las fuerzas que sentís en un auto que frena o que dobla, y en qué se parecen al peso.
-motivation: Preguntarte qué es una fuerza antes de seguir usándola.
+  - Explicar por qué $F=ma$ no es sólo una definición.
+  - Distinguir una ley de una fórmula que resume mediciones, con el rozamiento como caso.
+motivation: Después de usar fuerzas durante semanas, preguntarte qué son. Sólo él lo discute.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch12]
+    note: 18 págs.
     attention:
       - { note: 'Preguntate en cada página si lo que se dice es una definición, una ley o un ajuste a mediciones.' }
       - { note: 'Hacé dos listas de fuerzas: las que parecen fundamentales y las que resumen algo muy complicado.' }
       - { note: Fijate qué valor tiene cada fórmula fuera de las condiciones en que se midió. }
       - { note: 'Al final, probá decir qué agrega $F=ma$ si nadie te dice cuánto vale $F$.' }
+      - { note: 'Las partes sobre fuerzas moleculares y nucleares, en lectura rápida.' }

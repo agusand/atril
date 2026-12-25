@@ -5,10 +5,9 @@ id: physics.linear-systems
 type: reading
 title: Sistemas lineales y repaso
 objectives:
-  - Explicar qué hace lineal a un sistema, y por qué eso permite resolver por partes y sumar.
-  - Reconocer que dos sistemas distintos tienen la misma ecuación, y usar uno para contestar algo del otro.
-  - Dar un sistema que no sea lineal y decir qué método de los que leíste deja de servir.
-motivation: Por qué la misma ecuación sirve en todos lados. Buen cierre.
+  - Decir por qué se estudian tanto los sistemas lineales.
+motivation: Por qué la misma ecuación sirve en todos lados.
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch25]
+    note: 20 págs.

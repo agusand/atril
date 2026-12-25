@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.discs-that-stick
+title: Dos discos que se pegan
+origin: original
+source:
+  citation: Curso 8.012 del MIT, OpenCourseWare
+  locator: Final de 2008, n.º 4
+  url: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/exams/
+materials: [Papel y lápiz, 'El enunciado, que está en inglés', 'Calculadora, para las preguntas nuestras']
+time: 'Entre 2 y 4 horas. Es una estimación: nadie lo probó.'
+statement: |-
+  Un problema del examen final del MIT, que junta las tres cosas que se conservan o no en esta fase.
+
+  | | Enunciado |
+  |---|---|
+  | **Los discos** | [Final de 2008](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/final/), n.º 4 |
+
+  Sobre una mesa sin rozamiento, un disco que avanza y gira roza de costado a otro, quieto y el doble de pesado. En ese instante se pegan. Hay que hallar cómo quedan moviéndose y girando, con qué giro inicial el conjunto no gira, y cuánta energía se pierde en ese caso.
+
+  **Para leer el enunciado.** *Spin rate*, velocidad de giro propio; *glancing*, de refilón. **Los dos discos tienen el mismo radio $R$:** el dibujo marca el diámetro, $2R$.
+
+  **Una pregunta nuestra.** El enunciado pide la energía perdida sólo cuando el conjunto no queda girando. Hacela en general: para cualquier giro inicial. ¿Puede no perderse nada? ¿Hacia qué lado conviene que gire el disco para que se pierda poco?
+prerequisites:
+  - { target: activity:physics.momentum-and-center-of-mass, relation: strict, note: El momento. }
+  - { target: activity:physics.angular-momentum, relation: strict, note: 'El momento angular, y el punto desde donde se lo cuenta.' }
+  - { target: activity:physics.rolling-and-spinning, relation: strict, note: Sus dos partes. }
+  - { target: activity:physics.rotational-energy-and-inertia, relation: strict, note: Los ejes paralelos. }
+hints:
+  - ¿Dónde está el centro de masa del conjunto en el instante en que se tocan? Contá todo desde ese punto de la mesa, antes y después. El avance del conjunto pasa justo por ahí y no aporta.
+  - 'El primer disco aporta momento angular dos veces: porque gira y porque pasa de costado. Mirá los signos en el dibujo.'
+solution:
+  answer: |-
+    **La solución está en la página del curso.** Antes de abrirla, leé este aviso.
+
+    Lo que está, está bien. Pero el punto (c) aparece resuelto **sólo** para el caso en que al final no giran. Si hiciste el caso general, no te asustes al no encontrarlo: está acá abajo.
+
+    **Dónde está:**
+
+    - **Los discos**: [Solución](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/resources/final-exam-solutions/), págs. 13 y 14 del archivo
+  reasoning: |-
+    ### Respuesta a la pregunta nuestra
+
+    Con $\omega_0$ positivo en el sentido del dibujo, la energía perdida es
+
+    $$\frac M{50}\left(6v_0^2+8Rv_0\omega_0+11R^2\omega_0^2\right).$$
+
+    *De dónde sale.* Antes: $\tfrac12Mv_0^2+\tfrac14MR^2\omega_0^2$. Después: $\tfrac16Mv_0^2$ por el avance, más $\tfrac12I_f\omega_f^2$ con $I_f=\tfrac{25}6MR^2$ y $\omega_f=(3\omega_0-8v_0/R)/25$.
+
+    *Control.* Con $\omega_0=\tfrac83v_0/R$, que es el caso del enunciado, da $\tfrac{19}9Mv_0^2$, como la solución publicada. Sin giro inicial da $0{,}12\,Mv_0^2$.
+
+    **Nunca es cero,** salvo que nada se mueva: para tener raíces, la expresión pediría $64>264$. Al tocarse, los dos bordes se mueven distinto, y pegarse es un choque. Se pierde menos con el giro al **revés** del dibujo, $\omega_0=-\tfrac4{11}v_0/R$: ahí el borde que toca se mueve más parecido al del otro disco. Aun así se pierde: los dos centros siguen yendo a velocidades distintas.
+
+    Un programa comparó la fórmula con la cuenta directa en casos al azar. Nadie más la leyó.
+  verification:
+    status: unverified
+    sources:
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-1-7.md
+    note: La solución publicada es del curso 8.012 del MIT. Una IA la abrió, página por página, rehízo las cuentas principales y encontró lo que dice el aviso; otra la comparó con su propia respuesta. Las respuestas a las preguntas nuestras las escribió una IA y las controló con un programa que no está en el repositorio, salvo donde son sólo un argumento. Ninguna persona experta las revisó.
+criteria:
+  - { description: el centro de masa ubicado antes de contar momento angular }
+  - { description: 'las dos partes del momento angular, con signos' }
+  - { description: 'dicho por qué se conservan el momento y el momento angular, y no la energía' }
+frequentMistakes:
+  - Sumar los momentos de inercia sin pasar al eje común.
+  - Contar el momento angular desde el punto de contacto al principio y desde el centro de masa al final.
+  - Tomar $2R$ como radio.
+reviews:
+  - reviewer: Agente que hizo de estudiante, fases 1 a 7
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: la primera pista.'
+verification:
+  status: verified
+  checkedOn: "2026-12-25"
+  sources:
+    - citation: Curso 8.012 del MIT, OpenCourseWare
+      locator: Final de 2008, n.º 4
+      url: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/exams/
+  note: 'Otra IA abrió las páginas del enunciado y de la solución, con sus números de problema. El enunciado no se copia: acá está de qué trata, lo que falta y las preguntas que agregamos.'

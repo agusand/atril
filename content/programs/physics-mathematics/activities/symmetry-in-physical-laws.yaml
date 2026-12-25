@@ -5,11 +5,9 @@ id: physics.symmetry-in-physical-laws
 type: reading
 title: Simetría en las leyes físicas
 objectives:
-  - 'Decir qué significa que una ley sea simétrica: qué se le hace y qué tiene que quedar igual.'
-  - Explicar por qué agrandar todo no es una simetría de las leyes físicas.
-  - Dar una simetría y la cantidad que se conserva con ella.
-  - Decir con qué experimento le explicarías a alguien muy lejano cuál es su mano derecha, y por qué importa si está hecho de la misma materia que vos.
-motivation: 'Epílogo: mirar todo el camino desde arriba.'
+  - Decir con qué experimento le explicarías a alguien muy lejano cuál es su mano derecha.
+motivation: 'Epílogo: mirar todo el camino desde arriba. La etapa 10 empieza acá.'
 resources:
   - edition: feynman-lectures-1/english
     parts: [ch52]
+    note: 18 págs.

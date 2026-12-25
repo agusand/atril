@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.kepler-laws-and-orbit-changes
+type: reading
+title: Las leyes de Kepler, y qué hace un motor en una órbita
+objectives:
+  - Deducir la ley de las áreas, y decir para qué fuerzas vale.
+  - Decir qué les pasa a la distancia y a la rapidez cuando una órbita recibe o pierde energía.
+motivation: Kepler deducido, y qué hace un motor en una órbita.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 10.5: planetas. En total son 16 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch25-s5, ch25-s6, ch25-s7]
+    note: '25.5 a 25.7: las leyes de Kepler y ejemplos. 13 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch10-s5]
+    role: alternative

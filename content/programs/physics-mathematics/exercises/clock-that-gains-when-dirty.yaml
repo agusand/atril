@@ -4,9 +4,9 @@ kind: exercise
 id: physics.clock-that-gains-when-dirty
 title: El reloj que adelanta cuando se ensucia
 origin: original
-materials: [Papel y lápiz]
-time: 'Entre 4 y 6 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
-statement: |
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 4 y 6 horas, con calculadora. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
   Un reloj de pie anda en hora. Su péndulo es una lenteja de 1,5 kg en el extremo de una varilla muy liviana. Tarda 2 s en ir y volver, y se aparta 3° hacia cada lado. Lo mueve una pesa de 4 kg que baja 1,2 m en 8 días.
 
   Con los años se ensucia el aceite **de los engranajes**, y al péndulo le llega menos energía. El péndulo mismo roza igual que antes, pero ahora se aparta sólo 2°. Uno esperaría que el reloj atrase, pero **adelanta**.
@@ -18,20 +18,20 @@ statement: |
   3. ¿Por qué adelanta? Calculá cuántos segundos por día, contando sólo el efecto de la amplitud.
   4. El mecanismo le da al péndulo un empujón corto cada vez que pasa hacia la derecha. Se lo da 0,055 s después del punto más bajo. Con 3° de amplitud, ¿eso adelanta o atrasa el reloj, y cuánto? ¿Cuál es el mejor momento para empujar?
   5. ¿Qué tiene que cuidar más un relojero: que haya poco rozamiento, que la amplitud no cambie o que el empujón llegue a tiempo?
+
+  **Para el punto 4,** ningún libro de la etapa lo cuenta. Usá este dibujo: el estado del péndulo es un punto del plano, con el ángulo $\theta$ en un eje y $\dot\theta/\omega_0$ en el otro. Entre empujones, ese punto da una vuelta en un círculo, en el sentido de las agujas del reloj, en cada período. Un empujón corto cambia de golpe la velocidad y no el ángulo. Como el reloj anda parejo, cada empujón devuelve justo la amplitud que el rozamiento se llevó en un período.
 prerequisites:
-  - { target: activity:physics.harmonic-oscillator, relation: strict }
-  - { target: activity:math.from-counting-to-complex-numbers, relation: strict }
-  - { target: activity:physics.springs-pendulums-and-circuits, relation: strict, note: Péndulo y energía. }
-  - { target: activity:physics.damped-oscillator, relation: strict, note: Amortiguamiento y $Q$. }
-  - { target: activity:math.general-solution-of-linear-equations, relation: strict }
-  - { target: activity:math.complex-numbers, relation: strict, note: Los complejos. }
-  - { target: activity:physics.work-and-potential-energy, relation: strict, note: La energía. }
-  - { target: activity:physics.potential-energy-and-fields, relation: strict, note: La energía. }
+  - { target: activity:physics.springs-pendulums-and-circuits, relation: strict, note: El péndulo y su energía. }
+  - { target: activity:physics.damped-oscillator, relation: strict, note: El amortiguamiento y $Q$. }
+  - { target: activity:math.pendulum-with-large-swings, relation: strict, note: El péndulo que se aparta mucho. }
+  - { target: activity:math.complex-numbers, relation: strict, note: Los números complejos. }
+  - { target: activity:physics.potential-energy-and-energy-diagrams, relation: strict, note: El peso por la altura. }
   - { target: activity:math.taylor-polynomials, relation: strict, note: Las aproximaciones. }
 hints:
   - 'Separá tres efectos: perder energía, tener una amplitud u otra, y recibir un empujón. Cada uno toca el período por un camino distinto, y uno de ellos casi no lo toca.'
   - 'La ecuación $\ddot\theta+\omega_0^2\theta=0$ no es la del péndulo: es la de un péndulo que se aparta muy poco. ¿Qué término le falta, y empuja más o menos que el resorte ideal?'
-  - 'Dibujá el estado del péndulo como un punto del plano: ángulo en un eje, velocidad dividida por $\omega_0$ en el otro. En un tramo corto gira en un círculo. Un empujón cambia sólo la velocidad. ¿Cuándo cambia el radio, y cuándo el ángulo de giro?'
+  - En el dibujo del punto 4, un empujón es una flechita vertical. ¿Cuándo cambia el radio, y cuándo el ángulo que falta girar?
+  - El reloj estaba ajustado con 3°. No lo compares con el péndulo ideal, sino con cómo andaba.
 solution:
   answer: |
     1. Un 45 %. $Q\approx2\,040$.
@@ -39,7 +39,7 @@ solution:
     3. Porque con menos amplitud el péndulo tarda menos. Por la amplitud sola, adelanta unos 8,2 s por día.
     4. Lo atrasa unos 3,7 s por día. El mejor momento es el punto más bajo.
     5. Primero, que la amplitud no cambie, o que sea chica. Después, empujar cerca del punto más bajo. El rozamiento importa a través de los otros dos.
-  reasoning: |
+  reasoning: |-
     **Preparación.** $\omega_0=2\pi/2=\pi\ \mathrm{s^{-1}}$. El largo es $\ell=g/\omega_0^2\approx0{,}994$ m. Con $\theta_0=3^\circ=0{,}0524$, la energía del péndulo es $E=\tfrac12mg\ell\theta_0^2\approx20{,}0$ mJ.
 
     **1. La energía.** La amplitud cae como $e^{-t/\tau}$, con $\tau=15\ \text{min}/\ln2\approx1\,298$ s. La energía va con el cuadrado y cae el doble de rápido: pierde $P=2E/\tau\approx31$ microwatts. En 8 días son 21,3 J. La pesa entrega $4\,g\cdot1{,}2\approx47{,}1$ J. Al péndulo le llegaba **un 45 %**; el resto se iba en los engranajes.
@@ -52,21 +52,15 @@ solution:
 
     Son 3 partes en cien millones: **0,003 s por día**, y hacia el atraso. No explica nada.
 
-    **3. La amplitud.** La ecuación verdadera es $\ddot\theta+\omega_0^2\sin\theta=0$. Como $\sin\theta<\theta$, para ángulos grandes la fuerza es más floja que la de un resorte, y el péndulo tarda más. Con menos amplitud, tarda menos: adelanta.
+    **3. La amplitud.** La ecuación verdadera es $\ddot\theta+\omega_0^2\sin\theta=0$. Como $\sin\theta<\theta$, para ángulos grandes la fuerza es más floja que la de un resorte, y el péndulo tarda más. Con menos amplitud, tarda menos: adelanta. La lectura «El péndulo que se aparta mucho» da el número:
 
-    Para medirlo, usá la energía: $\dot\theta^2=2\omega_0^2(\cos\theta-\cos\theta_0)$. Por Taylor hasta el cuarto orden,
+    $$T\approx T_0\left(1+\frac{\theta_0^2}{16}\right).$$
 
-    $$\cos\theta-\cos\theta_0\approx\tfrac12(\theta_0^2-\theta^2)\left(1-\frac{\theta_0^2+\theta^2}{12}\right).$$
+    Con 3° el atraso respecto del péndulo ideal es de 14,8 s por día; con 2°, de 6,6. El reloj estaba ajustado para 3°. Por la amplitud sola, **adelanta unos 8,2 s por día**.
 
-    El período es cuatro veces el tiempo de ir de 0 a $\theta_0$. Con $\theta=\theta_0\sin u$,
+    *Otra manera de llegar al 16.* Probá $\theta=A\cos\omega t$ en $\ddot\theta+\omega_0^2(\theta-\theta^3/6)=0$. Como $\cos^3$ contiene $\tfrac34\cos\omega t$, los términos con ese ritmo piden $\omega^2=\omega_0^2(1-A^2/8)$, o sea $\omega\approx\omega_0(1-A^2/16)$.
 
-    $$T\approx\frac4{\omega_0}\int_0^{\pi/2}\left(1+\frac{\theta_0^2(1+\sin^2u)}{24}\right)du=T_0\left(1+\frac{\theta_0^2}{16}\right).$$
-
-    *Otra manera.* Probá $\theta=A\cos\omega t$ en $\ddot\theta+\omega_0^2(\theta-\theta^3/6)=0$. Como $\cos^3$ contiene $\tfrac34\cos\omega t$, los términos con ese ritmo piden $\omega^2=\omega_0^2(1-A^2/8)$, o sea $\omega\approx\omega_0(1-A^2/16)$. Es lo mismo.
-
-    Con 3° el atraso respecto del péndulo ideal es de 14,8 s por día; con 2°, de 6,6. El reloj estaba ajustado para 3°. Por la amplitud sola, **adelanta unos 8,2 s por día**. Al final del punto 4 está lo que puede agregar el empujón.
-
-    **4. El empujón.** Escribí el estado como $z=\theta+i\dot\theta/\omega_0$. Entre empujones, $z=Ae^{-i\omega_0t}$: gira en el sentido de las agujas del reloj. En el punto más bajo, yendo a la derecha, $z=iA$. Un empujón suma $i\Delta$.
+    **4. El empujón.** Escribí el estado como $z=\theta+i\dot\theta/\omega_0$. Entre empujones, $z=Ae^{-i\omega_0t}$. En el punto más bajo, yendo a la derecha, $z=iA$. Un empujón suma $i\Delta$.
 
     - En el punto más bajo $i\Delta$ apunta hacia afuera: cambia el radio, no el ángulo.
     - Después de pasar por ahí, en la fase $\varphi$, se parte en dos: $\Delta\cos\varphi$ agranda el radio, y $\Delta\sin\varphi$ hace **retroceder** el giro. El reloj atrasa.
@@ -78,14 +72,7 @@ solution:
 
     Son $2{,}7\times10^{-4}$ radianes de cada $2\pi$: **atrasa 3,7 s por día**. El mejor momento es el punto más bajo.
 
-    Comparalo con el punto 2. El rozamiento no cambia la marcha de manera directa, pero obliga a empujar, y el empujón sí puede cambiarla. La fracción que se atrasa vale $\tan\varphi/2Q$.
-
-    *¿Cambia esto el resultado del punto 3?* Depende de cuándo empuje el mecanismo ahora que la amplitud es de 2°:
-
-    - **Si empuja en el mismo instante,** 0,055 s después del punto más bajo, $\varphi$ es la misma. El atraso sigue en 3,7 s, que ya estaba en el ajuste del reloj, y el cambio total es de 8,2 s.
-    - **Si empuja con la varilla en la misma inclinación,** el péndulo, que ahora va más lento, tarda más en llegar ahí. $\sin\varphi$ es una vez y media mayor, $\varphi\approx0{,}26$, y el atraso sube a 5,7 s. El reloj adelanta sólo **6,3 s por día**.
-
-    Si juntaste los dos efectos y te dio 6,3, está bien.
+    *¿Cambia esto el punto 3?* Depende de cuándo empuje el mecanismo con 2°. Si empuja en el mismo instante, $\varphi$ es la misma y el cambio total sigue siendo 8,2 s. Si empuja con la varilla en la misma inclinación, el péndulo tarda más en llegar ahí, el atraso sube a 5,7 s, y el reloj adelanta sólo **6,3 s por día**. Si juntaste los dos efectos y te dio 6,3, está bien.
 
     **5. Qué cuidar.** Un atraso constante no importa: se corrige una vez con el largo de la varilla. Importa lo que varía.
 
@@ -105,16 +92,17 @@ solution:
         locator: odd/research/review-stage-1-problems-2.md
       - citation: Tercera revisión de los problemas, hecha por una IA
         locator: odd/research/review-stage-1-problems-3.md
-    note: 'La escribió una IA. Otra IA, que no la escribió, resolvió el problema por su cuenta y no encontró errores de cálculo. Ninguna persona experta la revisó. Las cuentas se controlaron con programas que no están en el repositorio: controlan los números, no los planteos.'
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-1-phases-8-14.md
+    note: La escribió una IA. El período exacto y los empujones se calcularon con un programa que no está en el repositorio. Otra IA, que no la escribió, resolvió el problema por su cuenta y llegó a lo mismo. Ninguna persona experta la revisó.
 criteria:
   - { description: la energía que cae el doble de rápido que la amplitud }
   - { description: el efecto directo del rozamiento calculado y descartado }
   - { description: 'el signo del cambio de período explicado con la fuerza, antes de la cuenta' }
-  - { description: un dibujo o un argumento para el momento del empujón }
   - { description: la diferencia entre un error constante y uno que varía }
 frequentMistakes:
   - Decir que el péndulo va más lento porque roza más.
-  - Dejar los ángulos en grados dentro de $\theta_0^2/16$.
+  - 'Dejar los ángulos en grados dentro de $\theta_0^2/16$.'
   - Comparar 2° con 0° en vez de con 3°.
   - Tomar 6° de recorrido como amplitud.
 further:
@@ -123,10 +111,13 @@ further:
 reviews:
   - reviewer: Agente revisor de los problemas, segunda revisión
     reviewedOn: "2026-12-24"
-    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros.
+    note: Lo resolvió antes de ver la solución. No es una persona experta y no pudo consultar los libros. Leyó una versión anterior del enunciado.
   - reviewer: Agente revisor de los problemas, tercera revisión
     reviewedOn: "2026-12-24"
-    note: Sólo los últimos retoques.
+    note: Sólo los últimos retoques. Leyó una versión anterior del enunciado.
+  - reviewer: Agente que hizo de estudiante, fases 8 a 14
+    reviewedOn: "2026-12-25"
+    note: 'Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados coincidieron. No es una persona experta. No volvió a leer lo que se corrigió después: el dibujo que se da para el punto 4.'
 verification:
   status: unverified
   note: Los datos son valores verosímiles elegidos para el problema, no mediciones.

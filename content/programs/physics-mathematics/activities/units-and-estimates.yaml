@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.units-and-estimates
+type: reading
+title: Unidades, dimensiones y cuentas a ojo
+objectives:
+  - Encontrar un error en una fórmula mirando sólo sus unidades.
+  - Adivinar de qué depende un resultado, y decir qué parte no te dan las unidades.
+motivation: Controlar una fórmula sin saber de dónde salió, y calcular a ojo lo que nadie midió.
+skipIf: podés adivinar, mirando sólo las unidades, de qué depende el período de un péndulo.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 2.7 y 2.8: unidades y dimensiones; nota 1.5, cifras e incerteza. Si te queda corto: Dourmashkin 2.3, el péndulo. En total son 6 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch02-s1, ch02-s2, ch02-s3, ch02-s4]
+    note: 2.2, dimensiones; de 2.3, sólo el péndulo, págs. 2-23 y 2-24; de 2.4, hasta el agua de la Tierra, págs. 2-28 a 2-32. De 2.1 alcanza con las dos primeras páginas. 13 págs.
+    skippable:
+      - { note: 'Lo demás, de Planck al aliento de Lao-Tsé: usa cosas que llegan después.' }
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch02-s7, ch02-s8, note-1-5]
+    role: alternative

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.relative-velocity
+type: reading
+title: El mismo movimiento, visto por otro
+objectives:
+  - Pasar una velocidad de un observador a otro, en el plano.
+  - Decir qué cambia y qué no cuando cambia el observador.
+motivation: El mismo choque, visto desde un auto en marcha, puede ser mucho más fácil.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 9.2, la transformación de Galileo; 4.4, el sistema del centro de masa. Con números: Dourmashkin 11.4, 6 páginas. En total son 8 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch11-s2, ch11-s3, ch11-s4]
+    note: '11.2 a 11.4: Galileo, sumar velocidades. 9 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch09-s2, ch04-s4]
+    role: alternative

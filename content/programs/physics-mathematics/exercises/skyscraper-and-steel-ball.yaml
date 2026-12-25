@@ -23,7 +23,7 @@ prerequisites:
   - { target: activity:physics.normal-modes-and-coordinates, relation: strict, note: De la energía a dos ecuaciones acopladas. }
   - { target: activity:physics.forced-modes-and-damping, relation: strict, note: La respuesta forzada con rozamiento. }
   - { target: activity:physics.dissipation-function, relation: strict, note: La función de disipación. }
-  - { target: activity:physics.resonance, relation: strict, note: La resonancia. }
+  - { target: activity:physics.forced-oscillations, relation: strict, note: La resonancia. }
   - { target: activity:math.complex-numbers, relation: strict, note: Los números complejos. }
 hints:
   - Elegí como coordenadas lo que se mueve la punta del edificio y lo que se aparta la bola **respecto de él**. ¿Cuál de las energías se complica, y cuál se simplifica?

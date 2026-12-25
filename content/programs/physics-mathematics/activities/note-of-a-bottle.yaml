@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.note-of-a-bottle
+type: reading
+title: La nota de una botella
+objectives:
+  - Decir por qué una botella no suena como un caño.
+motivation: Por qué una botella suena mucho más grave que un caño de su largo.
+resources:
+  - edition: georgi-physics-of-waves/mit-2016
+    parts: [ch07-s3]
+    note: '7.3: la velocidad del sonido y la nota de una botella. 6 págs.'

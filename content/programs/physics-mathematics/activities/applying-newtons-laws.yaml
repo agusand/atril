@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.applying-newtons-laws
+type: reading
+title: 'Aprender a plantear: un cuerpo, sus fuerzas, sus ecuaciones'
+objectives:
+  - Aislar un cuerpo, dibujar sólo las fuerzas que otros le hacen, y escribir una ecuación por eje.
+  - Decir cuánto vale el rozamiento de algo que no resbala, y cuándo empieza a resbalar.
+motivation: Aprender a plantear. Es el corazón de la fase.
+skipIf: podés escribir las ecuaciones de un bloque que baja por un plano con rozamiento.
+instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 2.9, cómo aplicar las leyes; 3.3 y 3.4: gravedad, contacto, rozamiento. En total son 20 páginas.'
+resources:
+  - edition: dourmashkin-classical-mechanics/mit-2016
+    parts: [ch08-s1, ch08-s2, ch08-s3, ch08-s4]
+    note: '8.1 a 8.4: resorte, gravedad, contacto, rozamiento, diagrama de cuerpo libre. 16 págs.'
+  - edition: kleppner-kolenkow-mechanics/second
+    parts: [ch02-s9, ch03-s3, ch03-s4]
+    role: alternative
