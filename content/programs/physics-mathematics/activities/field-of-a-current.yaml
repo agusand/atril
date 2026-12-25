@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.field-of-a-current
+type: reading
+title: El campo de una corriente
+objectives:
+  - Calcular el campo de un anillo en su eje.
+  - Usar Ampère con un alambre y con una bobina.
+motivation: Biot–Savart y Ampère. El campo eléctrico brota; éste da vueltas.
+instructions: |-
+  **Si tu libro no trae** el campo de un anillo en su eje, leé 8.02, ejemplo 9.2, [hoja 287](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf#page=287).
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 9.1 a 9.5: el campo de una corriente, 23 páginas.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch33]
+    note: '33.'
+    attention:
+      - note: 'Poné al lado las leyes de la fase 2, renglón por renglón: qué ley habla de flujo, cuál de circulación, cuál es nula.'
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch09-s1, ch09-s2, ch09-s3, ch09-s4, ch09-s5]
+    role: alternative
+    skippable:
+      - note: La 9.1.1, sobre una carga que se mueve.
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

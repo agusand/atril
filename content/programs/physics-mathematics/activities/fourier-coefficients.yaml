@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.fourier-coefficients
+type: reading
+title: Los coeficientes de Fourier
+objectives:
+  - Mostrar que dos senos distintos son perpendiculares, y sacar de ahí la fórmula del coeficiente.
+  - Calcular los de una onda cuadrada.
+motivation: 'De dónde sale cada coeficiente: los senos son perpendiculares entre sí, como flechas. Es el corazón de la fase.'
+instructions: |-
+  **Cuál se probó.** El camino de Lebl: con él se resolvió el problema de la fase. De Simmons sólo se vio el índice. **Mirá en tu libro antes de empezar:** en el § 33 o el 34, ¿hay una función con un salto, resuelta? En el § 35, ¿una serie de sólo cosenos?
+
+  **Si tu libro no trae** una función con un salto, leé Lebl, ejemplo 4.2.4, en la [4.2](https://www.jirka.org/diffyqs/html/ts_section.html).
+
+  **Si vas con Lebl,** en lugar de Simmons leé 4.1 y 4.2: problemas con borde, la serie trigonométrica, 17 páginas.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s33]
+    note: § 33.
+    attention:
+      - note: 'Compará con los modos normales de la etapa 2. Los coeficientes son productos interiores: es la misma proyección, con funciones en vez de flechas.'
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s1, ch04-s2]
+    role: alternative
+    skippable:
+      - note: La 4.1.4 y la 4.1.5.
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

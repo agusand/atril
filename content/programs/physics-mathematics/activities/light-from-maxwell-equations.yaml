@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.light-from-maxwell-equations
+type: reading
+title: La luz, desde las ecuaciones de Maxwell
+objectives:
+  - Mostrar que sin ese término la carga no se conservaría.
+  - Llegar a la ecuación de onda desde las cuatro ecuaciones.
+motivation: Lo mismo, en cada punto. Es la cima de la etapa.
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch04-s1, ch04-s2, ch04-s3, ch04-s3-1, ch04-s4]
+    note: 4.1, las dos primeras páginas; 4.2, 4.3, 4.3.1 y 4.4. Son 13 páginas.
+    attention:
+      - note: Antes de leer 4.2, tomá la divergencia de la ley de Ampère. Encontrá vos el problema.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

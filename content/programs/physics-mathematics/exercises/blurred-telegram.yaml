@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.blurred-telegram
+title: El telegrama que llega borroso
+origin: original
+materials: [Papel cuadriculado y lápiz, Calculadora]
+time: 'Entre 7 y 9 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  En 1858 un cable submarino unió por primera vez Irlanda y Terranova. Se mandaban señales eléctricas cortas y del otro lado llegaban estiradas y débiles, casi ilegibles. El primer mensaje oficial, de unas cien palabras, tardó más de dieciséis horas. ¿Por qué, si la electricidad es tan rápida?
+
+  El cable era un alambre de cobre con una vaina aislante, hundido en el mar. El agua salada funciona como el otro conductor y no ofrece resistencia. Tomá:
+
+  | Dato | Valor |
+  |---|---|
+  | Largo $\mathcal L$ | 3 200 km |
+  | Resistencia del alambre, por kilómetro | 7 Ω |
+  | Capacidad entre el alambre y el mar, por kilómetro | 0,13 µF |
+
+  En un cable tan largo y con señales tan lentas, la resistencia manda y la inductancia no cuenta. El aislante no pierde carga. En el momento $t=0$, en Irlanda ponen de golpe una carga $Q$ en la punta del alambre y enseguida la dejan desconectada. En Terranova la punta está conectada al mar a través de un galvanómetro, que mide la **corriente** y casi no tiene resistencia.
+
+  1. **A ojo.** Con la resistencia total, la capacidad total y nada más, armá un tiempo. ¿Es de microsegundos, de segundos o de horas? ¿Qué pasa con él si el cable es el doble de largo?
+  2. Encontrá la ecuación que cumple el voltaje $V(x,t)$ en el alambre. ¿A qué otra cosa se parece? ¿Tiene sentido preguntar a qué velocidad viaja la señal?
+  3. ¿Qué voltaje deja el golpe en un cable sin fin hacia los dos lados? Ahora arreglá las dos puntas de este cable. ¿Qué corriente ve el galvanómetro? ¿Cuándo es máxima, y durante cuánto tiempo pasa de la mitad del máximo? ¿Qué tan buena es la aproximación que hiciste en las puntas?
+  4. Mandan dos golpes iguales, separados por un tiempo $\tau$. ¿Cómo sale lo que llega a partir de la respuesta a uno? Estimá, con un gráfico, qué separación hace falta para distinguirlos. Miralo también en frecuencias: si en Irlanda ponen un voltaje que oscila, ¿cómo se debilita con la distancia, según la frecuencia?
+  5. El cable es el doble de largo. ¿Cuánto más despacio hay que mandar? Proponé un cable nuevo, del doble de largo, que sea igual de rápido que el primero. Y con el cable largo, ¿una batería más fuerte permitiría mandar los golpes más seguidos?
+
+  Hacelo **antes** de leer Skinner 4.2.1, que cuenta el final.
+prerequisites:
+  - { target: activity:math.convolution-and-impulse, relation: strict, note: La respuesta a un golpe y la convolución. }
+  - { target: activity:math.fourier-transform, relation: strict, note: 'Los sistemas lineales, frecuencia por frecuencia.' }
+  - { target: activity:math.heat-kernel, relation: strict, note: 'La solución fundamental del calor, el cambio de escala y el borde que oscila.' }
+  - { target: activity:math.green-functions-for-poisson, relation: strict, note: Las imágenes para el calor. }
+  - { target: activity:physics.current-and-circuits, relation: strict, note: 'De la fase 6, la resistencia y el condensador.' }
+  - { target: activity:physics.displacement-current-and-waves, relation: strict, note: 'De la fase 7, partir en pedacitos finos.' }
+hints:
+  - Mirá un tramo corto. ¿Qué hace bajar el voltaje de una punta a la otra? ¿Qué hace que entre más corriente de la que sale?
+  - En Irlanda no sale corriente; en Terranova el voltaje es cero. Son dos condiciones distintas. Cada una se consigue con un golpe imaginario del otro lado de la punta, y no llevan el mismo signo.
+  - El voltaje en la punta de Terranova es siempre cero, pero su pendiente no. Para el punto 5, medí las distancias en $\mathcal L$ y elegí la unidad de tiempo que haga desaparecer todos los números de la ecuación.
+solution:
+  answer: 'La señal no viaja: se difunde como el calor. El máximo llega a los 1,6 s, y la corriente pasa de la mitad del máximo durante casi 4 s. Dos golpes se distinguen bien si hay unos 3 o 4 s entre ellos. Con el doble de largo todo tarda cuatro veces más, y una batería más fuerte no cambia la forma de lo que llega.'
+  reasoning: |-
+    **1. A ojo.** En total, $22\,400\ \Omega$ y $416$ µF: el producto da **9,3 s**. Son segundos. Con el doble de largo se duplican la resistencia y la capacidad: **cuatro veces más**.
+
+    **2. La ecuación.** Con $R'$ y $C'$ por metro, la corriente hace caer el voltaje y lo que no sale carga el tramo:
+
+    $$\frac{\partial V}{\partial x}=-R'I,\qquad\frac{\partial I}{\partial x}=-C'\frac{\partial V}{\partial t}\quad\Rightarrow\quad\frac{\partial V}{\partial t}=D\,\frac{\partial^2V}{\partial x^2},\qquad D=\frac1{R'C'}\approx1{,}1\times10^{12}\ \mathrm{m^2/s}.$$
+
+    Es la ecuación del **calor**. No tiene una velocidad: en esta aproximación algo, poquísimo, llega enseguida a todos lados, y el grueso tarda un tiempo que crece con el cuadrado de la distancia. Es lo contrario del cable mudo de la fase 7: ahí el golpe llegaba tarde y entero; acá, pronto y deformado.
+
+    **3. El golpe.** En un cable sin fin, la carga $Q$ en $x=0$ deja
+
+    $$V(x,t)=\frac Q{C'}\,G(x,t),\qquad G=\frac{e^{-x^2/4Dt}}{\sqrt{4\pi Dt}}.$$
+
+    *Irlanda.* La punta está desconectada: ahí no hay corriente. Todo lo que iba a ir hacia la izquierda va hacia la derecha: $2G$.
+
+    *Terranova.* El voltaje tiene que ser cero en $x=\mathcal L$. Restá otro golpe igual en $2\mathcal L$. El voltaje se anula, y la **pendiente se duplica**. La corriente en el galvanómetro es
+
+    $$I(t)=-\frac1{R'}\frac{\partial V}{\partial x}\approx2Q\,\frac{\mathcal L}{\sqrt{4\pi D}\;t^{3/2}}\,e^{-\mathcal L^2/4Dt}.$$
+
+    *El máximo.* Derivando el logaritmo, $-\dfrac3{2t}+\dfrac{\mathcal L^2}{4Dt^2}=0$:
+
+    $$t_{\max}=\frac{\mathcal L^2}{6D}=\frac{9{,}3\ \text{s}}6\approx\mathbf{1{,}6\ s}.$$
+
+    Vale $1{,}85\,Q/(9{,}3\ \text{s})$: con un milésimo de coulomb, 0,2 mA. Pasa de la mitad entre 0,68 y 4,6 s: **3,9 s** para un golpe que no duró nada. Sube rápido y baja lento. A los 10 s todavía hay algo más de una décima parte del máximo.
+
+    *¿Qué tan buena?* La imagen de Terranova también necesita su reflejo en Irlanda, y así siguiendo. Los golpes que siguen están a $3\mathcal L$ y restan $3e^{-2\mathcal L^2/Dt}$ respecto de lo escrito. A los 1,6 s son dos partes en cien mil; a los 4,6 s, un 5 %, y ya están contados en los números de arriba. Más tarde hay que sumarlos: sin ellos, la carga que llega daría $2Q$ en vez de $Q$.
+
+    *Control.* Lo que pasa por el galvanómetro en total tiene que ser $Q$: no tiene otra salida.
+
+    **4. Dos golpes.** El sistema es lineal y no cambia con el tiempo: llega $I(t)+I(t-\tau)$. Para una señal cualquiera, es la suma de muchos golpes atrasados, la **convolución** de lo que se manda con $I$. Del gráfico salen los dos máximos y el valle que queda entre ellos:
+
+    | Separación | Valle, comparado con el máximo más bajo |
+    |---|---|
+    | 1 s | No hay valle: se ve uno solo |
+    | 2 s | 92 % |
+    | 3 s | 72 % |
+    | 4 s | 56 % |
+
+    Con unos **3 o 4 s** se distinguen con comodidad. Los operadores leían el movimiento de una aguja o de un punto de luz, con ruido. A ese ritmo, cien palabras en puntos y rayas son más de una hora. Las dieciséis reales incluyen errores, repeticiones y silencios.
+
+    *En frecuencias.* Para $V=\text{Re}\left(e^{ikx+i\omega t}\right)$ la ecuación pide $i\omega=-Dk^2$. La solución que se apaga hacia adelante lo hace como $e^{-x\sqrt{\omega/2D}}$. Con una frecuencia $\nu$, al llegar a $\mathcal L$ el factor es
+
+    $$e^{-\sqrt{\pi\nu\,\mathcal L^2/D}}:\qquad0{,}18\ \text{a}\ 0{,}1\ \text{Hz},\quad0{,}0045\ \text{a}\ 1\ \text{Hz},\quad4\times10^{-8}\ \text{a}\ 10\ \text{Hz}.$$
+
+    Eso es el voltaje en un cable que sigue de largo. Acá la punta está a tierra y se mide la corriente. Comparada con la que deja una batería constante, queda en 0,85 a 0,1 Hz, 0,07 a 1 Hz y $2\times10^{-6}$ a 10 Hz. Se apaga menos, porque la pendiente se duplica en la punta y además crece con la frecuencia. La conclusión es la misma.
+
+    El cable deja pasar lo lento y **borra lo rápido**. Un golpe corto está hecho de todas las frecuencias, y llega sólo la parte lenta: por eso es ancho.
+
+    **5. El doble de largo.** Con $\xi=x/\mathcal L$ y $s=Dt/\mathcal L^2$ la ecuación queda $\partial V/\partial s=\partial^2V/\partial\xi^2$, sin ningún número. Todos los cables son el mismo, con otra unidad de tiempo: $\mathcal L^2/D=R'C'\mathcal L^2$. Con el doble de largo, todo tarda **cuatro veces más**. El máximo llega a los 6,2 s y hay que mandar cuatro veces más despacio.
+
+    *El cable nuevo.* Hay que dividir $R'C'$ por cuatro. Si duplicás el diámetro del cobre **y** el de la vaina, la resistencia baja a la cuarta parte, porque la sección es cuatro veces mayor. La capacidad por metro no cambia: depende sólo del cociente de los radios. Sirve, con ocho veces más cobre en total.
+
+    *Una batería más fuerte* multiplica todo por el mismo número: se ve mejor, y un aparato que reacciona a partir de cierta corriente se entera antes: con diez veces más, alcanza a los 0,35 s, en el cable original, el nivel que antes tenía a los 0,68. Pero el máximo llega a la misma hora, la cola también es diez veces mayor y dos golpes salen **igual de mezclados**. En 1858 alguien probó con voltajes muy altos, y el cable dejó de funcionar a las pocas semanas.
+
+    **Qué se dejó afuera.** La inductancia, que a estas frecuencias es miles de veces menos importante que la resistencia, y que pone el límite verdadero: nada llega antes que la luz en ese aislante, unos 0,02 s. También las pérdidas del aislante.
+
+    **Control.** Se calculó la corriente con todas las imágenes y, aparte, con la serie de modos del cable: coinciden en nueve cifras. Un tercer programa siguió la carga en 200 tramos y dio el máximo a los 1,55 s, con la misma altura.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-6-9.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con el enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: la pregunta por la batería, en el punto 5, y el tiempo que se da ahí; desde qué separación se acepta el punto 4; y lo que se agregó sobre frecuencias con la punta a tierra.'
+criteria:
+  - description: la ecuación deducida del tramo, y el parecido con el calor dicho por vos
+  - description: las dos puntas tratadas distinto, con su motivo
+  - description: la corriente, y no el voltaje, en el galvanómetro
+  - description: 'la forma de lo que llega: sube rápido, baja lento'
+  - description: el cambio de escala usado sin volver a resolver nada
+  - description: 'Si calculaste el voltaje a 3 200 km en un cable que sigue de largo, el máximo te dio a los 4,7 s, $\mathcal L^2/2D$. La cuenta está bien, pero es otra pregunta: la corriente llega antes que el voltaje. Si te olvidaste de una de las imágenes, la altura te dio la mitad y el tiempo está bien. Si usaste una sola imagen en Terranova, la corriente pasa de la mitad durante 4,2 s y no 3,9: también está bien. Si en frecuencias tuviste en cuenta esa punta, te dieron números mayores que los del cable sin fin: están bien. Para la separación del punto 4 sirve cualquier valor entre 2 y 5 s con un criterio dicho: a los 2 s el valle ya existe, aunque es muy poco profundo. Si con la batería más fuerte dijiste que un aparato sensible se entera antes, es cierto, y no contradice lo demás.'
+frequentMistakes:
+  - Buscar una velocidad y dividir.
+  - Usar la misma imagen, con el mismo signo, en las dos puntas.
+  - Creer que con más voltaje el máximo llega antes, o que los golpes se separan mejor.
+  - Pensar que el doble de largo tarda el doble.
+further:
+  question: Un segundo después del golpe, mandan otro de signo contrario y la mitad de grande. ¿Qué gana quien recibe?
+  answer: |-
+    La cola se cancela en parte. A los 5 s queda un 16 % del máximo, en lugar de un 45. El máximo casi no cambia: baja un 4 % y llega antes, a los 1,3 s. Se pueden mandar los signos más seguidos. Es una idea que se usó de verdad, y sigue viva: deformar lo que se manda para que llegue bien lo que el cable va a deformar.
+
+    **Después del problema.** **Skinner 4.2.1,** menos de una página: el final de la historia del cable.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+  - reviewer: Agente que hizo de estudiante, fases 6 a 9
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'El largo, la resistencia y la capacidad son del orden de los del cable real: los estimé con sus medidas, de memoria. La historia del mensaje, también. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

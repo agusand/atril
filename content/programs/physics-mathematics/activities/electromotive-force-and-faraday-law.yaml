@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.electromotive-force-and-faraday-law
+type: reading
+title: La ley de Faraday
+objectives:
+  - Decir para qué lado va una corriente inducida.
+  - Decir por qué un campo eléctrico inducido no tiene potencial.
+motivation: Un campo eléctrico que da vueltas. Se termina el potencial de la fase 2.
+instructions: |-
+  **Cuál se probó.** El camino de 8.02: con él se resolvió el problema de la fase. De Halliday sólo se vio el índice. **Mirá en tu libro antes de empezar:** en el 34, ¿dice que un campo eléctrico inducido no tiene potencial? En el 38, ¿sale la onda de dos rectángulos muy finos?
+
+  **Si tu 34 no lo dice,** leé 8.02 10.3, [hoja 359](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf#page=359).
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 10.1 a 10.3 y 10.8: inducción, 12 páginas. La 10.3, sobre el campo eléctrico inducido, no se saltea.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch34]
+    note: '34.'
+    attention:
+      - note: 'Hay dos casos que dan el mismo número: se mueve el cable o cambia el campo. Preguntate en cada uno qué fuerza empuja a la carga.'
+    skippable:
+      - note: Todo menos el campo eléctrico inducido, si podés decir para qué lado circula la corriente cuando acercás un imán a un anillo.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch10-s1, ch10-s2, ch10-s3, ch10-s8]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

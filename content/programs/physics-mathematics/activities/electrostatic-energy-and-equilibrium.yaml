@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.electrostatic-energy-and-equilibrium
+type: reading
+title: Equilibrio, y la energía de las cargas
+objectives:
+  - Escribir la energía de unas cargas como $\tfrac12\sum q\,\phi$ y decir de dónde sale el ½.
+  - Decir qué falla con una carga puntual.
+motivation: La energía con el ½ bien puesto, y qué se rompe con una carga puntual.
+instructions: '**Si querés uno más** (1 a 2 horas): un cilindro y un tubo, con la energía de dos maneras. [MIT 8.07, parcial 1](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quiz1/), n.º 2 · [solución](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quizsol1/), págs. 3 a 5. Entrena el punto 4 del problema de la fase. *Antes de corregirte:* la solución tiene mal una condición, en (2.5), y un logaritmo del lado equivocado de una fracción, en (2.8). El resultado está bien.'
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch02-s2-5, ch02-s3, ch02-s3-1]
+    note: 2.2.5, 2.3 y 2.3.1. Son 6 páginas.
+    attention:
+      - note: En (2.25), marcá sobre qué cargas se suma y de quién es el potencial. El problema vive de esa línea.
+    stops:
+      - parts: [ch02-s3-1]
+        note: Pará en «A Quick Foray into Quantum Electrodynamics».
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

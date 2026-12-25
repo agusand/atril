@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.dirichlet-problem-in-a-disc
+type: reading
+title: El equilibrio en un círculo
+objectives:
+  - Resolver el equilibrio en un círculo a partir de lo que vale en el borde.
+  - Decir qué valor hay en el centro.
+motivation: Lo que hay adentro, a partir de lo que pasa en el borde. Es el corazón de la fase.
+instructions: '**Si vas con Lebl,** en lugar de Simmons leé 4.9 y 4.10: equilibrio en un cuadrado y en un círculo, 13 páginas. De 4.10.3 alcanza con el resultado y su sentido.'
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s42]
+    note: § 42.
+    attention:
+      - note: Poné el punto en el centro del círculo. ¿Qué dice sobre el valor en el centro? ¿Puede haber un máximo adentro?
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s9, ch04-s10]
+    role: alternative
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

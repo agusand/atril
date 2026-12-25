@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.maxwell-equations-in-matter
+type: reading
+title: Las ecuaciones de Maxwell en la materia
+objectives:
+  - Escribir las cuatro ecuaciones con $\mathbf D$ y $\mathbf H$, y decir cuándo conviene.
+motivation: Los campos de la fase 5 y de ésta, juntos y en movimiento. Quedan listos para la etapa 7.
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch07-s3, ch07-s3-1]
+    note: 7.3 y 7.3.1. Son 4 páginas.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.ferromagnetism
+type: reading
+title: Ferromagnetismo
+objectives:
+  - Decir qué tiene que pasar entre los átomos para que algo se imante solo.
+motivation: De un material que apenas responde a uno que recuerda.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch36]
+    note: 36, Ferromagnetismo (*Ferromagnetism*).
+    skippable:
+      - note: 'Lo cuántico del final: es de la etapa 14.'
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

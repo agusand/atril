@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.proton-kept-from-the-equator
+title: La partícula que no llega al ecuador
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 6 y 8 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  Del espacio llegan protones de todos lados y con todas las energías. Pero en 1927, un físico que viajó en barco entre Java y Holanda con un detector encontró que cerca del ecuador llegaban menos. Faltaban los más lentos. ¿Quién los frena, si un campo magnético no frena a nadie?
+
+  Tomá a la Tierra como una esfera de radio $R_T=6\,371$ km con un dipolo magnético en el centro, a lo largo del eje. En la superficie, sobre el ecuador, el campo vale $B_0=3{,}1\times10^{-5}$ T y apunta hacia el norte: el dipolo apunta hacia el **sur**. Llamá $\lambda$ a la latitud, contada desde ese ecuador magnético. No cuentes la atmósfera, y suponé que lejos de la Tierra no hay campo.
+
+  Estos protones van a velocidades cercanas a la de la luz. Alcanza con un dato. En un campo magnético la fuerza no trabaja: ni la rapidez $v$ ni $\gamma$ cambian, y valen las mismas ecuaciones de siempre si en lugar de $m$ ponés $M=\gamma m$, que es un número fijo para cada protón. Su cantidad de movimiento es $p=Mv$. Se la mide en GeV/$c$, y para pasar de unidades alcanza una regla: el producto $e\cdot B\cdot d$, con $B$ en teslas y $d$ en metros, vale $0{,}30\,B\,d$ en GeV/$c$. La masa del protón es 0,94 GeV/$c^2$.
+
+  1. **A ojo.** Un protón de 1 GeV/$c$ llega cerca del ecuador. ¿Qué radio tiene el círculo que lo obliga a hacer un campo como el de la superficie? ¿Para qué $p$ ese radio sería igual al de la Tierra? ¿Qué te hace esperar?
+  2. Escribí el potencial vector del dipolo y el lagrangiano del protón. ¿Qué dos cantidades se conservan? Escribí la parte de la velocidad que va hacia el oeste en función de ellas y del lugar.
+  3. Un protón viene de muy lejos. Sin calcular su trayectoria, mostrá que hay lugares cerca del dipolo a los que no puede llegar, y que dependen de la cantidad conservada. ¿Para qué valores aparece, además, una barrera que lo separa de una zona donde sí podría moverse?
+  4. Considerá los que llegan al suelo **en vertical**. ¿Qué $p$ necesitan, como mínimo, para llegar así a una latitud $\lambda$? Dá el número en el ecuador, a 40° y a 60°. ¿Qué franja de la Tierra les está prohibida, en vertical, a los de 3 GeV/$c$? ¿A qué velocidad van?
+  5. En el ecuador, comparál los que llegan casi rasantes desde el oeste con los que llegan rasantes desde el este. ¿Cuál es el mínimo para cada lado? ¿Qué se podría averiguar sobre las partículas contando cuántas vienen de cada uno?
+prerequisites:
+  - { target: activity:physics.magnetic-force, relation: strict, note: La fuerza magnética y el radio de giro. }
+  - { target: activity:physics.vector-potential-and-magnetic-dipole, relation: strict, note: El potencial vector y el dipolo. }
+  - { target: activity:physics.lagrangian-of-a-charge, relation: strict, note: El lagrangiano de una carga en un campo. }
+  - { target: activity:variational.symmetries-and-energy, relation: strict, note: 'De la etapa 2, la coordenada cíclica.' }
+  - { target: activity:physics.two-bodies-and-effective-potential, relation: strict, note: 'De la etapa 2, el potencial efectivo.' }
+  - { target: activity:physics.four-momentum, relation: strict, note: 'De la etapa 1, la cantidad de movimiento relativista.' }
+hints:
+  - 'El campo es igual en todas las longitudes. ¿Qué ángulo no aparece en el lagrangiano? Cuidado: lo que se conserva no es sólo masa por velocidad por distancia.'
+  - La velocidad hacia el oeste no puede ser mayor que la velocidad. Es casi una obviedad, y es todo lo que hace falta. Conviene medir las distancias en unidades de $\sqrt{e\,B_0R_T^3/p}$.
+  - 'Quedate primero en el plano del ecuador. La condición es una ecuación de segundo grado en la distancia: ¿cuándo tiene dos soluciones? Después mirá de qué lado de la barrera está el suelo.'
+  - 'Fuera del ecuador, la distancia que conviene es $w=x/\cos^2\lambda$. Escribí la misma condición con ella: ¿es más fácil o más difícil de cumplir que en el ecuador? Para el punto 4, preguntate cuánto vale $v_o$ para el que llega en vertical, y qué dice eso de la cantidad conservada.'
+solution:
+  answer: 'Nadie los frena: el campo los desvía, y una cantidad que se conserva les prohíbe acercarse. Para llegar en vertical al ecuador hacen falta 14,8 GeV/$c$, y el mínimo baja con la cuarta potencia del coseno de la latitud. Los de 3 GeV/$c$ no llegan en vertical a menos de 48° del ecuador. Desde el oeste alcanza con 10 GeV/$c$; rasantes desde el este hacen falta 59.'
+  reasoning: |-
+    **1. A ojo.** El radio de giro es $p/eB_0$. Con 1 GeV/$c$, $1/(0{,}30\times3{,}1\times10^{-5})\approx1{,}1\times10^5$ m: **unos 110 km**. Es muchísimo menos que la Tierra: no puede atravesar miles de kilómetros de campo. Para que el radio sea el de la Tierra hacen falta $0{,}30\,B_0R_T\approx$ **59 GeV/$c$**. El límite tiene que estar en decenas de GeV/$c$, y más bajo cerca de los polos, donde se puede entrar siguiendo las líneas del campo.
+
+    **2. Lo que se conserva.** El dipolo tiene $\mathbf A=\dfrac{\mu_0}{4\pi}\dfrac{\mathbf m\times\hat{\mathbf r}}{r^2}$. Con $\mathbf m$ hacia el sur, apunta hacia el **oeste**, y vale
+
+    $$A=\frac{B_0R_T^3\cos\lambda}{r^2}.$$
+
+    Contá la longitud $\varphi$ hacia el oeste, y sea $\rho=r\cos\lambda$ la distancia al eje. El lagrangiano es $L=\tfrac12Mv^2+e\,\mathbf v\cdot\mathbf A$. No depende del tiempo ni de $\varphi$. Se conservan la rapidez y
+
+    $$\mathcal P=\frac{\partial L}{\partial\dot\varphi}=\rho\left(Mv_o+eA\right),\qquad v_o=\rho\,\dot\varphi.$$
+
+    Despejando,
+
+    $$Mv_o=\frac{\mathcal P}{r\cos\lambda}-\frac{e\,B_0R_T^3\cos\lambda}{r^2}.$$
+
+    **3. La barrera.** Usá $r_s=\sqrt{eB_0R_T^3/p}$, $x=r/r_s$ y $h=\mathcal P/(p\,r_s)$. Dividiendo por $p$,
+
+    $$\frac{v_o}v=\frac h{x\cos\lambda}-\frac{\cos\lambda}{x^2}.$$
+
+    Tiene que quedar **entre $-1$ y 1**. Donde no, el protón no puede estar.
+
+    *En el ecuador.* La condición $h/x-1/x^2\le1$ es $x^2-hx+1\ge0$. Si $h>2$, falla entre las dos raíces: hay un **anillo prohibido** que separa una zona de afuera de otra de adentro. Si $h\le2$, el paso está abierto.
+
+    El otro límite, $-1$, también prohíbe. Para **cualquier** $h$ queda una bola a la que no se entra, $x<\tfrac12\left(\sqrt{h^2+4}-h\right)$. Con $h=2$ el protón puede bajar hasta $x=\sqrt2-1$. Apenas $h$ pasa de 2, lo más cerca que llega salta a $x\approx1$: la zona de adentro sigue permitida, pero del otro lado de la barrera.
+
+    *Fuera del ecuador.* Llamá $w=x/\cos^2\lambda$. La condición es $hw-1\le w^2\cos^3\lambda$. Si $h>2$ y $w$ está entre las raíces de $w^2-hw+1$, entonces $hw-1>w^2\ge w^2\cos^3\lambda$: tampoco se puede. **La barrera rodea a la Tierra a todas las latitudes.** El que viene de afuera se queda afuera.
+
+    **4. En vertical.** Al llegar, $v_o=0$. Entonces $h=\cos^2\lambda/x_T$, con $x_T=R_T/r_s$. En la variable de recién, el suelo está en $w=1/h$. Cuando hay barrera, eso cae más adentro que las dos raíces: ahí $w^2-hw+1$ vale $1/h^2$, que es positivo, y $1/h$ es menor que 1, el producto de las raíces. Para que pueda venir de lejos no tiene que haber barrera: $h\le2$, o sea $x_T\ge\tfrac12\cos^2\lambda$. Como $x_T^2=p/(eB_0R_T)$,
+
+    $$\boxed{\,p\ \ge\ \tfrac14\,e\,B_0R_T\cos^4\lambda\ \approx\ 14{,}8\,\cos^4\lambda\ \ \text{GeV}/c\,}$$
+
+    | Latitud magnética | Mínimo para llegar en vertical |
+    |---|---|
+    | 0° | 14,8 GeV/$c$ |
+    | 40° | 5,1 GeV/$c$ |
+    | 60° | 0,9 GeV/$c$ |
+    | 90° | 0 |
+
+    *Los de 3 GeV/$c$.* $\cos^4\lambda=3/14{,}8$ da $\lambda\approx48°$. En vertical les está prohibida **la franja entre 48° sur y 48° norte**: $\sin48°$, casi tres cuartos de la superficie. Van a $v/c=3/\sqrt{3^2+0{,}94^2}\approx0{,}95$. Los de 14,8, a 0,998: la velocidad casi no los distingue, la cantidad de movimiento sí.
+
+    La cuenta prueba que por debajo del límite **no** se puede. No prueba que por encima lleguen todos: algunos caminos chocan antes con la Tierra.
+
+    **5. El oeste y el este.** Un protón que viene rasante del oeste va hacia el este: $v_o=-v$. En el ecuador, $h=1/x_T-x_T$, y $h\le2$ pide $x_T\ge\sqrt2-1$:
+
+    $$p\ge(\sqrt2-1)^2\times59{,}2\approx\mathbf{10{,}2\ GeV/}c.$$
+
+    El que viene del este tiene $v_o=+v$ y $h=x_T+1/x_T$, que es **siempre** mayor o igual que 2. La barrera sólo se evita si el suelo está del lado de afuera, $x_T\ge1$: **59 GeV/$c$**.
+
+    Entre 10 y 59, unas direcciones están abiertas y otras no. Como hay muchas más partículas de poca energía, **llegan más desde el oeste**. Con carga negativa sería al revés. Contando de qué lado vienen más se averigua **el signo de su carga**, sin verlas de cerca. Así se supo, en la década de 1930, que casi todas son positivas.
+
+    **Qué se dejó afuera.** El dipolo real está inclinado unos 10°. Las partículas que se cuentan en el suelo son, casi todas, los pedazos que hace cada protón al chocar con el aire.
+
+    **Control.** Un programa siguió trayectorias hacia atrás, desde el suelo hasta 30 radios. En vertical, en el ecuador, las de 14,5 GeV/$c$ vuelven a chocar y las de 15 escapan. Rasantes del oeste, choca la de 10 y escapa la de 10,5; del este, choca la de 57 y escapa la de 61. Con 3 GeV/$c$ el cambio está entre 47° y 49°.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-6-9.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con el enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: el punto 3, preguntado de nuevo; el otro límite de la desigualdad; por qué el suelo cae más adentro que las dos raíces, en el punto 4; y la pista 4.'
+criteria:
+  - description: la cantidad conservada con sus dos partes, la de movimiento y la del campo
+  - description: la prohibición sacada de una desigualdad y no de una trayectoria
+  - description: la diferencia entre «no puede llegar» y «llega seguro»
+  - description: 'los signos: hacia dónde apunta el dipolo, el potencial y la fuerza'
+  - description: que el campo no frena a nadie
+  - description: 'En el punto 3, si dijiste que siempre hay una zona prohibida, es cierto: es la bola del otro límite. Lo que aparece con $h>2$ es la barrera. Si contaste la longitud hacia el este, los signos de $\mathcal P$ y de $h$ cambian y los resultados son los mismos. Con otro potencial que dé el mismo campo y también sea igual en todas las longitudes, $\mathcal P$ cambia a lo sumo en una constante. Si te dio al revés el lado favorecido, revisá hacia dónde apunta el dipolo: el norte magnético de la Tierra es un polo sur.'
+frequentMistakes:
+  - Conservar $M\rho v_o$ sin el potencial.
+  - Comparar el radio de giro con el de la Tierra y tomarlo como el resultado.
+  - Decir que el campo les quita energía.
+  - Creer que en los polos el campo es más débil.
+further:
+  question: Júpiter tiene en su ecuador un campo unas 14 veces más fuerte que el de la Tierra y un radio 11 veces mayor. ¿Qué protones llegan en vertical a su ecuador?
+  answer: |-
+    El límite va con el producto del campo por el radio: unas 155 veces más, cerca de 2 300 GeV/$c$. La mayor parte de los rayos cósmicos rebota lejos del planeta. Y si hay partículas del lado de adentro de la barrera, no pueden salir: es una pista de por qué los planetas con campo tienen cinturones de radiación.
+
+    **Después del problema.** **La misma cantidad conservada, en una bobina:** [Princeton Ph501, entrega 5](https://kirkmcd.princeton.edu/examples/ph501set5.pdf), n.º 13 (hoja 14; solución, hojas 40 y 41). Está en unidades de Gauss: donde pone $eB/c$, leé $eB$. *Antes de corregirte:* en (175) la fracción está dada vuelta; la (176) está bien.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+  - reviewer: Agente que hizo de estudiante, fases 6 a 9
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'El campo en el ecuador y el radio de la Tierra son conocidos; el viaje, que es el de Jacob Clay, lo cito de memoria. El dipolo real está inclinado y corrido, y la latitud magnética no es la geográfica. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

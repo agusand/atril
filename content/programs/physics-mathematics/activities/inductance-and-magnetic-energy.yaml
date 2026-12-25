@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.inductance-and-magnetic-energy
+type: reading
+title: Inductancia y energía magnética
+objectives:
+  - Calcular la inductancia de una bobina contando el flujo.
+  - Decir dónde está la energía en cada momento de un condensador que se descarga por una bobina.
+motivation: Por qué una corriente se resiste a cambiar, y dónde guarda su energía. El problema la usa.
+instructions: |-
+  **Si aparece una bobina con hierro,** seguí de largo: llega en la fase 8.
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 11.2, 11.3 y 11.5: inductancia, energía magnética, el condensador con la bobina, 14 páginas. En el ejemplo 11.3, seguí de dónde sale el logaritmo.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch36-s1, ch36-s2, ch36-s3, ch36-s4]
+    note: 36-1 a 36-4.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch11-s2, ch11-s3, ch11-s5]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

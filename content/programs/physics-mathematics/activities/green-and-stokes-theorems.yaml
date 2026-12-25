@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.green-and-stokes-theorems
+type: reading
+title: Campos conservativos, teoremas de Green y de Stokes
+objectives:
+  - Usar Green para cambiar una vuelta por un área, con la orientación correcta.
+  - Dar un campo con rotor cero que no tenga potencial, y decir qué tiene la región.
+motivation: Lo que da vueltas en el borde es la suma de lo que gira adentro. Y cuándo un campo es el gradiente de algo. Son varias sentadas.
+instructions: |-
+  **Si tu libro no trae** un campo sin rotor que en una vuelta no da cero, leé OpenStax [6.3](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-3-campos-vectoriales-conservativos). Si no dice qué se hace con un agujero, el ejemplo 6.47, en la [6.4](https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/6-4-teorema-de-green).
+
+  **Si tu Marsden–Tromba nombra un planímetro,** seguí de largo: cuenta parte del problema.
+
+  **Si vas con OpenStax,** en lugar de Marsden–Tromba leé 6.3, 6.4 y 6.7: campos conservativos, teoremas de Green y de Stokes, 48 páginas. **De la 6.4, no leas el proyecto del final:** es para después del problema. Al terminar, volvé a la 6.5: los teoremas 6.14, 6.15 y 6.18.
+
+  **Si querés uno más** (1 hora): una región con un agujero. [MIT 18.024, entrega 10](https://ocw.mit.edu/courses/18-024-multivariable-calculus-with-theory-spring-2011/pages/assignments/), n.º 5 y 6. Pregunta qué valores puede tener una integral cerrada cuando la región tiene un agujero. *Antes de corregirte:* en el campo del ejemplo del n.º 5 hay componentes cambiadas de lugar. Va $(y,-x)/(x^2+y^2)$, y en sentido contrario al de las agujas da $-2\pi$.
+resources:
+  - edition: marsden-tromba-vector-calculus/sixth-english
+    parts: [ch08-s1, ch08-s2, ch08-s3]
+    note: 8.1 a 8.3.
+    attention:
+      - note: Marcá qué se pide de la región. ¿Qué pasa si tiene un agujero? Guardá esa duda para la fase 6.
+      - note: 'Empezá una tabla: qué se suma adentro, qué se suma en el borde, qué orientación pide. Agregale el teorema fundamental del cálculo. Se completa en la lectura que sigue.'
+  - edition: openstax-calculus-3/spanish
+    parts: [ch06-s3, ch06-s4, ch06-s7]
+    role: alternative
+verification:
+  status: unverified
+  note: 'De Marsden–Tromba se vio la lista de secciones y que un curso las usa: no consta qué pasos muestra. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.'

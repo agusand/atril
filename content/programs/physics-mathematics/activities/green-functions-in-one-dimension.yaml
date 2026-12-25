@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.green-functions-in-one-dimension
+type: reading
+title: Funciones de Green en una dimensión
+objectives:
+  - Encontrar la forma de una cuerda con un peso en un punto.
+  - Decir por qué el efecto no puede venir antes que el golpe.
+motivation: 'Lo mismo en el espacio: dónde golpeás y dónde mirás.'
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch07-s1, ch07-s2, ch07-s5]
+    note: 7.1, 7.2 y 7.5. Son 7 páginas.
+    attention:
+      - parts: [ch07-s2]
+        note: Buscá la simetría entre el punto donde golpeás y el punto donde mirás. Decila con palabras, sobre una cuerda.
+    skippable:
+      - parts: [ch07-s3]
+        note: No hace falta.
+      - parts: [ch07-s4]
+        note: No hace falta.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

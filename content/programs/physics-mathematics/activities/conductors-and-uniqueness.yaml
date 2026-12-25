@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.conductors-and-uniqueness
+type: reading
+title: Conductores, unicidad y cargas imagen
+objectives:
+  - Decir qué hay que saber en el borde para que el potencial quede decidido.
+  - Encontrar la fuerza entre una carga y un plano conductor.
+motivation: Donde no hay cargas, el borde alcanza para saber todo. Por eso las cargas imaginarias están permitidas. Es el corazón de la fase.
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch02-s4, ch02-s4-1, ch02-s4-2, ch02-s4-3]
+    note: 2.4 a 2.4.3. Son 8 páginas.
+    attention:
+      - parts: [ch02-s4-2]
+        note: 'Fijate qué pide saber en el borde. El método de las imágenes no es un truco: se apoya entero en ese teorema.'
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

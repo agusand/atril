@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: lebl-diffy-qs
+type: book
+title: Notes on Diffy Qs
+authors: [Lebl]
+editions:
+  - id: sixth
+    designation: Edición 6, versión 6.12
+    language: en
+    url: https://www.jirka.org/diffyqs/
+    access:
+      cost: free
+      terms: CC BY-SA 4.0 o CC BY-NC-SA 4.0, a elección
+    note: |-
+      Se baja o se lee en línea gratis, en inglés. Paciente: resuelve paso a paso y con números. Los ejercicios que terminan en 101 o más tienen la solución al final. Es del mismo autor que el análisis de la etapa 4, pero es otro libro.
+
+      Los números son los de la edición 6, versión 6.12. El número de página es el de la hoja del PDF.
+
+      La temperatura es $u$, y $k$, qué tan rápido se difunde el calor: en Skinner es $K$ o $D$.
+    contents:
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1', url: https://www.jirka.org/diffyqs/html/bvp_section.html }
+          - { id: ch04-s2, type: section, number: '4.2', url: https://www.jirka.org/diffyqs/html/ts_section.html }
+          - { id: ch04-s3, type: section, number: '4.3', url: https://www.jirka.org/diffyqs/html/moreonfourier_section.html }
+          - { id: ch04-s3-4, type: section, number: '4.3.4', url: https://www.jirka.org/diffyqs/html/moreonfourier_section.html }
+          - { id: ch04-s4, type: section, number: '4.4', url: https://www.jirka.org/diffyqs/html/sec_scs.html }
+          - { id: ch04-s5, type: section, number: '4.5', url: https://www.jirka.org/diffyqs/html/appoffourier_section.html }
+          - { id: ch04-s6, type: section, number: '4.6', url: https://www.jirka.org/diffyqs/html/heateq_section.html }
+          - { id: ch04-s7, type: section, number: '4.7', url: https://www.jirka.org/diffyqs/html/we_section.html }
+          - { id: ch04-s8, type: section, number: '4.8', url: https://www.jirka.org/diffyqs/html/dalemb_section.html }
+          - { id: ch04-s9, type: section, number: '4.9', url: https://www.jirka.org/diffyqs/html/dirich_section.html }
+          - { id: ch04-s10, type: section, number: '4.10', url: https://www.jirka.org/diffyqs/html/dirichdisc_section.html }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1', url: https://www.jirka.org/diffyqs/html/slproblems_section.html }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1', url: https://www.jirka.org/diffyqs/html/laplace_section.html }
+          - { id: ch06-s2, type: section, number: '6.2', url: https://www.jirka.org/diffyqs/html/transformsofders_section.html }
+          - { id: ch06-s3, type: section, number: '6.3', url: https://www.jirka.org/diffyqs/html/convolution_section.html }
+          - { id: ch06-s4, type: section, number: '6.4', url: https://www.jirka.org/diffyqs/html/diracdelta_section.html }
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: Libro en línea y en PDF
+          url: https://www.jirka.org/diffyqs/
+      note: Se abrieron los capítulos 4 y 6 enteros y la 5.1. No se rehízo cada cuenta.

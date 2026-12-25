@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.least-action-with-fields
+type: reading
+title: La mínima acción, contada con campos
+objectives:
+  - Decir qué se varía y qué queda fijo cuando se usa la mínima acción.
+motivation: La mínima acción de la etapa 2, contada con campos. Se lee sola.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch19]
+    note: 19, El principio de mínima acción (*The principle of least action*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

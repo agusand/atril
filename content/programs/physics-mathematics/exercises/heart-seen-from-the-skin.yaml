@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.heart-seen-from-the-skin
+title: El corazón visto desde la piel
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 6 y 8 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  Cada vez que el corazón se contrae, una onda eléctrica lo recorre. En cada instante funciona como una batería sumergida en un líquido salado: empuja corriente por un lado y la recoge por el otro. Unos electrodos en la piel miden diferencias de milivolts. ¿Qué dicen esos números sobre el corazón?
+
+  Un modelo que se usó de verdad para entenderlo:
+
+  - El cuerpo es una **esfera** de radio $R=20$ cm, que conduce igual en todos lados, rodeada de aire, que no conduce.
+  - La corriente por metro cuadrado es $\mathbf J=\sigma\mathbf E$, con $\sigma=0{,}2$ A/(V·m), y $\mathbf E=-\nabla\phi$. Fuera del corazón no se acumula carga ni nace corriente.
+  - El corazón es una fuente de corriente $I$ y un sumidero igual, muy cerca uno del otro, a una distancia $\mathbf d$. Su **momento** es $\mathbf p=I\,\mathbf d$, del sumidero a la fuente. En el momento de más actividad vale cerca de $2\times10^{-5}$ A·m.
+  - El potencial se cuenta desde su **promedio sobre toda la piel**: ése es el cero.
+
+  En los puntos 1 a 3 ponelo en el centro de la esfera.
+
+  1. **A ojo.** Olvidate de la piel: suponé que el líquido no termina nunca. ¿Qué potencial hay a 20 cm? ¿Es del orden de lo que se mide?
+  2. Ahora poné la piel. ¿Qué condición tiene que cumplir el potencial ahí? Encontralo en toda la esfera. ¿Dónde es mayor sobre la piel, dónde vale cero, y cuánto cambió respecto del punto 1?
+  3. Se ponen tres electrodos en un plano que pasa por el centro, en los vértices de un triángulo equilátero: brazo derecho arriba a un lado, brazo izquierdo arriba al otro, y abajo la pierna. En un instante se mide
+
+  $$V_{\text{izq}}-V_{\text{der}}=0{,}60\ \text{mV},\qquad V_{\text{pierna}}-V_{\text{der}}=1{,}10\ \text{mV}.$$
+
+  ¿Cuánto vale $V_{\text{pierna}}-V_{\text{izq}}$, y hace falta medirlo? ¿Hacia dónde apunta $\mathbf p$ dentro del plano, y cuánto vale? ¿Qué parte de $\mathbf p$ no ves, y dónde pondrías otro par de electrodos?
+
+  4. El corazón no está en el centro. Corré el dipolo $b=5$ cm hacia el pecho, y que apunte también hacia el pecho. Comparado con el mismo dipolo en el centro, ¿cuánto cambia el potencial en el punto del pecho más cercano, y en el de la espalda más lejano? ¿Qué se gana poniendo electrodos en el pecho?
+  5. Dos zonas del corazón pueden empujar en sentidos opuestos a la vez. Poné dos dipolos iguales y contrarios sobre el mismo eje, a 2,5 cm del centro cada uno, uno de cada lado. ¿Qué mide un par de electrodos en las dos puntas de ese eje? ¿Y uno solo, contra un punto **de la piel** a mitad de camino? Inventá, además, una fuente que esté activa y que ningún electrodo en la piel pueda ver.
+
+  Es un modelo para entender qué información llega a la piel: no sirve para interpretar un estudio propio, ni es una invitación a conectarse nada.
+prerequisites:
+  - { target: activity:math.heat-equation-and-vibrating-string, relation: strict, note: 'Separar variables, y una punta por donde no pasa nada.' }
+  - { target: activity:math.dirichlet-problem-in-a-disc, relation: strict, note: La ecuación de Laplace con condiciones en el borde. }
+  - { target: activity:math.legendre-polynomials, relation: strict, note: Los polinomios de Legendre y las soluciones en una esfera. }
+  - { target: activity:physics.multipole-expansion, relation: strict, note: El dipolo. }
+  - { target: activity:physics.conductors-and-uniqueness, relation: strict, note: 'De la fase 2, la unicidad.' }
+  - { target: activity:physics.gauss-law, relation: strict, note: 'De la fase 2, la ley de Gauss.' }
+hints:
+  - 'Compará renglón por renglón: corriente que sale de un punto, con campo que sale de una carga. ¿Qué número hace el papel de $1/\varepsilon_0$?'
+  - Cerca del centro el potencial tiene que parecerse al del punto 1. Lo que le falta para cumplir en la piel es una solución de Laplace sin fuentes adentro. ¿Qué dependencia del ángulo puede tener?
+  - |-
+    Una carga corrida una distancia $b$ sobre el eje se puede escribir, para $r>b$, como una suma. Es Skinner 3.3.4 con los papeles cambiados: ahí la fuente está afuera; acá, adentro.
+
+    $$\frac1{\lvert\mathbf r-b\hat{\mathbf z}\rvert}=\sum_{\ell\ge0}\frac{b^\ell}{r^{\ell+1}}\,P_\ell(\cos\theta).$$
+
+    Un dipolo son dos cargas muy cercanas: derivá respecto de $b$. Escribí primero el potencial en el líquido sin fin como una suma de $P_\ell(\cos\theta)$, y arreglá la piel término por término. Sobre el eje, las sumas que quedan se obtienen derivando la serie geométrica.
+solution:
+  answer: 'En la piel el potencial es tres veces el del líquido sin fin: unos 0,6 mV. Dos medidas dan las dos componentes de $\mathbf p$ en el plano: 0,021 mA·m, 57° hacia abajo. La tercera no se ve. Cerca del pecho la señal sube un 60 %. Hay fuentes que no se ven desde ningún lado.'
+  reasoning: |-
+    **1. A ojo.** Fuera de las fuentes, $\nabla\cdot\mathbf J=0$: es la electrostática con $I$ en lugar de $q$ y $\sigma$ en lugar de $\varepsilon_0$. El dipolo da
+
+    $$\phi=\frac{p\cos\theta}{4\pi\sigma r^2}\approx\frac{2\times10^{-5}}{4\pi\times0{,}2\times0{,}04}\approx\mathbf{0{,}2\ mV}.$$
+
+    Es el orden de lo que se mide.
+
+    **2. La piel.** Del cuerpo no sale corriente al aire: $\partial\phi/\partial r=0$ en $r=R$. La forma general, en una esfera con simetría alrededor de un eje, es una suma de $r^\ell P_\ell$ y $r^{-\ell-1}P_\ell$. Cerca del centro la fuente pone sólo $\cos\theta/r^2$. Para arreglar la piel alcanza con agregar la solución sin fuentes que tiene el mismo ángulo, $r\cos\theta$:
+
+    $$\phi=\frac p{4\pi\sigma}\left(\frac1{r^2}+\frac{2r}{R^3}\right)\cos\theta.$$
+
+    Cumple la ecuación, la fuente y el borde. Dos soluciones con esas condiciones difieren a lo sumo en una constante, y el promedio cero en la piel la fija: es ésta. En la piel,
+
+    $$\phi(R,\theta)=\frac{3p\cos\theta}{4\pi\sigma R^2}.$$
+
+    **Tres veces más** que sin piel: 0,60 mV hacia donde apunta $\mathbf p$, $-0{,}60$ del lado opuesto y cero en el ecuador. La corriente que no puede salir se amontona y corre a lo largo de la piel, y para eso hace falta más potencial.
+
+    **3. El vector.** Con $K=3/4\pi\sigma R^2\approx29{,}8$ V/(A·m), un electrodo en la dirección $\hat{\mathbf r}$ mide $K\,\mathbf p\cdot\hat{\mathbf r}$. Es una **proyección**. La tercera diferencia es la resta de las otras dos, **0,50 mV**: no agrega nada, pero sirve para controlar.
+
+    Con $x$ hacia el brazo izquierdo e $y$ hacia abajo, los electrodos están en $(-\tfrac{\sqrt3}2,-\tfrac12)$, $(\tfrac{\sqrt3}2,-\tfrac12)$ y $(0,1)$:
+
+    $$\sqrt3\,Kp_x=0{,}60,\qquad\tfrac{\sqrt3}2Kp_x+\tfrac32Kp_y=1{,}10\ \text{mV}.$$
+
+    Dan $Kp_x\approx0{,}35$ y $Kp_y\approx0{,}53$ mV. El vector apunta **57° hacia abajo** de la línea de los brazos, hacia el lado izquierdo, y vale $0{,}636/29{,}8$, o sea **$2{,}1\times10^{-5}$ A·m**.
+
+    Falta la componente **perpendicular al plano**, de la espalda al pecho: es cero en los tres electrodos. Se ve con un electrodo adelante y otro atrás.
+
+    **4. Fuera del centro.** Con el eje $z$ hacia el pecho y el dipolo en $z=b$, el potencial en el líquido sin fin, para $r>b$, es
+
+    $$\frac p{4\pi\sigma}\sum_{\ell\ge1}\ell\,\frac{b^{\ell-1}}{r^{\ell+1}}\,P_\ell(\cos\theta).$$
+
+    Sale de derivar respecto de $b$ la suma de la pista 3. A cada término se le agrega el de $r^\ell$ que anula la derivada en la piel: a $1/r^{\ell+1}$ le corresponde $\dfrac{\ell+1}\ell\,\dfrac{r^\ell}{R^{2\ell+1}}$. En $r=R$, eso multiplica cada uno por $1+\dfrac{\ell+1}\ell=\dfrac{2\ell+1}\ell$; para $\ell=1$ es el 3 de antes. Con $t=b/R=\tfrac14$,
+
+    $$\phi(R,\theta)=\frac p{4\pi\sigma R^2}\sum_{\ell\ge1}(2\ell+1)\,t^{\ell-1}P_\ell(\cos\theta).$$
+
+    En las puntas del eje las sumas se cierran:
+
+    $$\text{pecho: }\frac{3-t}{(1-t)^2}\approx4{,}9,\qquad\text{espalda: }-\frac{3+t}{(1+t)^2}\approx-2{,}1,$$
+
+    contra 3 y $-3$ del dipolo centrado. En el pecho hay un **63 % más**; en la espalda, un 31 % menos. Ningún término de la suma cambia el promedio sobre la piel, así que el cero es el mismo en los dos casos. La diferencia entre pecho y espalda no depende de ese cero: crece un 16 %.
+
+    *Qué se gana.* No sólo tamaño. Un detalle de orden $\ell$ llega a la piel achicado por $t^{\ell-1}$. En el pecho hay términos que en los electrodos lejanos casi no están, y por eso distinguen qué parte del corazón está activa. Los de brazos y pierna están tan lejos que ven casi sólo el primer término: el corazón como una sola flecha.
+
+    **5. Lo que no se ve.** Un dipolo hacia el pecho en $b=+2{,}5$ cm y otro contrario en $-2{,}5$ dan un potencial **igual en las dos puntas**. El par de electrodos mide **cero**, aunque haya el doble de actividad.
+
+    Un electrodo solo sí ve algo. Con $t=\tfrac18$, la punta marca $3{,}76-2{,}47\approx1{,}29$ en unidades de $p/4\pi\sigma R^2$, algo más de un tercio de lo que marcaría cada uno por separado. A mitad de camino no es cero: el primer término es $5t\,P_2\cdot2$, y $P_2$ vale $-\tfrac12$ en el ecuador. Contra ese punto la diferencia es de **1,9**. Con el momento del enunciado en cada dipolo, son **0,38 mV**. Lo que queda es de orden $\ell=2$: un cuadrupolo.
+
+    *Una fuente invisible.* Una fuente $I$ en un punto y un sumidero $-I$ repartido por igual en una cáscara esférica a su alrededor. Por la ley de Gauss, afuera de la cáscara no hay campo. No hay nada que arreglar en la piel: el potencial es cero en todos los electrodos. Adentro corre corriente.
+
+    De acá sale el límite de fondo: a cualquier explicación de lo medido se le puede sumar una fuente invisible. **Los datos de la piel no determinan qué pasa adentro.** Los médicos agregan otra cosa: saben cómo es un corazón.
+
+    **Qué se dejó afuera.** Un torso no es una esfera, los pulmones conducen peor que la sangre, y el corazón no es chico comparado con los 20 cm.
+
+    **Control.** Un programa resolvió la condición de la piel ajustando el flujo en 200 puntos, sin usar la fórmula del $(2\ell+1)/\ell$: dio 3,000 y $-3{,}000$ con el dipolo centrado, y 4,889 y $-2{,}080$ corrido 5 cm.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-1-5.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con el enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: el cero del potencial, en el enunciado; de dónde sale el desarrollo, en la pista 3; el arreglo de cada término y el error que se da por aceptable, en el punto 4; y la respuesta de «para ir más lejos».'
+criteria:
+  - description: la condición en la piel dicha con la corriente, antes que con la derivada
+  - description: la unicidad como razón para aceptar una solución adivinada
+  - description: las medidas leídas como proyecciones de una flecha
+  - description: lo que se pierde con la distancia, distinguido de lo que no se ve nunca
+  - description: una fuente invisible construida, no sólo anunciada
+  - description: 'Otra fuente invisible es una cáscara cerrada de dipolos iguales, todos hacia afuera. Si en el punto 4 usaste sólo los dos o tres primeros términos, vas a tener cerca de 4,25 o 4,69 en el pecho: está bien si dijiste cuánto falta. Si en el 4 contaste el potencial desde la piel a mitad de camino, te dio un 82 % más y un 50 % menos: es correcto con ese cero, pero el enunciado pide otro. Si tomaste el punto medio del 5 como potencial cero, te dio 1,3 en lugar de 1,9: falta mirar cuánto vale ahí.'
+frequentMistakes:
+  - Pedir que el potencial, y no su derivada, valga cero en la piel.
+  - 'Multiplicar por 3 el potencial a 15 cm, que da 5,3 en lugar de 4,9: el 3 vale sólo con la fuente en el centro.'
+  - Creer que tres medidas dan tres componentes.
+  - Pensar que con más electrodos se puede saber todo.
+  - Confundir el momento de corriente con el de cargas.
+further:
+  question: 'El corazón también produce un campo magnético, y se lo mide sin tocar la piel. Con la fuente en el centro de una esfera, ¿esperás ver algo desde afuera? Guardá la pregunta para la fase 6: con la ley de Ampère y la simetría se contesta en unas líneas.'
+  answer: |-
+    No se ve nada. Todo es igual alrededor del eje de $\mathbf p$, y las corrientes van sólo en planos que lo contienen: el campo magnético, si lo hay, da vueltas alrededor del eje. Tomá un círculo de aire, centrado en el eje. Se lo puede tapar con una superficie que pase toda por el aire, y por ahí no pasa corriente. Por la ley de Ampère, el campo es cero.
+
+    Lo mismo vale si el dipolo está corrido pero apunta a lo largo del radio. Lo que se mide afuera de un cuerpo real viene de lo que no tiene esa simetría.
+
+    **Después del problema.** **Otra esfera que conduce,** con corriente que entra por un polo y sale por el otro: [Princeton Ph501, entrega 4](https://kirkmcd.princeton.edu/examples/ph501set4.pdf), n.º 2 (hoja 3; solución, hojas 22 a 24). Unas 3 horas. No cambia al pasar de sus unidades a las nuestras. *Antes de corregirte:* la ecuación (3), donde la solución la repite, lleva $I/2\pi\sigma$, como en el enunciado, y a la (63) le falta $\sigma$.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'La conductividad, el momento y el tamaño de las señales son valores típicos, de memoria. Las dos lecturas son inventadas, con valores normales. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

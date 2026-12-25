@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.reflection-at-a-junction
+type: reading
+title: Una onda llega a la unión de dos cuerdas
+objectives:
+  - Decir qué dos cosas se cumplen en la unión de dos cuerdas, y sacar de ahí la onda que vuelve.
+motivation: Cuánto vuelve, cuánto sigue y con qué signo. Es la mejor preparación para el problema.
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch05-s5]
+    note: 5.5. Son 2 páginas.
+    attention:
+      - note: Escribe la onda con una exponencial compleja. Las dos condiciones, (5.42) y (5.43), son lo que importa.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

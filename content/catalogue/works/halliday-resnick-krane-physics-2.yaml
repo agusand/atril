@@ -15,12 +15,24 @@ editions:
       - { id: ch25, type: chapter, number: '25' }
       - { id: ch26, type: chapter, number: '26' }
       - { id: ch27, type: chapter, number: '27' }
+      - { id: ch28, type: chapter, number: '28' }
       - id: ch29
         type: chapter
         number: '29'
         parts:
+          - { id: ch29-s4, type: section, number: 29-4 }
+          - { id: ch29-s5, type: section, number: 29-5 }
           - { id: ch29-s6, type: section, number: 29-6 }
-      - { id: ch30, type: chapter, number: '30' }
+      - id: ch30
+        type: chapter
+        number: '30'
+        parts:
+          - { id: ch30-s1, type: section, number: 30-1 }
+          - { id: ch30-s2, type: section, number: 30-2 }
+          - { id: ch30-s3, type: section, number: 30-3 }
+          - { id: ch30-s4, type: section, number: 30-4 }
+          - { id: ch30-s5, type: section, number: 30-5 }
+          - { id: ch30-s6, type: section, number: 30-6 }
       - id: ch31
         type: chapter
         number: '31'

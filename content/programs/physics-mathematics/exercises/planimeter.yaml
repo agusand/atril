@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.planimeter
+title: El aparato que mide un área recorriendo el borde
+origin: original
+materials: [Papel y lápiz, Calculadora, Ayudan un lápiz atado a una regla y un papel]
+time: 'Entre 4 y 6 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  Un planímetro mide la superficie de una figura cualquiera. Se inventó para mapas, y los hay de madera, de bronce y electrónicos.
+
+  Es un brazo rígido de largo $\ell=16$ cm. En una punta tiene un trazador, con el que seguís el borde. La otra punta, la articulación, está obligada a moverse sobre una línea. El brazo lleva una ruedita apoyada en el papel, con el eje **paralelo al brazo**: rueda cuando avanza de costado y patina sin girar cuando avanza a lo largo. La ruedita marca lo que rodó en total, con signo: positivo si avanzó hacia la izquierda de quien mira desde la articulación hacia el trazador.
+
+  Tenés un mapa 1:20 000 de una isla. En el papel entra justo en un rectángulo de 9,6 cm por 6,4 cm.
+
+  1. **A ojo.** ¿Cuántas hectáreas tiene la isla, más o menos? ¿Entre qué valores estás seguro?
+  2. La articulación corre por una regla recta que pasa por afuera de la isla, y el brazo apunta siempre hacia el mismo lado. Escribí lo que marca la ruedita como la integral de un campo sobre el borde. Primero poné la ruedita justo en el trazador. ¿Por qué ese número mide el área?
+  3. Recorrés el borde una vez, en sentido contrario al de las agujas del reloj, y la ruedita marca 2,86 cm. ¿Qué superficie tiene la isla? ¿Qué marcaría en el otro sentido? ¿Y si la ruedita estuviera en otro lugar del brazo? ¿Cómo descontarías una laguna?
+  4. En casi todos los planímetros la articulación no va por una regla: está en la punta de otro brazo, de $a=20$ cm, que gira alrededor de una chinche clavada fuera de la isla. ¿Cambia la fórmula?
+  5. En el mismo mapa hay otra isla, más grande. Clavás la chinche **adentro** de ella y recorrés el borde una vez, también en sentido contrario al de las agujas del reloj: los dos brazos dan una vuelta entera. La ruedita está a 5 cm de la articulación y marca $-64{,}4$ cm. ¿Se rompió el aparato? ¿Qué superficie tiene esa isla? ¿Qué hipótesis de tu demostración dejó de valer?
+prerequisites:
+  - { target: activity:math.line-integrals, relation: strict, note: Las integrales sobre curvas. }
+  - { target: activity:math.green-and-stokes-theorems, relation: strict, note: 'El teorema de Green, los campos conservativos y la región con un agujero.' }
+  - { target: activity:math.divergence-and-curl, relation: strict, note: El rotor. }
+  - { target: activity:physics.constraints-and-lagrange-equations, relation: strict, note: 'De la etapa 2, un brazo rígido descripto con un ángulo.' }
+hints:
+  - Dibujá el brazo en dos posiciones muy cercanas. ¿Qué parte del desplazamiento hace girar a la ruedita? Escribila con un producto escalar.
+  - 'Con la articulación sobre la regla, la dirección del brazo depende sólo de dónde está el trazador. Entonces tenés un campo: una flecha en cada punto del papel. Preguntale lo que se le pregunta a cualquier campo.'
+  - Para la chinche, escribí el trazador como la articulación más el brazo, y calculá el área con $\tfrac12\oint(x\,dy-y\,dx)$. Mirá qué hace cada término cuando todo vuelve al principio, y qué hace si el brazo dio una vuelta entera.
+  - 'La ruedita no está en el trazador ni en la articulación: está a una distancia $c$ de ella. Lo que rueda es lo que rodaría en la articulación, más lo que pone el giro del brazo. ¿Cuánto suma ese giro en una vuelta entera?'
+solution:
+  answer: 'El campo de la ruedita tiene el mismo rotor en todos lados, $1/\ell$. Por eso el área es $\ell$ por lo que rodó: 45,8 cm² de papel, unas 183 hectáreas. Con la chinche afuera no cambia nada. Con la chinche adentro hay que sumar un número fijo, 1 558 cm², y el resultado es de unas 2 110 hectáreas.'
+  reasoning: |-
+    **1. A ojo.** Un centímetro son 200 m, y un cm² de papel, 4 hectáreas. El rectángulo tiene 61 cm²: la isla es menor que 246 ha. Si fuera una elipse que toca los cuatro lados serían 48 cm², **unas 190 ha**. Una isla muy recortada puede tener bastante menos: por abajo, un rectángulo no asegura nada.
+
+    **2. El campo.** Sea $\theta$ el ángulo del brazo con la regla, que es el eje $x$. La dirección de costado, hacia la izquierda, es $\mathbf n=(-\sin\theta,\ \cos\theta)$. Con la ruedita en el trazador, lo que rueda es $\mathbf n\cdot d\mathbf r$. La altura del trazador fija el ángulo: $y=\ell\sin\theta$. Entonces
+
+    $$\mathbf n(x,y)=\left(-\frac y\ell,\ \sqrt{1-\frac{y^2}{\ell^2}}\right),\qquad\frac{\partial n_y}{\partial x}-\frac{\partial n_x}{\partial y}=0+\frac1\ell.$$
+
+    El campo tiene largo 1 en todos lados, y un rotor que no depende del punto. Con el teorema de Green, para un borde $\partial D$ recorrido en sentido contrario al de las agujas,
+
+    $$s=\oint_{\partial D}\mathbf n\cdot d\mathbf r=\iint_D\frac1\ell\,dA=\frac A\ell\quad\Rightarrow\quad\boxed{A=\ell\,s}.$$
+
+    La hipótesis de que el brazo apunta siempre para el mismo lado hace falta: es la que da un solo valor a $\mathbf n$ en cada punto.
+
+    **3. Los números.** $A=16\times2{,}86\approx45{,}8\ \mathrm{cm^2}$, **unas 183 hectáreas**. En el otro sentido marca $-2{,}86$.
+
+    *La ruedita en otro lugar.* A una distancia $c$ de la articulación, su desplazamiento difiere del del trazador en un giro del brazo: rueda $\mathbf n\cdot d\mathbf r-(\ell-c)\,d\theta$. Al cerrar la vuelta el ángulo vuelve a su valor y $\oint d\theta=0$. **Marca lo mismo.** En el camino, no; al final, sí.
+
+    *Una laguna.* Recorrés su orilla en el sentido de las agujas y sumás esa lectura, que es negativa. Green, en una región con un agujero, pide justo esa orientación.
+
+    **4. Con la chinche afuera.** Sea $\mathbf B$ la articulación y $\mathbf u=(\cos\theta,\ \sin\theta)$: el trazador está en $\mathbf r=\mathbf B+\ell\mathbf u$. Escribí $\mathbf p\times\mathbf q$ por $p_xq_y-p_yq_x$. Al desarrollar $\mathbf r\times d\mathbf r$ e integrar por partes en una curva cerrada,
+
+    $$A=\tfrac12\oint\mathbf r\times d\mathbf r=\underbrace{\tfrac12\oint\mathbf B\times d\mathbf B}_{\text{área que encierra la articulación}}+\ \ell\oint\mathbf n\cdot d\mathbf B\ +\ \tfrac12\ell^2\oint d\theta.$$
+
+    La articulación va y vuelve sobre un arco: no encierra nada. El brazo vuelve a su ángulo. Queda el término del medio, que es $\ell$ por lo que rueda una ruedita en la articulación, y por el punto 3 vale igual en cualquier lugar. **$A=\ell\,s$, otra vez.** Sirve cualquier línea para la articulación, mientras no encierre área.
+
+    Leído al revés: esto vale para toda isla chica, así que el rotor del nuevo campo también es $1/\ell$ en cada punto.
+
+    **5. Con la chinche adentro.** No se rompió. Ahora la articulación da una vuelta entera, $\tfrac12\oint\mathbf B\times d\mathbf B=\pi a^2$, y el brazo también: $\oint d\theta=2\pi$. La ruedita, a distancia $c$ de la articulación, marca $s=\oint\mathbf n\cdot d\mathbf B+2\pi c$. Reuniendo,
+
+    $$A=\ell\,s+\pi\left(a^2+\ell^2-2c\,\ell\right).$$
+
+    El término fijo es $\pi(400+256-160)\approx1\,558\ \mathrm{cm^2}$. Entonces $A\approx-1\,030+1\,558\approx528\ \mathrm{cm^2}$, **unas 2 110 hectáreas**.
+
+    *Qué dejó de valer.* El trazador no puede acercarse a la chinche a menos de $\lvert a-\ell\rvert=4$ cm: ahí el campo no existe. La región donde hay campo tiene un **agujero**, y la isla lo contiene. Green no se puede aplicar en toda la isla. En la parte que rodea al agujero sí vale, y el borde de adentro pone el término que falta.
+
+    Y ahora importa dónde está la ruedita. El ángulo ya no vuelve a su valor: $d\theta$ tiene rotor cero, pero su integral alrededor del agujero es $2\pi$.
+
+    **Qué se dejó afuera.** Un 1 % de error en $\ell$ es un 1 % en el área. Los temblores de la mano, hacia un lado y hacia el otro, se compensan en parte.
+
+    **Control.** Un programa movió los dos brazos por 20 000 puntos de una isla irregular, con la ruedita en distintos lugares: coincidieron hasta siete cifras con el área calculada de otra manera, con la regla, con la chinche afuera y con la chinche adentro.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-1-5.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con el enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: el sentido del recorrido, en el punto 5; que el enunciado ya no dice que la isla no entre de otra manera; y la pista 4.'
+criteria:
+  - description: el campo escrito como función del punto, no sólo del ángulo
+  - description: el rotor constante, y no un rotor cualquiera, como razón de que el aparato funcione
+  - description: el signo y la orientación, dichos antes de poner números
+  - description: lo que cambia al dar una vuelta entera, explicado con la región y no sólo con la cuenta
+  - description: 'Una demostración con áreas barridas, sin campos, también vale para los puntos 2 a 5. Le falta decir dónde está el rotor. Si en el punto 5 pusiste la ruedita en el trazador te dio otro número: el enunciado la pone a 5 cm. Si recorriste el borde en el sentido de las agujas, te dio unos 2 590 cm²: la cuenta está bien, para otra isla y otro recorrido.'
+frequentMistakes:
+  - Creer que la ruedita mide el largo del borde.
+  - Pensar que el aparato sabe dónde está la isla.
+  - 'Olvidar el cuadrado al pasar la escala: 1 cm² no son 200 m².'
+  - Tomar el signo negativo como un error.
+further:
+  question: ¿Podría haber un aparato así, con un campo fijo en el papel, que midiera el **largo** del borde?
+  answer: |-
+    No. Si vas por un camino y volvés por el mismo, la integral de cualquier campo fijo da cero, pero el largo recorrido se suma dos veces. Para medir largos hace falta una ruedita que se oriente con el camino, como la de los cuentakilómetros de mapa. Y en una costa real el largo depende de cuánto detalle sigas; el área, casi no.
+
+    **Después del problema.** El proyecto que cierra **OpenStax 6.4** arma el planímetro paso por paso. Comparalo con lo que hiciste.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. No volvió a leer lo que se corrigió después.'
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Las medidas del brazo y las lecturas son inventadas. La primera isla tiene el tamaño de Martín García, unas 180 hectáreas, de memoria; su forma no es la real. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.string-as-two-travelling-waves
+type: reading
+title: La cuerda como dos ondas que viajan
+objectives:
+  - Escribir la solución de la cuerda como dos ondas, y decir qué pone cada dato inicial.
+motivation: La misma cuerda, sin series. Lo usa el problema de la fase 7.
+resources:
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s8]
+    note: 4.8. Son 5 páginas.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

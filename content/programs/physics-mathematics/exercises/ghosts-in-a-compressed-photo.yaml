@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.ghosts-in-a-compressed-photo
+title: Los fantasmas de una foto comprimida
+origin: original
+materials: [Papel cuadriculado y lápiz, Calculadora]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  En una foto muy comprimida, junto a un borde nítido aparecen rayas tenues que en la escena no estaban. Para achicar el archivo, el formato más común corta la foto en bloques y escribe cada uno como una suma de cosenos. Después guarda bien los de ondas largas y descarta casi todos los de ondas cortas.
+
+  Mirá una sola fila de un solo bloque, de ancho $L=8$ mm en la pantalla. El brillo $f(x)$ va de 0, negro, a 255, blanco. El bloque cae sobre el borde de un edificio: vale 50 en la mitad izquierda y 200 en la derecha. En los puntos 1 a 4 tomá a $x$ como continua, y a «guardar $N$» como quedarse con los términos $n=0$ a $N-1$, exactos, y tirar el resto.
+
+  1. **A ojo.** Dibujá la fila. Dibujá encima lo mejor que podés lograr con una constante más un solo coseno de media onda. ¿Cuánto guarda la constante? ¿En cuántos niveles de brillo le errás, más o menos, en el peor lugar?
+  2. Calculá los coeficientes de $f$ con cosenos $\cos(n\pi x/L)$. ¿Cuáles valen cero, y por qué? ¿Qué parte de la diferencia con el brillo medio, en promedio de cuadrados, se lleva el primer coseno? ¿Cuántos cosenos distintos de cero, **sin contar la constante**, hacen falta para que el error típico, la raíz de ese promedio, baje de 10 niveles?
+  3. Los fantasmas. Guardando $m$ cosenos distintos de cero, otra vez sin contar la constante, ¿a qué distancia del borde está la primera raya del lado claro, y qué brillo tiene? Hacelo para $m=4$ y para $m$ muy grande. Un dato: $\int_0^{\pi}\frac{\sin u}u\,du\approx1{,}852$. Los libros dicen que ese exceso junto a un salto no se achica: **mostralo**, y decí qué es lo que sí se achica al guardar más. ¿En qué sentido la suma se acerca a $f$, y en qué sentido no?
+  4. Otro bloque es un pedazo de cielo: el brillo sube parejo de 50 a 200, sin ningún borde adentro. Compará guardar los cosenos con guardar los senos $\sin(n\pi x/L)$. ¿Cuál conviene, y qué se vería en la foto con el otro?
+  5. Una foto real no es continua: la fila tiene 8 puntos, en $x=\left(j+\tfrac12\right)L/8$, con $j$ de 0 a 7. Otro dato: los ocho vectores $\cos\left[n\pi\left(j+\tfrac12\right)/8\right]$, con $n$ de 0 a 7, son perpendiculares entre sí. El de $n=0$ tiene largo al cuadrado 8, y los demás, 4. ¿Cuántos cosenos alcanzan para escribir la fila sin ningún error, y por qué? Volvé al borde del edificio y calculá los 8 brillos si, de esos cosenos, guardás sólo $n=0$ a $3$. Entonces, ¿de dónde salen los fantasmas de una foto, y por qué no pasan de un bloque a otro?
+prerequisites:
+  - { target: activity:math.fourier-coefficients, relation: strict, note: Los coeficientes de Fourier y las funciones perpendiculares. }
+  - { target: activity:math.fourier-convergence, relation: strict, note: Qué pasa en un salto y qué tan rápido se achican los coeficientes. }
+  - { target: activity:math.sine-and-cosine-series, relation: strict, note: Las extensiones par e impar. }
+  - { target: activity:math.complex-fourier-series-and-convergence, relation: strict, note: Las maneras de converger y la igualdad de Parseval. }
+  - { target: activity:math.orthogonality-and-projections, relation: strict, note: 'De la etapa 2, las bases y las proyecciones.' }
+hints:
+  - Corré el origen al borde del edificio y restá el brillo medio. ¿Qué simetría tiene lo que queda? ¿Qué cosenos tienen la otra?
+  - 'Para encontrar la primera raya, derivá la suma en lugar de sumarla. Una suma de cosenos de ángulos impares, multiplicada por el doble de un seno, se desarma en restas. Para saber cuánto sube, integrá esa derivada desde el borde hasta la raya. Con $m$ muy grande la raya está pegada al borde, y ahí $\sin t\approx t$. Llamá $u=2mt$: aparece la integral del enunciado.'
+  - Una suma de cosenos o de senos vale también fuera del bloque. Dibujá qué función representa cada una a la izquierda de 0 y a la derecha de $L$. ¿Dónde salta?
+  - 'El promedio del cuadrado de un coseno, en un bloque entero, es ½. Como son perpendiculares, al elevar la suma al cuadrado no queda ningún producto cruzado: los promedios se suman. Para la foto de 8 puntos es la misma proyección, con sumas en lugar de integrales.'
+solution:
+  answer: 'La primera raya se acerca al borde al guardar más, pero no se apaga: se pasa siempre en unos 13 niveles, un 9 % del salto. Lo que tiende a cero es el error promedio. Los cosenos ganan porque no inventan saltos en los bordes del bloque. En la foto real 8 cosenos alcanzan justo: los fantasmas salen de los que se tiraron.'
+  reasoning: |-
+    **1. A ojo.** La constante es el promedio, **125**. Con un coseno que baja de izquierda a derecha, dado vuelta, el dibujo sube suave en el lugar del salto. Justo al lado del borde vale todavía 125, y ahí le errás en **75 niveles**, la mitad del salto. Eso pasa con cualquier cantidad de cosenos.
+
+    **2. Los coeficientes.** El promedio es 125. Para $n\ge1$,
+
+    $$a_n=\frac2L\int_0^Lf(x)\cos\frac{n\pi x}L\,dx=-\frac{300}{n\pi}\,\sin\frac{n\pi}2.$$
+
+    Los pares valen cero. Con el origen en el centro del bloque, $f-125$ es impar, y los cosenos con $n$ par son pares: no tienen nada de ella. Quedan $-95{,}5$, $+31{,}8$, $-19{,}1$, $+13{,}6$…
+
+    La diferencia con el promedio vale 75 en todos lados: su cuadrado promedio es $75^2$. Cada coseno aporta $a_n^2/2$, por Parseval. La fracción que se lleva cada uno es $8/\pi^2n^2$: el primero, **un 81 %**.
+
+    Lo que falta con $m$ cosenos impares es $75^2\left(1-\sum8/\pi^2n^2\right)$. Con 11 el error típico es 10,2, y con **12**, 9,7. Hay que llegar a $n=23$. Para $m$ grande es cerca de $34/\sqrt m$: para bajarlo a la mitad hay que guardar cuatro veces más.
+
+    **3. Los fantasmas.** Sea $t=\pi(x-L/2)/L$. Visto desde el borde, lo que falta para el promedio es una onda cuadrada de altura 75, como la que salió con los coeficientes de Fourier. La suma de $m$ cosenos queda
+
+    $$S_m=125+75\cdot\frac4\pi\sum_{j=1}^{m}\frac{\sin(2j-1)t}{2j-1},\qquad\frac{dS_m}{dt}=\frac{300}\pi\sum_{j=1}^m\cos(2j-1)t=\frac{150}\pi\,\frac{\sin2mt}{\sin t}.$$
+
+    La derivada se anula por primera vez en $t=\pi/2m$: a una distancia $L/2m$ del borde. Ahí
+
+    $$S_m-125=75\cdot\frac2\pi\int_0^{\pi/2m}\frac{\sin2mt}{\sin t}\,dt\ \longrightarrow\ 75\cdot\frac2\pi\int_0^\pi\frac{\sin u}u\,du\approx75\times1{,}179.$$
+
+    El paso de la flecha: con $u=2mt$, el ángulo $t$ llega sólo hasta $\pi/2m$, y ahí $\sin t$ y $t$ casi no se distinguen.
+
+    | Cosenos distintos de cero | Distancia al borde | Brillo de la raya | Exceso sobre 200 |
+    |---|---|---|---|
+    | 1 | 4 mm | 220,5 | 20,5 |
+    | 4 | 1 mm | 213,8 | 13,8 |
+    | 10 | 0,4 mm | 213,5 | 13,5 |
+    | Muchísimos | Tiende a 0 | 213,4 | **13,4** |
+
+    Del lado oscuro pasa lo mismo hacia abajo: 36,6. **Los fantasmas no se van: se amontonan contra el borde, con la misma altura.** El exceso es un 9 % del salto entero, o un 18 % de la mitad.
+
+    *En qué sentido converge.*
+    - **En cada punto fijo** que no sea el borde, sí: la raya termina pasando de largo. En el borde da 125, el punto medio.
+    - **En promedio de cuadrados,** sí: la raya es cada vez más fina y su área se va a cero.
+    - **En el peor lugar,** no. Siempre hay puntos que le erran, y pegados al borde le erran en casi 75.
+
+    **4. El cielo.** Los cosenos repiten la función como en un espejo. La subida se vuelve una sierra **continua**, con quiebres pero sin saltos: los coeficientes caen como $1/n^2$. Los senos la repiten cambiada de signo: en $x=0$ salta de $-50$ a 50, y en $x=L$, de 200 a $-200$. Caen como $1/n$.
+
+    $$\text{cosenos: }-\frac{600}{\pi^2n^2}\ (n\text{ impar}),\qquad\text{senos: }\frac2{n\pi}\left[50-200\,(-1)^n\right].$$
+
+    | Términos guardados | Error típico con cosenos | Error típico con senos |
+    |---|---|---|
+    | Hasta $n=3$ | 2,1 | 48 |
+    | Hasta $n=8$ | 0,8 | 32 |
+
+    Con los senos, todas las sumas valen **cero** en los dos extremos: el cielo tendría una línea negra en la unión de los bloques, y rayas a los lados. **Convienen los cosenos.** No es que sean mejores siempre: para una función que vale cero en los dos extremos, como una cuerda, los senos son los naturales.
+
+    **5. La foto real.** Una fila es una lista de 8 números: un vector en un espacio de dimensión 8. Los 8 vectores $\cos\left[n\pi(j+\tfrac12)/8\right]$, con $n$ de 0 a 7, son perpendiculares entre sí y ninguno es nulo. Son una base. **Con 8 cosenos se escribe cualquier fila, con error cero.** El salto no molesta, porque ya no hay puntos entre un punto y el siguiente.
+
+    Con el borde del edificio, los coeficientes son 125; $-96{,}1$; 0; 33,8; 0; $-22{,}5$; 0; 19,1. Guardando sólo hasta $n=3$ quedan
+
+    $$58{,}8\quad38{,}5\quad38{,}5\quad87{,}5\quad162{,}5\quad211{,}5\quad211{,}5\quad191{,}2.$$
+
+    El fantasma es la franja de 211 seguida de 191, donde tenía que haber 200 y 200. Sale de **los coeficientes que se tiraron o se redondearon**, no de una imposibilidad. Guardando más, en la foto real sí se va.
+
+    No pasa de un bloque a otro porque cada uno se escribe con sus propios cosenos, que se cortan en su borde. Por eso en una foto muy comprimida los ecos forman cuadraditos, y se notan las uniones.
+
+    **Control.** Las sumas se calcularon con un programa hasta 1 000 cosenos: 213,4235 contra 213,4235 de la integral. Los errores típicos y los 8 brillos también.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-1-5.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con una versión anterior del enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: «del lado claro», «de esos cosenos», los dos datos y que el exceso no se achica, en el enunciado; el final de la pista 2 y la pista 4; dos pasos de la solución; y los brillos que se aceptan con los otros coeficientes.'
+criteria:
+  - description: los coeficientes nulos explicados por simetría
+  - description: la altura de la raya separada de su ancho
+  - description: las maneras de converger dichas con palabras propias
+  - description: cosenos y senos comparados por la función que repiten fuera del bloque
+  - description: la diferencia entre la función continua y la foto de 8 puntos
+  - description: 'Un exceso del 9 % del salto entero o del 18 % de la mitad es lo mismo: decí contra qué lo medís. Skinner, en 1.6, que se lee después, usa el segundo. Si contaste también los cosenos nulos, tus 12 del punto 2 son 24, con la constante incluida: está bien. En el punto 5, si usaste los coeficientes del punto 2 en lugar de calcular los de los 8 puntos, los brillos te dieron hasta unos 2 niveles distintos, 57,8 en lugar de 58,8 el primero: el fantasma es el mismo.'
+frequentMistakes:
+  - Decir que con infinitos términos el fantasma desaparece, sin decir en qué sentido.
+  - Confundir error típico con error máximo.
+  - Creer que los cosenos sólo sirven para funciones pares.
+  - Buscar el fantasma en la escena y no en la suma.
+further:
+  question: En lugar de cortar de golpe en $n=8$, multiplicá cada coeficiente por $1-n/8$. ¿Qué pasa con el fantasma, y qué se paga?
+  answer: |-
+    El exceso desaparece: la suma ya no pasa de 200. Se paga con nitidez. El borde tarda casi dos veces y media más en subir, y ni siquiera en la meseta llega a 200: se queda en 194. Achicar los coeficientes de a poco cambia fantasmas por desenfoque.
+
+    **Después del problema.** **Skinner 1.6,** dos páginas: el mismo exceso junto a un salto, y cómo apareció en una máquina y en un radar.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. Leyó una versión anterior del enunciado.'
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Los bloques de 8 puntos y los cosenos son los del formato JPEG, de memoria. Los brillos y los 8 mm son inventados. Se simplifica en dos cosas: un bloque real tiene dos dimensiones, y los coeficientes no se tiran sin más, sino que se redondean, los de onda corta con más brusquedad. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

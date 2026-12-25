@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.silent-cable
+title: El cable mudo bajo la vereda
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 5 y 7 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  Un cable coaxil enterrado, de los que llevan señales de televisión o de datos, dejó de funcionar. Según el plano mide 300 m, y nadie quiere levantar toda la vereda. Un técnico lo desconecta de todo, manda desde una punta un pulso de 10 nanosegundos y mira qué vuelve.
+
+  El cable tiene un alambre de cobre de 2,20 mm de diámetro, una vaina de polietileno macizo y una malla de cobre de 7,25 mm de diámetro interior. El polietileno tiene $\varepsilon_r=2{,}25$ y no es magnético. **Suponé que el cable, donde está sano, no pierde nada de energía.**
+
+  La pantalla muestra los primeros 2,5 µs. Después del pulso que salió, aparecen dos ecos:
+
+  | | Cuándo llega, contado desde la salida | Altura, comparada con el pulso | Signo |
+  |---|---|---|---|
+  | Primer eco | 0,62 µs | 6 % | Dado vuelta |
+  | Segundo eco | 1,84 µs | 88 % | Al derecho |
+
+  El aparato no agrega ecos propios: lo que llega a esa punta se absorbe. La pantalla muestra el voltaje entre el alambre y la malla.
+
+  En cada lugar del cable, el voltaje es la integral del campo eléctrico desde el alambre hasta la malla, siguiendo un radio. Hay que decir el camino: la ley de Faraday mostró que, si el campo magnético cambia, el resultado depende de él.
+
+  1. **A ojo.** ¿Cuánto tarda, más o menos, un pulso en ir y volver 100 m? ¿Por qué hace falta que dure nanosegundos y no microsegundos? ¿A qué distancia está la falla grande?
+  2. Encontrá la capacidad de cada metro de cable. La inductancia de cada metro es un dato: $L'=\dfrac{\mu_0}{2\pi}\ln\dfrac ba$, con $a$ el radio del alambre y $b$ el de adentro de la malla. Mostrá que el voltaje cumple la ecuación de onda. ¿A qué velocidad viaja? ¿Depende del grosor del cable?
+  3. En una onda que avanza, ¿qué relación hay entre el voltaje y la corriente? Encontrá qué eco devuelve una punta cortada y cuál devuelve una donde el alambre toca la malla. ¿Cuál de las dos cosas pasó, y a qué distancia?
+  4. ¿A qué distancia nace el primer eco? Probá esta explicación: ahí la vaina está dañada, y es como si hubiera una resistencia $\mathcal R$ **entre el alambre y la malla**. El voltaje es el mismo a un lado y al otro de ese lugar. La corriente no: una parte se va por la resistencia. ¿Cuántos ohms harían falta? ¿Es compatible con el 88 % del segundo? ¿Lo sería una resistencia puesta **en** el alambre, como un empalme flojo? Si la pantalla siguiera, ¿qué eco verías después, cuándo y de qué altura?
+  5. Hay que cavar. El valor de $\varepsilon_r$ se conoce con un error de $\pm0{,}05$ y los tiempos, de $\pm5$ ns. ¿Qué largo de vereda hay que romper para estar razonablemente seguro? Y una pregunta sobre la energía: un pulso que avanza lleva energía en los dos campos. Tomá el instante en que está rebotando en la falla grande. ¿Cuánto valen ahí el voltaje y la corriente, y dónde está la energía de cada campo?
+
+  Es un problema de papel: un cable enterrado nunca se toca ni se corta para probar, porque al lado puede haber uno de la red eléctrica.
+prerequisites:
+  - { target: activity:physics.capacitance-and-field-energy, relation: strict, note: La capacidad de dos cilindros. }
+  - { target: activity:physics.capacitors-with-an-insulator, relation: strict, note: Un condensador con un aislante. }
+  - { target: activity:physics.electric-displacement, relation: strict, note: El desplazamiento. }
+  - { target: activity:physics.inductance-and-magnetic-energy, relation: strict, note: La inductancia y la energía del campo magnético. }
+  - { target: activity:physics.displacement-current-and-waves, relation: strict, note: La onda sacada de dos pedacitos finos. }
+  - { target: activity:math.string-as-two-travelling-waves, relation: strict, note: Las dos ondas que viajan. }
+  - { target: activity:physics.reflection-at-a-junction, relation: strict, note: Lo que se cumple en una unión. }
+  - { target: activity:physics.current-and-circuits, relation: strict, note: La corriente que se reparte. }
+hints:
+  - 'Para la capacidad, poné una carga en cada metro de alambre y usá la ley de Gauss para $\mathbf D$. Si querés comprobar el dato de la inductancia, poné una corriente y contá el flujo entre el alambre y la malla: es la cuenta del toroide.'
+  - Mirá un pedacito de cable de largo $dx$. El voltaje cambia de una punta a la otra porque la corriente está cambiando. La corriente cambia de una punta a la otra porque el pedacito se está cargando.
+  - En cada lugar especial hay una onda que llega, una que vuelve y a veces una que sigue. Escribí qué se cumple ahí para el voltaje total y para la corriente total. La corriente de la onda que vuelve tiene un signo que la distingue.
+solution:
+  answer: 'El cable está **cortado** a unos 184 m. A 62 m hay además un lugar donde se escapa corriente entre el alambre y la malla, unos 370 Ω: probablemente entró agua. Alcanza con abrir unos 5 m de vereda.'
+  reasoning: |-
+    **1. A ojo.** En el cable la luz va algo más lento que en el vacío: digamos 20 cm por nanosegundo. Ida y vuelta de 100 m, **1 µs**. Un pulso de 1 µs mediría 200 m de largo y taparía a sus propios ecos; uno de 10 ns mide 2 m. La falla grande está a **menos de 200 m**.
+
+    **2. La onda.** Con radios $a=1{,}10$ mm y $b=3{,}625$ mm, $\ln(b/a)\approx1{,}19$.
+
+    *Capacidad.* Con una carga $\eta$ por metro, $D=\eta/2\pi r$, y el voltaje es $\dfrac{\eta}{2\pi\varepsilon_0\varepsilon_r}\ln\dfrac ba$:
+
+    $$C'=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(b/a)}\approx105\ \text{pF/m}.$$
+
+    *Inductancia.* Es el dato. De dónde sale: $B=\mu_0I/2\pi r$, y el flujo por metro entre los conductores es
+
+    $$L'=\frac{\mu_0}{2\pi}\ln\frac ba\approx0{,}239\ \mu\text{H/m}.$$
+
+    No se contó el campo dentro del cobre: en un pulso tan corto la corriente va casi toda por la superficie.
+
+    *El pedacito $dx$.* Por la ley de Faraday y por la conservación de la carga,
+
+    $$\frac{\partial V}{\partial x}=-L'\frac{\partial I}{\partial t},\qquad\frac{\partial I}{\partial x}=-C'\frac{\partial V}{\partial t}\quad\Rightarrow\quad\frac{\partial^2V}{\partial x^2}=L'C'\,\frac{\partial^2V}{\partial t^2}.$$
+
+    La velocidad es
+
+    $$v=\frac1{\sqrt{L'C'}}=\frac1{\sqrt{\mu_0\varepsilon_0\varepsilon_r}}=\frac c{1{,}5}\approx\mathbf{2{,}0\times10^8\ m/s}.$$
+
+    Los logaritmos se cancelan: **no depende del grosor**, sólo del aislante. Es la velocidad de la luz en el polietileno. El cable guía una onda que viaja por el plástico, no por el cobre.
+
+    **3. Los ecos.** Para $V=F(x-vt)$, la primera ecuación da $V=ZI$, con
+
+    $$Z=\sqrt{\frac{L'}{C'}}\approx\mathbf{48\ \Omega}.$$
+
+    Para la que vuelve, $V=-ZI$. En una punta, con $V_i$ la que llega y $V_r$ la que vuelve:
+
+    - **Cortado:** la corriente total es cero, $V_i-V_r=0$. El eco vuelve **al derecho y entero**.
+    - **Alambre y malla en contacto:** el voltaje total es cero. El eco vuelve entero y **dado vuelta**.
+
+    El segundo eco vino al derecho, y el cable mide 300 m, así que no es su punta sana: es **un corte**, a $\tfrac12vt=\tfrac12\times2{,}0\times10^8\times1{,}84\times10^{-6}\approx$ **184 m**.
+
+    **4. El primer eco.** Está a $\tfrac12v\times0{,}62$ µs, **62 m**. Es chico: el cable sigue. Está dado vuelta: se parece a un contacto entre alambre y malla, pero malo. Con $\mathcal R$ entre los dos, el voltaje es el mismo a los dos lados, y la corriente se reparte entre $\mathcal R$ y el cable que sigue:
+
+    $$V_i+V_r=V_t,\qquad\frac{V_i-V_r}Z=\frac{V_t}{\mathcal R}+\frac{V_t}Z\quad\Rightarrow\quad\frac{V_r}{V_i}=-\frac Z{2\mathcal R+Z}.$$
+
+    Con $-0{,}06$, $\mathcal R\approx$ **370 Ω**. Es lo que haría una vaina rota con humedad adentro. Una resistencia **en** el alambre no sirve: ahí la corriente es la misma a los dos lados y el voltaje cae, y sale un eco **al derecho**, $V_r/V_i=\mathcal R/(\mathcal R+2Z)$.
+
+    *El segundo, ¿cierra?* Por ahí pasa una fracción $1-0{,}06=0{,}94$, a la ida y otra vez a la vuelta: $0{,}94^2\approx0{,}88$. **Es lo medido.** Y eso decide: si a los 62 m sólo cambiara el tipo de cable, el primer eco sería igual, pero no se perdería energía ahí, y el segundo volvería casi entero. El 12 % que falta es, en parte, lo que se gasta en la fuga. Cuando reparen el corte, hay que arreglar también esto.
+
+    *El que sigue.* El eco del corte, al pasar de vuelta por la fuga, rebota en ella: un 6 %, dado vuelta. Va otra vez hasta el corte y vuelve. Llega con $-0{,}94^2\times0{,}06\approx$ **5 %, dado vuelta**, después de recorrer dos veces más los 122 m que separan a la fuga del corte: a los $1{,}84+1{,}22\approx$ **3,06 µs**. Quien no lo espere puede creer que hay una tercera falla, a 306 m, donde ya no hay cable.
+
+    **5. Cavar.** La velocidad va como $1/\sqrt{\varepsilon_r}$: un error de 0,05 en 2,25 es un 1,1 %, **2,0 m** en 184. Los 5 ns son 0,5 m. En el peor caso, unos 2,5 m para cada lado: **5 m de vereda**, midiendo a lo largo del cable, que puede no ir derecho. Conviene mandar otro pulso desde la otra punta, que está a unos 116 m del corte: la velocidad equivocada corre los dos resultados en sentidos opuestos. Si el largo del plano es bueno, el error casi desaparece.
+
+    *La energía.* En una onda que avanza, $\tfrac12C'V^2=\tfrac12L'I^2$: mitad eléctrica, mitad magnética. En la punta se superponen la que llega y la que vuelve. Donde coinciden, el voltaje es $2V$ y la corriente, cero. La energía eléctrica por metro es $\tfrac12C'(2V)^2$, **cuatro veces** la eléctrica de una sola onda, y es justo la suma de las cuatro partes, eléctricas y magnéticas, de las dos ondas. La magnética no se perdió: **pasó a ser eléctrica**, y al volver se reparte de nuevo.
+
+    **Qué se dejó afuera.** Las pérdidas del cobre. En un pulso tan corto la corriente va por una capa finísima, y la resistencia es mucho mayor que con corriente continua. Ida y vuelta al corte, el pulso real perdería más de la mitad de la altura y se redondearía. Con eso el 88 % ya no serviría para distinguir una fuga de un cambio de cable: habría que descontar primero lo que pierde un cable sano.
+
+    **Control.** Un programa simuló el cable sin pérdidas, en tramos de 50 cm, con un pulso de 50 ns y 373 Ω a los 62 m: ecos de $-0{,}060$, $+0{,}88$ y $-0{,}053$, a los tiempos esperados. Otro estimó las pérdidas del cobre en la ida y vuelta de un pulso de 10 ns: quedaría entre un 40 y un 46 % de la altura, sin contar la fuga.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-6-9.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con una versión anterior del enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: qué es el voltaje, la inductancia y la explicación de la fuga, en el enunciado; el cable sin pérdidas; la altura del segundo eco; el largo del plano; hasta cuándo muestra la pantalla; y las preguntas por el eco que sigue y por el empalme flojo. Es el que más cambió.'
+criteria:
+  - description: la mitad del tiempo, porque el pulso va y vuelve
+  - description: la velocidad escrita antes de poner los radios
+  - description: los ecos deducidos de lo que se cumple en la punta, no recordados
+  - description: el primer eco usado para predecir el segundo
+  - description: el error de la distancia dicho en metros
+  - description: 'Si en el punto 4 propusiste un tramo aplastado o mojado, con otro valor de $Z$, también es razonable: ese defecto devuelve dos ecos seguidos de signos opuestos, y con un pulso de 2 m de largo podrían verse como uno raro. Si propusiste que ahí empieza otro cable, de unos 42 Ω, explica bien el primer eco, pero predice casi un 100 % para el segundo: el 88 % lo descarta. Los ohms valen sólo para la explicación de la fuga. Para la excavación, sirve entre 4 y 6 m si dijiste con qué criterio.'
+frequentMistakes:
+  - 'Usar $c$ en vez de $c/1{,}5$: pone la falla en 276 m.'
+  - Leer el eco al derecho como «está sano».
+  - Creer que los electrones viajan a esa velocidad.
+  - Pensar que $Z$ es la resistencia del cobre.
+further:
+  question: ¿Qué hay que conectar en la punta de un cable sano para que no devuelva ningún eco? ¿Y por qué a un televisor le importa?
+  answer: |-
+    Una resistencia igual a $Z$, 48 Ω: para la onda es lo mismo que si el cable siguiera. En la fórmula del punto 3, el voltaje y la corriente que llegan ya cumplen lo que pide la resistencia, y no hace falta ninguna onda de vuelta. Sin eso la señal rebota y llega dos veces, la segunda un poco más tarde: en los televisores viejos se veía una imagen fantasma.
+
+    **Después del problema.** **Feynman II 24,** sólo el comienzo: la línea de transmisión, unas cuatro páginas.
+
+    **Por dónde entra la energía a un cable:** [Princeton Ph501, entrega 5](https://kirkmcd.princeton.edu/examples/ph501set5.pdf), n.º 10 (hojas 11 y 12; solución, hojas 32 a 34). Unas 3 horas. Está en unidades de Gauss. *Antes de corregirte:* en (134) el logaritmo está dado vuelta, y con él cambia hacia dónde va la energía.
+
+    **El disco que no se sabe si gira:** la misma entrega, n.º 12 (hoja 13; solución, hojas 37 a 39), si leíste Feynman 17. La parte (b) sale con Faraday y es corta. Las otras piden Tong 5.6.1 y 5.6.3.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. Leyó una versión anterior del enunciado.'
+  - reviewer: Agente que hizo de estudiante, fases 6 a 9
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Las medidas del cable son parecidas a las de uno real, de memoria, y su $\varepsilon_r$ es el del polietileno. Los ecos son inventados, y el cable sin pérdidas es una simplificación grande: en uno real de estas medidas, un pulso tan corto volvería de la falla grande con menos de la mitad de su altura, y estirado. Los tiempos casi no cambian. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.legendre-polynomials
+type: reading
+title: Laplace en una esfera, y los polinomios de Legendre
+objectives:
+  - Escribir la solución general de Laplace en una esfera con simetría alrededor de un eje, y elegir qué términos quedan adentro y cuáles afuera.
+  - Desarrollar el potencial de una carga corrida del centro.
+motivation: En una esfera hacen el papel de los senos.
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch03-s3, ch03-s3-1, ch03-s3-3, ch03-s3-4]
+    note: 3.3, 3.3.1, 3.3.3 y 3.3.4. Son 9 páginas.
+    attention:
+      - parts: [ch03-s3-4]
+        note: 'Dice que (3.51) vale en cualquier lugar, y no: la suma sirve sólo para $r<1$, más cerca del centro que la carga. ¿Qué suma sirve del otro lado? Sacá $1/r$ de factor común y repetí la cuenta. En el problema, la fuente está adentro.'
+      - note: 'Donde dice «autoadjunto», leé «sus soluciones salen perpendiculares»: es lo de Sturm–Liouville.'
+    skippable:
+      - parts: [ch03-s3-2]
+        note: Sobre el cielo de microondas. Es un paseo.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

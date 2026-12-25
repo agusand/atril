@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.electrostatic-analogs
+type: reading
+title: La misma ecuación con otros nombres
+objectives:
+  - Dar dos situaciones de la física con la misma ecuación, y decir qué hace en cada una el papel de la carga.
+motivation: 'La misma ecuación con otros nombres: calor, membranas, fluidos, luz. Es la mejor de Feynman para esta fase.'
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch12]
+    note: 12, Análogos electrostáticos (*Electrostatic analogs*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.vector-potential-and-magnetic-dipole
+type: reading
+title: El potencial vector y el dipolo magnético
+objectives:
+  - Decir por qué hay muchos potenciales vectores para el mismo campo.
+  - Escribir el de un dipolo.
+motivation: Como el campo magnético no brota de ningún lado, es el rotor de otro campo. El dipolo lo usa el problema.
+instructions: '**Si querés uno más** (2 horas): una esfera cargada que gira. [MIT 8.07, parcial 2](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quiz2/), n.º 1 · [solución](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quizsol2/), págs. 1 a 3. Trae el resultado de Griffiths que hace falta. Practica el dipolo y el potencial vector que usa el problema de la fase. **No sigas con el n.º 2:** es el de la fase 5.'
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch03-s1, ch03-s1-1, ch03-s2, ch03-s2-1, ch03-s2-2, ch03-s2-3, ch03-s3]
+    note: 3.1 y 3.1.1; 3.2 a 3.2.3; 3.3. Son 12 páginas.
+    attention:
+      - parts: [ch03-s2-2]
+        note: Muchos potenciales dan el mismo campo. Escribí dos distintos para un campo uniforme y encontrá qué los une.
+      - note: En una bobina larguísima, afuera el campo es nulo y el potencial no. Ahora volvé a la duda de la fase 1, la región con un agujero.
+    skippable:
+      - parts: [ch03-s2-4]
+        note: No hace falta.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

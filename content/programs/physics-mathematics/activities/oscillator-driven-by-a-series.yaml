@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.oscillator-driven-by-a-series
+type: reading
+title: Un oscilador empujado por cualquier cosa que se repite
+objectives:
+  - Decir cuándo un empuje que no es un seno hace resonar un oscilador.
+motivation: 'Para qué servía: el empuje de la etapa 1, armado con senos.'
+instructions: '**Si querés uno más** (media hora): un oscilador y una serie. [MIT 18.03SC, examen 3](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/resources/mit18_03scf11_ex3/), n.º 1 · [solución](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/resources/mit18_03scf11_ex3s/).'
+resources:
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch04-s5]
+    note: 4.5. Son 6 páginas.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

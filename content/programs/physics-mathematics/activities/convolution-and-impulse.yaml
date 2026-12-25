@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.convolution-and-impulse
+type: reading
+title: Convolución, y la respuesta a un golpe
+objectives:
+  - Escribir la respuesta a un empujón como suma de golpes atrasados.
+  - Decir por qué alcanza con conocer uno.
+motivation: Con la respuesta a un golpe se arma la respuesta a cualquier empujón. Es el corazón de la fase.
+instructions: |-
+  **Si tu libro no trae** la respuesta a un empujón cualquiera, escrita como una integral de golpes atrasados, leé Lebl 6.4.3, dos páginas, en la [6.4](https://www.jirka.org/diffyqs/html/diracdelta_section.html).
+
+  **Si vas con Lebl,** en lugar de Simmons leé 6.3, hasta la 6.3.2 incluida, y 6.4, hasta la 6.4.3 incluida: convolución, la delta, la respuesta a un golpe, 7 páginas.
+resources:
+  - edition: simmons-differential-equations/third-english
+    parts: [s52, s53]
+    note: § 52 y 53.
+    attention:
+      - note: Leé la convolución como una suma de golpes atrasados. ¿Por qué el efecto de hoy depende sólo del tiempo que pasó desde cada uno?
+  - edition: lebl-diffy-qs/sixth
+    parts: [ch06-s3, ch06-s4]
+    role: alternative
+verification:
+  status: unverified
+  note: De Simmons se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

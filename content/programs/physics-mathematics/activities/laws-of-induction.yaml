@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.laws-of-induction
+type: reading
+title: Dónde falla la regla del flujo
+objectives:
+  - Dar un caso en que cambia el flujo y no hay corriente, o al revés.
+motivation: Dónde falla la regla del flujo, y un disco que no se sabe si gira.
+resources:
+  - edition: feynman-lectures-2/english
+    parts: [ch17]
+    note: 17, Las leyes de la inducción (*The laws of induction*).
+verification:
+  status: unverified
+  note: 'Nadie abrió este capítulo: se eligió por el título. Lo que se pide y lo que se dice de él es de conocimiento general. Lo escribió una IA y ninguna persona experta lo revisó.'

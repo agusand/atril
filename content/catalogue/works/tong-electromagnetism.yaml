@@ -12,27 +12,62 @@ editions:
     url: https://davidtong.org/teaching/electromagnetism/
     access:
       cost: free
+    note: |-
+      Se baja gratis del sitio del autor. Donde manda a «Methods», son las notas de Skinner; donde manda a «Classical Dynamics», las otras notas de Tong, que ya usaste en la etapa 2. En el PDF, sumale 8 al número de página.
+
+      Tené en cuenta cinco cosas:
+
+      - El potencial eléctrico es $\phi$, y el momento de un dipolo magnético, $\mathbf m$. En los problemas también.
+      - El dipolo eléctrico apunta de la carga negativa a la positiva.
+      - Los ángulos de una esfera: $\theta$ se mide desde el eje.
+      - Una onda que va hacia la derecha es $e^{i(kx-\omega t)}$.
+      - Llama campo magnético a $\mathbf B$. $\mathbf H$ es $\mathbf B/\mu_0-\mathbf M$, y no se mide en teslas.
     contents:
+      - id: ch01
+        type: chapter
+        number: '1'
+        parts:
+          - { id: ch01-s1, type: section, number: '1.1' }
+          - { id: ch01-s2, type: section, number: '1.2' }
       - id: ch02
         type: chapter
         number: '2'
         parts:
+          - { id: ch02-s1-4, type: section, number: '2.1.4' }
+          - { id: ch02-s2, type: section, number: '2.2' }
           - { id: ch02-s2-1, type: section, number: '2.2.1' }
           - { id: ch02-s2-2, type: section, number: '2.2.2' }
           - { id: ch02-s2-3, type: section, number: '2.2.3' }
+          - { id: ch02-s2-5, type: section, number: '2.2.5' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s3-1, type: section, number: '2.3.1' }
           - { id: ch02-s4, type: section, number: '2.4' }
+          - { id: ch02-s4-1, type: section, number: '2.4.1' }
+          - { id: ch02-s4-2, type: section, number: '2.4.2' }
+          - { id: ch02-s4-3, type: section, number: '2.4.3' }
+          - { id: ch02-s4-4, type: section, number: '2.4.4' }
       - id: ch03
         type: chapter
         number: '3'
         parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s1-1, type: section, number: '3.1.1' }
           - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s2-1, type: section, number: '3.2.1' }
+          - { id: ch03-s2-2, type: section, number: '3.2.2' }
+          - { id: ch03-s2-3, type: section, number: '3.2.3' }
+          - { id: ch03-s2-4, type: section, number: '3.2.4' }
           - { id: ch03-s3, type: section, number: '3.3' }
+          - { id: ch03-s4-2, type: section, number: '3.4.2' }
       - id: ch04
         type: chapter
         number: '4'
         parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s2, type: section, number: '4.2' }
           - { id: ch04-s3, type: section, number: '4.3' }
           - { id: ch04-s3-1, type: section, number: '4.3.1' }
+          - { id: ch04-s4, type: section, number: '4.4' }
       - id: ch05
         type: chapter
         number: '5'
@@ -51,6 +86,52 @@ editions:
           - { id: ch07-s6-1, type: section, number: '7.6.1' }
           - { id: ch07-s6-2, type: section, number: '7.6.2' }
           - { id: ch07-s6-3, type: section, number: '7.6.3' }
+    errata:
+      - parts: [ch02-s1-4]
+        correction: '**Pág. 15, la lámina de espesor $2d$.** La lámina de espesor $2d$ tiene $\sigma=2\rho d$, no $\rho d$. Con lo que dice, el salto del campo te da la mitad.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://davidtong.org/pdfs/teaching/electromagnetism/electro.pdf
+              locator: Pág. 15, la lámina de espesor $2d$
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch02-s4-2]
+        pages: { from: 34, to: 34 }
+        says: $4\pi\sigma$
+        correction: '**Pág. 34, junto a un conductor.** Va $\sigma/\varepsilon_0$, como él mismo dice en 2.4.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://davidtong.org/pdfs/teaching/electromagnetism/electro.pdf
+              locator: Pág. 34, junto a un conductor
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch07-s2]
+        pages: { from: 180, to: 180 }
+        says: the direction of $\mathbf B$ is from the south pole to the north
+        correction: '**7.2, hacia dónde va $\mathbf B$.** Vale adentro del imán. Afuera va del norte al sur.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://davidtong.org/pdfs/teaching/electromagnetism/electro.pdf
+              locator: 7.2, hacia dónde va $\mathbf B$
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch07-s2]
+        pages: { from: 180, to: 180 }
+        correction: '**7.2.1, *anisotropic*.** Ahí quiere decir que la imantación cambia de un lugar a otro.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://davidtong.org/pdfs/teaching/electromagnetism/electro.pdf
+              locator: 7.2.1, *anisotropic*
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
     contentsVerification:
       status: verified
       checkedOn: "2026-12-25"

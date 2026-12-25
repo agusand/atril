@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.lagrangian-of-a-charge
+type: reading
+title: El lagrangiano de una carga en un campo
+objectives:
+  - Escribir el lagrangiano de una carga en un campo magnético, y la cantidad de movimiento que sale de él.
+motivation: Qué lagrangiano da la fuerza magnética. La etapa 2 lo dejó para acá.
+resources:
+  - edition: tong-electromagnetism/online
+    parts: [ch05-s5-1]
+    note: 5.5.1. Son 3 páginas.
+    attention:
+      - note: En (5.35), derivá respecto de la velocidad. ¿Qué cantidad de movimiento sale? No es sólo masa por velocidad.
+  - edition: goldstein-classical-mechanics/third
+    parts: [ch01-s5]
+    role: supplementary
+    note: 'Si lo tenés de la etapa 2: la parte magnética de 1.5.'
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

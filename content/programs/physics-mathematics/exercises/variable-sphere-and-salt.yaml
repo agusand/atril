@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.variable-sphere-and-salt
+title: Una esfera que cambia por dentro, y la sal que el agua deshace
+origin: original
+source:
+  citation: Curso 8.07 del MIT, OpenCourseWare
+  locator: Parcial 2 de 2012, n.º 2
+  url: https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quiz2/
+materials: [Papel y lápiz, 'El enunciado de A, que está en inglés', 'Calculadora, para B']
+time: 'Entre 3 y 4 horas para A y entre 2 y 3 para B. El corte está entre los dos. Es una estimación: nadie lo probó.'
+statement: |-
+  Son dos. El primero es de un parcial del MIT, con solución publicada, y se responde con letras. El segundo es nuestro y trae números.
+
+  ### A. La esfera cuya constante cambia con el radio
+
+  **El enunciado está allá,** en inglés: [MIT 8.07, parcial 2](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quiz2/), n.º 2, págs. 2 y 3. Acá va de qué trata.
+
+  Una esfera de aislante está en un campo que de lejos es parejo. Su constante no es la misma en todos lados: crece hacia el centro y en la superficie vale lo que en el vacío. Hay que encontrar el potencial adentro y afuera, y el dipolo que forma la esfera.
+
+  **Lo que el enunciado no te dice.** $V$ es el potencial. En el punto (b) ofrece dos maneras de escribir lo mismo: elegí la de los polinomios de Legendre, (2.3b), y no mires la otra ni las hojas de fórmulas. La (2.4) es un dato: la vas a usar en (c). En (d), las condiciones en $r=R$ son dos, y salen de las lecturas sobre la delta de Dirac y sobre el desplazamiento.
+
+  **Palabras.** *Embedded*, metida en; *permittivity*, la constante del material, $\varepsilon$; *free charges*, las cargas que no son del material; *net dipole moment*, el dipolo total.
+
+  **Tres preguntas nuestras.** Hacelas al final:
+
+  1. ¿Cuánto vale el campo en el centro? ¿Y en el polo, apenas adentro y apenas afuera?
+  2. ¿Dónde está la carga ligada: en la superficie, adentro o en los dos lugares? Encontrala, y sumala para obtener otra vez el dipolo.
+  3. Compará el dipolo con el de una esfera **conductora** del mismo tamaño en el mismo campo. ¿Quién se polariza más?
+
+  ### B. La sal que el agua deshace
+
+  Un grano de sal desaparece en un vaso de agua y queda intacto en uno de aceite. Los iones que salen de él, además, casi no logran atravesar por sí solos la pared de una célula, que es una lámina de grasa. Las dos cosas se entienden con la misma energía.
+
+  | Dato | Valor |
+  |---|---|
+  | Distancia entre un ion sodio y un ion cloro que se tocan, en el cristal | 0,282 nm |
+  | Energía para separar el cristal en iones sueltos en el vacío | 787 kJ por mol: 8,16 eV por cada par sodio–cloro |
+  | Radio efectivo del sodio y del cloro en un líquido | 0,168 nm y 0,194 nm |
+  | Constante dieléctrica del agua, del aceite y del interior de la membrana | 80, 3 y 2 |
+  | Espesor de la parte grasa de la membrana | 4 nm |
+  | $e^2/4\pi\varepsilon_0$ | 1,44 eV·nm |
+  | Energía típica de la agitación térmica, $k_BT$ | 0,026 eV |
+
+  Tratá cada ion como una esfera con la carga $\pm e$ en la superficie y vacía adentro. Afuera, tomá al líquido como un material continuo, con la constante de la tabla. El «radio efectivo» es el del hueco que el ion ocupa en el líquido, y es mayor que el que tiene en el cristal, sobre todo el del sodio.
+
+  **Un dato más.** En un aislante de constante pareja, la energía por metro cúbico es $\tfrac12\mathbf E\cdot\mathbf D$: cuenta el campo y también las moléculas que se orientaron. Es lo que da un condensador plano lleno.
+
+  1. **A ojo.** Dos iones de signo contrario se tocan. Estimá la energía para separarlos en el vacío, en agua y en aceite, y comparala con $k_BT$. ¿Qué te hace esperar?
+  2. ¿Cuánta energía cuesta cargar una esfera de radio $a$ dentro de un líquido de constante $\varepsilon_r$? Encontrala de dos maneras. ¿Cuánto se gana al pasar un ion del vacío al líquido?
+  3. Hacé la cuenta completa para la sal: separar el cristal y meter los iones en el líquido. ¿Cuánto cuesta por par, en agua y en aceite? Los radios se conocen con un error de un 5 %, y los dos pueden errarle para el mismo lado: ¿qué podés afirmar de cada líquido, y qué no? ¿Alcanza esta cuenta para decir por qué la sal se disuelve?
+  4. ¿Cuánto le cuesta a un ion sodio pasar del agua al interior de la membrana? ¿Importa mucho que sea tan fina? Entre los dos lados hay unos 70 mV: ¿alcanzan para empujarlo? La fracción de iones que tiene por azar una energía $W$ es del orden de $e^{-W/k_BT}$; tomalo como dado. ¿Qué tiene que hacer una célula para dejar pasar sodio?
+prerequisites:
+  - { target: activity:physics.electric-displacement, relation: strict, note: 'La polarización, la carga ligada y el desplazamiento.' }
+  - { target: activity:math.legendre-polynomials, relation: strict, note: Los polinomios de Legendre y la solución en una esfera. }
+  - { target: activity:physics.point-charge-and-delta, relation: strict, note: Qué salta en una superficie. }
+  - { target: activity:physics.multipole-expansion, relation: strict, note: El dipolo. }
+  - { target: activity:physics.capacitance-and-field-energy, relation: strict, note: 'Cargar una esfera de a poco, y la energía del campo.' }
+  - { target: activity:physics.capacitors-with-an-insulator, relation: strict, note: Los aislantes. }
+hints:
+  - '**Para A.** En (a), escribí $\mathbf D=\varepsilon(r)\,\mathbf E$ y tomale la divergencia. Es la derivada de un producto. $\varepsilon$ sólo cambia con el radio: ¿hacia dónde apunta su gradiente?'
+  - '**Para A.** En (c), el laplaciano en esféricas tiene una parte de ángulo, y la (2.4) la convierte en un número. Queda una ecuación en $r$: probá una potencia. En (d), lejos sólo está $\ell=1$. ¿Puede el borde inventar otro $\ell$?'
+  - '**Para B.** Traé la carga de a poquito, $dq$ por vez, desde muy lejos. ¿Qué trabajo hace falta cuando la esfera ya tiene $q$? La otra manera no mira al ion: mira la energía que hay en cada lugar del líquido.'
+  - '**Para B.** En la membrana, casi toda la energía está muy cerca del ion. Calculá cuánta queda más allá de 2 nm y vas a tener una cota para lo que puede cambiar el espesor.'
+solution:
+  answer: |-
+    **De A, la solución está en la página del curso.** Antes de abrirla, leé este aviso.
+
+    El potencial y el dipolo están bien. Hay un descuido de escritura en (2.16), otro en el límite de una integral entre (2.8) y (2.9), y en (d) una razón que no alcanza: por qué se anula el término con $\ell=0$.
+
+    **Dónde está:** [solución](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quizsol2/), págs. 3 a 6. Qué va en cada lugar, y la respuesta a las tres preguntas nuestras, está en lo que sigue.
+
+    **De B, en corto.** Meter los iones en agua devuelve casi toda la energía que costó separar el cristal: faltan unos 0,3 eV por par, menos que el error del modelo. En aceite faltan 2,8 eV, y eso sí es seguro. Cruzar la membrana cuesta cerca de 2 eV, unas 80 veces la agitación térmica: sin un canal, no pasa.
+  reasoning: |-
+    ### A. Qué va donde la publicada se equivoca
+
+    En (2.16), el segundo renglón vale para $r>R$, no $r<R$. La integral en $\theta$ va de 0 a $\pi$, no a $2\pi$.
+
+    En (d) dice que los $B_\ell$ se anulan porque el potencial explotaría en el centro. Para $\ell=0$ eso no pasa: $B_0$ es una constante. Lo que descarta ese término es otra cosa. Adentro quedaría $V_0=A_0r+B_0$, con un campo radial parejo y $\mathbf D=-\varepsilon_0(R/r)^2A_0\,\hat{\mathbf r}$: es el desplazamiento de una carga libre en el centro, y no hay ninguna. Entonces $A_0=0$, y las dos condiciones del borde anulan lo demás.
+
+    ### A. Respuesta a las tres preguntas nuestras
+
+    **1. El campo.** Adentro, $V=-\dfrac{3E_0}{4R}\,r\,z$, y
+
+    $$\mathbf E=\frac{3E_0}{4R}\left(z\,\hat{\mathbf r}+r\,\hat{\mathbf z}\right).$$
+
+    En el centro es **cero**. En el polo, apenas adentro, $\tfrac32E_0$. Apenas afuera, $E_0+2\cdot\tfrac14E_0=\tfrac32E_0$: no salta. Hacia el centro la constante crece sin límite, y ahí la esfera se porta como un conductor.
+
+    **2. La carga ligada.** En la superficie no hay: ahí $\varepsilon=\varepsilon_0$, y $\mathbf P=(\varepsilon-\varepsilon_0)\mathbf E$ vale cero. Está **toda adentro**. Como no hay carga libre, $\nabla\cdot\mathbf P=-\varepsilon_0\nabla\cdot\mathbf E$, y
+
+    $$\rho_{\text{ligada}}=\varepsilon_0\nabla\cdot\mathbf E=-\varepsilon_0\nabla^2V=\frac{3\varepsilon_0E_0}R\cos\theta.$$
+
+    El laplaciano sale con la (2.4): el de $r^2\cos\theta$ es $(6-2)\cos\theta$.
+
+    Positiva del lado hacia donde apunta el campo, negativa del otro. En total suma cero. El dipolo es
+
+    $$p=\int\rho\,z\,dV=\frac{3\varepsilon_0E_0}R\int_0^Rr^3dr\int\cos^2\theta\,d\Omega=\frac{3\varepsilon_0E_0}R\cdot\frac{R^4}4\cdot\frac{4\pi}3=\pi\varepsilon_0R^3E_0,$$
+
+    que es lo que se había leído del potencial de afuera.
+
+    **3. El conductor.** En Tong 2.4.4, el término de dipolo es $E_0R^3\cos\theta/r^2$: $p=4\pi\varepsilon_0R^3E_0$, **cuatro veces más**. En él todas las cargas llegan hasta la superficie.
+
+    **Control.** Un programa sumó $\rho z$ en toda la esfera y dio $3{,}1416\,\varepsilon_0R^3E_0$, y derivó el potencial con diferencias chicas. Nadie más leyó estas respuestas.
+
+    ### B. La sal
+
+    **1. A ojo.** $1{,}44/0{,}282\approx5{,}1$ eV en el vacío: 200 veces $k_BT$. Si el líquido divide la fuerza por $\varepsilon_r$, quedan 0,064 eV en agua, unas **2,5 veces $k_BT$**, y 1,7 eV en aceite, unas **65 veces**. En agua la agitación puede separarlos; en aceite, no. Es una estimación gruesa: entre dos iones que se tocan no hay lugar para el líquido.
+
+    **2. Cargar una esfera.** *De a poco.* Cuando tiene $q$, su potencial es $q/4\pi\varepsilon_0\varepsilon_ra$. Traer $dq$ cuesta eso por $dq$:
+
+    $$W=\int_0^e\frac{q\,dq}{4\pi\varepsilon_0\varepsilon_ra}=\frac{e^2}{8\pi\varepsilon_0\varepsilon_ra}.$$
+
+    *Mirando el campo.* Por la ley de Gauss, $D=e/4\pi r^2$ y $E=D/\varepsilon_0\varepsilon_r$. Con $\tfrac12\mathbf E\cdot\mathbf D$ por metro cúbico,
+
+    $$W=\int_a^\infty\frac12\,\frac{e^2}{16\pi^2\varepsilon_0\varepsilon_rr^4}\,4\pi r^2dr,$$
+
+    que da lo mismo. Al pasar del vacío al líquido se **gana**
+
+    $$G=\frac{e^2}{8\pi\varepsilon_0a}\left(1-\frac1{\varepsilon_r}\right).$$
+
+    **3. La sal.** En el vacío, $1{,}44/2a$ vale 4,29 eV para el sodio y 3,71 para el cloro: 8,00 por par.
+
+    | | Separar el cristal | Se gana en el líquido | Costo neto por par |
+    |---|---|---|---|
+    | Agua | 8,16 eV | $8{,}00\times\tfrac{79}{80}=7{,}90$ | **0,26 eV**, unas 10 veces $k_BT$ |
+    | Aceite | 8,16 eV | $8{,}00\times\tfrac23=5{,}33$ | **2,8 eV**, unas 110 veces $k_BT$ |
+
+    *Qué se puede afirmar.* Un 5 % en los radios cambia la ganancia en un 5 %: 0,4 eV en agua y 0,27 en aceite.
+
+    - **En aceite** el costo sigue siendo de más de 2,5 eV. No se disuelve: es una conclusión firme.
+    - **En agua** el error es más grande que el resultado. La cuenta dice que las dos energías casi se cancelan. **No puede decir ni siquiera el signo.** Medido, el costo es de unos 0,04 eV por par: disolver sal enfría apenas el agua.
+
+    *No alcanza.* La energía explica por qué el aceite no puede. No explica por qué en el agua **sí**: ahí disolverse cuesta un poco de energía y ocurre igual. Lo que falta es de cuántas maneras se pueden repartir los iones sueltos, y eso se cuenta en la etapa 5.
+
+    **4. La membrana.** Del agua a un material con constante 2,
+
+    $$W=4{,}29\left(\frac12-\frac1{80}\right)\approx\mathbf{2{,}1\ eV},$$
+
+    unas **80 veces $k_BT$**.
+
+    *¿Importa que sea fina?* La energía del campo más allá de una distancia $\rho$ es $1{,}44/(2\varepsilon_r\rho)$. Con el ion en el medio, $\rho=2$ nm: son 0,18 eV. Aunque más allá hubiera agua en todas las direcciones, el costo bajaría a lo sumo en eso, a 1,9. **Importa poco**, porque la energía está en los primeros átomos. Una lámina ahorra menos que una esfera: el valor queda en unos 2,0 eV.
+
+    *Los 70 mV* le dan 0,07 eV a un ion que cruza: treinta veces menos que lo que hace falta. *Por azar*, la fracción es $e^{-77}$, menos de una en $10^{33}$. En este modelo, ninguno. Una membrana real deja pasar algunos más, sobre todo por huecos con agua que se abren al azar, y siguen siendo poquísimos.
+
+    La célula tiene que ofrecer un camino que no obligue al ion a perder el agua que lo rodea: **un poro con agua o con cargas** a los costados. Eso son los canales. Y como la grasa aísla tan bien, puede abrirlos y cerrarlos y manejar a los iones uno por uno.
+
+    **Qué se dejó afuera.** A 0,2 nm de un ion hay muy pocas moléculas de agua, y el campo es tan fuerte que casi no pueden orientarse más. Tomarla como un material continuo es audaz: anda bien porque los radios se ajustaron. Tampoco se separó la energía del calor, algo que recién se entiende en la etapa 5.
+
+    **Control.** Las cuentas se rehicieron con un programa. Para la lámina de 4 nm entre dos aguas se sumó aparte la serie de cargas imagen: ahorra 0,12 eV, y quedan 1,97.
+  verification:
+    status: unverified
+    sources:
+      - citation: Curso 8.07 del MIT, solución del parcial 2
+        locator: n.º 2, págs. 3 a 6
+        url: https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/resources/mit8_07f12_quizsol2/
+      - citation: Ficha de problemas de electromagnetismo, hecha por una IA
+        locator: docs/curriculum/physics-mathematics/chapters/electromagnetism-problems.md
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-1-5.md
+    note: '**De A,** la solución publicada es del curso. Una IA la abrió, la rehízo entera y encontró lo que dice el aviso; otra la comparó con su propia respuesta. Las tres preguntas nuestras y sus respuestas las escribió una IA y las controló con un programa que no está en el repositorio. **De B,** la escribió una IA y rehízo las cuentas con un programa; otra resolvió una versión anterior, con una pregunta más y sin el dato de la energía; y otra, ésta, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: usar la regla de la lámina entre los errores de A, el laplaciano de la carga ligada, y lo que se dice del radio del sodio y de la membrana real en B.'
+criteria:
+  - description: en A, la condición de la superficie sacada del desplazamiento, y dicho por qué el campo no salta
+  - description: en A, la carga ligada ubicada
+  - description: en B, la energía encontrada mirando el ion y mirando el líquido
+  - description: el resultado del agua acompañado de su error, y dicho qué no se puede concluir
+  - description: la cota para el espesor antes que una cuenta exacta
+  - description: 'Si en B usaste el tamaño de los iones en el cristal, más chico, te dio que el agua devuelve de más, unos 2 o 3 eV. El planteo es el mismo: muestra cuánto depende el modelo del radio. Si en el punto 1 usaste para los líquidos la suma de los dos radios efectivos, 0,362 nm, te dio unas 2 veces $k_BT$ en agua y unas 50 en aceite: también está bien, y la conclusión es la misma. Para la membrana sirve cualquier respuesta entre 1,9 y 2,1 eV.'
+frequentMistakes:
+  - 'En A, usar $E_0/\varepsilon_r$ adentro: es la regla de la lámina.'
+  - 'También en A, escribir $\nabla^2V=0$ también adentro: vale sólo si la constante es pareja.'
+  - En B, dividir por $\varepsilon_r$ también los 8,16 eV del cristal.
+  - En B, sumar $\tfrac12\varepsilon_0E^2$ y olvidar la energía de las moléculas orientadas.
+  - En B, concluir que la sal se disuelve porque la energía baja.
+further:
+  question: De lejos, la esfera de A se confunde con otra del mismo tamaño y constante **pareja**. ¿Cuánto vale esa constante? ¿Y cuánto le costaría cruzar la membrana a un ion calcio, con el doble de carga y un tamaño parecido al del sodio?
+  answer: |-
+    Con constante pareja, adentro queda sólo $r\cos\theta$, y las dos condiciones del borde dan $p=4\pi\varepsilon_0R^3E_0\,(\varepsilon_r-1)/(\varepsilon_r+2)$. Para que sea un cuarto del conductor, $\varepsilon_r=\mathbf 2$. Desde afuera no hay manera de saber cuál de las dos es: es la pregunta del corazón, otra vez.
+
+    El calcio paga cuatro veces más, unos 8 eV: la energía va con el cuadrado de la carga. Una molécula de oxígeno no paga esta energía, y atraviesa la membrana sin ayuda. Por eso respirar no necesita canales y un impulso nervioso sí.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Sólo B, en una versión anterior y más larga. Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas.'
+  - reviewer: Agente que hizo de estudiante, fases 1 a 5
+    reviewedOn: "2026-12-25"
+    note: Resolvió los dos por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir las soluciones. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'Una IA abrió las páginas del enunciado y de la solución de A. El enunciado no se copia: acá está de qué trata, lo que falta y las preguntas que agregamos. Los de B son valores de tablas, citados de memoria. Los radios efectivos se eligen para que este modelo describa bien a los iones en agua: no son una medida independiente, y el punto 3 depende de eso. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

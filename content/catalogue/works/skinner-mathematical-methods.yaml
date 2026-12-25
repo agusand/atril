@@ -12,19 +12,38 @@ editions:
     url: https://www.damtp.cam.ac.uk/user/dbs26/1Bmethods.html
     access:
       cost: free
+    note: |-
+      Se baja gratis del sitio del autor: el PDF entero es *All.pdf*. Son notas para estudiantes de Cambridge. En el PDF, sumale 5 al número de página.
+
+      Tené en cuenta estas cosas:
+
+      - El producto interior conjuga la **primera** función, no la segunda. Con funciones reales no cambia nada.
+      - La serie de Fourier lleva $1/2\pi$ en los coeficientes. La transformada va sin factor, y el $1/2\pi$ aparece al volver.
+      - Qué tan rápido se difunde el calor es $K$ en el capítulo 4 y $D$ en el 10. En Lebl es $k$.
+      - Una onda que va hacia la derecha es $e^{i\omega(t-x/c)}$. En Tong, $e^{i(kx-\omega t)}$. La parte real es la misma.
+      - Los ángulos de una esfera: $\theta$ se mide desde el eje.
+      - Llama $G$ a la solución de $\nabla^2G=\delta$, y le queda negativa. No es un error. El potencial de Tong cumple $\nabla^2\phi=-\rho/\varepsilon_0$, y para una carga positiva es positivo: es la misma cuenta, con el signo cambiado.
     contents:
       - id: ch01
         type: chapter
         number: '1'
         parts:
+          - { id: ch01-s1, type: section, number: '1.1' }
+          - { id: ch01-s2, type: section, number: '1.2' }
           - { id: ch01-s3, type: section, number: '1.3' }
           - { id: ch01-s4, type: section, number: '1.4' }
+          - { id: ch01-s5, type: section, number: '1.5' }
+          - { id: ch01-s6, type: section, number: '1.6' }
+          - { id: ch01-s7, type: section, number: '1.7' }
       - id: ch03
         type: chapter
         number: '3'
         parts:
           - { id: ch03-s3, type: section, number: '3.3' }
           - { id: ch03-s3-1, type: section, number: '3.3.1' }
+          - { id: ch03-s3-2, type: section, number: '3.3.2' }
+          - { id: ch03-s3-3, type: section, number: '3.3.3' }
+          - { id: ch03-s3-4, type: section, number: '3.3.4' }
       - id: ch04
         type: chapter
         number: '4'
@@ -32,7 +51,18 @@ editions:
           - { id: ch04-s1, type: section, number: '4.1' }
           - { id: ch04-s2, type: section, number: '4.2' }
           - { id: ch04-s2-1, type: section, number: '4.2.1' }
-      - { id: ch06, type: chapter, number: '6' }
+          - { id: ch04-s5, type: section, number: '4.5' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s5, type: section, number: '5.5' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1' }
+          - { id: ch06-s2, type: section, number: '6.2' }
       - id: ch07
         type: chapter
         number: '7'
@@ -40,6 +70,7 @@ editions:
           - { id: ch07-s1, type: section, number: '7.1' }
           - { id: ch07-s2, type: section, number: '7.2' }
           - { id: ch07-s3, type: section, number: '7.3' }
+          - { id: ch07-s4, type: section, number: '7.4' }
           - { id: ch07-s5, type: section, number: '7.5' }
       - id: ch08
         type: chapter
@@ -48,6 +79,7 @@ editions:
           - { id: ch08-s1, type: section, number: '8.1' }
           - { id: ch08-s2, type: section, number: '8.2' }
           - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s3-1, type: section, number: '8.3.1' }
           - { id: ch08-s4, type: section, number: '8.4' }
       - id: ch09
         type: chapter
@@ -61,6 +93,280 @@ editions:
           - { id: ch10-s1, type: section, number: '10.1' }
           - { id: ch10-s3, type: section, number: '10.3' }
           - { id: ch10-s4, type: section, number: '10.4' }
+    errata:
+      - parts: [ch01-s2, ch01-s3]
+        pages: { from: 7, to: 7 }
+        says: $e^{in\theta}$
+        correction: '**Ecuación (1.17).** El exponente es $ik\theta$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (1.17)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch01-s4]
+        pages: { from: 11, to: 11 }
+        says: $\theta-\pi$, en el primer término
+        correction: '**Ecuación (1.31).** Es $\theta+\pi$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (1.31)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch01-s4]
+        pages: { from: 12, to: 12 }
+        says: $\tfrac1{2\pi}$ delante de cada suma
+        correction: '**Ecuación (1.35).** Sobra en las dos.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (1.35)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch01-s7]
+        pages: { from: 18, to: 18 }
+        says: where $T$ is the string's tension
+        correction: '**La energía de la cuerda.** Lleva la masa por metro, no la tensión.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: La energía de la cuerda
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch03-s3-1]
+        pages: { from: 38, to: 38 }
+        says: $\lambda=(2\pi n)^2$
+        correction: '**El ejemplo entre $-1$ y 1.** Es $\lambda=(\pi n)^2$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: El ejemplo entre $-1$ y 1
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch03-s3-1]
+        correction: '**Ecuaciones (3.39) a (3.42).** Los signos de (3.39) a (3.41) no cierran, pero (3.42) está bien.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuaciones (3.39) a (3.42)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch03-s3-3]
+        pages: { from: 44, to: 44 }
+        says: de $-\pi$ a $\pi$
+        correction: '**La integral de $F_\ell$.** Va de 0 a $\pi$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: La integral de $F_\ell$
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch03-s3-4]
+        pages: { from: 44, to: 44 }
+        says: at general locations
+        correction: '**Ecuación (3.51).** La suma sirve sólo para $r<1$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (3.51)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch04-s1]
+        pages: { from: 52, to: 52 }
+        says: approaching zero exponentially rapidly
+        correction: '**Pág. 52, lo que queda en un punto fijo.** Se va como $1/\sqrt t$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Pág. 52, lo que queda en un punto fijo
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch04-s5]
+        pages: { from: 59, to: 59 }
+        says: $(\omega/K)^{1/2}x$
+        correction: '**El atraso.** Es $(\omega/2K)^{1/2}x$, como en (4.35).'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: El atraso
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch06-s1, ch06-s2]
+        pages: { from: 79, to: 79 }
+        says: $1+2\pi\sum\delta(x-n\pi)$
+        correction: '**Ecuaciones (6.21) y (6.22).** En (6.22) va $1-2\pi\sum\delta\big(x-(2n+1)\pi\big)$. En (6.21), los mismos lugares.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuaciones (6.21) y (6.22)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch07-s2]
+        pages: { from: 86, to: 86 }
+        correction: '**Ecuación (7.10).** El salto tiene el signo cambiado. La (7.11) está bien.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (7.10)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch07-s2]
+        pages: { from: 88, to: 88 }
+        says: the second y the first
+        correction: '**Después de (7.20).** Van al revés.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Después de (7.20)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch07-s2]
+        pages: { from: 89, to: 89 }
+        says: $C(\xi)(1-x)$
+        correction: '**Ecuación (7.30), segundo renglón.** Es $C(\xi)(x-L)$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (7.30), segundo renglón
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch08-s1]
+        pages: { from: 96, to: 96 }
+        says: $\tfrac1{2L}\sum$
+        correction: '**Ecuación (8.1).** Va la suma sola: el factor ya está en (8.2).'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (8.1)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch08-s2]
+        pages: { from: 99, to: 99 }
+        says: $dx$
+        correction: '**Ecuación (8.18), primera integral.** Es $dk$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (8.18), primera integral
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch08-s3-1]
+        pages: { from: 101, to: 101 }
+        says: $\tfrac1{2\pi}$, en el medio
+        correction: '**Ecuación (8.27).** Sobra. Es la transformada de un pulso, unas páginas antes de lo que se pide: mirala si hacés el tuyo.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (8.27)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch08-s3-1]
+        pages: { from: 103, to: 103 }
+        says: $e^{-i\ell x}$
+        correction: '**Ecuación (8.43).** Es $e^{+i\ell x}$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (8.43)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch08-s4]
+        pages: { from: 105, to: 105 }
+        says: $e^{i\omega t}$
+        correction: '**$\tilde R(\omega)$.** Es $e^{-i\omega t}$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: $\tilde R(\omega)$
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch10-s3]
+        pages: { from: 134, to: 134 }
+        says: $\lvert x-y\rvert$
+        correction: '**Ecuación (10.44), en una dimensión.** Es $\tfrac12\lvert x-y\rvert$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (10.44), en una dimensión
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch10-s4]
+        pages: { from: 138, to: 138 }
+        says: $\nabla^2G_3=-\delta$
+        correction: '**Pág. 138, la función de Green.** Es $+\delta$, como lo definió en (10.39).'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Pág. 138, la función de Green
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch10-s4]
+        pages: { from: 140, to: 140 }
+        says: Divide por $(4\pi D(t-\tau))^{3/2}$
+        correction: '**Ecuación (10.68).** Ese factor ya estaba adentro de $S_3$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: Ecuación (10.68)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch10-s4]
+        pages: { from: 141, to: 141 }
+        says: $\phi=0$ en el suelo
+        correction: '**La chimenea.** Es $\partial\phi/\partial z=0$.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del autor
+              url: https://www.damtp.cam.ac.uk/user/dbs26/1BMethods/All.pdf
+              locator: La chimenea
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
     contentsVerification:
       status: verified
       checkedOn: "2026-12-25"

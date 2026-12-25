@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/exercise.schema.json
+format: 1
+kind: exercise
+id: physics.floating-frog
+title: La rana que flota
+origin: original
+materials: [Papel y lápiz, Calculadora]
+time: 'Entre 6 y 8 horas. Se puede hacer en varias sentadas; hay un buen corte después del punto 3. Es una estimación: nadie lo probó.'
+statement: |-
+  En 1997 se publicó la foto de una rana viva suspendida en el aire, sin hilos, adentro de un electroimán enorme. Salió ilesa. Una rana no tiene hierro: es casi toda agua, y al agua un imán la rechaza apenas.
+
+  - **La rana** tiene la densidad del agua, 1 000 kg/m³, y su susceptibilidad, $\chi=-9{,}0\times10^{-6}$, igual en todo el cuerpo.
+  - **El imán** tiene el eje vertical. Sobre el eje, a una altura $z$ medida desde su centro, el campo es el de un anillo de corriente de radio $a=10$ cm, $B(z)=B_0\,(1+z^2/a^2)^{-3/2}$. Cerca del eje no hay corrientes ni imanes, salvo la rana. El campo no cambia con el tiempo.
+
+  - **La energía.** Un volumen de agua con momento $\mathbf m$ tiene en el campo una energía $-\tfrac12\,\mathbf m\cdot\mathbf B$, y no $-\mathbf m\cdot\mathbf B$: el momento lo pone el propio campo, y crece con él.
+
+  Tomá $g=9{,}8\ \mathrm{m/s^2}$ y $\mu_0=4\pi\times10^{-7}$ T·m/A. Salvo en el punto 1, tratá a la rana como un cuerpo muy chico.
+
+  1. **A ojo.** Un campo que cambia mucho en unos 10 cm tiene que sostener el agua contra su peso. ¿De cuántos teslas estamos hablando? Compará con un imán de heladera, unas centésimas de tesla.
+  2. ¿Qué fuerza siente un pedacito de agua donde el campo no es parejo? Escribí la condición para que flote sobre el eje. ¿Depende del tamaño de la rana? ¿De qué lado del centro del imán tiene que estar?
+  3. ¿Cuál es el menor $B_0$ que alcanza? ¿A qué altura flotaría?
+  4. Con $B_0=16$ T, ¿en qué alturas hay equilibrio? ¿En cuál se queda, si algo la corre un poco hacia arriba, hacia abajo o **hacia un costado**? Para el costado vas a necesitar el campo fuera del eje: deducilo cerca de él, con las ecuaciones del campo en un lugar sin corrientes. ¿Entre qué valores de $B_0$ hay algún equilibrio estable?
+  5. Cambiá la rana por un pedacito de hierro, que se imanta en el sentido del campo. ¿Se puede encontrar un campo quieto, con otra forma, donde flote en equilibrio estable lejos de los imanes, sin nada más que el campo y su peso? Mostralo para cualquier forma del campo.
+
+  Es un problema de papel. Cerca de un imán así cualquier herramienta de acero sale disparada como un proyectil: no hay versión casera.
+prerequisites:
+  - { target: activity:physics.magnetic-materials, relation: strict, note: 'Las respuestas de los materiales, y la fuerza sobre un dipolo en el eje de un anillo.' }
+  - { target: activity:physics.magnetization-and-the-h-field, relation: strict, note: La fuerza donde el campo no es parejo. }
+  - { target: activity:physics.field-of-a-current, relation: strict, note: 'El campo de un anillo, y el rotor de $\mathbf B$.' }
+  - { target: activity:physics.electrostatic-energy-and-equilibrium, relation: strict, note: 'De la fase 2, por qué una carga no queda quieta en un campo electrostático.' }
+  - { target: activity:math.divergence-and-curl, relation: strict, note: 'De la fase 1, la divergencia y el rotor.' }
+  - { target: activity:physics.small-oscillations, relation: strict, note: 'De la etapa 2, el equilibrio estable.' }
+hints:
+  - Un dipolo pequeño siente una fuerza que depende de cómo cambia el campo. Pero acá el tamaño del dipolo también lo pone el campo. ¿Cuántas veces aparece $B$?
+  - Escribí la energía por metro cúbico, la magnética más la del peso, y buscá dónde es mínima. Para el equilibrio alcanza con la primera derivada; para saber si se queda, hacen falta las segundas, en todas las direcciones.
+  - Cada componente de $\mathbf B$ cumple la ecuación de Laplace. El cuadrado de $B$, no. Calculá el laplaciano de un cuadrado y mirá su signo.
+  - Para el campo fuera del eje, tomá un cilindro finito de radio $r$ alrededor del eje, entre $z$ y $z+dz$. Todo lo que entra por una tapa y no sale por la otra tiene que salir por el costado. Eso da $B_r$. El rotor nulo da después cómo cambia $B_z$.
+solution:
+  answer: 'Hacen falta campos de unos 10 teslas. Con esta forma, el mínimo es $B_0\approx14{,}3$ T. Con 16 T la rana se queda a 5,9 cm por encima del centro. Si el campo pasa de 16,6 T sube tanto que se escapa por un costado. El hierro no puede: $B^2$ puede tener un mínimo en el aire, pero nunca un máximo.'
+  reasoning: |-
+    **1. A ojo.** El agua se imanta $M\approx\chi B/\mu_0$, y la fuerza por metro cúbico es del orden de $M$ por la variación del campo, $B/a$. Igualala al peso:
+
+    $$\frac{\lvert\chi\rvert B^2}{\mu_0a}\sim\rho g\quad\Rightarrow\quad B\sim\sqrt{\frac{\mu_0\rho g\,a}{\lvert\chi\rvert}}\approx\mathbf{12\ T}.$$
+
+    Cientos de veces un imán de heladera.
+
+    **2. La condición.** Un volumen $V$ tiene un momento $\mathbf m=\chi V\mathbf B/\mu_0$, y la fuerza sobre el eje es $m\,dB/dz$. Por metro cúbico, incluyendo el peso,
+
+    $$\frac\chi{\mu_0}\,B\,\frac{dB}{dz}=\rho g\quad\Rightarrow\quad B\,\frac{dB}{dz}=-\frac{\mu_0\rho g}{\lvert\chi\rvert}\approx\mathbf{-1\,370\ T^2/m}.$$
+
+    El campo tiene que **disminuir hacia arriba**: la rana está por encima del centro, y el campo más fuerte la empuja para afuera. El volumen se fue: una gota y una rana flotan en el mismo lugar. Además, la fuerza empuja a cada molécula casi por igual y no desde los pies.
+
+    **3. El mínimo.** Con $u=z/a$,
+
+    $$-B\,\frac{dB}{dz}=\frac{B_0^2}a\,F(u),\qquad F(u)=\frac{3u}{(1+u^2)^4}.$$
+
+    $F$ es máxima cuando $1+u^2=8u^2$, en $u=1/\sqrt7\approx0{,}378$, donde vale 0,665. Entonces
+
+    $$B_0=\sqrt{\frac{1\,368\times0{,}10}{0{,}665}}\approx\mathbf{14{,}3\ T},\qquad z\approx\mathbf{3{,}8\ cm}.$$
+
+    En ese punto hay 11,7 T: la estimación era buena. Con ese campo justo, el equilibrio está en el borde de ser estable: para que se quede, hace falta un poco más.
+
+    **4. Con 16 T.** Hay que resolver $F(u)=136{,}8/256\approx0{,}534$. Tiene dos soluciones: $u\approx0{,}21$ y $u\approx0{,}59$, **2,1 cm y 5,9 cm**.
+
+    *La energía.* Por metro cúbico es
+
+    $$\mathcal U=\frac{\lvert\chi\rvert}{2\mu_0}\,B^2+\rho gz.$$
+
+    Su derivada da la condición del punto 2. El ½ es el del dato: el momento crece junto con el campo. El peso no tiene segundas derivadas: la estabilidad la decide la curvatura de $B^2$. Hace falta un **mínimo**.
+
+    *Hacia arriba y abajo.* Pide $\dfrac{d^2(B^2)}{dz^2}>0$. Eso pasa donde $F$ ya está bajando, $u>0{,}378$. El de 2,1 cm es inestable; el de 5,9, estable.
+
+    *Fuera del eje.* Con $\nabla\cdot\mathbf B=0$ y simetría alrededor del eje, cerca de él $B_r\approx-\tfrac12\,r\,B'(z)$. Con $\nabla\times\mathbf B=0$, $\partial B_z/\partial r=\partial B_r/\partial z$, y $B_z\approx B-\tfrac14r^2B''$. Hasta el orden $r^2$,
+
+    $$B_r^2+B_z^2\approx B^2+\frac{r^2}4\left(B'^2-2BB''\right).$$
+
+    *Hacia los costados* pide $B'^2>2BB''$. Con esta forma, $B'=-3u(1+u^2)^{-5/2}B_0/a$ y $B''=(12u^2-3)(1+u^2)^{-7/2}B_0/a^2$. Queda $9u^2>24u^2-6$, o sea $u<\sqrt{2/5}\approx0{,}632$.
+
+    Las dos cosas juntas dan la ventana estable:
+
+    $$0{,}378<\frac za<0{,}632:\qquad\text{entre 3,8 y 6,3 cm}.$$
+
+    El de 5,9 cm cae adentro: **ahí se queda la rana**, con 10,2 T alrededor. En el borde de arriba $F(0{,}632)\approx0{,}494$ pide $B_0\approx16{,}6$ T. Entonces hay equilibrio estable para $B_0$ **entre 14,3 y 16,6 T**. Al subir el campo la rana sube; más allá de 16,6 T, resbala hacia el costado.
+
+    **5. El hierro.** Imantado en el sentido del campo, su energía baja donde el campo crece: necesita un **máximo** de $B^2$, o de $B$ si ya no puede imantarse más. En un lugar sin corrientes ni imanes, $\nabla\cdot\mathbf B=0$ y $\nabla\times\mathbf B=0$, y cada componente cumple $\nabla^2B_i=0$. Entonces
+
+    $$\nabla^2(B^2)=2\sum_i\lvert\nabla B_i\rvert^2\ge0.$$
+
+    En un punto donde la energía fuera mínima en todas las direcciones, las tres curvaturas de $B^2$ tendrían que ser negativas o nulas. Su suma no puede ser negativa. Las tres serían cero, y con ellas todos los $\nabla B_i$: el campo sería parejo alrededor y no sostendría nada. El peso no ayuda, porque no tiene curvatura. **No hay equilibrio estable, con ninguna forma del campo.**
+
+    *Con el hierro saturado* pasa lo mismo. Ahora cuenta $B$ y no su cuadrado, y la suma de las curvaturas de $B$ tampoco puede ser negativa: $B\,\nabla^2B=\sum_i\lvert\nabla B_i\rvert^2-\lvert\nabla B\rvert^2$, y el tamaño de una flecha nunca cambia más rápido que la flecha. A la rana el teorema no la frena: le hace falta un mínimo, y la suma positiva lo permite.
+
+    Por eso los imanes de juguete se pegan o se escapan. Hay maneras de esquivarlo, y todas salen de las hipótesis: un campo que cambia, un trompo que gira, un superconductor o algo que lo sujete de costado.
+
+    **Qué se dejó afuera.** La rana mide varios centímetros, casi como la ventana: unas partes reciben más fuerza que otras, y lo que cuenta es la suma. La piel, los huesos y la sangre tienen susceptibilidades algo distintas.
+
+    **Control.** Un programa calculó el campo de un anillo fuera del eje sumando 720 pedacitos de corriente, sin usar la aproximación. Las curvaturas cambian de signo en $u=0{,}378$ y $0{,}632$, y la suma de las tres dio positiva en todos los puntos probados.
+  verification:
+    status: unverified
+    sources:
+      - citation: Revisión de los nueve problemas de la etapa, hecha por una IA
+        locator: odd/research/review-stage-3-problems.md
+      - citation: Prueba de la etapa, hecha por otra IA en el papel de estudiante
+        locator: odd/research/student-stage-3-phases-6-9.md
+    note: 'La escribió una IA, que controló los resultados principales con una cuenta y, aparte, con un programa que no usa la misma fórmula y no está en el repositorio: controlan los números, no los planteos. Otras dos, que no la escribieron, resolvieron el problema por separado: una, con una versión anterior del enunciado y nada más; la otra, sólo con lo que enseñan las lecturas. Los resultados principales coincidieron. Ninguna persona experta la revisó. Lo que se corrigió después no lo leyó nadie más: el ½ de la energía y «sin nada más que el campo y su peso», en el enunciado; la pista 4; dónde queda el equilibrio con el menor campo que alcanza; y la cuenta del hierro saturado.'
+criteria:
+  - description: la condición con $B$ por su derivada, no con el campo solo
+  - description: la razón por la que el tamaño no importa
+  - description: los dos equilibrios encontrados antes de decidir cuál sirve
+  - description: la estabilidad mirada también hacia el costado
+  - description: el argumento del hierro hecho con el cuadrado del campo, y dicho por qué no sirve usar Laplace directo sobre él
+  - description: 'Para la estimación sirve cualquier valor entre 5 y 30 T. Si tomaste la fuerza sin el ½ de la energía, está bien: es la fuerza. Si pusiste la energía sin el ½, te da una condición de equilibrio con el doble: comparala con la del punto 2.'
+frequentMistakes:
+  - Buscar el lugar donde el campo es más fuerte.
+  - Creer que el imán la «atrae» desde arriba.
+  - Conformarse con la estabilidad vertical.
+  - Decir que Laplace prohíbe flotar a la rana.
+  - Tomar $\chi$ como si el agua fuera un imán permanente.
+further:
+  question: ¿Se podría hacer flotar a una persona? Agrandá el imán diez veces, sin cambiarle la forma. ¿Cuánto campo haría falta?
+  answer: |-
+    La condición es sobre $B\,dB/dz$, y la misma forma diez veces más grande pide $\sqrt{10}$ veces más campo: **unos 45 T** en un hueco de dos metros. Los imanes que llegan a eso en forma continua tienen un hueco de pocos centímetros. No lo prohíbe la física del equilibrio: lo prohíbe, por ahora, la potencia.
+
+    **Después del problema.** **La rana, por otra mano:** Kirk McDonald, [*Diamagnetic Levitation*](https://kirkmcd.princeton.edu/examples/diamagnetic.pdf), págs. 1 a 7. Llega a la misma ventana. *Antes de compararte:* en varias ecuaciones falta el volumen del cuerpo, y en la página 6 dice que a veces hay dos equilibrios estables; hay uno, como dice él mismo en la 5.
+reviews:
+  - reviewer: Agente revisor de los problemas de la etapa 3
+    reviewedOn: "2026-12-25"
+    note: 'Fijó su respuesta antes de abrir el plan. No es una persona experta y no abrió los libros. El encargo ya le había dicho dónde dudaba quien escribió los problemas: en eso confirma, no lo encontró a ciegas. Leyó una versión anterior del enunciado.'
+  - reviewer: Agente que hizo de estudiante, fases 6 a 9
+    reviewedOn: "2026-12-25"
+    note: Lo resolvió por el camino gratis, sólo con lo que enseñan las lecturas, y fijó sus respuestas antes de abrir la solución. Los resultados principales coincidieron. No es una persona experta, y no volvió a leer lo que se corrigió después.
+verification:
+  status: unverified
+  note: 'El experimento es el de Berry y Geim, con un imán de unos 16 T, de memoria. La susceptibilidad del agua es la de tablas, también de memoria. La forma del campo es una simplificación: el imán real no es un solo anillo. Lo que hace falta de cada lectura se siguió por el camino gratis, con los textos abiertos: está en docs/curriculum/physics-mathematics/stages/03-reading-plan-notes.md. De Marsden–Tromba, Halliday y Simmons nadie comprobó qué pasos muestran.'

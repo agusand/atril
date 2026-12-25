@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.gauss-law
+type: reading
+title: Ley de Gauss
+objectives:
+  - Elegir la superficie que hace fácil la ley de Gauss para una esfera, un cilindro y un plano.
+  - Decir por qué dentro de un conductor en equilibrio no hay campo.
+motivation: Cuánto se puede saber sólo por simetría. Acá se cobra la fase 1.
+instructions: '**Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 4.1 a 4.4, 4.7 y 4.8.4: ley de Gauss, conductores, 26 páginas.'
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch27]
+    note: 27. Hacelo antes que el 28.
+    attention:
+      - note: La ley de Gauss vale siempre, pero sirve para calcular en pocos casos. Buscá qué tienen en común.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch04-s1, ch04-s2, ch04-s3, ch04-s4, ch04-s7, ch04-s8-4]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

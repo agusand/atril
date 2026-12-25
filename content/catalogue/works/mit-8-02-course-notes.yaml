@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=../../../packages/academic-content/schemas/work.schema.json
+format: 1
+kind: work
+id: mit-8-02-course-notes
+type: course
+title: 'Physics II: Electricity and Magnetism, notas del curso 8.02'
+authors: [Liao, Dourmashkin, Belcher]
+editions:
+  - id: mit-2007
+    designation: Texto del curso de 2007
+    language: en
+    year: 2007
+    url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/8_02_s_07_coursetextbook_pdf/
+    access:
+      cost: free
+      terms: CC BY-NC-SA 4.0, la licencia de OpenCourseWare
+    note: |-
+      Son las notas del curso 8.02 del MIT. Se bajan gratis, en inglés, en un solo PDF. Es de primer curso y paciente: cada capítulo trae una lista de pasos para encarar un problema. Uno de sus autores es Dourmashkin, el de la etapa 1.
+
+      **Cada capítulo numera sus páginas de nuevo.** En el PDF, empiezan en estas hojas: el 2, en la 50; el 3, en la 93; el 4, en la 123; el 5, en la 163; el 6, en la 208; el 7, en la 226; el 8, en la 254; el 9, en la 283; el 10, en la 351; el 11, en la 384; el 13, en la 478.
+
+      **Las letras.** El potencial eléctrico es $V$; en Tong y en los problemas, $\phi$. La constante dieléctrica es $\kappa_e$; en los problemas, $\varepsilon_r$. El momento de un dipolo magnético es $\mu$; en Tong y en los problemas, $\mathbf m$. No es la permeabilidad, que también se escribe $\mu$.
+    contents:
+      - id: ch02
+        type: chapter
+        number: '2'
+        parts:
+          - { id: ch02-s1, type: section, number: '2.1' }
+          - { id: ch02-s2, type: section, number: '2.2' }
+          - { id: ch02-s3, type: section, number: '2.3' }
+          - { id: ch02-s4, type: section, number: '2.4' }
+          - { id: ch02-s5, type: section, number: '2.5' }
+          - { id: ch02-s6, type: section, number: '2.6' }
+          - { id: ch02-s7, type: section, number: '2.7' }
+          - { id: ch02-s8, type: section, number: '2.8' }
+          - { id: ch02-s9, type: section, number: '2.9' }
+          - { id: ch02-s10, type: section, number: '2.10' }
+          - { id: ch02-s12, type: section, number: '2.12' }
+      - id: ch03
+        type: chapter
+        number: '3'
+        parts:
+          - { id: ch03-s1, type: section, number: '3.1' }
+          - { id: ch03-s2, type: section, number: '3.2' }
+          - { id: ch03-s3, type: section, number: '3.3' }
+          - { id: ch03-s4, type: section, number: '3.4' }
+          - { id: ch03-s5, type: section, number: '3.5' }
+          - { id: ch03-s7, type: section, number: '3.7' }
+      - id: ch04
+        type: chapter
+        number: '4'
+        parts:
+          - { id: ch04-s1, type: section, number: '4.1' }
+          - { id: ch04-s2, type: section, number: '4.2' }
+          - { id: ch04-s3, type: section, number: '4.3' }
+          - { id: ch04-s4, type: section, number: '4.4' }
+          - { id: ch04-s7, type: section, number: '4.7' }
+          - { id: ch04-s8-4, type: section, number: '4.8.4' }
+      - id: ch05
+        type: chapter
+        number: '5'
+        parts:
+          - { id: ch05-s1, type: section, number: '5.1' }
+          - { id: ch05-s2, type: section, number: '5.2' }
+          - { id: ch05-s4, type: section, number: '5.4' }
+          - { id: ch05-s5, type: section, number: '5.5' }
+          - { id: ch05-s10-3, type: section, number: '5.10.3' }
+      - id: ch06
+        type: chapter
+        number: '6'
+        parts:
+          - { id: ch06-s1, type: section, number: '6.1' }
+          - { id: ch06-s2, type: section, number: '6.2' }
+          - { id: ch06-s3, type: section, number: '6.3' }
+      - id: ch07
+        type: chapter
+        number: '7'
+        parts:
+          - { id: ch07-s1, type: section, number: '7.1' }
+          - { id: ch07-s2, type: section, number: '7.2' }
+          - { id: ch07-s3, type: section, number: '7.3' }
+          - { id: ch07-s4, type: section, number: '7.4' }
+          - { id: ch07-s6, type: section, number: '7.6' }
+      - id: ch08
+        type: chapter
+        number: '8'
+        parts:
+          - { id: ch08-s1, type: section, number: '8.1' }
+          - { id: ch08-s2, type: section, number: '8.2' }
+          - { id: ch08-s3, type: section, number: '8.3' }
+          - { id: ch08-s4, type: section, number: '8.4' }
+          - { id: ch08-s4-1, type: section, number: '8.4.1' }
+          - { id: ch08-s5, type: section, number: '8.5' }
+      - id: ch09
+        type: chapter
+        number: '9'
+        parts:
+          - { id: ch09-ex2, type: other, number: 'ejemplo 9.2' }
+          - { id: ch09-s1, type: section, number: '9.1' }
+          - { id: ch09-s2, type: section, number: '9.2' }
+          - { id: ch09-s3, type: section, number: '9.3' }
+          - { id: ch09-s4, type: section, number: '9.4' }
+          - { id: ch09-s5, type: section, number: '9.5' }
+          - { id: ch09-s6, type: section, number: '9.6' }
+      - id: ch10
+        type: chapter
+        number: '10'
+        parts:
+          - { id: ch10-s1, type: section, number: '10.1' }
+          - { id: ch10-s2, type: section, number: '10.2' }
+          - { id: ch10-s3, type: section, number: '10.3' }
+          - { id: ch10-s8, type: section, number: '10.8' }
+      - id: ch11
+        type: chapter
+        number: '11'
+        parts:
+          - { id: ch11-s2, type: section, number: '11.2' }
+          - { id: ch11-s3, type: section, number: '11.3' }
+          - { id: ch11-s5, type: section, number: '11.5' }
+      - id: ch13
+        type: chapter
+        number: '13'
+        parts:
+          - { id: ch13-s1, type: section, number: '13.1' }
+          - { id: ch13-s2, type: section, number: '13.2' }
+          - { id: ch13-s3, type: section, number: '13.3' }
+          - { id: ch13-s4, type: section, number: '13.4' }
+          - { id: ch13-s6, type: section, number: '13.6' }
+    errata:
+      - parts: [ch05-s5]
+        correction: '**Ecuaciones (5.5.7) a (5.5.12).** Que el campo adentro sea $E_0/\kappa_e$ vale para una lámina plana que llena el condensador. En una esfera, no.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del curso de 2007
+              url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf
+              locator: Ecuaciones (5.5.7) a (5.5.12)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch09-s5]
+        pages: { from: 305, to: 305 }
+        says: Solved Problem 2.13.6
+        correction: '**Después de (9.5.4).** El problema resuelto sobre el dipolo es el 2.13.4.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del curso de 2007
+              url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf
+              locator: Después de (9.5.4)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch09-s6]
+        says: Eq. (10.7.7) y equation (8-5)
+        correction: '**9.6.2 y 9.6.3.** No existen. Son la (9.6.7) y la (9.6.11).'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del curso de 2007
+              url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf
+              locator: 9.6.2 y 9.6.3
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch13-s1]
+        pages: { from: 479, to: 479 }
+        correction: '**Ecuación (13.1.5).** La integral es sobre una superficie abierta: no lleva círculo.'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del curso de 2007
+              url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf
+              locator: Ecuación (13.1.5)
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+      - parts: [ch13-s4]
+        says: Eqs. (13.4.4) and (13.4.8)
+        correction: '**Las citas de 13.4.** Las dos veces, son la (13.4.5) y la (13.4.9).'
+        verification:
+          status: verified
+          checkedOn: "2026-12-25"
+          sources:
+            - citation: PDF del curso de 2007
+              url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf
+              locator: Las citas de 13.4
+          note: Una IA lo vio en el texto al armar el plan. Nadie más lo revisó.
+    contentsVerification:
+      status: verified
+      checkedOn: "2026-12-25"
+      sources:
+        - citation: PDF del curso de 2007
+          url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/8_02_s_07_coursetextbook.pdf
+      note: El índice y los números. Qué se leyó por dentro está en docs/curriculum/physics-mathematics/chapters/mit-8-02-course-notes.md. La licencia es la general del sitio.

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.heat-kernel
+type: reading
+title: Un golpe de calor que se desparrama
+objectives:
+  - Decir cómo se ensancha un golpe de calor con el tiempo.
+  - Decir hasta dónde llega una temperatura que oscila, según el ritmo.
+motivation: Un golpe de calor que se desparrama, y un borde que oscila.
+instructions: '**Si querés uno más** (1 a 2 horas): un golpe que se difunde y se mueve. El enunciado del curso manda a un libro que no hace falta. Es éste: en una barra sin fin, $u_t=k\,u_{xx}+c\,u_x$, con $u(x,0)=f(x)$. (a) Encontrá $u$ con la transformada de Fourier. (b) Dibujala en varios tiempos si $f$ es una delta. [MIT 18.303, dominios infinitos](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probinf-1/), n.º 1, **sólo (a) y (b)** · [solución](https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probinfsolns-1/), págs. 1 a 3. La parte (c) no: su solución está mal planteada. Usa $e^{+i\omega x}$ y pone el $1/2\pi$ en la transformada; Skinner usa $e^{-ikx}$ y lo pone en la vuelta.'
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch04-s1, ch04-s5, ch10-s1]
+    note: 4.1, 4.5 y 10.1. Son 8 páginas.
+    skippable:
+      - parts: [ch04-s2-1]
+        note: Es para después del problema.
+      - note: La 10.1.1 y la 10.1.2.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.

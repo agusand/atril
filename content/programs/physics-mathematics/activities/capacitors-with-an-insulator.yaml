@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: physics.capacitors-with-an-insulator
+type: reading
+title: Condensadores con un aislante adentro
+objectives:
+  - Decir qué pasa con la carga, el voltaje y el campo al meter un aislante, con la batería puesta y sin ella.
+motivation: 'Qué se mide: metés un aislante entre dos placas y entra más carga.'
+skipIf: podés decir qué cambia con la batería conectada y qué con la batería suelta.
+instructions: |-
+  **Cuál se probó.** El camino de 8.02: con él se resolvieron los dos problemas de la fase. De Halliday sólo se vio el índice. Lo que piden los problemas está casi todo en Tong, que es igual para los dos caminos.
+
+  **Si vas con Liao,** que son las notas del curso 8.02 del MIT, en lugar de Halliday leé 5.5, y el problema resuelto 5.10.3: aislantes, 12 páginas. En el 5.10.3 hay dos condensadores uno detrás del otro: la carga es la misma y los voltajes se suman.
+
+  **Si querés uno más** (1 hora): la batería, contando la energía. [Princeton Ph501, entrega 2](https://kirkmcd.princeton.edu/examples/ph501set2.pdf), n.º 7, hoja 9; solución, hoja 24. Escribe en unidades de Gauss, y el resultado no cambia.
+resources:
+  - edition: halliday-resnick-krane-physics-2/fifth-english
+    parts: [ch29-s6, ch30-s6]
+    note: 29-6 y 30-6.
+    attention:
+      - note: Con la energía de un condensador y lo que cambia al llenarlo, calculá la energía por metro cúbico de un condensador plano **lleno** de aislante. En 8.02 no está hecha. El segundo problema te da la fórmula general; con esta cuenta la vas a creer.
+  - edition: mit-8-02-course-notes/mit-2007
+    parts: [ch05-s5, ch05-s10-3]
+    role: alternative
+verification:
+  status: unverified
+  note: De Halliday–Resnick–Krane se vio el índice y nada más. Lo que hay que saber se escribió con el texto gratis abierto. Lo escribió una IA y ninguna persona experta lo revisó.

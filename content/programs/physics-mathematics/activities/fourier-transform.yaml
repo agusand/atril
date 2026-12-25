@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../packages/academic-content/schemas/activity.schema.json
+format: 1
+kind: activity
+id: math.fourier-transform
+type: reading
+title: La transformada de Fourier, y los sistemas lineales
+objectives:
+  - Decir qué le pasa a la transformada cuando la función se afina.
+  - Decir qué hace un sistema lineal con cada frecuencia.
+motivation: Qué queda de las series cuando no hay bordes ni períodos.
+resources:
+  - edition: skinner-mathematical-methods/online
+    parts: [ch08-s1, ch08-s2, ch08-s3-1, ch08-s4]
+    note: 8.1 y 8.2, 8.3.1 y 8.4. Son 11 páginas.
+    attention:
+      - parts: [ch08-s1]
+        note: Hacé la transformada de un pulso cada vez más corto. Necesita cada vez más frecuencias. Ya lo habías visto en la etapa 1, en los grupos de ondas.
+      - parts: [ch08-s4]
+        note: De 8.4.1 alcanza con la idea.
+verification:
+  status: unverified
+  note: Se leyeron las secciones que se piden. Lo escribió una IA y ninguna persona experta lo revisó.
