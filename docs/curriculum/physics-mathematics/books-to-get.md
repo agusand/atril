@@ -111,7 +111,7 @@ Lo publican sus autores o su editorial. **No hace falta bajar nada antes:** cada
 
 | Etapa | Texto | Dónde |
 |---|---|---|
-| 2 | Cline, *Variational Principles in Classical Mechanics*. Es el hilo de la etapa, si no comprás Goldstein | [Universidad de Rochester](http://classicalmechanics.lib.rochester.edu/) |
+| 2 y 4 | Cline, *Variational Principles in Classical Mechanics*. Es el hilo de la 2, si no comprás Goldstein | [Universidad de Rochester](http://classicalmechanics.lib.rochester.edu/) |
 | 2, 4 y 5 | Tong, *Classical Dynamics* | [su sitio](https://davidtong.org/teaching/classical-dynamics/) |
 | 8 | Tong, *Dynamics and Relativity* | [su sitio](https://davidtong.org/teaching/dynamics-and-relativity/) |
 | 2 y 4 | Stewart, mecánica clásica | [MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/) |

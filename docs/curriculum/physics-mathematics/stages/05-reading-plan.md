@@ -36,7 +36,7 @@ Empezá por la [fase 1](#fase-1-el-calor-es-movimiento): un capítulo de Feynman
 
 | Fase | Lecturas | Qué vas a poder hacer | Problema de cierre (todos por escribir) |
 |---|---|---|---|
-| 1. El calor es movimiento | 7 | Pasar de moléculas que chocan a presión, temperatura y difusión, con números | El helio que se nos escapa |
+| 1. El calor es movimiento | 7 | Pasar de moléculas que chocan a presión, temperatura y difusión, con números | El hidrógeno que se nos escapa |
 | 2. Lo que el calor no puede hacer | 7 | Poner un límite a cualquier máquina sin saber cómo está hecha | Calentar una casa con el frío de afuera |
 | 3. La entropía | 6 | Decir qué procesos son imposibles y cuánto trabajo se desperdició | El iceberg que da energía |
 | 4. Elegir qué se deja fijo | 8 | Usar la función que conviene a cada situación y sacar de ella lo que no se puede medir | El caño de gas que se congela |
@@ -54,6 +54,7 @@ Empezá por la [fase 1](#fase-1-el-calor-es-movimiento): un capítulo de Feynman
 - **Si el calor te cansa, adelantá la fase 6.** No necesita nada de las anteriores.
 - **La fase 11 se puede mover.** Nada de esta etapa ni de la siguiente depende de ella. Podés dejarla para cuando tengas datos que mirar.
 - **Las fases 7, 9 y 10 son las más densas.** Las notas de Kardar son cortas y no repiten nada. Una por sesión está bien.
+- **«Lo que tenés que saber al terminar» se lee dos veces:** antes de empezar la fase, y al cerrarla, con el libro cerrado.
 - **Los ejercicios de los libros no son obligatorios.** Para eso está el problema que cierra cada fase: uno solo, en papel, como un parcial. Acá figura nada más que la idea.
 
 ## Tus ediciones
@@ -80,12 +81,19 @@ La etapa cuenta con varias variables y espacio de fases, de la etapa 2, y con Fo
 | ¿Qué cambia en una derivada parcial si en vez de $y$ dejás fijo $xy$? | Marsden–Tromba 2.3 y 2.5 |
 | ¿Cómo se busca un máximo cuando las variables están atadas? | Marsden–Tromba 3.4 |
 | ¿Cuánto da la integral de $e^{-x^2-y^2}$ en todo el plano? | Marsden–Tromba 6.2 |
-| ¿Cómo se pasa de una función de la velocidad a una del momento sin perder nada? | Goldstein 8.1, o Tong, *Classical Dynamics*, 4.1.1 |
+| ¿Cómo se pasa de una función de la velocidad a una del momento sin perder nada? | Goldstein 8.1, o Cline 8.2, el que hayas usado |
 | ¿Por qué 10 000 tiradas de una moneda no dan 5 000 caras justas? | Feynman I, 6 |
 
 La transformada de Fourier hace falta recién en la fase 7. El teorema de Liouville, en la 9, donde tiene su propia lectura.
 
 ## Fase 1. El calor es movimiento
+
+**Lo que tenés que saber al terminar**
+
+- Pasar de choques contra una pared a la presión y a la temperatura, y decir qué se supuso.
+- Decir qué fracción de las moléculas supera una energía dada, en equilibrio.
+- Estimar cuánto tarda algo en difundirse, y cómo cambia si la distancia se duplica.
+- Decidir con un número si un mecanismo alcanza para explicar lo que se ve.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -109,12 +117,19 @@ La transformada de Fourier hace falta recién en la fase 7. El teorema de Liouvi
 
 **Sears–Salinger 10.** Buscá si la viscosidad de un gas depende de su densidad. La respuesta sorprende. Guardala para la fase 9.
 
-### Problema 1. El helio que se nos escapa
+### Problema 1. El hidrógeno que se nos escapa
 
-**Por escribir.** Todo globo que se suelta pierde su helio para siempre: termina en el espacio. ¿Por qué la Tierra no retiene el helio y sí el oxígeno, y por qué la Luna no retiene nada?
-Junta la distribución de velocidades, el aire que se afina, el camino entre choques y la velocidad de escape de la etapa 1.
+**Por escribir.** A 500 km de altura ya casi no hay choques, y un átomo que va rápido para arriba no vuelve. ¿Cuánto hidrógeno pierde así la Tierra por segundo, y por qué el oxígeno se queda? Hacé después la misma cuenta con el helio y comparala con lo que de verdad se pierde: ¿alcanza?
+Junta la distribución de velocidades, el aire que se afina, el camino entre choques y la velocidad de escape de la etapa 1. La temperatura y cuántos átomos hay ahí arriba son datos.
 
 ## Fase 2. Lo que el calor no puede hacer
+
+**Lo que tenés que saber al terminar**
+
+- Distinguir lo que un cuerpo tiene de lo que recibe.
+- Demostrar que ninguna máquina entre dos temperaturas supera cierto límite, sin saber cómo está hecha.
+- Decir por qué un proceso lento puede no ser reversible.
+- Comparar dos maneras de calentar contando la energía desde el combustible.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -134,7 +149,7 @@ Junta la distribución de velocidades, el aire que se afina, el camino entre cho
 
 **Adkins 1.** Buscá la diferencia entre un proceso lento y uno reversible. ¿Se te ocurre uno lento que no se pueda deshacer?
 
-**Adkins 3.** En cada renglón, preguntate si lo que aparece depende sólo del estado o también del camino. Marcá los dos casos con signos distintos.
+**Adkins 3.** Fijate a quién le cuenta el trabajo: al que recibe el sistema o al que entrega. Anotalo, porque Sears y Salinger, en la fase 8, usa el signo contrario. En cada renglón, preguntate si lo que aparece depende sólo del estado o también del camino. Marcá los dos casos con signos distintos.
 
 **Feynman 44 y Adkins 4.5.** El argumento es siempre el mismo: si hubiera una máquina mejor, la usarías para hacer andar otra al revés. Contalo en voz alta sin fórmulas.
 
@@ -144,6 +159,13 @@ Junta la distribución de velocidades, el aire que se afina, el camino entre cho
 Junta la primera ley, el límite de Carnot en los dos sentidos y lo que pierde una máquina real.
 
 ## Fase 3. La entropía
+
+**Lo que tenés que saber al terminar**
+
+- Decir por qué el calor no es función del estado, y qué hay que hacerle para que lo sea.
+- Calcular el cambio de entropía de un proceso que no se puede deshacer.
+- Decir cuánto trabajo se perdió en un proceso, y respecto de qué entorno.
+- Desarmar una máquina que promete burlar la segunda ley.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -172,6 +194,13 @@ Junta la primera ley, el límite de Carnot en los dos sentidos y lo que pierde u
 Junta la entropía de un cuerpo que se agota, el trabajo máximo y la energía degradada.
 
 ## Fase 4. Elegir qué se deja fijo
+
+**Lo que tenés que saber al terminar**
+
+- Elegir qué función se hace mínima según lo que se mantiene fijo.
+- Reemplazar una derivada que no se puede medir por otra que sí.
+- Decidir qué se conserva cuando un gas pasa por una válvula, y qué si mueve una turbina sin pérdidas ni calor.
+- Decir qué efectos de un gas real no aparecen en uno ideal.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -203,6 +232,13 @@ Junta la entalpía, una relación de Maxwell y la diferencia entre un proceso qu
 
 ## Fase 5. Cuando algo se parte en dos
 
+**Lo que tenés que saber al terminar**
+
+- Decidir qué fase es la estable a una presión y una temperatura dadas.
+- Prever cómo cambia un punto de fusión o de ebullición con la presión, y de qué depende el signo.
+- Decir qué empuja a una sustancia a pasar de un lugar a otro.
+- Calcular el trabajo mínimo para separar una mezcla diluida, a temperatura fija.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 29 | Adkins | 10.1–10.4: equilibrio entre fases, ecuación de Clausius–Clapeyron | Por qué el agua hierve a menos temperatura en la montaña, con el número | No |
@@ -221,16 +257,23 @@ Junta la entalpía, una relación de Maxwell y la diferencia entre un proceso qu
 
 **Adkins 10.3.** El hielo flota. Buscá qué signo cambia por eso en la ecuación, y qué le pasa al hielo cuando lo apretás.
 
-**Kardar, nota 4.** Imaginá que una mitad le roba un poco de energía a la otra. Si eso hiciera crecer la entropía, no habría sustancia pareja. De ahí salen dos signos: anotá cuáles.
+**Kardar, nota 4.** Escribe para cualquier sistema: donde dice $J$, leé $-P$; donde dice $x$, el volumen. Cita fórmulas de notas que no leíste: la (I.48) es $E=TS+Jx+\mu N$, que vale para una sustancia pareja, y la (I.56), una relación de Maxwell. Tomá la primera como dada: $\mu$, el potencial químico, llega en la lectura 33. Después, imaginá que una mitad le roba un poco de energía a la otra. Si eso hiciera crecer la entropía, no habría sustancia pareja. De ahí salen dos signos: anotá cuáles.
 
 **Adkins 11.2.** Mezclar dos gases distintos sube la entropía. ¿Y si son el mismo gas? Dejá la duda escrita: se resuelve en la fase 8.
 
 ### Problema 5. Sacarle la sal al mar
 
-**Por escribir.** Hay tres maneras de separar el agua de la sal: hervirla, congelarla o empujarla a través de una membrana. ¿Cuánta energía hace falta, como mínimo, en cada una? ¿Y por qué las plantas reales gastan más?
+**Por escribir.** Hay tres maneras de separar el agua de la sal: hervirla, congelarla o empujarla a través de una membrana. ¿Cuánto trabajo hace falta, como mínimo, en cada una, si todo empieza y termina a la misma temperatura? ¿Y por qué las plantas reales gastan más?
 Junta el potencial químico, la ecuación de Clausius–Clapeyron y el trabajo mínimo de la fase 3.
 
 ## Fase 6. El azar, en serio
+
+**Lo que tenés que saber al terminar**
+
+- Actualizar una probabilidad con un dato, y decir qué supusiste antes de verlo.
+- Distinguir independientes de no correlacionados, con un ejemplo.
+- Calcular la esperanza de una suma aunque sus partes no sean independientes.
+- Decir qué cambia si elegiste qué mirar después de ver el resultado.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -254,10 +297,17 @@ Junta el potencial químico, la ecuación de Clausius–Clapeyron y el trabajo m
 
 ### Problema 6. La figurita que no sale
 
-**Por escribir.** Estás juntando un álbum y falta una sola figurita. Abriste cien paquetes más y nada. ¿Es mala suerte, o imprimieron menos de ésa? ¿Cuántos paquetes hacen falta para tener derecho a sospechar? ¿Y cambiar con amigos?
+**Por escribir.** Estás juntando un álbum y falta una sola figurita. Abriste cien paquetes más y nada. ¿Es mala suerte, o imprimieron la mitad de ésa que de las otras? ¿Cuántos paquetes hacen falta para tener derecho a sospechar? Ojo: esa figurita la elegiste después de ver cuál faltaba. ¿Cambia algo?
 Junta la independencia, la esperanza de una suma y la regla de Bayes.
 
 ## Fase 7. Muchos azares juntos
+
+**Lo que tenés que saber al terminar**
+
+- Decir cuándo una suma de muchos azares se parece a una campana, y dónde deja de parecerse.
+- Estimar cuántos datos hacen falta para ver un efecto dado, y cuántas falsas alarmas esperar si buscás en muchos lugares.
+- Decir qué mide la entropía de una distribución, sin hablar de calor.
+- Encontrar a dónde tiende un sistema que sólo recuerda su estado actual, y cuándo olvida el comienzo.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -279,10 +329,17 @@ Junta la independencia, la esperanza de una suma y la regla de Bayes.
 
 ### Problema 7. El planeta que tapa su estrella
 
-**Por escribir.** Un planeta pasa delante de su estrella y le tapa una diezmilésima de la luz. Con un telescopio que cuenta fotones, ¿cuánto hay que mirar para verlo? Y si mirás cien mil estrellas, ¿cuántos planetas falsos vas a encontrar?
+**Por escribir.** Un planeta pasa delante de su estrella y le tapa una diezmilésima de la luz. Con un telescopio que cuenta fotones, ¿cuánto hay que mirar para verlo? Y si mirás cien mil estrellas, y en cada una probás muchos períodos y momentos distintos, ¿cuántos planetas falsos vas a encontrar? Cuántas pruebas se hacen es un dato.
 Junta la distribución de Poisson, el teorema central del límite y lo que pasa lejos del centro de la campana.
 
 ## Fase 8. Contar estados
+
+**Lo que tenés que saber al terminar**
+
+- Nombrar la hipótesis de la que cuelga todo el método.
+- Obtener la energía media y sus fluctuaciones a partir de una sola suma.
+- Decir por qué hay que tratar como iguales a las partículas iguales.
+- Decidir quién ocupa un lugar cuando dos especies compiten por él.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -290,7 +347,7 @@ Junta la distribución de Poisson, el teorema central del límite y lo que pasa 
 | 49 | Tong (gratis) | *Física Estadística*, 1.1 y 1.2: sistema aislado, entropía, temperatura | Lo mismo para cualquier sistema. La temperatura sale de contar | No |
 | 50 | Tong (gratis) | 1.3, sistema a temperatura fija: función de partición, fluctuaciones, energía libre | Una sola suma contiene toda la termodinámica. Es el corazón de la fase | No |
 | 51 | Sears–Salinger | Cap. 12, aplicaciones a los gases | El gas ideal, las velocidades y las capacidades caloríficas, con esa herramienta | Los casos que reconozcas, sí |
-| 52 | Tong (gratis) | 2.1 y 2.2.1–2.2.3: función de partición clásica, gas ideal, paradoja de Gibbs | Del conteo a la integral en el espacio de fases. Se resuelve la duda de Adkins 11.2 | No |
+| 52 | Tong (gratis) | 2.1 y 2.2.1–2.2.3: función de partición clásica, gas ideal, paradoja de Gibbs | Del conteo a la integral en el espacio de fases. Se resuelve la duda de Adkins 11.2 | No. **La 2.1.1 se saltea:** usa cuántica, y vuelve en la etapa 6 |
 | 53 | Tong (gratis) | 2.3 y 2.4: distribución de Maxwell, gas de dos átomos | Las velocidades de Feynman 40, deducidas. Y el primer lugar donde la teoría clásica falla | No |
 | 54 | Tong (gratis) | 1.4 y 2.2.4: potencial químico, sistema que intercambia partículas | Cuando no sabés cuántas partículas hay | No |
 
@@ -299,6 +356,8 @@ Junta la distribución de Poisson, el teorema central del límite y lo que pasa 
 **Sin Sears y Salinger.** Las lecturas de Tong alcanzan. Se pierden los ejemplos contados a mano.
 
 ### Qué buscar
+
+**Sears–Salinger 11.** Ojo con el signo del trabajo: compará su primera ley con la de Adkins 3 antes de usar una fórmula de los dos.
 
 **Tong 1.2.** Tong habla de estados cuánticos desde la primera página. Si todavía no los viste, leé «una de las configuraciones posibles»: no usa nada más. Buscá la única hipótesis de todo el edificio, la de los estados igual de probables.
 
@@ -313,9 +372,16 @@ Junta un sistema que intercambia partículas, el potencial químico de un gas id
 
 ## Fase 9. La flecha del tiempo
 
+**Lo que tenés que saber al terminar**
+
+- Decir por qué las leyes de la mecánica, solas, no dan una dirección al tiempo.
+- Señalar en qué paso de la ecuación de Boltzmann entra la irreversibilidad.
+- Explicar cómo conviven la recurrencia y la segunda ley.
+- Decidir cuándo un gas deja de portarse como un fluido.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 55 | Tong (gratis) | [*Classical Dynamics*](https://davidtong.org/teaching/classical-dynamics/), 4.2: teorema de Liouville, recurrencia de Poincaré. En inglés | El volumen en el espacio de fases no cambia. Y si esperás lo suficiente, todo vuelve | El teorema, sí, si lo recordás de Goldstein 9.9. La recurrencia, no |
+| 55 | Tong (gratis) | [*Classical Dynamics*](https://davidtong.org/teaching/classical-dynamics/), 4.2: teorema de Liouville, recurrencia de Poincaré. En inglés | El volumen en el espacio de fases no cambia. Y si esperás lo suficiente, todo vuelve | El teorema, sí, si lo recordás de la etapa 2. La recurrencia, 4.2.3, no |
 | 56 | Kardar (gratis) | Notas, 7: definiciones, teorema de Liouville | Qué quiere decir equilibrio para una nube de sistemas. Muestra hasta dónde se justifica la hipótesis de la fase 8 | No |
 | 57 | Kardar (gratis) | Notas, 8: la jerarquía BBGKY | Para saber qué hace una molécula hay que saber qué hacen dos; para dos, tres. No se cierra nunca | Los cálculos, sí. Quedate con el problema |
 | 58 | Kardar (gratis) | Notas, 8: la ecuación de Boltzmann | Dónde se corta la cadena, y qué se supone para cortarla. Es el corazón de la fase | No |
@@ -340,6 +406,13 @@ Junta la conducción del calor en un gas, el camino entre choques y el momento e
 
 ## Fase 10. Cuando las moléculas se atraen
 
+**Lo que tenés que saber al terminar**
+
+- Decir qué parte de la fuerza entre moléculas sube la presión y cuál la baja.
+- Señalar qué predice mal la ecuación de van der Waals, y cómo se corrige.
+- Distinguir un estado estable, uno que dura sin serlo y uno imposible.
+- Decir qué tienen en común sustancias distintas cerca del punto crítico.
+
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 62 | Tong (gratis) | *Física Estadística*, 2.5.1 y 2.5.2: segundo coeficiente del virial, ecuación de van der Waals | De la fuerza entre dos moléculas a la primera corrección del gas ideal | No |
@@ -353,7 +426,7 @@ Junta la conducción del calor en un gas, el camino entre choques y el momento e
 
 ### Qué buscar
 
-**Tong 2.5.2.** Hay dos números, $a$ y $b$. Decí cuál viene de que las moléculas se atraen y cuál de que ocupan lugar, y por qué uno resta y el otro no. La palabra «virial» es la de Goldstein 3.4: las fuerzas entre moléculas, promediadas, corrigen la presión.
+**Tong 2.5.2.** Hay dos números, $a$ y $b$. Decí cuál viene de que las moléculas se atraen y cuál de que ocupan lugar, y por qué uno resta y el otro no. La palabra «virial» es la de la etapa 2 (Goldstein 3.4 o Cline 2.11): las fuerzas entre moléculas, promediadas, corrigen la presión.
 
 **Tong 5.1.1.** Buscá los estados que no son los mejores pero tampoco son imposibles: agua que tendría que hervir y no hierve. El problema se apoya en ellos.
 
@@ -361,12 +434,20 @@ Junta la conducción del calor en un gas, el camino entre choques y el momento e
 
 ### Problema 10. El árbol más alto posible
 
-**Por escribir.** Una bomba no puede chupar agua desde más de diez metros, y hay árboles de más de cien. El agua sube tironeada, con presión negativa, y no se corta. ¿Cuánto tirón aguanta un líquido, y qué altura permite eso?
-Junta la atracción entre moléculas, la ecuación de van der Waals y los estados que duran sin ser los más estables.
+**Por escribir.** Una bomba no puede chupar agua desde más de diez metros, y hay árboles de más de cien. El agua sube tironeada, con presión negativa, y no se corta. ¿Cuánto tirón aguanta un líquido, y qué altura permitiría eso? Da muchísimo más que cualquier árbol. Entonces, ¿qué lo frena?
+Junta la atracción entre moléculas, la ecuación de van der Waals, los estados que duran sin ser los más estables y la tensión superficial en un conducto fino.
 
 ## Fase 11. Leer datos
 
 Todas las lecturas son de Orloff y Kamrin, gratis. El número es el de la clase; buscá donde dice *Reading*.
+
+**Lo que tenés que saber al terminar**
+
+- Decir la diferencia entre la probabilidad de los datos y la de la hipótesis.
+- Dar un resultado con su intervalo, y decir qué afirma ese intervalo.
+- Decidir de antemano qué resultado te haría cambiar de idea.
+- Decir qué no dice un valor p.
+- Distinguir un error que se achica con más datos de uno que no.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|

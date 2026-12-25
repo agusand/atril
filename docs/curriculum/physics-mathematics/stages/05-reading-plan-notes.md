@@ -4,9 +4,23 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-4-5.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
+- **«Lo que tenés que saber al terminar»** (S24) parte de la propuesta del informe, con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos.
 - **Los once problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E05 y conocimiento general. No se releyeron los libros. De los textos gratis se miraron por dentro sólo los lugares que dice la tabla de abajo.
+
+## Qué se hizo con la revisión
+
+Ninguna lectura cambió de número ni de lugar.
+
+| Fila | Qué se hizo |
+|---|---|
+| 6, Tong 2.1.1 | Confirmado: usa operadores, bras y kets. Se saltea |
+| 7, Kardar, nota 4 | Confirmado. El plan da el diccionario y dice qué son las fórmulas (I.48) y (I.56) |
+| 8, el signo del trabajo | Aviso en las fases 2 y 8. Qué convención usa cada libro es de memoria: el plan pide mirarlo |
+| 11, Goldstein sin Goldstein | Al lado van Cline 8.2 y 2.11, o se nombra la etapa 2 |
+
+**De la propuesta de puntos** se precisaron tres: la turbina sin pérdidas, el trabajo mínimo a temperatura fija y las falsas alarmas, que pide el problema 7.
 
 ## Los libros que ya están mandan
 
@@ -80,16 +94,28 @@ S20 pide leer primero con los libros propios. Se volvió a juzgar cada libro de 
 
 ## Para quien escriba los problemas
 
-- **1, el helio.** El escape térmico no explica todo el helio que se va de la Tierra: intervienen procesos con iones. Hay que decirlo, o pedir sólo la comparación entre gases.
+- **1, el hidrógeno.** La idea anterior era falsa: el helio se pierde, pero no por ir rápido. Se rehízo con la fórmula de Jeans, 500 km de altura y las densidades de la [atmósfera estándar de 1976](https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf), tabla VIII: $3{,}2\times10^{12}$ átomos de helio, $8{,}0\times10^{10}$ de hidrógeno y $1{,}8\times10^{13}$ de oxígeno por metro cúbico.
+
+| Temperatura arriba | Hidrógeno que se va | Tiempo en vaciar el helio |
+|---|---|---|
+| 1000 K | 0,6 kg/s | $8\times10^{11}$ años |
+| 1500 K | 6 kg/s | $8\times10^{7}$ años |
+| 2000 K | 17 kg/s | $9\times10^{5}$ años |
+
+  Las tres filas dejan fijas las densidades de arriba, que en verdad cambian con la temperatura: sirven para ver cuánto pesan los picos. El oxígeno no se va en ningún caso.
+
+  Para comparar: [Catling y Zahnle](https://faculty.washington.edu/dcatling/Catling2009_SciAm.pdf) dan unos 1000 K, 3 kg/s de hidrógeno, del que este mecanismo explica entre un 10 y un 40 %, y 50 g/s de helio. A ese ritmo el helio del aire duraría unos 2 millones de años. Sale casi todo como iones, por los polos. El total de helio usa 5,24 partes por millón, de memoria.
+
+  **La Luna no va en el problema.** Con 390 K en el suelo, el oxígeno molecular queda ahí tan atado como el helio acá a 1000 K: que no tenga aire no se explica con esta cuenta.
 - **2, la casa.** Dar los rendimientos reales de una usina y de un equipo.
 - **3, el iceberg.** El mar se toma como depósito a temperatura fija. Decir si se cuenta el trabajo de mezclar agua dulce y salada: es el problema 5.
 - **4, el gas.** Hace falta un dato del gas real, por ejemplo el segundo coeficiente del virial, que se deduce en la fase 10. Mostrar que un gas ideal no se enfría.
-- **5, la sal.** Las tres maneras, hechas sin pérdidas, tienen que dar lo mismo a la misma temperatura. Es el corazón del problema.
-- **6, la figurita.** El álbum completo es un ejemplo clásico de los libros de probabilidad. Lo propio es la sospecha y cómo cambia con cada paquete.
-- **7, el planeta.** Una estrella real también titila por su cuenta. Decir que se supone quieta.
+- **5, la sal.** Las tres maneras, hechas sin pérdidas, tienen que dar lo mismo a la misma temperatura. Es el corazón del problema. Preguntar por el trabajo, no por la «energía» de cada método.
+- **6, la figurita.** El álbum completo es un ejemplo clásico de los libros de probabilidad. Lo propio es la sospecha y cómo cambia con cada paquete. La figurita que falta se eligió después de mirar: hay que contarlo. Dar cuántas menos se habrían impreso. El cambio con amigos salió: es otro problema.
+- **7, el planeta.** Decir cuántas veces se busca en cada estrella: sin eso no se pueden contar los falsos. Una estrella real también titila por su cuenta. Decir que se supone quieta.
 - **8, el monóxido.** La hemoglobina tiene cuatro lugares que cooperan. Empezar con lugares independientes y decir qué falta.
 - **9, el termo.** A baja presión falta un dato: cuánta energía deja una molécula en la pared. Sumar la radiación entre las paredes, que Adkins 8.9 permite estimar.
-- **10, el árbol.** Van der Waals describe mal el agua. Da un orden de magnitud del tirón máximo; en un árbol real mandan las burbujas y los conductos.
+- **10, el árbol.** Van der Waals describe mal el agua. Se rehízo la cuenta: a 300 K el tirón máximo da unos −100 MPa, que sostendrían unos 10 km de agua. La pregunta es qué frena al árbol: las burbujas que entran por los conductos. Dar su radio y usar la tensión superficial, $2\gamma/r$, de Adkins 8.6.
 - **11, el polvo.** Hacen falta datos: reales, con su fuente, o inventados y dichos como tales.
 
 ## Dónde el plan se aparta de E05
@@ -117,7 +143,7 @@ S20 pide leer primero con los libros propios. Se volvió a juzgar cada libro de 
 
 ## Dependencias con otras etapas
 
-- **La etapa 2 deja** Legendre y Liouville, con o sin Goldstein. El plan nombra las dos fuentes. Su lectura del virial, Goldstein 3.4, se retoma en una pista de la fase 10; sin Goldstein, esa pista pierde el apoyo.
+- **La etapa 2 deja** Legendre y Liouville, con o sin Goldstein. El plan nombra las dos fuentes. Su lectura del virial, Goldstein 3.4, se retoma en una pista de la fase 10; sin Goldstein está en Cline 2.11.
 - **La etapa 3 deja** la transformada de Fourier, que usan las notas 5 y 6 de Kardar. Lo dice por tema.
 - **La etapa 4 pedía** comparar el volumen que se achica con el que se conserva: está en la fase 9.
 - **La difusión se lee sin Olver 8.1.** La campana que se ensancha sale del teorema central del límite. Skinner 4.2.1 queda como consulta.

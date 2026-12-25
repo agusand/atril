@@ -378,7 +378,7 @@ Junta la acción de una trayectoria clásica, la suma de amplitudes y la fase es
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 65 | Zwiebach I | Clases 20 y 21: tres dimensiones, momento angular, ecuación radial | Un problema de tres variables se reduce a uno de una, como en Kepler | No |
-| 66 | Simmons | § 29 y 30, puntos singulares regulares; § 44, el comienzo, otra vez | Series donde la ecuación se rompe en un punto. Ahora podés deducir los polinomios de Legendre que la etapa 3 te hizo aceptar | Sí, si aceptás las dos series que siguen |
+| 66 | Simmons | § 29 y 30, puntos singulares regulares; § 44, el comienzo | Series donde la ecuación se rompe en un punto. Los polinomios de Legendre, que en la etapa 3 sacaste con Skinner, vistos ahora desde ahí | Sí, si aceptás las dos series que siguen |
 | 67 | Zwiebach II | Cap. 9, secciones 1 y 2: teoría algebraica del momento angular | Sólo con conmutadores: el momento angular viene en escalones de enteros o de medios. Es el corazón de la fase | No |
 | 68 | Zwiebach II | Cap. 9, secciones 3 a 5: armónicos esféricos, partícula libre, pozo esférico | Por qué el giro de un cuerpo en el espacio usa sólo los enteros | La 5, sí |
 | 69 | Zwiebach I | Clase 22: el átomo de hidrógeno | El espectro. Se corta una serie, como en el oscilador | No |
