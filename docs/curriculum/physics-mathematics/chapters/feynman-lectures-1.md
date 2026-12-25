@@ -134,7 +134,7 @@ Una reseña confirma **el pasaje que cita**, no el capítulo entero. Lo demás d
 - $\tfrac12kx^2$ del resorte: **nombrado** en una lista (*memoria*).
 - Fuerza como derivada parcial del potencial: **trabajado** (*memoria*).
 
-**Da por sabido.** Derivadas parciales. Por eso el plan pone Apostol 4.22 antes.
+**Da por sabido.** Derivadas parciales, en la última sección. En el plan llegan después, en la fase 13: por eso avisa que ahí se siga de largo.
 
 ### 18. Rotación en dos dimensiones (12 págs.)
 
@@ -337,20 +337,9 @@ Una reseña confirma **el pasaje que cita**, no el capítulo entero. Lo demás d
 
 ## Lo que queda abierto
 
-**Capítulos con nada mejor que índice y memoria:** 3, 5, 8, 17, 21, 25 y 49. De esos importan el 5, el 8, el 17 y el 21, porque hay problemas que se apoyan en ellos.
+**Capítulos con nada mejor que índice y memoria:** 3, 5, 8, 17, 21, 25 y 49. En el plan sólo el 5 es obligatorio, y su problema no se apoya en él solo.
 
-**Donde la etapa 1 pide algo que la ficha no sostiene:**
-
-| Problema | Qué pide | Qué dicen las fichas |
-|---|---|---|
-| 1, el agua | Joules, watts, energía por gramo y por metro cuadrado, calor que enfría | El 1 cuenta sin cuentas. El 4 calcula, pero con pesos, alturas y libras. Joule y watt llegan recién en el 13, y de memoria |
-| 2, el fogón | $\sqrt N$ para cuentas raras; margen de una diferencia; edad con logaritmos | El 6 sólo hace la moneda justa, con $\tfrac12\sqrt N$. El 5 cuenta la vida media sin fórmula. La fórmula y la cuenta están en Simmons § 4 |
-| 3, la Luna | Aceleración en un círculo | La muestra el 11-6, **después** del problema. El 7-4 llega a algo parecido con la caída de la Luna (*memoria*) |
-| 4, la sonda | $\tfrac12mv^2$ con vectores y en joules | El 4-3 la cuenta en una página. El 13 la usa, una fase después |
-| 5, el escalador | Energía de un resorte; soga que roza en una curva | $\tfrac12kx^2$ se nombra en el 14. La soga, en ningún capítulo: está en un ejercicio de Simmons, al final del capítulo 1 |
-| 6, el viaje | Una nave que siempre acelera; rapidez que se suma | Ningún capítulo. Hay que armarlo con 16-3 y Apostol 6.18 |
-| 7, la Luna que se aleja | Torque de marea, potencia perdida | El 7 cuenta las mareas; el 18 da el momento angular. La unión la hace quien resuelve |
-| 8, el reloj | Período con amplitud; empujón fuera de tiempo | Ningún capítulo de Feynman. Ver King 1.3.4 y Simmons § 5 |
+Qué sostiene cada cierre de la etapa 1: [la prueba de los cierres](../stages/01-reading-plan-notes.md#la-prueba-de-los-cierres).
 
 **Qué mirar para cerrar las dudas** (con el libro, o en el sitio gratis de Caltech):
 1. 4-3 y 4-4: ¿aparece algún joule, watt o caloría? ¿Hay un ejemplo con velocidad?

@@ -15,7 +15,7 @@ El hilo de ondas es [King](king-vibrations-and-waves.md). De Georgi se suman cua
 
 ### 3.3.3. Dos osciladores cualesquiera (págs. 75–76, página y media) — *abierto*
 Dos masas y resortes **distintos**: da las dos frecuencias en una fórmula, (3.96), y cuánto se mueve cada masa en cada modo. **Trabajado**, en letras. De la fórmula se ve que las dos frecuencias no pueden coincidir mientras haya unión; el libro no lo comenta.
-**Es el paso que le falta al problema 10**, el del afinador: King sólo consta con osciladores iguales. **Da por sabido** escribir dos ecuaciones como matriz y pedir que el determinante sea cero (3.2–3.3.1, 12 págs.); con King 4 se puede llegar a la misma fórmula eliminando una incógnita.
+**Lo usa el problema 12**, el de las dos masas distintas: King sólo consta con osciladores iguales. **Da por sabido** escribir dos ecuaciones como matriz y pedir que el determinante sea cero (3.2–3.3.1, 12 págs.); con King 4 se puede llegar a la misma fórmula eliminando una incógnita.
 
 ### 4.1. Simetrías (págs. 93–104, 11 págs.) — *abierto*
 - Dos péndulos iguales con un resorte: halla los modos **sin resolver ecuaciones**, sólo porque el sistema es igual visto en un espejo. **Trabajado**.
@@ -37,7 +37,7 @@ Una fila infinita de péndulos: cada modo es $e^{ikx}$, y las paredes se agregan
 
 ### 8.2. Fuerza, potencia e impedancia (págs. 175–180, 5 págs.) — *abierto*
 Qué fuerza y qué potencia hacen falta para mandar una onda por una cuerda; $Z=\sqrt{T\rho}$; por qué un amortiguador justo no devuelve nada. **Trabajado**. 8.2.1, con asterisco: impedancia compleja.
-**Es lo que le falta al problema 10**: la fuerza de la cuerda sobre el puente es $T\,\partial y/\partial x$. **Después de** King 5.5–5.7. 3 problemas en el capítulo.
+La fuerza de costado de una cuerda sobre su apoyo es $T\,\partial y/\partial x$. **Lo usa el problema 13**, donde se unen dos cuerdas. **Después de** King 5.5–5.7. 3 problemas en el capítulo.
 
 ## Los otros capítulos que usa 8.03, en una línea
 
@@ -62,7 +62,7 @@ Examen de práctica 1, n.º 2. **Tiempo:** 2 h (estimado).
 - **Qué pide.** La respuesta de una masa cuando se mueve la punta del amortiguador y cuando se mueve la del resorte.
 - **Pasos.** Escribir las fuerzas con la diferencia de posiciones → pasar a complejos → amplitud → máximo → qué pasa muy lento y muy rápido.
 - **Después de.** King 1 a 3, con 3.6.
-- **Vale mucho para el problema 9:** en el auto, el suelo mueve las dos puntas a la vez. Es la suma de estos dos casos.
+- **Es el problema 11 de la etapa.** En un auto, el suelo mueve las dos puntas a la vez: es la suma de estos dos casos, y el plan lo pregunta.
 - **¿Alcanza?** Sí, con dos errores: ver abajo.
 
 ### Un pulso chico en una cuerda con una punta libre
@@ -70,7 +70,7 @@ Examen de práctica 2, n.º 3. **Tiempo:** 2 h.
 - **Qué pide.** Los modos, los coeficientes de Fourier y la forma de la cuerda media vuelta después.
 - **Pasos.** Condiciones de borde → modos con $m-\tfrac12$ → integral de Fourier → serie con el tiempo → ver el resultado con pulsos que rebotan.
 - **Después de.** King 5 y 6. La punta libre no consta en King: está en Georgi 5.4 y 6.2.2.
-- **¿Alcanza?** Sí. Prepara el problema 11, punto 3.
+- **¿Alcanza?** Sí. Prepara el problema 14, punto 3.
 
 ### Un pulso que cruza de una cuerda a otra
 Examen de práctica 2, n.º 4. **Tiempo:** 1 a 2 h.
@@ -85,7 +85,7 @@ Final de práctica 2, n.º 3. **Tiempo:** 1 a 2 h.
 - **Después de.** King 6 y Georgi 7.3.
 - **¿Alcanza?** Sí. Es el único de sonido.
 
-**De reserva:** final de práctica 1, n.º 2, dos masas distintas unidas por una banda tensa. Completo. Las dos tienen igual frecuencia propia, así que **tampoco** es el caso del afinador.
+**De reserva:** final de práctica 1, n.º 2, dos masas distintas unidas por una banda tensa. Completo. Las dos tienen igual frecuencia propia. Es la primera parte del problema 12 de la etapa.
 
 ### Errores en esas soluciones
 
@@ -97,16 +97,15 @@ Final de práctica 2, n.º 3. **Tiempo:** 1 a 2 h.
 
 ---
 
-## Qué enseña que hoy no enseña ninguna lectura de la etapa
+## Qué aporta a la etapa 1
 
 Dos osciladores distintos unidos, usar la simetría para hallar modos, por qué una fila de osciladores da ondas, la nota de una botella y la fuerza de una cuerda sobre su apoyo.
 
 ## Qué no enseña, y la lista de requisitos lo pide
 
-La lista es de mecánica: Georgi no la toca. De los problemas de ondas de la etapa, sigue faltando:
-- **Problema 8**: período con amplitud. Está en [Dourmashkin 24A](dourmashkin-classical-mechanics.md). El empujón fuera de tiempo, en ninguno.
-- **Problema 10**: el puente que cede y une dos cuerdas hay que modelarlo; ningún libro lo hace. Las dos piezas están en 3.3.3 y 8.2.
-- **Problema 11**: la cuerda rígida. El enunciado da la ecuación; Georgi 5.2 enseña qué hacer con ella.
+La lista es de mecánica: Georgi no la toca. De los problemas de oscilaciones y ondas de la etapa, no da:
+- **Problema 10, el reloj**: período con amplitud. Está en [Dourmashkin 24A](dourmashkin-classical-mechanics.md). El empujón fuera de tiempo, en ninguno: lo da el enunciado.
+- **Problema 14, la octava**: la cuerda rígida. El enunciado da la ecuación; Georgi 5.2 enseña qué hacer con ella.
 
 ## Fuentes
 

@@ -52,8 +52,8 @@ Aceleración hacia el centro, $r\omega^2$: **trabajado**, con derivadas y con un
 ### 8. Aplicar la segunda ley (52, PDF 139–190)
 8.1 Ley de Hooke (3) · 8.2 Gravedad y Coulomb (4) · 8.3 Contacto y rozamiento (7) · 8.4 Diagrama de cuerpo libre (2) · 8.5 Tensión, soga con peso (10) · 8.6 Roce en fluidos (5) · 8.7 Ejemplos (19).
 - **Trabajado**: soga pesada que tira de un bloque, soga colgada, bolita en aceite hasta la velocidad límite, roce como $v^2$, poleas con condiciones de vínculo, cuña que acelera.
-- **La soga alrededor de un tambor (ejemplo 8.11, 3 págs.)**: plantea un pedacito, llega a $T_B=T_Ae^{-\mu\theta}$. Es el paso que le falta al problema 5 de la etapa.
-- **Caída con roce $v^2$ (ejemplo 8.12)**: también lo pide el problema 5.
+- **La soga alrededor de un tambor (ejemplo 8.11, 3 págs.)**: plantea un pedacito, llega a $T_B=T_Ae^{-\mu\theta}$. Muestra cómo un pedacito alcanza para saber qué hace la soga entera.
+- **Caída con roce $v^2$ (ejemplo 8.12)**: velocidad límite, con una tabla de valores, y la velocidad en cada momento. Integra con fracciones simples.
 **Usa** separar variables, y lo explica en 8.5.2.
 
 ### 9. Dinámica del movimiento circular (23, PDF 191–213)
@@ -122,7 +122,7 @@ Palanca (5) y ejemplos: varilla colgada, persona en una loma, rodilla, con núme
 **Trabajado**, y repite a King 1–3 con otra letra. Ojo con el error de la fase. Transitorios: **nombrados**. Osciladores acoplados: no hay.
 
 ### 24. Péndulo físico (18, PDF 626–643)
-24.2–24.3 Período de un cuerpo que cuelga (10) · **Apéndice 24A (6): período con amplitud grande.** Deduce $T\approx T_0\left(1+\theta_0^2/16\right)$ paso a paso. **Es lo que ningún libro de la etapa daba para el problema 8.** Usa energía y una serie binomial.
+24.2–24.3 Período de un cuerpo que cuelga (10) · **Apéndice 24A (6): período con amplitud grande.** Deduce $T\approx T_0\left(1+\theta_0^2/16\right)$ paso a paso. **Lo usa el problema 10, el del reloj.** Usa energía y una serie binomial.
 
 ### 25. Mecánica celeste (41, PDF 644–684)
 25.2 De dos cuerpos a uno (4) · 25.3 Energía, momento angular y ecuación de la órbita (4) · 25.4 Potencial efectivo y las cuatro órbitas (7) · 25.6 Kepler (3) · 25.7 Ejemplos (9) · Apéndices (10).
@@ -149,7 +149,7 @@ Tensión y deformación, vigas, presión, Bernoulli, viscosidad, Navier-Stokes. 
 
 Son páginas sueltas, con dibujos y cuentas largas. Cuántas por hora, nadie lo midió.
 
-## Qué enseña que hoy no enseña ninguna lectura de la etapa
+## Qué aporta a la etapa 1
 
 - Diagramas de cuerpo libre, vínculos y poleas (8).
 - La soga que roza en una curva (8.11) y la caída con roce $v^2$ (8.12), resueltas.

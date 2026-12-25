@@ -39,9 +39,9 @@ Pasar de una familia de curvas a su ecuación, y hallar las que la cortan en án
 - 13 ejercicios. Da por sabida la conservación de la energía: la enuncia, no la deduce.
 
 ### § 6. La braquistócrona (págs. 40–50) — *abierto*
-La curva por la que se baja más rápido, con la refracción de la luz como guía: **trabajado**. Es una lectura optativa del plan. 6 ejercicios.
+La curva por la que se baja más rápido, con la refracción de la luz como guía: **trabajado**. La etapa 1 no la pide; la 2, sí. 6 ejercicios.
 
-**Problemas variados del capítulo 1** (págs. 48–51) — *abierto*. Son 17. El **13** es la soga que da vueltas a un poste y roza: cuenta de dónde sale $\Delta T\approx\mu T\,\Delta\theta$ y pide la ecuación y su solución. Es la idea del problema 5 de la etapa. El plan no lo menciona.
+**Problemas variados del capítulo 1** (págs. 48–51) — *abierto*. Son 17. El **13** es la soga que da vueltas a un poste y roza: cuenta de dónde sale $\Delta T\approx\mu T\,\Delta\theta$ y pide la ecuación y su solución. El plan no lo menciona: ningún problema de la etapa lo usa.
 
 **Después del capítulo 1 podés** plantear y resolver una ecuación de primer orden donde las variables se separan. **Todavía no**: ecuaciones donde no se separan, ni de segundo orden. **Da por sabido**: integrar por sustitución, derivada de $\log x$, algo de parciales en el § 1.
 
@@ -104,15 +104,7 @@ Probar $x=Ae^{mt}$, $y=Be^{mt}$ y los tres casos: **trabajado** (*memoria*). **N
 
 **§ con nada mejor que índice y memoria:** 10, 13, 16, 18, 20, 21, 22, 25, 54, 55 y 56.
 
-**Donde la etapa 1 pide algo que la ficha no sostiene, o llega en otro momento:**
-
-| Dónde | Qué pasa |
-|---|---|
-| Problema 2, el fogón (fase 2) | El § 4 enseña justo eso: vida media y carbono 14. Pero el plan lo lee en la fase 5, tres fases después. Los datos del libro (15,30 y 5600 años) no son los del problema (13,6 y 5730): son de otra época |
-| Problema 5, punto 2 (55 m/s) | El texto trabaja el roce proporcional a $v$. El de $v^2$, que es el del escalador, es sólo un ejercicio |
-| Problema 5, punto 3 (cuerda y mosquetón) | La cuerda que roza sobre una curva está en el problema 13 de los variados, al final del § 6. El plan pide sólo los § 1 a 5 y dice que los ejercicios no son obligatorios |
-| Problema 8, punto 3 | El § 5 da el período exacto como integral. Falta el paso a la fórmula para 2° y 3°, que hay que sacar con Taylor |
-| Problema 10 | Los § 54 a 56 dan sistemas de dos ecuaciones de primer orden. Dos cuerdas acopladas son cuatro. Sirve más el § 22, que el plan deja saltear |
+Qué sostiene cada cierre de la etapa 1: [la prueba de los cierres](../stages/01-reading-plan-notes.md#la-prueba-de-los-cierres).
 
 **Qué preguntar para cerrar las dudas:**
 1. § 56: ¿algún ejemplo o ejercicio con dos masas que oscilan?

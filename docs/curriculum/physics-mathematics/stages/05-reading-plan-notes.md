@@ -88,7 +88,7 @@ S20 pide leer primero con los libros propios. Se volvió a juzgar cada libro de 
   - que Feynman 44 traiga el motor de goma y que 46 use sólo probabilidades del 40;
   - que Feynman 45 se siga sin Adkins 7;
   - que Adkins 6 se siga con lo que dice Simmons § 9;
-  - que Adkins 8.6 calcule el calor que toma la superficie: es la deuda del problema 1 de la etapa 1;
+  - que Adkins 8.6 calcule el calor que toma la superficie: es la deuda del problema del agua, que salió de la etapa 1;
   - cuánto de Sears–Salinger 11 y 12 se entiende sin las estadísticas cuánticas;
   - que Sears–Salinger 10 dé la viscosidad sin la densidad.
 

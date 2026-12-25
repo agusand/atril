@@ -21,16 +21,19 @@ En las etapas, estos dos son los que más se notan si faltan:
 
 Los precios no se buscaron.
 
+**Por qué Goldstein y no Kleppner,** que es el libro en papel de la etapa 1: Goldstein sirve en tres etapas y va más hondo que lo gratis; Kleppner sirve en una, y lo gratis llega a los mismos problemas.
+
 ## Para leer en papel
 
 Casi todos cuentan, terminado y en papel, lo que vas a leer gratis en pantalla. **Uno por vez, como mucho, y sólo si querés.**
 
 ### Para las etapas
 
-En la 1 y en la 5 no hace falta ninguno.
+En la 5 no hace falta ninguno.
 
 | Etapa | Libro | Vale la pena porque |
 |---|---|---|
+| 1, fases 2 a 9 | **Kleppner y Kolenkow, *An Introduction to Mechanics*,** 2.ª edición, Cambridge, 2014, ISBN 9780521198110. La 1.ª, de 1973, tiene otros números | Es el libro del curso avanzado de primer año del MIT, corto y exigente. Está en inglés. Va en lugar de casi todo Dourmashkin |
 | 3, 7 y 8 | **Tong, *Electromagnetism*,** Cambridge, 2025, tapa blanda, ISBN 9781009594653 | Son sus notas, ampliadas. Donde más sirve es en la 8 |
 | 6 y 8 | **Zwiebach, *Mastering Quantum Mechanics*,** MIT Press, 2022 | Es el curso que vas a leer gratis, terminado. **Probá antes** la pantalla con las lecturas 8 y 9 de la etapa 6 |
 | 6, fases 5, 7 y 11 | **Axler, *Linear Algebra Done Right*,** 4.ª edición, Springer, 2024, tapa dura, ISBN 9783031410253 | Es el mismo libro gratis, impreso. Sirve en catorce lecturas: menos que el de Zwiebach |
@@ -110,13 +113,15 @@ Alguna versión anterior del programa los pedía. Son buenos, pero lo que daban 
 
 Lo publican sus autores o su editorial. **No hace falta bajar nada antes:** cada plan enlaza lo suyo cuando lo usa. Está en inglés, salvo el que dice otra cosa. En las tablas de las etapas, cada texto figura una sola vez, donde aparece primero. De [los destinos y las ramas](#destinos-y-ramas) va sólo lo principal.
 
-### Desde las etapas 2 a 5
+### Desde las etapas 1 a 5
 
 | Etapa | Texto | Dónde |
 |---|---|---|
+| 1 | Dourmashkin, *Classical Mechanics*. Es el hilo de la mecánica, si no comprás Kleppner | [MIT](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf) |
+| 1 | Georgi, *The Physics of Waves* | [MIT](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/mit8_03scf16_textbook/) |
+| 1 y 8 | Tong, *Dynamics and Relativity*. En la 1, el capítulo 7 | [su sitio](https://davidtong.org/teaching/dynamics-and-relativity/) |
 | 2 y 4 | Cline, *Variational Principles in Classical Mechanics*. Es el hilo de la 2, si no comprás Goldstein | [Universidad de Rochester](http://classicalmechanics.lib.rochester.edu/) |
 | 2, 4 y 5 | Tong, *Classical Dynamics* | [su sitio](https://davidtong.org/teaching/classical-dynamics/) |
-| 8 | Tong, *Dynamics and Relativity* | [su sitio](https://davidtong.org/teaching/dynamics-and-relativity/) |
 | 2 y 4 | Stewart, mecánica clásica | [MIT](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/) |
 | 3 y 6 a 14 | Feynman II, y III para la 6, la 10, la 11, la 13 y la 14 | [Caltech](https://www.feynmanlectures.caltech.edu/) |
 | 3, 7 y 8 | Tong, *Electromagnetism* | [su sitio](https://davidtong.org/teaching/electromagnetism/) |
@@ -249,7 +254,7 @@ Acompañan las etapas, y nada depende de ellos.
 
 | Plan | Se puede empezar después de | Lo principal que se lee |
 |---|---|---|
-| [H1. Calcular con una computadora](stages/h1-reading-plan.md) | La fase 5 de la etapa 1 | Fitzpatrick, Newman y Young |
+| [H1. Calcular con una computadora](stages/h1-reading-plan.md) | La fase 3 de la etapa 1 | Fitzpatrick, Newman y Young |
 | [H2. Medir](stages/h2-reading-plan.md) | La fase 2 de la etapa 1 | Gil y Rodríguez, **en castellano**, y datos abiertos |
 | [H3. Historia y fundamentos](stages/h3-reading-plan.md) | La fase 3 de la etapa 1 | Galileo, Einstein, Maxwell, Perrin y Wu |
 

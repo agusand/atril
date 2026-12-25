@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 92 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 93 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 81
+- adopted: 82
 - superseded: 3
 - revoked: 8
 - rejected: 0
@@ -130,3 +130,4 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0090: Keep the strokes of each book on the home from the service while its text is counted in the browser](adr/0090-keep-the-strokes-of-each-book-on-the-home-from-the-service-w.md) - adopted
 - [ADR 0091: Count a reading as optional in the whole programme when any of its routes marks it so](adr/0091-count-a-reading-as-optional-in-the-whole-programme-when-any.md) - adopted
 - [ADR 0092: Keep the stage 1 gap tables inside each book's card file until the stage 1 plan is rewritten](adr/0092-keep-the-stage-1-gap-tables-inside-each-book-s-card-file-unt.md) - adopted
+- [ADR 0093: Keep the E01 text and the related map documents as they are while the rewritten stage 1 plan carries the choice of books](adr/0093-keep-the-e01-text-and-the-related-map-documents-as-they-are.md) - adopted

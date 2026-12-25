@@ -35,7 +35,7 @@ Todo está en inglés, enlazado en su lectura. **No se eligió ningún libro de 
 | Fase | Desde | Lecturas | Qué vas a poder hacer | Problema de cierre (todos por escribir) |
 |---|---|---|---|---|
 | 1. La bola en el canal | Etapa 1, fase 3 | 2 | Decir qué prueba un experimento, y qué se le agrega | Lo que la bola no decía |
-| 2. El viento que no sopló | Etapa 1, fase 6 | 3 | Leer a Einstein, y decir en qué se separa de Lorentz | Dos teorías con los mismos números |
+| 2. El viento que no sopló | Etapa 1, fase 9 | 3 | Leer a Einstein, y decir en qué se separa de Lorentz | Dos teorías con los mismos números |
 | 3. Un número que aparece dos veces | Etapa 3, fase 7 | 1 | Decir cuándo una coincidencia es una prueba | ¿Casualidad o luz? |
 | 4. ¿Hay átomos? | Etapa 5, fase 11 | 2 | Decir cuándo muchas pruebas flojas hacen una fuerte | Carta al último que no cree |
 | 5. La constante que nadie quería | Etapa 6, fase 1 | 2 | Separar una fórmula de la idea que la produjo | Creerle a la cuenta y no a la idea |
@@ -53,7 +53,7 @@ Todo está en inglés, enlazado en su lectura. **No se eligió ningún libro de 
 
 ## Fase 1. La bola en el canal
 
-**Desde la etapa 1, fase 3,** después de Feynman I, 7 y 8. Nada depende de esta fase.
+**Desde la etapa 1, fase 3,** después de Feynman I, 7, y de la velocidad y la aceleración. Nada depende de esta fase.
 
 **Lo que tenés que saber al terminar**
 
@@ -85,7 +85,7 @@ Junta la ley de los tiempos al cuadrado, una extrapolación y lo que él no pod�
 
 ## Fase 2. El viento que no sopló
 
-**Desde la etapa 1, fase 6.** Se disfruta más con la [etapa 8, fase 1](08-reading-plan.md#fase-1-qué-es-al-mismo-tiempo). Nada depende de esta fase.
+**Desde la etapa 1, fase 9.** Se disfruta más con la [etapa 8, fase 1](08-reading-plan.md#fase-1-qué-es-al-mismo-tiempo). Nada depende de esta fase.
 
 **Lo que tenés que saber al terminar**
 

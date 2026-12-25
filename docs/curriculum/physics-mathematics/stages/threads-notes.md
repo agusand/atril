@@ -212,7 +212,7 @@ No se tocó ninguno, salvo [qué libros conseguir](../books-to-get.md).
 4. **En las [preguntas abiertas](../open-questions.md):** cerrar la del texto sobre errores de medición.
 5. **En la [bibliografía](../bibliography.md):** sumar los textos de arriba.
 6. **En las [lecturas fechadas](../current-readings.md):** Particle Data Group 2026, CODATA de 2024 y OPERA de 2012.
-7. **En los planes de las etapas,** una línea cada uno, optativa: en la 1 (fases 2, 5 y 8), la 3 (fase 7, a H3, fase 3), la 4 (fase 6, donde nombra a Newman), la 5 (fase 11), la 14 (fase 2, donde también) y la 18 (fase 10, a H3, fase 7). En `18-reading-plan-notes.md`, el punto sobre la paridad puede enlazar esa fase.
+7. **En los planes de las etapas,** una línea cada uno, optativa: en la 1 (fases 2, 3 y 10), la 3 (fase 7, a H3, fase 3), la 4 (fase 6, donde nombra a Newman), la 5 (fase 11), la 14 (fase 2, donde también) y la 18 (fase 10, a H3, fase 7). En `18-reading-plan-notes.md`, el punto sobre la paridad puede enlazar esa fase.
 
 ## Las líneas en «Qué libros conseguir»
 

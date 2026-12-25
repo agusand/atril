@@ -44,7 +44,7 @@ Y hay algo que ninguna lectura enseña: **qué hacer cuando el aparato no anda.*
 | Fase | Desde | Lecturas | Qué vas a poder hacer | Problema de cierre (todos por escribir) |
 |---|---|---|---|---|
 | 1. Un número y su margen | Etapa 1, fase 2 | 2 | Dar un resultado que otro pueda usar | La regla que cae |
-| 2. Un gráfico que contesta | Etapa 1, fase 8 | 2 | Sacar una ley, y un número, de una recta | La gravedad, con un hilo |
+| 2. Un gráfico que contesta | Etapa 1, fase 10 | 2 | Sacar una ley, y un número, de una recta | La gravedad, con un hilo |
 | 3. Una curva que casi pasa | Etapa 5, fase 11 | 2 | Decidir si un modelo está mal, o si medís mal | El café que no obedece |
 | 4. Cuando no coinciden | Etapa 5, fase 11 | 2 | Combinar medidas que se contradicen | Dieciséis balanzas |
 | 5. El error que nadie ve | Etapa 5, fase 11 | 3 | Decir qué revisarías antes de creer | Sesenta nanosegundos |
@@ -98,7 +98,7 @@ Junta un promedio con su margen, una cuenta con una raíz y decidir si dos núme
 
 ## Fase 2. Un gráfico que contesta
 
-**Desde la etapa 1, fase 8,** cuando conocés el péndulo. Nada depende de esta fase.
+**Desde la etapa 1, fase 10,** cuando conocés el péndulo. Nada depende de esta fase.
 
 **Lo que tenés que saber al terminar**
 
@@ -287,7 +287,7 @@ Junta la masa de la etapa 8, un histograma y dos anchos que se confunden.
 
 ## Más experimentos, si te gustó
 
-Las guías de Gil y Rodríguez son varias decenas, y están en [su sitio](http://www.fisicarecreativa.com/). Dos que se hacen con poco: la [velocidad del sonido en un tubo](http://www.fisicarecreativa.com/guias/sonido1.pdf), desde la etapa 1, fase 11, con el teléfono en lugar del generador; y la [caída de los cuerpos](http://www.fisicarecreativa.com/guias/caida.pdf), que empieza por Aristóteles.
+Las guías de Gil y Rodríguez son varias decenas, y están en [su sitio](http://www.fisicarecreativa.com/). Dos que se hacen con poco: la [velocidad del sonido en un tubo](http://www.fisicarecreativa.com/guias/sonido1.pdf), desde la etapa 1, fase 14, con el teléfono en lugar del generador; y la [caída de los cuerpos](http://www.fisicarecreativa.com/guias/caida.pdf), que empieza por Aristóteles.
 
 ---
 

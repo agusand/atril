@@ -101,7 +101,7 @@ La transformada de Fourier hace falta recién en la fase 7. El teorema de Liouvi
 | 2 | Sears–Salinger | Cap. 9, teoría cinética | La misma cuenta, despacio y con todos los ángulos. Fijate qué supone del gas | La deducción de la presión, sí, si la de Feynman te convenció |
 | 3 | Feynman I | 40, Los principios de la mecánica estadística | Por qué el aire se afina con la altura, y cuántas moléculas van a cada velocidad. Es el corazón de la fase | No |
 | 4 | Feynman I | 41, El movimiento browniano | Un grano de polvo que nunca se queda quieto. Vuelve en la fase 11 | No. La parte sobre radiación, leela por arriba: vuelve en la etapa 6 |
-| 5 | Feynman I | 42, Aplicaciones de la teoría cinética | Evaporación, reacciones y electrones que saltan de un metal, con una sola idea | Sí. Quedate al menos con la evaporación: explica el plato de agua de la etapa 1 |
+| 5 | Feynman I | 42, Aplicaciones de la teoría cinética | Evaporación, reacciones y electrones que saltan de un metal, con una sola idea | Sí. Quedate al menos con la evaporación: explica por qué se enfría la cabeza del pájaro de la etapa 1 |
 | 6 | Feynman I | 43, Difusión | Cuánto avanza una molécula entre choque y choque, y cuánto tarda un olor en cruzar una pieza | No |
 | 7 | Sears–Salinger | Cap. 10, fuerzas entre moléculas y fenómenos de transporte | Viscosidad, conducción del calor y difusión son lo mismo: algo que viaja a los choques | No |
 

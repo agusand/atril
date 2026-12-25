@@ -38,7 +38,7 @@ Todo está en inglés:
 
 | Fase | Desde | Lecturas | Qué vas a poder hacer | Problema de cierre (todos por escribir) |
 |---|---|---|---|---|
-| 1. De a pasitos | Etapa 1, fase 5 | 2 | Decir cuántas cifras de un resultado valen | El programa que empeora al mejorarlo |
+| 1. De a pasitos | Etapa 1, fase 3 | 2 | Decir cuántas cifras de un resultado valen | El programa que empeora al mejorarlo |
 | 2. Un año que tenga que cerrar | Etapa 2, fase 7 | 2 | Elegir un método por lo que conserva | La Tierra que se escapa |
 | 3. Un campo en una grilla | Etapa 3, fase 4 | 2 | Saber de antemano si un cálculo va a explotar | El invierno que llega tarde al sótano |
 | 4. Dos programas buenos que no coinciden | Etapa 4, fase 6 | 2 | Decir qué se puede afirmar si no se puede predecir | El pronóstico que cambia al recompilar |
@@ -58,7 +58,7 @@ Todo está en inglés:
 
 ## Fase 1. De a pasitos
 
-**Desde la etapa 1, fase 5.** Continúa Feynman I, 9, donde un planeta avanza de a pasos con lápiz. Nada depende de esta fase.
+**Desde la etapa 1, fase 3.** Continúa Feynman I, 9, donde un planeta avanza de a pasos con lápiz. Nada depende de esta fase.
 
 **Lo que tenés que saber al terminar**
 

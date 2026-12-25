@@ -100,7 +100,7 @@ Para cerrar una fase con algo de varias horas, juntá dos: 1 y 2, 3 y 4, 6 y 7.
 | 2008, examen 1, n.º 2: bloques y polea que acelera | Vínculos y rozamiento | D 8.4–8.5 y 8.7 | Solución con un error: ver abajo |
 | 2008, examen 1, n.º 5: un agujero negro que cae en la Tierra | Gravedad adentro de una esfera, movimiento armónico | D 9A y 23.2; KK nota 3.1 y 3.7 | Completa. Lindo para el oscilador |
 | 2006, examen 1, n.º 3: saltar justo antes del golpe | Velocidad relativa y momento | D 4.5, 10.7, ejemplo 11.3 | Completa. Corto: 1 h |
-| 2006, examen 2, n.º 5: bloque, émbolo y resorte en un tubo curvo | Choque, energía y pérdidas juntos | D 10.7, 13.9, 14.4–14.7 | Completa. Buen reemplazo del escalador |
+| 2006, examen 2, n.º 5: bloque, émbolo y resorte en un tubo curvo | Choque, energía y pérdidas juntos | D 10.7, 13.9, 14.4–14.7 | Completa. Junta tres ideas de dos fases |
 | 2008, examen 2, n.º 4: cohete sobre una mesa | Cohete con rozamiento | D 8.3 y 12.3 | Completa. Pide $\ln$ |
 | 2007, examen 2, n.º 5: cohete que tira su cáscara | Cohete distinto del del libro | D 12.3 | Completa. Compara al final con el cohete común |
 | 2008, examen 3, n.º 3: barra que cae girando | Energía, torque, fuerza en el eje | D 16.4, 17.4; KK ej. 7.17 | Completa |
@@ -140,7 +140,7 @@ Quien se corrige solo tiene que saberlos.
 
 Citan problemas de la 1.ª edición de Kleppner, que cambiaron de número, y agregan unos quince propios. **Ninguna tiene solución publicada.** De los propios, los que sirven para hacer sin red: dos trenes y una abeja (entrega 1), puente de vigas (2), pelotas que rebotan apiladas y cadena que cae (4), energía solar de una ciudad (5, es una estimación), pelota que rebota girando (7).
 
-## Qué enseñan estos problemas que hoy no pide la etapa
+## Qué enseñan estos problemas
 
 Plantear con letras, elegir el sistema, revisar un caso límite y juntar dos ideas (momento **y** energía, giro **y** traslación).
 

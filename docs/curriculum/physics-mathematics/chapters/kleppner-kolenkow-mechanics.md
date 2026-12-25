@@ -75,7 +75,7 @@ Ej. 12.5 muones, 12.7 orden de los sucesos.
 Ej. 13.2 choque inelástico, 13.5 **presión de la luz**, 13.6 Compton.
 
 ### 14. Espacio-tiempo (503–518)
-Líneas de universo, invariante, cuadrivectores (10). **Un solo ejemplo**: suma de velocidades. **No consta** una nave que acelera: el problema 6 de la etapa lo pide.
+Líneas de universo, invariante, cuadrivectores (10). **Un solo ejemplo**: suma de velocidades. **No consta** una nave que acelera: el problema 9 de la etapa la pide, y su enunciado da lo que falta.
 
 ## Los números de sus problemas
 
@@ -97,7 +97,7 @@ Líneas de universo, invariante, cuadrivectores (10). **Un solo ejemplo**: suma 
 
 - La equivalencia sale de los dos índices y del prefacio, que dice que conserva la mayoría de los problemas y agrega otros. Las entregas no tienen soluciones publicadas.
 
-## Qué enseña que hoy no enseña ninguna lectura de la etapa
+## Qué aporta a la etapa 1
 
 Lo mismo que Dourmashkin en fuerzas, energía, choques y giro. Y tres cosas que aquel no tiene: **mareas** (9.4–9.5), **relatividad** (12–14) y **modos normales** (6.4). También una página sobre incerteza.
 

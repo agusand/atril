@@ -15,7 +15,7 @@ La numeración pasó de 61 lecturas a 65. La 1 a la 21 no cambiaron de número.
 
 | Fila | Qué se hizo |
 |---|---|
-| 2, partes y sustitución | Van en la etapa 1, lectura 20, antes de Simmons § 1–5. Los números 5.6, 5.7 y 5.9 se vieron en el índice de Wiley |
+| 2, partes y sustitución | Van en la etapa 1, lectura 22, antes de Simmons. Los números 5.6, 5.7 y 5.9 se vieron en el índice de Wiley |
 | 3, matrices | Marsden–Tromba 1.5 se sumó a la lectura 2. Que las matrices estén en 1.5 es de memoria: el índice sólo dice «espacio euclídeo de $n$ dimensiones», y 1.3 trata las de dos y tres |
 | 4, Tong 2.2 y 2.3 | Confirmado. Ya no se usan. Cline 6.3 deduce todo desde d'Alembert; los multiplicadores, en 6.5.3, esperan a la lectura 12 |
 | 5, orden de la fase 8 | Resuelto de otra manera: Tong 4.4 salió. Stewart 4.2 define los corchetes y demuestra la condición simpléctica sin nada previo, así que el orden es el mismo con libro y sin él |
@@ -82,7 +82,7 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios. Uno que fal
 
 **Lo que sigue faltando:** Goldstein 3.8, la posición según la hora. Se buscó en los tres textos y en *Dynamics and Relativity*. Ningún problema la pide.
 
-Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan manda a Feynman I y Apostol I. Quien lo tenga puede usar, en la 2.ª edición: 2.9, 4.2–4.3, 5.7, 8.2 y 10.2.
+Kleppner–Kolenkow, que E02 usa para el diagnóstico, es ahora uno de los dos caminos de la etapa 1. El diagnóstico del plan manda a Dourmashkin, que es gratis, o a Kleppner, 2.ª edición: 4.2 y 4.3, 8.2 y 10.3. Para la cuña que resbala y el dibujo de la energía manda sólo a Dourmashkin, 8.10 y 14.6. Quedan Apostol I, 5.9, 14.16 y 14.17, y Feynman I, 20, como segunda mirada.
 
 ## Comprobado
 
@@ -122,7 +122,7 @@ Kleppner–Kolenkow, que E02 usa para el diagnóstico, tampoco está. El plan ma
   - que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que el plan manda saltear.
 - **Que los puntos de cada lectura salgan también de los libros en papel.** Se escribieron y se revisaron con Cline, Tong y Stewart abiertos; para los demás, de memoria.
 - **Qué dice Feynman I, 26 del espejismo.**
-- **Los capítulos de Feynman I del diagnóstico.** Se eligieron por el título.
+- **El capítulo 20 de Feynman I, en el diagnóstico.** Es el único que queda, y va como segunda mirada.
 
 ## Los problemas
 

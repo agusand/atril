@@ -55,7 +55,7 @@ Una página. El trabajo de una fuerza que cambia, como integral. **Trabajado** (
 ## Capítulo 3
 
 ### 3.1–3.5. Límites y continuidad (págs. 126–138) — *curso*
-Definición con $\varepsilon$ y $\delta$, límites de suma, producto y cociente, y sus pruebas en 3.5. **Trabajado**. En MIT ocupa dos clases. **El teorema 3.4 es sobre integrales**: $\int_a^x f$ es continua. Las soluciones de MIT lo usan así. Por eso conviene dejarlo para después de la lectura 12, como dice el plan. Ejercicios: 3.6, 21 o más (*curso*).
+Definición con $\varepsilon$ y $\delta$, límites de suma, producto y cociente, y sus pruebas en 3.5. **Trabajado**. En MIT ocupa dos clases. **El teorema 3.4 es sobre integrales**: $\int_a^x f$ es continua. Las soluciones de MIT lo usan así. Por eso conviene dejarlo para después de la lectura sobre la integral, como dice el plan. Ejercicios: 3.6, 21 o más (*curso*).
 
 ## Capítulo 4
 
@@ -90,7 +90,7 @@ El logaritmo es $\int_1^x dt/t$; la exponencial, su inversa. Derivadas e integra
 ### 6.18 y 6.20. Hiperbólicas y derivada de la inversa (págs. 251–253) — *curso* para 6.20, *índice* para 6.18
 - 6.18 ocupa **menos de una página**: la sección siguiente, sus ejercicios, empieza en la misma. Definiciones, y las identidades quedan como ejercicios (*memoria*).
 - 6.20: derivada de la función inversa: **trabajado**. MIT la lee junto con la regla de la cadena.
-- **No** trata $\operatorname{argsinh}$ ni $\operatorname{argtanh}$ en el texto (*memoria*), y el problema 6 los necesita.
+- **No** trata $\operatorname{argsinh}$ ni $\operatorname{argtanh}$ en el texto (*memoria*), y el viaje a Alfa Centauri, el problema 9, los necesita: su enunciado da la integral.
 
 ## Capítulo 7
 
@@ -109,7 +109,7 @@ No habla de oscilaciones ahí (*memoria*): eso está en 8.18, pág. 334 (*índic
 ## Capítulo 10
 
 ### 10.5–10.8, 10.11–10.18. Series (págs. 383–407) — *curso*
-Convergencia, serie geométrica y telescópica; comparación, integral, raíz y cociente; alternadas; absoluta y condicional: **trabajado**. MIT le dedica cuatro clases. El plan pide 10.5 sin 10.2, que define el límite de una sucesión. Ejercicios: 10.9, 10.14, 10.16, y 10.20 con 50 o más (*curso*).
+Convergencia, serie geométrica y telescópica; comparación, integral, raíz y cociente; alternadas; absoluta y condicional: **trabajado**. MIT le dedica cuatro clases. El límite de una sucesión se define en 10.2, que el plan ofrece a quien le falte. Ejercicios: 10.9, 10.14, 10.16, y 10.20 con 50 o más (*curso*).
 
 ## Capítulo 11
 
@@ -137,22 +137,13 @@ Elipse, parábola e hipérbola como cortes del cono y por foco, directriz y exce
 - 14.17 (542): aceleración radial, y áreas iguales en tiempos iguales. **Trabajado** (*memoria*).
 - 14.20 (545–549): las tres leyes de Kepler desde la gravitación (*índice*). **Trabajado** (*memoria*).
 
-MIT 2 lee **14.1 a 14.5 antes**, y 14.6 a 14.12 juntas. El plan salta de 13.20 a 14.6: falta derivar una función con valores vectoriales, 14.1–14.3, unas cinco páginas. Ejercicios: 14.7, 14.19 y 14.21.
+MIT 2 lee **14.1 a 14.5 antes**, y 14.6 a 14.12 juntas. El plan ofrece este capítulo como segunda mirada, optativa, y empieza por 14.1–14.3: derivar una función con valores vectoriales, unas cinco páginas. Ejercicios: 14.7, 14.19 y 14.21.
 
 ## Lo que queda abierto
 
 **Fichas con nada mejor que índice y memoria:** 2.5–2.7, 2.14, 4.22, 6.18, 9, 12, 13.9–13.12, 13.18–13.20, 14.16, 14.17 y 14.20.
 
-**Donde la etapa 1 pide algo que la ficha no sostiene:**
-
-| Dónde | Qué pasa |
-|---|---|
-| Lectura 12, la integral | Usa 1.6, 1.20–1.23 e I 3.8–I 3.11, que ninguna lectura pide |
-| Lectura 33, órbitas | Falta 14.1–14.3 |
-| Lectura 53, series | Falta 10.2; y el libro no enseña Fourier |
-| Problema 5, energía de la cuerda | $\tfrac12kx^2$ se saca con 2.14. El libro habla de trabajo, no de energía guardada |
-| Problema 6, el viaje a 1 g | Integrar para hallar velocidad y distancia pide la inversa de $\sinh$ o $\tanh$. Consta la regla general (6.20), no el caso |
-| Problema 2, el fogón | Logaritmos antes de la fase 5: el plan los da por sabidos de la secundaria |
+Qué sostiene cada cierre de la etapa 1: [la prueba de los cierres](../stages/01-reading-plan-notes.md#la-prueba-de-los-cierres).
 
 **Qué preguntar para cerrar las dudas:**
 1. Pág. 251: ¿qué dice la 6.18 además de las definiciones? ¿Hay algún ejercicio con la inversa?

@@ -142,16 +142,7 @@ En los capítulos 2 a 8 está comprobado **que el tema está y en qué página**
 
 **Capítulos con nada mejor que memoria:** ninguno. Pero la palabra *trabajado* es memoria en los capítulos 2 a 8.
 
-**Donde la etapa 1 pide algo que la ficha no sostiene:**
-
-| Problema | Qué pide | Qué dice la ficha |
-|---|---|---|
-| 8 | Cuánto cambia el período con la amplitud, con ángulos de 2° y 3° | King 1.3.4 da un solo caso, 1 rad, con una tabla. No da la fórmula. El § 1.2.4 dice, además, que el período no depende de la amplitud (con una nota al pie) |
-| 8 | Qué le hace al ritmo un empujón corto fuera de tiempo | Nada en King |
-| 9 | Un suelo que mueve el resorte **y** el amortiguador; rueda y carrocería | Sólo consta un resorte forzado |
-| 10 | Dos cuerdas de frecuencias propias **distintas** unidas por un puente | Sólo consta el caso de osciladores iguales |
-| 10 | La fuerza de la cuerda sobre el puente | No figura. Se arma con la tensión y la pendiente, de 5.4 |
-| 11 | La cuerda rígida | No figura. El enunciado da la ecuación, y eso alcanza si se sabe probar los modos en ella |
+Qué sostiene cada cierre de la etapa 1: [la prueba de los cierres](../stages/01-reading-plan-notes.md#la-prueba-de-los-cierres).
 
 **Qué preguntar para cerrar las dudas** (con el libro, 10 minutos):
 1. Págs. 51–54: ¿la punta del resorte se mueve? ¿Hay un caso donde se mueva también el amortiguador?

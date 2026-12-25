@@ -2407,3 +2407,7 @@ Escucha, si necesitas que use otro modelo, que use chat gpt, que use deep resear
 <!-- L29 On asking ChatGPT Deep Research for the first block (mechanics, oscillations, waves; the rest in short) and later one block at a time | 2026-12-25 -->
 
 Dale, ahi le pedi, no dejemos de cubrir todos los temas
+
+<!-- L30 On the installed version 269aef0 | 2026-12-25 -->
+
+La parte de la biblioteca se re cuelga, esta poco performante
