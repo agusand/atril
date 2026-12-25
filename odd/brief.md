@@ -2373,3 +2373,7 @@ Ok, mejoro mucho, se ve lindo, creo que vamos por bunen camino. No se si hay, pe
 <!-- L22 Where the notes are kept, after being told that it changes the earlier choice of Markdown files (decision 3), with a table of what each option gives | 2026-12-24 -->
 
 (¿Dónde querés que se guarden tus notas?) En Atril, con exportación (recomendada)
+
+<!-- L23 After being told that 94 % of the weekly quota was used | 2026-12-24 -->
+
+Mandale , no te frenes por el proveedor
