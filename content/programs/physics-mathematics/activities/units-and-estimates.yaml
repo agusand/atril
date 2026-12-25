@@ -15,7 +15,7 @@ resources:
     parts: [ch02-s1, ch02-s2, ch02-s3, ch02-s4]
     note: 2.2, dimensiones; de 2.3, sólo el péndulo, págs. 2-23 y 2-24; de 2.4, hasta el agua de la Tierra, págs. 2-28 a 2-32. De 2.1 alcanza con las dos primeras páginas. 13 págs.
     skippable:
-      - { note: 'Lo demás, de Planck al aliento de Lao-Tsé: usa cosas que llegan después.' }
+      - { note: 'De 2.2 a 2.4 leé sólo lo que se nombra abajo. Lo de Planck, la estructura fina, Rydberg y el aliento de Lao-Tsé usa cosas que llegan después.' }
   - edition: kleppner-kolenkow-mechanics/second
     parts: [ch02-s7, ch02-s8, note-1-5]
     role: alternative

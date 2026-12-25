@@ -82,7 +82,7 @@ Regla del 24 de diciembre de 2026 (S20): primero los libros propios. Uno que fal
 
 **Lo que sigue faltando:** Goldstein 3.8, la posición según la hora. Se buscó en los tres textos y en *Dynamics and Relativity*. Ningún problema la pide.
 
-Kleppner–Kolenkow, que E02 usa para el diagnóstico, es ahora uno de los dos caminos de la etapa 1. El diagnóstico del plan manda a Dourmashkin, que es gratis, o a Kleppner, 2.ª edición: 4.2 y 4.3, 8.2 y 10.3. Para la cuña que resbala y el dibujo de la energía manda sólo a Dourmashkin, 8.10 y 14.6. Quedan Apostol I, 5.9, 14.16 y 14.17, y Feynman I, 20, como segunda mirada.
+Kleppner–Kolenkow, que E02 usa para el diagnóstico, es ahora uno de los dos caminos de la etapa 1. El diagnóstico del plan manda a Dourmashkin, que es gratis, o a Kleppner, 2.ª edición: 4.2 y 4.3, 8.2 y 10.3. Para la cuña que alguien empuja y el dibujo de la energía manda sólo a Dourmashkin, 8.10 y 14.6. Quedan Apostol I, 5.9, 14.16 y 14.17, y Feynman I, 20, como segunda mirada.
 
 ## Comprobado
 

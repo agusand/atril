@@ -706,12 +706,12 @@ La etapa 2 empieza donde ésta termina. Se buscó en los planes 2 a 20 y en los 
 
 | Lo que piden | Dónde queda ahora |
 |---|---|
-| Etapa 2: el bloque sobre la cuña que también resbala | El ejemplo 8.10 de Dourmashkin, en la lectura 25. En Kleppner no consta que la cuña resbale. **Antes no lo enseñaba nadie** |
+| Etapa 2: el bloque sobre una cuña que alguien empuja con aceleración constante | El ejemplo 8.10 de Dourmashkin, en la lectura 25. La cuña **suelta**, que el bloque hace retroceder, no la enseña nadie: la etapa 2 no la pide |
 | Etapa 2: las fuerzas internas y el centro de masa | Lectura 35 |
 | Etapa 2: leer un dibujo de energía potencial | Lectura 31 |
 | Etapa 2: integrar por partes | Lectura 22 |
 | Etapa 2: momento y velocidad angular que no apuntan igual | Lecturas 46 y 44; optativa, la 49 |
-| Etapa 2: una fuerza central conserva el momento angular | Lectura 52 |
+| Etapa 2: una fuerza central conserva el momento angular | Lectura 51: Dourmashkin 25.3, pág. 25-7. La 25.6 ya lo da por sabido |
 | Etapas 2 y 3: osciladores acoplados, modos, resonancia, complejos, Taylor | Lecturas 74, 75, 70, 65, 54 |
 | Etapa 3: $y''+k^2y=0$; ondas quietas y viajeras; King 5 y 6 | Lecturas 66, 79 y 81 |
 | Etapa 4: $\varepsilon$ y $\delta$; convergencia uniforme; Simmons § 55 y 56 | Lecturas 11, 85 y 77 |
@@ -807,7 +807,7 @@ La tabla de E01, en [01-05](01-05.md#e01-volver-a-leer-física), queda más grue
 | 58 | `physics.four-momentum` | Nuevo. Nombre propuesto |
 | 59 | `physics.relativistic-energy-and-momentum` | El mismo Pasa a optativa |
 | 60 | `physics.space-time` | El mismo Pasa a optativa |
-| 61 | `physics.accelerated-motion` | Nuevo. Nombre propuesto |
+| 61 | `physics.accelerated-motion` | Nuevo. En `content/` abre la fase 10: la aplicación pone el problema al final de su fase, y ésta cuenta parte de la respuesta |
 | 62 | `physics.springs-pendulums-and-circuits` | El mismo |
 | 63 | `physics.harmonic-oscillator` | El mismo Pasa a optativa |
 | 64 | `math.from-counting-to-complex-numbers` | El mismo Pasa a optativa |
@@ -850,7 +850,7 @@ La tabla de E01, en [01-05](01-05.md#e01-volver-a-leer-física), queda más grue
 - **Las pistas son otra cosa, y hay que mirarlas antes de publicar.** Se guarda **la posición** de la última que se abrió, y algunas dicen algo nuevo: en el 2, la segunda y la tercera; en el 3 y el 10, la segunda. En el 8 y el 10 hay además retoques, y en el 9 las tres. Quien escriba `content/` hace esto, problema por problema:
   1. Mira en el estudio si alguien abrió una pista. Sólo lee.
   2. Si nadie abrió ninguna, reemplaza el texto en su lugar.
-  3. Si alguien abrió alguna, deja las viejas como están y agrega las nuevas **al final**. Las viejas del 9 siguen siendo ciertas: son el camino de la rapidez, que la solución conserva como otra manera.
+  3. Si alguien abrió alguna, o no se puede saber, las buenas van **primero** y las viejas después, con un aviso, sin cambiar cuántas son. Quien abrió las viejas ya las tuvo; quien se traba ahora no puede recibir antes el camino que el enunciado dejó. Así quedaron la 2, la 3 y la 9. Las viejas del 9 siguen siendo ciertas: son el camino de la rapidez, que la solución conserva como otra manera.
 - **Problemas nuevos:** el pájaro, y los cierres de las seis fases con problemas del MIT. Al formato le falta decir que el enunciado vive en otra dirección: hay `origin`, y habrá que ver si alcanza. Nunca se copia el enunciado.
 - **Problemas que salen de la ruta:** `physics.water-cohesion`, `physics.climbers-rope`, `physics.car-on-a-washboard-road` y `physics.two-strings-and-a-bridge`. Si alguien ya los hizo, su trabajo no se borra.
 - **Catálogo.** Faltan Dourmashkin, Kleppner y Kolenkow, Georgi, y *Dynamics and Relativity*, de Tong. A Simmons le hace falta partir el § 5 en dos; a Apostol, el capítulo 6 por secciones y 14.1 a 14.3.

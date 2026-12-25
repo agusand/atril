@@ -5,7 +5,7 @@ id: physics.transients
 type: reading
 title: Transitorios
 objectives:
-  - Decir por qué la energía guardada no cambia una vez que el movimiento se instaló.
+  - Decir por qué la energía guardada, en promedio, no cambia una vez que el movimiento se instaló.
 motivation: Lo que pasa antes de que se instale el ritmo.
 resources:
   - edition: feynman-lectures-1/english

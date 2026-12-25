@@ -27,10 +27,10 @@ prerequisites:
   - { target: activity:physics.velocity-and-acceleration, relation: strict, note: La aceleración constante. }
   - { target: activity:physics.newtons-laws, relation: strict, note: El cálculo paso a paso. }
 hints:
-  - La aceleración cambia a medida que se acerca. ¿Crece o se achica? Eso dice de qué lado queda la cuenta con aceleración constante.
-  - Medí la distancia en unidades de la distancia inicial, y elegí el tiempo para que la aceleración inicial valga 1. La ley queda $a=-1/x^2$. Mejora mucho usar, en cada paso, la velocidad de la mitad del paso.
-  - Si en vez de detenerla del todo le dejás un poquito de velocidad de costado, sigue una elipse. ¿Cuál es su eje mayor cuando ese poquito tiende a cero?
+  - 'La aceleración cambia a medida que se acerca. ¿Crece o se achica? Eso dice de qué lado queda la cuenta con aceleración constante.'
   - 'Con pasos de 0,1, la primera velocidad es la de medio paso: $-0{,}05$. Con ella avanzás un paso entero la posición; con la aceleración de la posición nueva, un paso entero la velocidad.'
+  - 'Si en vez de detenerla del todo le dejás un poquito de velocidad de costado, sigue una elipse. ¿Cuál es su eje mayor cuando ese poquito tiende a cero?'
+  - '¿Cuántos días vale tu unidad de tiempo? Buscá qué combinación de $r_0$ y $a_0$ da segundos.'
 solution:
   answer: |
     1. Sí, cae, con unos $2{,}70\times10^{-3}\ \mathrm{m/s^2}$. El mes debería durar 27,4 días; el dato es 27,3.

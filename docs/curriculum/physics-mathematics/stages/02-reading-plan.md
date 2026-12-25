@@ -91,12 +91,12 @@ La etapa cuenta con la mecánica, las ecuaciones diferenciales y los osciladores
 
 | Pregunta | Si no sale |
 |---|---|
-| ¿Cómo se mueve un bloque sobre una cuña que también resbala? | Dourmashkin, ejemplo 8.10. Sirve también si fuiste con Kleppner |
+| ¿Qué aceleración tiene un bloque que baja sin rozar por una cuña que alguien empuja con aceleración constante? | Dourmashkin, ejemplo 8.10. Sirve también si fuiste con Kleppner |
 | ¿Por qué las fuerzas internas no mueven el centro de masa? | Dourmashkin 10.3 a 10.6, o Kleppner 4.2 y 4.3 |
 | Con un dibujo de la energía potencial, ¿dónde hay equilibrio y dónde rebota la partícula? | Dourmashkin 14.6 |
 | ¿Cómo se integra por partes, y qué les pasa a los extremos? | Apostol I, 5.9 |
 | ¿Cuándo no apuntan igual el momento angular y la velocidad angular? | Dourmashkin 19.7, o Kleppner 8.2. Contado, en Feynman I, 20 |
-| ¿Por qué una fuerza central conserva el momento angular? | Dourmashkin 25.6, o Kleppner 10.3. Con vectores, Apostol I, 14.16 y 14.17 |
+| ¿Por qué una fuerza central conserva el momento angular? | Dourmashkin 25.3, o Kleppner 10.3. Con vectores, Apostol I, 14.16 y 14.17 |
 
 ## Fase 1. Elegir las coordenadas
 

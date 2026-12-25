@@ -26,11 +26,11 @@ prerequisites:
   - { target: activity:physics.time-and-distance, relation: strict, note: Los relojes radiactivos. }
   - { target: activity:physics.probability, relation: strict, note: Las fluctuaciones. }
 hints:
-  - Compará lo que cuenta el fogón con lo que contaría la misma cantidad de madera viva en el mismo tiempo. No te olvides del detector vacío.
-  - 'Cada átomo es una moneda muy cargada: casi seguro que no se desintegra mientras mirás. ¿Cuánto se aparta de lo esperado el número de caras en muchísimas tiradas de una moneda así?'
-  - 'El margen de una diferencia es mayor que el de cada parte, pero no es la suma: los azares a veces se compensan. Buscá qué cantidad sí se suma.'
+  - 'Compará lo que cuenta el fogón con lo que contaría la misma cantidad de madera viva en el mismo tiempo. No te olvides del detector vacío.'
   - 'El azar está en lo que el detector contó, no en lo que vos restaste. ¿Qué número va adentro de cada raíz? Para pasar el margen a años no hace falta ninguna fórmula: calculá la edad dos veces.'
-  - Si medís cuatro veces más tiempo, ¿cuánto crece la cuenta, cuánto crece su margen, y qué pasa con el cociente?
+  - 'Si medís cuatro veces más tiempo, ¿cuánto crece la cuenta, cuánto crece su margen, y qué pasa con el cociente?'
+  - '**Sólo para «Para ir más lejos».** Cada átomo es una moneda muy cargada: casi seguro que no se desintegra mientras mirás. ¿Cuánto se aparta de lo esperado el número de caras en muchísimas tiradas de una moneda así?'
+  - 'En una diferencia, los azares a veces se compensan. Por eso se suman los cuadrados de los márgenes, y no los márgenes.'
 solution:
   answer: |
     1. Unos 9 010 años.

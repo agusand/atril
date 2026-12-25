@@ -15,7 +15,7 @@ Empezá por elegir el libro, acá abajo, y seguí con la [fase 1](#fase-1-de-qu�
 | Qué lo completa | Tong, gratis y en inglés, para la relatividad | Unas quince páginas de Dourmashkin y unas pocas de Tong, donde va muy rápido. La columna dice cuáles |
 | Qué le falta | Las mareas y la relatividad: van aparte | Números al empezar: casi todo queda en letras |
 
-**Los dos llegan a los mismos problemas.** Si no querés comprar nada, no perdés nada. Si te cansa la pantalla y leés inglés con gusto, Kleppner es el que compraríamos. No se buscó el precio.
+**Los dos llegan a los mismos problemas.** Si no querés comprar nada, no perdés nada. Si te cansa la pantalla y leés inglés con gusto, Kleppner es el que compraríamos. No se buscó el precio. Si en toda la carrera vas a comprar uno solo, que sea Goldstein, en la etapa 2: sirve en tres etapas, y Kleppner, sólo en ésta.
 
 **Hasta la fase 9 hay una columna para cada camino.** Leé siempre la misma y olvidate de la otra. «Lo mismo» quiere decir que esa lectura es igual para los dos. Desde la fase 10 hay una sola.
 
@@ -560,9 +560,9 @@ Acá se aprende a resolver. Es la fase que faltaba.
 
 **24.** Decir qué es resolver una ecuación diferencial, y por qué da una familia de curvas hasta que se agrega un dato. Resolver $dx/dt=kx$, y sacar de ahí una edad a partir de lo que queda de un material radiactivo. Hallar la velocidad de algo que cae con un roce proporcional a la velocidad, y a qué valor tiende.
 
-**25.** Sacar cómo cambia la tensión a lo largo de una soga mirando un pedacito. Escribir la ecuación que ata los movimientos de dos cuerpos unidos por una soga y poleas. Decir qué velocidad no pasa nunca algo que cae en un fluido, sin resolver la ecuación.
+**25.** Sacar cómo cambia la tensión a lo largo de una soga mirando un pedacito. Escribir la ecuación que ata los movimientos de dos cuerpos unidos por una soga y poleas. Decir qué velocidad no pasa nunca algo que se suelta en un fluido, sin resolver la ecuación.
 
-**26.** Decir qué fuerza real apunta al centro en un caso dado, en vez de agregar una. Calcular cuánto dura una vuelta de la Luna a partir de la masa de la Tierra.
+**26.** Decir qué fuerza real apunta al centro en un caso dado, en vez de agregar una. Calcular cuánto dura una vuelta de la Luna a partir de la masa de la Tierra y de la distancia.
 
 **27.** Explicar por qué $F=ma$ no es sólo una definición. Distinguir una ley de una fórmula que resume mediciones, con el rozamiento como caso.
 
@@ -1552,7 +1552,7 @@ Dos lecturas largas y un problema. Lo demás es Feynman, para quien quiera queda
 
 **71.** Reconocer una resonancia en un gráfico que no es de mecánica.
 
-**72.** Decir por qué la energía guardada no cambia una vez que el movimiento se instaló.
+**72.** Decir por qué la energía guardada, en promedio, no cambia una vez que el movimiento se instaló.
 
 **73.** Decir por qué se estudian tanto los sistemas lineales.
 
@@ -1685,7 +1685,7 @@ Dos problemas cortos de los finales de práctica del curso de ondas del MIT. En 
 - Una banda o un hilo tenso, con tensión $T$, tira de costado con una fuerza $T$ por su pendiente. Para desplazamientos chicos, la pendiente es la diferencia de alturas dividida por el largo, y $T$ no cambia.
 - En B pide «la matriz $M^{-1}K$». Es la tabla de los cuatro coeficientes de tus dos ecuaciones, con las masas ya pasadas al otro lado. Si trabajás con las dos ecuaciones, es lo mismo.
 
-Los demás problemas de esos exámenes son de luz: no son para esta etapa.
+Los demás problemas de esos exámenes dejalos. El n.º 5 del primero te espera en la fase 13: no mires su solución, págs. 12 a 14.
 
 **Una pregunta nuestra sobre B.** Apartaste una cuenta y la soltaste. ¿Vuelve alguna vez el hilo a estar **exactamente** como al principio?
 
@@ -1793,7 +1793,7 @@ Dos problemas del curso de ondas del MIT: uno se entiende con modos, el otro con
 - La suma de modos de A se puede derivar término a término. Cuándo está permitido es tema de la fase 14.
 - En B, la lectura 80 da cuánto vuelve y cuánto pasa para ondas $e^{ikx}$. Esos dos números no dependen de $k$: valen para un pulso de cualquier forma. Lo que vuelve viaja al revés, así que su dibujo queda como en un espejo.
 
-**Una pregunta nuestra.** ¿Por qué el modo más grave no suena en A? Contestala sin integrar. ¿Dónde y cómo habría que golpear para que sonara lo más posible?
+**Una pregunta nuestra.** Hacela al final. ¿Se podía saber qué modos callan en A sin integrar? ¿Dónde y cómo habría que golpear para que el más grave sonara lo más posible?
 
 **Tiempo.** Entre 3 y 5 horas los dos. El corte natural está entre uno y otro.
 
@@ -1829,7 +1829,7 @@ Dice $h=av_0/v$, con $v=\sqrt{T/\mu}$. Va **la mitad**, $av_0/2v$. Sumamos cuatr
 
 <details><summary>Respuesta a la pregunta nuestra</summary>
 
-El modo más grave es igual de los dos lados del medio, y el golpe es opuesto: lo que una mitad le da, la otra se lo quita. Lo mismo les pasa a todos los modos impares. Para que suene lo más posible, el golpe tiene que ir todo para el mismo lado y ser en el medio, donde ese modo se mueve más. Es lo contrario de lo que hace un piano, que golpea cerca de una punta para tener muchos.
+Sí, por simetría. El modo más grave es igual de los dos lados del medio, y el golpe es opuesto: lo que una mitad le da, la otra se lo quita. Lo mismo les pasa a todos los modos impares. Para que suene lo más posible, el golpe tiene que ir todo para el mismo lado y ser en el medio, donde ese modo se mueve más. Es lo contrario de lo que hace un piano, que golpea cerca de una punta para tener muchos.
 
 Nadie más leyó esta respuesta.
 

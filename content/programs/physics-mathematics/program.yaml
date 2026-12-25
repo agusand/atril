@@ -26,7 +26,7 @@ pedagogy:
     - Relacionar teorías y formulaciones distintas de un mismo sistema.
   modality: |
     Lectura de libros, una por vez y en orden. Los ejercicios de los libros no son obligatorios: para eso está el problema que cierra cada
-    fase, uno solo, en papel, como un parcial. Los problemas son largos y se pueden hacer en varias sentadas. Los tiempos son estimaciones;
+    fase, en papel, como un parcial; en algunas son dos cortos. Los problemas son largos y se pueden hacer en varias sentadas. Los tiempos son estimaciones;
     nadie los probó. Algunas lecturas proponen además algo para intentar antes, pocas preguntas para tener presentes y una reconstrucción
     al cerrar el libro.
   studyLanguages: [es, en]
@@ -110,7 +110,11 @@ route:
         | Qué lo completa | Tong, gratis y en inglés, para la relatividad | Unas quince páginas de Dourmashkin y unas pocas de Tong, donde va muy rápido |
         | Qué le falta | Las mareas y la relatividad: van aparte | Números al empezar: casi todo queda en letras |
 
-        **Los dos llegan a los mismos problemas.** Si no querés comprar nada, no perdés nada. Si te cansa la pantalla y leés inglés con gusto, Kleppner es el que compraríamos. No se buscó el precio. Las lecturas son las mismas para los dos caminos: cada una nombra lo que se lee con Dourmashkin, y en «Si vas con Kleppner» dice qué leer en su lugar. Si no nombra a Kleppner, es igual para los dos. Leé siempre el mismo camino. Si querés cambiar, hacelo entre una fase y otra: no se pierde lo que ya hiciste.
+        **Los dos llegan a los mismos problemas.** Si no querés comprar nada, no perdés nada. Si te cansa la pantalla y leés inglés con gusto, Kleppner es el que compraríamos. No se buscó el precio. Si en toda la carrera vas a comprar uno solo, que sea Goldstein, en la etapa 2: sirve en tres etapas, y Kleppner, sólo en ésta.
+
+        **Quién lo probó.** El camino gratis lo probaron dos IA; el de Kleppner no lo probó nadie. Ninguna persona experta revisó la etapa: si algo no te cierra, puede que tengas razón vos.
+
+        **Cómo se siguen los dos caminos.** Las lecturas son las mismas para los dos caminos: cada una nombra lo que se lee con Dourmashkin, y en «Si vas con Kleppner» dice qué leer en su lugar. Si no nombra a Kleppner, es igual para los dos. Leé siempre el mismo camino. Si querés cambiar, hacelo entre una fase y otra: no se pierde lo que ya hiciste.
 
         **Si el inglés te frena,** en castellano y gratis está OpenStax, *Física universitaria*, [volumen 1](https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/1-introduccion) y [volumen 3](https://openstax.org/books/f%C3%ADsica-universitaria-volumen-3/pages/5-introduccion). Usalo como refugio cuando algo no se entienda, no como camino: es más fácil que lo que piden los problemas. La traducción tiene por lo menos dos errores, y avisamos dónde.
 
@@ -331,8 +335,6 @@ route:
               optional: true
             - activity: physics.space-time
               optional: true
-            - activity: physics.accelerated-motion
-              note: '**Va después del problema.** Sirve para corregirte.'
           closing: physics.one-g-trip-to-alpha-centauri
         - id: what-returns-by-itself
           title: Lo que vuelve solo
@@ -344,6 +346,8 @@ route:
             - Escribir una oscilación con complejos, y decir qué se lee ahí de un vistazo.
             - Decir por qué dos soluciones alcanzan para escribir todas.
           steps:
+            - activity: physics.accelerated-motion
+              note: 'Es del viaje a Alfa Centauri, el problema que cierra la fase anterior. Si todavía no lo hiciste, dejá ésta para después.'
             - activity: physics.springs-pendulums-and-circuits
               note: 'Desde acá los dos caminos son el mismo: manda King. Dourmashkin y Georgi, que son gratis, entran donde King pasa rápido.'
             - activity: physics.harmonic-oscillator
@@ -419,7 +423,6 @@ route:
             - Decir cuándo se puede sumar infinitos modos, y qué se puede romper.
           steps:
             - activity: physics.sound-wave-equation
-              note: 'Las tres últimas lecturas van **después del problema**.'
             - activity: physics.note-of-a-bottle
               optional: true
             - activity: math.series
@@ -431,13 +434,13 @@ route:
             - activity: physics.harmonics
               optional: true
             - activity: physics.interference-and-diffraction
-              note: '**Va después del problema.**'
+              note: '**Va después del problema.** Abrí antes el problema: está al final de la lista de la fase.'
             - activity: physics.waves
               optional: true
-              note: '**Va después del problema.**'
+              note: '**Va después del problema.** Abrí antes el problema: está al final de la lista de la fase.'
             - activity: physics.symmetry-in-physical-laws
               optional: true
-              note: '**Va después del problema.** Es optativa, pero sería una pena.'
+              note: '**Va después del problema.** Abrí antes el problema: está al final de la lista de la fase. Ésta es optativa, pero sería una pena saltearla.'
           closing: physics.stretched-octave
       elaboration: [designed, researched, bibliography-selected, exercises-included]
       reviews:
@@ -508,12 +511,12 @@ route:
         - { target: stage:physics-mathematics/reading-physics-again, relation: strict, note: 'La mecánica, las ecuaciones diferenciales y los osciladores acoplados. Las preguntas que siguen son para hacerse de memoria: si una no sale, releé sólo lo que dice. No frenan nada.' }
         - { target: concept:newtons-second-law, relation: review }
         - { target: concept:differential-equations, relation: review }
-        - { target: activity:physics.ropes-drag-and-pulleys, relation: review, note: '¿Cómo se mueve un bloque sobre una cuña que también resbala? Si no sale: Dourmashkin, ejemplo 8.10, para los dos caminos de la etapa 1.' }
+        - { target: activity:physics.ropes-drag-and-pulleys, relation: review, note: '¿Qué aceleración tiene un bloque que baja sin rozar por una cuña que alguien empuja con aceleración constante? Si no sale: Dourmashkin, ejemplo 8.10, para los dos caminos de la etapa 1.' }
         - { target: activity:physics.momentum-and-center-of-mass, relation: review, note: '¿Por qué las fuerzas internas no mueven el centro de masa? Si no sale: Dourmashkin 10.3 a 10.6, o Kleppner 4.2 y 4.3.' }
         - { target: activity:physics.potential-energy-and-energy-diagrams, relation: review, note: 'Con un dibujo de la energía potencial, ¿dónde hay equilibrio y dónde rebota la partícula? Si no sale: Dourmashkin 14.6.' }
         - { target: activity:math.integration-by-substitution-and-parts, relation: review, note: '¿Cómo se integra por partes, y qué les pasa a los extremos? Si no sale: Apostol I, 5.9.' }
         - { target: activity:physics.angular-momentum, relation: review, note: '¿Cuándo no apuntan igual el momento angular y la velocidad angular? Si no sale: Dourmashkin 19.7, o Kleppner 8.2. Feynman I, 20, para verlo contado.' }
-        - { target: activity:physics.kepler-laws-and-orbit-changes, relation: review, note: '¿Por qué una fuerza central conserva el momento angular? Si no sale: Dourmashkin 25.6, o Kleppner 10.3. Apostol I, 14.16, 14.17 y 14.20, como segunda mirada.' }
+        - { target: activity:physics.planetary-orbits, relation: review, note: '¿Por qué una fuerza central conserva el momento angular? Si no sale: Dourmashkin 25.3, o Kleppner 10.3. Apostol I, 14.16, 14.17 y 14.20, como segunda mirada.' }
       phases:
         - id: choosing-coordinates
           title: Elegir las coordenadas
@@ -721,7 +724,7 @@ route:
           note: Leyó los puntos de las lecturas y de las fases, con Cline, Tong y Stewart abiertos y los otros libros de memoria. Pidió catorce correcciones, sobre todo en el camino gratis. No es una persona experta, y no volvió a leer lo corregido.
       verification:
         status: unverified
-        note: 'Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden, las pistas de «Mirá bien» y lo que se puede saltear salen de títulos y de conocimiento general, salvo en las lecturas de la unidad de principios variacionales. Falta mirar con el libro abierto: que Goldstein 4.3 use determinantes y 4.6, autovalores; que Goldstein 4.6 se lea sin 4.5, y 8.5 y 8.6 sin 8.4; que Simmons § 67 muestre dónde se pasa de la integral al integrando, y que el § 68 use un multiplicador constante; que el apéndice B de Simmons llegue a las ecuaciones de Lagrange; que Goldstein 8.6 se siga con sólo Tong 4.7 antes; que en Goldstein 1.5 la disipación se lea sola; que Feynman I, 26 se lea sin 25 ni 27; que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que se saltea, y los capítulos de Feynman I del repaso, que se eligieron por el título. De Cline se leyó el texto por arriba, sin rehacer las cuentas. Goldstein quizá no divida por $2\pi$ en 10.6: es de memoria. Lo que hay que saber al terminar cada lectura lo escribió una IA, con Cline, Tong y Stewart abiertos; para Goldstein y los otros libros en papel sale de conocimiento general. Otra IA leyó esos puntos con los tres abiertos: odd/research/review-stage-2-content.md. Lo que se corrigió después no lo leyó nadie más. **Nadie comprobó** que esos puntos salgan también de Goldstein y de los otros libros en papel, ni qué dice Feynman I, 26 del espejismo.'
+        note: 'Lo escribió una IA y ninguna persona experta lo revisó. Se comprobaron los números de capítulo y de sección, no de qué trata cada uno por dentro. Las razones del orden, las pistas de «Mirá bien» y lo que se puede saltear salen de títulos y de conocimiento general, salvo en las lecturas de la unidad de principios variacionales. Falta mirar con el libro abierto: que Goldstein 4.3 use determinantes y 4.6, autovalores; que Goldstein 4.6 se lea sin 4.5, y 8.5 y 8.6 sin 8.4; que Simmons § 67 muestre dónde se pasa de la integral al integrando, y que el § 68 use un multiplicador constante; que el apéndice B de Simmons llegue a las ecuaciones de Lagrange; que Goldstein 8.6 se siga con sólo Tong 4.7 antes; que en Goldstein 1.5 la disipación se lea sola; que Feynman I, 26 se lea sin 25 ni 27; que Marsden–Tromba 3.4 se lea sin 3.1–3.3, salvo el criterio que se saltea, y el capítulo 20 de Feynman I del repaso, que se eligió por el título. De Cline se leyó el texto por arriba, sin rehacer las cuentas. Goldstein quizá no divida por $2\pi$ en 10.6: es de memoria. Lo que hay que saber al terminar cada lectura lo escribió una IA, con Cline, Tong y Stewart abiertos; para Goldstein y los otros libros en papel sale de conocimiento general. Otra IA leyó esos puntos con los tres abiertos: odd/research/review-stage-2-content.md. Lo que se corrigió después no lo leyó nadie más. **Nadie comprobó** que esos puntos salgan también de Goldstein y de los otros libros en papel, ni qué dice Feynman I, 26 del espejismo.'
     - id: fields-and-fourier
       title: Campos, potenciales y Fourier
       summary: Electromagnetismo hasta Maxwell. Teoremas integrales, derivadas parciales, Green.

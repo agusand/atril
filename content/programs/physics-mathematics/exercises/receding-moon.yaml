@@ -49,7 +49,7 @@ solution:
     1. La Tierra gira más rápido que la Luna en su órbita, y adelanta el bulto de agua que tira de ella. La acercarían si girara más despacio o en sentido contrario.
     2. Unas 2,1 milésimas de segundo por siglo.
     3. Unos $3{,}1\times10^{12}$ W, que salen del giro de la Tierra. La Luna recibe menos del 4 % de lo que la Tierra pierde.
-    4. A unos $5{,}54\times10^{8}$ m, con día y mes de unos 47 días de hoy. Es un mínimo de la energía, y tardaría miles de millones de años.
+    4. Hay dos. La lejana, a unos $5{,}54\times10^{8}$ m, con día y mes de unos 47 días de hoy: hacia ahí va. La cercana, a unos $1{,}46\times10^{7}$ m, con 4,9 horas: de ahí se escapa siempre. Al ritmo de hoy tardaría unos 4 500 millones de años.
     5. Un 2,4 % en la distancia: unos $5{,}41\times10^8$ m y 45,6 días.
   reasoning: |-
     **Preparación.** $\mu\approx7{,}253\times10^{22}$ kg. Llamá $n$ a la velocidad angular de la órbita y $\omega$ a la de la Tierra. Para una órbita circular,
@@ -123,7 +123,7 @@ criteria:
   - { description: dicho qué se ignoró y en qué dirección cambiaría el resultado }
 frequentMistakes:
   - Conservar la energía en vez del momento angular.
-  - 'Pensar que la Luna, al recibir energía, va más rápido: va más lento, como el planeta del problema 5, al revés.'
+  - 'Pensar que la Luna, al recibir energía, va más rápido: va más lento, como el planeta que cae de a poco, en la fase 5, pero al revés.'
   - Quedarse con la primera raíz que aparece.
   - Sumar los dos momentos angulares como números en el punto 5.
 further:

@@ -26,12 +26,12 @@ prerequisites:
   - { target: activity:math.taylor-polynomials, relation: strict, note: 'Taylor, con su error.' }
   - { target: activity:physics.kinetic-energy-work-and-power, relation: strict, note: El trabajo de una fuerza. }
 hints:
-  - La balanza no mide $dv/dt$ visto desde la Tierra. Pensá en un sistema inercial que en este instante va a la par de la nave, y mirá qué velocidad gana la nave en él durante un momento muy breve.
-  - 'Las velocidades no se suman, pero hay una función de la velocidad que sí. Buscala: es la que crece de manera pareja con el reloj de a bordo.'
-  - 'Para el motor, mirá la nave desde el sistema que va a la par: la luz que sale se lleva energía $E$ y momento $E/c$. Para las noticias, seguí el rayo que sale de la Tierra en el instante $t_e$ y buscá dónde corta la trayectoria.'
   - 'Con el momento tenés $\gamma v=gt$. Despejá la velocidad. Para la distancia hay un atajo: el trabajo de una fuerza constante es la energía ganada.'
   - 'El reloj de a bordo avanza $dt/\gamma$. Escribí $\gamma$ en función de $gt/c$ y mirá la integral que te dieron.'
-  - Para el motor, hacé la cuenta del momento y de la energía de **todo**, nave y luz, vista desde la Tierra. Para las noticias, seguí el rayo que sale de la Tierra en el instante $t_e$ y buscá cuándo alcanza a la nave.
+  - 'Para el motor, hacé la cuenta del momento y de la energía de **todo**, nave y luz, vista desde la Tierra. Para las noticias, seguí el rayo que sale de la Tierra en el instante $t_e$ y buscá cuándo alcanza a la nave.'
+  - '**Otra manera, más larga.** La balanza no mide $dv/dt$ visto desde la Tierra. Pensá en un sistema inercial que en este instante va a la par de la nave, y mirá qué velocidad gana la nave en él durante un momento muy breve.'
+  - '**Otra manera, más larga.** Las velocidades no se suman, pero hay una función de la velocidad que sí. Buscala: es la que crece de manera pareja con el reloj de a bordo.'
+  - '**Otra manera, más larga.** Para el motor, mirá la nave desde el sistema que va a la par: la luz que sale se lleva energía $E$ y momento $E/c$. Para las noticias, seguí el rayo que sale de la Tierra en el instante $t_e$ y buscá dónde corta la trayectoria.'
 solution:
   answer: |
     1. 6,00 años para la Tierra y 3,58 para la tripulación. La velocidad máxima es $0{,}952\,c$.

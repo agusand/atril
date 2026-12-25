@@ -6,7 +6,7 @@ type: reading
 title: Qué fuerza hace girar a lo que gira
 objectives:
   - Decir qué fuerza real apunta al centro en un caso dado, en vez de agregar una.
-  - Calcular cuánto dura una vuelta de la Luna a partir de la masa de la Tierra.
+  - Calcular cuánto dura una vuelta de la Luna a partir de la masa de la Tierra y de la distancia.
 motivation: 'Girar no pide una fuerza nueva: pide que alguna de las que ya están apunte al centro.'
 instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 2.10: dinámica en polares. La nota 3.1, sobre la cáscara, es optativa. En total son 5 páginas.'
 resources:

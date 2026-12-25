@@ -7,7 +7,7 @@ title: Sogas, poleas y roce con el aire
 objectives:
   - Sacar cómo cambia la tensión a lo largo de una soga mirando un pedacito.
   - Escribir la ecuación que ata los movimientos de dos cuerpos unidos por una soga y poleas.
-  - Decir qué velocidad no pasa nunca algo que cae en un fluido, sin resolver la ecuación.
+  - Decir qué velocidad no pasa nunca algo que se suelta en un fluido, sin resolver la ecuación.
 motivation: Donde un pedacito muy chico de soga alcanza para saber qué hace la soga entera.
 instructions: '**Si vas con Kleppner,** en lugar de Dourmashkin leé 3.5 a 3.7: ecuaciones diferenciales, viscosidad, resorte; y los ejemplos 3.3 y 3.7. En total son 12 páginas.'
 resources:

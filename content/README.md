@@ -48,6 +48,8 @@ Bad: "Entender la energía potencial." It is the title again, and anyone can say
 
 **Hints are only ever added at the end.** What is recorded is the position of the last one that was opened. Do not insert, reorder, split or remove any once published: correct its wording, or add another after the last. It holds for every exercise.
 
+**One exception:** when the statement changed so much that the first hints lead down a road it no longer asks for, the good ones go first, with the same count. Who had opened the old ones sees as many open, now with the new texts, and nothing asks them about it: that costs less than a wrong road for everyone who comes after. Keep the old ones after, saying what they are.
+
 # Writing a full unit
 
 **The learner never sees a unit as a page.** The application opens each activity as a session: one thing on the screen at a time, with the book on the desk. Judge a unit by going through its sessions, moment by moment, and not by reading its files.

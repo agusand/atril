@@ -30,7 +30,7 @@ statement: |-
   - La suma de modos de A se puede derivar término a término. Cuándo está permitido es tema de la fase 14.
   - En B, la lectura «Qué vuelve y qué pasa cuando la cuerda cambia» da cuánto vuelve y cuánto pasa para ondas $e^{ikx}$. Esos dos números no dependen de $k$: valen para un pulso de cualquier forma. Lo que vuelve viaja al revés, así que su dibujo queda como en un espejo.
 
-  **Una pregunta nuestra.** ¿Por qué el modo más grave no suena en A? Contestala sin integrar. ¿Dónde y cómo habría que golpear para que sonara lo más posible?
+  **Una pregunta nuestra.** Hacela al final. ¿Se podía saber qué modos callan en A sin integrar? ¿Dónde y cómo habría que golpear para que el más grave sonara lo más posible?
 prerequisites:
   - { target: activity:physics.standing-waves, relation: strict, note: Los modos de una cuerda. }
   - { target: activity:physics.fourier-on-a-string, relation: strict, note: Repartir una forma en modos. }
@@ -56,7 +56,7 @@ solution:
 
     ### Respuesta a la pregunta nuestra
 
-    El modo más grave es igual de los dos lados del medio, y el golpe es opuesto: lo que una mitad le da, la otra se lo quita. Lo mismo les pasa a todos los modos impares. Para que suene lo más posible, el golpe tiene que ir todo para el mismo lado y ser en el medio, donde ese modo se mueve más. Es lo contrario de lo que hace un piano, que golpea cerca de una punta para tener muchos.
+    Sí, por simetría. El modo más grave es igual de los dos lados del medio, y el golpe es opuesto: lo que una mitad le da, la otra se lo quita. Lo mismo les pasa a todos los modos impares. Para que suene lo más posible, el golpe tiene que ir todo para el mismo lado y ser en el medio, donde ese modo se mueve más. Es lo contrario de lo que hace un piano, que golpea cerca de una punta para tener muchos.
 
     Nadie más leyó esta respuesta.
   verification:

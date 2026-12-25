@@ -27,7 +27,7 @@ statement: |-
   - Una banda o un hilo tenso, con tensión $T$, tira de costado con una fuerza $T$ por su pendiente. Para desplazamientos chicos, la pendiente es la diferencia de alturas dividida por el largo, y $T$ no cambia.
   - En B pide «la matriz $M^{-1}K$». Es la tabla de los cuatro coeficientes de tus dos ecuaciones, con las masas ya pasadas al otro lado. Si trabajás con las dos ecuaciones, es lo mismo.
 
-  Los demás problemas de esos exámenes son de luz: no son para esta etapa.
+  Los demás problemas de esos exámenes dejalos. El n.º 5 del primero te espera en la fase 13: no mires su solución, págs. 12 a 14.
 
   **Una pregunta nuestra sobre B.** Apartaste una cuenta y la soltaste. ¿Vuelve alguna vez el hilo a estar **exactamente** como al principio?
 prerequisites:
