@@ -12,7 +12,7 @@ import { OtherWays } from "../shell/OtherWays.tsx";
 import { mainBookOf, nameOf, nameOfReading } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { ROUTE } from "../study/address.ts";
-import { followingOf, isPhaseClosed, notebookOf, numberOfPhase, phaseOf } from "../study/route.ts";
+import { followingOf, isPhaseClosed, notebookOf, numberOfPhase, phaseOf, problemNamed } from "../study/route.ts";
 import { isOwned } from "../study/shelves.ts";
 import { placesOf } from "../study/session-state.ts";
 import { progressOf, sessionOf } from "../study/studies.ts";
@@ -124,7 +124,7 @@ function Extras({ session: { after } }: { session: StudySession }): JSX.Element 
     <section className="block">
       <h2>{words.more}</h2>
       {after.optional.map((book, i) => <Extra key={i} book={book} />)}
-      {program.problems.filter(({ exercise }) => after.exercises.some((each) => each.exercise === exercise)).map((problem) => (
+      {after.exercises.flatMap(({ exercise }) => problemNamed([program], exercise) ?? []).map((problem) => (
         <p key={problem.exercise}>{words.problem} <a {...toSubject(problem)}>{problem.title}</a></p>
       ))}
     </section>

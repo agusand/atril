@@ -75,16 +75,17 @@ describe("the route of a program", () => {
 
   it("says of each reading what for, why there, and when it can be skipped", () => {
     const series = step("math.series");
-    assert.deepEqual([series.lead, series.skipIf], [renderInline("Feynman va a sumar infinitas oscilaciones. ¿Cuándo está permitido?"), renderInline(content.activities.get("math.series")?.skipIf ?? "")]);
+    assert.deepEqual([series.lead, series.skipIf], [renderInline(content.activities.get("math.series")?.motivation ?? ""), renderInline(content.activities.get("math.series")?.skipIf ?? "")]);
     const walk = step("physics.physics-and-other-sciences");
-    assert.deepEqual([walk.optional, walk.note, walk.skipIf], [true, "Es un paseo, y nada de esta etapa depende de él.", ""]);
+    assert.deepEqual([walk.optional, walk.note, walk.skipIf], [true, "Es un paseo.", ""]);
   });
 
   it("says when the reading changes of book, and when it goes back to one, also from a phase to the next", () => {
-    const changes = booksInOrder(stepsOfStage(first)).filter(({ change }) => change !== null);
-    assert.deepEqual(changes.slice(0, 5).map(({ step: { activity }, book, change }) => [activity, book?.title, change]), [
-      ["physics.atoms-in-motion", "Lecciones de Física I", "new"], ["math.induction-and-sums", "Calculus I", "new"], ["physics.probability", "Lecciones de Física I", "back"],
-      ["math.limits-and-continuity", "Calculus I", "back"], ["physics.motion", "Lecciones de Física I", "back"],
+    // The first two are of a phase, and the others of the next one.
+    const some = ["physics.atoms-in-motion", "physics.basic-physics", "math.derivative", "physics.motion", "math.series"].map((id) => step(id, own));
+    const changes = booksInOrder(some).filter(({ change }) => change !== null);
+    assert.deepEqual(changes.map(({ step: { activity }, book, change }) => [activity, book?.title, change]), [
+      ["physics.atoms-in-motion", "The Feynman Lectures on Physics, Volume I", "new"], ["math.derivative", "Calculus I", "new"], ["physics.motion", "The Feynman Lectures on Physics, Volume I", "back"], ["math.series", "Calculus I", "back"],
     ]);
   });
 

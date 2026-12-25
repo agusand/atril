@@ -26,3 +26,9 @@ export function notesOf(programs: readonly Program[], studies: Studies): Note[] 
     ];
   }).sort((a, b) => b.at - a.at);
 }
+
+/** How many doubts are open in a program, by the rule of `openDoubts` in the service: what left the route does not count. */
+export function openDoubtsOf(program: Program, studies: Studies): number {
+  const outside = new Set<Notebook>([...program.outside.steps, ...program.outside.problems]);
+  return notesOf([program], studies).filter(({ subject, isOpenDoubt }) => isOpenDoubt && !outside.has(subject)).length;
+}

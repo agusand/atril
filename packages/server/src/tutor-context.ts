@@ -13,11 +13,11 @@ export interface TutorPlace {
   about: string;
 }
 
-/** Undefined when the content does not have the programme, or the programme does not have that. */
+/** Undefined when the content does not have the programme, or that is of others and not of this one. */
 export function studyContext({ program: id, about }: TutorPlace, study: Study): StudyContext | undefined {
   const { content } = study;
   const program = content.program(id);
-  if (program === undefined || !content.scopeOf(id).includes(about)) return undefined;
+  if (program === undefined || ![...content.scopeOf(id), ...content.outsidePrograms()].includes(about)) return undefined;
   const recorded = study.studyOf(id);
   if (recorded === undefined) return undefined;
   const { stage, phase } = whereIn(program, about, study);
@@ -97,8 +97,10 @@ function ofProblem({ title, statement, source, hints = [], solution }: Exercise,
 }
 
 /** A phase or the whole programme. */
-function ofRoute({ description, route, alternativeRoutes = [] }: Program, phase: Phase | undefined, recorded: ProgramStudy, { content }: Study): Partial<StudyContext> {
-  const statuses = new Map(recorded.activities.map(({ reference, value }) => [reference, value?.status]));
+function ofRoute({ id, description, route, alternativeRoutes = [] }: Program, phase: Phase | undefined, recorded: ProgramStudy, { content }: Study): Partial<StudyContext> {
+  // What left the route is not of the programme any more.
+  const covered = new Set(content.scopeOf(id));
+  const statuses = new Map(recorded.activities.filter(({ reference }) => covered.has(reference)).map(({ reference, value }) => [reference, value?.status]));
   const activities = phase === undefined ? [...statuses.keys()] : (phase.steps ?? []).map(({ activity }) => `activity:${activity}`);
   const titles = content.titlesOf(activities);
   const steps = phase?.steps ?? [route, ...alternativeRoutes].flatMap((each) => each?.stages ?? []).flatMap((stage) => [...stage.steps ?? [], ...(stage.phases ?? []).flatMap((each) => each.steps ?? [])]);

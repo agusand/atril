@@ -1,6 +1,6 @@
 import type { Content, Stage as SourceStage } from "academic-content";
 import { bookIdOf } from "../src/study/shelves.ts";
-import type { Phase, Program, Stage, StageKind, StudySession, WholeProblem, Work } from "../src/study/study-session.ts";
+import type { Outside, Phase, Program, Stage, StageKind, StudySession, WholeProblem, Work } from "../src/study/study-session.ts";
 import { buildProblem, problemOfWhole } from "./build-problem.ts";
 import { buildSession, stepOfSession, type Surroundings } from "./build-session.ts";
 import { editionOf, isNumberChecked, nameOfPart, partOf, shortNameOf } from "./catalogue.ts";
@@ -32,9 +32,24 @@ export function buildPrograms(content: Content, warn: (message: string) => void)
         phases: (phases.get(stage.id) ?? []).map(({ sessions: read, ...phase }) => ({ ...phase, steps: read.map(stepOfSession) })),
       })),
       problems: own.flatMap((id) => problems.get(id) ?? []).map(problemOfWhole),
+      outside: { steps: [], problems: [] },
     };
   });
-  return { programs, sessions, problems };
+  const [first, ...others] = programs;
+  if (first === undefined) return { programs, sessions, problems };
+  // Nothing in the content says of which program it was, and an address opens it in the first one that has it.
+  const outside = outsideOf(content, sessions, problems, warn);
+  return { programs: [{ ...first, outside }, ...others], sessions, problems };
+}
+
+/** What no route has, as it would be in one. It adds its words to those of the others. */
+function outsideOf(content: Content, sessions: Map<string, StudySession>, problems: Map<string, WholeProblem>, warn: (message: string) => void): Outside {
+  const route = new Set(sessions.keys());
+  const steps = [...content.activities.values()].filter(({ id }) => !route.has(id)).map((activity) => buildSession(content, activity, { steps: route, met: new Set(), warn, optional: false, note: "" }));
+  const left = [...content.exercises.keys()].filter((id) => !problems.has(id)).map((id) => buildProblem(content, id, route));
+  for (const step of steps) sessions.set(step.activity, step);
+  for (const problem of left) problems.set(problem.exercise, problem);
+  return { steps: steps.map(stepOfSession), problems: left.map(problemOfWhole) };
 }
 
 /** What a stage says of itself, and what the others say of it. */

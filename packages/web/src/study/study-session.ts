@@ -17,7 +17,11 @@ export interface Program {
   stages: readonly Stage[];
   /** The problems that close its phases and those of its activities. */
   problems: readonly Problem[];
+  /** What is written and no route has: what left it. It is only to find what the person did with it, and it counts for nothing else. */
+  outside: Outside;
 }
+
+export interface Outside { steps: readonly Step[]; problems: readonly Problem[] }
 
 /** The trunk is read in order, the destinations go on from it, and the branches are for whoever wants them. */
 export const stageKinds = ["trunk", "destination", "branch"] as const;

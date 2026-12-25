@@ -1,0 +1,8 @@
+# No route has it: only the reading that left with it.
+format: 1
+kind: exercise
+id: physics.bridge-before
+title: El puente de antes
+origin: original
+statement: ¿Con qué paso no conviene cruzarlo?
+hints: [Contá los pasos.]

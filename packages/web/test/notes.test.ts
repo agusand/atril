@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { readerAt } from "../src/saving/reader.ts";
 import { apart } from "../src/study/dates.ts";
-import { notesOf } from "../src/study/notes.ts";
+import { notesOf, openDoubtsOf } from "../src/study/notes.ts";
 import { closedPhasesOf, notebookOf, problemOf, stepsOf } from "../src/study/route.ts";
 import { placesOf, type SessionEvent } from "../src/study/session-state.ts";
 import { keyOf, progressOf, sessionOf } from "../src/study/studies.ts";
@@ -211,7 +211,7 @@ describe("what the service says of everything", () => {
     const [, second] = stepsOf(programs);
     assert.ok(second !== undefined);
     const doubt = (step: Step): SessionEvent => ({ type: "doubt", place: placesOf(step)[0] ?? "", text: "¿por qué?" });
-    const counts = (seen: Tab): (number | undefined)[] => [notesOf([program], seen.view.studies).filter(({ isOpenDoubt }) => isOpenDoubt).length, place.service().study.summary(0).programs[0]?.openDoubts];
+    const counts = (seen: Tab): (number | undefined)[] => [openDoubtsOf(program, seen.view.studies), place.service().study.summary(0).programs[0]?.openDoubts];
     for (const step of [atoms, second]) tab.record(step, doubt(step));
     // What is not a doubt does not count, before beginning again nor after.
     tab.record(water, { type: "write", about: `exercise:${water.exercise}`, text: "230 km" });

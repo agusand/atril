@@ -198,6 +198,17 @@ export class ContentStore {
     return this.scopeOf(program).filter((reference) => /^(?:activity|evaluation|exercise|phase|program):/.test(reference));
   }
 
+  /** What the content has to read, to answer or to solve, and no program covers: it left all of them. */
+  outsidePrograms(): string[] {
+    return this.#all(
+      (row) => referenceRow.parse(row).reference,
+      `SELECT reference FROM definition
+       WHERE (reference LIKE 'activity:%' OR reference LIKE 'evaluation:%' OR reference LIKE 'exercise:%' OR reference LIKE 'edition:%' OR reference LIKE 'part:%')
+         AND reference NOT IN (SELECT reference FROM program_scope)
+       ORDER BY reference`,
+    );
+  }
+
   /** What became of old identifiers. It is read each time because another process may have stored newer content. */
   lineage(): Lineage {
     const changes = this.#all((row) => changeSchema.parse(bodyOf(row)), "SELECT body FROM ledger ORDER BY position");

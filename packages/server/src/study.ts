@@ -112,21 +112,26 @@ export class Study {
 
   /** What is recorded about everything that a program covers, or undefined if the content does not have the program. */
   progressOf(program: string): ProgramProgress | undefined {
-    return this.#snapshot(() => this.#progressOf(program, this.#carryOver().states));
+    return this.#snapshot(() => (this.content.isDefined(`program:${program}`) ? this.#progressIn(this.content.scopeOf(program), this.#carryOver().states) : undefined));
   }
 
-  /** What `progressOf` gives, with how each session goes, the texts and the times when each activity was begun again. */
+  /**
+   * What `progressOf` gives, with how each session goes, the texts and the times when each activity was begun again. It also has what no
+   * program covers any more, because what the learner did with it is still theirs.
+   */
   studyOf(program: string): ProgramStudy | undefined {
     return this.#snapshot(() => {
       const old = this.#carryOver();
-      const progress = this.#progressOf(program, old.states);
-      if (progress === undefined) return undefined;
-      const owners = this.content.ownersIn(program);
+      if (!this.content.isDefined(`program:${program}`)) return undefined;
+      const outside = this.content.outsidePrograms();
+      const [progress, left] = [this.#progressIn(this.content.scopeOf(program), old.states), this.#progressIn(outside, old.states)];
+      const isRecorded = ({ value }: Progress<unknown>): boolean => value !== null;
+      const owners = [...this.content.ownersIn(program), ...outside.filter((reference) => !/^(?:edition|part):/.test(reference))];
       const restarts = this.#restarts();
       const withRestart = <Value>(items: readonly Progress<Value>[]) => items.map((item) => ({ ...item, restartedAt: restarts.get(item.reference) ?? null }));
       return {
-        ...progress, seq: this.#lastSeq(),
-        activities: withRestart(progress.activities), problems: withRestart(progress.problems),
+        ...progress, seq: this.#lastSeq(), parts: [...progress.parts, ...left.parts.filter(isRecorded)],
+        activities: withRestart([...progress.activities, ...left.activities.filter(isRecorded)]), problems: withRestart([...progress.problems, ...left.problems.filter(isRecorded)]),
         sessions: [...this.#sessionsIn(owners, old.sessions), ...this.#openedIn(owners, restarts)], writings: this.#writingsIn(owners), unplaced: this.#unplacedIn(owners),
       };
     });
@@ -350,9 +355,7 @@ export class Study {
     return (reference) => own.get(reference) ?? carried.get(reference);
   }
 
-  #progressOf(program: string, old: CarryOver<StudyState>): ProgramProgress | undefined {
-    if (!this.content.isDefined(`program:${program}`)) return undefined;
-    const scope = this.content.scopeOf(program);
+  #progressIn(scope: readonly string[], old: CarryOver<StudyState>): ProgramProgress {
     const recordOf = this.#recordsIn(scope, old);
     const list = <Value>(kind: RegExp, valueOf: (state: StudyState) => Value | null): Progress<Value>[] =>
       scope.filter((reference) => kind.test(reference)).map((reference) => {

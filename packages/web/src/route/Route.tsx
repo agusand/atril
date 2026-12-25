@@ -9,12 +9,12 @@ import { Rich } from "../shell/Rich.tsx";
 import { Button } from "../shell/Tool.tsx";
 import { addressOfBook, addressOfPart } from "../study/address.ts";
 import { sayParts } from "../study/parts.ts";
-import { countOf, isPhaseClosed, MARKS, notebookOf, numberOfPhase, phaseOfSubject, problemsEndedBy, stepsOf, stepsOfStage } from "../study/route.ts";
+import { countOf, isPhaseClosed, keptOutside, MARKS, notebookOf, numberOfPhase, phaseOfSubject, problemsEndedBy, stepsOf, stepsOfStage } from "../study/route.ts";
 import { isOpen } from "../study/studies.ts";
 import { isOwned, neededBy } from "../study/shelves.ts";
 import { stageKinds, type LibraryBook, type Phase, type Stage, type Step } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
-import { Box, Readings, type Choosing } from "./Readings.tsx";
+import { Box, ReadingRow, Readings, type Choosing } from "./Readings.tsx";
 
 const words = texts.programa;
 
@@ -38,6 +38,7 @@ export function Route({ chosen, isBack, begins, unfolded, onUnfold, title }: Pro
   const [selected, select] = useState<ReadonlySet<string>>(new Set());
   const sheet = useRef<HTMLDivElement>(null);
   const steps = stepsOf([program]);
+  const left = keptOutside(program, studies).steps;
 
   useEffect(() => { if (chosen !== null && !isBack) sheet.current?.querySelector(`[data-part="${chosen}"]`)?.scrollIntoView({ block: "start" }); }, [chosen, isBack]);
   const finish = (): void => { setMarking(false); select(new Set()); };
@@ -87,6 +88,12 @@ export function Route({ chosen, isBack, begins, unfolded, onUnfold, title }: Pro
           </section>
         );
       })}
+      {!isMarking && left.length > 0 && (
+        <section className="part">
+          <h2>{words.outside}<span className="faint">{words.outsideWhat}</span></h2>
+          <ol className="readings">{left.map((step) => <li key={step.activity} className="row-with-box"><ReadingRow step={step} choosing={null} /></li>)}</ol>
+        </section>
+      )}
       {isMarking && (
         <div className="marking-bar" role="region" aria-label={words.bar}>
           <p aria-live="polite">{selected.size === 0 ? words.choose : words.chosen(selected.size)}</p>

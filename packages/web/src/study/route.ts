@@ -1,6 +1,6 @@
 import { isOpen, referenceOf, sessionOf, type Studies } from "./studies.ts";
 import { hasWork, type SessionEvent, type SessionState } from "./session-state.ts";
-import type { Book, Notebook, Phase, PhaseNotes, Problem, Program, Stage, Step, Subject } from "./study-session.ts";
+import type { Book, Notebook, Outside, Phase, PhaseNotes, Problem, Program, Stage, Step, Subject } from "./study-session.ts";
 
 export function stepsOfStage({ phases }: Pick<Stage, "phases">): Step[] {
   return phases.flatMap(({ steps }) => steps);
@@ -13,6 +13,24 @@ export function stepsOf(programs: readonly Program[]): Step[] {
 
 export function problemsOf(programs: readonly Program[]): Problem[] {
   return programs.flatMap(({ problems }) => problems);
+}
+
+/** The one that an address or a reference names, also when it is no longer in the route. */
+export function stepNamed(programs: readonly Program[], activity: string): Step | null {
+  return [...stepsOf(programs), ...programs.flatMap(({ outside }) => outside.steps)].find((step) => step.activity === activity) ?? null;
+}
+
+export function problemNamed(programs: readonly Program[], exercise: string): Problem | null {
+  return [...problemsOf(programs), ...programs.flatMap(({ outside }) => outside.problems)].find((problem) => problem.exercise === exercise) ?? null;
+}
+
+/** What left the route and has something of the person: a mark, or something written. */
+export function keptOutside({ outside }: Program, studies: Studies): Outside {
+  const isKept = (subject: Subject): boolean => {
+    const state = sessionOf(subject, studies);
+    return state.begun || state.notes.length + state.earlier.length + state.unplaced.length > 0 || hasWork(state);
+  };
+  return { steps: outside.steps.filter(isKept), problems: outside.problems.filter(isKept) };
 }
 
 export function problemOf(programs: readonly Program[], exercise: string | null): Problem | null {
@@ -131,9 +149,9 @@ export function notebooksOf(programs: readonly Program[]): PhaseNotes[] {
   return programs.flatMap((program) => program.stages.flatMap(({ phases }) => phases.flatMap((phase) => notebookOf(program, phase) ?? [])));
 }
 
-/** Everything where the person can write something: the readings, the problems and the phases. */
+/** Everything where the person can write something: the readings, the problems and the phases, and what left the route. */
 export function everyNotebookOf(programs: readonly Program[]): Notebook[] {
-  return [...stepsOf(programs), ...problemsOf(programs), ...notebooksOf(programs)];
+  return [...stepsOf(programs), ...problemsOf(programs), ...notebooksOf(programs), ...programs.flatMap(({ outside }) => [...outside.steps, ...outside.problems])];
 }
 
 /** What comes after something in the route: the first thing after it that is not behind or, at the end, the first one that was left out. */

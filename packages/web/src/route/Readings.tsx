@@ -27,7 +27,7 @@ export function Readings({ phase, choosing }: { phase: Phase; choosing: Choosing
   );
 }
 
-function ReadingRow({ step, choosing }: { step: Step; choosing: Choosing | null }): JSX.Element {
+export function ReadingRow({ step, choosing }: { step: Step; choosing: Choosing | null }): JSX.Element {
   const { view: { studies }, now, toSubject } = useBench();
   const main = mainBookOf(step);
   const inside = (

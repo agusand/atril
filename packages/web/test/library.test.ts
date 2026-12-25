@@ -64,7 +64,7 @@ describe("the library", () => {
     assert.deepEqual(read.map(({ id }) => id).sort(), [...new Set([...readBy(programs), ...planned])].sort());
     assert.equal(new Set(library.map(({ title, authors }) => `${authors[0]} ${title}`)).size, library.length);
     // They are in the order in which they are read, and the first one is the first of the route.
-    assert.deepEqual([read[0]?.title, read[1]?.title], ["Lecciones de Física I", "Calculus I"]);
+    assert.deepEqual([read[0]?.title, read[1]?.title], ["Lecciones de Física I", "Classical Mechanics"]);
   });
 
   it("says of a book what the catalogue says", () => {
@@ -148,10 +148,10 @@ describe("the library", () => {
   });
 
   it("says which books a stage needs, also when its plan does not name them", () => {
-    const [first, second] = programs[0]?.stages ?? [];
-    assert.ok(first !== undefined && second !== undefined);
-    assert.equal(first.works.length, 0);
-    assert.deepEqual(neededBy(first).map(({ book: id }) => id).sort(), [...new Set(readBy([{ id: "", title: "", description: "", problems: [], stages: [first] }]))].sort());
+    const [planned, second] = programs[0]?.stages ?? [];
+    assert.ok(planned !== undefined && second !== undefined);
+    const first = { ...planned, works: [] };
+    assert.deepEqual(neededBy(first).map(({ book: id }) => id).sort(), [...new Set(readBy([{ id: "", title: "", description: "", problems: [], outside: { steps: [], problems: [] }, stages: [first] }]))].sort());
     assert.equal(neededBy(second), second.works);
   });
 

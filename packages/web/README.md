@@ -50,6 +50,8 @@ It follows the approved prototype, in `design/prototipo/`. A bar at the side is 
 
 **What is done, by weeks.** Readings recorded less than a second apart were marked at once, and nobody knows when they were read. So they count in the total and not in the weeks, and the home says how many they are. One reading marked alone cannot be told apart.
 
+**What left the route** and has something recorded or written is at the end of Programa (readings) and of Problemas, under "Lo que ya no está en el recorrido", and opens as it always did, from Notas too. Without anything recorded nothing is shown. The build puts what no route has in `outside` of the first program (`Outside` in `src/study/study-session.ts`), because the content does not say of which one it was. Nothing that counts, says what comes next or searches looks at it. The service gives what is recorded of it with the study of any program.
+
 **Shortcuts** are in `src/shell/Shortcuts.tsx` and are listed with `?`. `Ctrl K` finds readings, problems, books and screens.
 
 **The tutor** is on any screen, at the side (`T`): see [The tutor](#the-tutor).
@@ -192,7 +194,7 @@ Nothing in `src/study/` nor in `src/saving/*.ts` draws anything or knows the loo
 
 | File | Knows |
 | --- | --- |
-| `route.ts` | The readings in order, what is now, which marks each one can get, and when a phase is closed |
+| `route.ts` | The readings in order, what is now, which marks each one can get, when a phase is closed, and what left the route |
 | `home.ts`, `dates.ts` | What was left open, and what was done each week |
 | `notes.ts`, `search.ts`, `undo.ts` | What was written and where, how something is found, and what takes a change back |
 | `shelves.ts`, `parts.ts` | Which chapters of each book each stage uses, where one is in a book, and how chapters are said |

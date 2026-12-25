@@ -1,7 +1,7 @@
 import { useState, type JSX, type ReactNode } from "react";
 import type { Link, Navigation } from "../navigation.ts";
 import { addressOfProgram, HOME } from "../study/address.ts";
-import { notesOf } from "../study/notes.ts";
+import { openDoubtsOf } from "../study/notes.ts";
 import type { Undoable } from "../study/undo.ts";
 import { texts } from "../texts.ts";
 import { PHONE, useMedia } from "./use-media.ts";
@@ -50,7 +50,7 @@ export function Shell(props: Props): JSX.Element {
   const { section, crumbs, navigation, mood, onSwitchMood, layer, onLayer, onChoose, said, onUndo, onDismiss, tools, tutor, notices, children } = props;
   const { programs, program, view, to } = useBench();
   const close = (): void => onLayer(null);
-  const doubts = notesOf([program], view.studies).filter(({ isOpenDoubt }) => isOpenDoubt).length;
+  const doubts = openDoubtsOf(program, view.studies);
   const moodTip = texts.mood[mood === "day" ? "night" : "day"];
   const moodIcon = mood === "day" ? "moon" : "sun";
   const entry = (each: SectionLink): JSX.Element => <Entry key={each.section} {...each} link={to(each.path)} isHere={each.section === section} doubts={each.section === "notes" ? doubts : 0} onGo={close} />;

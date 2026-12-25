@@ -1,7 +1,7 @@
 import type { JSX, RefObject } from "react";
 import { useBench } from "../shell/bench.ts";
 import { Sign } from "../shell/Sign.tsx";
-import { closedBy, isBehind, numberOfPhase, standingOfProblem, statusOf } from "../study/route.ts";
+import { closedBy, isBehind, keptOutside, numberOfPhase, standingOfProblem, statusOf } from "../study/route.ts";
 import { sessionOf } from "../study/studies.ts";
 import type { Problem } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
@@ -10,13 +10,13 @@ const words = texts.problemas;
 
 /** The problems of the program: those that close its phases, in order, and those of its sessions. */
 export function Problems({ title }: { title: RefObject<HTMLHeadingElement | null> }): JSX.Element {
-  const { program } = useBench();
+  const { program, view: { studies } } = useBench();
   const closing = program.problems.filter((problem) => closedBy(program, problem) !== null);
   const others = program.problems.filter((problem) => !closing.includes(problem));
   return (
     <div className="sheet-page wide">
       <header className="page-heading"><div><h1 ref={title} tabIndex={-1} className="page-title">{words.title}</h1><p className="soft">{words.what}</p></div></header>
-      {[{ name: words.closing, what: null, list: closing }, { name: words.others, what: words.othersWhat, list: others }].filter(({ list }) => list.length > 0).map(({ name, what, list }) => (
+      {[{ name: words.closing, what: null, list: closing }, { name: words.others, what: words.othersWhat, list: others }, { name: texts.programa.outside, what: words.outsideWhat, list: keptOutside(program, studies).problems }].filter(({ list }) => list.length > 0).map(({ name, what, list }) => (
         <section key={name} className="part"><h2>{name}{what !== null && <span className="faint">{what}</span>}</h2><ul className="rows">{list.map((problem) => <Row key={problem.exercise} problem={problem} />)}</ul></section>
       ))}
     </div>

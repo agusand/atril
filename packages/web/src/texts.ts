@@ -309,6 +309,8 @@ export const texts = {
     markChosen: "Marcar como leídas",
     markedMany: (count: number) => `Marcaste ${counted(count, "lectura", "lecturas")}`,
     bar: "Marcar lo leído",
+    outside: "Lo que ya no está en el recorrido",
+    outsideWhat: "Lecturas que marcaste o donde escribiste. No hace falta seguirlas",
   },
   notas: {
     title: "Notas",
@@ -484,6 +486,7 @@ export const texts = {
     closing: "Los que cierran una fase",
     others: "Los de las sesiones",
     othersWhat: "Más cortos, para quien se quedó con ganas",
+    outsideWhat: "Problemas que hiciste o empezaste. No hace falta seguirlos",
     ready: "Listo para hacer",
     readFirst: "Faltan lecturas",
     inPhase: (n: number, title: string) => `Fase ${n}, ${title}`,

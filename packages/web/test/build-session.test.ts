@@ -68,7 +68,8 @@ describe("the unit as sessions", () => {
     assert.ok(program !== undefined && stage?.steps !== undefined);
     const stages = [{ ...stage, steps: stage.steps.slice(0, 3) }, { ...stage, id: "second", steps: stage.steps.slice(3) }];
     const split = sessionsOf({ ...own, programs: new Map([[program.id, { ...program, route: { stages } }]]) }).sessions;
-    assert.deepEqual([...split.keys()], stage.steps.map(({ activity }) => activity));
+    // What no stage has any more goes after them.
+    assert.deepEqual([...split.keys()].slice(0, stage.steps.length), stage.steps.map(({ activity }) => activity));
     assert.ok([...split.values()].every((session) => !("place" in session)));
   });
 
@@ -300,8 +301,10 @@ describe("a book with another layout", () => {
     const [stage] = program?.route?.stages ?? [];
     const [third] = work?.editions ?? [];
     assert.ok(work !== undefined && third !== undefined && program !== undefined && stage !== undefined);
+    const changed = withActivity(content, id, { prerequisites: [], prompts: [], ...change });
     const { sessions: one } = sessionsOf({
-      ...withActivity(content, id, { prerequisites: [], prompts: [], ...change }),
+      // The others, and the problems, speak of the parts that this book does not have here.
+      ...changed, activities: new Map([...changed.activities].filter(([name]) => name === id)), exercises: new Map(),
       works: new Map([...content.works, [work.id, { ...work, editions: [{ ...third, errata: [], ...book }] }]]),
       programs: new Map([[program.id, { ...program, route: { stages: [{ ...stage, steps: [{ activity: id }] }] } }]]),
     });

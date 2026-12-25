@@ -42,7 +42,7 @@ import { spotOf, spotOfSubject } from "./tutor/spot.ts";
 import type { Talk } from "./tutor/talk.ts";
 import type { Contents } from "./study/contents.ts";
 import { actToResume } from "./study/home.ts";
-import { everyNotebookOf, isLight, nowOf, stepsOf } from "./study/route.ts";
+import { everyNotebookOf, isLight, nowOf, problemNamed, stepNamed } from "./study/route.ts";
 import { readingsOfBooks } from "./study/shelves.ts";
 import { progressOf, sessionOf } from "./study/studies.ts";
 import type { LibraryBook, Notebook, Program, StudySession, Step, Subject, WholeProblem } from "./study/study-session.ts";
@@ -93,7 +93,7 @@ export function App({ programs, library, contents, keeper, talk, reader }: AppPr
   const problem = place.screen === "problem" ? place.problem : null;
   const act = place.screen === "step" ? place.act ?? actToResume(place.step, studies) : null;
   const owner = place.screen === "route" ? place.program?.id ?? null
-    : programs.find((each) => (step !== null && stepsOf([each]).includes(step)) || (problem !== null && each.problems.includes(problem)))?.id ?? null;
+    : programs.find((each) => (step !== null && stepNamed([each], step.activity) !== null) || (problem !== null && problemNamed([each], problem.exercise) !== null))?.id ?? null;
   const program = programs.find(({ id }) => id === (owner ?? chosen)) ?? programs[0];
   const now = program === undefined ? null : nowOf(program, studies);
   const summary = useSummary(reader, place.screen === "home" && phase === "ready", view.saving);

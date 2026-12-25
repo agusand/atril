@@ -147,6 +147,8 @@ A resource has `edition`, `parts` (empty for the whole edition), `role` and `not
 | `unplaced` | The texts about something that its activities no longer have: see below |
 | `seq` | The last change that is in the answer. If `GET /history?limit=1` has a later one, something changed |
 
+**What left every route is here too.** An activity, an evaluation or a problem that stays in the content and that no program covers any more comes in the study of every program, with its chapters and its texts, and only if something is recorded. It is not in `progress`, in the outline nor in `GET /summary`, so it counts for nothing. The tutor can be asked about it.
+
 **`restartedAt`** is when an activity was begun again for the last time: when it was recorded as `pending`, in the time of the learner. It is null if it never was. What has an earlier `occurredAt` belongs to another time, and nothing of it is deleted. If it is undone, `restartedAt` goes back too. When an identifier changes, it goes where the texts go.
 
 **`unplaced`** has the texts whose prompt or question was replaced by something that is not the same, was retired or is gone. They are not in `writings`. Besides what a text has, each one says:

@@ -62,8 +62,8 @@ function rowOfNote({ subject, kind, text, at, place }: Note, toSubject: ToSubjec
   return { key: `${keyOf(subject)} ${kind} ${at} ${place ?? ""}`, kind, text, at, where: whereOf(subject, place), link: toSubject(subject, place ?? undefined) };
 }
 
-function rowOfText({ writing, reference, value, occurredAt, owners, title }: Listed, subjects: readonly Notebook[], toSubject: ToSubject): Row {
-  const [subject] = owners.flatMap((owner) => subjectOfReference(subjects, owner) ?? []);
+function rowOfText({ writing, reference, value, occurredAt, owners, shownAt, title }: Listed, subjects: readonly Notebook[], toSubject: ToSubject): Row {
+  const [subject] = [...owners, ...shownAt].flatMap((owner) => subjectOfReference(subjects, owner) ?? []);
   const place = subject === undefined || value.place === undefined ? null : placeIn(subject, value.place) ?? null;
   const kind = value.kind === "note" || value.kind === "doubt" ? value.kind : reference.startsWith("exercise:") ? "result" : "answer";
   return {

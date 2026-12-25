@@ -26,7 +26,7 @@
 .figures h3 b { margin-inline-end: 4px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
 :is(.by-book, .short-list) a { display: flex; align-items: center; gap: 12px; min-block-size: 40px; margin-inline: -8px; padding-inline: 8px; border-radius: var(--round); }
 :is(.by-book, .short-list, .week) a:hover { background: var(--well); }
-.by-book a > span:first-child { inline-size: 76px; font-weight: 500; }
+.by-book a > span:first-child { inline-size: 92px; font-weight: 500; }
 .by-book .faint { inline-size: 88px; }
 .sticks { flex: 1; display: flex; flex-wrap: wrap; gap: 3px; }
 .sticks i { inline-size: 4px; block-size: 12px; border-radius: 1px; background: var(--line-strong); }

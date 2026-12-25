@@ -1,0 +1,8 @@
+# No route has it: it is what left the programme.
+format: 1
+kind: activity
+id: physics.waves-before
+type: reading
+title: Ondas, como antes
+resources: [{ edition: feynman-lectures-1/english, parts: [ch37] }]
+exercises: [physics.bridge-before]

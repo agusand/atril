@@ -1,5 +1,5 @@
 import type { Act } from "./acts.ts";
-import { problemOf, stepsOf } from "./route.ts";
+import { problemNamed, stepNamed } from "./route.ts";
 import type { LibraryBook, Problem, Program, Step } from "./study-session.ts";
 
 export const HOME = "/";
@@ -49,14 +49,14 @@ export function placeOf(programs: readonly Program[], library: readonly Pick<Lib
     return { screen: "route", program, part: parts.find((id) => id === second) ?? null };
   }
   if (name === LIBRARY) return { screen: "library", book: library.find(({ id }) => id === first)?.id ?? null };
-  const problem = name === "/problema" && second === undefined ? problemOf(programs, first ?? null) : null;
+  const problem = name === "/problema" && second === undefined ? problemNamed(programs, first ?? "") : null;
   return problem === null ? { screen: "home" } : { screen: "problem", problem };
 }
 
 /** The step that an address opens, if it is that of one. */
 export function locate(programs: readonly Program[], path: string): Location | null {
   const [, activity, name] = /^\/estudio\/([^/]+)(?:\/([^/]+))?\/?$/.exec(path) ?? [];
-  const step = stepsOf(programs).find((each) => each.activity === activity);
-  if (step === undefined) return null;
+  const step = stepNamed(programs, activity ?? "");
+  if (step === null) return null;
   return { step, act: step.acts.find((act) => act === name) ?? null };
 }
