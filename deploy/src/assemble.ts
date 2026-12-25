@@ -13,9 +13,10 @@ const KEPT = 3;
 /** What each part depends on. Its tests run again when any of it changes. */
 const parts: Readonly<Record<string, readonly string[]>> = {
   "academic-content": ["packages/academic-content"],
-  server: ["packages/server", "packages/academic-content"],
-  web: ["packages/web", "packages/server", "packages/academic-content", "content"],
-  deploy: ["deploy", "packages/server", "packages/academic-content", "content"],
+  tutor: ["packages/tutor"],
+  server: ["packages/server", "packages/tutor", "packages/academic-content"],
+  web: ["packages/web", "packages/server", "packages/tutor", "packages/academic-content", "content"],
+  deploy: ["deploy", "packages/server", "packages/tutor", "packages/academic-content", "content"],
 };
 const EVERYWHERE = ["package-lock.json", "tsconfig.base.json"];
 

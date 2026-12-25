@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { text } from "node:stream/consumers";
-import { describe, it, type TestContext } from "node:test";
+import { describe, type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readConfig } from "../src/config.ts";
 import { alone, ask } from "../src/control.ts";
@@ -16,6 +16,7 @@ import { describeCopies } from "../src/state.ts";
 import { supervise } from "../src/supervisor.ts";
 import { taskFor, taskName } from "../src/windows-task.ts";
 import { activate, place, pretend, served, until } from "./fixtures.ts";
+import { it } from "./it.ts";
 import { studyIn } from "./study-fixture.ts";
 
 const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
@@ -262,12 +263,13 @@ describe("when a file of the program is damaged or cannot be written", () => {
     const { home } = await place(t);
     pretend(home, "one");
     activate(home, "one");
+    mkdirSync(home.tutor);
     writeFileSync(home.config, "{ broken");
     const { status, stdout, stderr } = spawnSync(process.execPath, [cli, "desinstalar"], { encoding: "utf8", env: { ...process.env, ATRIL_HOME: home.folder } });
     assert.equal(status, 0, stderr);
     assert.doesNotMatch(stdout + stderr, /No cambié nada/);
     assert.match(stdout, /ya no está instalado[^]*configurar/);
-    assert.ok(!existsSync(home.releases) && !existsSync(home.config));
+    assert.ok(!existsSync(home.releases) && !existsSync(home.tutor) && !existsSync(home.config));
     assert.deepEqual(readdirSync(home.folder).filter((name) => name.startsWith("config")).map((name) => readFileSync(join(home.folder, name), "utf8")), ["{ broken"]);
   });
 

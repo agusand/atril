@@ -53,6 +53,10 @@ export function nameIn(titles: readonly Title[], reference: string): string | un
 export function subjectOf({ field, reference, item }: Key): object {
   if (field === "succession") return { field, reference, successor: item === "" ? null : item };
   if (field === "session") return { field, reference, detail: item };
+  if (field === "conversation") {
+    const [conversation, message = null] = item.split("/");
+    return { field, reference, conversation, message };
+  }
   return field === "writing" ? { field, reference, writing: item } : { field, reference };
 }
 
@@ -62,6 +66,7 @@ export function toEntry(row: ChangeRow): JournalEntry {
     seq: row.seq, changeId: row.change_id, deviceId: row.device_id, occurredAt: row.occurred_at, receivedAt: row.received_at,
     contentFingerprint: row.content_fingerprint, utcOffset: row.utc_offset,
     title: nameIn(titlesFrom(row.titled), row.reference) ?? null, isTitleSure: row.knows_titles === 1, undoes: row.undone_id, ...subjectOf(row),
-    ...(row.field === "writing" ? { basedOn: row.based_on, apartFrom: row.apart_from } : {}), oldValue: value(row.old_value), newValue: value(row.new_value),
+    ...(row.field === "writing" ? { basedOn: row.based_on, apartFrom: row.apart_from } : row.field === "conversation" ? { basedOn: row.based_on } : {}),
+    oldValue: value(row.old_value), newValue: value(row.new_value),
   });
 }

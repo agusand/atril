@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { adviceFor } from "../src/advice.ts";
 import { StorageError, type BackupFolders } from "../src/index.ts";
 import { defaultDataDirectory, whyUnsafe } from "../src/data-folder.ts";
-import { backupsAnswer, historyAnswer } from "../src/protocol.ts";
+import { backupsAnswer, historyAnswer, tutorAnswer } from "../src/protocol.ts";
 import { changeLetter } from "./copies.ts";
 import { record, stamp, task, workspace, type Workspace } from "./fixtures.ts";
 
@@ -73,6 +73,21 @@ describe("the service as a process", () => {
     assert.doesNotMatch(lines.join("\n"), /only on this disk/);
     const { outside } = backupsAnswer.parse(await (await fetch(`${url}/api/1/backups`)).json());
     assert.deepEqual(outside, { last: null, foundAt: null, lastTry: null, hasFailed: false, isPublic: false });
+  });
+
+  it("has the tutor only when it is told where its engine works, which cannot be in the repository", async (t) => {
+    const place = workspace(t);
+    const inside = run("start", "--data", place.dataDirectory, "--create", "--content", place.contentDirectory, "--port", "0", "--tutor", dirname(cli));
+    assert.equal(inside.status, 1);
+    assert.match(inside.stderr, /inside the repository/);
+    const stateOf = async (url: string) => tutorAnswer.parse(await (await fetch(`${url}/api/1/tutor`)).json());
+    const { child, url } = await launch(place, "--create");
+    assert.equal((await stateOf(url)).problem?.code, "turned-off");
+    child.kill("SIGKILL");
+    await once(child, "exit");
+    const folder = join(place.dataDirectory, "..", "tutor");
+    assert.equal((await stateOf((await launch(place, "--tutor", folder)).url)).status, "available");
+    assert.ok(!existsSync(folder), "nothing starts until it is used");
   });
 
   it("runs unattended with its own content and application, and writes what it says in the data folder", async (t) => {

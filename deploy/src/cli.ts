@@ -324,7 +324,7 @@ async function uninstall(home: Home): Promise<void> {
   if (hasAnyConnection(home)) await disconnect(home, { gh, say });
   deleteTask(home);
   removeMenu(menuOf(home));
-  for (const path of [home.releases, home.rehearsal, home.state, home.errors, home.gaveUp, home.launcher, home.command]) {
+  for (const path of [home.releases, home.rehearsal, home.state, home.errors, home.gaveUp, home.tutor, home.launcher, home.command]) {
     rmSync(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
   console.log("Atril ya no está instalado en esta computadora.");

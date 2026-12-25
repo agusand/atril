@@ -2,14 +2,17 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmdirSy
 import { join, resolve } from "node:path";
 import { ContentStore } from "./content-store.ts";
 import { endOf, orUndefined, withPersonal } from "./copies.ts";
+import { conversationsText } from "./export-conversations.ts";
+import { inOneLine, isoTime, quoted, timeOf, titleOf } from "./export-words.ts";
 import { orCopyFailed } from "./files.ts";
-import { askerOf, isAsked, nameIn } from "./journal-rows.ts";
+import { askerOf, isAsked } from "./journal-rows.ts";
+import { kindNames, statusNames } from "./names.ts";
 import { MIGRATIONS } from "./personal-schema.ts";
 import { PersonalStore, type Opening, type TextTimes } from "./personal-store.ts";
 import { StorageError } from "./storage.ts";
 import {
   judgedDetails,
-  type JournalEntry, type PlaceValue, type Recorded, type RecordedWriting, type SessionState, type StudyState, type Title, type Wording, type WritingState,
+  type JournalEntry, type PlaceValue, type Recorded, type RecordedWriting, type SessionState, type StudyState, type Title, type Wording,
 } from "./study-state.ts";
 
 // Everything the learner recorded, as text that can be read without this application or its content. It depends on the personal database.
@@ -18,13 +21,6 @@ import {
 
 const CHANGES_AT_ONCE = 1000;
 
-const statusNames: Readonly<Record<StudyState["value"]["status"], string>> = {
-  pending: "pendiente", "in-progress": "en curso", "partially-completed": "completada en parte", completed: "completada", skipped: "omitida",
-  "partially-read": "leído en parte", read: "leído", understood: "comprendido", "needs-review": "para repasar", postponed: "para más adelante", done: "hecho",
-};
-const kindNames: Readonly<Record<WritingState["value"]["kind"], string>> = {
-  prediction: "Predicción", answer: "Respuesta", explanation: "Explicación", doubt: "Duda", note: "Nota",
-};
 const actNames: Readonly<Record<NonNullable<Extract<SessionState, { detail: "act" }>["value"]>["act"], string>> = {
   begin: "empezar", recall: "recordar", try: "intentar", read: "leer", rebuild: "reconstruir", compare: "comparar", discuss: "conversar",
   later: "volver después", finish: "terminar",
@@ -99,7 +95,10 @@ function writeExport(personal: PersonalStore, content: ContentStore | undefined,
   }
   writeFileSync(join(folder, "progreso.md"), progress(personal));
   writeFileSync(join(folder, "escritos.md"), writings(personal, content));
-  writeFileSync(join(folder, "LEEME.md"), guide(total, last));
+  const hasConversations = personal.hasConversations();
+  // A study that never had one is exported as before there were any.
+  if (hasConversations) writeFileSync(join(folder, "conversaciones.md"), conversationsText(personal.conversations()));
+  writeFileSync(join(folder, "LEEME.md"), guide(total, last, hasConversations));
 }
 
 function readable(entry: JournalEntry): object {
@@ -237,12 +236,14 @@ function writing(text: RecordedWriting, versions: readonly RecordedWriting[], as
   const lines = asked.map((wording, index) =>
     `- ${index === 0 ? "Cuando lo escribí" : `Desde el ${timeOf(wording)}`}: «${inOneLine(wording.title)}»${wording.isSure ? "" : " (no es seguro)"}`);
   const question = asked.length === 0 ? [] : [`Lo que decía ${isProblem ? "el problema" : "la pregunta"}:\n\n${lines.join("\n")}\n`];
-  // As a quotation, so that a heading in the text of the learner is not taken for one of this file.
-  const quoted = value.text.split(/\r?\n/).map((line) => (line === "" ? ">" : `> ${line}`)).join("\n");
-  return [heading, ...where, ...question, ...order, `${quoted}\n`].join("\n");
+  return [heading, ...where, ...question, ...order, `${quoted(value.text)}\n`].join("\n");
 }
 
-function guide(total: number, last: JournalEntry | undefined): string {
+function guide(total: number, last: JournalEntry | undefined, hasConversations: boolean): string {
+  const file = hasConversations ? "\n- `conversaciones.md`: lo que hablé con el tutor, salvo lo que borré. Lo escribió una IA, y nadie lo verificó." : "";
+  const field = hasConversations ? ". Lo que se dijo con el tutor es `conversation`" : "";
+  const row = hasConversations ? `
+| \`conversation\`, \`message\` | La conversación con el tutor y el mensaje. Sin \`message\`, es que la borré entera o, si \`undoes\` tiene algo, que la recuperé |` : "";
   const until = last === undefined ? "Todavía no hay cambios." : `Son ${total} cambios, guardados hasta el ${new Date(last.receivedAt).toISOString()}.`;
   return `# Lo que estudié
 
@@ -253,7 +254,7 @@ terminan en \`Z\`, están en hora universal: el dispositivo no dijo su diferenci
 
 - \`progreso.md\`: el estado de cada actividad, lectura y concepto, y cómo fue cada sesión, con la fecha en que lo anoté.
   Lo de una actividad que empecé de nuevo está desde esa vez, y lo de antes, en el historial.
-- \`escritos.md\`: mis notas, predicciones, respuestas, explicaciones y dudas. Son Markdown, con las fórmulas en TeX entre \`$\`.
+- \`escritos.md\`: mis notas, predicciones, respuestas, explicaciones y dudas. Son Markdown, con las fórmulas en TeX entre \`$\`.${file}
 - \`historial.jsonl\`: todos los cambios, también los deshechos y lo que borré. Cada línea es un objeto JSON.
 
 Leer, terminar una actividad, cómo me fue en ella y comprender un concepto se anotan por separado: ninguna de esas cosas implica otra.
@@ -276,35 +277,11 @@ Si no dice nada, no se sabe.
 | \`utcOffset\` | Cuántos minutos estaba mi reloj adelante de la hora universal. \`null\` es que no se sabe |
 | \`contentFingerprint\` | Qué versión del contenido tenía a la vista |
 | \`undoes\` | El \`changeId\` del cambio que deshace |
-| \`field\` | De qué es: \`activity\`, \`reading\`, \`understanding\` (concepto), \`problem\` (problema en papel), \`session\` (cómo fue una sesión), \`writing\` (texto) o \`succession\` (decisión sobre un identificador viejo) |
+| \`field\` | De qué es: \`activity\`, \`reading\`, \`understanding\` (concepto), \`problem\` (problema en papel), \`session\` (cómo fue una sesión), \`writing\` (texto) o \`succession\` (decisión sobre un identificador viejo)${field} |
 | \`reference\`, \`title\` | Sobre qué es, y cómo se llamaba o qué preguntaba entonces |
 | \`isTitleSure\` | Si eso era lo que yo tenía a la vista, y no sólo lo que había cuando se guardó |
-| \`successor\`, \`writing\`, \`detail\` | El identificador nuevo, en una decisión; el del texto, en un escrito; qué se anota, en una sesión |
+| \`successor\`, \`writing\`, \`detail\` | El identificador nuevo, en una decisión; el del texto, en un escrito; qué se anota, en una sesión |${row}
 | \`basedOn\`, \`apartFrom\` | En un escrito: el cambio que lo había dejado como yo lo veía, y de qué texto es otra versión, si se guardó aparte |
 | \`oldValue\`, \`newValue\` | Qué decía antes y qué dice después. \`null\` es que no había nada, o que lo borré o lo quité |
 `;
-}
-
-function titleOf(titles: readonly Title[], reference: string): string {
-  return inOneLine(nameIn(titles, reference) ?? reference);
-}
-
-/** A question can have several lines. */
-const inOneLine = (text: string): string => text.replace(/\s+/g, " ");
-
-/** In the clock of the learner, or in UTC when it is not known. */
-function isoTime(time: number, utcOffset: number | null): string {
-  const local = new Date(time + (utcOffset ?? 0) * 60_000).toISOString();
-  return utcOffset === null ? local : local.replace("Z", sayOffset(utcOffset));
-}
-
-function sayOffset(minutes: number): string {
-  const [hours, rest] = [Math.floor(Math.abs(minutes) / 60), Math.abs(minutes) % 60].map((part) => String(part).padStart(2, "0"));
-  return `${minutes < 0 ? "-" : "+"}${hours}:${rest}`;
-}
-
-/** `2026-12-24 22:30 -03:00` */
-function timeOf({ occurredAt, utcOffset }: { occurredAt: number; utcOffset: number | null }): string {
-  const [day = "", time = ""] = isoTime(occurredAt, utcOffset).split("T");
-  return `${day} ${time.slice(0, "22:30".length)} ${utcOffset === null ? "UTC" : sayOffset(utcOffset)}`;
 }

@@ -109,7 +109,7 @@ describe("a release", () => {
     pretend(home, "other", { cannotRead: true });
     await assert.rejects(rehearse(home, config, "other", null, t.signal), /no puede leer/);
     assert.ok(!existsSync(home.rehearsal));
-    // Nobody sends the copies of a rehearsal.
-    assert.doesNotMatch(readFileSync(join(home.folder, "calls.txt"), "utf8"), /--outside-copies/);
+    // Nobody sends the copies of a rehearsal, or asks its tutor.
+    assert.doesNotMatch(readFileSync(join(home.folder, "calls.txt"), "utf8"), /--outside-copies|--tutor/);
   });
 });

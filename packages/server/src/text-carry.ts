@@ -4,14 +4,13 @@ import type { ContentStore } from "./content-store.ts";
 import { askerOf } from "./journal-rows.ts";
 import type { Lineage } from "./lineage.ts";
 import type { PersonalStore } from "./personal-store.ts";
-import type { RecordedWriting, WritingState } from "./study-state.ts";
 
 // A text says nothing about progress, so it never competes with others: an activity shows its own and all that reach it.
 // It goes along with a whole and equivalent successor. Anywhere else it waits for the decision that its state waits for.
 // When an activity was begun again goes with them, because it says which ones are from before.
 
-/** A text, or a time when an activity was begun again. `firstSource` is the change that began it. */
-interface Followable<State> {
+/** A text, a time when an activity was begun again, or a message to the tutor. `firstSource` is the change that began it. */
+export interface Followable<State> {
   state: State;
   firstSource: number;
 }
@@ -25,14 +24,16 @@ interface Followed<State> {
 }
 
 /** Where a text about an old identifier is shown, and what waits for a decision, each with what has it meanwhile. */
-interface FollowedText {
+interface FollowedText<State> {
   shown: readonly string[];
-  waiting: readonly { suggestion: Undecided<WritingState>; homes: readonly string[] }[];
+  waiting: readonly { suggestion: Undecided<State>; homes: readonly string[] }[];
 }
 
-/** The old identifiers that have texts, and how to follow each of those texts. */
-export function followerOfTexts(content: ContentStore, personal: PersonalStore): { old: readonly string[]; follow: (text: RecordedWriting) => FollowedText } {
-  const old = content.undefinedAmong(personal.referencesWithTexts());
+/** The old ones among some identifiers, which are those that have texts unless told otherwise, and how to follow each text about them. */
+export function followerOfTexts(content: ContentStore, personal: PersonalStore, references: readonly string[] = personal.referencesWithTexts()): {
+  old: readonly string[]; follow: <State extends { reference: string }>(text: Followable<State>) => FollowedText<State>;
+} {
+  const old = content.undefinedAmong(references);
   const decisions = new Decisions(old.length === 0 ? [] : personal.decisions());
   const lineage = content.lineage();
   return {

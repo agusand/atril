@@ -31,7 +31,7 @@ Then open <http://127.0.0.1:5287>. Ctrl+C stops it.
 
 **If it says that a copy is of a newer version of Atril**, that copy is not damaged. It can have texts that are nowhere else, so do not delete it: update Atril to use it.
 
-**A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB. If the person has another command to recover, say it with `--recover-command`: the messages of `start` and `GET /backups` then give that text, as it is. If another program sends the copies to another place, `--outside-copies <file>` says where it writes how that goes: see [Copies](#copies).
+**A deployed copy** does not need the working tree. `--content` and `--web` say where its content and its built application are, `--port` its port, and `--public https://<name>:<port>` the address with which Tailscale publishes it. With `--unattended` it writes what it says in `service.log`, in the data folder, and keeps at most the last 2 MB. If the person has another command to recover, say it with `--recover-command`: the messages of `start` and `GET /backups` then give that text, as it is. If another program sends the copies to another place, `--outside-copies <file>` says where it writes how that goes: see [Copies](#copies). `--tutor <folder>` turns [the tutor](#the-tutor) on.
 
 ### As a scheduled start
 
@@ -120,6 +120,7 @@ Under `/api/1`, in JSON. `server/protocol` has the Zod schemas of every request 
 | `GET /history?reference=…&before=…&limit=…` | Changes, the newest first. 100, or up to 500 |
 | `GET /backups` | For each folder of copies: where it is, when the last one was made, how many there are, the code of the last `failure`, whether it is on the same volume, how many are `apart`, and the one that is `ahead`: it has changes that the study does not have (see [Copies](#copies)). `newer` lists those that a newer version of Atril wrote, as `{ file, time, changes }`: to use them, update Atril. `second` is null when there is no second folder. Also `lastTry`, and `recoverCommand`: what to write in that computer to put back the last good copy. `outside` is the copy in another place, or null when it is not known (see [Copies](#copies)) |
 | `POST /backups/known` | `{ "branch" }`, of the copy that is `ahead`: the person knows and it was on purpose. Gives the same as `GET /backups`, or `404` with `unknown-branch` |
+| `GET /tutor`, `POST /tutor/…`, `GET /conversations` | See [The tutor](#the-tutor) |
 | `POST /changes`, `POST /undos` | `201` with the stored change, or `200` with `applied: false` if it was already there |
 
 ### The route
@@ -194,6 +195,48 @@ A text that changes between two pages goes to the front and is not repeated. The
 | `done` | The activities completed, the chapters read and the problems done, the last one first, since the moment `since` (UTC, in milliseconds). The client groups them by weeks |
 
 It comes from what is recorded now, so what was undone or begun again is not there. **A date is when it was recorded**, which can be long after reading, as when somebody marks at once what they had read before. Something that two programs share is in both. There are no percentages, streaks or study time, on purpose.
+
+### The tutor
+
+[`packages/tutor`](../tutor/README.md) answers, with the Gentle Shell of this computer. It is off without `--tutor <folder>` (`tutor` in `startService`): a folder for its engine, outside the repository, that is made when it is first used and holds nothing of the study. Without a tutor everything else works the same.
+
+| Request | Does |
+| --- | --- |
+| `GET /tutor` | Its state: `status` (`available`, `starting` or `off`), the `problem` that turned it off, as `{ code, message }` with a message for the person, `canAsk`, and `answering`, the conversation in which it is writing, or null |
+| `POST /tutor/prepare` | `{}`. Starts the engine, which takes some seconds, and gives the state without waiting. For when the person opens the tutor |
+| `POST /tutor/questions` | Asks, and gives the answer [as it is written](#a-live-answer) |
+| `POST /tutor/cancel` | `{ conversation }`. Stops what is being answered there. `{ cancelled: false }` when nothing is |
+| `GET /conversations?program=…&about=…&book=…&before=…&limit=…` | The conversations, the one with the last message first: 50, or up to 200. `book` is an `edition:`. For the next page, send its `next` as `before` |
+| `GET /conversations/:conversation` | One, with its `messages` in order, or `404` with `unknown-conversation` |
+| `POST /changes` | Deletes one: see [below](#conversations) |
+
+- **`available` means that nothing is known against it.** Whether Gentle Shell is installed is known after preparing or asking.
+- **With `canAsk`, ask although it is off.** An expired session or an exhausted quota is only known to be over when a question is answered. Without it, it stays off until Atril starts again.
+- **The page sends the place, the question and the conversation**, and nothing of what the tutor is told: `{ conversation, program, about, text, deviceId, contentFingerprint?, utcOffset? }`. `about` is a reading (`activity:`), a problem (`exercise:`), a `phase:` or a `program:`, which the programme must have. `src/tutor-context.ts` writes the rest from the content and the study.
+- **What the person did not open** goes marked as private: the other hints and the solution of a problem. What was opened before beginning it again counts as not opened.
+
+#### A live answer
+
+The answer is `application/x-ndjson`: a JSON object in each line, and empty lines to skip, which keep the connection alive. The events come in this order:
+
+1. `sent`: the `parts` that go with the question, each with `isPrivate` and `isCut`, and `addedByClaude`;
+2. `starting`, only if the engine was closed;
+3. `thinking`;
+4. `text`, the next piece, and `attempt`, something asked of the tutor that it cannot do: any number of each;
+5. `ended`: the `answer` as it was kept, and the `problem` or null. `answer` is null only if it could not be kept (`not-kept`): the text is then only on the screen.
+
+If the question is refused there are no events, but an error as any other. Its `message` is in Spanish, for the person, except for those of every request, such as `invalid-request`:
+
+| Status | `code` |
+| --- | --- |
+| 400 | `empty-question`, `long-question` |
+| 404 | `unknown-place` |
+| 409 | `busy`: there is one question at a time, for all the devices. `deleted-conversation` |
+| 503 | `turned-off`, `unsafe`, `closed` |
+
+**Closing the page, or losing the connection, stops the answer**, and what had arrived is kept. **Never send a question again by itself:** read the conversation first, because it may have been asked. That is why the client makes the identifier of the conversation.
+
+Of what fails, only the code goes to the log. When the service stops, it cancels the answer, keeps it and closes the engine. It waits at most 8 seconds for that.
 
 ### Changes and errors
 
@@ -329,6 +372,27 @@ A text is linked to the identifier of what was asked, never to its wording or po
 
 An edit keeps the original `reference`, also when the text is shown somewhere else (`shownAt`): with another one it is refused (`writing-id-reused`). `value: null` deletes it. The journal keeps every version, also of what was deleted, and all of it can be undone.
 
+### Conversations
+
+Each message with the tutor is a change with `field: "conversation"`, so it has what every change has: the digests, the copies, the words that things had, and its place in the history. There are no other tables.
+
+- **Only the service writes them, and nobody edits them.** `POST /changes` refuses a message, and undoing one is refused with `not-undoable`.
+- **The question is stored before it is asked**, and the answer when it ends, with its `ending`: `complete`, `cancelled`, or the code of what cut it. A question without an answer that is not being answered was cut by Atril closing at once.
+- **Each message has its own place**, what was open, so a conversation can go on somewhere else and is found under both. When an identifier changes, it goes where the texts go. It is never a suggestion.
+- **Two devices in one conversation** add to it: nothing is replaced.
+
+**To delete one**, whole:
+
+```ts
+{ field: "conversation", reference, conversation, basedOn: last, value: { deleted: true } }
+```
+
+`reference` and `last` are those that the list gives. If it went on after what was in view, it is refused with `changed-later`. It can be undone, and until then it cannot go on.
+
+**What remains after deleting:** it is no longer in the lists, nor in `conversaciones.md`, nor does the tutor get it. Its words stay in the history of the study, in `historial.jsonl` and in every copy, also the one outside of this computer. The same happens with a deleted text.
+
+**A version from before the conversations does not open a study that has had one**, also if it was deleted, and says `newer-database`. It changes nothing in it. To go back to that version there is only a copy from before the first question.
+
 ## The journal
 
 Every change adds a row to `change` with the old and the new value and updates `current_state`, in one transaction. Journal rows are never edited or deleted.
@@ -457,6 +521,18 @@ With 5,000 texts of 1,500 characters over the real program, through the API:
 | `GET /texts?open=true`, with 800 open doubts | 0.1 s |
 | `GET /summary` | 0.1 s |
 
+With 200 conversations of 30 messages, in which each answer has 2,200 characters, over the real program (the file has 29 MB):
+
+| Operation | Time |
+| --- | --- |
+| Store a message | 3 ms |
+| `GET /conversations` | 0.2 s |
+| `GET /conversations/:conversation` | 24 ms |
+| Write what the tutor is told | 54 ms |
+| Open the study | 0.2 s |
+| A copy | 0.7 s |
+| The export | 1.2 s |
+
 Each search reads all the texts, so it grows with them, and there is no index that could say something else than they do. The service answers nothing else meanwhile: an application that searches while one types has to wait for a pause.
 
 Copies, at 50 changes a day with a text of 1,500 characters in one of every five:
@@ -483,6 +559,7 @@ From this directory: `npm test` and `npm run typecheck`. Tests use folders of th
 | `hono` | Routes, limits and security headers. Decision 3 | MIT |
 | `@hono/node-server` | Runs it on Node, and serves files with their types and ranges | MIT |
 | `zod` | Every shape that enters, leaves or is read back | MIT |
+| `tutor` | Asks the engine of the tutor | This repository |
 | `academic-content` | Loads and validates the content | This repository |
 
 ## Copies
@@ -527,7 +604,7 @@ That answer is kept in `known-branches.json`, in the data folder, and not in the
 
 **Restoring** needs only the copy: titles are in it, and the content comes from its own files. It creates the folder if there is none, refuses while another process holds that folder (`in-use`), and refuses to replace a database without `replace`. What was there stays in the folder as `replaced-<time>-personal.db`, and `later` says how many of its changes the copy does not have. If it is interrupted between moving the old one and placing the new one, opening the study fails with `restore-interrupted`: restore again.
 
-**The export** needs only `personal.db`. If `content.db` is there, it says what each question asks now, next to what it asked when it was answered, and whether each text was written before or after seeing the answer: without it nobody knows if that was seen under another identifier. That order is only said when the question had the same words, and it is known that they were in view, each time that the text changed and when the answer was opened. The same words brought back after deleting them keep their earlier time. Dates are in the time of the learner, with the offset (`2026-12-24 22:30 -03:00`), and in `UTC` when it is not known. Versions of the same text are numbered. The same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change.
+**The export** needs only `personal.db`. If `content.db` is there, it says what each question asks now, next to what it asked when it was answered, and whether each text was written before or after seeing the answer: without it nobody knows if that was seen under another identifier. That order is only said when the question had the same words, and it is known that they were in view, each time that the text changed and when the answer was opened. The same words brought back after deleting them keep their earlier time. Dates are in the time of the learner, with the offset (`2026-12-24 22:30 -03:00`), and in `UTC` when it is not known. Versions of the same text are numbered. The same data gives the same bytes. `LEEME.md` explains it, `progreso.md` and `escritos.md` are to be read, and `historial.jsonl` has every change. `conversaciones.md` is there only if there ever was a conversation, so a study without them is exported as before.
 
 ## Not here yet
 
@@ -538,7 +615,7 @@ Still without a place to be recorded:
 - "needs review" for readings;
 - how deeply a concept was studied (intuitive, formal, applied...).
 
-Not here yet either: tutor and synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
+Not here yet either: synchronization. Changes apply in order of arrival, whatever their `occurredAt`. Synchronization will also need:
 
 - the present clock of each device, to correct its dates;
 - to know which values a device had in view, not only which content: a decision made offline about an old value that arrives after a newer one counts today for the newer one;

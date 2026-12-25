@@ -3,7 +3,7 @@ import { askerOf, nameIn } from "./journal-rows.ts";
 import type { PersonalStore } from "./personal-store.ts";
 import type { TextsQuery } from "./protocol.ts";
 import type { Recorded, RecordedWriting, VersionOfText, WritingState } from "./study-state.ts";
-import { followerOfTexts } from "./text-carry.ts";
+import { followerOfTexts, type Followable } from "./text-carry.ts";
 
 // The texts of the learner in one list, to look through them and to search. Nothing is stored for it, so there is no index that could say
 // something else than the texts: each question reads those that there are.
@@ -78,8 +78,8 @@ function describe(
 }
 
 /** Only what was written about an old identifier has to be followed. */
-function whereaboutsIn(content: ContentStore, personal: PersonalStore): (text: RecordedWriting) => Whereabouts {
-  const { old, follow } = followerOfTexts(content, personal);
+export function whereaboutsIn(content: ContentStore, personal: PersonalStore, references?: readonly string[]): (text: Followable<{ reference: string }>) => Whereabouts {
+  const { old, follow } = followerOfTexts(content, personal, references);
   const isOld = new Set(old);
   const ownerOf = (reference: string) => askerOf(reference) ?? reference;
   return (text) => {
@@ -90,19 +90,19 @@ function whereaboutsIn(content: ContentStore, personal: PersonalStore): (text: R
   };
 }
 
-function ownersByProgram(content: ContentStore): (owners: readonly string[]) => string[] {
+export function ownersByProgram(content: ContentStore): (owners: readonly string[]) => string[] {
   const programs = content.programs().map(({ id }) => ({ id, owners: new Set(content.ownersIn(id)) }));
   return (some) => programs.filter(({ owners }) => some.some((owner) => owners.has(owner))).map(({ id }) => id);
 }
 
 type Point = Pick<Recorded<unknown>, "occurredAt" | "source">;
 
-function newestFirst(one: Point, other: Point): number {
+export function newestFirst(one: Point, other: Point): number {
   return (other.occurredAt - one.occurredAt) || (other.source - one.source);
 }
 
 /** The last text of a page, as `next` names it. */
-function pointIn(before: string): Point {
+export function pointIn(before: string): Point {
   const [occurredAt = 0, source = 0] = before.split("-").map(Number);
   return { occurredAt, source };
 }

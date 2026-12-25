@@ -10,6 +10,7 @@ import { createApp } from "./http.ts";
 import type { BackupsAnswer } from "./protocol.ts";
 import { StorageError } from "./storage.ts";
 import { createStudy, openStudy, type Study } from "./study.ts";
+import { TutorDesk, type TutorSettings } from "./tutor-desk.ts";
 
 export interface ServiceOptions {
   dataDirectory: string;
@@ -26,6 +27,8 @@ export interface ServiceOptions {
   recoverCommand?: string;
   /** Where whoever sends the copies to another place writes how it went: see `outside-copy.ts`. It is read each time that it is asked. */
   outsideFile?: string;
+  /** Where the engine of the tutor works. Without it, only the tutor is missing. */
+  tutor?: TutorSettings;
   /** The first run: creates the folder and the database. */
   create?: boolean;
   startOver?: boolean;
@@ -76,8 +79,9 @@ export async function startService(options: ServiceOptions): Promise<Service> {
     undo.push(() => copies.stop());
 
     const content = await study.content.refresh();
+    const tutor = new TutorDesk({ study, settings: options.tutor, now, log });
     let own: string[] = [];
-    const app = createApp({ study, copies, origins: () => [...own, ...published], webDirectory, log });
+    const app = createApp({ study, tutor, copies, origins: () => [...own, ...published], webDirectory, idleMs, log });
     const server = createAdaptorServer({ fetch: app.fetch, serverOptions: { requestTimeout: REQUEST_MS, headersTimeout: REQUEST_MS } });
     if (!("closeAllConnections" in server)) throw new Error("The server is not an HTTP/1 server.");
     // Also for a client that asks and never reads the answer.
@@ -87,7 +91,8 @@ export async function startService(options: ServiceOptions): Promise<Service> {
     own = [`http://127.0.0.1:${listening}`, `http://localhost:${listening}`].map((address) => new URL(address).origin);
 
     let stopped: Promise<void> | undefined;
-    const stop = () => (stopped ??= close(server).finally(undoAll));
+    // Both at once: the server waits for the answer that the tutor is cancelling.
+    const stop = () => (stopped ??= Promise.all([close(server), tutor.close()]).then(() => undefined).finally(undoAll));
     return { study, server, url: `http://127.0.0.1:${listening}`, content, backups: () => copies.state(), stop };
   } catch (error) {
     await undoAll();

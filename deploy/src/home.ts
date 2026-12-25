@@ -22,6 +22,8 @@ export interface Home {
   rehearsal: string;
   /** All about the copies in GitHub. Only this user can read it. */
   github: string;
+  /** Where the engine of the tutor works. The service makes it when it is first used, and it holds nothing of the study. */
+  tutor: string;
   launcher: string;
   command: string;
   /** Whether it is the one of the person, and not one of a test. */
@@ -59,7 +61,7 @@ export function homeFrom(environment: Readonly<Record<string, string | undefined
   if (folder === undefined) throw new Problem("Windows no dice cuál es tu carpeta de programas (falta LOCALAPPDATA).");
   return {
     folder, config: join(folder, "config.json"), state: join(folder, "releases.json"), releases: join(folder, "releases"),
-    errors: join(folder, "errors.json"), gaveUp: join(folder, "gave-up.json"), rehearsal: join(folder, "rehearsal"), github: join(folder, "github"), launcher: join(folder, "atril.mjs"), command: join(folder, "atril.cmd"),
+    errors: join(folder, "errors.json"), gaveUp: join(folder, "gave-up.json"), rehearsal: join(folder, "rehearsal"), github: join(folder, "github"), tutor: join(folder, "tutor"), launcher: join(folder, "atril.mjs"), command: join(folder, "atril.cmd"),
     isUsual: folder === usual,
   };
 }

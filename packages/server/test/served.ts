@@ -15,13 +15,14 @@ export interface Served extends Workspace {
 }
 
 /** A service on a free port, with a small application already built. */
-export async function served(t: TestContext, files: Files = base, options: Partial<ServiceOptions> = {}): Promise<Served> {
+export async function served(t: TestContext, files: Files = base, more: Partial<ServiceOptions> | ((place: Workspace) => Partial<ServiceOptions>) = {}): Promise<Served> {
   const place = workspace(t, files);
   const webDirectory = join(place.dataDirectory, "..", "web");
   mkdirSync(join(webDirectory, "assets"), { recursive: true });
   writeFileSync(join(webDirectory, "index.html"), "<!doctype html><title>Atril</title>");
   writeFileSync(join(webDirectory, "assets", "app-1a2b.js"), "export {};");
   const log: string[] = [];
+  const options = typeof more === "function" ? more(place) : more;
   const service = await startService({
     dataDirectory: place.dataDirectory, contentDirectory: place.contentDirectory, webDirectory, port: 0, create: true, now: () => place.clock.now,
     log: (line) => log.push(line), ...options,

@@ -141,6 +141,38 @@ export type WritingState = z.infer<typeof writingState>;
 export const decision = z.strictObject({ ...succession, value: successionValue });
 export type Decision = z.infer<typeof decision>;
 
+/** What a conversation with the tutor can be about: a reading, a problem, a phase or a whole program. */
+export const conversationPlace = referenceTo("activity", "exercise", "phase", "program");
+/** `conversation` is an identifier made by the client. */
+const conversation = { field: z.literal("conversation"), reference: conversationPlace, conversation: z.uuid().toLowerCase() };
+
+/** What is said in a conversation. Each message is a change of its own, and is never edited. */
+export const messageValue = z.discriminatedUnion("by", [
+  z.strictObject({ by: z.literal("person"), text: z.string() }),
+  z.strictObject({
+    by: z.literal("tutor"),
+    /** What it said until it ended, which can be nothing. */
+    text: z.string(),
+    /** The question that it answers. */
+    answers: z.uuid(),
+    /** With anything but `complete`, it was cut: by the person, or by what failed. */
+    ending: z.enum([
+      "complete", "cancelled", "empty-question", "long-question", "busy", "closed", "not-installed", "could-not-start", "signed-out", "no-quota", "engine-failed",
+      "too-slow", "long-answer", "unsafe",
+    ]),
+    /** What something asked of the tutor that it cannot do. None of it was done. */
+    attempts: z.array(z.string()).readonly(),
+    model: z.string(),
+  }),
+]);
+export type MessageValue = z.infer<typeof messageValue>;
+/** Deleting a whole conversation is one change, which can be undone. Its messages stay in the journal as they were. */
+const deletedConversation = z.strictObject({ deleted: z.literal(true) });
+const conversationValue = z.union([messageValue, deletedConversation]);
+/** A message or, without one, that the conversation was deleted. */
+export const conversationState = z.strictObject({ ...conversation, message: z.uuid().nullable(), value: conversationValue });
+export type ConversationState = z.infer<typeof conversationState>;
+
 /** Why something recorded for an old identifier waits for the learner. */
 export const suggestionReason = z.enum([
   "not-equivalent",
@@ -197,7 +229,7 @@ export interface VersionOfText {
 }
 
 /** Made by the client, so that a change can be sent again without a second effect. */
-const stamp = {
+export const stamp = {
   changeId: z.uuid().toLowerCase(),
   deviceId: z.uuid().toLowerCase(),
   /** When the learner made it: UTC, in milliseconds since 1970. */
@@ -214,7 +246,7 @@ export const utcOffset = z.int().min(-12 * 60).max(14 * 60).multipleOf(15, "Writ
   // JSON can say -0.
   .overwrite((minutes) => minutes + 0);
 /** What the client was showing when the learner made the change, and its clock. */
-const seen = { contentFingerprint: fingerprint.optional(), utcOffset: utcOffset.optional() };
+export const seen = { contentFingerprint: fingerprint.optional(), utcOffset: utcOffset.optional() };
 
 export const changeRequest = z.discriminatedUnion("field", [
   z.strictObject({ ...stamp, ...seen, ...activity, value: activityValue }),
@@ -237,8 +269,12 @@ export const changeRequest = z.discriminatedUnion("field", [
     path: ["reference"],
     error: 'A prediction is about a "prompt:", an answer about a "prompt:", a "question:" or an "exercise:", an explanation about a "prompt:" or an "activity:", a doubt about an "activity:" or an "exercise:", and a note about an "activity:", an "exercise:", a "phase:" or a "program:".',
   }),
+  // It only deletes: the messages are written by the service. `reference` is where it began, and `basedOn` the last message in view.
+  z.strictObject({ ...stamp, ...seen, ...conversation, basedOn: z.uuid().toLowerCase(), value: deletedConversation }),
 ]);
 export type ChangeRequest = z.infer<typeof changeRequest>;
+/** A message to add. Its `changeId` is its identifier. */
+export type MessageRequest = Omit<Extract<ChangeRequest, { field: "conversation" }>, "basedOn" | "value"> & { value: MessageValue };
 
 export const undoRequest = z.strictObject({ ...stamp, ...seen, undoes: z.uuid().toLowerCase() });
 export type UndoRequest = z.infer<typeof undoRequest>;
@@ -277,6 +313,11 @@ export const journalEntry = z.discriminatedUnion("field", [
     basedOn: z.uuid().nullable(),
     /** The text that the client named, when this change was kept in `writing`, another version of it. */
     apartFrom: z.uuid().nullable(),
+  }),
+  z.strictObject({
+    ...recorded, ...conversation, ...values(conversationValue),
+    /** Null when it is about the whole conversation, which was deleted. Then `basedOn` is its last message in view. */
+    message: z.uuid().nullable(), basedOn: z.uuid().nullable(),
   }),
   z.discriminatedUnion("detail", [
     z.strictObject({ ...recorded, ...act, ...values(actValue) }),

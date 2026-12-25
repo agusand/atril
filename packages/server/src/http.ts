@@ -11,14 +11,19 @@ import { API, contentAnswer, programAnswer } from "./protocol.ts";
 import { StorageError, type StorageErrorCode } from "./storage.ts";
 import { addStudyRoutes } from "./study-api.ts";
 import type { Study } from "./study.ts";
+import { addTutorRoutes } from "./tutor-api.ts";
+import type { TutorDesk } from "./tutor-desk.ts";
 
 export interface AppOptions {
   study: Study;
+  tutor: TutorDesk;
   copies: Pick<DailyCopies, "state" | "keep">;
   /** The addresses with which this service can be opened, such as `http://127.0.0.1:5287`. */
   origins: () => readonly string[];
   /** The built application. */
   webDirectory: string;
+  /** How long a connection can be silent. */
+  idleMs: number;
   log: (line: string) => void;
 }
 
@@ -30,7 +35,7 @@ const failures: Partial<Record<StorageErrorCode, { status: Status; message: stri
   "newer-database": { status: 503, message: "A newer version of the application changed the data. Update the service." },
 };
 
-export function createApp({ study, copies, origins, webDirectory, log }: AppOptions): Hono {
+export function createApp({ study, tutor, copies, origins, webDirectory, idleMs, log }: AppOptions): Hono {
   const app = new Hono();
   const { content } = study;
   const contentFingerprint = () => content.fingerprint() ?? null;
@@ -69,6 +74,8 @@ export function createApp({ study, copies, origins, webDirectory, log }: AppOpti
     return c.json(programAnswer.parse({ contentFingerprint: fingerprint, program: outlineOf(program, named, (id) => content.activity(id)) }));
   });
   addStudyRoutes(api, study, copies);
+  // After it, because it refuses what is not JSON or is too large, also here.
+  addTutorRoutes(api, study, tutor, idleMs);
   api.all("*", (c) => fail(c, 404, "not-found", "There is nothing at this address."));
   app.route(API, api);
 

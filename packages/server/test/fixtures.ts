@@ -80,7 +80,8 @@ export function workspace(t: TestContext, files: Files = base): Workspace {
   const closing: (() => unknown)[] = [];
   t.after(async () => {
     for (const close of closing.reverse()) await close();
-    rmSync(root, { recursive: true });
+    // Windows lets go of the folder of a process a moment after it ended.
+    rmSync(root, { recursive: true, maxRetries: 10, retryDelay: 100 });
   });
   const dataDirectory = join(root, "data");
   const contentDirectory = join(root, "content");

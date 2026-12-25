@@ -35,7 +35,7 @@ describe("a change of release", () => {
     assert.match(calls(), /old start[^\n]*\nold backup[^\n]*\nnew start/);
     // Also without a connection, so that nothing has to start again when there is one.
     assert.ok(!existsSync(home.github));
-    assert.ok(calls().split("\n").find((call) => call.startsWith("new start"))?.includes(` --outside-copies ${filesOf(home).state}`), calls());
+    assert.ok(calls().split("\n").find((call) => call.startsWith("new start"))?.includes(` --outside-copies ${filesOf(home).state} --tutor ${join(home.folder, "tutor")}`), calls());
   });
 
   it("starts each release with its own code, so one from before an option does not get it", async (t) => {

@@ -1,7 +1,6 @@
 import type { Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
-import type { z } from "zod";
-import { fail, unknownProgram, type Status } from "./answers.ts";
+import { bodyOf, fail, invalid, unknownProgram, type Status } from "./answers.ts";
 import type { DailyCopies } from "./daily-copies.ts";
 import type { RecordResult, RefusalCode } from "./personal-store.ts";
 import {
@@ -15,7 +14,7 @@ const MOST_BYTES = 256 * 1024;
 
 const statusOf: Readonly<Record<RefusalCode, Status>> = {
   "invalid-request": 400, "unknown-reference": 404, "unknown-successor": 404, "unknown-change": 404, "nothing-recorded": 409, "already-recorded": 409,
-  superseded: 409, "changed-later": 409, "change-id-reused": 409, "writing-id-reused": 409, "implausible-time": 422, "content-unavailable": 503,
+  superseded: 409, "changed-later": 409, "change-id-reused": 409, "writing-id-reused": 409, "unknown-conversation": 404, "not-undoable": 409, "implausible-time": 422, "content-unavailable": 503,
 };
 
 /** Adds what a client can ask and say about the study and its copies. */
@@ -83,20 +82,4 @@ function answerChange(c: Context, result: RecordResult): Response {
   if (!result.ok) return fail(c, statusOf[result.refusal.code], result.refusal.code, result.refusal.message);
   const { applied, change } = result;
   return c.json(recordAnswer.parse({ applied, change }), applied ? 201 : 200);
-}
-
-/** Undefined when it is not JSON in UTF-8, which is refused like any other thing that is not a change. */
-async function bodyOf(c: Context): Promise<unknown> {
-  try {
-    // By default, bytes that are not UTF-8 would be replaced in silence, and that would be stored.
-    const body: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await c.req.arrayBuffer()));
-    return body;
-  } catch (error) {
-    if (error instanceof SyntaxError || error instanceof TypeError) return undefined;
-    throw error;
-  }
-}
-
-function invalid(c: Context, error: z.ZodError): Response {
-  return fail(c, 400, "invalid-request", error.issues.map(({ path, message }) => [...path, message].join(": ")).join("; "));
 }

@@ -7,6 +7,8 @@ import {
 
 export { changeRequest, undoRequest, utcOffset, type ChangeRequest, type UndoRequest } from "./study-state.ts";
 
+export * from "./tutor-protocol.ts";
+
 /** Raise the number only for a change that an old client could not understand. */
 export const API = "/api/1";
 

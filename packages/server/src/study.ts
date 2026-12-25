@@ -5,8 +5,9 @@ import { carryOver, Decisions, type Carried, type CarryOver, type Suggestion, ty
 import { mainFolder } from "./copies.ts";
 import { askerOf, isAsked, nameIn } from "./journal-rows.ts";
 import { ContentStore } from "./content-store.ts";
+import { conversationOf, listConversations } from "./conversations.ts";
 import { PersonalStore, type HistoryQuery, type RecordResult } from "./personal-store.ts";
-import type { ProgramSummary, TextsQuery } from "./protocol.ts";
+import type { Conversation, ConversationsPage, ConversationsQuery, ProgramSummary, TextsQuery } from "./protocol.ts";
 import { leftByRestore, orExplainRestore } from "./restore.ts";
 import { StorageError } from "./storage.ts";
 import { summaryOf } from "./summary.ts";
@@ -14,7 +15,7 @@ import { followerOfTexts, followText } from "./text-carry.ts";
 import { listTexts, openDoubtsIn, type TextPage } from "./text-list.ts";
 import {
   changeRequest, judgedDetails, undoRequest,
-  type ActivityValue, type JournalEntry, type ProblemValue, type ReadingValue, type Recorded, type SessionState, type StudyState,
+  type ActivityValue, type ChangeRequest, type JournalEntry, type MessageRequest, type ProblemValue, type ReadingValue, type Recorded, type SessionState, type StudyState,
   type RecordedWriting, type UnderstandingValue, type VersionOfText, type Wording, type WritingState,
 } from "./study-state.ts";
 
@@ -181,7 +182,29 @@ export class Study {
   /** Stores a `ChangeRequest`. Anything else is refused. */
   record(request: unknown): RecordResult {
     const parsed = changeRequest.safeParse(request);
-    return parsed.success ? this.#personal.record(parsed.data, (change) => this.content.snapshot(() => admit(change, this.content, this.#personal))) : invalid(parsed.error);
+    return parsed.success ? this.#record(parsed.data) : invalid(parsed.error);
+  }
+
+  /** Adds what was said in a conversation with the tutor. No client can: `record` refuses it. */
+  addMessage(message: MessageRequest): RecordResult {
+    return this.#record(message);
+  }
+
+  /** The conversations, by pages. Undefined if the content does not have the program that is asked for. */
+  conversations(query: ConversationsQuery): ConversationsPage | undefined {
+    return this.#snapshot(() => {
+      if (query.program !== undefined && !this.content.isDefined(`program:${query.program}`)) return undefined;
+      return listConversations(query, this.content, this.#personal);
+    });
+  }
+
+  /** Undefined when there is no such one, or it was deleted. */
+  conversation(id: string): Conversation | undefined {
+    return this.#snapshot(() => conversationOf(id, this.content, this.#personal));
+  }
+
+  isDeleted(conversation: string): boolean {
+    return this.#personal.messagesOf(conversation) === undefined;
   }
 
   /** Undoes a change with an `UndoRequest`. Anything else is refused. */
@@ -197,6 +220,10 @@ export class Study {
   close(): void {
     this.content.close();
     this.#personal.close();
+  }
+
+  #record(request: ChangeRequest | MessageRequest): RecordResult {
+    return this.#personal.record(request, (change) => this.content.snapshot(() => admit(change, this.content, this.#personal)));
   }
 
   #snapshot<T>(work: () => T): T {

@@ -9,8 +9,8 @@ import { checkCurrentValues, orNewer } from "./newer-values.ts";
 import { APPLICATION_ID, MIGRATIONS } from "./personal-schema.ts";
 import { Database, migrate, StorageError, type Decode } from "./storage.ts";
 import {
-  decision, sessionState, studyState, writingState, writingValue,
-  type ChangeRequest, type Decision, type JournalEntry, type Recorded, type RecordedWriting, type SessionDetail, type SessionState, type StudyState, type UndoRequest, type WritingState,
+  conversationState, decision, sessionState, studyState, writingState, writingValue,
+  type ChangeRequest, type ConversationState, type Decision, type JournalEntry, type MessageRequest, type Recorded, type RecordedWriting, type SessionDetail, type SessionState, type StudyState, type UndoRequest, type WritingState,
   type Title, type Wording, type WritingValue,
 } from "./study-state.ts";
 
@@ -26,7 +26,9 @@ export type RefusalCode =
   | "unknown-change"
   | "changed-later"
   | "change-id-reused"
-  | "writing-id-reused";
+  | "writing-id-reused"
+  | "unknown-conversation"
+  | "not-undoable";
 
 /** Why a change was not stored. */
 export interface Refusal {
@@ -249,7 +251,7 @@ export class PersonalStore {
   }
 
   /** `admit` judges a change that was not stored yet. */
-  record(request: ChangeRequest, admit: (request: ChangeRequest) => Refusal | Admission): RecordResult {
+  record(request: ChangeRequest | MessageRequest, admit: (request: ChangeRequest | MessageRequest) => Refusal | Admission): RecordResult {
     const { changeId, deviceId, occurredAt, utcOffset = null, contentFingerprint = null, value, ...subject } = request;
     const text = value === null ? null : JSON.stringify(value);
     const newValue: unknown = text === null ? null : JSON.parse(text);
@@ -257,7 +259,11 @@ export class PersonalStore {
       const admission = admit(request);
       if ("code" in admission) return admission;
       const change = { undoes: null, next: { value: text, source: "itself" as const }, ...admission };
-      if (request.field !== "writing") return { key: { field: request.field, reference: request.reference, item: itemOf(request) }, ...change };
+      if (request.field !== "writing") {
+        const basedOn = request.field === "conversation" && "basedOn" in request ? request.basedOn : null;
+        const refusal = basedOn === null || request.field !== "conversation" ? undefined : this.#refuseDeletion(request, basedOn);
+        return refusal ?? { key: { field: request.field, reference: request.reference, item: itemOf(request) }, basedOn, ...change };
+      }
       const item = this.#versionFor(request);
       if (typeof item !== "string") return item;
       const apartFrom = item === request.writing ? null : request.writing;
@@ -282,11 +288,24 @@ export class PersonalStore {
     };
   }
 
+  /** A conversation is deleted whole, and only if the person had all of it in view. */
+  #refuseDeletion({ conversation, reference }: Pick<MessageRequest, "conversation" | "reference">, seen: string): Refusal | undefined {
+    const messages = this.messagesOf(conversation);
+    if (messages === undefined) return { code: "nothing-recorded", message: "That conversation was already deleted." };
+    // In one place only, so that there is one deletion to undo.
+    if (messages[0]?.state.reference !== reference) return { code: "unknown-conversation", message: "There is no such conversation that began there." };
+    if (messages.at(-1)?.state.message === seen) return undefined;
+    return { code: "changed-later", message: "That conversation went on after what was in view, so it was not deleted. Look at it again, and delete it if you still want to." };
+  }
+
   /** A change can be undone while the value it left is still the current one. */
   undo(request: UndoRequest): RecordResult {
     return this.#once(request, { ...request, contentFingerprint: request.contentFingerprint ?? null, utcOffset: request.utcOffset ?? null }, () => {
       const target = this.#change(request.undoes);
       if (target === undefined) return { code: "unknown-change", message: `There is no change ${request.undoes} to undo.` };
+      if (target.field === "conversation" && target.item.includes("/")) {
+        return { code: "not-undoable", message: "What was said in a conversation cannot be undone. The whole conversation can be deleted." };
+      }
       if (this.#current(target).source !== target.new_source) {
         return {
           code: "changed-later",
@@ -360,6 +379,28 @@ export class PersonalStore {
     return this.#first(
       decodeState((state) => writingState.parse(state)), `${STATES} WHERE ${IS_TEXT} AND state.reference = ? AND state.item = ?`, reference, writing,
     )?.state;
+  }
+
+  /** The messages of a conversation in the order in which they were added, which are none if there is no such one. Undefined if it was deleted. */
+  messagesOf(conversation: string): Recorded<ConversationState>[] | undefined {
+    // Every item that starts like that, since "0" is the character that follows "/".
+    const which = "AND (state.item = ? OR (state.item > ? AND state.item < ?))";
+    const found = this.#messages(which, conversation, `${conversation}/`, `${conversation}0`);
+    return found.some(({ state }) => state.message === null) ? undefined : found;
+  }
+
+  /** The messages of each conversation that was not deleted. */
+  conversations(): Recorded<ConversationState>[][] {
+    return [...Map.groupBy(this.#messages(""), ({ state }) => state.conversation).values()].filter((found) => found.every(({ state }) => state.message !== null));
+  }
+
+  /** Whether there was ever a conversation, also if it was deleted. */
+  hasConversations(): boolean {
+    return this.#first(() => true, "SELECT 1 FROM current_state WHERE field = 'conversation' LIMIT 1") ?? false;
+  }
+
+  #messages(which: string, ...values: readonly string[]): Recorded<ConversationState>[] {
+    return this.#all(decodeState((state) => conversationState.parse(state)), `${STATES} WHERE state.field = 'conversation' ${which} ORDER BY state.source`, ...values);
   }
 
   /** What a change left written about this reference, also if the text changed or was deleted later. */
@@ -489,7 +530,7 @@ export class PersonalStore {
    * change. `prepare` runs only for a new one, and nothing is stored if it refuses.
    */
   #once(
-    request: ChangeRequest | UndoRequest, expected: Partial<Record<keyof JournalEntry | "successor" | "writing" | "detail", unknown>>,
+    request: ChangeRequest | MessageRequest | UndoRequest, expected: Partial<Record<keyof JournalEntry | "successor" | "writing" | "detail" | "conversation", unknown>>,
     prepare: () => Refusal | Preparation,
   ): RecordResult {
     return this.#database.transaction(() => {
@@ -514,7 +555,7 @@ export class PersonalStore {
 
   /** Writes the journal and the current state. Always in the transaction of `#once`. */
   #append(
-    { changeId, deviceId, occurredAt, utcOffset, contentFingerprint }: ChangeRequest | UndoRequest, receivedAt: number,
+    { changeId, deviceId, occurredAt, utcOffset, contentFingerprint }: ChangeRequest | MessageRequest | UndoRequest, receivedAt: number,
     { key: { field, reference, item }, undoes, next, settles, titles, isTitleSure, basedOn = null, apartFrom = null }: Preparation,
   ): void {
     const previous = this.#current({ field, reference, item });
@@ -590,9 +631,10 @@ function refuseTime(occurredAt: number, receivedAt: number): Refusal | undefined
 }
 
 /** What tells apart the rows with the same field and reference. A successor that is null is stored as empty text. */
-function itemOf(request: ChangeRequest): string {
+function itemOf(request: ChangeRequest | MessageRequest): string {
   if (request.field === "succession") return request.successor ?? "";
   if (request.field === "session") return request.detail;
+  if (request.field === "conversation") return "deleted" in request.value ? request.conversation : `${request.conversation}/${request.changeId}`;
   return request.field === "writing" ? request.writing : "";
 }
 

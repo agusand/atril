@@ -30,6 +30,7 @@ const options = {
   web: { type: "string", value: "<folder>", says: "The built application (packages/web/dist)" },
   "recover-command": { type: "string", value: "<text>", says: "What to tell the person to write to recover, instead of the command of this program" },
   "outside-copies": { type: "string", value: "<file>", says: "Where whoever sends the copies to another place writes how it went" },
+  tutor: { type: "string", value: "<folder>", says: "Turns the tutor on. Its engine, the Gentle Shell of this computer, works in that folder, which holds nothing of the study" },
   unattended: { type: "boolean", says: `Writes what it says in ${LOG}, in the data folder, instead of the screen` },
   replace: { type: "boolean", says: "Puts aside the database that is there. It is renamed, not deleted" },
 } as const;
@@ -53,7 +54,7 @@ interface Command {
 const commands: Readonly<Record<string, Command>> = {
   start: {
     says: "Starts the study service on this computer, and makes a copy each day",
-    options: ["data", "create", "start-over", "second", "port", "public", "content", "web", "recover-command", "outside-copies", "unattended"], run: start,
+    options: ["data", "create", "start-over", "second", "port", "public", "content", "web", "recover-command", "outside-copies", "tutor", "unattended"], run: start,
   },
   backup: { says: "Makes a copy now. The service can be running", options: ["data", "second"], run: backUp },
   recover: {
@@ -117,6 +118,7 @@ async function start(values: Values): Promise<void> {
     contentDirectory: values.content === undefined ? inRepository("content") : pathOf(values.content),
     webDirectory: values.web === undefined ? inRepository("packages/web/dist") : pathOf(values.web),
     ...(values["outside-copies"] === undefined ? {} : { outsideFile: pathOf(values["outside-copies"]) }),
+    ...(values.tutor === undefined ? {} : { tutor: { folder: refuseIf(pathOf(values.tutor), whyInRepository) } }),
     ...folders, ...(values.public === undefined ? {} : { publicAddress: values.public }),
   }).catch((error: unknown) => {
     const advice = error instanceof StorageError ? adviceFor(error, "start", folders) : "";

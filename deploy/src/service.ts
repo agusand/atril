@@ -54,8 +54,8 @@ export function startArguments(home: Home, folder: string, { dataDirectory, port
   return [
     "start", "--unattended", "--data", dataDirectory, "--content", join(folder, "content"), "--web", join(folder, "web"), "--port", String(port),
     "--recover-command", howTo(home, "recuperar"),
-    // Also without a connection, because there can be one later. Nobody sends the copies of a rehearsal.
-    ...(dataDirectory === home.rehearsal ? [] : ["--outside-copies", filesOf(home).state]),
+    // Also without a connection, because there can be one later. Nobody sends the copies of a rehearsal, or asks its tutor.
+    ...(dataDirectory === home.rehearsal ? [] : ["--outside-copies", filesOf(home).state, "--tutor", home.tutor]),
     ...(publicAddress === null ? [] : ["--public", publicAddress]), ...(second === null ? [] : ["--second", second]),
   ];
 }

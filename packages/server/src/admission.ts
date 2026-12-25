@@ -4,7 +4,7 @@ import type { ContentStore } from "./content-store.ts";
 import { askerOf } from "./journal-rows.ts";
 import type { Lineage } from "./lineage.ts";
 import type { Admission, Called, PersonalStore, Refusal } from "./personal-store.ts";
-import { judgedDetails, type ChangeRequest, type Decision, type Recorded, type SessionState, type StudyState, type Title } from "./study-state.ts";
+import { judgedDetails, type ChangeRequest, type MessageRequest, type Decision, type Recorded, type SessionState, type StudyState, type Title } from "./study-state.ts";
 import { followText } from "./text-carry.ts";
 
 // Which changes can be recorded, according to the content, its ledger and what is already recorded.
@@ -20,7 +20,7 @@ function recordsIn(personal: PersonalStore): RecordsOf<StudyState | SessionState
 }
 
 /** A change may be about an old identifier, because another device may have made it before the content changed. */
-export function admit(change: ChangeRequest, content: ContentStore, personal: PersonalStore): Refusal | Admission {
+export function admit(change: ChangeRequest | MessageRequest, content: ContentStore, personal: PersonalStore): Refusal | Admission {
   const { reference } = change;
   if (!content.isAvailable()) {
     const message = `There is no valid content, so nothing says what the ${describeReference(reference)} is. Correct the content files and refresh.`;
@@ -30,6 +30,8 @@ export function admit(change: ChangeRequest, content: ContentStore, personal: Pe
   const refusal = refuse(change, lineage, personal);
   if (refusal !== undefined) return refusal;
   const called = titlesFor(change, content, personal);
+  // It says nothing of progress, so there is nothing that it could settle.
+  if (change.field === "conversation") return { settles: [], ...called };
   // With other content in view, or without saying which, nothing shows that the learner knew what leads here today.
   if (change.contentFingerprint !== content.fingerprint()) return { settles: [], ...called };
   const subject = change.field === "succession" ? change.successor : reference;
@@ -40,7 +42,7 @@ export function admit(change: ChangeRequest, content: ContentStore, personal: Pe
 }
 
 /** What the learner had in view. If nobody knows, what there is now. What the content no longer has is called as it was before. */
-function titlesFor(change: ChangeRequest, content: ContentStore, personal: PersonalStore): Called {
+function titlesFor(change: ChangeRequest | MessageRequest, content: ContentStore, personal: PersonalStore): Called {
   const references = [...new Set(referencesIn(change).flatMap((reference) => [reference, askerOf(reference) ?? reference]))];
   const inView = change.contentFingerprint === undefined ? undefined : content.titlesAt(change.contentFingerprint, references);
   const now = inView ?? content.titlesOf(references);
@@ -54,8 +56,10 @@ function titlesFor(change: ChangeRequest, content: ContentStore, personal: Perso
   return { titles: found.map(({ reference, title }): Title => ({ reference, title })), isTitleSure: inView !== undefined && found.every(({ isSure }) => isSure) };
 }
 
-function refuse(change: ChangeRequest, lineage: Lineage, personal: PersonalStore): Refusal | undefined {
+function refuse(change: ChangeRequest | MessageRequest, lineage: Lineage, personal: PersonalStore): Refusal | undefined {
   if (change.field === "succession") return refuseDecision(change, lineage, personal);
+  // As a text, it can always be deleted.
+  if (change.field === "conversation" && "basedOn" in change) return undefined;
   const original = change.field === "writing" ? personal.referenceOfWriting(change.writing) : undefined;
   if (original !== undefined && original !== change.reference) {
     const message = `That text was written about the ${describeReference(original)}. To edit it, send that reference. For another text, give it a new identifier.`;
@@ -112,7 +116,7 @@ function refuseDecision({ reference, successor, value }: Decision, lineage: Line
 }
 
 /** What a change speaks of. */
-function referencesIn(change: ChangeRequest): string[] {
+function referencesIn(change: ChangeRequest | MessageRequest): string[] {
   if (change.field === "succession") return change.successor === null ? [change.reference] : [change.reference, change.successor];
   const place = change.field === "writing" ? change.value?.place : change.field === "session" && change.detail === "place" ? change.value : undefined;
   return place == null ? [change.reference] : [change.reference, place.where];
