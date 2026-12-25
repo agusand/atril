@@ -10,11 +10,12 @@ import { Objectives } from "../shell/Objectives.tsx";
 import { mainBookOf, nameOf, nameOfReading } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { ROUTE } from "../study/address.ts";
-import { followingOf, isPhaseClosed, numberOfPhase, phaseOf } from "../study/route.ts";
+import { followingOf, isPhaseClosed, notebookOf, numberOfPhase, phaseOf } from "../study/route.ts";
 import { placesOf } from "../study/session-state.ts";
 import { progressOf, sessionOf } from "../study/studies.ts";
 import type { Step, StudySession } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { AskDoubt } from "../tutor/AskTutor.tsx";
 import { Marks } from "./Marks.tsx";
 
 const words = texts.estudio;
@@ -35,15 +36,15 @@ export function ReadLight({ step, session, title, onRead }: Props): JSX.Element 
   return (
     <>
       <Heading step={step} title={title} label={step.optional ? `${label}, ${words.optional}` : label} isNow={step === now} lead={step.lead} />
-      {progress === "closed" && <Objectives points={session.reference.objectives} isOver />}
-      {closes !== null && <Objectives points={closes.objectives} phase={numberOfPhase(program, closes)} isBare />}
+      {progress === "closed" && <Objectives points={session.reference.objectives} of={step} isOver />}
+      {closes !== null && <Objectives points={closes.objectives} of={notebookOf(program, closes)} phase={numberOfPhase(program, closes)} isBare />}
       <div className="actions">
         {isOver && <a className="button main" {...(following === null ? to(ROUTE) : toSubject(following))}>{following === null ? words.toRoute : words.goOn(nameOf(following))}<Icon name="forward" /></a>}
         <Marks step={step} isMain onMarked={(mark) => { if (mark === "read") onRead?.(); }} />
       </div>
       {!isOver && step.skipIf !== "" && <p className="help">{words.skipIf} <Rich as="span" html={step.skipIf} /></p>}
       {step.note !== "" && <Rich as="p" className="help" html={step.note} />}
-      {progress !== "closed" && <Objectives points={session.reference.objectives} />}
+      {progress !== "closed" && <Objectives points={session.reference.objectives} of={step} />}
       <While session={session} />
       <Doubt step={step} />
       <NotesOf subject={step} />
@@ -93,11 +94,13 @@ function Doubt({ step }: { step: Step }): JSX.Element | null {
   const [place] = placesOf(step);
   const state = sessionOf(step, studies);
   if (place === undefined) return null;
+  const text = state.doubts.find((doubt) => doubt.place === place)?.text ?? "";
   return (
     <section className="block">
       <h2 id={id}>{words.doubts}</h2>
-      <div className="field"><textarea rows={2} aria-labelledby={id} placeholder={words.doubtPlaceholder} value={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""}
+      <div className="field"><textarea rows={2} aria-labelledby={id} placeholder={words.doubtPlaceholder} value={text}
         onChange={(event) => record(step, { type: "doubt", place, text: event.target.value })} /></div>
+      <AskDoubt subject={step} text={text} place={null} />
       <OtherTexts about={place} isDoubt state={state} dispatch={(event) => record(step, event)} />
       {state.doubts.filter((doubt) => doubt.place !== place).map((doubt) => <p key={doubt.place} className="my-words">{doubt.text}</p>)}
       {state.earlier.length > 0 && <Fold name={texts.hand.earlier}>{state.earlier.map(({ about, text, at, utcOffset, askedAs }) => (

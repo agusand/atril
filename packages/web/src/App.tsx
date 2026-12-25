@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState, useSyncExternalStore, type JSX } from "react";
+import { flushSync } from "react-dom";
 import { Home } from "./home/Home.tsx";
 import { useSummary } from "./home/use-summary.ts";
 import { InSession } from "./InSession.tsx";
@@ -27,11 +28,18 @@ import { HandTool } from "./shell/Hand.tsx";
 import { useMood } from "./shell/mood.ts";
 import { ordersOf } from "./shell/orders.ts";
 import { Page } from "./shell/Page.tsx";
+import { Icon } from "./shell/Icon.tsx";
 import { Palette, placesToFind } from "./shell/Palette.tsx";
 import { Shell, type Layer } from "./shell/Shell.tsx";
 import { useShortcuts } from "./shell/Shortcuts.tsx";
+import { Keys } from "./shell/Tool.tsx";
 import { useSaying } from "./shell/use-saying.ts";
 import { addressOf, addressOfBook, addressOfPart, addressOfProblem, addressOfProgram, HOME, LIBRARY, MARKING, NOTES, placeOf, PROBLEMS, ROUTE, STUDY, type Place } from "./study/address.ts";
+import { goToTutor } from "./tutor/focus.ts";
+import { Panel } from "./tutor/Panel.tsx";
+import { canAsk } from "./tutor/live.ts";
+import { spotOf, spotOfSubject } from "./tutor/spot.ts";
+import type { Talk } from "./tutor/talk.ts";
 import type { Contents } from "./study/contents.ts";
 import { actToResume } from "./study/home.ts";
 import { everyNotebookOf, isLight, nowOf, stepsOf } from "./study/route.ts";
@@ -45,6 +53,7 @@ export interface AppProps {
   /** The words of each session and of each problem. */
   contents: { sessions: Contents<StudySession>; problems: Contents<WholeProblem> };
   keeper: Keeper;
+  talk: Talk;
   /** What the study puts together of everything: the texts and the counts. */
   reader: StudyReader;
 }
@@ -64,9 +73,12 @@ function rightAddress(place: Place, act: ReturnType<typeof actToResume> | null):
   }
 }
 
-export function App({ programs, library, contents, keeper, reader }: AppProps): JSX.Element {
+export function App({ programs, library, contents, keeper, talk, reader }: AppProps): JSX.Element {
   const view = useSyncExternalStore(keeper.subscribe, () => keeper.view);
   const { studies, phase } = view;
+  // Only these two of the conversation: the rest changes with each letter, and belongs to its panel.
+  const isTalking = useSyncExternalStore(talk.subscribe, () => talk.view.isOpen);
+  const canAskNow = useSyncExternalStore(talk.subscribe, () => canAsk(talk.standing));
   /** The program that was chosen or used last. */
   const [chosen, choose] = useState<string | null>(null);
   const [layer, setLayer] = useState<Layer>(null);
@@ -91,6 +103,10 @@ export function App({ programs, library, contents, keeper, reader }: AppProps): 
   useEffect(() => { if (owner !== null) choose(owner); }, [owner]);
   useEffect(() => { if (step !== null && act !== null && phase === "ready") keeper.record(step, { type: "enter", act }); }, [keeper, step, act, phase]);
 
+  const spot = program === undefined ? null : spotOf(program, place, now);
+  useEffect(() => { if (phase === "ready") void talk.start(); }, [talk, phase]);
+  useEffect(() => { if (phase === "ready" && spot !== null) talk.setSpot(spot, address); });
+
   /** The address of a reading or a problem, where one left it. */
   const addressOfSubject = (subject: Subject): string => ("exercise" in subject ? addressOfProblem(subject.exercise) : addressOf(subject, actToResume(subject, studies)));
   const toSubject = (subject: Notebook, at?: string): Link => {
@@ -105,7 +121,7 @@ export function App({ programs, library, contents, keeper, reader }: AppProps): 
   const stayWith = (read: Step): void => goTo(addressOf(read, isLight(read) ? "leer" : "terminar"));
   const looked: Subject | null = place.screen === "study" ? now : step !== null && isLight(step) ? step : null;
 
-  const orders = ordersOf({ place, looked, studies, saying, mood, goTo, onRead: stayWith, onSwitchMood: switchMood, onShortcuts: () => setLayer("shortcuts") });
+  const orders = ordersOf({ place, looked, studies, saying, mood, goTo, onRead: stayWith, onSwitchMood: switchMood, onShortcuts: () => setLayer("shortcuts"), onTutor: () => { if (isTalking) flushSync(() => talk.backToTalk()); else void talk.open(); goToTutor(); } });
   useShortcuts(phase !== "ready" ? {} : {
     ...Object.fromEntries(orders.flatMap(({ keys, run }) => (keys === undefined ? [] : [[keys, run]]))),
     "Ctrl K": () => setLayer(layer === "palette" ? null : "palette"),
@@ -113,7 +129,12 @@ export function App({ programs, library, contents, keeper, reader }: AppProps): 
 
   if (phase !== "ready" || program === undefined) return <div className="shell bare"><title>{texts.brand}</title><Opening view={view} /></div>;
 
-  const bench: Bench = { programs, library, program, now, view, reader, say: saying.say, record: (subject, event) => keeper.record(subject, event), to: (target) => linkTo(target), toSubject };
+  const tutor: Bench["tutor"] = {
+    canAsk: canAskNow,
+    ask: (text, subject) => { void talk.askAbout(text, spotOfSubject(program, subject)); goToTutor(); },
+    offer: (text, subject) => { void talk.offer(text, spotOfSubject(program, subject)); goToTutor(); },
+  };
+  const bench: Bench = { programs, library, program, now, view, reader, tutor, say: saying.say, record: (subject, event) => keeper.record(subject, event), to: (target) => linkTo(target), toSubject };
   const subjects = everyNotebookOf(programs);
   const crumbs = crumbsOf(program, place, address);
 
@@ -137,7 +158,9 @@ export function App({ programs, library, contents, keeper, reader }: AppProps): 
   const shell = (
     <Shell section={sectionOf(place)} crumbs={crumbs} navigation={{ hasBack, hasForward }} mood={mood} onSwitchMood={switchMood} layer={layer} onLayer={setLayer} onChoose={choose}
       said={saying.told} onUndo={() => saying.undo?.()} onDismiss={saying.dismiss}
-      tools={<>{isSession && <HandTool key={step.activity} contents={contents.sessions} step={step} earlier={sessionOf(step, studies).earlier} />}<Saved keeper={keeper} view={view} subjects={subjects} /></>}
+      tools={<>{isSession && <HandTool key={step.activity} contents={contents.sessions} step={step} earlier={sessionOf(step, studies).earlier} />}<Saved keeper={keeper} view={view} subjects={subjects} />
+        <button type="button" className="tool tutor-tool" aria-expanded={isTalking} onClick={() => (isTalking ? talk.close() : void talk.open())}><Icon name="tutor" /><span>{texts.tutor.title}</span><Keys>T</Keys></button></>}
+      tutor={isTalking ? <Panel talk={talk} /> : null}
       notices={(
         <Elsewhere keeper={keeper} notice={view.notice}>
           {view.isOutdated && <Outdated keeper={keeper} />}

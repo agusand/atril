@@ -7,11 +7,12 @@ import { piecesOf, wasOpened, type Piece } from "../study/acts.ts";
 import { Reworded } from "../saving/Reworded.tsx";
 import type { Prompt } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { AskDoubt } from "../tutor/AskTutor.tsx";
 import type { ActProps } from "./act-props.ts";
 import { Answer, Pager } from "./Asked.tsx";
 
 const words = texts.comparar;
-/** The doubts have no answer here: only the way back to their page. */
+/** The doubts have no answer here: only the way back to their page, and to the tutor. */
 type Tab = Piece | "doubts";
 
 const views: Readonly<Record<Tab, (props: ActProps) => JSX.Element>> = {
@@ -150,6 +151,7 @@ function Doubts({ session, state, dispatch, linkTo }: ActProps): JSX.Element {
       <li key={place}>
         <p className="my-words">{text}</p>
         <a className="tool" {...reading} onClick={(event) => { dispatch({ type: "go-to", place }); reading.onClick(event); }}><Icon name="back" /><span>{words.backTo(nameOfPlace(session, place) ?? "")}</span></a>
+        <AskDoubt subject={session} text={text} place={nameOfPlace(session, place)} />
       </li>
     ))}</ul>
   );

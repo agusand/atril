@@ -26,10 +26,11 @@ interface Situation {
   onRead: (step: Step) => void;
   onSwitchMood: () => void;
   onShortcuts: () => void;
+  onTutor: () => void;
 }
 
 /** What is offered to do now, by its keys and in the palette. */
-export function ordersOf({ place, looked, studies, saying: { say, undo, last }, mood, goTo, onRead, onSwitchMood, onShortcuts }: Situation): Order[] {
+export function ordersOf({ place, looked, studies, saying: { say, undo, last }, mood, goTo, onRead, onSwitchMood, onShortcuts, onTutor }: Situation): Order[] {
   const action = (order: Omit<Order, "group" | "isAction">): Order => ({ ...order, group: words.palette.groups.actions, isAction: true });
   const mark = (step: Step, name: "read" | "known") => (): void => {
     say(texts.marked[name](nameOfReading(step)), [{ subject: step, event: MARKS[name] }]);
@@ -47,6 +48,7 @@ export function ordersOf({ place, looked, studies, saying: { say, undo, last }, 
   return [
     ...(looked !== null && !isBehind(looked, studies) ? marks(looked) : []),
     ...(canWrite ? [action({ id: "note", text: words.does.note, detail: "", icon: "note", keys: "N", run: note })] : []),
+    action({ id: "tutor", text: words.does.tutor, detail: "", icon: "tutor", keys: "T", run: onTutor }),
     ...(undo === null || last === null ? [] : [action({ id: "undo", text: words.undo, detail: last.says, icon: "undo", keys: "Ctrl Z", run: undo })]),
     // There, the screen has its own button to begin again.
     ...(place.screen === "marking" ? [] : [action({ id: "marking", text: words.does.mark, detail: "", icon: "many", run: () => goTo(MARKING) })]),

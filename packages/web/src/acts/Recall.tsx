@@ -21,7 +21,7 @@ export function Recall({ session, state, dispatch, linkToStep, title }: ActProps
       <Deck prompts={session.prompts.recall} state={state} dispatch={dispatch} linkToStep={linkToStep} />
       <div className="reasons">
         <Rich className="quiet" html={session.motivation} />
-        <Objectives points={session.reference.objectives} />
+        <Objectives points={session.reference.objectives} of={session} />
       </div>
     </article>
   );

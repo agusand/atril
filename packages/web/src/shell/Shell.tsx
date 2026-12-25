@@ -4,6 +4,7 @@ import { addressOfProgram, HOME } from "../study/address.ts";
 import { notesOf } from "../study/notes.ts";
 import type { Undoable } from "../study/undo.ts";
 import { texts } from "../texts.ts";
+import { PHONE, useMedia } from "./use-media.ts";
 import { useBench } from "./bench.ts";
 import { Dialogue } from "./Dialogue.tsx";
 import { Icon } from "./Icon.tsx";
@@ -37,6 +38,8 @@ interface Props {
   onDismiss: () => void;
   /** Whether it is saved, and what belongs to the session that is open. */
   tools: ReactNode;
+  /** The tutor, at the side, or null while it is closed. */
+  tutor: ReactNode;
   /** What has to be known on any screen. */
   notices: ReactNode;
   children: ReactNode;
@@ -44,16 +47,18 @@ interface Props {
 
 /** What stays: the bar with where one can go, the header with where one is, and between them the screen. */
 export function Shell(props: Props): JSX.Element {
-  const { section, crumbs, navigation, mood, onSwitchMood, layer, onLayer, onChoose, said, onUndo, onDismiss, tools, notices, children } = props;
+  const { section, crumbs, navigation, mood, onSwitchMood, layer, onLayer, onChoose, said, onUndo, onDismiss, tools, tutor, notices, children } = props;
   const { programs, program, view, to } = useBench();
   const close = (): void => onLayer(null);
   const doubts = notesOf([program], view.studies).filter(({ isOpenDoubt }) => isOpenDoubt).length;
   const moodTip = texts.mood[mood === "day" ? "night" : "day"];
   const moodIcon = mood === "day" ? "moon" : "sun";
   const entry = (each: SectionLink): JSX.Element => <Entry key={each.section} {...each} link={to(each.path)} isHere={each.section === section} doubts={each.section === "notes" ? doubts : 0} onGo={close} />;
+  // On the phone the tutor takes the whole screen, and what is behind it takes no focus.
+  const isBehind = useMedia(PHONE) && tutor !== null;
   const up = crumbs.length > 2 ? crumbs.at(-2) : undefined;
   return (
-    <div className="shell">
+    <div className="shell" data-with-tutor={tutor !== null || undefined}>
       <nav className="bar" aria-label={words.main}>
         <a className="brand" {...to(HOME)}><Mark />{texts.brand}</a>
         <button type="button" className="search" onClick={() => onLayer("palette")}><Icon name="search" /><span>{words.search}</span><Keys>Ctrl K</Keys></button>
@@ -68,7 +73,7 @@ export function Shell(props: Props): JSX.Element {
         </div>
       </nav>
 
-      <div className="panel">
+      <div className="panel" inert={isBehind}>
         <header className="top">
           <div className="arrows">
             <Tool icon="back" tip={words.back} keys="Alt ←" disabled={!navigation.hasBack} onClick={() => history.back()} />
@@ -86,10 +91,11 @@ export function Shell(props: Props): JSX.Element {
         <Toast said={said} onUndo={onUndo} onDismiss={onDismiss} />
       </div>
 
-      <nav className="tabs" aria-label={words.main}>
+      <nav className="tabs" aria-label={words.main} inert={isBehind}>
         {sections.slice(0, ON_THE_PHONE).map(entry)}
         <button type="button" className="entry" aria-current={sections.slice(ON_THE_PHONE).some((each) => each.section === section) ? "page" : undefined} onClick={() => onLayer("more")}><Icon name="others" /><span>{words.others}</span></button>
       </nav>
+      {tutor}
 
       <Dialogue isOpen={layer === "more"} onClose={close} name={words.others} className="tray">
         {sections.slice(ON_THE_PHONE).map(entry)}

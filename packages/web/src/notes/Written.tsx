@@ -1,5 +1,6 @@
 import { lazy, Suspense, type JSX } from "react";
 import { plainWords } from "../saving/plain-words.ts";
+import { Safe } from "../shell/Safe.tsx";
 
 const HAS_FORMULA = /\$[^$]+\$/;
 
@@ -13,5 +14,5 @@ const Drawn = lazy(() => import("./Drawn.tsx").catch(() => ({ default: InLetters
 
 /** The words of the person, with their formulas drawn. */
 export function Written({ text }: { text: string }): JSX.Element {
-  return <p className="my-words">{HAS_FORMULA.test(text) ? <Suspense fallback={<InLetters text={text} />}><Drawn text={text} /></Suspense> : text}</p>;
+  return <p className="my-words">{HAS_FORMULA.test(text) ? <Safe of={text} otherwise={text}><Suspense fallback={<InLetters text={text} />}><Drawn text={text} /></Suspense></Safe> : text}</p>;
 }

@@ -19,6 +19,14 @@ export interface Bench {
   say: (what: string, said: readonly { subject: Notebook; event: SessionEvent }[]) => void;
   /** Asks the study for what it puts together of everything. It only reads. */
   reader: StudyReader;
+  tutor: {
+    /** Whether asking can work now. */
+    canAsk: boolean;
+    /** Asks something about a reading, a problem or a phase, and opens the conversation. */
+    ask: (text: string, subject: Notebook) => void;
+    /** Leaves the beginning of a question for the person to go on. */
+    offer: (text: string, subject: Notebook) => void;
+  };
   to: (path: string) => Link;
   /** Where a reading was left, or at a place of it. A problem has a single screen, and a phase is in its program. */
   toSubject: (subject: Notebook, place?: string) => Link;

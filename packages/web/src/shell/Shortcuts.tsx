@@ -54,7 +54,7 @@ export function Shortcuts({ onClose }: { onClose: () => void }): JSX.Element {
   const lists: readonly { name: string; rows: readonly (readonly [string, string])[] }[] = [
     { name: words.keys.move, rows: [[words.keys.search, "Ctrl K"], ...sections.map(({ section, keys }) => [words.sections[section], keys] as const), [words.keys.backAndForward, "Alt ← →"]] },
     { name: words.keys.study, rows: [[words.keys.read, markKeys.read], [words.keys.known, markKeys.known]] },
-    { name: words.keys.any, rows: [[words.keys.note, "N"], [words.keys.undo, "Ctrl Z"], [words.keys.these, "?"]] },
+    { name: words.keys.any, rows: [[words.keys.note, "N"], [words.keys.tutor, "T"], [words.keys.undo, "Ctrl Z"], [words.keys.these, "?"]] },
   ];
   return (
     <>

@@ -16,6 +16,8 @@ describe("without its instructions there is no tutor", { timeout: 60_000 }, () =
     const after = (name: string): readonly string[] => args.flatMap((arg, i) => (arg === name ? [args[i + 1] ?? ""] : []));
     assert.match(readFileSync(after("--extension").at(-1) ?? "", "utf8"), /tool_call/);
     assert.match(readFileSync(after("--system-prompt")[0] ?? "", "utf8"), /^Sos el tutor de Atril/);
+    // The first notice of the application promises it to the person.
+    assert.match(readFileSync(after("--system-prompt")[0] ?? "", "utf8"), /^- No le muestres las pistas que no abrió ni la solución si no te las pide\.$/m);
   });
 
   for (const [name, spoil] of [

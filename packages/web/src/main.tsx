@@ -16,15 +16,16 @@ import "./styles/study.css";
 import "./styles/problem.css";
 import "./styles/notes.css";
 import "./styles/saving.css";
+import "./styles/tutor.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import programs, { contentFingerprint, library, problems, sessions } from "virtual:study-programs";
 import { App } from "./App.tsx";
-import { keepInBrowser } from "./saving/in-browser.ts";
+import { openInBrowser } from "./saving/in-browser.ts";
 import { readerAt } from "./saving/reader.ts";
 import { Contents } from "./study/contents.ts";
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("index.html has no #root.");
 const contents = { sessions: new Contents(sessions), problems: new Contents(problems) };
-createRoot(root).render(<StrictMode><App programs={programs} library={library} contents={contents} keeper={keepInBrowser(programs, contentFingerprint)} reader={readerAt((path, init) => fetch(path, init))} /></StrictMode>);
+createRoot(root).render(<StrictMode><App programs={programs} library={library} contents={contents} {...openInBrowser(programs, contentFingerprint)} reader={readerAt((path, init) => fetch(path, init))} /></StrictMode>);

@@ -7,7 +7,7 @@ The React application of [decision 3](../../docs/architecture/adr/0003-local-fir
 | `npm run dev` | Serves it at <http://127.0.0.1:5187>, on this computer only and without saving anything |
 | `npm run dev:study` | The same, with a study service of its own: see [What is saved](#what-is-saved) |
 | `npm run build` | Writes it to `packages/web/dist/` |
-| `npm test --workspace web` | Tests the action, the sessions made from the content, their state, and saving them with the real service |
+| `npm test --workspace web` | Tests the action, the sessions made from the content, their state, saving them with the real service, and the tutor with a stand-in for its engine |
 
 **What the person does is saved** by the study service, and waits in the browser until it is. Everything written is kept with the reference of what asked for it (`prompt:<activity>/<id>`, `question:<evaluation>/<id>` or `exercise:<id>`), never with its position
 
@@ -45,6 +45,8 @@ It follows the approved prototype, in `design/prototipo/`. A bar at the side is 
 **What is done, by weeks.** Readings recorded less than a second apart were marked at once, and nobody knows when they were read. So they count in the total and not in the weeks, and the home says how many they are. One reading marked alone cannot be told apart.
 
 **Shortcuts** are in `src/shell/Shortcuts.tsx` and are listed with `?`. `Ctrl K` finds readings, problems, books and screens.
+
+**The tutor** is on any screen, at the side (`T`): see [The tutor](#the-tutor).
 
 **A light reading** is an activity with a book and nothing to answer. It has a single screen, at `/estudio/<activity>/leer`: what to read, what for, and what can be left out. One marks it and goes on. Read marks its chapters as read too, and pending takes that back. Known is to skip it: nothing is said of its chapters.
 
@@ -114,13 +116,57 @@ An act that already gave what it is for fills its knot and lights the way on. No
 - **Beginning a step again** records `pending` for its activity and deletes nothing. What was done before that moment belongs to another time, and the texts are in the drawer.
 - **An older application.** The build takes the fingerprint of the content, and each change says it. When the service has another one, the person is offered to load the page again.
 
+- **What is said to the tutor** is in the same journal, and changes nothing of the study. When only that is new, or what this tab did itself, the study is not loaded again (`changesBetween` in `load.ts`).
+
 **Without a service** (the first answer is not its JSON) everything stays in the memory of the page, and the application says so. If the service does not answer when opening, it waits and never shows an empty study.
 
 `npm run dev:study`, from the root, starts the application and a service with a new study in the temporary folder. With `-- --data <folder>` it keeps it there. `npm run dev` has no service. Neither opens the study of the person.
 
+## The tutor
+
+A panel beside what one is doing (`src/tutor/`). It asks the tutor of the [study service](../server/README.md#the-tutor) and says only where one is: the service writes what the tutor is told.
+
+- **It never covers the screen on a computer.** It has a column of its own. Below 1280 px, the bar at the side keeps only its icons. On a phone it is a sheet over everything.
+- **A conversation goes on while one moves**, and says where each question was asked. Opening the panel at another place brings the last conversation of that place. `+` begins another one.
+- **From where one is stuck** (`AskTutor.tsx`): next to a doubt, to a point of what one must know, and to a problem. If the tutor cannot answer now, those buttons are not there.
+- **The first time nothing goes out by itself.** A question from a button waits in the field, below what leaves the computer. Once the person has sent one from that browser, buttons ask at once.
+- **The book is on paper**, so the panel offers a place to copy a paragraph. It goes with the question, after it, under "Copié esto del libro:" (`question.ts`).
+
+| File | Does |
+| --- | --- |
+| `talk.ts` | The conversation: asks, follows the answer, and what to do when something fails. The screens only show its `view` |
+| `live.ts` | The order of an answer that arrives, whether a question got there, and whether one can ask now (`Standing`) |
+| `tutor-service.ts` | The requests, and the answer line by line |
+| `kept.ts` | The questions that are going out, and what the person was told, in the browser |
+| `tab-draft.ts` | The draft of each tab |
+| `answer-text.ts` | From what the tutor says to pieces of a few kinds |
+| `spot.ts`, `asks.ts` | What a screen is about, and the questions that are already written |
+
+**A question is never sent again by itself.** It is kept in the browser until the service says that it has it. If the connection is cut before, also by loading the page again, the conversation is read first: if the question is not there, the person sees it with the choice to send it or to change it. A connection that says nothing for 45 seconds counts as cut.
+
+**One tab has each question** while it goes out or waits for the person, with a lock of the browser that ends with the tab. So another tab neither says that it was not sent nor can send it, and takes it only when that tab is gone. If the conversation is not there any more because it was deleted somewhere else, that is what is said.
+
+**Before asking, what waits in the page is saved**, because the tutor reads from the study what the person wrote.
+
+**What the tutor says is not trusted.** `marked` reads it, and `answer-text.ts` keeps only paragraphs, lists, tables, formulas and the like. There is no piece for markup, an image or a link, so nothing can draw one: an address is shown as words. A formula cannot load anything, be larger than 10 letters nor draw outside of its place (`src/shell/Formula.tsx`). While it arrives, a formula waits until it is whole.
+
+**What was sent** is known only by the page that asked, because the study does not keep it. What the person did not open yet is covered until they ask to see it.
+
+**No text can take the screen away.** What is over these limits is shown as it was written, and they hold for notes too:
+
+- **Formulas** (`src/study/formulas.ts`): 25 levels deep, 3,000 characters, and nothing that defines a command. A level is a group, or a command that changes the size, the colour, the style or the letters of all that comes after it. In one text, 400 of them and 15,000 characters. The time that KaTeX takes grows with the cube of the depth.
+- **Markdown** (`answer-text.ts`): 20 things one inside another, and 1,000 signs of emphasis in a paragraph, and 800 `$$`.
+- **Any other error of drawing** stays in its message or note (`src/shell/Safe.tsx`), and one of the whole conversation leaves the panel, with its list, to delete it.
+
+`test/tutor-limits.test.ts` has the families of texts that were tried.
+
+**What the person is told first** is in `texts.tutor.goesOut`. When it says that more goes out than before, raise `NOTICE` in `kept.ts`, and everybody is told again. Better words for the same do not need it.
+
+**Each tab has its own draft**, also after loading it again. The one of a tab that was closed, or that a crash left, waits for the next tab that has none.
+
 ## From content to screen
 
-`build/study-programs-plugin.ts` loads and validates `content/` with `academic-content`. `build/build-program.ts` makes the route, `build-session.ts` each session and `build-problem.ts` each problem, with Markdown and TeX already rendered. Only a note of the person with a `$` loads KaTeX in the browser (`src/notes/Drawn.tsx`). `build/book-reading.ts` lays out the pages to be read and puts each question, remark and erratum on them.
+`build/study-programs-plugin.ts` loads and validates `content/` with `academic-content`. `build/build-program.ts` makes the route, `build-session.ts` each session and `build-problem.ts` each problem, with Markdown and TeX already rendered. Only a note with a `$` (`src/notes/Drawn.tsx`) and an answer of the tutor (`src/tutor/DrawnAnswer.tsx`) load KaTeX in the browser. `build/book-reading.ts` lays out the pages to be read and puts each question, remark and erratum on them.
 
 **What arrives when.** The page starts with an index: the stages, phases and planned books, the library, and of each reading and problem only what is needed to find it and to record what one does (`Step` and `Problem` in `src/study/study-session.ts`). The words of each session and each problem are a file of its own, loaded when it is opened (`src/study/contents.ts`). If it does not arrive, the screen says so and can ask for it again.
 
@@ -159,8 +205,8 @@ The content asks for it as `action`, with `system` (`free` or `oscillator`), `du
 | Geist, in `src/fonts/` | The fonts, copied here | OFL 1.1 |
 | Lucide, in `src/shell/Icon.tsx` | The drawings of the icons | ISC |
 | `vite`, `@vitejs/plugin-react` | Development and build | MIT |
-| `katex` | Formulas, when building, and in the notes of the person | MIT |
-| `marked` | Markdown, when building | MIT |
+| `katex` | Formulas, when building, in the notes of the person and in what the tutor says | MIT |
+| `marked` | Markdown, when building and in what the tutor says | MIT |
 | `academic-content` | Loads and validates the content | This repository |
 | `server` | The shapes of its API in the browser, the fingerprint of the content when building, and the service itself in the tests | This repository |
 | `@types/*` | Types | MIT |

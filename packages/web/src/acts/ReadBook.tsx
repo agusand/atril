@@ -1,12 +1,13 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type JSX } from "react";
 import { toTop } from "../navigation.ts";
-import { pagesOf } from "../shell/places.ts";
+import { nameOfPlace, pagesOf } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { useMedia } from "../shell/use-media.ts";
 import { askedAt } from "../study/asked.ts";
 import { indexOfPlace } from "../study/session-state.ts";
 import type { BookReading, Remark, Span } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { AskDoubt } from "../tutor/AskTutor.tsx";
 import type { ActProps } from "./act-props.ts";
 import { Asked, Pager } from "./Asked.tsx";
 import { OtherTexts } from "../saving/OtherTexts.tsx";
@@ -103,6 +104,7 @@ function Carried({ session, state, dispatch, reading, at, place }: ActProps & { 
         )}
         <Jotting icon="doubt" open={words.doubt} change={words.changeDoubt} label={words.doubtLabel} placeholder={words.doubtPlaceholder}
           text={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""} onWrite={(text) => dispatch({ type: "doubt", place, text })} />
+        <AskDoubt subject={session} text={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""} place={nameOfPlace(session, place)} />
         {here !== undefined && isGuide && <OtherTexts about={here.reference} state={state} dispatch={dispatch} />}
         <OtherTexts about={place} isDoubt state={state} dispatch={dispatch} />
       </div>

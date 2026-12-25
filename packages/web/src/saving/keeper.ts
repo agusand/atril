@@ -4,7 +4,7 @@ import { advanceStudies, keyOf, referenceOf, sessionOf, type Studies } from "../
 import type { Notebook, Program, Step } from "../study/study-session.ts";
 import { bringOver } from "./bring-over.ts";
 import { DeskMemory, type Lasts } from "./desk-memory.ts";
-import { isAnotherStudy, lastChange, loadStudy, NO_MARK, type Mark } from "./load.ts";
+import { changesBetween, isAnotherStudy, lastChange, loadStudy, LONGEST_PAGE, NO_MARK, type Mark } from "./load.ts";
 import { Erased } from "./erased.ts";
 import { utcOffsetAt } from "./local-time.ts";
 import { isFact, Outbox, type Entry } from "./outbox.ts";
@@ -26,9 +26,6 @@ export interface KeeperOptions {
   now?: () => number;
   pauses?: Pauses;
 }
-
-/** How many changes of the history the service gives at once. */
-const LONGEST_PAGE = 500;
 
 const LEFT = `${PREFIX}left`;
 const RELOADED = `${PREFIX}reloaded`;
@@ -59,6 +56,8 @@ export class Keeper {
   #mark: Mark | null = null;
   #confirmed = 0;
   #isStale = false;
+  /** The changes of this tab that arrived with something of somebody else before them, which nobody looked at yet. */
+  readonly #ahead = new Set<string>();
   /** The queue as this tab saw it the last time. */
   #seen = new Map<string, Entry>();
   #lastAt = 0;
@@ -187,9 +186,16 @@ export class Keeper {
 
   /** The page goes out of sight: what waits for a pause goes now. */
   leave(): void {
+    void this.handOver();
+  }
+
+  /** The same, for whoever needs that the study has what was just written. It ends when it went, or could not go. */
+  async handOver(): Promise<void> {
     if (this.#isAlone || this.#view.phase !== "ready") return;
     this.#turns.hurry();
-    void this.#send();
+    // What was going before may have left out the last letters.
+    await this.#sending;
+    await this.#send();
   }
 
   /** Tries again with what was not accepted. */
@@ -439,6 +445,7 @@ export class Keeper {
       this.#records = records;
       this.#forgetFound();
       this.#mark = last;
+      this.#ahead.clear();
       this.#isStale = false;
       this.#serviceContent = loaded.contentFingerprint;
       const isOutdated = this.#isOtherContent() && shelf.get(RELOADED) !== this.#serviceContent;
@@ -520,11 +527,20 @@ export class Keeper {
     if (!this.#isStale) {
       const [last, content] = await Promise.all([lastChange(this.#options.service), this.#options.service.content()]);
       if (last === "lost" || content.kind !== "ok") return;
-      if (last.changeId === (this.#mark ?? NO_MARK).changeId && content.value.contentFingerprint === this.#serviceContent) return;
+      if (content.value.contentFingerprint === this.#serviceContent && (last.changeId === (this.#mark ?? NO_MARK).changeId || await this.#isAllKnown(last))) return;
     }
     if ((await this.#load()) === "ok") this.#rebuild();
     // What waits was not compared with what is there now: before anything is sent, it is loaded again.
     else this.#isLost = true;
+  }
+
+  /** Whether what is new in the journal changes nothing here: what was said to the tutor, and what this tab did itself. Then it is known up to there. */
+  async #isAllKnown(last: Mark): Promise<boolean> {
+    const changes = await changesBetween(this.#options.service, this.#mark ?? NO_MARK, last);
+    if (changes === null || !changes.every(({ field, changeId }) => field === "conversation" || this.#ahead.has(changeId))) return false;
+    this.#mark = last;
+    for (const { changeId } of changes) this.#ahead.delete(changeId);
+    return true;
   }
 
   // What goes to the service.
@@ -571,7 +587,7 @@ export class Keeper {
       this.#show(this.#situation());
     }
     if (this.#view.waiting.length !== this.#waiting().length) this.#rebuild();
-    if (this.#isStale && !this.#isStopped) await this.#lookForNews();
+    if ((this.#isStale || this.#ahead.size > 0) && !this.#isStopped) await this.#lookForNews();
   }
 
   /** What to do with an answer. False when it is better to wait before the next one. */
@@ -611,9 +627,10 @@ export class Keeper {
   #accept(entry: Entry, { applied, change }: RecordAnswer): void {
     const { fact } = entry;
     this.#confirmed++;
-    // Something else was recorded in between, by another device or another tab.
-    if (applied && !this.#isStale && change.seq === (this.#mark?.seq ?? 0) + 1) this.#mark = change;
-    else this.#isStale = true;
+    if (!applied) this.#isStale = true;
+    else if (change.seq === (this.#mark?.seq ?? 0) + 1) this.#mark = change;
+    // Something else was recorded in between, by another device or another tab, or it was said to the tutor.
+    else this.#ahead.add(change.changeId);
     // Only the service knows where a text still waits, if several things took the place of its question.
     if (fact.field === "succession") this.#isStale = true;
     // Only the service knows what a question said in another content than its own.

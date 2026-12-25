@@ -16,7 +16,7 @@ export function Begin({ session, linkTo, linkToStep, title }: ActProps): JSX.Ele
         <h1 ref={title} tabIndex={-1}>{session.title}</h1>
         <Rich as="p" className="lead" html={session.summary} />
         <Rich className="quiet" html={session.motivation} />
-        <Objectives points={session.reference.objectives} />
+        <Objectives points={session.reference.objectives} of={session} />
         {needed.length > 0 && <section>
           <h2>{words.needed}</h2>
           <ul className="needed">{needed.map(({ name, step }) => <li key={name}>{step === null ? <Rich as="span" html={name} /> : <a {...linkToStep(step)}><Rich as="span" html={name} /></a>}</li>)}</ul>

@@ -1,0 +1,133 @@
+/* The tutor, beside what one is doing: a column of its own, which never covers the screen on a computer. */
+.shell[data-with-tutor] { grid-template-columns: 236px minmax(0, 1fr) clamp(340px, 30vw, 440px); }
+.tutor { position: relative; display: flex; flex-direction: column; min-inline-size: 0; margin: 8px 8px 8px 0; border: 1px solid var(--line); border-radius: var(--round-large); background: var(--sheet); overflow: hidden; animation: enter-side 200ms var(--ease); }
+.tutor > header { display: flex; align-items: center; gap: 4px; flex: none; block-size: 44px; padding-inline: 16px 8px; border-block-end: 1px solid var(--line); }
+.tutor > header h2 { flex: 1; }
+.tutor > header [aria-pressed="true"] { background: var(--raised); color: var(--ink); }
+.tutor-tool[aria-expanded="true"] { background: var(--raised); color: var(--ink); }
+.tutor-tool .keys { margin-inline-start: 0; }
+
+.sees { display: grid; gap: 6px; flex: none; padding: 12px 16px; border-block-end: 1px solid var(--line); color: var(--ink-soft); font-size: var(--text-small); line-height: 1.4; }
+.sees p { display: flex; gap: 8px; }
+.sees .icon { margin-block-start: 2px; }
+.sees b { font-weight: 550; color: var(--ink); }
+.beside .actions + .faint { margin-block-start: 8px; }
+.sees .more-link { font-weight: 500; }
+
+.talk { position: relative; flex: 1; min-block-size: 0; display: flex; flex-direction: column; padding: 16px; overflow-y: auto; outline-offset: -2px; font-size: 0.9375rem; line-height: 1.55; overflow-wrap: anywhere; }
+/* What is said goes from below when there is little, next to where one writes. */
+.talk > div { display: flex; flex-direction: column; gap: 16px; margin-block-start: auto; }
+.question { align-self: flex-end; max-inline-size: 92%; padding: 8px 12px; border-radius: var(--round-large); background: var(--raised); }
+.question > :not(.visually-hidden) ~ * { margin-block-start: 8px; }
+.question blockquote { margin: 0; padding-inline-start: 10px; border-inline-start: 2px solid var(--line-strong); }
+.question blockquote .my-words { color: var(--ink-soft); font-size: var(--text-body); }
+.reply { display: grid; gap: 8px; min-inline-size: 0; }
+.reply > * { min-inline-size: 0; }
+.place-of-talk { padding-block-end: 4px; border-block-end: 1px solid var(--line); }
+.place-of-talk a { color: var(--ink-soft); }
+.place-of-talk a:hover { color: var(--mine); }
+.goes-out > ul { padding-inline-start: 1.125rem; list-style: disc; }
+.goes-out li + li { margin-block-start: 2px; }
+.goes-out .fold { margin-block-start: 4px; }
+.goes-out .folded-text { padding: 0 0 4px; font-size: var(--text-small); }
+.cannot-show { margin: auto; padding: 24px; color: var(--ink-soft); text-align: center; }
+.goes-out { padding: 10px 12px; border-radius: 8px; background: var(--veil); font-size: var(--text-small); }
+
+/* What the tutor says. */
+.said { display: grid; gap: 12px; min-inline-size: 0; }
+.said > *, .said [role="group"] > * { min-inline-size: 0; }
+.said h3 { font-size: 0.9375rem; }
+.said :is(ul, ol) { display: grid; gap: 6px; padding-inline-start: 1.375rem; list-style: disc; }
+.said ol { list-style: decimal; }
+.said li::marker { color: var(--ink-faint); }
+.said li > * + * { margin-block-start: 6px; }
+.said blockquote { margin: 0; padding-inline-start: 10px; border-inline-start: 2px solid var(--line-strong); color: var(--ink-soft); }
+.said code { padding: 1px 4px; border-radius: 4px; background: var(--well); font: 400 0.8125rem / 1.4 ui-monospace, monospace; }
+.said pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--well); overflow-x: auto; }
+.said pre code { padding: 0; background: none; }
+.said hr { inline-size: 100%; border: 0; border-block-start: 1px solid var(--line); }
+.said [role="group"] { display: grid; gap: 8px; }
+.block-to-keep { display: flex; align-items: flex-start; gap: 10px; padding: 8px; border-radius: 8px; background: var(--well); cursor: pointer; }
+.block-to-keep input { margin-block-start: 4px; }
+.block-to-keep > span { min-inline-size: 0; }
+.block-to-keep:has(:checked) { box-shadow: inset 0 0 0 1px var(--mine); }
+
+.about-reply { display: grid; justify-items: start; }
+.about-reply > .tool, .about-reply .opener { margin-inline-start: -8px; padding-inline: 8px; font-size: var(--text-small); }
+.about-reply > .faint a { color: var(--mine); }
+.reply .fold { min-inline-size: 0; inline-size: 100%; }
+.reply .folded-text { padding-inline-start: 0; font-size: var(--text-small); }
+.sent-parts > div { padding-block: 8px; border-block-start: 1px solid var(--line); }
+.sent-parts dt { font-weight: 550; color: var(--ink); }
+.as-sent { max-block-size: 10rem; overflow-y: auto; white-space: pre-wrap; }
+.ending { padding: 8px 12px; border-radius: 8px; background: var(--well); color: var(--ink-soft); font-size: var(--text-small); }
+.ending > .button, .ending > .actions { margin-block-start: 8px; }
+p.ending > .button { margin: 0; color: var(--mine); }
+.attempts { display: grid; gap: 4px; color: var(--ink-soft); font-size: var(--text-small); }
+.attempts ul { padding-inline-start: 1.25rem; list-style: disc; }
+
+.thinking { color: var(--ink-soft); font-size: var(--text-small); }
+.thinking::after { content: ""; display: inline-block; inline-size: 6px; block-size: 6px; margin-inline-start: 8px; border-radius: 50%; background: var(--mine); animation: thinking 1.2s ease-in-out infinite; }
+@keyframes thinking { 50% { opacity: 0.2; } }
+
+.availability { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; padding: 10px 16px; border-block-end: 1px solid var(--line); background: var(--well); color: var(--ink-soft); font-size: var(--text-small); }
+.no-tutor { display: grid; justify-items: center; gap: 8px; margin: auto; padding: 24px; max-inline-size: 40ch; color: var(--ink-soft); text-align: center; }
+.no-tutor h3 { color: var(--ink); font-size: 0.9375rem; }
+.no-tutor .button { margin-block-start: 8px; }
+.left-unsent { display: grid; justify-items: start; gap: 8px; flex: none; max-block-size: 40%; padding: 12px 16px; border-block-start: 1px solid var(--line); overflow-y: auto; }
+
+.asks { display: flex; flex-wrap: wrap; gap: 6px; flex: none; padding: 0 12px 8px; }
+.asks button { min-block-size: 28px; padding: 4px 10px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-soft); font-size: var(--text-small); transition: background var(--quick), color var(--quick); }
+.asks button:hover { background: var(--raised); color: var(--ink); }
+.composer { display: grid; gap: 4px; justify-items: start; flex: none; padding: 0 12px 8px; }
+.composer > :is(.asking-field, .passage) { inline-size: 100%; }
+.composer > .tool { margin-inline-start: -4px; font-size: var(--text-small); }
+.asking-field { position: relative; }
+.asking-field textarea { min-block-size: 4rem; max-block-size: 30dvh; padding-inline-end: 48px; }
+.send { position: absolute; inset: auto 8px 8px auto; background: var(--vivid); color: var(--on-vivid); }
+.send:disabled { background: var(--raised); color: var(--ink-faint); }
+@media (hover: hover) { .send:hover:not(:disabled) { background: var(--vivid-over); color: var(--on-vivid); } }
+.passage > div { display: flex; align-items: center; justify-content: space-between; color: var(--ink-soft); font-size: var(--text-small); }
+.passage textarea { min-block-size: 4.5rem; max-block-size: 22dvh; border-radius: 0 8px 8px 0; box-shadow: inset 2px 0 0 var(--line-strong), inset 0 0 0 1px var(--line); }
+
+.past { flex: 1; min-block-size: 0; padding: 12px; overflow-y: auto; }
+.past [role="status"] > * { margin-block-start: 12px; }
+.past h3 { margin: 16px 8px 4px; color: var(--ink-faint); font-size: var(--text-tiny); font-weight: 400; }
+.past li { display: flex; align-items: center; gap: 4px; }
+.past-one { display: grid; flex: 1; min-inline-size: 0; padding: 8px; border-radius: var(--round); }
+.past-one > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.past-one:hover { background: var(--well); }
+
+/* The way to the tutor from where one is stuck. */
+.objectives li { display: flex; align-items: flex-start; gap: 8px; }
+.objectives li > span { flex: 1; min-inline-size: 0; }
+.objectives li > .tool { min-block-size: 1.5rem; inline-size: 1.5rem; color: var(--ink-faint); }
+.objectives .faint > .icon { vertical-align: -2px; }
+.ask-doubt { margin: 4px 0 0 -8px; }
+
+/* The header has less room too. */
+.shell[data-with-tutor] .crumbs li:nth-last-child(n + 3), .shell[data-with-tutor] .crumbs li:nth-last-child(2)::before { display: none; }
+.shell[data-with-tutor] .hand-tool > span { display: none; }
+
+/* With less room, the bar keeps its icons and what one is doing keeps the rest. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .shell[data-with-tutor] { grid-template-columns: 56px minmax(0, 1fr) 340px; }
+  .shell[data-with-tutor] .bar { padding-inline: 8px; overflow-x: hidden; }
+  .shell[data-with-tutor] .bar :is(.keys, .tally, .group) { display: none; }
+  .shell[data-with-tutor] .bar :is(.entry, .search) { justify-content: center; padding-inline: 0; }
+  .shell[data-with-tutor] .bar :is(.entry, .search) > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .shell[data-with-tutor] .brand { inline-size: 40px; padding-inline: 11px; overflow: hidden; white-space: nowrap; font-size: 0; }
+  .shell[data-with-tutor] .inside-program { margin: 0; padding: 0; border: 0; }
+  .shell[data-with-tutor] .bar-foot { flex-direction: column; align-items: center; }
+}
+@media (max-width: 767px) {
+  .shell[data-with-tutor] { grid-template-columns: minmax(0, 1fr); }
+  .tutor { position: fixed; z-index: 6; inset: 0; margin: 0; border: 0; border-radius: 0; animation-name: rise; }
+  .tutor > header { block-size: 52px; }
+  .tutor-tool > span:not(.keys) { display: none; }
+  .tutor-tool { inline-size: 44px; padding: 0; }
+  .asks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .asks button { flex: none; min-block-size: 36px; border-radius: 18px; }
+  .composer { padding-block-end: calc(8px + env(safe-area-inset-bottom)); }
+  .objectives li > .tool { inline-size: 44px; min-block-size: 44px; margin-block: -10px; }
+}

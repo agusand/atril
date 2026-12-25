@@ -70,7 +70,7 @@ function Closed({ session, state, dispatch, linkTo, linkToStep, linkToProblem, n
       <div>
         <h1 ref={title} tabIndex={-1}>{words.closed}</h1>
         <p className="lead">{state.closed === "skipped" ? words.skipped : name !== null && (state.closed === "whole" ? words.finished(name) : words.stopped(name))} {judgement !== null && words.judged[judgement]}</p>
-        {state.closed !== "halfway" && <Objectives points={session.reference.objectives} isOver />}
+        {state.closed !== "halfway" && <Objectives points={session.reference.objectives} of={session} isOver />}
         <Stayed session={session} state={state} />
       </div>
       <div className="onward">

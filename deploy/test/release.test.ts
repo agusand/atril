@@ -27,6 +27,7 @@ describe("a release", () => {
     const id = await release(15);
     const folder = folderOf(home, id);
     assert.deepEqual(readRelease(folder)?.sources, sourcesOf(repository));
+    assert.ok(existsSync(join(folder, "packages/tutor/src/engine/tutor-prompt.md")), "Without its instructions the tutor does not start.");
     const packages = readdirSync(join(folder, "node_modules"));
     assert.ok(packages.includes("hono") && existsSync(join(folder, "node_modules/zod/LICENSE")) && !existsSync(join(folder, "node_modules/zod/src/index.ts")) && !packages.includes("vite") && !packages.includes("typescript"));
     assert.equal(realpathSync(join(folder, "node_modules", "academic-content")), realpathSync(join(folder, "packages", "academic-content")));

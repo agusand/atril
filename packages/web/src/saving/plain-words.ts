@@ -1,13 +1,28 @@
+import { canDraw } from "../study/formulas.ts";
+
+const FORMULA = /(\$\$?[^$]+\$\$?)/;
+
 /**
  * What a question said, to be read as plain words. The browser has no reader of Markdown nor of TeX, and drawing the formulas of a small
  * note would need one that weighs more than all the rest that it would show. So their signs are changed for letters.
  */
 export function plainWords(markdown: string): string {
-  return markdown.trim().split(/(\$\$?[^$]+\$\$?)/).map((piece, i) => (i % 2 === 1 ? formula(piece.replaceAll("$", "")) : prose(piece))).join("");
+  return markdown.trim().split(FORMULA).map((piece, i) => (i % 2 === 1 ? inLetters(piece) : prose(piece))).join("");
+}
+
+/** The same with its formulas as they are, for whoever draws them. */
+export function withoutSigns(markdown: string): string {
+  return markdown.trim().split(FORMULA).map((piece, i) => (i % 2 === 1 ? piece : prose(piece))).join("");
+}
+
+/** One that is too deep to be drawn is too deep to be read here as well. */
+function inLetters(piece: string): string {
+  const tex = piece.replaceAll("$", "");
+  return canDraw(tex) ? formula(tex) : piece;
 }
 
 function prose(text: string): string {
-  return text.replace(/^#{1,6} +/gm, "").replace(/^( *)[-*] +/gm, "$1– ").replace(/(?<!\n)\n(?!\n| *– )/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/`([^`]+)`/g, "$1")
+  return text.replace(/^#{1,6} +/gm, "").replace(/^( *)[-*] +/gm, "$1– ").replace(/(?<!\n)\n(?!\n| *– )/g, " ").replace(/!?\[([^\]]{0,500})\]\([^)]{0,500}\)/g, "$1").replace(/`([^`]+)`/g, "$1")
     .replace(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g, "$2").replace(/(?<![\w*])([*_])(?=\S)([^*_]+?)(?<=\S)\1(?![\w*])/g, "$2");
 }
 

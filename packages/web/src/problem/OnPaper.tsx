@@ -10,11 +10,12 @@ import { nameOf } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { Button } from "../shell/Tool.tsx";
 import { STUDY } from "../study/address.ts";
-import { closedBy, followingOf, isBehind, isPhaseClosed, numberOfPhase, standingOfProblem } from "../study/route.ts";
+import { closedBy, followingOf, isBehind, isPhaseClosed, notebookOf, numberOfPhase, standingOfProblem } from "../study/route.ts";
 import { hasWork, type Judgement, type SessionEvent, type SessionState } from "../study/session-state.ts";
 import { referenceOf } from "../study/studies.ts";
 import type { Problem, WholeProblem } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { AskProblem } from "../tutor/AskTutor.tsx";
 
 const words = texts.problemas;
 const judgements: readonly Judgement[] = ["understood", "review"];
@@ -57,7 +58,7 @@ export function OnPaper(props: Props): JSX.Element {
 }
 
 /** What helps, one hint at a time from the lightest, and what one needs. */
-function Beside({ problem, whole: { clues, materials, time }, state: { hints }, dispatch }: Props): JSX.Element {
+function Beside({ problem, whole: { clues, materials, time }, state: { hints, written }, dispatch }: Props): JSX.Element {
   const { program, view: { studies }, toSubject } = useBench();
   const closed = closedBy(program, problem);
   const before = closed?.phase.steps.filter((step) => !isBehind(step, studies)) ?? [];
@@ -69,6 +70,7 @@ function Beside({ problem, whole: { clues, materials, time }, state: { hints }, 
         <ol className="hints" aria-live="polite">{clues.slice(0, hints).map((html, i) => <Rich key={i} as="li" className="arriving" html={html} />)}</ol>
         {hints < clues.length ? <Button icon="hint" onClick={() => dispatch({ type: "hint" })}>{words.hint(hints + 1)}</Button> : <p className="faint">{words.allHints}</p>}
       </section>}
+      <AskProblem subject={problem} hasWork={written[referenceOf(problem)] !== undefined} />
       <dl>
         {materials.length > 0 && <div><dt>{words.materials}</dt><dd>{materials.map((html, i) => <Rich key={html} as="span" html={i === 0 ? html : `, ${html}`} />)}</dd></div>}
         {time !== "" && <div><dt>{words.time}</dt><Rich as="dd" html={time} /></div>}
@@ -122,7 +124,7 @@ function Ending({ problem, whole: { further }, state, dispatch }: Props): JSX.El
         <div className="choices-row">{judgements.map((each) => <button key={each} type="button" aria-pressed={state.judgement === each} onClick={() => dispatch({ type: "judge", judgement: each })}>{words.judgements[each]}</button>)}</div>
         <p className="help">{words.judgeWhy}</p>
       </section>}
-      {isDone && phase !== null && isPhaseClosed(program, phase, studies) && <><h2 className="closed-phase">{texts.objectives.closed(numberOfPhase(program, phase))}</h2><Objectives points={phase.objectives} phase={numberOfPhase(program, phase)} isOver /></>}
+      {isDone && phase !== null && isPhaseClosed(program, phase, studies) && <><h2 className="closed-phase">{texts.objectives.closed(numberOfPhase(program, phase))}</h2><Objectives points={phase.objectives} of={notebookOf(program, phase)} phase={numberOfPhase(program, phase)} isOver /></>}
       {isDone && further !== null && <section className="block">
         <h2>{words.further}</h2>
         <Rich className="prose" html={further.question} />

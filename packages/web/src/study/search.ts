@@ -13,9 +13,17 @@ const MOST_IN_A_GROUP = 6;
 
 const plain = (text: string): string => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
+const wordsIn = (asked: string): string[] => plain(asked).split(/\s+/).filter((word) => word !== "");
+
+/** Whether a text has all the words, in any order, also inside others. Accents and capitals do not count. */
+export function hasWords(text: string, words: string): boolean {
+  const among = plain(text);
+  return wordsIn(words).every((word) => among.includes(word));
+}
+
 /** What has all the words. What begins with them goes first, then what has them whole. Each group is together, the best one first. */
 export function search<Each extends Entry>(entries: readonly Each[], words: string): Each[] {
-  const asked = plain(words).split(/\s+/).filter((word) => word !== "");
+  const asked = wordsIn(words);
   if (asked.length === 0) return [];
   const found = entries.flatMap((entry) => {
     const text = plain(entry.isAction === true ? entry.text : `${entry.text} ${entry.detail} ${entry.also ?? ""}`);

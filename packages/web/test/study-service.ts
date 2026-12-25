@@ -1,15 +1,17 @@
-import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { startService, type Service } from "server";
+import { startService, type Service, type ServiceOptions } from "server";
 import { Keeper, type KeeperOptions } from "../src/saving/keeper.ts";
 import { serviceAt, type Ask } from "../src/saving/service.ts";
 import { Shelf, stampOf, type Paper, type Vault } from "../src/saving/shelf.ts";
 import type { Program } from "../src/study/study-session.ts";
 
 const contentDirectory = fileURLToPath(new URL("../../../content", import.meta.url));
+/** The stand-in for Gentle Shell with which the tutor is tested: what is asked selects what it does. */
+const LAUNCHER = fileURLToPath(new URL("../../tutor/test/fake-launcher.ts", import.meta.url));
 
 /** What a browser keeps, which its tabs share, and everything that can happen to it. */
 export interface Browser {
@@ -93,10 +95,23 @@ export interface Desk {
   wire: { through: (request: () => Promise<Response>, method: string, path: string) => Promise<Response> };
 }
 
-/** The real service, on a free port and with a study of its own in the temporary folder. */
-export async function desk(t: TestContext, programs: readonly Program[]): Promise<Desk> {
+/** What is wrong with the stand-in for the engine, as `fault` in fake-engine.ts of the tutor, and how long to wait for it to start. */
+export type Fault = Readonly<Record<string, unknown>> & { startMs?: number };
+
+/** Where the engine of the tutor is, with a stand-in for it. */
+function fakeTutor(folder: string, { startMs, ...fault }: Fault): NonNullable<ServiceOptions["tutor"]> {
+  const installed = join(folder, "installed");
+  mkdirSync(installed);
+  writeFileSync(join(installed, "fake.json"), JSON.stringify(fault));
+  return { folder: join(folder, "engine"), engine: { launcher: LAUNCHER, provider: join(installed, "provider") }, ...(startMs === undefined ? {} : { limits: { startMs } }) };
+}
+
+/** The real service, on a free port and with a study of its own in the temporary folder. With a `tutor`, it has one, whose engine is a stand-in. */
+export async function desk(t: TestContext, programs: readonly Program[], { tutor }: { tutor?: Fault } = {}): Promise<Desk> {
   const folder = mkdtempSync(join(tmpdir(), "atril-web-"));
-  const options = { dataDirectory: join(folder, "study"), contentDirectory, webDirectory: folder, log: () => {} };
+  const options = {
+    dataDirectory: join(folder, "study"), contentDirectory, webDirectory: folder, log: () => {}, ...(tutor === undefined ? {} : { tutor: fakeTutor(folder, tutor) }),
+  };
   let running: Service | undefined = await startService({ ...options, port: 0, create: true });
   const { url } = running;
   const tabs: Keeper[] = [];
@@ -105,7 +120,7 @@ export async function desk(t: TestContext, programs: readonly Program[]): Promis
   t.after(async () => {
     for (const tab of tabs) tab.stop();
     await stop();
-    rmSync(folder, { recursive: true, force: true });
+    rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   });
   const locks = new WeakMap<Browser, Promise<void>>();
   const asked = (isCut: () => boolean, own: Desk["wire"]): Ask => (path, init) => (isCut() ? Promise.reject(new TypeError("fetch failed"))

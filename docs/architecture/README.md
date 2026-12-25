@@ -17,7 +17,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 
 | Document | Contents | Status | Entries |
 | --- | --- | --- | --- |
-| [adr/](adr/) | Architecture decision records, one per decision | published | 80 |
+| [adr/](adr/) | Architecture decision records, one per decision | published | 85 |
 | [context.md](context.md) | C4 level 1: the system, its actors and its external systems | empty | 0 |
 | [containers.md](containers.md) | C4 level 2: the containers of the system | empty | 0 |
 | [components.md](components.md) | C4 level 3: components, flows and other design elements | empty | 0 |
@@ -33,7 +33,7 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 ## Decisions
 
 - proposed: 0
-- adopted: 70
+- adopted: 75
 - superseded: 2
 - revoked: 8
 - rejected: 0
@@ -118,3 +118,8 @@ _Write this section by hand; it is preserved when the documentation is regenerat
 - [ADR 0078: Keep the E10 to E16 tables of the map and the related map documents as they are while the reading plans of stages 10 to 16 carry the choice and order of readings](adr/0078-keep-the-e10-to-e16-tables-of-the-map-and-the-related-map-do.md) - adopted
 - [ADR 0079: Keep the small plural helper in both cli.ts and coverage.ts](adr/0079-keep-the-small-plural-helper-in-both-cli-ts-and-coverage-ts.md) - adopted
 - [ADR 0080: Keep the E17 to E19 texts of the map and the related map documents as they are while the reading plans of stages 17 to 19 carry the choice and order of readings](adr/0080-keep-the-e17-to-e19-texts-of-the-map-and-the-related-map-doc.md) - adopted
+- [ADR 0081: Move sendApart from cli.ts to deploy/src/github/send-apart.ts](adr/0081-move-sendapart-from-cli-ts-to-deploy-src-github-send-apart-t.md) - adopted
+- [ADR 0082: Give the path of powershell.exe one owner in deploy/src/run.ts](adr/0082-give-the-path-of-powershell-exe-one-owner-in-deploy-src-run.md) - adopted
+- [ADR 0083: Keep talk.ts whole as the one owner of the state of the conversation with the tutor](adr/0083-keep-talk-ts-whole-as-the-one-owner-of-the-state-of-the-conv.md) - adopted
+- [ADR 0084: Let load.ts own the page size of the history in the web](adr/0084-let-load-ts-own-the-page-size-of-the-history-in-the-web.md) - adopted
+- [ADR 0085: Keep the E20 text, the destinations and branches document and the related map documents as they are while the new reading plans carry the choice and order of readings](adr/0085-keep-the-e20-text-the-destinations-and-branches-document-and.md) - adopted

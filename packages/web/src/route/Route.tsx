@@ -173,7 +173,7 @@ function PhaseRow({ phase, id, unfolded, onToggle, choosing }: { phase: Phase; i
       </div>
       <Folding id={`p-${id}`} isOpen={isUnfolded}>
         {phase.outcome !== "" && <Rich as="p" className="outcome" html={phase.outcome} />}
-        {choosing === null && <Objectives points={phase.objectives} phase={number} isBare />}
+        {choosing === null && <Objectives points={phase.objectives} of={notebook} phase={number} isBare />}
         <Readings phase={phase} choosing={choosing} />
         {choosing === null && notebook !== null && <div className="phase-notes"><NotesOf subject={notebook} /></div>}
       </Folding>

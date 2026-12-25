@@ -1,6 +1,6 @@
 import type { Program } from "../study/study-session.ts";
 import { nameOfDetail, nothingRecorded, type Records, type Unplaced } from "./records.ts";
-import type { StudyAnswer, StudyService } from "./service.ts";
+import type { HistoryAnswer, StudyAnswer, StudyService } from "./service.ts";
 
 /** A change of the journal that this browser saw, to recognize the study. */
 export interface Mark { seq: number; changeId: string }
@@ -31,6 +31,20 @@ export async function loadStudy(service: StudyService, programs: readonly Progra
 export async function lastChange(service: StudyService): Promise<Mark | "lost"> {
   const page = await service.history({ limit: 1 });
   return page.kind === "ok" ? page.value.changes[0] ?? NO_MARK : "lost";
+}
+
+/** How many changes of the history the service gives at once. */
+export const LONGEST_PAGE = 500;
+
+/** What is in the journal after a change that this browser knows, up to another one. Null when it cannot be told: it is too much, or the study is another one. */
+export async function changesBetween(service: StudyService, from: Mark, to: Mark): Promise<HistoryAnswer["changes"] | null> {
+  const count = to.seq - from.seq;
+  if (count <= 0 || count >= LONGEST_PAGE) return null;
+  const page = await service.history({ before: to.seq + 1, limit: count + 1 });
+  if (page.kind !== "ok") return null;
+  const later = page.value.changes.filter(({ seq }) => seq > from.seq);
+  const known = page.value.changes[later.length];
+  return later.length === count && (known ?? NO_MARK).changeId === from.changeId ? later : null;
 }
 
 /** Whether the study is not the one that had that change: an older copy of it was put in its place. Null when it cannot be known now. */

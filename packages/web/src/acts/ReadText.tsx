@@ -1,10 +1,12 @@
 import { useRef, useLayoutEffect, type JSX } from "react";
 
 import { toTop } from "../navigation.ts";
+import { nameOfPlace } from "../shell/places.ts";
 import { Rich } from "../shell/Rich.tsx";
 import { indexOfPlace, placesOf } from "../study/session-state.ts";
 import type { Prompt, TextReading } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
+import { AskDoubt } from "../tutor/AskTutor.tsx";
 import type { ActProps } from "./act-props.ts";
 import { Answer, Asked } from "./Asked.tsx";
 import { OtherTexts } from "../saving/OtherTexts.tsx";
@@ -55,6 +57,7 @@ export function ReadText(props: ActProps & { reading: TextReading }): JSX.Elemen
           {next !== undefined && <button type="button" className={prompt === undefined ? "solid" : "outlined"} onClick={() => goTo(next)}>{at + 1 < reading.passages.length ? texts.goOn : words.toTask(taskNumber(at + 1))}</button>}
           <Jotting icon="doubt" open={texts.leer.doubt} change={texts.leer.changeDoubt} label={texts.leer.doubtLabel} placeholder={texts.leer.doubtPlaceholder}
             text={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""} onWrite={(text) => dispatch({ type: "doubt", place, text })} />
+          <AskDoubt subject={session} text={state.doubts.find((doubt) => doubt.place === place)?.text ?? ""} place={nameOfPlace(session, place)} />
           <OtherTexts about={place} isDoubt state={state} dispatch={dispatch} />
         </footer>
       </div>

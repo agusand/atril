@@ -115,6 +115,8 @@ input[type="checkbox"]:disabled::before { border-color: var(--ink-faint); }
 .sign[data-status="now"] .dot { fill: var(--mine); }
 
 .formula { white-space: nowrap; }
+/* One that nobody checked can draw outside of itself, over other things. */
+.formula.unchecked { display: inline-block; overflow: clip; overflow-clip-margin: 4px; }
 .formula-block { overflow-x: auto; overflow-y: hidden; padding-block: var(--space-1); }
 .katex { font-size: 1.08em; }
 .katex-display { margin: 0; }

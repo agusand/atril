@@ -11,7 +11,7 @@ import { Button } from "../shell/Tool.tsx";
 import { ROUTE, STUDY } from "../study/address.ts";
 import type { Contents } from "../study/contents.ts";
 import { actToResume, hasRead, pendingOf } from "../study/home.ts";
-import { closedBy, isBehind, isLight, numberOfPhase, stepsOf } from "../study/route.ts";
+import { closedBy, isBehind, isLight, notebookOf, numberOfPhase, stepsOf } from "../study/route.ts";
 import { keyOf, progressOf, sessionOf } from "../study/studies.ts";
 import type { Problem, Step, StudySession, Subject, WholeProblem } from "../study/study-session.ts";
 import { texts } from "../texts.ts";
@@ -88,7 +88,7 @@ function SessionCard({ step, session, title, onRead }: { step: Step; session: St
       </div>
       <p className="help">{isBegun && missing.length > 0 ? words.missing(missing) : words.how(step.acts, step.reading?.kind ?? null)}</p>
       {step.note !== "" && <Rich as="p" className="help" html={step.note} />}
-      <Objectives points={session.reference.objectives} />
+      <Objectives points={session.reference.objectives} of={step} />
       <NotesOf subject={step} />
     </>
   );
@@ -109,7 +109,7 @@ function ProblemCard({ problem, whole: { materials, time }, title }: { problem: 
         <a className="button main" {...toSubject(problem)}>{words.openProblem}<Icon name="forward" /></a>
         <Button icon="later" keys="S" onClick={() => say(words.leftForLater, [{ subject: problem, event: { type: "mark", closed: "halfway" } }])}>{words.later}</Button>
       </div>
-      {closed !== null && <Objectives points={closed.phase.objectives} phase={numberOfPhase(program, closed.phase)} />}
+      {closed !== null && <Objectives points={closed.phase.objectives} of={notebookOf(program, closed.phase)} phase={numberOfPhase(program, closed.phase)} />}
     </>
   );
 }
