@@ -1,6 +1,6 @@
 # Qué libros conseguir
 
-**Ninguno es obligatorio.** Todo se hace con lo que ya tenés y con textos gratis: las veinte etapas, los siete destinos y las siete ramas.
+**Ninguno es obligatorio.** Todo se hace con lo que ya tenés y con textos gratis: las veinte etapas, los siete destinos, las siete ramas y los tres hilos.
 
 ## Qué comprar
 
@@ -49,7 +49,7 @@ En la 1 y en la 5 no hace falta ninguno.
 
 ### Para los destinos y las ramas
 
-En D2, D7 y R4 no hace falta ninguno. Los de R1 y R6 ya están en la tabla de arriba. **Si querés uno solo para los siete destinos:** Blumenhagen si te atraen las cuerdas, Kiefer si no.
+En D2, D7 y R4 no hace falta ninguno, y en los tres hilos tampoco. Los de R1 y R6 ya están en la tabla de arriba. **Si querés uno solo para los siete destinos:** Blumenhagen si te atraen las cuerdas, Kiefer si no.
 
 | Dónde | Libro | Vale la pena porque |
 |---|---|---|
@@ -103,6 +103,8 @@ Alguna versión anterior del programa los pedía. Son buenos, pero lo que daban 
 | [R5](stages/r5-reading-plan.md) | Born y Wolf |
 | [R6](stages/r6-reading-plan.md) | Maggiore, Shapiro y Teukolsky, Dodelson y Schmidt, Parker y Toms, y el libro de Poisson. Sus notas gratis sí se usan, en R5 |
 | [R7](stages/r7-reading-plan.md) | Thomson |
+| [H1](stages/h1-reading-plan.md) | Newman, *Computational Physics*. Un capítulo es gratis, y alcanza |
+| [H2](stages/h2-reading-plan.md) | Wasserman |
 
 ## Lo que es gratis
 
@@ -240,3 +242,15 @@ Los enlaces y el resto de los textos están en cada plan.
 | [R5. Electrodinámica y óptica clásicas](stages/r5-reading-plan.md) | La 8, dos fases; las otras tres, la 12 | Likharev, Blandford y Thorne, Fitzpatrick y Poisson |
 | [R6. Gravitación y cosmología](stages/r6-reading-plan.md) | La 16; la última fase, la 20 | LIGO y Virgo, Pols, Baumann y Ford |
 | [R7. Campos no perturbativos y fenomenología](stages/r7-reading-plan.md) | La 18 | Tong, Srednicki, Devoto, Hook y Salam |
+
+### Los tres hilos
+
+Acompañan las etapas, y nada depende de ellos.
+
+| Plan | Se puede empezar después de | Lo principal que se lee |
+|---|---|---|
+| [H1. Calcular con una computadora](stages/h1-reading-plan.md) | La fase 5 de la etapa 1 | Fitzpatrick, Newman y Young |
+| [H2. Medir](stages/h2-reading-plan.md) | La fase 2 de la etapa 1 | Gil y Rodríguez, **en castellano**, y datos abiertos |
+| [H3. Historia y fundamentos](stages/h3-reading-plan.md) | La fase 3 de la etapa 1 | Galileo, Einstein, Maxwell, Perrin y Wu |
+
+**Para los experimentos de H2** hacen falta una regla, hilo, un termómetro de cocina digital y, si querés hacer el del cabello, un puntero láser rojo de clase 2. **Antes de comprar el puntero, leé [el aviso](stages/h2-reading-plan.md#problema-6-un-cabello-en-la-pared):** algunos dan mucho más de lo que dice la etiqueta.
