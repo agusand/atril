@@ -4,11 +4,26 @@ Para quien mantiene los planes. Quien estudia no necesita leer esto: sus documen
 
 ## Estado
 
-- **Escritos por una IA.** Nadie los revisó: ni una persona experta ni otra IA.
-- **Los 34 problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: D2, el tercero de la fase 3; D3, el quinto de la 3 y el tercero de la 5; D5, el cuarto de la 4; D6, el quinto de la 1.
+- **Escritos por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-19-20-destinations.md). Los planes ya tienen sus correcciones, y nadie leyó el resultado. Ninguna persona experta los revisó.
+- **Los 33 problemas están por escribir.** Las fases son 34: la cuarta de D7 cierra con el problema 6 de R2. Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
+- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe no pidió cambiar ninguno, y no encontró ninguno que adelante un problema.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía [destinos y ramas](destinations-and-branches.md) y conocimiento general. De los textos se leyeron por dentro sólo los lugares que dice este documento.
 - **La carga.** 217 lecturas en 34 fases: D1, 27 en 4; D2, 27 en 4; D3, 32 en 5; D4, 33 en 5; D5, 31 en 5; D6, 38 en 6; D7, 29 en 5.
+
+## Qué se hizo con la revisión
+
+Ninguna lectura cambió de número.
+
+| Punto | Qué se hizo |
+|---|---|
+| D2, la entrada | El repaso ya no manda a la etapa 19: usa Tong, *Estándar*, 1.1.2. La pregunta sobre 't Hooft salió, y la lectura 23 dejó de poder saltearse, porque la 4.3 de Tong quedó optativa en la 18. **Además,** los espinores están en la 1.2, no en la 1.1.2: se corrigió |
+| D3, la entrada | Las fases 1 a 4, desde la 18. La 5 pide la 20, al menos las fases 4 y 6. En lugar de Donoghue, Tong 0.1, que explica lo que hace falta. Dos pistas nombraban la etapa 19: ahora dicen «si ya la hiciste» |
+| D4, la entrada | Confirmado en el texto: De Wit 3.1 empieza con el marco (*vielbein*) y la conexión de espín, y manda a otro lado a aprenderlos. Se pide la lectura 7 de la etapa 20. La fase 5 usa la evaporación: Agmon 2.1 |
+| D7, fase 4 | Confirmado: McGreevy 3 parte de la anomalía quiral. Pide la 18. Los cúbits, la fase 6 de R2, que lee los mismos dos artículos. El problema quedó sólo allá |
+| 2, Hartman 26 | Confirmado: la (26.1) es la (2.23), y la carga central aparece sin deducir |
+| Las frases sueltas | Entraron las cinco, y se corrigió igual la lectura 31 de D3 |
+| Cardy 4.3 | Confirmado: aviso en «Cosas que cambian», de D1 |
+
 
 ## Con qué libros se leen
 
@@ -61,13 +76,13 @@ No se buscaron precios ni traducciones. **Si hubiera que elegir uno solo para lo
 |---|---|---|
 | D1 | 11, 14, 17 | — |
 | D2 | 8, 17, 18 | — |
-| D3 | 8, 9, 17, 18 | D1, 1 a 3; D2, 1, 2 y la lectura 21 |
-| D4 | 9, 15, 16, 18 | D3; D2, 1 y 2 |
+| D3 | 8, 9, 17, 18; la 20 para la fase 5 | D1, 1 a 3; D2, 1, 2 y la lectura 21 |
+| D4 | 9, 15, 16, 18, 20 (la lectura 7 y la evaporación) | D3; D2, 1 y 2 |
 | D5 | 10, 12, 14, 19, 20 | D1, 1 a 3 |
 | D6 | 16, 19 (última fase), 20 | — |
-| D7 | Según la fase | D5 o D6 para la 5 |
+| D7 | Según la fase. La 4: 14 y 18, y 10 | D5 o D6 para la 5; la fase 6 de R2, para los cúbits de la 4 |
 
-**Si hay que acortar,** salen sin romper nada: D1, 9, 13 y 21; D2, 9, 17 y 23; D3, 8, 14 y 25; D4, 6, 14, 20 y 24; D5, 6, 9, 14 y 25; D6, 5, 14, 25, 27 y 28; D7, 21 y 25.
+**Si hay que acortar,** salen sin romper nada: D1, 9, 13 y 21; D2, 9 y 17 (y la 23, sólo si se leyó la 4.3 de Tong, *The Standard Model*); D3, 8, 14 y 25; D4, 6, 14, 20 y 24; D5, 6, 9, 14 y 25; D6, 5, 14, 25, 27 y 28; D7, 21 y 25.
 
 **Aviso sobre la neutralidad de D6.** Se buscó una crítica externa para cada programa. Se encontró para los lazos (Nicolai y otros, 2005: vieja y de un autor cercano a las cuerdas) y para las cuerdas (la mesa 2.4 de *Visions*). La de la seguridad asintótica es de sus propios autores. **Para las triangulaciones y los conjuntos causales no se encontró ninguna,** y el plan lo dice.
 
@@ -163,20 +178,18 @@ El 25 de diciembre de 2026. Los archivos se bajaron a un directorio temporal; no
 - **Lo tomado de otros planes:** las referencias de «Antes de empezar» y lo que se dice que ya se leyó en las etapas.
 - **Bernevig y otros** (2025) y Spencer y otros (2026), de las [lecturas fechadas](../current-readings.md): no se abrieron. No están en D7.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
-  - D1: si Cardy 4.3 se sigue desde Tong, porque cambia la notación;
   - D2: si Tong, *Susy*, 6.2 se lee sin la 6.1;
-  - D3: **si Weigand 6 se sigue sin sus capítulos 2 a 4.** Es el mayor riesgo del destino. Y si Maccaferri 6.2.5 se entiende sin su 5.5;
+  - D3: **si el resto de Weigand 6 se sigue sin sus capítulos 2 a 4.** La 6.5 usa el cono de luz, que ya se vio en Tong 2.2. Y si Maccaferri 6.2.5 se entiende sin su 5.5;
   - D4: **si De Wit 3.1 se puede leer sin haber hecho nunca esas cuentas.** Si no, el libro de Freedman y Van Proeyen deja de ser optativo;
-  - D5: si Penedones 4.1 se sigue sin la 3.2;
-  - D6: si Ashtekar 3.1 aporta sin las cuentas de Rovelli 5 a 7;
-  - D7: si McGreevy se lee sólo con la etapa 14. Quizás pide la 18.
+  - D6: si Ashtekar 3.1 aporta sin las cuentas de Rovelli 5 a 7.
+- **Dudas que se cerraron.** Penedones 4.1 es un argumento con palabras: lo que usa está en la 3.3, que se lee con ella. Cardy 4.3 es corta: alcanza con el aviso sobre sus letras.
 - **La afirmación de D4 sobre la métrica de un Calabi–Yau,** que no se conoce escrita: es conocimiento general.
 - **La dirección de Living Reviews** responde 503 a un programa; la usan las lecturas fechadas.
 - **Los permisos.** No se buscó ninguna licencia. La aplicación puede enlazar los textos, no copiarlos.
 
 ## Para quien escriba los problemas
 
-Las cifras con ✓ se calcularon para esta nota, sin otra revisión. Lo demás es de memoria: hay que buscarle una fuente.
+Las cifras con ✓ se calcularon para esta nota. El informe revisó las de D4.1, D5.3, D6.6, D7.1 y D7.3. Lo demás es de memoria: hay que buscarle una fuente.
 
 | Problema | Cuidado |
 |---|---|
@@ -188,12 +201,12 @@ Las cifras con ✓ se calcularon para esta nota, sin otra revisión. Lo demás e
 | D2.2 | El selectrón sin masa extra caería todo al nivel más bajo. También cambiaría el helio y no habría capas. Hablar de átomos, no de la formación del universo |
 | D2.3 | La cota: 91 GeV. Con correcciones, Martin da menos de unos 135. Particle Data Group, 87.7, pone los quarks top escalares algo arriba de 2 TeV, según el modelo. Dar la fórmula del lazo |
 | D2.4 | Con $N_f$ sabores y $N_c$ colores, el dual tiene $N_f-N_c$. «Tres y dos» pide cinco sabores, y cae adentro de la ventana conforme de las dos (entre $3N_c/2$ y $3N_c$). La segunda teoría tiene además un campo neutro. Es supersimétrico: decirlo, porque «material frío» puede confundir |
-| D3.1 | Con $\alpha'\approx0{,}9\ \mathrm{GeV}^{-2}$, la tensión da $0{,}18\ \mathrm{GeV}^2$, unos 0,9 GeV por fermi, como catorce toneladas ✓. La etapa 18 ya usó esa fuerza en «El resorte que se corta»: cambiar la pregunta |
+| D3.1 | Con $\alpha'\approx0{,}9\ \mathrm{GeV}^{-2}$, la tensión da $0{,}18\ \mathrm{GeV}^2$, unos 0,9 GeV por fermi, como catorce toneladas ✓. La etapa 18 ya usó esa fuerza: acá es un dato de paso. **La pregunta es la otra cuerda.** Si $1/\alpha'$ es del orden de la masa de Planck al cuadrado, la tensión es unas $10^{38}$ veces mayor ✓; con la masa reducida, $5\times10^{36}$ ✓. Decir cuál se usa y que faltan factores. Entonces el primer nivel con masa queda cerca de la masa de Planck, y los mesones no caben |
 | D3.2 | Es la temperatura de Hagedorn. Tong no la nombra: dar el crecimiento de la cantidad de estados. Si es un límite o un cambio de fase, se discute |
 | D3.3 | Masas al cuadrado $(n/R)^2+(wR/\alpha')^2$. Que el radio más chico sea el de la cuerda vale midiendo con cuerdas; las láminas ven más fino |
 | D3.4 | No alcanza con borrar el taquión: hay que sacar todo lo que se conecta con él para que el toro cierre. No pedir funciones theta |
 | D3.5 | Entropía $2\pi\sqrt{Q_1Q_5n}$, Sen (9.13) y siguientes. Vale para cargas grandes, en cinco dimensiones y con temperatura cero. **La respuesta honesta sobre el agujero de la galaxia es «nada directo»** |
-| D4.1 | La vida va como $M^2/m^3$: con 1 TeV, unos $4\times10^3$ s sin factores ✓. La cantidad crece con la temperatura del universo: dar la fórmula. Las cotas publicadas dependen de en qué decae |
+| D4.1 | La vida va como $M^2/m^3$: con 1 TeV y sin factores, unos $4\times10^3$ s con la masa de Planck reducida y $10^5$ s con la entera ✓. **Decir cuál se usa:** cambia qué núcleos rompe. La cantidad crece con la temperatura del universo: dar la fórmula. Las cotas publicadas dependen de en qué decae |
 | D4.2 | $(d-1)(d-2)/2$ agujeros: 0, 0, 1 y 3. No dar la fórmula. Son superficies lisas y con sus puntos del infinito: el enunciado tiene que decirlo |
 | D4.3 | La mitad del número de Euler, en la heterótica con la elección más simple. Tian–Yau: $-18$, y $-6$ al dividir por tres. Hay muchos otros espacios. No presentarlo como una predicción |
 | D4.4 | Tipo IIA: en una punta, la cuerda; en la otra, la lámina de dimensión cero, con masa $1/g$. Los tipos IIB y I dan otra respuesta: elegir uno |
@@ -212,14 +225,14 @@ Las cifras con ✓ se calcularon para esta nota, sin otra revisión. Lo demás e
 | D7.1 | Con cien intervalos independientes, la chance de ver tres sigmas en alguno es 24 % ✓. Buscar dos casos reales que se cayeron |
 | D7.2 | Usar los valores de Particle Data Group, 28.4.1, con su fecha. Pedir cuánto se mueve la señal si una regla se corre 2 % |
 | D7.3 | Oscilaciones: al menos 0,059 eV. DESI con el fondo cósmico: menos de 0,064, y 0,078 con otro análisis. Los dos números envejecen rápido |
-| D7.4 | Con el factor 2,14 y el dato de Google a distancia 7, llegar a $10^{-12}$ pide distancia 63 y unos 7900 cúbits ✓. Supone que nada nuevo aparece en el camino |
+| D7.4 | **Ya no es de D7: se escribe una sola vez, como problema 6 de R2,** que recogió su mejor pregunta: el doble de cúbits, o que fallen la mitad. Con el factor 2,14 y el dato de Google a distancia 7, llegar a $10^{-12}$ pide distancia 63 y unos 7900 cúbits ✓. Supone que nada nuevo aparece en el camino |
 | D7.5 | No tiene solución: sólo `criteria`. Es el último de la carrera |
 
-**La idea que hay que revisar primero:** D3.1, por su parecido con la etapa 18.
+**D3.1 cambió de pregunta,** por su parecido con la etapa 18.
 
 ## Qué cambiaría en los otros documentos
 
-1. **En [destinos y ramas](destinations-and-branches.md):** el recorrido de los siete. En D1, quitar «Weinberg II 20», que no se lee. En D5, **D3 y D2 pasan de estrictos a recomendables**, y sumar D1. En D6, «Burgess 10» pasa a ser la última fase de la etapa 19. En D7, las cinco fases en lugar de la tabla de puntos de partida.
+1. **En [destinos y ramas](destinations-and-branches.md):** el recorrido de los siete. En D1, quitar «Weinberg II 20», que no se lee. En D5, **D3 y D2 pasan de estrictos a recomendables**, y sumar D1. En D3, sumar la etapa 20 para la última fase. En D4, sumar la 20. En D7, sumar E18 a materia, y la fase 6 de R2 a información. En D6, «Burgess 10» pasa a ser la última fase de la etapa 19. En D7, las cinco fases en lugar de la tabla de puntos de partida.
 2. **En la [bibliografía](../bibliography.md):** sumar los textos gratis de las tablas de arriba. Los cinco libros en papel pasan a recomendados; Lee, *Complex Manifolds*, a segunda mirada. Blumenhagen, de B a A; Kiefer, de B a A con la salvedad del capítulo 10. Di Francesco ya tiene capítulos y fuente. Van Proeyen es el autor de las notas y coautor del libro.
 3. **En la [cobertura](../coverage.md):** las filas de D1 a D7, y las de geometría compleja y topología algebraica.
 4. **En las [preguntas abiertas](../open-questions.md):** cerrar 1 y 3 de «Destinos y ramas», y casi todo el 4. El 2, sobre los haces en Lee, ya no hace falta.
@@ -250,7 +263,7 @@ Las cifras con ✓ se calcularon para esta nota, sin otra revisión. Lo demás e
 | Rama | Qué recoger |
 |---|---|
 | R1 | McGreevy, simetrías generalizadas, 4 a 6; McGreevy, holografía, para metales. Bernevig y otros, si el acceso es gratuito |
-| R2 | Los códigos: D5, 23, y D7, 22 a 24 |
+| R2 | Los códigos: D5, 23, y D7, 22 a 24. **Ya no es una entrega:** D7 manda a la fase 6 de R2 |
 | R3 | Rychkov y Poland y otros, para seguir con puntos críticos |
 | R4 | Hatcher 2.3, 3.3 y 4; Tong, *Supersymmetric Quantum Mechanics*, 3: Morse y el teorema del índice. Las pruebas de Hodge, con Lee si se lo consigue |
 | R6 | Particle Data Group, 21; GWTC-5.0 completo; *CosmoVerse* |

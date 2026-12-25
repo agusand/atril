@@ -1,9 +1,9 @@
 # Rama R2. Óptica e información cuánticas: qué leer, libro en mano
 
-La rama empieza con **dos detectores que hacen clic a la vez** y termina con **una máquina que se equivoca todo el tiempo y calcula bien**. En el medio, un átomo bajo un láser, átomos frenados con luz y menos ruido que la nada. **Se hace entera sin comprar nada.** Son 36 lecturas en seis fases.
+La rama empieza con **dos detectores que hacen clic a la vez** y termina con **un dato bien guardado en piezas que fallan todo el tiempo**. En el medio, un átomo bajo un láser, átomos frenados con luz y menos ruido que la nada. **Se hace entera sin comprar nada.** Son 36 lecturas en seis fases.
 
 - **Para quién es:** para quien quiere ver la cuántica en una mesa de laboratorio, o saber qué hace de verdad una computadora cuántica. Es optativa.
-- **Desde dónde se entra:** desde el final de la etapa 10. Las etapas que siguen no hacen falta.
+- **Desde dónde se entra:** desde el final de la etapa 10. **La fase 3, desde la 12:** usa la ecuación de Fokker y Planck. La lectura 1 supone además qué es la correlación de un ruido, que se cuenta en la 12: si todavía no llegaste, empezá por la 2, que mira el mismo experimento.
 - **Orden con las otras ramas:** ninguno. Son siete puertas distintas.
 - **Son dos mitades.** Las fases 1 a 4 son de luz y átomos; la 5 y la 6, de información. Podés hacer una sola.
 
@@ -83,7 +83,7 @@ Son preguntas para hacerse de memoria. Si una no sale, releé sólo lo que dice 
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 1 | Blandford–Thorne (gratis) | 9.6, correlaciones de potencia | Cómo se midió el tamaño de una estrella sin juntar la luz. Todavía sin fotones | No |
+| 1 | Blandford–Thorne (gratis) | 9.6, correlaciones de potencia | Cómo se midió el tamaño de una estrella sin juntar la luz. Todavía sin fotones | Si no hiciste la etapa 12, sí |
 | 2 | Steck (gratis) | 2.6 hasta terminar la 2.6.2: coherencia de segundo orden | El mismo experimento, con una desigualdad que la luz clásica no puede romper. Es el corazón de la fase | No |
 | 3 | Steck | 16.1, contar fotones | Qué cuenta un detector, dicho con operadores | No |
 | 4 | Steck | 16.2 y 16.3: espejos a medias, un fotón | El fotón no se parte. La interferencia, tampoco se pierde | No. Son dos páginas |
@@ -149,7 +149,7 @@ Junta la flecha que gira, el olvido y el azar de contar uno por uno.
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
 | 12 | Steck | 1.4 hasta terminar la 1.4.3: fuerzas de la luz, melaza óptica | Todo con un resorte y una onda. La etapa 8 lo anunciaba | No |
-| 13 | Steck | 5.8.6 a 5.8.8: fuerzas que tiemblan, el límite Doppler | Frenar y sacudir van juntos. Es el teorema de la etapa 12. Es el corazón de la fase | De la 5.8.6, los pasos |
+| 13 | Steck | 5.8.1 a 5.8.5, por arriba; después, 5.8.6 a 5.8.8: fuerzas que tiemblan, el límite Doppler | Frenar y sacudir van juntos. Es el teorema de la etapa 12. Es el corazón de la fase | De la 5.8.1 a la 5.8.5, todo menos la fuerza que sale. De la 5.8.6, los pasos. Si no hiciste la etapa 12, quedate con la cuenta de la lectura 12: frenar y sacudir |
 | 14 | Steck | 6.1, 6.1.1 y 6.1.4: transiciones Raman, elegir una velocidad | Dos láseres que hacen de uno, sin pasar por el nivel que se apaga | La 6.1.1, por arriba |
 | 15 | Steck | 6.2 y 6.2.1: un estado oscuro, enfriar por debajo de un fotón | Los átomos quietos dejan de ver la luz | De la 6.2.1, las cuentas |
 | 16 | Steck | 6.1.7, interferómetros de átomos | Partir un átomo en dos caminos con luz | No |
@@ -252,10 +252,10 @@ Junta encontrar un ritmo, buscar a ciegas y tres plazos que corren a la vez.
 | 30 | Spencer y otros (gratis) | 3.2 y 3.3: el código de repetición, el de nueve qubits | No se copia: se reparte. El primer código que corrige todo | No |
 | 31 | Preskill, 7 | 7.1 y 7.2: qué es un código, cuándo se puede corregir | Una condición corta: el ambiente no se enteró de nada. Es el corazón de la fase | De la 7.2, la prueba |
 | 32 | Spencer y otros | 4.2, códigos estabilizadores | Describir un estado por las preguntas que ya tienen respuesta | No |
-| 33 | Preskill, 7 | 7.18 hasta terminar la 7.18.3: el código tórico | Los errores son puntas de caminos. Corregir es unirlas | La 7.18.2 |
+| 33 | Preskill, 7 | 7.18 completa: el código tórico, el umbral, qué cuesta | Los errores son puntas de caminos. Corregir es unirlas. Y al final, cuántos qubits pide | La 7.18.2. La 7.18.4 es sólo un título |
 | 34 | Spencer y otros | 13.1 y 13.5: cómo se contagia un error, el umbral | Corregir también se hace con piezas que fallan | La recursión, por arriba |
-| 35 | Google (gratis) | [*Quantum Error Correction Below the Surface Code Threshold*](https://arxiv.org/abs/2408.13687): el resumen, I y II | **Agosto de 2024.** Agregar qubits ruidosos dio, por fin, menos ruido | Los detalles del aparato |
-| 36 | Eisert y Preskill (gratis) | [*Mind the Gaps: The Fraught Road to Quantum Advantage*](https://arxiv.org/abs/2510.19928): I a III, V y VI | **Octubre de 2025, revisada en mayo de 2026.** Qué falta, contado por dos que quieren que salga bien | La parte de aprendizaje automático |
+| 35 | Google (gratis) | [*Quantum Error Correction Below the Surface Code Threshold*](https://arxiv.org/abs/2408.13687): el resumen, I y II | **Agosto de 2024.** Agregar qubits ruidosos dio, por fin, menos ruido | Los detalles del aparato. Si ya la leíste en el destino D7, alcanza con repasarla |
+| 36 | Eisert y Preskill (gratis) | [*Mind the Gaps: The Fraught Road to Quantum Advantage*](https://arxiv.org/abs/2510.19928): I a III, V y VI | **Octubre de 2025, revisada en mayo de 2026.** Qué falta, contado por dos que quieren que salga bien | La parte de aprendizaje automático. Si ya la leíste en D7, repasala |
 
 **Por qué cambiás de libro.** Spencer y los otros explican despacio; es una prepublicación nueva y poco probada. Preskill da la condición exacta. Al final, el estado del asunto.
 
@@ -271,7 +271,7 @@ Junta encontrar un ritmo, buscar a ciegas y tres plazos que corren a la vez.
 
 ### Problema 6. ¿Cuántos hacen falta para tener uno?
 
-**Por escribir.** Un aparato guardó un dato con un centenar de qubits malos, y al agrandar el código un escalón el error bajó a menos de la mitad. Si se sigue así, ¿cuántos hacen falta para una cuenta de mil millones de pasos, y qué podría arruinar la extrapolación?
+**Por escribir.** Un aparato guardó un dato con un centenar de qubits malos, y al agrandar el código un escalón el error bajó a menos de la mitad. Si se sigue así, ¿cuántos hacen falta para una cuenta de mil millones de pasos? ¿Qué conviene más, tener el doble o que cada uno falle la mitad? ¿Y qué podría arruinar la extrapolación?
 Junta el tamaño de un código, un error que baja de a escalones y errores que llegan juntos.
 
 ## Qué viene después

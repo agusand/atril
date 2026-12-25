@@ -11,7 +11,7 @@ El destino empieza con **cómo se lee un artículo en tres pasadas** y termina c
 | 1. Leer sin maestro | La etapa 9. Conviene hacerla antes que cualquiera de las otras |
 | 2. El cielo | La 16 |
 | 3. Las partículas que no cierran | La 18 |
-| 4. Materia e información | La 14, y la 10 para la mitad de los cúbits |
+| 4. Materia e información | La mitad de la materia, la 14 y la 18. La de los cúbits, la 10 y la [fase 6 de la rama R2](r2-reading-plan.md#fase-6-que-el-error-no-mate-la-cuenta), que enseña a corregir errores |
 | 5. Gravedad cuántica, y tu propia página | La 20. Mejor después de D5 o de D6 |
 
 **Qué tan firme es.** Acá no hay una sola respuesta. Cada lectura lleva su fecha, y al lado de lo que se midió se dice qué se deduce y qué se supone. **Esta selección es de diciembre de 2026 y envejece:** revisala una vez por año con [la tabla del final](#cómo-se-renueva-este-plan).
@@ -40,7 +40,7 @@ Empezá por la [fase 1](#fase-1-leer-sin-maestro): Keshav, tres páginas sobre c
 | 1. Leer sin maestro | 4 | Decidir en diez minutos si un artículo merece una tarde | El titular de tres sigmas |
 | 2. El cielo | 8 | Seguir una discusión sobre datos que todavía cambian | La constante que quizás no lo es |
 | 3. Las partículas que no cierran | 6 | Decir qué falta medir, y quién lo puede hacer | Dos balanzas para un neutrino |
-| 4. Materia e información | 6 | Separar un avance de un anuncio | Cuántos cúbits para uno bueno |
+| 4. Materia e información | 6 | Separar un avance de un anuncio | [El de la rama R2](r2-reading-plan.md#problema-6-cuántos-hacen-falta-para-tener-uno) |
 | 5. Gravedad cuántica, y tu propia página | 5 | Escribir el estado de un tema, con fecha | La página de mañana |
 
 ## Cómo se usa
@@ -49,7 +49,7 @@ Empezá por la [fase 1](#fase-1-leer-sin-maestro): Keshav, tres páginas sobre c
 - **Las lecturas largas se leen por partes.** Se dice cuáles. Lo demás es consulta.
 - **De cada lectura, tres renglones:** qué se midió o se calculó, qué se supuso, y qué lo cambiaría. Es la tabla de D6, para cualquier tema.
 - **Cada fase abre con lo que tenés que saber al terminar.** Leelo antes y volvé al final, sin el texto a la vista. No frena nada.
-- **El problema que cierra cada fase es uno solo, en papel.** Acá figura nada más que la idea.
+- **El problema que cierra cada fase es uno solo, en papel.** Acá figura nada más que la idea. La fase 4 no tiene uno propio: usa el de la rama R2.
 
 **Cuatro clases de texto, y qué se les puede pedir**
 
@@ -196,6 +196,8 @@ Junta diferencias de masas, lo que un neutrino le hace a una galaxia y un límit
 | 23 | Eisert y Preskill (gratis) | [*Mind the Gaps*](https://arxiv.org/abs/2510.19928): I a III | **Octubre de 2025, revisado en mayo de 2026.** Los agujeros que hay entre esa demostración y una máquina útil. Es el corazón de la otra mitad | Los nombres de los códigos |
 | 24 | Eisert y Preskill | V y VI: simular la materia, cierre | **La misma fecha.** Dónde podría llegar primero algo útil, y cómo se lo comprobaría | La IV |
 
+**Si hiciste la [fase 6 de la rama R2](r2-reading-plan.md#fase-6-que-el-error-no-mate-la-cuenta),** las lecturas 22 a 24 ya las leíste ahí: salteálas. Si no, se pueden leer igual, tomando de la 22 la idea de que muchos cúbits malos guardan uno bueno.
+
 **Por qué cambiás de texto.** Son dos temas que se cruzan: el código que corrige errores es una de las fases de la primera mitad.
 
 ### Qué buscar
@@ -208,10 +210,9 @@ Junta diferencias de masas, lo que un neutrino le hace a una galaxia y un límit
 
 **Qué sigue abierto.** Si hay una ventaja práctica, y en qué. En esta fase los anuncios de las empresas llegan antes que los artículos: esperá el artículo.
 
-### Problema 4. Cuántos cúbits para uno bueno
+### Problema 4. El de la rama R2
 
-**Por escribir.** Un cúbit falla una vez cada mil operaciones y una cuenta útil necesita un billón sin errores. Agrupando muchos malos se fabrica uno bueno, si no son demasiado malos. ¿Cuántos hacen falta, qué conviene más, tener el doble o que fallen la mitad, y qué se supuso sobre los errores?
-Junta un umbral, una potencia que crece y fallas que quizás no son independientes.
+Esta fase no tiene un problema propio. Cierra con uno que está en otro plan: [¿Cuántos hacen falta para tener uno?](r2-reading-plan.md#problema-6-cuántos-hacen-falta-para-tener-uno), de la rama R2. Allá se enseña todo lo que pide. La mitad de la materia queda sin problema.
 
 ## Fase 5. Gravedad cuántica, y tu propia página
 

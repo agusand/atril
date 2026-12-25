@@ -4,14 +4,14 @@ El destino empieza con **un hilo que se mueve** y termina con **un agujero negro
 
 **Para quién es.** Para quien quiera ver por dentro la candidata más desarrollada a una teoría cuántica de la gravedad, y juzgarla después. Si no te atrae, no hace falta: el destino 6 compara los distintos programas y se entra directo desde la etapa 20.
 
-**Desde dónde se puede entrar.** Desde el final de la etapa 18, con las fases 1 a 3 de la teoría conforme (D1) y las fases 1 y 2 de la supersimetría (D2). De la 9 hace falta la ecuación de Einstein. Las fases 1 y 3 de acá casi no usan D2.
+**Desde dónde se puede entrar.** Desde el final de la etapa 18, con las fases 1 a 3 de la teoría conforme (D1) y las fases 1 y 2 de la supersimetría (D2). De la 9 hace falta la ecuación de Einstein. Las fases 1 y 3 de acá casi no usan D2. **Eso alcanza para las fases 1 a 4.** La 5 compara un conteo con la entropía de un agujero negro: antes, la etapa 20, al menos sus fases 4 y 6.
 
 **Qué tan firme es**
 
 | Qué | Cómo está |
 |---|---|
 | La cuerda que vibra, sus choques, la gravedad que sale de ella | Matemática consistente, orden por orden. Que la suma entera sea finita no está probado |
-| El conteo de los agujeros negros de la fase 5 | Una cuenta que da exacta, para agujeros muy especiales. Ninguno es como los del cielo |
+| El conteo de los agujeros negros de la fase 5 | Coincide para cargas muy grandes, en agujeros muy especiales. Ninguno es como los del cielo |
 | Que describa la naturaleza | **Hipótesis sin ninguna prueba experimental** |
 | De qué manera saldría de acá nuestro mundo | Especulativo. Es el tema del destino 4 |
 
@@ -71,7 +71,7 @@ Todo se lee en pantalla y en inglés:
 | Pregunta | Si no sale |
 |---|---|
 | ¿Por qué la acción de una partícula relativista es la longitud de su camino? | Tong, *Dynamics and Relativity*, 7 |
-| ¿Qué quiere decir que un término de la gravedad no sea renormalizable? | Donoghue, 4 |
+| ¿Qué quiere decir que un término de la gravedad no sea renormalizable? | Tong, *String Theory*, 0.1 |
 | ¿Qué mide la carga central? | Tong, *String Theory*, 4.4 |
 
 ## Fase 1. Un hilo en lugar de un punto
@@ -86,7 +86,7 @@ Todo se lee en pantalla y en inglés:
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 1 | Tong (gratis) | 0.1 y 1.1: gravedad cuántica, la partícula relativista | El problema, y un ensayo con un punto | De la 0.1, lo que recuerdes de la etapa 19 |
+| 1 | Tong (gratis) | 0.1 y 1.1: gravedad cuántica, la partícula relativista | El problema, y un ensayo con un punto | De la 0.1, lo que recuerdes, si ya hiciste la etapa 19 |
 | 2 | Tong | 1.2 y 1.3: las acciones de Nambu y Goto, y de Polyakov | El área en vez de la longitud. Dos acciones para lo mismo | La 1.3.1, por arriba |
 | 3 | Tong | 1.4, los modos | Una cuerda cerrada tiene ondas que van y ondas que vienen. Es King 6, en relatividad | No |
 | 4 | Tong | 2.2, cuantizar en el cono de luz | Se resuelven los vínculos y quedan osciladores | La 2.1 no hace falta |
@@ -108,7 +108,7 @@ Todo se lee en pantalla y en inglés:
 
 ### Problema 1. Las partículas en línea recta
 
-**Por escribir.** Si se dibuja el espín de los mesones contra su masa al cuadrado, caen sobre una recta. Una cuerda que gira con las puntas a la velocidad de la luz también. ¿Cuánto tira esa cuerda, se parece a lo que une a dos quarks, y en qué falla el parecido?
+**Por escribir.** Si se dibuja el espín de los mesones contra su masa al cuadrado, caen sobre una recta. Una cuerda que gira con las puntas a la velocidad de la luz también, y de la inclinación sale cuánto tira. Pero esa cuerda trae además una partícula sin masa y de espín dos. Si fuera también la de la gravedad, ¿cuánto más tendría que tirar? ¿Dónde quedarían entonces los mesones, y por qué la teoría cambió de oficio?
 Junta la acción de una cuerda, el momento angular y la partícula de espín dos que sobra.
 
 ## Fase 2. Una superficie en lugar de un diagrama
@@ -137,7 +137,7 @@ Junta la acción de una cuerda, el momento angular y la partícula de espín dos
 
 **Tong 5.3.** Releé qué se exige de verdad: ¿una cantidad de dimensiones, o un número?
 
-**Tong 6.2.3.** Buscá los polos. ¿A qué partículas corresponden, y qué dice eso de Cheung 3.2, de la etapa 19?
+**Tong 6.2.3.** Buscá los polos. ¿A qué partículas corresponden? Si ya hiciste la etapa 19, compará con Cheung 3.2.
 
 **Tong 6.4.1.** ¿Por qué hay que contar cada toro una sola vez, y qué región queda afuera?
 
@@ -235,8 +235,8 @@ Junta un equilibrio inestable, el toro que hay que contar una vez y los dos sect
 | 27 | Tong | 7.5.2, 7.6 y 7.7: Born e Infeld, Yang y Mills | La misma lámina, con luz adentro | La deducción de la 7.6 |
 | 28 | Maccaferri y otros | 5.5.3 y 6.4.2: la fuerza entre láminas, láminas en la supercuerda | Un cilindro que se lee de dos maneras: algo que gira o algo que se intercambia | De la 6.4.2, los bordes |
 | 29 | Weigand | 7.3 y 7.4: dualidad T, las láminas como objetos | Quién lleva las cargas nuevas de la fase 4. Es el corazón de la fase | De la 7.3, lo que ya viste con Tong |
-| 30 | Hartman (gratis) | [*Lectures on Quantum Gravity and Black Holes*](http://www.hartmanhep.net/topics2015/gravity-lectures.pdf): 26 | El conteo sin cuerdas: en tres dimensiones alcanza la fórmula de Cardy | Los números de la 26.1 |
-| 31 | Sen (gratis) | 9, contar los estados de un agujero negro | Se arma uno con láminas y se cuentan sus estados. Da un cuarto del área, con el número justo | De la 9.3, la solución. Los tres pasos, no |
+| 30 | Hartman (gratis) | [*Lectures on Quantum Gravity and Black Holes*](http://www.hartmanhep.net/topics2015/gravity-lectures.pdf): la métrica (2.23); después, 26 | El conteo sin cuerdas: en tres dimensiones alcanza la fórmula de Cardy. La carga central de ese espacio, $c=3\ell/2G$, tomala como dada | Los números de la 26.1 |
+| 31 | Sen (gratis) | 9, contar los estados de un agujero negro | Se arma uno con láminas y se cuentan sus estados. Para cargas muy grandes da un cuarto del área, con el número justo | De la 9.3, la solución. Los tres pasos, no |
 | 32 | Harlow, Kachru, Maldacena y otros (gratis) | [*TF1 Snowmass Report*](https://arxiv.org/abs/2210.01737): 1 a 3 | **Octubre de 2022.** Qué se logró y qué falta, dicho desde adentro del programa | Lo que nombre y no conozcas |
 
 **Por qué cambiás de libro.** Cada uno pone una pieza: el movimiento, la fuerza, la carga y el conteo. El informe cierra.

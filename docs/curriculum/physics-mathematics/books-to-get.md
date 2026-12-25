@@ -228,15 +228,15 @@ Los enlaces y el resto de los textos están en cada plan.
 |---|---|---|
 | [D1. Teoría conforme de campos](stages/d1-reading-plan.md) | La etapa 17 | Simmons-Duffin, Rychkov y Tong |
 | [D2. Supersimetría](stages/d2-reading-plan.md) | La 18 | Tong y Martin |
-| [D3. Cuerdas y D-branas](stages/d3-reading-plan.md) | La 18, D1 (fases 1 a 3) y D2 (1 y 2) | Tong, Weigand y Sen |
-| [D4. Supergravedad, compactificación y dualidades](stages/d4-reading-plan.md) | D3 | De Wit, Van Proeyen, Hatcher, Cannas da Silva, Bouchard y Sen |
+| [D3. Cuerdas y D-branas](stages/d3-reading-plan.md) | La 18, D1 (fases 1 a 3) y D2 (1 y 2); la última fase, también la 20 | Tong, Weigand y Sen |
+| [D4. Supergravedad, compactificación y dualidades](stages/d4-reading-plan.md) | D3 y la 20 | De Wit, Van Proeyen, Hatcher, Cannas da Silva, Bouchard y Sen |
 | [D5. Holografía](stages/d5-reading-plan.md) | La 20 y D1 (fases 1 a 3) | Harlow, McGreevy y Almheiri |
 | [D6. Gravedad cuántica, enfoques comparados](stages/d6-reading-plan.md) | La 20 | Carlip, Rovelli y Vidotto, y Buoninfante |
 | [D7. Fronteras vivas](stages/d7-reading-plan.md) | La 9, la primera fase; las otras, más adelante | Particle Data Group y artículos con fecha |
 | [R1. Materia cuántica](stages/r1-reading-plan.md) | La 14 | Tong, Asbóth y Arovas |
-| [R2. Óptica e información cuánticas](stages/r2-reading-plan.md) | La 10 | Steck, Preskill, Lvovsky y Spencer |
-| [R3. Materia blanda y sistemas complejos](stages/r3-reading-plan.md) | La 14; dos fases, desde la 12 | Kardar y Mirny, Cates y Tjhung, Arovas y Newman |
+| [R2. Óptica e información cuánticas](stages/r2-reading-plan.md) | La 10; la fase 3, la 12 | Steck, Preskill, Lvovsky y Spencer |
+| [R3. Materia blanda y sistemas complejos](stages/r3-reading-plan.md) | La 14; una fase, desde la 12 | Kardar y Mirny, Cates y Tjhung, Arovas y Newman |
 | [R4. Matemática por sí misma](stages/r4-reading-plan.md) | La 10, la 11 o la 15, según la fase | Goodman, Durrett, Robbin y Salamon, Hunter y Teschl |
-| [R5. Electrodinámica y óptica clásicas](stages/r5-reading-plan.md) | La 8 | Likharev, Blandford y Thorne, Fitzpatrick y Poisson |
+| [R5. Electrodinámica y óptica clásicas](stages/r5-reading-plan.md) | La 8, dos fases; las otras tres, la 12 | Likharev, Blandford y Thorne, Fitzpatrick y Poisson |
 | [R6. Gravitación y cosmología](stages/r6-reading-plan.md) | La 16; la última fase, la 20 | LIGO y Virgo, Pols, Baumann y Ford |
 | [R7. Campos no perturbativos y fenomenología](stages/r7-reading-plan.md) | La 18 | Tong, Srednicki, Devoto, Hook y Salam |

@@ -65,9 +65,8 @@ Todo se lee en pantalla y en inglés:
 
 | Pregunta | Si no sale |
 |---|---|
-| ¿Qué dos clases de espinores hay, y en qué se diferencian? | Tong, *The Standard Model*, 1.1.2 |
-| ¿Cómo se arma la lista de estados de una partícula sin masa? | Harlow I, 8.1 |
-| ¿Qué dice la condición de 't Hooft sobre una anomalía? | Tong, *The Standard Model*, 4.3 |
+| ¿Qué dos clases de espinores hay, y en qué se diferencian? | Tong, *The Standard Model*, 1.2 |
+| ¿Cómo se arma la lista de estados de una partícula sin masa? | Tong, *The Standard Model*, 1.1.2 |
 
 ## Fase 1. Una simetría entre las dos clases
 
@@ -132,7 +131,7 @@ Junta una pareja de potenciales, el estado que no tiene gemelo y la dispersión 
 
 **Martin 3.5.** Marcá qué se elige y qué viene dado.
 
-**Tong, *Susy*, 3.3.2.** El truco es tratar a los números de la teoría como si fueran campos. ¿Dónde hiciste algo parecido en la etapa 19?
+**Tong, *Susy*, 3.3.2.** El truco es tratar a los números de la teoría como si fueran campos. Si ya hiciste la etapa 19, ¿dónde usaste algo parecido?
 
 ### Problema 2. Una tabla periódica sin Pauli
 
@@ -170,7 +169,7 @@ Junta los paquetes de partículas, qué fuerzas comparten y el principio de excl
 
 **Particle Data Group, 88.4.** Un límite siempre se dibuja para un modelo. ¿Qué pasa si la partícula decae de otra manera?
 
-**Una segunda mirada.** Giudice, *The Dawn of the Post-Naturalness Era*, de la etapa 19: la misma historia, contada con más duda.
+**Una segunda mirada.** Giudice, *The Dawn of the Post-Naturalness Era*, que se lee en la etapa 19: la misma historia, contada con más duda. No hace falta la etapa para seguirlo.
 
 **Qué sigue abierto.** Si pesa más de lo que se puede alcanzar, no hay choque que la descarte. Eso no la hace más probable: la hace más difícil de discutir. Mirá si hay algo más nuevo.
 
@@ -193,7 +192,7 @@ Junta la cota, los lazos del quark top y la razón por la que se la quería.
 |---|---|---|---|---|
 | 21 | Tong, *Susy* | 2.4.2, representaciones con masa y cotas | Masa mayor o igual que carga. Los que valen lo mismo son más chicos, y no pueden cambiar de a poco | No |
 | 22 | Tong, *Susy* | 4.1 y 4.3.1: electrodinámica supersimétrica, sus vacíos | Un valle plano en vez de un pozo | De la 4.1.1, los pasos |
-| 23 | Tong, *Susy* | 5.2.3, anomalías de 't Hooft | La herramienta: lo que no cambia aunque la teoría se vuelva imposible | Sí, si la recordás de la etapa 18 |
+| 23 | Tong, *Susy* | 5.2.3, anomalías de 't Hooft | La herramienta: lo que no cambia aunque la teoría se vuelva imposible | No, salvo que hayas leído la 4.3 de Tong, *The Standard Model*, que en la etapa 18 es optativa |
 | 24 | Tong, *Susy* | 6.2.1 y 6.2.2: simetrías, pocos sabores | Un potencial exacto en una teoría fuerte | La deducción |
 | 25 | Tong, *Susy* | 6.4.3, 6.5 y 6.5.1: la ventana conforme, la dualidad de Seiberg | Dos teorías con distinta cantidad de colores y un mismo final. Es el corazón de la fase | De la 6.4.3, los detalles |
 | 26 | Tong, *Susy* | 6.5.4, electricidad y magnetismo | Lo débil de una es lo fuerte de la otra | No. Es corta |

@@ -3,7 +3,7 @@
 La rama empieza con **un hilo que se enreda solo** y termina con **una red donde se contagia una enfermedad**. En el medio, mayonesa, bacterias, sucesos que casi nunca pasan y bordes que crecen torcidos. **Se hace entera sin comprar nada.** Son 37 lecturas en seis fases.
 
 - **Para quién es:** para quien quiere usar la física estadística en lo irregular, lo blando y lo vivo. Es optativa.
-- **Desde dónde se entra:** desde el final de la etapa 14. Las fases 4 y 6 se pueden leer apenas terminás la 12.
+- **Desde dónde se entra:** desde el final de la etapa 14. Sólo la fase 4 se puede leer apenas terminás la 12.
 - **Orden con las otras ramas:** ninguno. Son siete puertas distintas.
 - **Las seis fases son casi independientes.** Elegí por dónde empezar.
 
@@ -182,7 +182,7 @@ Junta una velocidad que baja con la densidad, cuándo algo parejo deja de serlo 
 
 - Decir qué función decide cuánto se tarda en llegar a un lugar, y qué se le pide en los bordes.
 - Decir cómo cambia el tiempo de escape cuando sube la barrera, y cuándo la fórmula deja de servir.
-- Decir por qué una población puede extinguirse aunque en promedio crezca.
+- Decir qué hay que calcular para saber cuánto dura una población, y por qué no alcanza con el promedio.
 - Decir qué agrega la teoría de las grandes desviaciones a la campana de Gauss, y dónde la campana miente.
 - Explicar cómo simular un suceso que no va a aparecer en ninguna simulación.
 

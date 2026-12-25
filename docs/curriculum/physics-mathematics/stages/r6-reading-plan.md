@@ -146,7 +146,7 @@ Junta el filtro, las casualidades fabricadas y lo que tarda la luz de un lado al
 ### Problema 2. El púlsar que rejuvenece
 
 **Por escribir.** Los púlsares nacen girando rápido y se frenan. Pero algunos muy viejos dan setecientas vueltas por segundo, y casi todos tienen una compañera liviana. ¿Quién los aceleró, cuánto gas hizo falta, cuánto tardó, y por qué alguno está solo?
-Junta el giro que trae un disco, lo que pesa una estrella de neutrones y un traspaso lento.
+Junta el giro que trae un disco, lo que pesa una estrella de neutrones y un traspaso lento. El radio de la estrella es un dato.
 
 ## Fase 3. Un agujero que gira
 
@@ -239,8 +239,8 @@ Junta un resorte con peso, una regla vista de lejos y la luz que se borronea.
 | 31 | Bartelmann | 5.1 y 5.2: cúmulos, cuánto pesan | La materia oscura, sin preguntarle a nada que brille | La 5.2, por arriba |
 | 32 | Bartelmann | 3.1, lentes débiles | Un millón de galaxias apenas torcidas | Las integrales |
 | 33 | Particle Data Group (gratis) | [*Dark Energy*](https://pdg.lbl.gov/2026/reviews/rpp2026-rev-dark-energy.pdf): 28.2 y 28.3.1 | **Revisada en agosto de 2025.** Qué se mide, y con qué puede fallar cada método | De la 28.2.1, los modelos |
-| 34 | Particle Data Group | 28.4 y 28.5 del mismo texto | Tres datos que por separado van bien y juntos no del todo | No |
-| 35 | Colaboración DESI (gratis) | [*DESI DR2 Results II*](https://arxiv.org/abs/2503.14738): I, VII y IX | **Marzo de 2025.** El artículo del que todos hablan, después de haber leído la revisión | De la VII, las variantes |
+| 34 | Particle Data Group | 28.4 y 28.5 del mismo texto | Tres datos que por separado van bien y juntos no del todo | No. Si ya la leíste en el destino D7, alcanza con repasarla |
+| 35 | Colaboración DESI (gratis) | [*DESI DR2 Results II*](https://arxiv.org/abs/2503.14738): I, VII y IX | **Marzo de 2025.** El artículo del que todos hablan, después de haber leído la revisión | De la VII, las variantes. Si ya la leíste en D7, repasala |
 
 **Por qué cambiás de libro.** Las lentes pesan lo que hay y las revisiones dicen qué falta entender. El artículo va último, para leerlo con criterio.
 

@@ -4,21 +4,38 @@ Para quien mantiene los planes. Quien estudia no necesita leer esto: sus documen
 
 ## Estado
 
-- **Escrito por una IA** el 25 de diciembre de 2026. Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA** el 25 de diciembre de 2026. Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-branches-and-whole.md). Los planes ya tienen sus correcciones, y nadie leyó el resultado. Ninguna persona experta los revisó.
 - **Los 40 problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído en esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: R1, el primero de la fase 3; R3, el tercero de la 4; R4, el quinto de la 5; R5, el tercero de la 5; R7, el tercero de la 6.
+- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe encontró dos que adelantaban su problema, R3, fase 4, y R4, fase 5: se cambiaron.
 - **El orden es criterio propio.** Se armó con los índices, la tabla de [destinos y ramas](destinations-and-branches.md#ramas), lo que dejaron las notas de las etapas y conocimiento general.
 - **Las siete no tienen orden entre sí.** En R3, R4, R5 y R6 las fases también son casi independientes; cada documento dice qué va antes de qué.
 
 | Rama | Fases | Lecturas | Entrada | Libros propios |
 |---|---|---|---|---|
 | R1 | 5 | 31 | Etapa 14; la última, 17 | 0 |
-| R2 | 6 | 36 | Etapa 10 | 0 |
-| R3 | 6 | 37 | Etapa 14; las fases 4 y 6, desde la 12 | 0 |
-| R4 | 6 | 41 | Por fase: 10, 11, 15, o 4 con 15 | 0 |
-| R5 | 5 | 30 | Etapa 8 | 1 |
+| R2 | 6 | 36 | Etapa 10; la fase 3, la 12 | 0 |
+| R3 | 6 | 37 | Etapa 14; la fase 4, desde la 12 | 0 |
+| R4 | 6 | 41 | Por fase: 10, 11, 15, o 4 con 15; la última lectura de la 5, mejor con la 12 | 0 |
+| R5 | 5 | 30 | Etapa 8, las fases 3 y 5; las otras, la 12 o la lectura 0 | 1 |
 | R6 | 6 | 41 | Etapa 16; la fase 6, la 20 | 0 |
 | R7 | 6 | 41 | Etapa 18; ayuda la 19 | 0 |
+
+## Qué se hizo con la revisión
+
+Ninguna lectura cambió de número. En R4 y en R5 hay una «lectura 0» que no se cuenta: es para quien no trae lo que hace falta.
+
+| Fila | Qué se hizo |
+|---|---|
+| 1, R2, 13 | Confirmado: Steck escribe la ecuación de Fokker y Planck en la 5.8.6, y usa fórmulas de la 5.8.3 y la 5.8.4. Se suman por arriba. Quien no hizo la 12 tiene el mismo límite, con menos cuentas, en la lectura 12 (1.4.3) |
+| 2, R4, 23 | Confirmado: el teorema 6.1.2 habla de desarrollos, definidos en la 3.5.4. Se suma la 3.5.1 a la 3.5.4 |
+| 3, R4, 1 | Confirmado: Goodman 6.1 dice que recuerda la 1.11. Van como lectura 0, porque son cincuenta páginas. La 1.9 hace falta por la función de Euler |
+| 4, R4, 14 | Confirmado, y falta algo más: la 10.6 usa la 10.4.6 y también la 10.5.2. Se piden los enunciados de las dos |
+| 5, R5 | Confirmado en las guías de lectura de cada capítulo: el 9 pide 6.4, y el 10, 7.2, 7.3 y 7.7.1. El 8 pide además la 7.4, sobre rayos cerca del eje: la cubre Peatross–Ware 9.3 a 9.6, de la etapa 7 |
+| 6, R4, 25 | Va como pregunta de repaso. Robbin y Salamon, 6.4.3, también construyen ese espacio |
+| 7, contra D7 | Un aviso en cada lectura repetida |
+
+- **R4** dice al comienzo que las fases 1, 3 y 5 son parte de una formación en matemática.
+- **Rubakov** se deja como estaba, con su aviso. El informe no lo recomendaría en papel hasta ver el índice.
 
 ## Con qué libros se lee
 
@@ -147,19 +164,18 @@ El 25 de diciembre de 2026. Los archivos se bajaron a un directorio temporal y n
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, el orden, las pistas y lo que se saltea salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
   - si Tong, *Hall*, 4.3 se sigue sin 4.1 y 4.2 (R1, fase 4);
   - si Arovas 15.5 se entiende con sólo 15.2.3 y 15.2.4 antes (R1, fase 5);
-  - si Steck 5.8.6 a 5.8.8 se lee sin 5.8.1 a 5.8.5 (R2, fase 3). **Es el mayor riesgo de R2;**
   - si Spencer 13.5 se entiende sin 13.6 (R2, fase 6);
   - si *Polymer Theory 2* alcanza para plegar una proteína (R3, fase 1): el curso le dedica cuatro clases más;
-  - si Robbin y Salamon 6.1 se entra desde Gudmundsson, porque usa desarrollos (3.5), que la etapa 15 no leyó. **Es el mayor riesgo de R4;**
+  - si Robbin y Salamon 3.5 se lee viniendo de Gudmundsson, con otras letras. **Es el mayor riesgo de R4;**
   - si Durrett 3.3 se sigue sin 3.2.2 (R4, fase 3);
-  - si Berti 3.1 se entiende sin la sección 2 (R6, fase 3);
-  - si Tong, *Gauge*, 7.5.6 pide más de la 7.5.2 (R7, fase 4).
+  - si Berti 3.1 se entiende sin la sección 2 (R6, fase 3).
+- **Dudas que se cerraron.** Tong, *Gauge*, 7.5.6 usa el diccionario de la 7.5.3 y lo que ya se leyó en la 7.1. Srednicki 94 manda a su sección 83, sobre piones: la reemplaza Tong, *The Standard Model*, 3.2.2, de la etapa 18.
 - **Lo que envejece.** No se buscó qué se publicó después de cada texto con fecha, salvo lo que el plan nombra. Las primeras en revisar: R1, 25 y 30; R2, 35 y 36; R6, 20, 34 y 35; R7, 20 y 40.
 - **Los permisos.** No se buscó ninguna licencia. La aplicación puede enlazar los textos, no copiarlos.
 
 ## Para quien escriba los problemas
 
-Las cifras marcadas con ✓ se calcularon para esta nota, sin otra revisión. Lo demás es de memoria: hay que buscarle una fuente.
+Las cifras marcadas con ✓ se calcularon para esta nota. El informe rehízo las de R2.6, R3.4, R5.2, R5.3, R7.1, R7.3 y R7.5 y le dieron bien. Lo demás es de memoria: hay que buscarle una fuente.
 
 | Rama y fase | Cuidado |
 |---|---|
@@ -170,10 +186,10 @@ Las cifras marcadas con ✓ se calcularon para esta nota, sin otra revisión. Lo
 | R1, 5 | No afirmar que algún material lo es. Dar curvas inventadas y decir que lo son |
 | R2, 1 | Dos fuentes de coincidencias: el fondo y un segundo átomo. Con dos emisores iguales, la correlación en cero vale 1/2. No decirlo en el enunciado |
 | R2, 2 | Dar el tiempo de olvido y la cantidad de átomos. El error que no se arregla con átomos es el corrimiento por el medio. No confundir precisión con exactitud |
-| R2, 3 | La fase es $k g T^2$. Un túnel de 1 m de radio a 3 m da del orden de $10^{-8}$ de $g$: rehacerlo. El suelo que tiembla se descuenta con dos nubes. La etapa 6 tiene un problema de átomos y gravedad: no repetirlo |
+| R2, 3 | La fase es $k g T^2$. Un túnel de 1 m de radio a 3 m da $3\times10^{-8}$ de $g$ ✓, con suelo de 2000 kg/m³ y un túnel muy largo. El suelo que tiembla se descuenta con dos nubes. La etapa 6 tiene un problema de átomos y gravedad: no repetirlo |
 | R2, 4 | Es el límite cuántico estándar. Dar un solo rebote y un tiempo de medición. La etapa 10 ya pidió luz comprimida para ganar ruido: acá manda el empuje |
 | R2, 5 | Tres plazos: cuánto tiene que durar el secreto, cuánto lleva migrar, cuándo llega la máquina. El tercero no se sabe: pedir un razonamiento, no una fecha |
-| R2, 6 | Con 0,143 % en distancia 7 y factor 2,14, llegar a $10^{-10}$ pide distancia 51 y unos 5200 qubits ✓. El propio artículo encuentra errores juntos que ponen un piso cerca de $10^{-10}$: es la mitad del problema |
+| R2, 6 | Con 0,143 % en distancia 7 y factor 2,14, llegar a $10^{-10}$ pide distancia 51 y unos 5200 qubits ✓. **Si cada pieza falla la mitad,** el factor se duplica y el error de distancia 7 baja 16 veces: alcanza con distancia 27 y 1457 ✓. Con 1457 qubits y las fallas de hoy, tener el doble baja el error unas 65 veces; fallar la mitad, unas 16 000 ✓. Para $10^{-9}$, 4049 y 1057 ✓. Preskill 7.18.6 trae un ejemplo con otros números. Es guardar un dato, no calcular con él: decirlo. El propio artículo encuentra errores juntos que ponen un piso cerca de $10^{-10}$: es la mitad del problema |
 | R3, 1 | Dar el número de cadenas por volumen, o la rigidez medida. Una parte chica de la fuerza sí es energía |
 | R3, 2 | La mayonesa es muy concentrada: las gotas están aplastadas. Hablar de gotas separadas y decirlo. Dar la tensión y la difusión |
 | R3, 3 | Conductores que miran adelante, no a los costados: el modelo activo es más simétrico. Dar una relación entre densidad y velocidad |
@@ -192,7 +208,7 @@ Las cifras marcadas con ✓ se calcularon para esta nota, sin otra revisión. Lo
 | R5, 4 | 808 a 1064 y a 532 nm. **Seguridad:** el infrarrojo que escapa daña y no se ve. No dar instrucciones para armarlo ni para abrirlo |
 | R5, 5 | Dar la intensidad como campo máximo. El parámetro que decide es el campo en el sistema del electrón contra el de Schwinger, $1{,}3\times10^{18}$ V/m |
 | R6, 1 | Es el primer choque detectado. Dar la cantidad de días y de desplazamientos. El filtro se puede hacer con una señal de juguete |
-| R6, 2 | Para llegar a 700 vueltas por segundo hacen falta unas 0,15 masas solares ✓, si nada se escapa. Al ritmo máximo son unos diez millones de años. Un púlsar solo puede haber evaporado a la compañera |
+| R6, 2 | **Dar el radio y el momento de inercia:** la cuenta cambia con ellos. Con 1,4 soles y el gas soltado en la superficie, 700 vueltas por segundo piden 0,16 masas solares si el radio es de 10 km, y 0,23 si es de 13, con $I=0{,}35\,MR^2$ ✓. Si nada se escapa. Al ritmo máximo son unos diez millones de años. Un púlsar solo puede haber evaporado a la compañera |
 | R6, 3 | Dar las fórmulas ajustadas de Berti para el primer modo. El área que no baja es una comprobación aparte |
 | R6, 4 | Pedir signos y tamaños, no una curva. Al doblar los bariones también cambia la regla: hay que decir qué se deja fijo |
 | R6, 5 | Es lo que propuso Refsdal en 1964. Hay casos medidos: buscar uno con fuente. El modelo de la lente domina el error |
@@ -202,7 +218,7 @@ Las cifras marcadas con ✓ se calcularon para esta nota, sin otra revisión. Lo
 | R7, 3 | Un axión de 4 μeV da 0,97 GHz ✓. El ancho relativo es de una parte en un millón. Dar cuánto se tarda en cada paso |
 | R7, 4 | El ángulo theta es un campo de fondo, en unidades de la carga. Con electrones, el campo se corta cuando la energía alcanza para un par |
 | R7, 5 | Cuatro longitudes de Compton del pión son 5,7 fm ✓. Con 96³ × 192 puntos, sólo los gluones ocupan unos 98 GB ✓. Separar memoria de tiempo de cálculo |
-| R7, 6 | Con 200 columnas y una probabilidad de 1 en 1000, alguna sobresale así el 18 % de las veces ✓. No usar un caso real sin decirlo |
+| R7, 6 | Cambió de pregunta: buscar en muchas columnas es del problema 1 de D7. Un ejemplo inventado: fondo de 1000 y exceso de 120. Contando sólo el azar son 3,8 sigmas; si el fondo se conoce al 5 %, 2,0. Con el doble de datos, 5,4 y 2,2: **juntar datos casi no ayuda** ✓. Si las zonas de al lado fijan el fondo al 2,5 %, 3,0 y 3,6 ✓. Mover la escala al doble y a la mitad es un acuerdo, no un error con probabilidad. No usar un caso real sin decirlo |
 
 ## Dónde los planes se apartan de la tabla de ramas
 

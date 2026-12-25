@@ -2,6 +2,8 @@
 
 Esta rama no tiene principio ni final. Son **seis temas para hacer por gusto**, con demostraciones, que ninguna física te pide. **Se hace entera sin comprar nada.** Son 41 lecturas en seis fases, pero nadie espera que las hagas todas.
 
+**Si buscás una formación completa en matemática, las fases 1, 3 y 5 no son un gusto: son parte de ella.** El álgebra más allá de los grupos, la probabilidad con demostraciones y las ecuaciones en derivadas parciales con rigor no están en ninguna otra parte del programa. **Si lo tuyo es la física, pueden esperar:** nada las pide.
+
 - **Para quién es:** para quien en el tronco disfrutó más la prueba que la aplicación. Es optativa.
 - **Desde dónde se entra:** depende de la fase. Está en la tabla.
 - **Orden con las otras ramas:** ninguno. Son siete puertas distintas.
@@ -45,7 +47,7 @@ Esta rama no tiene principio ni final. Son **seis temas para hacer por gusto**, 
 | 2. Por qué no hay fórmula | La fase 1 | 8 | Leer en un grupo si una ecuación tiene fórmula | El polígono que no sale con regla y compás |
 | 3. El azar, con medida | Etapa 11 | 8 | Demostrar por qué los promedios se calman | El apellido que se pierde |
 | 4. La curvatura manda | Etapa 15 | 5 | Sacar la forma entera de un espacio de una medida local | El universo que podría tener vuelta |
-| 5. Una solución que no se puede derivar | Etapa 11 | 7 | Encontrar primero una solución mala y después probar que es buena | El tambor con una esquina hacia adentro |
+| 5. Una solución que no se puede derivar | Etapa 11; la última lectura, mejor con la 12 | 7 | Encontrar primero una solución mala y después probar que es buena | El tambor con una esquina hacia adentro |
 | 6. Casi integrable | Etapas 4 y 15 | 7 | Decir qué órbitas sobreviven a un empujón, y cuáles se vuelven caos | El péndulo que no sabe para qué lado |
 
 ## Cómo se usa
@@ -66,10 +68,14 @@ Son preguntas para hacerse de memoria. Si una no sale, releé sólo lo que dice 
 | Pregunta | Si no sale | Fase |
 |---|---|---|
 | ¿Qué es un subgrupo normal, y qué se hace con él? | Goodman, 2.6 y 2.7 | 1 y 2 |
+| ¿Cómo se divide con resto, con enteros y con polinomios? ¿Qué es un anillo? | Goodman, 1.6 a 1.9 y 1.11. **La etapa 10 los salteó:** ver abajo | 1 y 2 |
 | ¿Cuándo se puede pasar un límite adentro de una integral? | Axler, 3B | 3 y 5 |
 | ¿Qué dicen Hopf y Rinow sobre las geodésicas? | Meinrenken, *Riemann*, 17 | 4 |
 | ¿Qué es derivar una función que tiene un salto? | Dyatlov, 3.1 y 3.2 | 5 |
 | ¿Qué son las variables de acción y ángulo? | Meinrenken, *Simpléctica*, 6.2 a 6.4 | 6 |
+| ¿Qué es el plano hiperbólico? | Hitchin, [*Geometry of Surfaces*](https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf), 5.1 a 5.4. En la etapa 15 es optativo | 4 |
+
+**Una lectura 0 para la fase 1.** Goodman 1.6 a 1.9 y 1.11: enteros, restos, polinomios, contar, anillos y cuerpos. Son unas cincuenta páginas fáciles, y el capítulo 6 las da por vistas. De la 1.9, lo que usa la fase 2 es la función de Euler. Si las tenés, seguí de largo.
 
 ## Fase 1. Cuando factorizar falla
 
@@ -122,7 +128,7 @@ Junta dividir con resto en una red de puntos, los primos que se parten y contar.
 | 11 | Goodman | 9.4, automorfismos | Las simetrías de las raíces son un grupo | No |
 | 12 | Goodman | 9.5, la correspondencia de Galois | Dos dibujos, uno el revés del otro. Es el corazón de la fase | No. Tomalo despacio |
 | 13 | Goodman | 10.1 a 10.3: series de composición, grupos resolubles, los alternados | Partir un grupo hasta que no se pueda más | La 10.2, por arriba |
-| 14 | Goodman | 9.7 y 10.6: la ecuación general, resolver con radicales | El final | No |
+| 14 | Goodman | 9.7; de la 10.4 y la 10.5, los enunciados; después, 10.6: la ecuación general, raíces de la unidad, resolver con radicales | El final. La 10.6 usa un resultado de cada una de las dos anteriores | De la 10.4 y la 10.5, las pruebas |
 
 **Por qué no cambiás de libro.** Goodman hace primero la cúbica entera y recién después generaliza. Es raro, y ayuda.
 
@@ -187,7 +193,7 @@ Junta un juego justo, contar descendientes de a uno y lo que pasa casi siempre.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
-| 23 | Robbin y Salamon (gratis) | 6.1.1 y 6.1.2: homotopía, el teorema de Cartan, Ambrose y Hicks | Reconstruir un espacio rodándolo sobre otro. Es el corazón de la fase | De la 6.1.2, la prueba en una primera pasada |
+| 23 | Robbin y Salamon (gratis) | 3.5.1 a 3.5.4, moverse sin resbalar; después, 6.1.1 y 6.1.2: homotopía, el teorema de Cartan, Ambrose y Hicks | Reconstruir un espacio rodándolo sobre otro. Es el corazón de la fase | De la 3.5, las cuentas: quedate con qué es un «desarrollo», que es como se enuncia el teorema. De la 6.1.2, la prueba en una primera pasada |
 | 24 | Robbin y Salamon | 6.2, espacios planos | Cuándo un espacio plano es el de Euclides, y cuándo se cierra como un toro | No |
 | 25 | Robbin y Salamon | 6.4 hasta terminar la 6.4.2: curvatura constante | Lo mismo, con esferas e hipérbolas | No |
 | 26 | Robbin y Salamon | 6.5.1, el teorema de Cartan y Hadamard | Si las geodésicas se abren siempre, el espacio es como el de Euclides | No |
@@ -216,7 +222,7 @@ Junta los espacios planos que se cierran, lo que obliga la curvatura positiva y 
 - Decidir si una función con un pico tiene derivada débil, y en qué dimensión importa.
 - Pasar de una ecuación con dos derivadas a una condición con una sola, y decir qué se ganó.
 - Decir de dónde sale que haya solución, sin construirla.
-- Decir qué tan suave termina siendo, y qué lo impide en un borde con esquinas.
+- Decir de qué depende cuán suave termina siendo una solución.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|

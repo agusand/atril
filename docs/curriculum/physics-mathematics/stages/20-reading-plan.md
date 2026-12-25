@@ -1,10 +1,19 @@
 # Etapa 20: qué leer, libro en mano
 
-La etapa empieza con **un resorte que cambia de dureza** y termina con **una pregunta que nadie contestó: qué pasa con lo que cae en un agujero negro**. En el medio, el vacío deja de ser uno solo, el universo fabrica partículas y los agujeros negros brillan. **Se hace entera sin comprar nada.** Son 52 lecturas en siete fases.
+La etapa empieza con **un resorte que cambia de dureza** y termina con **una pregunta que nadie contestó: qué pasa con lo que cae en un agujero negro**. En el medio, el vacío deja de ser uno solo, el universo puede fabricar partículas y los agujeros negros tendrían que brillar. **Se hace entera sin comprar nada.** Son 52 lecturas en siete fases.
 
 Es la última etapa del tronco. Acá se juntan sus dos mitades: la gravedad de las etapas 9 y 16, y los campos de la 17 a la 19. La gravedad sigue siendo clásica; lo que es cuántico es lo que se mueve en ella.
 
 Al terminar vas a poder decir por qué un agujero negro tiene temperatura, cuánto hay que creerle a esa cuenta y dónde se rompe.
+
+**Qué tan firme es**
+
+| Qué | Cómo está |
+|---|---|
+| Los efectos de Unruh y de Hawking, y las partículas que crea una expansión | Consecuencias firmes de la teoría. Deducidas, no observadas en el cielo |
+| Los experimentos análogos, con fluidos o con luz | Prueban la analogía, no el agujero negro. Y se discuten |
+| Que un horizonte tenga entropía | Muy apoyado. Qué es lo que cuenta, abierto |
+| Qué pasa con la información | Abierto |
 
 Empezá por la [fase 1](#fase-1-un-vacío-que-depende-del-reloj): Jacobson, sobre un oscilador.
 
@@ -116,7 +125,7 @@ Para las fases 3 a 7:
 | 4 | Reall (gratis) | 10.1 y 10.2: introducción, cuantizar un campo escalar | Sin un reloj privilegiado no hay una elección natural. Es el corazón de la fase | No |
 | 5 | Reall | 10.3 y 10.4: transformaciones de Bogoliubov, un espacio-tiempo que cambia un rato | La lectura 2, con infinitos osciladores a la vez | No |
 | 6 | Witten (gratis) | [*Why Does Quantum Field Theory in Curved Spacetime Make Sense?*](https://arxiv.org/abs/2112.11614): 2.1 a 2.4 | El teorema de unicidad de la etapa 11 falla acá. Y se ve por qué, con una fila de espines | De la 2.3, los pasos |
-| 7 | Tong (gratis) | [*General Relativity*](https://davidtong.org/teaching/general-relativity/): 4.5.1 y 4.5.6, campos y espinores | Un electrón también puede vivir en un espacio curvo, pero pide un marco en cada punto | Sí. Después se usan sólo campos escalares |
+| 7 | Tong (gratis) | [*General Relativity*](https://davidtong.org/teaching/general-relativity/): 4.5.1 y 4.5.6, campos y espinores | Un electrón también puede vivir en un espacio curvo, pero pide un marco en cada punto | Sí, si vas a parar en esta etapa: después se usan sólo campos escalares. **Si pensás seguir hasta D4, no:** empieza con esto |
 
 **Por qué cambiás de libro.** Jacobson hace la cuenta con un solo oscilador. Reall la repite para un campo entero. Witten explica por qué ese paso de uno a infinitos no es inocente.
 
@@ -242,7 +251,7 @@ Junta la temperatura de quien acelera, un sistema de dos niveles y una órbita q
 | 24 | Witten, termodinámica | 3, evaporación | De cerca, cualquier estado parece el vacío. Con eso y un logaritmo ya sale la temperatura | No. Es la versión más corta |
 | 25 | Reall | 10.7 hasta la ecuación (10.86): las dos bases, el rebote | La cuenta original, paso por paso. Primero, quién es quién | No |
 | 26 | Reall | El resto de la 10.7: la estrella que se derrumba | Seguir una onda para atrás hasta antes del derrumbe. Es el corazón de la fase | No. Tomalo despacio |
-| 27 | Jacobson | 6.2.3, y 6.3.1 a 6.3.7: el estado, observaciones | Uno sale y el otro cae. Y qué cambia con giro, con otro espín o con otro horizonte | De la 6.2.3, las ecuaciones hasta la (6.31) |
+| 27 | Jacobson | 6.2.2, desde la ecuación (6.21) hasta la (6.24); después, 6.2.3, y 6.3.1 a 6.3.7: dos pedazos de onda, el estado, observaciones | Uno sale y el otro cae. Y qué cambia con giro, con otro espín o con otro horizonte | De la 6.2.3, las ecuaciones hasta la (6.31). La 6.2.2, no: define $T$ y $\tilde T$. Es la cuenta de la lectura 16, con otras letras |
 | 28 | Reall | 10.9 hasta la ecuación (10.115): evaporación | Cuanto más chico, más caliente. ¿Cómo termina eso? | No. Lo que sigue es la fase 7 |
 | 29 | Jacobson | 7 hasta terminar la 7.2: energías más allá de Planck, la analogía con un fluido | La parte incómoda de la cuenta, y un agujero para el sonido | La 7.1 |
 | 30 | Kolobov y otros (gratis) | [*Observation of Stationary Spontaneous Hawking Radiation*](https://arxiv.org/abs/1910.09363), hasta terminar la parte de la radiación espontánea | **Octubre de 2019.** Un gas helado que corre más rápido que su sonido. Es una analogía, no un agujero negro | Los detalles del análisis |
@@ -326,7 +335,7 @@ Junta la energía entre dos placas, qué parte se puede restar y la fuente de la
 - Contar un intento de violarla y decir qué lo frena.
 - Decir qué tiene de raro un cuerpo que se calienta al perder energía.
 - Sacar una temperatura de pedir que una geometría no tenga punta.
-- Distinguir dos cantidades que se llaman entropía, y decir cuál puede bajar sola.
+- Distinguir dos cantidades que se llaman entropía, y decir cuál puede bajar en una parte del sistema aunque nada se pierda.
 
 | N.º | Libro | Qué leer | Para qué | ¿Se puede saltear? |
 |---|---|---|---|---|
@@ -414,7 +423,7 @@ Empezó con el primer capítulo de Feynman. Con todo leído, vas a poder:
 
 - **Tomar un fenómeno y decir qué teoría le toca,** a qué escala y qué se deja afuera.
 - **Ir de un principio a una cuenta.** De una acción a sus ecuaciones, de una simetría a algo que se conserva, de un grupo a una lista de partículas.
-- **Separar lo medido de lo deducido y lo deducido de lo propuesto.** La radiación de Hawking es un buen ejemplo de las tres cosas.
+- **Separar lo medido de lo deducido y lo deducido de lo propuesto.** La radiación de Hawking es deducida, no medida. Lo que pasa después con la información es propuesto.
 - **Leer una revisión de cualquiera de estos temas** y saber qué parte te falta.
 - **Decir dónde termina lo que se sabe.** Las preguntas de la fase 7 no están en ningún libro con la respuesta al final.
 
@@ -426,9 +435,9 @@ Leer no alcanza para resolver problemas nuevos con soltura. Eso se gana con pape
 |---|---|---|
 | [D1. Teoría conforme de campos](d1-reading-plan.md) | Las teorías que no cambian con la escala | Los puntos críticos de la etapa 14 y la variable compleja de la 11 |
 | [D2. Supersimetría](d2-reading-plan.md) | Una simetría entre las dos clases de partículas | La discusión sobre la masa del Higgs, de la 19 |
-| [D3. Cuerdas y D-branas](d3-reading-plan.md) | Una teoría donde la gravedad aparece sola | D1, D2 y los grupos de la 18 |
-| [D4. Supergravedad y dualidades](d4-reading-plan.md) | Qué geometría esconden las cuerdas | D3 y las variedades de la 15 |
-| [D5. Holografía](d5-reading-plan.md) | Una gravedad que equivale a algo sin gravedad | Las fases 6 y 7 de esta etapa. En Witten siguen 6.5 y 9 |
+| [D3. Cuerdas y D-branas](d3-reading-plan.md) | Una teoría donde la gravedad aparece sola | D1, D2 y los grupos de la 18. Para su última fase, las fases 4 y 6 de ésta |
+| [D4. Supergravedad y dualidades](d4-reading-plan.md) | Qué geometría esconden las cuerdas | D3, las variedades de la 15 y la lectura 7 de esta etapa |
+| [D5. Holografía](d5-reading-plan.md) | Una gravedad que equivaldría a algo sin gravedad | Las fases 6 y 7 de esta etapa. En Witten siguen 6.5 y 9 |
 | [D6. Gravedad cuántica: enfoques comparados](d6-reading-plan.md) | Varias respuestas a la pregunta de la fase 7 | La fase 9 de la etapa 19 y la 16 |
 | [D7. Fronteras vivas](d7-reading-plan.md) | Leer lo que se publica | El tema que elijas |
 

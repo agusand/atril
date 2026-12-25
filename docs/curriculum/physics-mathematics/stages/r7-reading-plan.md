@@ -50,7 +50,7 @@ Si no tenés preferencia, empezá por la [fase 1](#fase-1-nudos-que-no-se-desata
 | 3. Un ángulo que da casi cero | 6 | Contar un problema que no contradice ninguna medida | La radio que busca materia |
 | 4. Mundos con menos dimensiones | 7 | Ver confinamiento con una cuenta de verdad | Dos cargas que no se pueden separar |
 | 5. Quarks en una computadora | 7 | Leer un resultado de la red y decir de dónde sale su error | La caja que cabe en la memoria |
-| 6. Leer un choque | 7 | Pasar de chorros a una afirmación, con su duda | El pico que apareció donde nadie miraba |
+| 6. Leer un choque | 7 | Pasar de chorros a una afirmación, con su duda | El pico que depende del fondo |
 
 ## Cómo se usa
 
@@ -69,7 +69,7 @@ Son preguntas para hacerse de memoria. Si una no sale, releé sólo lo que dice 
 
 | Pregunta | Si no sale | Fase |
 |---|---|---|
-| ¿Qué le pasa al fotón adentro de un superconductor? | Tong, *The Standard Model*, 2.3.1 y 2.3.2 | 1 |
+| ¿Qué le pasa al fotón adentro de un superconductor? | Tong, *The Standard Model*, 2.3.1 | 1 |
 | ¿Cómo depende un túnel de la altura y del ancho de la barrera? | Tong, *Topics*, 2.2 | 2 |
 | ¿Qué simetría de los quarks falla al cuantizar? | Tong, *The Standard Model*, 4.2 a 4.2.2 | 3 |
 | ¿Qué se mide con un lazo de Wilson? | Tong, *Gauge*, 2.5.2 y 4.2.3 | 4 y 5 |
@@ -125,7 +125,7 @@ Junta el mapa del borde a los vacíos, una energía por metro y una luz que se d
 | 8 | Devoto y otros (gratis) | 2.1 y 2.2: túnel en una dimensión, dos pozos | La etapa 6 con integrales de caminos | De la 2.2, los determinantes |
 | 9 | Devoto y otros | 2.3, un estado que se vacía | El rebote: un camino que va y vuelve en tiempo imaginario | No |
 | 10 | Srednicki | 93, instantones y vacíos theta | El mismo truco con gluones | Lo que recuerdes de Tong, *Gauge*, 2.3 |
-| 11 | Srednicki | 94, quarks y vacíos theta | Los quarks sin masa apagan el ángulo. Prepara la fase 3 | No |
+| 11 | Srednicki | 94, quarks y vacíos theta | Los quarks sin masa apagan el ángulo. Prepara la fase 3 | No. Donde mande a su sección 83, es el lagrangiano de los piones que leíste en la etapa 18 |
 | 12 | Devoto y otros | 3.1 a 3.3: con un campo, el rebote, la burbuja | Una burbuja que gana adentro y paga en el borde. Es el corazón de la fase | La 3.2 |
 | 13 | Devoto y otros | 4.1 y 4.4: el potencial efectivo, a campos muy grandes | El potencial del Higgs también corre | De la 4.1, lo que recuerdes |
 | 14 | Devoto y otros | 5.1, 5.5 y 7: de dónde sale, el diagrama, conclusiones | **Mayo de 2022.** Con dos masas medidas se ubica un punto, y cae cerca de una raya | No |
@@ -266,10 +266,10 @@ Junta el alcance de la partícula más liviana, el paso de la red y una cuenta q
 | 35 | Salam (gratis) | 4.1, cálculos a orden fijo | Dos o tres términos, y cuánto creerles | La 4.1.3, por arriba |
 | 36 | Salam | 4.2 y 4.4: lluvias de partones, combinarlas | Un programa que sortea choques enteros. Es el corazón de la fase | La 4.3 tiene la comparación, si te interesa |
 | 37 | Salam | 5.3 y 5.4: juntar partículas, usar los chorros | Con la misma foto, dos personas pueden contar distinto | No |
-| 38 | Particle Data Group (gratis) | [*Statistics*](https://pdg.lbl.gov/2026/reviews/rpp2026-rev-statistics.pdf): 40.3.1 y 40.3.2 | **Revisada en junio de 2025.** Qué es un valor p, y qué pasa si se mira en muchos lados | De la 40.3.2.1, las fórmulas |
-| 39 | Particle Data Group | *Statistics*, 40.4.2.4 y 40.4.2.5: límites, y qué hacer sin sensibilidad | No ver nada también se publica | Las tablas |
+| 38 | Particle Data Group (gratis) | [*Statistics*](https://pdg.lbl.gov/2026/reviews/rpp2026-rev-statistics.pdf): 40.3.1 y 40.3.2 | **Revisada en junio de 2025.** Qué es un valor p, y qué pasa si se mira en muchos lados | De la 40.3.2.1, las fórmulas. Si ya la leíste en el destino D7, alcanza con repasarla |
+| 39 | Particle Data Group | *Statistics*, 40.4.2.4 y 40.4.2.5: límites, y qué hacer sin sensibilidad | No ver nada también se publica | Las tablas. Lo mismo: si ya la leíste en D7, repasala |
 | 40 | Particle Data Group | [*Top Quark*](https://pdg.lbl.gov/2026/reviews/rpp2026-rev-top-quark.pdf): 61.2.5.4 y 61.2.5.5 | **Revisada en septiembre de 2025.** Dos quarks entrelazados, y un exceso que parece un par casi ligado | Las tablas |
-| 41 | De Blas y otros (gratis) | [*Physics Briefing Book*](https://arxiv.org/abs/2511.03883): 2 | **Noviembre de 2025.** Qué preguntas eligió la comunidad europea para las próximas décadas | Lo que nombre y no conozcas |
+| 41 | De Blas y otros (gratis) | [*Physics Briefing Book*](https://arxiv.org/abs/2511.03883): 2 | **Noviembre de 2025.** Qué preguntas eligió la comunidad europea para las próximas décadas | Lo que nombre y no conozcas. Si ya la leíste en D7, repasala |
 
 **Por qué cambiás de libro.** Salam predice y las revisiones miden. El último texto es una posición: leelo como tal.
 
@@ -283,10 +283,10 @@ Junta el alcance de la partícula más liviana, el paso de la red y una cuenta q
 
 **Qué sigue abierto.** Qué es exactamente ese exceso, y qué máquina se va a construir. Las dos cosas pueden haber cambiado.
 
-### Problema 6. El pico que apareció donde nadie miraba
+### Problema 6. El pico que depende del fondo
 
-**Por escribir.** Un gráfico con doscientas columnas tiene una que sobresale mucho. Sola, pasaría una vez en mil. El fondo salió de una cuenta con dos términos. ¿Descubrieron algo? ¿Qué hay que preguntar antes de contestar, cuántos datos más hacen falta, y qué dirías si con el doble de datos se achica?
-Junta el azar repartido en muchas columnas, el error de un cálculo cortado y un límite.
+**Por escribir.** Un gráfico muestra un exceso en el lugar justo donde lo predecía una teoría. El fondo no se midió: salió de una cuenta cortada en el segundo término, y se mueve un poco según un número que hay que elegir. Si se mueve un poco, ¿sigue habiendo pico? ¿Alcanza con juntar el doble de datos? ¿Qué se puede medir al costado del pico para no depender tanto de la cuenta?
+Junta el error de un cálculo cortado, una lluvia que se simula y sucesos que se cuentan.
 
 ## Qué viene después
 

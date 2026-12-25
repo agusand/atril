@@ -6,6 +6,15 @@ Ya sabés calcular. Acá se pregunta otra cosa: por qué las teorías tienen est
 
 Al terminar vas a poder tomar una teoría cualquiera y decir qué está obligado, qué se eligió y qué se ignora.
 
+**Qué tan firme es**
+
+| Qué | Cómo está |
+|---|---|
+| Las teorías efectivas, como método | Establecido |
+| El Modelo Estándar, visto como una de ellas | Lo más aceptado |
+| La corrección cuántica a la ley de Newton | Calculada, sin medir |
+| Que la masa del Higgs pida una explicación | En discusión |
+
 Empezá por la [fase 1](#fase-1-qué-es-una-partícula): Harlow, sobre qué se puede medir en una región del espacio.
 
 ## Los libros de la etapa
@@ -98,7 +107,7 @@ Para las fases 4 a 9:
 | Pregunta | Si no sale |
 |---|---|
 | ¿Qué le pasa a un término irrelevante cuando se mira de lejos? | Srednicki, 29; Tong, *Statistical Field Theory*, 3.3.1 |
-| ¿Por qué romper una simetría continua deja algo sin masa? | Tong, *The Standard Model*, 2.2.2 y 2.2.3 |
+| ¿Por qué romper una simetría continua deja algo sin masa? | Tong, *The Standard Model*, 2.2.2 |
 | ¿Cómo puede fallar una simetría que la acción sí tiene? | Srednicki, 77 |
 | ¿De qué acción sale la ecuación de Einstein? | Carroll, *Lecture Notes*, 4, de la 114 a la 121 |
 
@@ -220,7 +229,7 @@ Junta estados de varias partículas, amplitudes que se multiplican y operadores 
 
 **Una segunda mirada.** Srednicki 26 y Salam 2.1: los mismos polos, vistos como una molestia.
 
-**Para ir más a fondo.** Strominger 2.15: qué le pasa a un choque entre cargas si se lo toma en serio. Da por leídas las secciones anteriores.
+**Para ir más a fondo.** Strominger 2.15: qué le pasa a un choque entre cargas si se lo toma en serio. Da por leídas las secciones anteriores. Y Harlow III, 5.4 a 5.6: qué queda de la libertad de gauge después de fijarla, la simetría BRST. Nada de esta etapa la usa.
 
 ### Problema 3. El antiátomo que cae
 
@@ -345,7 +354,7 @@ La etapa 18 contó el teorema de Goldstone y el lagrangiano de los piones. Acá 
 
 **Pich 4.4.** Compará con la regla de Manohar. Allá se cuentan potencias abajo y acá, arriba. ¿Dicen lo mismo?
 
-**Una segunda mirada.** Harlow II, 13.4, el teorema de Goldstone. Y Penco, [*An Introduction to Effective Field Theories*](https://arxiv.org/abs/2006.16285), 3.4, la misma receta con otras palabras.
+**Una segunda mirada.** Harlow II, 13.4: la prueba del teorema de Goldstone, que en la etapa 18 quedó optativa. Y Penco, [*An Introduction to Effective Field Theories*](https://arxiv.org/abs/2006.16285), 3.4, la misma receta con otras palabras.
 
 ### Problema 6. Un mundo con el pión más liviano
 

@@ -229,7 +229,7 @@ Junta las dos mitades de un electrón, estados que se apagan hacia adentro y ele
 | 28 | Broholm y otros (gratis) | [*Quantum Spin Liquids*](https://arxiv.org/abs/1905.07040), entero | **Mayo de 2019.** Qué materiales se probaron, y por qué ninguno convence del todo | Las listas de compuestos |
 | 29 | Lee (gratis) | [*From High Temperature Superconductivity to Quantum Spin Liquid*](https://arxiv.org/abs/0708.2115): I y VIII | **Septiembre de 2007.** Un punto de vista, y su autor discute los otros. Es el corazón de la fase | Lo que nombre y no conozcas |
 | 30 | Andrei y MacDonald (gratis) | [*Graphene Bilayers with a Twist*](https://arxiv.org/abs/2008.08129), entero | **Agosto de 2020.** Dos hojas de grafito giradas poco más de un grado, y aparece casi todo lo de esta rama | Los detalles de fabricación |
-| 31 | McGreevy (gratis) | [*Generalized Symmetries in Condensed Matter*](https://arxiv.org/abs/2204.03045): 1, y 2 hasta terminar la 2.4 | **Abril de 2022, revisada en enero de 2025.** Un solo idioma para el código tórico y la luz. **Pide la etapa 17** | Sí. Es para quien siga con los campos |
+| 31 | McGreevy (gratis) | [*Generalized Symmetries in Condensed Matter*](https://arxiv.org/abs/2204.03045): 1, y 2 hasta terminar la 2.4 | **Abril de 2022, revisada en enero de 2025.** Un solo idioma para el código tórico y la luz. **Pide la etapa 17** | Sí. Es para quien siga con los campos. Si ya la leíste en el destino D7, alcanza con repasarla |
 
 **Por qué cambiás de libro.** Porque no hay libro: son temas sin cerrar. Cada texto es la opinión informada de alguien, en una fecha.
 

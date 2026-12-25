@@ -3,7 +3,7 @@
 La rama empieza con **un rayo de luz que se amontona en el fondo de una pileta** y termina con **un electrón que se empuja a sí mismo**. En el medio, sombras con luz adentro, partículas que le ganan a la luz y un cristal que cambia los colores. **Se hace entera sin comprar nada.** Son 30 lecturas en cinco fases.
 
 - **Para quién es:** para quien quiere más detalle sobre la luz y la radiación, sin fotones. Es optativa y no tapa ningún hueco del tronco.
-- **Desde dónde se entra:** desde el final de la etapa 8.
+- **Desde dónde se entra:** las fases 3 y 5, desde el final de la etapa 8. La 1, la 2 y la 4 siguen un libro que da por leídas unas secciones de la etapa 12: entrá desde ahí, o hacé antes la [lectura 0](#antes-de-empezar).
 - **Orden con las otras ramas:** ninguno. Son siete puertas distintas.
 - **Las cinco fases son casi independientes.** Elegí la que te intrigue.
 
@@ -56,7 +56,7 @@ Si no tenés preferencia, empezá por la [fase 1](#fase-1-rayos-con-letra-chica)
 
 - **Una lectura por vez, de arriba hacia abajo, dentro de cada fase.** La última columna dice cuáles se saltean.
 - **Cada fase abre con lo que tenés que saber al terminar.** Leelo antes y volvé al final, con el libro cerrado. No es un examen ni frena nada.
-- **La 3 y la 5 usan la radiación de la etapa 8.** La 1, la 2 y la 4 usan sobre todo la 7.
+- **La 3 y la 5 usan la radiación de la etapa 8.** La 1, la 2 y la 4 usan sobre todo la 7. **La 4 pide la lectura 6,** que está en la 1.
 - **En los capítulos de Blandford y Thorne, lo marcado T2 es optativo,** salvo que acá se pida.
 
 **Cosas que cambian de un texto a otro.** Las unidades: Likharev y Fitzpatrick usan las internacionales; Poisson, las de Gauss, con $c=1$. En Poisson el signo del intervalo es el de Carroll. En Likharev, $\kappa$ es el factor que en otros textos es $1/4\pi\varepsilon_0$, y $u$, la velocidad de la partícula.
@@ -73,6 +73,8 @@ Son preguntas para hacerse de memoria. Si una no sale, releé sólo lo que dice 
 | ¿Qué dice el principio de Huygens, escrito como integral? | Peatross–Ware, 10.1 y 10.2 | 2 |
 | ¿Qué cuenta un índice de refracción con parte imaginaria? | Peatross–Ware, 2.1 a 2.7 | 3 y 4 |
 | ¿Cuánto irradia una carga lenta que se sacude? | Tong, *EM*, 6.2.1 y 6.2.2 | 3 y 5 |
+
+**La lectura 0, si todavía no hiciste la etapa 12.** De Blandford y Thorne, 7.2 y 7.3: el rayo para cualquier onda. Es para las fases 1, 2 y 4. Para la 2, además, 6.4: qué es la correlación de un ruido y qué es su espectro. Si ya las leíste, seguí de largo.
 
 ## Fase 1. Rayos, con letra chica
 

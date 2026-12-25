@@ -65,6 +65,7 @@ Todo lo gratis está en inglés:
 | La dimensión de un operador | $\Delta$. En dos dimensiones se parte en dos: $h$ y $\bar h$, o $\tilde h$ en Tong |
 | El tiempo | Casi siempre es imaginario: no hay signo del intervalo que mirar |
 | *Primary* | Primario. En dos dimensiones quiere decir algo más exigente que en tres |
+| $g$ y $j$ en Cardy 4.3 | $g$ fija la carga central: no es una fuerza. $j$ nombra una familia por su dimensión |
 
 **A qué versión corresponden los números:** Simmons-Duffin, versión 1, 2016; Rychkov, versión 2, 2016; Cardy, versión 1, 2008; Ginsparg, las lecciones de 1988; Tong, el archivo completo de su página, que lleva fecha de enero de 2009; Zill, tercera edición inglesa. Los títulos en castellano son traducción propia.
 

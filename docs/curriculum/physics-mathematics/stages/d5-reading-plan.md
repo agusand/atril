@@ -1,6 +1,6 @@
 # Destino 5. Holografía: qué leer, libro en mano
 
-El destino empieza con **un espacio que se porta como una caja, aunque no tenga paredes** y termina con **la última pregunta del tronco, vista desde el otro lado**. En el medio, una gravedad y una teoría sin gravedad resultan ser la misma cosa, y un agujero negro ayuda a entender un líquido. **Se hace entero sin comprar nada.** Son 31 lecturas en cinco fases.
+El destino empieza con **un espacio que se porta como una caja, aunque no tenga paredes** y termina con **la última pregunta del tronco, vista desde el otro lado**. En el medio, una gravedad y una teoría sin gravedad parecen ser la misma cosa, y un agujero negro ayuda a entender un líquido. **Se hace entero sin comprar nada.** Son 31 lecturas en cinco fases.
 
 **Para quién es.** Para quien terminó la etapa 20 con la duda de qué pasa con lo que cae en un agujero negro. Es el lugar donde esa pregunta avanzó más.
 

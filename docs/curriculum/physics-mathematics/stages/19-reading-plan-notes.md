@@ -4,11 +4,23 @@ Para quien mantiene el plan. Quien estudia no necesita leer esto: [su documento 
 
 ## Estado
 
-- **Escrito por una IA.** Nadie lo revisó: ni una persona experta ni otra IA.
+- **Escrito por una IA.** Otra IA recorrió el orden como quien estudia: [informe](../../../../odd/research/review-order-stages-19-20-destinations.md). Este plan ya tiene sus correcciones, y nadie leyó el resultado. Ninguna persona experta lo revisó.
 - **Los nueve problemas están por escribir.** Hay una idea para cada uno, sin cuentas hechas. Quien los escriba tiene que ver primero si la idea se sostiene con lo leído hasta esa fase.
-- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). Falta que otro lector busque contraejemplos y mire que no adelante ningún problema. Los más cercanos a uno: el segundo de la fase 1, el cuarto de la 3, el cuarto de la 5 y el cuarto de la 7.
+- **«Lo que tenés que saber al terminar»** (S24) se escribió con las reglas de [`content/README.md`](../../../../content/README.md#what-one-must-know-at-the-end). El informe no pidió cambiar ninguno, y no encontró ninguno que adelante un problema.
 - **El orden es criterio propio.** Se armó con los índices, lo que ya decía E19 y conocimiento general. De los textos se miraron por dentro sólo los lugares que dice este documento.
-- **La etapa 18 se escribía al mismo tiempo.** Su plan apareció cuando éste se redactaba y se usó tal como estaba el 25 de diciembre de 2026. De sus notas se miró sólo lo que deja para acá. Lo que depende de él está [más abajo](#lo-que-hay-que-comparar-con-la-etapa-18).
+- **La etapa 18 se escribía al mismo tiempo.** Después se acortó a 75 lecturas, y lo que este plan da por visto se volvió a comparar con ella. Está [más abajo](#lo-que-hay-que-comparar-con-la-etapa-18).
+
+## Qué se hizo con la revisión
+
+Siguen siendo 64 lecturas, con los mismos números.
+
+| Punto | Qué se hizo |
+|---|---|
+| 5, Goldstone | El repaso pide sólo Tong, *Estándar*, 2.2.2. Harlow II, 13.4 queda como la prueba, para quien la quiera |
+| 6, la lectura 45 | Sigue obligatoria: en la etapa 18 el argumento quedó optativo. Tong, *Gauge*, 5.6 usa la condición de 't Hooft sin explicarla: la da Harlow III, 11.1, en la lectura 43 |
+| 6, BRST | No se suma. Se buscó la palabra en los textos que pide este plan: ninguna de sus lecturas la nombra ni la usa. En Harlow II y III aparece sólo en capítulos que no se leen. Las secciones 5.4 a 5.6 se ofrecen en la fase 3 |
+| Qué tan firme es | Se agregó la tabla que propone |
+| Harlow I, desde el capítulo 4 | Confirmado: la 4.1 arranca de cero. Define las álgebras de regiones y avisa que los detalles pueden pasar de largo |
 
 ## Con qué libros se lee
 
@@ -103,10 +115,10 @@ El 25 de diciembre de 2026. Los archivos se bajaron a un directorio temporal y n
 
 ## Sin comprobar
 
-- **Lo tomado de otros planes:** Tong, *The Standard Model*, 1.1.2, 2.2.2 y 2.2.3; Srednicki 5, 26, 29 y 77; Salam 2.1; Tong, *Topics*, 5.3, y *Statistical Field Theory*, 3.3.1; Carroll, por página; el valor de 130 MeV.
+- **Lo tomado de otros planes:** Tong, *The Standard Model*, 1.1.2 y 2.2.2; Srednicki 5, 26, 29 y 77; Salam 2.1; Tong, *Topics*, 5.3, y *Statistical Field Theory*, 3.3.1; Carroll, por página; el valor de 130 MeV.
 - **Harlow no publica sus notas en un repositorio.** Están en su página personal: pueden cambiar de número o desaparecer.
 - **De qué trata cada sección por dentro.** Salvo lo dicho arriba, las razones del orden, las pistas y lo que se puede saltear salen de títulos y conocimiento general. Conviene mirar con el texto abierto:
-  - **si Harlow I se sigue entrando por el capítulo 4.** Es el mayor riesgo del plan. Él lo escribió para leerse desde el 1, y usa cosas de la 3;
+  - **si el resto de Harlow I se sigue sin sus capítulos 2 y 3.** La 4.1 sí; las que siguen usan cosas de la 3;
   - si la 6.1 y la 6.3 se entienden con sólo la 5.7 antes;
   - si Cheung 3.2 se sigue sin experiencia con espinores de helicidad: las etapas 17 y 18 los saltean;
   - si Harlow III, 9.4 alcanza sin un ejemplo resuelto;
@@ -117,7 +129,7 @@ El 25 de diciembre de 2026. Los archivos se bajaron a un directorio temporal y n
 
 ## Para quien escriba los problemas
 
-Lo que sigue es de memoria o de cuentas rápidas, salvo donde se dice otra cosa: hay que rehacerlo con una fuente.
+Lo que sigue es de memoria o de cuentas rápidas, salvo donde se dice otra cosa: hay que rehacerlo con una fuente. Lo marcado con ✓ se volvió a calcular con la revisión.
 
 | Fase | Cuidado |
 |---|---|
@@ -127,22 +139,22 @@ Lo que sigue es de memoria o de cuentas rápidas, salvo donde se dice otra cosa:
 | 4 | Es Casimir y Polder: de $1/r^6$ a $1/r^7$ en la energía, desde distancias del orden de la luz de una transición. El número es la polarizabilidad. El coeficiente, $-23/4\pi$, no sale de contar unidades: darlo. Decir «energía» y no «fuerza» en el enunciado final. La etapa 13 ya usó $1/r^6$ con la lagartija |
 | 5 | El efecto va como la masa al cuadrado del top, por su acoplamiento con el Higgs: por eso no se olvida. Hay que dar el lazo, $3G_Fm_t^2/8\sqrt2\pi^2$. El Higgs entra sólo como logaritmo y ensancha la cuenta. Buscar una estimación publicada antes de 1994. La etapa 18 acota al quark charm por un camino parecido: no repetirlo |
 | 6 | La masa del pión va como la raíz de la de los quarks: queda en la mitad, unos 70 MeV, por debajo de la del muón. El pión con carga pierde su desintegración principal y vive muchísimo más. El protón baja unas decenas de MeV: dar el término que lo dice. La fuerza nuclear no es sólo un pión: hablar de alcance, no de si hay núcleos. El problema 3 de la etapa 18 cambia el quark top, y el 6, la diferencia de masas |
-| 7 | El número de bariones cambia de a tres: tritio o helio 3 podrían volverse tres antileptones. El protón suelto, no (Harlow III, 11.5). La carga tiene que cerrar. El factor es $e^{-4\pi/\alpha_W}$, alrededor de $10^{-160}$: ningún núcleo del universo lo hizo. A temperatura alta se pasa por arriba de la barrera, y es otra cuenta. No confundir con el decaimiento de la fase 8 |
-| 8 | Super-Kamiokande usa unas 22 500 toneladas. La lectura 52 da el límite y el enunciado no tiene que repetirlo: pedir cómo sale. Con ruido, el límite mejora con la raíz de la exposición. Manohar (4.28) da la relación con la energía sin factores: sale la potencia, no el número. Un acoplamiento chico cambia la energía |
+| 7 | El número de bariones cambia de a tres: tritio o helio 3 podrían volverse tres antileptones. El protón suelto, no (Harlow III, 11.5). La carga tiene que cerrar. El factor es $e^{-4\pi/\alpha_W}$, alrededor de $10^{-161}$ ✓: ningún núcleo del universo lo hizo. A temperatura alta se pasa por arriba de la barrera, y es otra cuenta. No confundir con el decaimiento de la fase 8 |
+| 8 | Super-Kamiokande usa unas 22 500 toneladas. Con veinte años y una eficiencia del 40 %, supuesta, sale $3\times10^{34}$ años ✓: el orden del límite publicado. La lectura 52 da el límite y el enunciado no tiene que repetirlo: pedir cómo sale. Con ruido, el límite mejora con la raíz de la exposición. Manohar (4.28) da la relación con la energía sin factores: sale la potencia, no el número. Un acoplamiento chico cambia la energía |
 | 9 | Es [Lee y otros, 2020](https://arxiv.org/abs/2002.11761): entre 52 micrones y 3 mm; el alcance de una fuerza extra tan intensa como la gravedad, menos de 38,6 micrones (visto en el resumen). Los términos con curvatura al cuadrado dan correcciones de Yukawa. Donoghue, nota 6, dice que se notarían al milímetro con coeficientes mayores que unos $10^{65}$: no mandar a leerla antes. La corrección cuántica de Newton es otra cosa, y mucho más chica |
 
 ## Lo que hay que comparar con la etapa 18
 
-| Qué da por visto este plan | Lectura de la etapa 18, al 25 de diciembre |
+| Qué da por visto este plan | Lectura de la etapa 18, con sus 75 |
 |---|---|
-| El teorema de Goldstone y el lagrangiano quiral, por primera vez | 34 a 37 |
-| La simetría BRST | 21. **Por eso acá no se lee.** Si sale de la 18, sumar Harlow III, 5.4 a 5.6, a la fase 3 |
-| La cuenta de la anomalía con la medida, y el pión neutro | 59 y 62 |
-| Un primer contacto con theta, los instantones y los monopolos de Dirac | 56 y 47 |
-| Las simetrías que aparecen solas, y el término de los neutrinos | 66 y 78 |
-| Unificación, y la revisión electrodébil 10.1 y 10.5 | 86 y 85 |
+| El teorema de Goldstone y el lagrangiano quiral, por primera vez | 30 a 32. La prueba con todos los lazos quedó optativa |
+| La simetría BRST | Optativa, en su fase 3. **Acá también:** nada obligatorio la usa |
+| La cuenta de la anomalía con la medida, y el pión neutro | 51 y 54 |
+| Un primer contacto con theta, los instantones y los monopolos de Dirac | 48 y 40 |
+| Las simetrías que aparecen solas, y el término de los neutrinos | 56 y 67 |
+| Unificación, y la revisión electrodébil 10.1 y 10.5 | 74 y 73 |
 
-La lectura 45 repite, con más detalle, el argumento de Tong, *The Standard Model*, 4.3.1, que la etapa 18 marca como salteable. Si allá se vuelve obligatorio, acá sobra.
+La lectura 45 da con más detalle el argumento de Tong, *The Standard Model*, 4.3.1. En la etapa 18 toda la 4.3 es optativa: acá no sobra.
 
 ## Dónde el plan se aparta de E19
 

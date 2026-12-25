@@ -4,7 +4,7 @@ El destino empieza con **una simetría que, al volverse local, trae la gravedad*
 
 **Para quién es.** Para quien terminó las cuerdas y se quedó con dos preguntas: dónde están las dimensiones que sobran y por qué hay cinco teorías. La [fase 2](#fase-2-contar-agujeros) también sirve sola, a quien le gustó la etapa 15.
 
-**Desde dónde se puede entrar.** Desde el final de D3. Antes, D2, fases 1 y 2. Del tronco hacen falta la 15 (formas y cohomología), la 18 (fibrados y clases de Chern) y la 9. La fase 2 se puede leer apenas terminada la 18.
+**Desde dónde se puede entrar.** Desde el final de D3 y de la etapa 20. Antes, D2, fases 1 y 2. Del tronco hacen falta además la 9, la 15 (formas y cohomología), la 16 y la 18 (fibrados y clases de Chern). **De la 20, dos cosas:** la lectura sobre campos y espinores en un espacio curvo (Tong, *General Relativity*, 4.5.1 y 4.5.6), que allá se puede saltear y acá no, porque la fase 1 empieza con eso; y la evaporación de un agujero negro, para la 5. La fase 2 se puede leer apenas terminada la 18.
 
 **Es el destino más exigente de los siete.** Es también el que más se puede leer por partes.
 
@@ -51,7 +51,7 @@ Todo se lee en pantalla y en inglés:
 | 1. Una simetría local que trae la gravedad | 6 | Decir por qué hay un máximo de simetría y un máximo de dimensiones | La partícula que arruinaría el helio |
 | 2. Contar agujeros | 7 | Sacar la topología de un espacio de su ecuación | Una ecuación y sus agujeros |
 | 3. Seis dimensiones escondidas | 7 | Traducir la forma de un espacio chico en partículas | Tres familias, elegidas a mano |
-| 4. Una teoría con varios nombres | 6 | Decir qué pasa cuando la fuerza se vuelve enorme | La perilla hasta el final |
+| 4. ¿Una teoría con varios nombres? | 6 | Decir qué pasa cuando la fuerza se vuelve enorme | La perilla hasta el final |
 | 5. El paisaje y el pantano | 7 | Seguir una discusión entre especialistas sin tomar partido | ¿Explica algo una lotería? |
 
 ## Cómo se usa
@@ -80,6 +80,7 @@ Todo se lee en pantalla y en inglés:
 | ¿Qué le falta a una forma cerrada para ser exacta? | Hitchin, *Differentiable Manifolds*, 6.6 |
 | ¿Qué tiene que ver la curvatura de un fibrado con la cohomología? | Dupont, 9 y 10 |
 | ¿Qué dice la cota entre masa y carga? | Tong, *Supersymmetric Field Theory*, 2.4.2 |
+| ¿Cómo vive un electrón en un espacio curvo, y para qué pide un marco en cada punto? | Tong, [*General Relativity*](https://davidtong.org/teaching/general-relativity/), 4.5.6 |
 
 ## Fase 1. Una simetría local que trae la gravedad
 
@@ -191,7 +192,7 @@ Junta el conteo de agujeros, las clases de Chern y la curvatura.
 **Por escribir.** Hay tres copias de cada quark y nadie sabe por qué. En una construcción con cuerdas, esa cantidad sale de la forma del espacio escondido. ¿Qué número hay que buscar, se puede encontrar un espacio que dé tres, y qué se explicó al encontrarlo?
 Junta contar agujeros, un espacio dividido por una simetría y la diferencia entre permitir y predecir.
 
-## Fase 4. Una teoría con varios nombres
+## Fase 4. ¿Una teoría con varios nombres?
 
 **Lo que tenés que saber al terminar**
 
